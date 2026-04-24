@@ -22,37 +22,34 @@
 #include <units/units.hpp>
 #include <utilities/IdProvider.hpp>
 
+#include <hermes/sims-flanagan/State.hpp>
+#include <hermes/types/typedefs.hpp>
+
 namespace astrea {
 namespace hermes {
 
 class Node {
   public:
-    Node()  = default;
+    Node(const State& state = {});
+
+    Node(const State& stateIn, const State& stateOut);
+
     ~Node() = default;
 
-    Node(const astro::State& state) :
-        _stateIn(state),
-        _stateOut(state)
-    {
-        _id = utilities::IdProvider::get_next_id<"Node">();
-    }
+    std::size_t get_id() const;
 
-    Node(const astro::State& stateIn, const astro::State& stateOut) :
-        _stateIn(stateIn),
-        _stateOut(stateOut)
-    {
-        _id = utilities::IdProvider::get_next_id<"Node">();
-    }
+    const State& get_state_in() const;
 
-    std::size_t get_id() const { return _id; }
+    const State& get_state_out() const;
 
-    const astro::State& get_state_in() const { return _stateIn; }
-    const astro::State& get_state_out() const { return _stateOut; }
+    OptionalRef<const State> get_state(std::size_t id) const;
+
+    OptionalRef<State> get_state(std::size_t id);
 
   private:
     std::size_t _id;
-    astro::State _stateIn;
-    astro::State _stateOut;
+    State _stateIn;
+    State _stateOut;
 };
 
 } // namespace hermes

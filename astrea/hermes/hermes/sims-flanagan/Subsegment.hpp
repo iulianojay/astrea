@@ -25,34 +25,39 @@
 #include <utilities/IdProvider.hpp>
 
 #include <hermes/sims-flanagan/Node.hpp>
+#include <hermes/sims-flanagan/State.hpp>
+#include <hermes/types/typedefs.hpp>
 
 namespace astrea {
 namespace hermes {
 
 class Subsegment {
   public:
-    Subsegment()  = default;
+    Subsegment(const Node& initialNode = {}, const Node& finalNode = {}, const Time& timeOfFlight = {});
+
     ~Subsegment() = default;
 
-    Subsegment(const Node& initialNode, const Node& finalNode, const Time& timeOfFlight) :
-        _timeOfFlight(timeOfFlight),
-        _initialNode(initialNode),
-        _finalNode(finalNode)
-    {
-        _id = utilities::IdProvider::get_next_id<"Subsegment">();
-    }
+    static Subsegment ballistic(astro::Integrator& integrator, astro::Vehicle& vehicle, const State& initialState, const Time& timOfFlight);
 
-    static Subsegment
-        ballistic(astro::Integrator& integrator, astro::Vehicle& vehicle, const astro::State& initialState, const Time& timOfFlight);
+    std::size_t get_id() const;
 
-    std::size_t get_id() const { return _id; }
+    const Node& get_initial_node() const;
 
-    const Node& get_initial_node() const { return _initialNode; }
-    const Node& get_final_node() const { return _finalNode; }
+    const Node& get_final_node() const;
 
-    const Time& get_time_of_flight() const { return _timeOfFlight; }
-    const astro::State& get_initial_state() const { return _initialNode.get_state_in(); }
-    const astro::State& get_final_state() const { return _finalNode.get_state_out(); }
+    const Time& get_time_of_flight() const;
+
+    const State& get_initial_state() const;
+
+    const State& get_final_state() const;
+
+    OptionalRef<const Node> get_node(std::size_t id) const;
+
+    OptionalRef<Node> get_node(std::size_t id);
+
+    OptionalRef<const State> get_state(std::size_t id) const;
+
+    OptionalRef<State> get_state(std::size_t id);
 
   private:
     std::size_t _id;
