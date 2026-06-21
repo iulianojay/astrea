@@ -18,7 +18,6 @@
  */
 #pragma once
 
-#include <hermes/sims-flanagan/model/Node.hpp>
-#include <hermes/sims-flanagan/model/Segment.hpp>
-#include <hermes/sims-flanagan/model/Subsegment.hpp>
-#include <hermes/sims-flanagan/model/Trajectory.hpp>
+#include <hermes/sims-flanagan/SimsFlanaganProblem.hpp>
+#include <hermes/sims-flanagan/model.hpp>
+#include <hermes/sims-flanagan/settings.hpp>
