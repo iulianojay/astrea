@@ -49,6 +49,8 @@ ForceModel::ForceModel(const ForceModel& other)
     }
 }
 
+ForceModel::ForceModel(ForceModel&& other) { this->forces = std::move(other.forces); }
+
 ForceModel& ForceModel::operator=(const ForceModel& other)
 {
     if (this != &other) {
@@ -60,6 +62,12 @@ ForceModel& ForceModel::operator=(const ForceModel& other)
             forces.emplace(name, std::move(clonedForce));
         }
     }
+    return *this;
+}
+
+ForceModel& ForceModel::operator=(ForceModel&& other)
+{
+    if (this != &other) { this->forces = std::move(other.forces); }
     return *this;
 }
 
