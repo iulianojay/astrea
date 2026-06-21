@@ -17,3 +17,16 @@
  *
  */
 #pragma once
+
+namespace astrea {
+namespace hermes {
+
+class DeltaV;
+class Node;
+class Segment;
+class State;
+class Subsegment;
+class Trajectory;
+
+} // namespace hermes
+} // namespace astrea
