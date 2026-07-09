@@ -1,4 +1,5 @@
 
+PROGRAM_NAME=hermes
 DEBUG=RelWithDebInfo
 # PROGRAM=./install/gcc/gcc-15-23/$DEBUG/bin/trace/trace
 # BASE_DIR=./astrea/trace/trace/drivers/results
@@ -14,7 +15,7 @@ OPTIONS="--callgrind-out-file=$OUTFILE --dump-instr=yes --collect-jumps=yes"
 CALLGRIND_CMD="valgrind --tool=callgrind $OPTIONS $PROGRAM"
 
 echo $CALLGRIND_CMD
-eval $CALLGRIND_CMD
+# eval $CALLGRIND_CMD
 
 CALLGRIND_OPTIONS="--threshold=100 --tree=both"
 ANNOTATE_INCLUSIVE_CMD="callgrind_annotate $CALLGRIND_OPTIONS --inclusive=yes $OUTFILE  > $OUTFILE.inclusive"
