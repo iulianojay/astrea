@@ -115,7 +115,11 @@ if(${BUILD_STATIC})
         target_link_libraries(${PROJECT_NAME}_static PRIVATE pthread m dl)
     endif()
     target_include_directories (${PROJECT_NAME}_static PUBLIC ${HELIOS_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/include)
-    target_compile_definitions (${PROJECT_NAME}_static PUBLIC ${EPHEMERIS_COMPILE_DEFINES} "_HELIOS_ROOT_=\"${CMAKE_CURRENT_LIST_DIR}\"")
+    if(WIN32)
+        target_compile_definitions (${PROJECT_NAME}_static PUBLIC ${EPHEMERIS_COMPILE_DEFINES} "_HELIOS_ROOT_=\"${CMAKE_CURRENT_LIST_DIR}\"" WIN32_LEAN_AND_MEAN NOMINMAX)
+    else()
+        target_compile_definitions (${PROJECT_NAME}_static PUBLIC ${EPHEMERIS_COMPILE_DEFINES} "_HELIOS_ROOT_=\"${CMAKE_CURRENT_LIST_DIR}\"")
+    endif()
 
     # Install static library (A)
     install(TARGETS ${PROJECT_NAME}_static
