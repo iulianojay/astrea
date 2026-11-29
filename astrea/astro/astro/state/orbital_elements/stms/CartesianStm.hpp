@@ -18,45 +18,21 @@
  */
 #pragma once
 
+#include <astro/frames.hpp>
+#include <astro/state/framework/StmInterface.hpp>
+#include <astro/state/orbital_elements/Cartesian.hpp>
+
 namespace astrea {
 namespace astro {
 
 template <IsFrame auto _frame_>
-class CartesianStm {
+class CartesianStm : public StmInterface<CartesianStm<_frame_>, Cartesian<_frame_>> {
+    using BaseType = StmInterface<CartesianStm<_frame_>, Cartesian<_frame_>>;
+
   public:
-    static constexpr auto frame = _frame_; //!< The reference frame of the Cartesian STM.
-
-    /**
-     * @brief Default constructor for CartesianStm.
-     */
-    CartesianStm() = default;
-
-    /**
-     * @brief Default destructor for CartesianStm.
-     */
-    ~CartesianStm() = default;
-
-  private:
-    /**
-     * f(s) = [f0(s), f1(s), ..., fn(s)] where fi is the ith component of the equations of motion
-     *
-     * df/ds = |df0/ds0, df0/ds1, ..., df0/dsn| where dfi/ds is the partial derivative of the ith component with respect to the state vector
-     *         |df1/ds0, df1/ds1, ..., df1/dsn|
-     *         | ...                          |
-     *         |dfn/ds0, dfn/ds1, ..., dfn/dsn|
-     *
-     * Cartesian:
-     * df/ds = |dVx/dX, dVx/dY, dVx/dZ, dVx/dVx, dVx/dVy, dVx/dVz| = |dv/dr, dv/dv|
-     *         |dVy/dX, dVy/dY, dVy/dZ, dVy/dVx, dVy/dVy, dVy/dVz|   |da/dr, da/dv|
-     *         |dVz/dX, dVz/dY, dVz/dZ, dVz/dVx, dVz/dVy, dVz/dVz|
-     *         |dAX/dX, dAX/dY, dAX/dZ, dAX/dVx, dAX/dVy, dAX/dVz|
-     *         |dAY/dX, dAY/dY, dAY/dZ, dAY/dVx, dAY/dVy, dAY/dVz|
-     *         |dAZ/dX, dAZ/dY, dAZ/dZ, dAZ/dVx, dAZ/dVy, dAZ/dVz|
-     */
-    std::array<quantity<one / s>, 9> _dvdr; //!< Partial derivatives of the velocity with respect to position
-    std::array<quantity<one>, 9> _dvdv;     //!< Partial derivatives of the velocity with respect to velocity
-    std::array<quantity<km / s>, 9> _dadr;  //!< Partial derivatives of the acceleration with respect to position
-    std::array<quantity<one / s>, 9> _dadv; //!< Partial derivatives of the acceleration with respect to velocity
+    static constexpr auto frame = _frame_;
+    using BaseType::BaseType;
+    using BaseType::operator=;
 };
 
 } // namespace astro

@@ -55,8 +55,11 @@ struct GeneralPerturbations;
 class OrbitalElements;
 class OrbitalElementPartials;
 
+template <IsFrame auto _frame_>
 class CartesianStm;
+template <IsFrame auto _frame_>
 class KeplerianStm;
+template <IsFrame auto _frame_>
 class EquinoctialStm;
 class StateTransitionMatrix;
 
