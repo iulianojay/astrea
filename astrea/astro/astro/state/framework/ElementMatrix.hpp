@@ -18,6 +18,8 @@
  */
 #pragma once
 
+#include <iomanip>
+#include <iostream>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -681,6 +683,45 @@ struct ElementMatrix {
     auto combine_columns(const ElementMatrix<_n_row_u_, _n_col_u_, Elements_T_U...>& other) const
     {
         return this->transpose().combine_rows(other.transpose()).transpose();
+    }
+
+  private:
+    friend std::ostream& operator<<(std::ostream& os, ElementMatrix const& mat)
+    {
+        std::array<std::string, size> cells;
+
+        auto render = [](const auto& value) {
+            std::ostringstream ss;
+            ss << value;
+            return ss.str();
+        };
+        auto const& [... a] = mat.elements;
+
+        std::size_t idx = 0;
+        ((cells[idx++] = render(a)), ...);
+
+        std::size_t width = 0;
+        for (const auto& cell : cells) {
+            width = std::max(width, cell.size());
+        }
+
+        os << "|";
+        for (std::size_t row = 0; row < cells.size(); ++row) {
+            os << std::left << std::setw(static_cast<int>(width)) << cells[row];
+            if ((row + 1) % n_col == 0) {
+                if (row + 1 < size) { os << "|\n|"; }
+                else {
+                    os << "|";
+                }
+            }
+            else {
+                os << ", ";
+            }
+        }
+
+        // ((os << a << (++idx % n_col == 0 ? (idx < size ? "|\n|" : "|") : ", ")), ...);
+
+        return os;
     }
 };
 

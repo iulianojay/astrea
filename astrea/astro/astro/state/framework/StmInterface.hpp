@@ -99,7 +99,8 @@ concept IsStmImpl = requires {
 
 template <typename Derived_T, typename Derived_U>
 concept IsCompatibleStm = IsStmImpl<Derived_U> && IsStmImpl<Derived_T> &&
-                          IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType>;
+                          IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
+                          equivalent(Derived_T::frame, Derived_U::frame);
 
 template <typename Derived_T, typename Array_T>
 struct StmInterfaceBase;

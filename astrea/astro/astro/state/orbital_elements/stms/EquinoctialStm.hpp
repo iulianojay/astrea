@@ -29,6 +29,12 @@ template <IsFrame auto _frame_>
 class EquinoctialStm : public StmInterface<EquinoctialStm<_frame_>, Equinoctial<_frame_>> {
     using BaseType = StmInterface<EquinoctialStm<_frame_>, Equinoctial<_frame_>>;
 
+    friend std::ostream& operator<<(std::ostream& os, EquinoctialStm const& stm)
+    {
+        os << stm._elements << " (EquinoctialStm)";
+        return os;
+    }
+
   public:
     static constexpr auto frame = _frame_;
     using BaseType::BaseType;

@@ -29,6 +29,12 @@ template <IsFrame auto _frame_>
 class KeplerianStm : public StmInterface<KeplerianStm<_frame_>, Keplerian<_frame_>> {
     using BaseType = StmInterface<KeplerianStm<_frame_>, Keplerian<_frame_>>;
 
+    friend std::ostream& operator<<(std::ostream& os, KeplerianStm const& stm)
+    {
+        os << stm._elements << " (KeplerianStm)";
+        return os;
+    }
+
   public:
     static constexpr auto frame = _frame_;
     using BaseType::BaseType;

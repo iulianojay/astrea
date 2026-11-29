@@ -29,6 +29,12 @@ template <IsFrame auto _frame_>
 class CartesianStm : public StmInterface<CartesianStm<_frame_>, Cartesian<_frame_>> {
     using BaseType = StmInterface<CartesianStm<_frame_>, Cartesian<_frame_>>;
 
+    friend std::ostream& operator<<(std::ostream& os, CartesianStm const& stm)
+    {
+        os << stm._elements << " (CartesianStm)";
+        return os;
+    }
+
   public:
     static constexpr auto frame = _frame_;
     using BaseType::BaseType;
