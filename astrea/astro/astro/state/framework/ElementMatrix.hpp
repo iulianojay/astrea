@@ -25,7 +25,10 @@
 #include <mp-units/framework/quantity_concepts.h>
 #include <mp-units/math.h>
 
+#include <units/units.hpp>
+
 #include <astro/state/framework/element_matrix_concepts.hpp>
+#include <astro/types/type_traits.hpp>
 
 namespace astrea {
 namespace astro {
@@ -48,6 +51,10 @@ struct ElementMatrix {
     template <mp_units::Quantity Partial_T>
     using partial_in =
         ElementMatrix<_n_row_, _n_col_, decltype(Elements_T{} / Partial_T{})...>; //!< Type representing partial of array w.r.t input quantity
+
+    template <mp_units::Quantity Partial_T>
+    using partial_in_tuple =
+        std::tuple<decltype(Elements_T{} / Partial_T{})...>; //!< Tuple type representing partial of array w.r.t input quantity
 
     static constexpr std::size_t n_row = _n_row_;               //!< The number of rows in the array
     static constexpr std::size_t n_col = _n_col_;               //!< The number of columns in the array
@@ -494,7 +501,7 @@ struct ElementMatrix {
         const auto& [... a] = elements;
         return [&]<std::size_t... resultIdx>(std::index_sequence<resultIdx...>) {
             using result_type =
-                ElementMatrix<_n_col_, _n_row_, decltype(a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_])...>;
+                ElementMatrix<_n_col_, _n_row_, remove_cv_ref<decltype(a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_])>...>;
             return result_type{ a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_]... };
         }(std::make_index_sequence<size>{});
     }

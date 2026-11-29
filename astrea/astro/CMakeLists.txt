@@ -169,8 +169,10 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/state/UserDefinedState.hpp
     ${ASTRO_BASE}/state/UserDefinedStatePartial.hpp
 
+    ${ASTRO_BASE}/state/framework/AngularElementsInterface.hpp
     ${ASTRO_BASE}/state/framework/ElementMatrix.hpp
     ${ASTRO_BASE}/state/framework/OrbitalElementsInterface.hpp
+    ${ASTRO_BASE}/state/framework/StmInterface.hpp
 
     ${ASTRO_BASE}/state/attitude/Attitude.hpp
     ${ASTRO_BASE}/state/attitude/Quaternion.hpp
