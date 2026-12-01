@@ -193,6 +193,76 @@ Keplerian<frame> brouwer_map(const Keplerian<frame>& in, const double sign)
                              wrap_angle(convert_mean_anomaly_to_true_anomaly(MOut, eccOut)) };
 }
 
+/**
+ * @brief Mean motion, i.e. the secular rate of the mean anomaly, for a given mean semimajor axis.
+ *
+ * First order in J2: n = sqrt(mu / a^3) * (1 + 3/4 J2 (Re / a)^2 (3 cos^2(i) - 1) / (1 - e^2)^(3/2)). This is the
+ * relation shared by the Brouwer and Kozai theories, and used by SGP4 for its "Kozai" mean motion. J2 and the
+ * equatorial radius are taken from the origin of the frame.
+ *
+ * @tparam frame The frame of the elements.
+ * @param a The mean semimajor axis.
+ * @param ecc The mean eccentricity.
+ * @param inc The mean inclination.
+ * @param mu The gravitational parameter of the central body.
+ * @return The mean motion.
+ */
+template <IsFrame auto frame>
+AngularVelocity mean_motion_from_semimajor(const Distance& a, const Unitless& ecc, const Angle& inc, const GravParam& mu)
+{
+    using namespace mp_units;
+    using namespace mp_units::si;
+    using mp_units::si::unit_symbols::rad;
+
+    const Unitless j2     = get_j2<frame.origin>();
+    const Distance radius = get_equatorial_radius<frame.origin>();
+
+    const Unitless eta   = sqrt(1.0 * one - ecc * ecc);
+    const Unitless cosI  = cos(inc);
+    const Unitless delta = 0.75 * j2 * pow<2>(radius / a) * (3.0 * cosI * cosI - 1.0 * one) / pow<3>(eta);
+
+    return sqrt(mu / pow<3>(a)) * (1.0 * one + delta) * (1.0 * rad);
+}
+
+/**
+ * @brief Mean semimajor axis for a given mean motion. Inverts mean_motion_from_semimajor.
+ *
+ * @tparam frame The frame of the elements.
+ * @param n The mean motion.
+ * @param ecc The mean eccentricity.
+ * @param inc The mean inclination.
+ * @param mu The gravitational parameter of the central body.
+ * @return The mean semimajor axis.
+ * @throws std::invalid_argument If the mean motion is not positive or the eccentricity is not elliptic.
+ * @throws std::domain_error If the inversion does not converge.
+ */
+template <IsFrame auto frame>
+Distance semimajor_from_mean_motion(const AngularVelocity& n, const Unitless& ecc, const Angle& inc, const GravParam& mu)
+{
+    using namespace mp_units;
+    using namespace mp_units::si;
+    using mp_units::si::unit_symbols::rad;
+    using mp_units::si::unit_symbols::s;
+
+    static constexpr unsigned MAX_ITERATIONS = 50;
+
+    if (!(n > 0.0 * rad / s) || !(ecc >= 0.0 * one) || !(ecc < 1.0 * one)) {
+        throw std::invalid_argument("Mean motion conversion requires a positive mean motion and 0 <= e < 1.");
+    }
+
+    // Start from the two-body relation, then correct for the J2 contribution to the mean motion
+    const Frequency twoBodyRate = n / (1.0 * rad);
+    Distance a                  = pow<1, 3>(mu / (twoBodyRate * twoBodyRate));
+    for (unsigned iter = 0; iter < MAX_ITERATIONS; ++iter) {
+        const Unitless ratio     = mean_motion_from_semimajor<frame>(a, ecc, inc, mu) / n;
+        const Distance nextA     = a * pow<2, 3>(ratio);
+        const bool converged     = abs(nextA - a) < 1.0e-13 * a;
+        a                        = nextA;
+        if (converged) { return a; }
+    }
+    throw std::domain_error("Mean motion to semimajor axis conversion did not converge.");
+}
+
 } // namespace detail
 } // namespace astro
 } // namespace astrea

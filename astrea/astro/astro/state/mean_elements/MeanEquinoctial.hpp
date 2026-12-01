@@ -158,6 +158,97 @@ class MeanEquinoctial
      * @brief Get the mean longitude (Ω + ω + M).
      */
     const Angle& get_mean_longitude() const { return this->template get<5>(); }
+
+    /**
+     * @brief Get the secular rates of the mean elements.
+     *
+     * The mean Keplerian secular rates, expressed in the equinoctial elements. Available for theories where
+     * `has_secular_rates(theory)` is true.
+     *
+     * @param mu The gravitational parameter of the central body.
+     * @return The secular rates of the mean elements.
+     */
+    MeanEquinoctialPartial<_frame_, _theory_> get_secular_rates(const GravParam& mu) const
+        requires(has_secular_rates(_theory_));
+};
+
+/**
+ * @brief Class representing the rates of a MeanEquinoctial element set.
+ *
+ * Multiplying by a time gives the change in the mean elements over that time, so the mean elements at a later time are
+ * `elements + rates * dt`.
+ *
+ * @tparam _frame_ The reference frame of the mean elements.
+ * @tparam _theory_ The mean element theory the rates were created with.
+ */
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanEquinoctialPartial
+    : public MeanElementsInterface<MeanEquinoctialPartial<_frame_, _theory_>, _frame_, _theory_, Velocity, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, AngularVelocity> {
+
+    using BaseType = MeanElementsInterface<
+        MeanEquinoctialPartial<_frame_, _theory_>,
+        _frame_,
+        _theory_,
+        Velocity,
+        UnitlessPerTime,
+        UnitlessPerTime,
+        UnitlessPerTime,
+        UnitlessPerTime,
+        AngularVelocity>;
+
+  public:
+    using BaseType::BaseType; // Inherit constructors from the base class
+
+    /**
+     * @brief Default constructor for MeanEquinoctialPartial. Initializes the rates to zero.
+     */
+    MeanEquinoctialPartial() = default;
+
+    /**
+     * @brief Get the rate of the mean semilatus rectum.
+     */
+    const Velocity& get_semilatus_rate() const { return this->template get<0>(); }
+
+    /**
+     * @brief Get the rate of the mean f value.
+     */
+    const UnitlessPerTime& get_f_rate() const { return this->template get<1>(); }
+
+    /**
+     * @brief Get the rate of the mean g value.
+     */
+    const UnitlessPerTime& get_g_rate() const { return this->template get<2>(); }
+
+    /**
+     * @brief Get the rate of the mean h value.
+     */
+    const UnitlessPerTime& get_h_rate() const { return this->template get<3>(); }
+
+    /**
+     * @brief Get the rate of the mean k value.
+     */
+    const UnitlessPerTime& get_k_rate() const { return this->template get<4>(); }
+
+    /**
+     * @brief Get the rate of the mean longitude.
+     */
+    const AngularVelocity& get_mean_longitude_rate() const { return this->template get<5>(); }
+
+    /**
+     * @brief Integrates the rates over a time.
+     *
+     * @param time The time to integrate over.
+     * @return The change in the mean elements over the time.
+     */
+    MeanEquinoctial<_frame_, _theory_> operator*(const Time& time) const
+    {
+        return MeanEquinoctial<_frame_, _theory_>{ get_semilatus_rate() * time,
+                                                   get_f_rate() * time,
+                                                   get_g_rate() * time,
+                                                   get_h_rate() * time,
+                                                   get_k_rate() * time,
+                                                   get_mean_longitude_rate() * time };
+    }
 };
 
 } // namespace astro

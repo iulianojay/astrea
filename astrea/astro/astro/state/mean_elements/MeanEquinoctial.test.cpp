@@ -165,3 +165,20 @@ TEST_F(MeanEquinoctialTest, Arithmetic)
     ASSERT_LT(abs((sum - b).get_f() - a.get_f()), 1.0e-12 * one);
     ASSERT_LT(abs((a * 2.0).get_semilatus() - 2.0 * a.get_semilatus()), 1.0e-9 * km);
 }
+
+TEST_F(MeanEquinoctialTest, SecularRatesMatchMeanKeplerianRates)
+{
+    const BrouwerMeanEqui start(meanKeplerian, mu);
+    const Time interval = 10.0 * si::second;
+
+    // Advancing in either element set must agree, to second order in the (tiny) angle change over the interval
+    const BrouwerMeanEqui viaKeplerian(meanKeplerian + meanKeplerian.get_secular_rates(mu) * interval, mu);
+    const BrouwerMeanEqui viaEquinoctial = start + start.get_secular_rates(mu) * interval;
+
+    ASSERT_LT(abs(viaEquinoctial.get_semilatus() - viaKeplerian.get_semilatus()), 1.0e-9 * km);
+    ASSERT_LT(abs(viaEquinoctial.get_f() - viaKeplerian.get_f()), 1.0e-9 * one);
+    ASSERT_LT(abs(viaEquinoctial.get_g() - viaKeplerian.get_g()), 1.0e-9 * one);
+    ASSERT_LT(abs(viaEquinoctial.get_h() - viaKeplerian.get_h()), 1.0e-9 * one);
+    ASSERT_LT(abs(viaEquinoctial.get_k() - viaKeplerian.get_k()), 1.0e-9 * one);
+    ASSERT_LT(abs(viaEquinoctial.get_mean_longitude() - viaKeplerian.get_mean_longitude()), 1.0e-9 * rad);
+}

@@ -44,6 +44,20 @@ template <IsFrame auto _frame_, MeanElementTheory _theory_>
 class MeanKeplerian;
 template <IsFrame auto _frame_, MeanElementTheory _theory_>
 class MeanEquinoctial;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanMotionKeplerian;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanNonsingular;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanDsstEquinoctial;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanDelaunay;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanPoincare;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanKeplerianPartial;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanEquinoctialPartial;
 template <IsFrame auto _frame_>
 class CartesianPartial;
 template <IsFrame auto _frame_>

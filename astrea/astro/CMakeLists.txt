@@ -183,8 +183,13 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/state/angular_elements/Geodetic.hpp
     ${ASTRO_BASE}/state/angular_elements/Spherical.hpp
 
+    ${ASTRO_BASE}/state/mean_elements/MeanDelaunay.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanDsstEquinoctial.hpp
     ${ASTRO_BASE}/state/mean_elements/MeanEquinoctial.hpp
     ${ASTRO_BASE}/state/mean_elements/MeanKeplerian.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanMotionKeplerian.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanNonsingular.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanPoincare.hpp
     ${ASTRO_BASE}/state/mean_elements/mean_element_conversions.hpp
     ${ASTRO_BASE}/state/mean_elements/mean_element_utilities.hpp
 

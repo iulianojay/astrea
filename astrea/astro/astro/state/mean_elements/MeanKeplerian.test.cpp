@@ -16,6 +16,10 @@
 #include <sstream>
 #include <type_traits>
 
+#include <mp-units/math.h>
+#include <mp-units/systems/si.h>
+#include <mp-units/systems/si/math.h>
+
 #include <units/units.hpp>
 
 #include <astro/frames.hpp>
@@ -154,4 +158,43 @@ TEST_F(MeanKeplerianTest, NonEllipticThrows)
 {
     const Keplerian<icrf> hyperbolic{ 7000.0 * km, 1.5 * one, 45.0 * deg, 40.0 * deg, 80.0 * deg, 30.0 * deg };
     ASSERT_THROW(BrouwerMean(hyperbolic, mu), std::invalid_argument);
+}
+
+TEST_F(MeanKeplerianTest, SecularRatesSunSynchronousNodalPrecession)
+{
+    const BrouwerMean sunSync{ 7000.0 * km, 0.0 * one, 97.88 * deg, 0.0 * deg, 0.0 * deg, 0.0 * deg };
+    const auto rates = sunSync.get_secular_rates(mu);
+
+    // Sun-synchronous orbits precess one revolution per tropical year
+    const AngularVelocity sunRate = 360.0 * deg / (365.2422 * si::day);
+    ASSERT_LT(abs(rates.get_right_ascension_rate() - sunRate), 0.02 * sunRate);
+    ASSERT_EQ(rates.get_semimajor_rate(), Velocity::zero());
+    ASSERT_EQ(rates.get_eccentricity_rate(), UnitlessPerTime::zero());
+    ASSERT_EQ(rates.get_inclination_rate(), AngularVelocity::zero());
+}
+
+TEST_F(MeanKeplerianTest, SecularRatesCriticalInclinationFreezesPerigee)
+{
+    const BrouwerMean critical{ 7000.0 * km, 0.01 * one, 63.4349488229 * deg, 40.0 * deg, 80.0 * deg, 30.0 * deg };
+    ASSERT_LT(abs(critical.get_secular_rates(mu).get_argument_of_perigee_rate()), 1.0e-12 * rad / si::second);
+}
+
+TEST_F(MeanKeplerianTest, SecularRatesAdvanceMeanElements)
+{
+    const BrouwerMean start{ 7000.0 * km, 0.01 * one, 45.0 * deg, 40.0 * deg, 80.0 * deg, 30.0 * deg };
+    const auto rates     = start.get_secular_rates(mu);
+    const Time interval  = 600.0 * si::second;
+    const BrouwerMean later = start + rates * interval;
+
+    // The mean anomaly advances at the J2-corrected mean motion, a little faster than the two-body rate here
+    const AngularVelocity twoBody = sqrt(mu / pow<3>(start.get_semimajor())) * (1.0 * rad);
+    ASSERT_NEAR(
+        (later.get_mean_anomaly() - start.get_mean_anomaly()).numerical_value_in(rad),
+        (rates.get_mean_anomaly_rate() * interval).numerical_value_in(rad),
+        1.0e-12
+    );
+    ASSERT_GT(rates.get_mean_anomaly_rate(), twoBody);
+    ASSERT_EQ(later.get_semimajor(), start.get_semimajor());
+    ASSERT_EQ(later.get_eccentricity(), start.get_eccentricity());
+    ASSERT_EQ(later.get_inclination(), start.get_inclination());
 }

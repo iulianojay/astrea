@@ -16,6 +16,7 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <numbers>
 
 // mp-units
 #include <mp-units/math.h>
@@ -116,6 +117,7 @@ void TwoLineElements::ctor_impl(const std::array<std::string, 2> rawTle)
     const Angle argumentOfPerigee = std::stod(rawTle[1].substr(34, 8)) * deg;
     const Angle meanAnomaly       = std::stod(rawTle[1].substr(43, 8)) * deg;
 
+    _meanAnomaly            = meanAnomaly;
     const Angle trueAnomaly = convert_mean_anomaly_to_true_anomaly(meanAnomaly, eccentricity);
 
     _elements = Keplerian<frames::earth::icrf>(semimajor, eccentricity, inclination, rightAscension, argumentOfPerigee, trueAnomaly);
@@ -138,7 +140,8 @@ TwoLineElements::TwoLineElements(const TwoLineElements& other) :
     _checkSum1(other._checkSum1),
     _revNumber(other._revNumber),
     _checkSum2(other._checkSum2),
-    _elements(other._elements)
+    _elements(other._elements),
+    _meanAnomaly(other._meanAnomaly)
 {
 }
 
@@ -159,7 +162,8 @@ TwoLineElements::TwoLineElements(TwoLineElements&& other) noexcept :
     _checkSum1(std::move(other._checkSum1)),
     _revNumber(std::move(other._revNumber)),
     _checkSum2(std::move(other._checkSum2)),
-    _elements(std::move(other._elements))
+    _elements(std::move(other._elements)),
+    _meanAnomaly(std::move(other._meanAnomaly))
 {
 }
 
@@ -183,6 +187,7 @@ TwoLineElements& TwoLineElements::operator=(TwoLineElements&& other) noexcept
         _revNumber            = std::move(other._revNumber);
         _checkSum2            = std::move(other._checkSum2);
         _elements             = std::move(other._elements);
+        _meanAnomaly          = std::move(other._meanAnomaly);
     }
     return *this;
 }
@@ -198,10 +203,25 @@ bool TwoLineElements::operator==(const TwoLineElements& other) const
            _epoch == other._epoch && _meanMotion == other._meanMotion && _meanMotion1st == other._meanMotion1st &&
            _meanMotion2nd == other._meanMotion2nd && _ballisticCoefficient == other._ballisticCoefficient &&
            _ephemerisType == other._ephemerisType && _checkSum1 == other._checkSum1 && _revNumber == other._revNumber &&
-           _checkSum2 == other._checkSum2 && _elements == other._elements;
+           _checkSum2 == other._checkSum2 && _elements == other._elements && _meanAnomaly == other._meanAnomaly;
 }
 
 bool TwoLineElements::operator!=(const TwoLineElements& other) const { return !(*this == other); }
+
+MeanMotionKeplerian<frames::earth::icrf, MeanElementTheory::SGP4> TwoLineElements::get_mean_elements() const
+{
+    using mp_units::si::unit_symbols::rad;
+
+    // The TLE publishes the mean motion in revolutions per day
+    const AngularVelocity meanMotion = _meanMotion * (2.0 * std::numbers::pi * rad);
+
+    return { meanMotion,
+             _elements.get_eccentricity(),
+             _elements.get_inclination(),
+             _elements.get_right_ascension(),
+             _elements.get_argument_of_perigee(),
+             _meanAnomaly };
+}
 
 
 std::ostream& operator<<(std::ostream& os, TwoLineElements const& elements)

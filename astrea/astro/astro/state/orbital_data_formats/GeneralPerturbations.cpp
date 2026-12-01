@@ -14,6 +14,10 @@
 #include <astro/state/orbital_data_formats/GeneralPerturbations.hpp>
 
 #include <iostream>
+#include <numbers>
+#include <stdexcept>
+
+#include <mp-units/systems/si.h>
 
 #include <utilities/json_util.hpp>
 #include <utilities/string_util.hpp>
@@ -84,6 +88,30 @@ GeneralPerturbations::GeneralPerturbations(const nlohmann::json& data) :
     TLE_LINE1(extract_optional_string_from_json(data, "TLE_LINE1")),
     TLE_LINE2(extract_optional_string_from_json(data, "TLE_LINE2"))
 {
+}
+
+MeanMotionKeplerian<frames::earth::icrf, MeanElementTheory::SGP4> GeneralPerturbations::get_mean_elements() const
+{
+    using mp_units::si::unit_symbols::deg;
+    using mp_units::si::unit_symbols::rad;
+    using mp_units::si::unit_symbols::s;
+
+    if (MEAN_ELEMENT_THEORY != "SGP4") {
+        throw std::invalid_argument("GP mean elements are only available for the SGP4 mean element theory, not '" + MEAN_ELEMENT_THEORY + "'.");
+    }
+    if (!MEAN_MOTION || !ECCENTRICITY || !INCLINATION || !RA_OF_ASC_NODE || !ARG_OF_PERICENTER || !MEAN_ANOMALY) {
+        throw std::invalid_argument("GP data is missing mean elements.");
+    }
+
+    // The GP data publishes the mean motion in revolutions per day
+    const AngularVelocity meanMotion = static_cast<double>(*MEAN_MOTION) * (2.0 * std::numbers::pi) * rad / (86400.0 * s);
+
+    return { meanMotion,
+             static_cast<double>(*ECCENTRICITY) * mp_units::one,
+             static_cast<double>(*INCLINATION) * deg,
+             static_cast<double>(*RA_OF_ASC_NODE) * deg,
+             static_cast<double>(*ARG_OF_PERICENTER) * deg,
+             *MEAN_ANOMALY * deg };
 }
 
 std::ostream& operator<<(std::ostream& os, const GeneralPerturbations& gp)

@@ -25,6 +25,7 @@
 
 #include <astro/astro.fwd.hpp>
 #include <astro/frames/definitions.hpp>
+#include <astro/state/mean_elements/MeanMotionKeplerian.hpp>
 #include <astro/state/orbital_elements/Keplerian.hpp>
 #include <astro/time/Date.hpp>
 
@@ -280,6 +281,24 @@ class TwoLineElements {
     MeanMotion get_mean_motion() const { return _meanMotion; }
 
     /**
+     * @brief Get the mean anomaly of the satellite, as published in the TLE.
+     *
+     * @return Angle The mean anomaly of the satellite.
+     */
+    Angle get_mean_anomaly() const { return _meanAnomaly; }
+
+    /**
+     * @brief Get the SGP4 mean elements of the satellite.
+     *
+     * The mean motion is converted from the published revolutions per day to an angular rate. The elements are published
+     * in the TEME frame, which astrea doesn't define, so, like the other element accessors, they are tagged with
+     * the Earth ICRF frame.
+     *
+     * @return The SGP4 mean elements of the satellite.
+     */
+    MeanMotionKeplerian<frames::earth::icrf, MeanElementTheory::SGP4> get_mean_elements() const;
+
+    /**
      * @brief Get the revolution number of the satellite.
      *
      * @return unsigned The revolution number of the satellite.
@@ -321,6 +340,7 @@ class TwoLineElements {
 
     // Bundle elements into Keplerian set
     Keplerian<frames::earth::icrf> _elements; //!< The Keplerian elements of the satellite.
+    Angle _meanAnomaly;                       //!< The mean anomaly of the satellite, as published.
 
     /**
      * @brief Implicit constructor implementation for TwoLineElements.

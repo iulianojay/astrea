@@ -88,6 +88,57 @@ class MeanKeplerian
     MeanKeplerian(const MeanEquinoctial<_frame_, _theory_>& elements, const GravParam& mu);
 
     /**
+     * @brief Constructs MeanKeplerian elements from MeanMotionKeplerian elements of the same theory.
+     *
+     * Available for theories where `has_mean_motion_convention(theory)` is true. Include MeanMotionKeplerian.hpp to use.
+     *
+     * @param elements The mean elements to convert.
+     * @param mu The gravitational parameter of the central body.
+     */
+    MeanKeplerian(const MeanMotionKeplerian<_frame_, _theory_>& elements, const GravParam& mu)
+        requires(has_mean_motion_convention(_theory_));
+
+    /**
+     * @brief Constructs MeanKeplerian elements from MeanNonsingular elements of the same theory.
+     *
+     * Include MeanNonsingular.hpp to use.
+     *
+     * @param elements The mean elements to convert.
+     * @param mu Unused. Present for uniformity with the other element set conversions.
+     */
+    MeanKeplerian(const MeanNonsingular<_frame_, _theory_>& elements, const GravParam& mu);
+
+    /**
+     * @brief Constructs MeanKeplerian elements from MeanDsstEquinoctial elements of the same theory.
+     *
+     * Include MeanDsstEquinoctial.hpp to use.
+     *
+     * @param elements The mean elements to convert.
+     * @param mu Unused. Present for uniformity with the other element set conversions.
+     */
+    MeanKeplerian(const MeanDsstEquinoctial<_frame_, _theory_>& elements, const GravParam& mu);
+
+    /**
+     * @brief Constructs MeanKeplerian elements from MeanDelaunay elements of the same theory.
+     *
+     * Include MeanDelaunay.hpp to use.
+     *
+     * @param elements The mean elements to convert.
+     * @param mu The gravitational parameter of the central body.
+     */
+    MeanKeplerian(const MeanDelaunay<_frame_, _theory_>& elements, const GravParam& mu);
+
+    /**
+     * @brief Constructs MeanKeplerian elements from MeanPoincare elements of the same theory.
+     *
+     * Include MeanPoincare.hpp to use.
+     *
+     * @param elements The mean elements to convert.
+     * @param mu The gravitational parameter of the central body.
+     */
+    MeanKeplerian(const MeanPoincare<_frame_, _theory_>& elements, const GravParam& mu);
+
+    /**
      * @brief Constructs mean elements from osculating Keplerian elements.
      *
      * @param osculating The osculating elements to convert.
@@ -161,6 +212,98 @@ class MeanKeplerian
      * @brief Get the mean anomaly.
      */
     const Angle& get_mean_anomaly() const { return this->template get<5>(); }
+
+    /**
+     * @brief Get the secular rates of the mean elements.
+     *
+     * First order in J2: the semimajor axis, eccentricity and inclination are constant on average, while the right
+     * ascension, argument of perigee and mean anomaly drift at the classical J2 nodal, apsidal and mean motion rates.
+     * Available for theories where `has_secular_rates(theory)` is true.
+     *
+     * @param mu The gravitational parameter of the central body.
+     * @return The secular rates of the mean elements.
+     */
+    MeanKeplerianPartial<_frame_, _theory_> get_secular_rates(const GravParam& mu) const
+        requires(has_secular_rates(_theory_));
+};
+
+/**
+ * @brief Class representing the rates of a MeanKeplerian element set.
+ *
+ * Multiplying by a time gives the change in the mean elements over that time, so the mean elements at a later time are
+ * `elements + rates * dt`.
+ *
+ * @tparam _frame_ The reference frame of the mean elements.
+ * @tparam _theory_ The mean element theory the rates were created with.
+ */
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanKeplerianPartial
+    : public MeanElementsInterface<MeanKeplerianPartial<_frame_, _theory_>, _frame_, _theory_, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity> {
+
+    using BaseType = MeanElementsInterface<
+        MeanKeplerianPartial<_frame_, _theory_>,
+        _frame_,
+        _theory_,
+        Velocity,
+        UnitlessPerTime,
+        AngularVelocity,
+        AngularVelocity,
+        AngularVelocity,
+        AngularVelocity>;
+
+  public:
+    using BaseType::BaseType; // Inherit constructors from the base class
+
+    /**
+     * @brief Default constructor for MeanKeplerianPartial. Initializes the rates to zero.
+     */
+    MeanKeplerianPartial() = default;
+
+    /**
+     * @brief Get the rate of the mean semimajor axis.
+     */
+    const Velocity& get_semimajor_rate() const { return this->template get<0>(); }
+
+    /**
+     * @brief Get the rate of the mean eccentricity.
+     */
+    const UnitlessPerTime& get_eccentricity_rate() const { return this->template get<1>(); }
+
+    /**
+     * @brief Get the rate of the mean inclination.
+     */
+    const AngularVelocity& get_inclination_rate() const { return this->template get<2>(); }
+
+    /**
+     * @brief Get the rate of the mean right ascension of the ascending node.
+     */
+    const AngularVelocity& get_right_ascension_rate() const { return this->template get<3>(); }
+
+    /**
+     * @brief Get the rate of the mean argument of perigee.
+     */
+    const AngularVelocity& get_argument_of_perigee_rate() const { return this->template get<4>(); }
+
+    /**
+     * @brief Get the rate of the mean anomaly.
+     */
+    const AngularVelocity& get_mean_anomaly_rate() const { return this->template get<5>(); }
+
+    /**
+     * @brief Integrates the rates over a time.
+     *
+     * @param time The time to integrate over.
+     * @return The change in the mean elements over the time.
+     */
+    MeanKeplerian<_frame_, _theory_> operator*(const Time& time) const
+    {
+        return MeanKeplerian<_frame_, _theory_>{ get_semimajor_rate() * time,
+                                                 get_eccentricity_rate() * time,
+                                                 get_inclination_rate() * time,
+                                                 get_right_ascension_rate() * time,
+                                                 get_argument_of_perigee_rate() * time,
+                                                 get_mean_anomaly_rate() * time };
+    }
 };
 
 } // namespace astro

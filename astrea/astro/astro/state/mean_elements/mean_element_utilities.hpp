@@ -35,6 +35,32 @@ inline constexpr bool has_osculating_conversion(const MeanElementTheory theory)
 }
 
 /**
+ * @brief Whether the mean motion of a mean element theory is defined, i.e. a relation between the mean semimajor axis and
+ * the secular rate of the mean anomaly is available.
+ *
+ * The relation is the first-order J2 relation shared by the Brouwer and Kozai theories, and used by SGP4 for its
+ * "Kozai" mean motion.
+ *
+ * @param theory The mean element theory.
+ * @return True if the mean motion is defined for the theory.
+ */
+inline constexpr bool has_mean_motion_convention(const MeanElementTheory theory)
+{
+    return theory == MeanElementTheory::BROUWER || theory == MeanElementTheory::KOZAI || theory == MeanElementTheory::SGP4;
+}
+
+/**
+ * @brief Whether astrea implements the secular rates of the mean elements for a mean element theory.
+ *
+ * @param theory The mean element theory.
+ * @return True if secular rates are available for the theory.
+ */
+inline constexpr bool has_secular_rates(const MeanElementTheory theory)
+{
+    return theory == MeanElementTheory::BROUWER || theory == MeanElementTheory::KOZAI;
+}
+
+/**
  * @brief Human-readable name of a mean element theory.
  *
  * @param theory The mean element theory.

@@ -18,5 +18,10 @@
  */
 #pragma once
 
+#include <astro/state/mean_elements/MeanDelaunay.hpp>
+#include <astro/state/mean_elements/MeanDsstEquinoctial.hpp>
 #include <astro/state/mean_elements/MeanEquinoctial.hpp>
 #include <astro/state/mean_elements/MeanKeplerian.hpp>
+#include <astro/state/mean_elements/MeanMotionKeplerian.hpp>
+#include <astro/state/mean_elements/MeanNonsingular.hpp>
+#include <astro/state/mean_elements/MeanPoincare.hpp>

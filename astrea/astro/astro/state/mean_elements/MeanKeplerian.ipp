@@ -13,6 +13,10 @@
 
 #include <iostream>
 
+#include <mp-units/math.h>
+#include <mp-units/systems/si.h>
+#include <mp-units/systems/si/math.h>
+
 #include <astro/state/mean_elements/mean_element_conversions.hpp>
 #include <astro/state/orbital_elements/Keplerian.hpp>
 #include <astro/utilities/conversions.hpp>
@@ -47,6 +51,32 @@ Keplerian<_frame_>::Keplerian(const MeanKeplerian<_frame_, theory>& mean, const 
                             convert_mean_anomaly_to_true_anomaly(mean.get_mean_anomaly(), mean.get_eccentricity()) },
         1.0))
 {
+}
+
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+MeanKeplerianPartial<_frame_, _theory_> MeanKeplerian<_frame_, _theory_>::get_secular_rates(const GravParam& mu) const
+    requires(has_secular_rates(_theory_))
+{
+    using namespace mp_units;
+    using namespace mp_units::si;
+    using mp_units::si::unit_symbols::rad;
+
+    const Unitless j2     = get_j2<_frame_.origin>();
+    const Distance radius = get_equatorial_radius<_frame_.origin>();
+
+    const Unitless eta        = sqrt(1.0 * one - get_eccentricity() * get_eccentricity());
+    const Distance semilatus  = get_semimajor() * eta * eta;
+    const Unitless j2Factor   = j2 * pow<2>(radius / semilatus);
+    const Unitless cosI       = cos(get_inclination());
+    const Unitless cosI2      = cosI * cosI;
+    const AngularVelocity n   = sqrt(mu / pow<3>(get_semimajor())) * (1.0 * rad);
+
+    return MeanKeplerianPartial<_frame_, _theory_>{ Velocity::zero(),
+                                                    UnitlessPerTime::zero(),
+                                                    AngularVelocity::zero(),
+                                                    -1.5 * j2Factor * cosI * n,
+                                                    0.75 * j2Factor * (5.0 * cosI2 - 1.0 * one) * n,
+                                                    n * (1.0 * one + 0.75 * j2Factor * eta * (3.0 * cosI2 - 1.0 * one)) };
 }
 
 template <IsFrame auto _frame_, MeanElementTheory _theory_>

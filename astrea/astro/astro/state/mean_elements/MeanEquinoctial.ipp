@@ -86,6 +86,26 @@ Equinoctial<_frame_>::Equinoctial(const MeanEquinoctial<_frame_, theory>& elemen
 }
 
 template <IsFrame auto _frame_, MeanElementTheory _theory_>
+MeanEquinoctialPartial<_frame_, _theory_> MeanEquinoctial<_frame_, _theory_>::get_secular_rates(const GravParam& mu) const
+    requires(has_secular_rates(_theory_))
+{
+    const MeanKeplerian<_frame_, _theory_> keplerian(*this, mu);
+    const MeanKeplerianPartial<_frame_, _theory_> rates = keplerian.get_secular_rates(mu);
+
+    const AngularVelocity& raanRate  = rates.get_right_ascension_rate();
+    const AngularVelocity& argPerRate = rates.get_argument_of_perigee_rate();
+    const AngularVelocity longitudeRate = raanRate + argPerRate;
+
+    // f = e cos(Ω + ω), g = e sin(Ω + ω), h = tan(i/2) cos(Ω), k = tan(i/2) sin(Ω), with a, e and i constant on average
+    return MeanEquinoctialPartial<_frame_, _theory_>{ Velocity::zero(),
+                                                      -get_g() * longitudeRate / (1.0 * mp_units::si::unit_symbols::rad),
+                                                      get_f() * longitudeRate / (1.0 * mp_units::si::unit_symbols::rad),
+                                                      -get_k() * raanRate / (1.0 * mp_units::si::unit_symbols::rad),
+                                                      get_h() * raanRate / (1.0 * mp_units::si::unit_symbols::rad),
+                                                      longitudeRate + rates.get_mean_anomaly_rate() };
+}
+
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
 std::ostream& operator<<(std::ostream& os, MeanEquinoctial<_frame_, _theory_> const& elements)
 {
     os << "[";

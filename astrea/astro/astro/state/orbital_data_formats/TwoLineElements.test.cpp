@@ -12,12 +12,14 @@
  */
 
 #include <array>
+#include <numbers>
 
 #include <gtest/gtest.h>
 
 #include <math/operations.hpp>
 #include <units/units.hpp>
 
+#include <astro/state/mean_elements/MeanKeplerian.hpp>
 #include <astro/state/orbital_data_formats/TwoLineElements.hpp>
 #include <astro/systems/system_utilities.hpp>
 
@@ -210,4 +212,38 @@ TEST_F(TwoLineElementsTest, Stream)
     std::stringstream expected;
     expected << "[" << issRawTle[1] << "\n " << issRawTle[2] << "] (Tle)";
     ASSERT_EQ(ss.str(), expected.str());
+}
+
+TEST_F(TwoLineElementsTest, MeanElements)
+{
+    const auto mean = issTle.get_mean_elements();
+    static_assert(decltype(mean)::theory == MeanElementTheory::SGP4);
+
+    // The published revolutions per day is converted to an angular rate, so there is a factor of 2π with respect to get_mean_motion()
+    const AngularVelocity expectedMeanMotion = 15.72125391 * 2.0 * std::numbers::pi * rad / (1.0 * day);
+    ASSERT_TRUE(math::nearly_equal(mean.get_mean_motion(), expectedMeanMotion, REL_TOL));
+    ASSERT_TRUE(math::nearly_equal(mean.get_eccentricity(), Unitless(0.0006703), REL_TOL));
+    ASSERT_TRUE(math::nearly_equal(mean.get_inclination(), Angle(51.6416 * deg), REL_TOL));
+    ASSERT_TRUE(math::nearly_equal(mean.get_right_ascension(), Angle(247.4627 * deg), REL_TOL));
+    ASSERT_TRUE(math::nearly_equal(mean.get_argument_of_perigee(), Angle(130.5360 * deg), REL_TOL));
+    ASSERT_TRUE(math::nearly_equal(mean.get_mean_anomaly(), Angle(325.0288 * deg), REL_TOL));
+    ASSERT_TRUE(math::nearly_equal(issTle.get_mean_anomaly(), Angle(325.0288 * deg), REL_TOL));
+}
+
+TEST_F(TwoLineElementsTest, MeanElementsConvertToPhysicalSemimajorAxis)
+{
+    const MeanKeplerian<frames::earth::icrf, MeanElementTheory::SGP4> mean(
+        issTle.get_mean_elements(), get_mu<planets::Earth>()
+    );
+
+    // ISS altitude is ~350 km in this 2008 element set
+    ASSERT_GT(mean.get_semimajor(), 6650.0 * km);
+    ASSERT_LT(mean.get_semimajor(), 6850.0 * km);
+}
+
+TEST_F(TwoLineElementsTest, MeanAnomalyIsCopied)
+{
+    const TwoLineElements copy(issTle);
+    ASSERT_EQ(copy.get_mean_anomaly(), issTle.get_mean_anomaly());
+    ASSERT_EQ(copy, issTle);
 }
