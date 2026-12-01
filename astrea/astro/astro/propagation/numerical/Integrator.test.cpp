@@ -18,9 +18,9 @@
 
 #include <astro/platforms/Vehicle.hpp>
 #include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>
-#include <astro/propagation/equations_of_motion/StateTransitionMatrix.hpp>
 #include <astro/propagation/numerical/Integrator.hpp>
 #include <astro/state/StateHistory.hpp>
+#include <astro/state/orbital_elements/stms/StateTransitionMatrix.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <astro/time/Date.hpp>
 #include <astro/time/Interval.hpp>

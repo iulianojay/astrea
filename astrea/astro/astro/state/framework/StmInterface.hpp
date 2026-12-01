@@ -30,55 +30,48 @@
 namespace astrea {
 namespace astro {
 
-// Doing these inline should be possible but causes an ICE so we get the ugly version instead
-template <typename... Tuples>
-using tuple_cat_type_t = decltype(std::tuple_cat(std::declval<Tuples>()...));
+namespace {
 
 template <typename PartialType, typename StateTuple, typename Seq>
-struct StmColMajorTuple;
+struct ColMajorTuplePack;
 
 template <typename PartialType, typename StateTuple, std::size_t... I>
-struct StmColMajorTuple<PartialType, StateTuple, std::index_sequence<I...>> {
+struct ColMajorTuplePack<PartialType, StateTuple, std::index_sequence<I...>> {
     using type = tuple_cat_type_t<typename PartialType::template partial_in_tuple<std::tuple_element_t<I, StateTuple>>...>;
 };
+
+} // namespace
 
 template <typename StateArrayType>
 inline consteval auto get_stm_partial_matrix()
 {
     /**
-     * f(s) = [f0(s), f1(s), ..., fn(s)] where fi is the ith component of the equations of motion (i.e. the partial of some state representation)
+     * s = [s0, s1, ..., sn] where si is the ith component of the state vector
      *
-     * df/ds = |df0/ds0, df0/ds1, ..., df0/dsn| where dfi/ds is the partial derivative of the ith component with respect to the state vector
-     *         |df1/ds0, df1/ds1, ..., df1/dsn| so each column follows the pattern (dsi/dt)/dsj
-     *         | ...                          |
-     *         |dfn/ds0, dfn/ds1, ..., dfn/dsn|
+     * ds/ds0 = |ds0/ds00, ds0/ds01, ..., ds0/ds0n| where dsi/ds0j is the partial derivative of the ith component with
+     *          |ds1/ds00, ds1/ds01, ..., ds1/ds0n| respect to the state vector so each column follows the pattern
+     *          | ...                             | (dsi/dt)/ds0j
+     *          |dsn/ds00, dsn/ds01, ..., dsn/ds0n|
      */
     using StateTuple = typename StateArrayType::TupleType;
-
-    // The partial of the state partial array with respect to each element of the state array, which is an ElementMatrix
-    //
-    // ElementMatrix<n, 1, ds0/dt, ds1/dt, ..., dsn/dt> = ElementMatrix<n, 1, f0, f1, ..., fn>
-    //
-    // where fi is the partial of the state array with respect to the ith element of the state array
-    using StateArrayPartialType = typename StateArrayType::template partial_in<Time>; // Partial in time is assumed
 
     // Get the partials of the state array with respect to each element of the state array as a tuple, then concatenate
     // all the tuples
     //
     // std::tuple<
-    //   std::tuple<df0/ds0, df1/ds0, ..., dfn/ds0>
-    //   std::tuple<df0/ds1, df1/ds1, ..., dfn/ds1>
-    //   std::tuple<df0/ds2, df1/ds2, ..., dfn/ds2>
+    //   std::tuple<ds0/ds00, ds1/ds00, ..., dsn/ds00>
+    //   std::tuple<ds0/ds01, ds1/ds01, ..., dsn/ds01>
+    //   std::tuple<ds0/ds02, ds1/ds02, ..., dsn/ds02>
     //   ...
-    // > -> std::tuple<df0/ds0, df1/ds0, ..., dfn/ds0, df0/ds1, df1/ds1, ..., dfn/ds1, ...>
+    // > -> std::tuple<ds0/ds00, ds1/ds00, ..., dsn/ds00, ds0/ds01, ds1/ds01, ..., dsn/ds01, ...>
     //
     using ColMajorTupleType =
-        typename StmColMajorTuple<StateArrayPartialType, StateTuple, std::make_index_sequence<std::tuple_size_v<StateTuple>>>::type;
+        typename ColMajorTuplePack<StateArrayType, StateTuple, std::make_index_sequence<std::tuple_size_v<StateTuple>>>::type;
 
     // Take the flat tuple and convert it into an ElementMatrix of the correct size
     //
-    // std::tuple<df0/ds0, df1/ds0, ..., dfn/ds0, df0/ds1, df1/ds1, ..., dfn/ds1, ...> ->
-    // ElementMatrix<size, size, df0/ds0, df1/ds0, ..., dfn/ds0, df0/ds1, df1/ds1, ..., dfn/ds1, ...>
+    // std::tuple<ds0/ds00, ds1/ds00, ..., dsn/ds00, ds0/ds01, ds1/ds01, ..., dsn/ds01, ...> ->
+    // ElementMatrix<size, size, ds0/ds00, ds1/ds00, ..., dsn/ds00, ds0/ds01, ds1/ds01, ..., dsn/ds01, ...>
     //
     const auto colMajorElementMatrix = [&]<std::size_t... idx>(std::index_sequence<idx...>) {
         return ElementMatrix<StateArrayType::size, StateArrayType::size, remove_cv_ref<std::tuple_element_t<idx, ColMajorTupleType>>...>{

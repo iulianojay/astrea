@@ -55,7 +55,7 @@ set(ASTRO_SOURCES
     ${ASTRO_BASE}/propagation/equations_of_motion/J2MeanVop.cpp
     ${ASTRO_BASE}/propagation/equations_of_motion/TwoBody.cpp
 
-    ${ASTRO_BASE}/propagation/equations_of_motion/StateTransitionMatrix.cpp
+    ${ASTRO_BASE}/state/orbital_elements/stms/StateTransitionMatrix.cpp
 
     ${ASTRO_BASE}/state/State.cpp
     ${ASTRO_BASE}/state/StateHistory.cpp
@@ -162,7 +162,7 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/propagation/equations_of_motion/EquinoctialVop.hpp
     ${ASTRO_BASE}/propagation/equations_of_motion/TwoBody.hpp
 
-    ${ASTRO_BASE}/propagation/equations_of_motion/StateTransitionMatrix.hpp
+    ${ASTRO_BASE}/state/orbital_elements/stms/StateTransitionMatrix.hpp
 
     ${ASTRO_BASE}/state/State.hpp
     ${ASTRO_BASE}/state/StateHistory.hpp

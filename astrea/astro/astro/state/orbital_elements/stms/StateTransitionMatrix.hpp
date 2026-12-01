@@ -25,11 +25,38 @@
 #include <units/units.hpp>
 
 #include <astro/astro.fwd.hpp>
+#include <astro/frames.hpp>
+#include <astro/state/framework/ElementMatrix.hpp>
+#include <astro/state/framework/StmInterface.hpp>
+#include <astro/state/orbital_elements/stms/CartesianStm.hpp>
+#include <astro/state/orbital_elements/stms/EquinoctialStm.hpp>
+#include <astro/state/orbital_elements/stms/KeplerianStm.hpp>
+#include <astro/types/type_traits.hpp>
 
 namespace astrea {
 namespace astro {
 
+template <template <auto> class... FrameIndexedTypes>
+using StmVariant = typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
+    typename detail::apply_nttp_template<Cartesian, detail::AllRegisteredFrames>::type,
+    typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
+
+template <typename T>
+concept IsStm = requires(T) {
+    std::is_same<T, remove_cv_ref<T>>::value;
+    std::is_default_constructible<T>::value;
+    std::is_copy_constructible<T>::value;
+    std::is_move_constructible<T>::value;
+    std::is_destructible<T>::value;
+    requires !std::is_same<T, StateTransitionMatrix>::value;
+    requires IsFrameAware<T>;
+    typename T::StmTag;
+};
+
 class StateTransitionMatrix {
+
+    using VariantType = StmVariant<CartesianStm, KeplerianStm, EquinoctialStm>;
+
   public:
     /**
      * @brief Default constructor for StateTransitionMatrix.
@@ -52,31 +79,8 @@ class StateTransitionMatrix {
      */
     StateTransitionMatrix(const EquationsOfMotion& eom, const State& state, const Vehicle& vehicle);
 
-    /**
-     * @brief Set the STM element at (ii, jj) to the provided value.
-     *
-     * @tparam ii Row index
-     * @tparam jj Column index
-     * @param value Value to set
-     *
-     * @note The value's unit will be forced to a unitless representation inside the STM. It is on the user to ensure
-     *  that the correct units are used for the STM elements. I'm sorry.
-     */
-    template <std::size_t ii, std::size_t jj, mp_units::Quantity Value_T>
-    void set(const Value_T& value)
-    {
-        _stm[ii][jj] = value.numerical_value_in(value.unit);
-    }
-
-    /**
-     * @brief Convert the STM to a vector of unitless quantities.
-     *
-     * @return std::vector<Unitless> Vector representation of the STM.
-     */
-    std::vector<double> force_to_double_vector() const;
-
   private:
-    std::array<std::array<double, 6>, 6> _stm;
+    VariantType _stm; //!< The underlying variant representing the STM.
 };
 
 } // namespace astro

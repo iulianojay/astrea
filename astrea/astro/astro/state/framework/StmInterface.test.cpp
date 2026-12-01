@@ -79,42 +79,42 @@ class StmInterfaceTest : public testing::Test {
     static const EarthCartesianStm get_cartesian_stm(const double& start = 0.0)
     {
         return EarthCartesianStm(
-            (start + 1.0) / s,
-            (start + 2.0) / s,
-            (start + 3.0) / s,
-            (start + 4.0) * one,
-            (start + 5.0) * one,
-            (start + 6.0) * one,
-            (start + 7.0) / s,
-            (start + 8.0) / s,
-            (start + 9.0) / s,
-            (start + 10.0) * one,
-            (start + 11.0) * one,
-            (start + 12.0) * one,
-            (start + 13.0) / s,
-            (start + 14.0) / s,
-            (start + 15.0) / s,
-            (start + 16.0) * one,
-            (start + 17.0) * one,
-            (start + 18.0) * one,
-            (start + 19.0) / (s * s),
-            (start + 20.0) / (s * s),
-            (start + 21.0) / (s * s),
-            (start + 22.0) / s,
-            (start + 23.0) / s,
-            (start + 24.0) / s,
-            (start + 25.0) / (s * s),
-            (start + 26.0) / (s * s),
-            (start + 27.0) / (s * s),
-            (start + 28.0) / s,
-            (start + 29.0) / s,
-            (start + 30.0) / s,
-            (start + 31.0) / (s * s),
-            (start + 32.0) / (s * s),
-            (start + 33.0) / (s * s),
-            (start + 34.0) / s,
-            (start + 35.0) / s,
-            (start + 36.0) / s
+            (start + 1.0) * one,
+            (start + 2.0) * one,
+            (start + 3.0) * one,
+            (start + 4.0) * s,
+            (start + 5.0) * s,
+            (start + 6.0) * s,
+            (start + 7.0) * one,
+            (start + 8.0) * one,
+            (start + 9.0) * one,
+            (start + 10.0) * s,
+            (start + 11.0) * s,
+            (start + 12.0) * s,
+            (start + 13.0) * one,
+            (start + 14.0) * one,
+            (start + 15.0) * one,
+            (start + 16.0) / s,
+            (start + 17.0) / s,
+            (start + 18.0) / s,
+            (start + 19.0) / s,
+            (start + 20.0) / s,
+            (start + 21.0) / s,
+            (start + 22.0) * one,
+            (start + 23.0) * one,
+            (start + 24.0) * one,
+            (start + 25.0) / s,
+            (start + 26.0) / s,
+            (start + 27.0) / s,
+            (start + 28.0) / one,
+            (start + 29.0) / one,
+            (start + 30.0) / one,
+            (start + 31.0) / s,
+            (start + 32.0) / s,
+            (start + 33.0) / s,
+            (start + 34.0) / one,
+            (start + 35.0) / one,
+            (start + 36.0) / one
         );
     }
 };
@@ -133,14 +133,15 @@ TEST_F(StmInterfaceTest, DefaultConstructor) { ASSERT_NO_THROW(EarthCartesianStm
 
 TEST_F(StmInterfaceTest, ElementConstructor)
 {
-    EarthCartesianStm stm{
-        1.0 / s,        2.0 / s,        3.0 / s,        4.0 * one,  5.0 * one,  6.0 * one,
-        7.0 / s,        8.0 / s,        9.0 / s,        10.0 * one, 11.0 * one, 12.0 * one,
-        13.0 / s,       14.0 / s,       15.0 / s,       16.0 * one, 17.0 * one, 18.0 * one,
-        19.0 / (s * s), 20.0 / (s * s), 21.0 / (s * s), 22.0 / s,   23.0 / s,   24.0 / s,
-        25.0 / (s * s), 26.0 / (s * s), 27.0 / (s * s), 28.0 / s,   29.0 / s,   30.0 / s,
-        31.0 / (s * s), 32.0 / (s * s), 33.0 / (s * s), 34.0 / s,   35.0 / s,   36.0 / s,
-    };
+    EarthCartesianStm stm{ (start + 1.0) * one,  (start + 2.0) * one,  (start + 3.0) * one,  (start + 4.0) * s,
+                           (start + 5.0) * s,    (start + 6.0) * s,    (start + 7.0) * one,  (start + 8.0) * one,
+                           (start + 9.0) * one,  (start + 10.0) * s,   (start + 11.0) * s,   (start + 12.0) * s,
+                           (start + 13.0) * one, (start + 14.0) * one, (start + 15.0) * one, (start + 16.0) / s,
+                           (start + 17.0) / s,   (start + 18.0) / s,   (start + 19.0) / s,   (start + 20.0) / s,
+                           (start + 21.0) / s,   (start + 22.0) * one, (start + 23.0) * one, (start + 24.0) * one,
+                           (start + 25.0) / s,   (start + 26.0) / s,   (start + 27.0) / s,   (start + 28.0) / one,
+                           (start + 29.0) / one, (start + 30.0) / one, (start + 31.0) / s,   (start + 32.0) / s,
+                           (start + 33.0) / s,   (start + 34.0) / one, (start + 35.0) / one, (start + 36.0) / one };
     SUCCEED();
 }
 
@@ -156,12 +157,12 @@ TEST_F(StmInterfaceTest, CopyConstructor)
     const auto c04 = copy.get<0, 4>();
     const auto c05 = copy.get<0, 5>();
 
-    ASSERT_EQ(c00, Frequency{ 1.0 / s });
-    ASSERT_EQ(c01, Frequency{ 2.0 / s });
-    ASSERT_EQ(c02, Frequency{ 3.0 / s });
-    ASSERT_EQ(c03, Unitless{ 4.0 * one });
-    ASSERT_EQ(c04, Unitless{ 5.0 * one });
-    ASSERT_EQ(c05, Unitless{ 6.0 * one });
+    ASSERT_EQ(c00, Unitless{ 1.0 * one });
+    ASSERT_EQ(c01, Unitless{ 2.0 * one });
+    ASSERT_EQ(c02, Unitless{ 3.0 * one });
+    ASSERT_EQ(c03, Time{ 4.0 * s });
+    ASSERT_EQ(c04, Time{ 5.0 * s });
+    ASSERT_EQ(c05, Time{ 6.0 * s });
 }
 
 TEST_F(StmInterfaceTest, MoveConstructor)
@@ -178,12 +179,12 @@ TEST_F(StmInterfaceTest, MoveConstructor)
     const auto c04 = moved.get<0, 4>();
     const auto c05 = moved.get<0, 5>();
 
-    ASSERT_EQ(c00, Frequency{ 1.0 / s });
-    ASSERT_EQ(c01, Frequency{ 2.0 / s });
-    ASSERT_EQ(c02, Frequency{ 3.0 / s });
-    ASSERT_EQ(c03, Unitless{ 4.0 * one });
-    ASSERT_EQ(c04, Unitless{ 5.0 * one });
-    ASSERT_EQ(c05, Unitless{ 6.0 * one });
+    ASSERT_EQ(c00, Unitless{ 1.0 * one });
+    ASSERT_EQ(c01, Unitless{ 2.0 * one });
+    ASSERT_EQ(c02, Unitless{ 3.0 * one });
+    ASSERT_EQ(c03, Time{ 4.0 * s });
+    ASSERT_EQ(c04, Time{ 5.0 * s });
+    ASSERT_EQ(c05, Time{ 6.0 * s });
 }
 
 // ---------------------------------------------------------------------------
