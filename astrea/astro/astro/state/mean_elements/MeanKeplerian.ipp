@@ -28,7 +28,7 @@ template <IsFrame auto _frame_, MeanElementTheory _theory_>
 MeanKeplerian<_frame_, _theory_>::MeanKeplerian(const Keplerian<_frame_>& osculating, const GravParam& mu)
     requires(has_osculating_conversion(_theory_))
 {
-    const Keplerian<_frame_> mean = detail::brouwer_map(osculating, -1.0);
+    const Keplerian<_frame_> mean = detail::brouwer_map(osculating, detail::MeanOsculatingDirection::OSCULATING_TO_MEAN);
 
     get_semimajor()           = mean.get_semimajor();
     get_eccentricity()        = mean.get_eccentricity();
@@ -49,7 +49,7 @@ Keplerian<_frame_>::Keplerian(const MeanKeplerian<_frame_, theory>& mean, const 
                             mean.get_right_ascension(),
                             mean.get_argument_of_perigee(),
                             convert_mean_anomaly_to_true_anomaly(mean.get_mean_anomaly(), mean.get_eccentricity()) },
-        1.0))
+        detail::MeanOsculatingDirection::MEAN_TO_OSCULATING))
 {
 }
 

@@ -38,22 +38,28 @@ namespace astro {
 namespace detail {
 
 /**
+ * @brief The direction of a mean <-> osculating element map.
+ */
+enum class MeanOsculatingDirection { MEAN_TO_OSCULATING, OSCULATING_TO_MEAN };
+
+/**
  * @brief First-order J2 short-period map of Brouwer's theory between mean and osculating Keplerian elements.
  *
  * Formulated as in Schaub & Junkins, "Analytical Mechanics of Space Systems", Appendix F. The same expressions map
- * mean -> osculating (sign = +1) and, with J2 negated, give the first-order inverse osculating -> mean (sign = -1), so
- * the round trip closes to O(J2^2). Both sets are expressed with a true anomaly. J2 and the equatorial radius are taken
- * from the origin of the frame.
+ * mean -> osculating and, with J2 negated, give the first-order inverse osculating -> mean, so the round trip closes to
+ * O(J2^2). Both sets are expressed with a true anomaly.
  *
- * @tparam frame The frame of the elements. Must be centered on a celestial body whose equator is the reference plane.
+ * @tparam frame The frame of the elements. Must be centered on a body whose equator is the reference plane.
  * @param in The elements to map.
- * @param sign +1 for mean -> osculating, -1 for osculating -> mean.
+ * @param direction Whether to map mean -> osculating or osculating -> mean.
+ * @param j2 The J2 coefficient of the central body.
+ * @param radius The equatorial radius of the central body.
  * @return The mapped elements.
  * @throws std::invalid_argument If the elements are not elliptic.
  * @throws std::domain_error If the inclination is critical (cos^2(i) = 1/5), or the result is not elliptic.
  */
 template <IsFrame auto frame>
-Keplerian<frame> brouwer_map(const Keplerian<frame>& in, const double sign)
+Keplerian<frame> brouwer_map(const Keplerian<frame>& in, const MeanOsculatingDirection direction, const Unitless& j2, const Distance& radius)
 {
     using namespace mp_units;
     using namespace mp_units::si;
@@ -62,12 +68,12 @@ Keplerian<frame> brouwer_map(const Keplerian<frame>& in, const double sign)
 
     static constexpr Angle PI = std::numbers::pi * rad;
 
+    const Unitless sign = (direction == MeanOsculatingDirection::MEAN_TO_OSCULATING) ? 1.0 * one : -1.0 * one;
+
     if (!(in.get_semimajor() > 0.0 * m) || !(in.get_eccentricity() >= 0.0 * one) || !(in.get_eccentricity() < 1.0 * one)) {
         throw std::invalid_argument("Mean element theories require elliptic elements (a > 0, 0 <= e < 1).");
     }
 
-    const Unitless j2     = get_j2<frame.origin>();
-    const Distance radius = get_equatorial_radius<frame.origin>();
     if (j2 == 0.0 * one) { return in; }
 
     // Reflecting across the x-z plane preserves J2 dynamics. Work with prograde orbits to resolve sin(i/2) near i = π.
@@ -192,6 +198,20 @@ Keplerian<frame> brouwer_map(const Keplerian<frame>& in, const double sign)
                              wrap_angle(retrograde ? -raanOut : raanOut),
                              wrap_angle(wOut),
                              wrap_angle(convert_mean_anomaly_to_true_anomaly(MOut, eccOut)) };
+}
+
+/**
+ * @brief Brouwer's first-order J2 map, taking J2 and the equatorial radius from the origin of the frame.
+ *
+ * @tparam frame The frame of the elements. Must be centered on a celestial body whose equator is the reference plane.
+ * @param in The elements to map.
+ * @param direction Whether to map mean -> osculating or osculating -> mean.
+ * @return The mapped elements.
+ */
+template <IsFrame auto frame>
+Keplerian<frame> brouwer_map(const Keplerian<frame>& in, const MeanOsculatingDirection direction)
+{
+    return brouwer_map(in, direction, get_j2<frame.origin>(), get_equatorial_radius<frame.origin>());
 }
 
 /**

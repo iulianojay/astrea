@@ -423,6 +423,54 @@ TEST_F(ConversionTest, AnomalyConversionsRejectInvalidEccentricities)
     ASSERT_THROW(convert_eccentric_anomaly_to_mean_anomaly(1.0 * rad, 1.2 * one), std::domain_error);
 }
 
+TEST_F(ConversionTest, KeplerRootsMatchHighPrecisionReferences)
+{
+    // Roots of Kepler's equation, E - e sin(E) = M, from the Basilisk unit test test_M2E_convergence
+    // (src/tests/test_orbitalMotion.py, https://github.com/AVSLab/basilisk, ISC licence). Basilisk computes them by
+    // 90-digit Decimal bisection of the exact binary64 inputs, so they are the correctly rounded roots. They include
+    // eccentricities close to one, where plain Newton iteration from E = M diverges.
+    struct Root {
+        double meanAnomaly;
+        double eccentricity;
+        double eccentricAnomaly;
+    };
+    for (const Root& root : { Root{ 0.3, 0.999, 1.247126572242462 },
+                              Root{ 0.1, 0.9999, 0.8535302901646385 },
+                              Root{ 0.10008, 0.99, 0.8319005379955369 } }) {
+        for (const double sign : { -1.0, 1.0 }) {
+            const Angle computed = convert_mean_anomaly_to_eccentric_anomaly(sign * root.meanAnomaly * rad, root.eccentricity * one);
+            const Angle expected = sign * root.eccentricAnomaly * rad;
+            ASSERT_LT(abs(computed - expected), 1.0e-13 * abs(expected)) << "M = " << sign * root.meanAnomaly << ", e = " << root.eccentricity;
+        }
+    }
+}
+
+TEST_F(ConversionTest, TrueAnomalyToMeanAnomalyMatchesPublishedMeanLongitude)
+{
+    // The Basilisk unit test for clElem2eqElem (src/tests/test_orbitalMotion.py) converts the classical elements
+    // a = 1000 km, e = 0.2, i = 0.2 rad, Omega = 0.15 rad, omega = 0.5 rad, f = 0.2 rad to equinoctial elements, and
+    // publishes the mean longitude l = Omega + omega + M = 0.78093005232114087732 rad. That fixes M for f = 0.2 rad.
+    const Angle publishedMeanLongitude = 0.78093005232114087732 * rad;
+    const Angle publishedMeanAnomaly   = publishedMeanLongitude - (0.15 + 0.5) * rad;
+
+    ASSERT_LT(abs(convert_true_anomaly_to_mean_anomaly(0.2 * rad, 0.2 * one) - publishedMeanAnomaly), 1.0e-14 * rad);
+    ASSERT_LT(abs(convert_mean_anomaly_to_true_anomaly(publishedMeanAnomaly, 0.2 * one) - 0.2 * rad), 1.0e-14 * rad);
+}
+
+TEST_F(ConversionTest, HyperbolicAnomalyMatchesHighPrecisionReferences)
+{
+    // The mean hyperbolic anomaly N and the hyperbolic anomaly H, with N = e sinh(H) - H, are tabulated in the Basilisk
+    // unit test test_N2H_convergence (src/tests/test_orbitalMotion.py; 90-digit Decimal references): for e = 1.5,
+    // N = 250 gives H = 5.832212476255278 and N = 1000 gives H = 7.202614705676229. The true anomaly follows from
+    // tan(nu / 2) = sqrt((e + 1) / (e - 1)) tanh(H / 2) (Wikipedia, "Hyperbolic trajectory", relating the true anomaly
+    // and the hyperbolic anomaly, citing M. Peet, "Spacecraft Dynamics and Control", ASU MAE 462, Lecture 5), evaluated
+    // here from those references with independent double precision arithmetic.
+    const Unitless ecc = 1.5 * one;
+    ASSERT_LT(abs(convert_mean_anomaly_to_true_anomaly(250.0 * rad, ecc) - 2.2961452853080924 * rad), 1.0e-12 * rad);
+    ASSERT_LT(abs(convert_mean_anomaly_to_true_anomaly(1000.0 * rad, ecc) - 2.2994133936211174 * rad), 1.0e-12 * rad);
+    ASSERT_LT(abs(convert_mean_anomaly_to_true_anomaly(-250.0 * rad, ecc) + 2.2961452853080924 * rad), 1.0e-12 * rad);
+}
+
 TEST_F(ConversionTest, SanitizeAngle)
 {
     // Test angle within [0, 2pi]

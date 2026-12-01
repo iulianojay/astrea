@@ -182,3 +182,26 @@ TEST_F(MeanEquinoctialTest, SecularRatesMatchMeanKeplerianRates)
     ASSERT_LT(abs(viaEquinoctial.get_k() - viaKeplerian.get_k()), 1.0e-9 * one);
     ASSERT_LT(abs(viaEquinoctial.get_mean_longitude() - viaKeplerian.get_mean_longitude()), 1.0e-9 * rad);
 }
+
+TEST_F(MeanEquinoctialTest, MatchesPublishedEquinoctialReference)
+{
+    // Reference from the Basilisk unit test for clElem2eqElem (src/tests/test_orbitalMotion.py,
+    // https://github.com/AVSLab/basilisk, ISC licence), which converts the classical elements a = 1000 km, e = 0.2,
+    // i = 0.2 rad, Omega = 0.15 rad, omega = 0.5 rad, f = 0.2 rad to equinoctial elements (a, P1, P2, Q1, Q2, l) with
+    // P1 = e sin(Omega + omega), P2 = e cos(Omega + omega), Q1 = tan(i/2) sin(Omega), Q2 = tan(i/2) cos(Omega), and
+    // publishes P1 = 0.12103728114720790909, P2 = 0.15921675970981119530, Q1 = 0.01499382601880069714,
+    // Q2 = 0.09920802187229026126 and the mean longitude l = 0.78093005232114087732 rad. The mean anomaly for f = 0.2 rad
+    // follows as l - Omega - omega.
+    // The set here is astrea's, so f = P2, g = P1, h = Q2, k = Q1, and the semilatus rectum is a (1 - e^2) = 960 km.
+    const BrouwerMeanKepl keplerian{ 1000.0 * km, 0.2 * one, 0.2 * rad, 0.15 * rad, 0.5 * rad, 0.13093005232114087732 * rad };
+    const BrouwerMeanEqui elements(keplerian, mu);
+
+    constexpr Unitless TOL = 1.0e-14 * one;
+    ASSERT_LT(abs(elements.get_semilatus() - 960.0 * km), 1.0e-11 * km);
+    ASSERT_LT(abs(elements.get_f() - 0.15921675970981119530 * one), TOL);
+    ASSERT_LT(abs(elements.get_g() - 0.12103728114720790909 * one), TOL);
+    ASSERT_LT(abs(elements.get_h() - 0.09920802187229026126 * one), TOL);
+    ASSERT_LT(abs(elements.get_k() - 0.01499382601880069714 * one), TOL);
+    ASSERT_LT(abs(elements.get_mean_longitude() - 0.78093005232114087732 * rad), TOL * rad);
+}
+

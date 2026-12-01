@@ -127,3 +127,33 @@ TEST_F(MeanDelaunayTest, Arithmetic)
     ASSERT_LT(abs(sum.get_L() - (a.get_L() + b.get_L())), 1.0e-9 * km * km / si::second);
     ASSERT_LT(abs((sum - b).get_G() - a.get_G()), 1.0e-6 * km * km / si::second);
 }
+
+TEST_F(MeanDelaunayTest, MatchesDefinition)
+{
+    // The Delaunay action variables L = sqrt(mu a), G = L sqrt(1 - e^2) and H = G cos(i), with the angles l = M, g = omega
+    // and h = Omega (Wikipedia, "Orbital elements", Delaunay variables; the formulation in which Brouwer, "Solution of
+    // the Problem of Artificial Satellite Theory without Drag", Astronomical Journal 64, 1959, derives the zonal
+    // harmonic theory). I found no published numerical example, so the expected values were evaluated from the
+    // definitions with a separate (Python double precision) implementation, for a = 7000 km, e = 0.01, i = 45 degrees and
+    // mu = 398600.44189 km^3/s^2.
+    const BrouwerDelaunay elements(mean, mu);
+
+    constexpr Unitless TOL                  = 1.0e-13 * one;
+    const SpecificAngularMomentum unit      = 1.0 * km * km / si::second;
+    ASSERT_LT(abs(elements.get_L() - 52822.37303671618 * unit), TOL * elements.get_L());
+    ASSERT_LT(abs(elements.get_G() - 52819.731852033074 * unit), TOL * elements.get_G());
+    ASSERT_LT(abs(elements.get_H() - 37349.19057302767 * unit), TOL * elements.get_H());
+}
+
+TEST_F(MeanDelaunayTest, ConjugateOfMeanAnomalyIsTheKeplerianMeanMotion)
+{
+    // The Delaunay variables are action-angle variables of the Kepler problem, whose Hamiltonian is H = -mu^2 / (2 L^2).
+    // Hamilton's equations then give the rate of the conjugate angle l = M as dH/dL = mu^2 / L^3, which must be the
+    // mean motion sqrt(mu / a^3).
+    const BrouwerDelaunay elements(mean, mu);
+    const AngularVelocity fromAction = pow<2>(mu) / pow<3>(elements.get_L()) * (1.0 * rad);
+    const AngularVelocity meanMotion = sqrt(mu / pow<3>(mean.get_semimajor())) * (1.0 * rad);
+
+    ASSERT_LT(abs(fromAction - meanMotion), 1.0e-12 * meanMotion);
+}
+

@@ -20,6 +20,7 @@
 #include <units/units.hpp>
 
 #include <astro/state/mean_elements/MeanKeplerian.hpp>
+#include <astro/state/orbital_elements/Cartesian.hpp>
 #include <astro/state/orbital_data_formats/TwoLineElements.hpp>
 #include <astro/systems/system_utilities.hpp>
 
@@ -247,3 +248,60 @@ TEST_F(TwoLineElementsTest, MeanAnomalyIsCopied)
     ASSERT_EQ(copy.get_mean_anomaly(), issTle.get_mean_anomaly());
     ASSERT_EQ(copy, issTle);
 }
+
+namespace {
+
+struct Sgp4StateReference {
+    const char* name;
+    std::array<std::string, 2> tle;
+    Cartesian<frames::earth::teme> state; //!< The SGP4 position and velocity at the epoch of the TLE, in TEME
+};
+
+// Epoch states in the TEME frame from the reference SGP4 implementation.
+//   - 00005 is the "TEME example" case of the verification set of D. Vallado, P. Crawford, R. Hujsak, T.S. Kelso,
+//     "Revisiting Spacetrack Report #3", AIAA 2006-6753; its t = 0 state is the first line of that set's published
+//     output (tcppver.out, distributed with the SGP4-VER.TLE verification TLEs).
+//   - The ISS and 06251 ("DELTA 1 DEB" of the same verification set) states are from the python-sgp4 package, version
+//     2.27 (https://github.com/brandon-rhodes/python-sgp4), which is Vallado's reference SGP4 implementation, evaluated
+//     at the epoch of each TLE.
+const Sgp4StateReference SGP4_STATE_REFERENCES[] = {
+    { "00005",
+      { "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753",
+        "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667" },
+      { 7022.46529266 * km, -1400.08296755 * km, 0.03995155 * km, 1.893841015 * km / s, 6.405893759 * km / s, 4.534807250 * km / s } },
+    { "ISS",
+      { "1 25544U 98067A   08264.51782528 -.00002182  00000-0 -11606-4 0  2927",
+        "2 25544  51.6416 247.4627 0006703 130.5360 325.0288 15.72125391563537" },
+      { 4083.902463520656 * km, -993.6319996058096 * km, 5243.603665370765 * km, 2.512837295156162 * km / s, 7.259888524980963 * km / s, -0.5837785365057586 * km / s } },
+    { "06251",
+      { "1 06251U 62025E   06176.82412014  .00008885  00000-0  12808-3 0  3985",
+        "2 06251  58.0579  54.0425 0030035 139.1568 221.1854 15.56387291  6774" },
+      { 3988.3102269938663 * km, 5498.966572352187 * km, 0.9005587865923731 * km, -3.290032737938881 * km / s, 2.3576528196347417 * km / s, 6.496623474956849 * km / s } },
+};
+
+} // namespace
+
+TEST(TwoLineElementsSgp4Comparison, MeanElementsReproduceReferenceStateToTheAccuracyOfAFirstOrderTheory)
+{
+    // SGP4's mean elements are Brouwer-type, so the first-order J2 Brouwer map takes them to osculating elements at the
+    // epoch. SGP4 uses a simplified short-period model including J3 and J4, so the two don't agree exactly: the
+    // comparison is only meant to catch gross errors (the frame, the anomaly, the mean motion, units), which are
+    // hundreds to thousands of kilometers, and holds to a few km per Earth radius. It doesn't validate the map itself,
+    // which is checked against its own reference in the MeanKeplerian tests.
+    const GravParam mu = get_mu<planets::Earth>();
+
+    for (const Sgp4StateReference& reference : SGP4_STATE_REFERENCES) {
+        const TwoLineElements tle(reference.tle);
+        const auto sgp4Mean = MeanKeplerian<frames::earth::teme, MeanElementTheory::SGP4>(tle.get_mean_elements(), mu);
+
+        const MeanKeplerian<frames::earth::teme, MeanElementTheory::BROUWER> brouwerMean{
+            sgp4Mean.get_semimajor(),        sgp4Mean.get_eccentricity(),        sgp4Mean.get_inclination(),
+            sgp4Mean.get_right_ascension(),  sgp4Mean.get_argument_of_perigee(), sgp4Mean.get_mean_anomaly()
+        };
+        const Cartesian<frames::earth::teme> state(Keplerian<frames::earth::teme>(brouwerMean, mu), mu);
+
+        ASSERT_LT((state.get_position() - reference.state.get_position()).norm(), 15.0 * km) << reference.name;
+        ASSERT_LT((state.get_velocity() - reference.state.get_velocity()).norm(), 0.01 * km / s) << reference.name;
+    }
+}
+

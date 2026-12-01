@@ -121,3 +121,34 @@ TEST_F(MeanDsstEquinoctialTest, Arithmetic)
     ASSERT_LT(abs(sum.get_semimajor() - (a.get_semimajor() + 1.0 * km)), 1.0e-9 * km);
     ASSERT_LT(abs((sum - b).get_h() - a.get_h()), 1.0e-14 * one);
 }
+
+TEST_F(MeanDsstEquinoctialTest, MatchesPublishedEquinoctialReference)
+{
+    // Reference from the Basilisk unit test for clElem2eqElem (src/tests/test_orbitalMotion.py,
+    // https://github.com/AVSLab/basilisk, ISC licence), which converts the classical elements a = 1000 km, e = 0.2,
+    // i = 0.2 rad, Omega = 0.15 rad, omega = 0.5 rad, f = 0.2 rad to equinoctial elements (a, P1, P2, Q1, Q2, l) with
+    // P1 = e sin(Omega + omega), P2 = e cos(Omega + omega), Q1 = tan(i/2) sin(Omega), Q2 = tan(i/2) cos(Omega), and
+    // publishes P1 = 0.12103728114720790909, P2 = 0.15921675970981119530, Q1 = 0.01499382601880069714,
+    // Q2 = 0.09920802187229026126 and the mean longitude l = 0.78093005232114087732 rad. The mean anomaly for f = 0.2 rad
+    // follows as l - Omega - omega.
+    // The convention of Basilisk's equinoctial set is that of the Draper Semianalytical Satellite Theory: h = P1, k = P2,
+    // p = Q1, q = Q2 and the mean longitude lambda = l (Broucke and Cefola, "On the Equinoctial Orbit Elements",
+    // Celestial Mechanics 5, 1972).
+    const BrouwerMean keplerian{ 1000.0 * km, 0.2 * one, 0.2 * rad, 0.15 * rad, 0.5 * rad, 0.13093005232114087732 * rad };
+    const DsstBrouwer elements(keplerian, mu);
+
+    constexpr Unitless TOL = 1.0e-14 * one;
+    ASSERT_EQ(elements.get_semimajor(), 1000.0 * km);
+    ASSERT_LT(abs(elements.get_h() - 0.12103728114720790909 * one), TOL);
+    ASSERT_LT(abs(elements.get_k() - 0.15921675970981119530 * one), TOL);
+    ASSERT_LT(abs(elements.get_p() - 0.01499382601880069714 * one), TOL);
+    ASSERT_LT(abs(elements.get_q() - 0.09920802187229026126 * one), TOL);
+    ASSERT_LT(abs(elements.get_mean_longitude() - 0.78093005232114087732 * rad), TOL * rad);
+
+    // And back
+    const BrouwerMean back(elements, mu);
+    ASSERT_LT(abs(back.get_eccentricity() - 0.2 * one), TOL);
+    ASSERT_LT(abs(back.get_inclination() - 0.2 * rad), TOL * rad);
+    ASSERT_LT(abs(back.get_mean_anomaly() - 0.13093005232114087732 * rad), TOL * rad);
+}
+

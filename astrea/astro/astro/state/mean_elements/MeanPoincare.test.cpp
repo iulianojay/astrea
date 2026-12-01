@@ -114,3 +114,26 @@ TEST_F(MeanPoincareTest, RegularForCircularEquatorialOrbit)
     ASSERT_EQ(elements.get_p(), PoincareMomentum::zero());
     ASSERT_LT(abs(elements.get_mean_longitude() - 30.0 * deg), 1.0e-12 * rad);
 }
+
+TEST_F(MeanPoincareTest, MatchesDefinition)
+{
+    // The Poincare variables Lambda = sqrt(mu a), lambda = Omega + omega + M,
+    //   xi  =  sqrt(2 (L - G)) cos(omega + Omega),   eta = -sqrt(2 (L - G)) sin(omega + Omega),
+    //   p   =  sqrt(2 (G - H)) cos(Omega),           q   = -sqrt(2 (G - H)) sin(Omega),
+    // with L, G, H the Delaunay variables. This is the common convention; signs and scalings differ between authors. I
+    // found no published numerical example, so the expected values were evaluated from these definitions with a
+    // separate (Python double precision) implementation, for a = 7000 km, e = 0.01, i = 45, Omega = 40, omega = 80 and
+    // M = 30 degrees, and mu = 398600.44189 km^3/s^2.
+    const BrouwerPoincare elements(mean, mu);
+
+    constexpr Unitless TOL                   = 1.0e-12 * one;
+    const SpecificAngularMomentum actionUnit = 1.0 * km * km / si::second;
+    const PoincareMomentum momentumUnit      = sqrt(actionUnit);
+    ASSERT_LT(abs(elements.get_lambda_momentum() - 52822.37303671618 * actionUnit), TOL * elements.get_lambda_momentum());
+    ASSERT_LT(abs(elements.get_mean_longitude() - 2.617993877991494 * rad), TOL * rad);
+    ASSERT_LT(abs(elements.get_xi() + 1.1491702839665114 * momentumUnit), TOL * 1.2 * momentumUnit);
+    ASSERT_LT(abs(elements.get_eta() + 1.990421318378353 * momentumUnit), TOL * 2.0 * momentumUnit);
+    ASSERT_LT(abs(elements.get_p() - 134.74781103834567 * momentumUnit), TOL * 135.0 * momentumUnit);
+    ASSERT_LT(abs(elements.get_q() + 113.06683854422167 * momentumUnit), TOL * 113.0 * momentumUnit);
+}
+
