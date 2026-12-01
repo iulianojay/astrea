@@ -21,8 +21,8 @@ name: Publish Release Container
 on:
   push:
     branches: [ "main"]
-    # Publish semver tags as releases.
-    tags: [ 'v*.*.*' ]
+    # Publish semver tags (e.g. 6.0.0) as releases.
+    tags: [ '*.*.*' ]
     paths:
       - 'docker/release/Dockerfile'
       - '.github/workflows/docker-publish-release.yml'
