@@ -171,6 +171,7 @@ set(ASTRO_HEADERS
 
     ${ASTRO_BASE}/state/framework/AngularElementsInterface.hpp
     ${ASTRO_BASE}/state/framework/ElementMatrix.hpp
+    ${ASTRO_BASE}/state/framework/MeanElementsInterface.hpp
     ${ASTRO_BASE}/state/framework/OrbitalElementsInterface.hpp
     ${ASTRO_BASE}/state/framework/StmInterface.hpp
 
@@ -183,6 +184,16 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/state/angular_elements/Geocentric.hpp
     ${ASTRO_BASE}/state/angular_elements/Geodetic.hpp
     ${ASTRO_BASE}/state/angular_elements/Spherical.hpp
+
+    ${ASTRO_BASE}/state/mean_elements/MeanDelaunay.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanDsstEquinoctial.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanEquinoctial.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanKeplerian.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanMotionKeplerian.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanNonsingular.hpp
+    ${ASTRO_BASE}/state/mean_elements/MeanPoincare.hpp
+    ${ASTRO_BASE}/state/mean_elements/mean_element_conversions.hpp
+    ${ASTRO_BASE}/state/mean_elements/mean_element_utilities.hpp
 
     ${ASTRO_BASE}/state/orbital_elements/Cartesian.hpp
     ${ASTRO_BASE}/state/orbital_elements/Equinoctial.hpp

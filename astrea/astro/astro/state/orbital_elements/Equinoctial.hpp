@@ -24,6 +24,7 @@
 
 #include <astro/astro.fwd.hpp>
 #include <astro/state/framework/OrbitalElementsInterface.hpp>
+#include <astro/state/mean_elements/mean_element_utilities.hpp>
 #include <astro/types/typedefs.hpp>
 
 namespace astrea {
@@ -75,6 +76,19 @@ class Equinoctial
      * @param sys The astrodynamics system context for conversion.
      */
     Equinoctial(const Keplerian<_frame_>& elements, const GravParam& mu);
+
+    /**
+     * @brief Constructs osculating Equinoctial elements from mean equinoctial elements.
+     *
+     * Available for mean element theories with an osculating conversion. Include MeanEquinoctial.hpp to use.
+     *
+     * @tparam theory The mean element theory of the mean elements.
+     * @param elements The mean elements to convert.
+     * @param mu The gravitational parameter of the central body.
+     */
+    template <MeanElementTheory theory>
+        requires(has_osculating_conversion(theory))
+    Equinoctial(const MeanEquinoctial<_frame_, theory>& elements, const GravParam& mu);
 
     /**
      * @brief Constructs an Equinoctial object from Cartesian elements.

@@ -62,6 +62,26 @@ TEST(TrigTest, Sinh)
     ASSERT_NEAR(result2.numerical_value_ref_in(result2.unit), std::sinh(y.numerical_value_ref_in(y.unit)), 1e-10);
 }
 
+TEST(TrigTest, Asinh)
+{
+    const auto x = 1.5 * one;
+    const auto result = asinh(x);
+    ASSERT_NEAR(result.numerical_value_ref_in(result.unit), std::asinh(x.numerical_value_ref_in(x.unit)), 1e-10);
+
+    // It inverts sinh
+    ASSERT_NEAR(sinh(result).numerical_value_in(one), 1.5, 1e-12);
+}
+
+TEST(TrigTest, Atanh)
+{
+    const auto x = 0.4 * one;
+    const auto result = atanh(x);
+    ASSERT_NEAR(result.numerical_value_ref_in(result.unit), std::atanh(x.numerical_value_ref_in(x.unit)), 1e-10);
+
+    // It inverts tanh = sinh / cosh
+    ASSERT_NEAR((sinh(result) / cosh(result)).numerical_value_in(one), 0.4, 1e-12);
+}
+
 TEST(TrigTest, CylBesselJ)
 {
     auto x      = 1.0 * one;
