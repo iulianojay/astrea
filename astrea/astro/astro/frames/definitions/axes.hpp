@@ -42,6 +42,13 @@ inline constexpr struct cep : Axis<"Earth Celestial Pole", icrf> {
     // z - mean pole of date at J2000
 } cep;
 
+inline constexpr struct teme final : Axis<"TEME", icrf> {
+    // x - mean equinox of date
+    // z - true pole of date
+    // The true equator, mean equinox frame in which SGP4 general perturbations (TLE/OMM) data are published. It is the
+    // Earth's true-of-date frame rotated about the pole by the equation of the equinoxes.
+} teme;
+
 } // namespace axes
 
 } // namespace astro

@@ -102,13 +102,13 @@ struct GeneralPerturbations { // TODO: Right now, units are implied, but they sh
     /**
      * @brief Get the SGP4 mean elements of the GP object.
      *
-     * The mean motion is converted from the published revolutions per day to an angular rate. The elements are published
-     * in the TEME frame, which astrea doesn't define, so they are tagged with the Earth ICRF frame.
+     * The mean motion is converted from the published revolutions per day to an angular rate. The elements are
+     * expressed in the TEME frame, in which GP data are published.
      *
      * @return The SGP4 mean elements of the GP object.
      * @throws std::invalid_argument If the mean element theory is not SGP4, or a mean element is missing.
      */
-    MeanMotionKeplerian<frames::earth::icrf, MeanElementTheory::SGP4> get_mean_elements() const;
+    MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> get_mean_elements() const;
 };
 
 /**

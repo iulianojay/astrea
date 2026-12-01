@@ -300,16 +300,20 @@ inline std::array<mp_units::quantity<mp_units::si::unit_symbols::arcsec>, 2> get
 } // namespace
 
 /**
- * @brief DCM from frames::earth::icrf to frames::earth::cep (true equator and equinox of date).
+ * @brief DCM from any Earth-centred ICRF frame to frames::earth::cep (true equator and equinox of date).
+ *
+ * This is a constrained template rather than an explicit specialization on frames::earth::icrf so that it is also found
+ * through frames that are merely equivalent to frames::earth::icrf, such as the common-ancestor frame the frame
+ * transformation machinery builds when composing rotations between two of the Earth's frames.
  *
  * @param date The date at which to compute the DCM.
- * @return DirectionCosineMatrix<frames::earth::icrf, frames::earth::cep> The DCM from frames::earth::icrf to frames::earth::cep at the given date.
+ * @return DirectionCosineMatrix<in_frame, out_frame> The DCM from the ICRF frame to frames::earth::cep at the given date.
  *
  * @note D. Vallado, "Fundamentals of Astrodynamics and Applications," 4th ed., Section 3.7 (IAU-76/FK5).
  */
-template <>
-inline constexpr DirectionCosineMatrix<frames::earth::icrf, frames::earth::cep>
-    get_dcm<frames::earth::icrf, frames::earth::cep>(const Date& date)
+template <IsFrame auto in_frame, IsFrame auto out_frame>
+    requires(equivalent(in_frame, frames::earth::icrf) && equivalent(out_frame, frames::earth::cep))
+inline constexpr DirectionCosineMatrix<in_frame, out_frame> get_dcm(const Date& date)
 {
     using astrea::units::unit_symbols::jc;
 
@@ -319,13 +323,42 @@ inline constexpr DirectionCosineMatrix<frames::earth::icrf, frames::earth::cep>
 
     // Precession matrix (icrf -> mean of date, applied first)
     const auto [z, theta, zeta] = get_precession_angles(T);
-    const auto P                = DCM<frames::earth::icrf, frames::earth::cep>::ZYZ(z, -theta, zeta);
+    const auto P                = DCM<in_frame, out_frame>::ZYZ(z, -theta, zeta);
 
     // Nutation matrix (mean of date -> true of date, applied second)
     const auto [eps, dpsi, deps] = get_nutation_angles(T);
-    const auto N                 = DCM<frames::earth::cep, frames::earth::cep>::XZX(eps + deps, dpsi, -eps);
+    const auto N                 = DCM<out_frame, out_frame>::XZX(eps + deps, dpsi, -eps);
 
-    return N * P;
+    return DCM<in_frame, out_frame>{ N * P };
+}
+
+/**
+ * @brief DCM from frames::earth::icrf to frames::earth::teme (true equator, mean equinox of date).
+ *
+ * The TEME frame is the true-of-date frame (frames::earth::cep) rotated about the pole by the equation of the
+ * equinoxes, so that its x-axis points at the mean, rather than true, equinox of date. This is the frame in which
+ * SGP4 general perturbations data are published.
+ *
+ * @param date The date at which to compute the DCM.
+ * @return DirectionCosineMatrix<frames::earth::icrf, frames::earth::teme> The DCM from frames::earth::icrf to frames::earth::teme at the given date.
+ *
+ * @note D. Vallado, P. Crawford, R. Hujsak, T.S. Kelso, "Revisiting Spacetrack Report #3," AIAA 2006-6753. The equation
+ * of the equinoxes is dpsi * cos(eps), consistent with the apparent sidereal time used for the cep to itrf rotation.
+ */
+template <IsFrame auto in_frame, IsFrame auto out_frame>
+    requires(equivalent(in_frame, frames::earth::icrf) && equivalent(out_frame, frames::earth::teme))
+inline constexpr DirectionCosineMatrix<in_frame, out_frame> get_dcm(const Date& date)
+{
+    using astrea::units::unit_symbols::jc;
+    using math::cos;
+
+    const Unitless T             = (date - J2000) / jc;
+    const auto [eps, dpsi, deps] = get_nutation_angles(T);
+    const Angle equationOfEquinoxes = dpsi * cos(eps);
+
+    const auto dcmIcrfToCep = get_dcm<in_frame, frames::earth::cep>(date);
+    const auto dcmCepToTeme = DCM<frames::earth::cep, out_frame>::Z(-equationOfEquinoxes);
+    return DCM<in_frame, out_frame>{ dcmCepToTeme * dcmIcrfToCep };
 }
 
 /**

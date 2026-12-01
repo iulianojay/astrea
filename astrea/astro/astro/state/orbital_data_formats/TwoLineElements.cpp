@@ -110,7 +110,9 @@ void TwoLineElements::ctor_impl(const std::array<std::string, 2> rawTle)
     _revNumber  = std::stoi(rawTle[1].substr(63, 5));
     _checkSum2  = std::stoi(rawTle[1].substr(68, 1));
 
-    const Distance semimajor = pow<1, 3>(get_mu<planets::Earth>() / (_meanMotion.in(one / s) * _meanMotion.in(one / s)));
+    // The mean motion is published in revolutions per day, but the two-body relation needs radians per second
+    const Frequency meanMotionRate = (2.0 * std::numbers::pi * _meanMotion).in(one / s);
+    const Distance semimajor       = pow<1, 3>(get_mu<planets::Earth>() / (meanMotionRate * meanMotionRate));
     const Angle inclination       = std::stod(rawTle[1].substr(8, 8)) * deg;
     const Angle rightAscension    = std::stod(rawTle[1].substr(17, 8)) * deg;
     const Unitless eccentricity   = std::stod("." + rawTle[1].substr(26, 7)) * one;
@@ -120,7 +122,7 @@ void TwoLineElements::ctor_impl(const std::array<std::string, 2> rawTle)
     _meanAnomaly            = meanAnomaly;
     const Angle trueAnomaly = convert_mean_anomaly_to_true_anomaly(meanAnomaly, eccentricity);
 
-    _elements = Keplerian<frames::earth::icrf>(semimajor, eccentricity, inclination, rightAscension, argumentOfPerigee, trueAnomaly);
+    _elements = Keplerian<frames::earth::teme>(semimajor, eccentricity, inclination, rightAscension, argumentOfPerigee, trueAnomaly);
 }
 
 // Copy constructor
@@ -208,7 +210,7 @@ bool TwoLineElements::operator==(const TwoLineElements& other) const
 
 bool TwoLineElements::operator!=(const TwoLineElements& other) const { return !(*this == other); }
 
-MeanMotionKeplerian<frames::earth::icrf, MeanElementTheory::SGP4> TwoLineElements::get_mean_elements() const
+MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> TwoLineElements::get_mean_elements() const
 {
     using mp_units::si::unit_symbols::rad;
 

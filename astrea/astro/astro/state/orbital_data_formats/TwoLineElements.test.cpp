@@ -101,7 +101,7 @@ TEST_F(TwoLineElementsTest, StringConstructor)
     ASSERT_EQ(tle.get_element_set_number(), 292);
     ASSERT_EQ(tle.get_check_sum1(), 7);
 
-    ASSERT_TRUE(math::nearly_equal(tle.get_semimajor(), Distance(22919.069 * km), REL_TOL)); // derived
+    ASSERT_TRUE(math::nearly_equal(tle.get_semimajor(), Distance(6730.96068 * km), REL_TOL)); // derived from 15.72125391 rev/day with the two-body relation
     ASSERT_TRUE(math::nearly_equal(tle.get_eccentricity(), Unitless(0.0006703), REL_TOL));
     ASSERT_TRUE(math::nearly_equal(tle.get_inclination(), Angle(51.6416 * deg), REL_TOL));
     ASSERT_TRUE(math::nearly_equal(tle.get_right_ascension(), Angle(247.4627 * deg), REL_TOL));
@@ -140,7 +140,7 @@ TEST_F(TwoLineElementsTest, StringConstructor3Line)
     ASSERT_EQ(tle.get_element_set_number(), 292);
     ASSERT_EQ(tle.get_check_sum1(), 7);
 
-    ASSERT_TRUE(math::nearly_equal(tle.get_semimajor(), Distance(22919.069 * km), REL_TOL)); // derived
+    ASSERT_TRUE(math::nearly_equal(tle.get_semimajor(), Distance(6730.96068 * km), REL_TOL)); // derived from 15.72125391 rev/day with the two-body relation
     ASSERT_TRUE(math::nearly_equal(tle.get_eccentricity(), Unitless(0.0006703), REL_TOL));
     ASSERT_TRUE(math::nearly_equal(tle.get_inclination(), Angle(51.6416 * deg), REL_TOL));
     ASSERT_TRUE(math::nearly_equal(tle.get_right_ascension(), Angle(247.4627 * deg), REL_TOL));
@@ -232,7 +232,7 @@ TEST_F(TwoLineElementsTest, MeanElements)
 
 TEST_F(TwoLineElementsTest, MeanElementsConvertToPhysicalSemimajorAxis)
 {
-    const MeanKeplerian<frames::earth::icrf, MeanElementTheory::SGP4> mean(
+    const MeanKeplerian<frames::earth::teme, MeanElementTheory::SGP4> mean(
         issTle.get_mean_elements(), get_mu<planets::Earth>()
     );
 

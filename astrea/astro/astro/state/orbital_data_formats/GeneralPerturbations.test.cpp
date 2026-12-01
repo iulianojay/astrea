@@ -223,7 +223,7 @@ TEST_F(GeneralPerturbationsTest, MeanElements)
     ASSERT_EQ(mean.get_mean_anomaly(), 0.0 * deg);
 
     // A plausible low earth orbit semimajor axis
-    const MeanKeplerian<frames::earth::icrf, MeanElementTheory::SGP4> asMean(mean, get_mu<planets::Earth>());
+    const MeanKeplerian<frames::earth::teme, MeanElementTheory::SGP4> asMean(mean, get_mu<planets::Earth>());
     ASSERT_GT(asMean.get_semimajor(), 6600.0 * km);
     ASSERT_LT(asMean.get_semimajor(), 6900.0 * km);
 }

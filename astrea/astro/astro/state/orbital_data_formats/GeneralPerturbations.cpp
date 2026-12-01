@@ -90,7 +90,7 @@ GeneralPerturbations::GeneralPerturbations(const nlohmann::json& data) :
 {
 }
 
-MeanMotionKeplerian<frames::earth::icrf, MeanElementTheory::SGP4> GeneralPerturbations::get_mean_elements() const
+MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> GeneralPerturbations::get_mean_elements() const
 {
     using mp_units::si::unit_symbols::deg;
     using mp_units::si::unit_symbols::rad;

@@ -46,6 +46,7 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <numbers>
 #include <stdexcept>
 
 #include <mp-units/systems/si.h>
@@ -287,6 +288,86 @@ TEST(GetDcmIcrfToItrf, MatchesValladoExample)
     // IERS nutation corrections (ddpsi, ddeps), which this implementation does not model.
     const RadiusVector<frames::earth::icrf> inertialPosition{ 5102.508958 * km, 6123.011401 * km, 6378.136928 * km };
     const auto itrfPosition = inertialPosition.in_frame<frames::earth::itrf>(VALLADO_DATE);
+
+    EXPECT_NEAR(itrfPosition.get_x().numerical_value_in(km), -1033.4793830, 0.002);
+    EXPECT_NEAR(itrfPosition.get_y().numerical_value_in(km), 7901.2952754, 0.002);
+    EXPECT_NEAR(itrfPosition.get_z().numerical_value_in(km), 6380.3565958, 0.002);
+}
+
+// -------------------------------------------------------------------------------------------
+// TEME (true equator, mean equinox of date)
+// -------------------------------------------------------------------------------------------
+
+TEST(GetDcmIcrfToTeme, IsProperRotationAtJ2000)
+{
+    expect_proper_rotation(get_dcm<frames::earth::icrf, frames::earth::teme>(Date(J2000)));
+}
+
+TEST(GetDcmIcrfToTeme, IsProperRotationAwayFromJ2000)
+{
+    expect_proper_rotation(get_dcm<frames::earth::icrf, frames::earth::teme>(TEST_DATE));
+}
+
+TEST(GetDcmIcrfToTeme, DiffersFromCepByTheEquationOfTheEquinoxesAboutThePole)
+{
+    // TEME is the true-of-date frame rotated about the pole by the equation of the equinoxes, dpsi * cos(eps)
+    const auto [eps, dpsi, deps] = get_nutation_angles((TEST_DATE - J2000) / astrea::units::unit_symbols::jc);
+    (void)deps;
+    const DCM<frames::earth::cep, frames::earth::teme> expected = DCM<frames::earth::cep, frames::earth::teme>::Z(-(dpsi * math::cos(eps)));
+    const DCM<frames::earth::cep, frames::earth::teme> actual =
+        get_dcm<frames::earth::icrf, frames::earth::teme>(TEST_DATE) * get_dcm<frames::earth::icrf, frames::earth::cep>(TEST_DATE).transpose();
+    EXPECT_TRUE(nearly_equal(actual, expected, TIGHT_TOL, TIGHT_TOL)) << "Expected:\n"
+                                                                      << expected << "\nActual:\n"
+                                                                      << actual;
+}
+
+TEST(TemeFrame, EquationOfTheEquinoxesMatchesValladoNutation)
+{
+    // Vallado Example 3-15 [4] gives dpsi = -0.0034108 deg on this date, so the TEME and CEP x-axes differ by
+    // dpsi * cos(eps) ~ -5.46e-5 rad about the pole. Passively rotating a vector along the CEP x-axis into TEME by that
+    // angle gives a positive y-component of |r sin(dpsi cos(eps))|. The IERS nutation corrections that Vallado applies
+    // aren't modelled here, so allow a few percent.
+    const RadiusVector<frames::earth::cep> cepPosition{ 7000.0 * km, 0.0 * km, 0.0 * km };
+    const auto temePosition = cepPosition.in_frame<frames::earth::teme>(VALLADO_DATE);
+
+    const double expectedY = 7000.0 * std::sin(0.0034108 * std::cos(23.44 * std::numbers::pi / 180.0) * std::numbers::pi / 180.0);
+    EXPECT_NEAR(temePosition.get_y().numerical_value_in(km), expectedY, 0.02 * expectedY);
+    EXPECT_NEAR(temePosition.get_z().numerical_value_in(km), 0.0, 1.0e-9);
+}
+
+TEST(TemeFrame, TemeToItrfIsTheGreenwichMeanSiderealRotationFollowedByPolarMotion)
+{
+    // The defining property of TEME: it reaches the pseudo-earth-fixed frame through the *mean* sidereal angle, with no
+    // equation of the equinoxes. The chain through ICRF (which uses apparent sidereal time) must agree with that.
+    const auto [xp, yp] = get_polar_motion(TEST_DATE);
+    const DCM<frames::earth::teme, frames::earth::itrf> expected =
+        (DCM<frames::earth::itrf, frames::earth::itrf>::Y(xp) * DCM<frames::earth::itrf, frames::earth::itrf>::X(yp)) *
+        DCM<frames::earth::teme, frames::earth::itrf>::Z(-TEST_DATE.gmst());
+
+    const RadiusVector<frames::earth::teme> temePosition{ 5102.5 * km, 6123.0 * km, 6378.1 * km };
+    const auto viaChain = temePosition.in_frame<frames::earth::itrf>(TEST_DATE);
+    const auto viaGmst  = expected * temePosition;
+
+    EXPECT_NEAR(viaChain.get_x().numerical_value_in(km), viaGmst.get_x().numerical_value_in(km), 1.0e-6);
+    EXPECT_NEAR(viaChain.get_y().numerical_value_in(km), viaGmst.get_y().numerical_value_in(km), 1.0e-6);
+    EXPECT_NEAR(viaChain.get_z().numerical_value_in(km), viaGmst.get_z().numerical_value_in(km), 1.0e-6);
+}
+
+TEST(TemeFrame, RoundTripsThroughIcrf)
+{
+    const RadiusVector<frames::earth::teme> temePosition{ 5102.5 * km, 6123.0 * km, 6378.1 * km };
+    const auto back = temePosition.in_frame<frames::earth::icrf>(TEST_DATE).in_frame<frames::earth::teme>(TEST_DATE);
+
+    EXPECT_NEAR(back.get_x().numerical_value_in(km), 5102.5, 1.0e-9);
+    EXPECT_NEAR(back.get_y().numerical_value_in(km), 6123.0, 1.0e-9);
+    EXPECT_NEAR(back.get_z().numerical_value_in(km), 6378.1, 1.0e-9);
+}
+
+TEST(TemeFrame, ReproducesValladoItrfPositionThroughTeme)
+{
+    // GCRF -> TEME -> ITRF must reproduce the same published ITRF position as the direct GCRF -> ITRF reduction
+    const RadiusVector<frames::earth::icrf> inertialPosition{ 5102.508958 * km, 6123.011401 * km, 6378.136928 * km };
+    const auto itrfPosition = inertialPosition.in_frame<frames::earth::teme>(VALLADO_DATE).in_frame<frames::earth::itrf>(VALLADO_DATE);
 
     EXPECT_NEAR(itrfPosition.get_x().numerical_value_in(km), -1033.4793830, 0.002);
     EXPECT_NEAR(itrfPosition.get_y().numerical_value_in(km), 7901.2952754, 0.002);
