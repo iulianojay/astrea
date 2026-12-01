@@ -27,6 +27,7 @@
 
 #include <astro/astro.fwd.hpp>
 #include <astro/state/framework/OrbitalElementsInterface.hpp>
+#include <astro/state/mean_elements/mean_element_utilities.hpp>
 #include <astro/types/typedefs.hpp>
 
 namespace astrea {
@@ -86,6 +87,19 @@ class Keplerian : public OrbitalElementsInterface<Keplerian<_frame_>, Distance, 
      * @param sys The astrodynamics system context for conversion.
      */
     Keplerian(const Equinoctial<_frame_>& elements, const GravParam& mu);
+
+    /**
+     * @brief Constructs osculating Keplerian elements from mean Keplerian elements.
+     *
+     * Available for mean element theories with an osculating conversion. Include MeanKeplerian.hpp to use.
+     *
+     * @tparam theory The mean element theory of the mean elements.
+     * @param mean The mean elements to convert.
+     * @param mu Unused by the current theories. Present for uniformity with the other element set conversions.
+     */
+    template <MeanElementTheory theory>
+        requires(has_osculating_conversion(theory))
+    Keplerian(const MeanKeplerian<_frame_, theory>& mean, const GravParam& mu);
 
     /**
      * @brief Destructor for Keplerian.

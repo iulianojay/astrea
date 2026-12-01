@@ -30,20 +30,30 @@ namespace astrea {
 namespace astro {
 
 /**
- * @brief Convert the mean anomaly to the true anomaly. Accurate to O(e^4).
+ * @brief Convert the mean anomaly to the true anomaly.
+ *
+ * Exact for elliptic orbits (Kepler's equation is solved to machine precision), and keeps the revolution count of the
+ * input, so a mean anomaly in [0, 2π) gives a true anomaly in [0, 2π) and 3π gives 3π for a circular orbit. For
+ * hyperbolic orbits (e > 1), the mean anomaly is the mean hyperbolic anomaly.
  *
  * @param ma The mean anomaly.
- * @param ecc The eccentricity.
+ * @param ecc The eccentricity. Must not be negative or equal to one.
  * @return The true anomaly.
+ * @throws std::domain_error If the eccentricity is negative or the orbit is parabolic.
  */
 Angle convert_mean_anomaly_to_true_anomaly(const Angle& ma, const Unitless ecc);
 
 /**
- * @brief Convert the true anomaly to the mean anomaly. Accurate to O(e^5).
+ * @brief Convert the true anomaly to the mean anomaly.
+ *
+ * Exact for elliptic orbits, and keeps the revolution count of the input. For hyperbolic orbits (e > 1), the mean
+ * anomaly is the mean hyperbolic anomaly.
  *
  * @param ta The true anomaly.
- * @param ecc The eccentricity.
+ * @param ecc The eccentricity. Must not be negative or equal to one.
  * @return Angle The mean anomaly.
+ * @throws std::domain_error If the eccentricity is negative, the orbit is parabolic, or the true anomaly of a hyperbolic
+ * orbit is beyond its asymptote.
  */
 Angle convert_true_anomaly_to_mean_anomaly(const Angle& ta, const Unitless ecc);
 
@@ -51,17 +61,21 @@ Angle convert_true_anomaly_to_mean_anomaly(const Angle& ta, const Unitless ecc);
  * @brief Convert the eccentric anomaly to the mean anomaly.
  *
  * @param ea The eccentric anomaly.
- * @param ecc The eccentricity.
+ * @param ecc The eccentricity. Must be in [0, 1).
  * @return The mean anomaly.
+ * @throws std::domain_error If the orbit is not elliptic.
  */
 Angle convert_eccentric_anomaly_to_mean_anomaly(const Angle& ea, const Unitless ecc);
 
 /**
- * @brief Convert the mean anomaly to the eccentric anomaly using Newton's method.
+ * @brief Convert the mean anomaly to the eccentric anomaly by solving Kepler's equation with Halley's method.
+ *
+ * Keeps the revolution count of the input.
  *
  * @param ma The mean anomaly.
- * @param ecc The eccentricity.
+ * @param ecc The eccentricity. Must be in [0, 1).
  * @return The eccentric anomaly.
+ * @throws std::domain_error If the orbit is not elliptic.
  */
 Angle convert_mean_anomaly_to_eccentric_anomaly(const Angle& ma, const Unitless ecc);
 

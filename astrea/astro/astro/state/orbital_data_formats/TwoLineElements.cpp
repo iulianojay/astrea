@@ -16,6 +16,7 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <numbers>
 
 // mp-units
 #include <mp-units/math.h>
@@ -35,6 +36,7 @@ using namespace mp_units;
 using namespace mp_units::non_si;
 using namespace mp_units::si;
 using astrea::units::unit_symbols::re;
+using astrea::units::unit_symbols::rev;
 using mp_units::si::unit_symbols::deg;
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::rad;
@@ -109,16 +111,20 @@ void TwoLineElements::ctor_impl(const std::array<std::string, 2> rawTle)
     _revNumber  = std::stoi(rawTle[1].substr(63, 5));
     _checkSum2  = std::stoi(rawTle[1].substr(68, 1));
 
-    const Distance semimajor = pow<1, 3>(get_mu<planets::Earth>() / (_meanMotion.in(one / s) * _meanMotion.in(one / s)));
+    // The mean motion is published in revolutions per day, but the two-body relation needs radians per second
+    const AngularVelocity meanMotion = _meanMotion * (1.0 * rev);
+    const Frequency meanMotionRate   = meanMotion / (1.0 * rad);
+    const Distance semimajor         = pow<1, 3>(get_mu<planets::Earth>() / (meanMotionRate * meanMotionRate));
     const Angle inclination       = std::stod(rawTle[1].substr(8, 8)) * deg;
     const Angle rightAscension    = std::stod(rawTle[1].substr(17, 8)) * deg;
     const Unitless eccentricity   = std::stod("." + rawTle[1].substr(26, 7)) * one;
     const Angle argumentOfPerigee = std::stod(rawTle[1].substr(34, 8)) * deg;
     const Angle meanAnomaly       = std::stod(rawTle[1].substr(43, 8)) * deg;
 
+    _meanAnomaly            = meanAnomaly;
     const Angle trueAnomaly = convert_mean_anomaly_to_true_anomaly(meanAnomaly, eccentricity);
 
-    _elements = Keplerian<frames::earth::icrf>(semimajor, eccentricity, inclination, rightAscension, argumentOfPerigee, trueAnomaly);
+    _elements = Keplerian<frames::earth::teme>(semimajor, eccentricity, inclination, rightAscension, argumentOfPerigee, trueAnomaly);
 }
 
 // Copy constructor
@@ -138,7 +144,8 @@ TwoLineElements::TwoLineElements(const TwoLineElements& other) :
     _checkSum1(other._checkSum1),
     _revNumber(other._revNumber),
     _checkSum2(other._checkSum2),
-    _elements(other._elements)
+    _elements(other._elements),
+    _meanAnomaly(other._meanAnomaly)
 {
 }
 
@@ -159,7 +166,8 @@ TwoLineElements::TwoLineElements(TwoLineElements&& other) noexcept :
     _checkSum1(std::move(other._checkSum1)),
     _revNumber(std::move(other._revNumber)),
     _checkSum2(std::move(other._checkSum2)),
-    _elements(std::move(other._elements))
+    _elements(std::move(other._elements)),
+    _meanAnomaly(std::move(other._meanAnomaly))
 {
 }
 
@@ -183,6 +191,7 @@ TwoLineElements& TwoLineElements::operator=(TwoLineElements&& other) noexcept
         _revNumber            = std::move(other._revNumber);
         _checkSum2            = std::move(other._checkSum2);
         _elements             = std::move(other._elements);
+        _meanAnomaly          = std::move(other._meanAnomaly);
     }
     return *this;
 }
@@ -198,10 +207,23 @@ bool TwoLineElements::operator==(const TwoLineElements& other) const
            _epoch == other._epoch && _meanMotion == other._meanMotion && _meanMotion1st == other._meanMotion1st &&
            _meanMotion2nd == other._meanMotion2nd && _ballisticCoefficient == other._ballisticCoefficient &&
            _ephemerisType == other._ephemerisType && _checkSum1 == other._checkSum1 && _revNumber == other._revNumber &&
-           _checkSum2 == other._checkSum2 && _elements == other._elements;
+           _checkSum2 == other._checkSum2 && _elements == other._elements && _meanAnomaly == other._meanAnomaly;
 }
 
 bool TwoLineElements::operator!=(const TwoLineElements& other) const { return !(*this == other); }
+
+MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> TwoLineElements::get_mean_elements() const
+{
+    // The TLE publishes the mean motion in revolutions per day
+    const AngularVelocity meanMotion = _meanMotion * (1.0 * rev);
+
+    return { meanMotion,
+             _elements.get_eccentricity(),
+             _elements.get_inclination(),
+             _elements.get_right_ascension(),
+             _elements.get_argument_of_perigee(),
+             _meanAnomaly };
+}
 
 
 std::ostream& operator<<(std::ostream& os, TwoLineElements const& elements)

@@ -61,6 +61,23 @@ enum class FrameAxis : EnumType {
 };
 
 /**
+ * @brief Mean element theories, i.e. the analytical averaging theory used to derive a set of mean orbital elements.
+ *
+ * Mean elements are only meaningful relative to the theory that produced them, so the theory is carried in the type of
+ * the mean element set.
+ */
+enum class MeanElementTheory : EnumType {
+    /** Brouwer's first-order J2 theory (Brouwer, 1959). */
+    BROUWER,
+    /** Kozai's first-order J2 theory (Kozai, 1959). */
+    KOZAI,
+    /** The SGP4 analytical theory used for general perturbations (TLE/OMM) data. */
+    SGP4,
+    /** Draper Semianalytical Satellite Theory. */
+    DSST
+};
+
+/**
  * @brief Enum representing possible Euler angle sequences.
  */
 enum class RotationSequence {

@@ -25,6 +25,7 @@
 
 #include <astro/astro.fwd.hpp>
 #include <astro/frames/definitions.hpp>
+#include <astro/state/mean_elements/MeanMotionKeplerian.hpp>
 #include <astro/state/orbital_elements/Keplerian.hpp>
 #include <astro/time/Date.hpp>
 
@@ -233,6 +234,9 @@ class TwoLineElements {
     /**
      * @brief Get the semimajor axis of the satellite.
      *
+     * Derived from the mean motion with the unperturbed two-body relation, so it differs from the J2-corrected mean
+     * semimajor axis of get_mean_elements() by a few kilometers.
+     *
      * @return Distance The semimajor axis of the satellite.
      */
     Distance get_semimajor() const { return _elements.get_semimajor(); }
@@ -280,6 +284,23 @@ class TwoLineElements {
     MeanMotion get_mean_motion() const { return _meanMotion; }
 
     /**
+     * @brief Get the mean anomaly of the satellite, as published in the TLE.
+     *
+     * @return Angle The mean anomaly of the satellite.
+     */
+    Angle get_mean_anomaly() const { return _meanAnomaly; }
+
+    /**
+     * @brief Get the SGP4 mean elements of the satellite.
+     *
+     * The mean motion is converted from the published revolutions per day to an angular rate. The elements are
+     * expressed in the TEME frame, in which TLEs are published.
+     *
+     * @return The SGP4 mean elements of the satellite.
+     */
+    MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> get_mean_elements() const;
+
+    /**
      * @brief Get the revolution number of the satellite.
      *
      * @return unsigned The revolution number of the satellite.
@@ -320,7 +341,8 @@ class TwoLineElements {
     size_t _checkSum2;     //!< The 2nd checksum of the satellite.
 
     // Bundle elements into Keplerian set
-    Keplerian<frames::earth::icrf> _elements; //!< The Keplerian elements of the satellite.
+    Keplerian<frames::earth::teme> _elements; //!< The Keplerian elements of the satellite.
+    Angle _meanAnomaly;                       //!< The mean anomaly of the satellite, as published.
 
     /**
      * @brief Implicit constructor implementation for TwoLineElements.

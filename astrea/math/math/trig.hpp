@@ -282,6 +282,60 @@ template <mp_units::ReferenceOf<mp_units::isq::angular_measure> auto R, typename
 }
 
 /**
+ * @brief Computes the inverse hyperbolic sine of a dimensionless quantity.
+ *
+ * The hyperbolic angle is returned as an angular measure (radians), so that it can be passed straight back to sinh or cosh.
+ *
+ * @tparam R The reference type for the input (e.g., dimensionless).
+ * @tparam Rep The representation type (e.g., double, float).
+ * @param q The dimensionless quantity.
+ * @return The inverse hyperbolic sine of the quantity as an angular measure (radians).
+ */
+template <mp_units::ReferenceOf<mp_units::dimensionless> auto R, typename Rep>
+    requires requires(Rep v) { asinh(v); } || requires(Rep v) { gcem::asinh(v); }
+[[nodiscard]] inline constexpr mp_units::QuantityOf<mp_units::isq::angular_measure> auto
+    asinh(const mp_units::quantity<R, Rep>& q) noexcept
+{
+    using gcem::asinh;
+    if constexpr (!mp_units::treat_as_floating_point<Rep>) {
+        // check what is the return type when called with the integral value
+        using rep = decltype(asinh(q.numerical_value_in(mp_units::one)));
+        // use this type ahead of calling the function to prevent narrowing if a unit conversion is needed
+        return mp_units::quantity{ asinh(value_cast<rep>(q).numerical_value_in(mp_units::one)), mp_units::si::radian };
+    }
+    else {
+        return mp_units::quantity{ asinh(q.numerical_value_in(mp_units::one)), mp_units::si::radian };
+    }
+}
+
+/**
+ * @brief Computes the inverse hyperbolic tangent of a dimensionless quantity.
+ *
+ * The hyperbolic angle is returned as an angular measure (radians), so that it can be passed straight back to sinh or cosh.
+ *
+ * @tparam R The reference type for the input (e.g., dimensionless).
+ * @tparam Rep The representation type (e.g., double, float).
+ * @param q The dimensionless quantity, strictly between -1 and 1.
+ * @return The inverse hyperbolic tangent of the quantity as an angular measure (radians).
+ */
+template <mp_units::ReferenceOf<mp_units::dimensionless> auto R, typename Rep>
+    requires requires(Rep v) { atanh(v); } || requires(Rep v) { gcem::atanh(v); }
+[[nodiscard]] inline constexpr mp_units::QuantityOf<mp_units::isq::angular_measure> auto
+    atanh(const mp_units::quantity<R, Rep>& q) noexcept
+{
+    using gcem::atanh;
+    if constexpr (!mp_units::treat_as_floating_point<Rep>) {
+        // check what is the return type when called with the integral value
+        using rep = decltype(atanh(q.numerical_value_in(mp_units::one)));
+        // use this type ahead of calling the function to prevent narrowing if a unit conversion is needed
+        return mp_units::quantity{ atanh(value_cast<rep>(q).numerical_value_in(mp_units::one)), mp_units::si::radian };
+    }
+    else {
+        return mp_units::quantity{ atanh(q.numerical_value_in(mp_units::one)), mp_units::si::radian };
+    }
+}
+
+/**
  * @brief Computes the Bessel function of the first kind of order zero.
  *
  * This function computes the Bessel function of the first kind of order zero for a given value.
