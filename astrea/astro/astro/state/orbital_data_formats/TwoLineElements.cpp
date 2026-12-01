@@ -36,6 +36,7 @@ using namespace mp_units;
 using namespace mp_units::non_si;
 using namespace mp_units::si;
 using astrea::units::unit_symbols::re;
+using astrea::units::unit_symbols::rev;
 using mp_units::si::unit_symbols::deg;
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::rad;
@@ -111,8 +112,9 @@ void TwoLineElements::ctor_impl(const std::array<std::string, 2> rawTle)
     _checkSum2  = std::stoi(rawTle[1].substr(68, 1));
 
     // The mean motion is published in revolutions per day, but the two-body relation needs radians per second
-    const Frequency meanMotionRate = (2.0 * std::numbers::pi * _meanMotion).in(one / s);
-    const Distance semimajor       = pow<1, 3>(get_mu<planets::Earth>() / (meanMotionRate * meanMotionRate));
+    const AngularVelocity meanMotion = _meanMotion * (1.0 * rev);
+    const Frequency meanMotionRate   = meanMotion / (1.0 * rad);
+    const Distance semimajor         = pow<1, 3>(get_mu<planets::Earth>() / (meanMotionRate * meanMotionRate));
     const Angle inclination       = std::stod(rawTle[1].substr(8, 8)) * deg;
     const Angle rightAscension    = std::stod(rawTle[1].substr(17, 8)) * deg;
     const Unitless eccentricity   = std::stod("." + rawTle[1].substr(26, 7)) * one;
@@ -212,10 +214,8 @@ bool TwoLineElements::operator!=(const TwoLineElements& other) const { return !(
 
 MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> TwoLineElements::get_mean_elements() const
 {
-    using mp_units::si::unit_symbols::rad;
-
     // The TLE publishes the mean motion in revolutions per day
-    const AngularVelocity meanMotion = _meanMotion * (2.0 * std::numbers::pi * rad);
+    const AngularVelocity meanMotion = _meanMotion * (1.0 * rev);
 
     return { meanMotion,
              _elements.get_eccentricity(),

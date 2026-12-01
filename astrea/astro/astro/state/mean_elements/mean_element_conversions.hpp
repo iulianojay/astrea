@@ -85,8 +85,9 @@ Keplerian<frame> brouwer_map(const Keplerian<frame>& in, const double sign)
     const Unitless sinI2 = sinI * sinI;
 
     // The theory is singular at the critical inclination
-    const Unitless oneMinusFiveC2 = 1.0 * one - 5.0 * cosI2;
-    if (abs(oneMinusFiveC2) <= std::sqrt(std::numeric_limits<double>::epsilon()) * one) {
+    static constexpr Unitless CRITICAL_INCLINATION_TOLERANCE = 1.0e-8 * one;
+    const Unitless oneMinusFiveC2                            = 1.0 * one - 5.0 * cosI2;
+    if (abs(oneMinusFiveC2) <= CRITICAL_INCLINATION_TOLERANCE) {
         throw std::domain_error("Brouwer mean element theory is singular at the critical inclination.");
     }
 

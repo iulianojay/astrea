@@ -12,9 +12,13 @@
  */
 
 #include <random>
+#include <stdexcept>
 
 #include <gtest/gtest.h>
+#include <mp-units/math.h>
 #include <mp-units/random.h>
+#include <mp-units/systems/si.h>
+#include <mp-units/systems/si/math.h>
 
 #include <math/operations.hpp>
 #include <units/units.hpp>
@@ -28,6 +32,8 @@
 using namespace astrea;
 using namespace astro;
 using namespace mp_units;
+using mp_units::si::cos;
+using mp_units::si::sin;
 using mp_units::si::unit_symbols::deg;
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::rad;
@@ -42,6 +48,7 @@ class ConversionTest : public testing::Test {
     const int nConversion  = 1e3;
     const int nElements    = 1e2;
     const Unitless REL_TOL = 1e-4 * one;
+    const Unitless TIGHT_TOL = 1e-12 * one;
 
     ConversionTest() :
         rng(rd()),
@@ -292,7 +299,7 @@ TEST_F(ConversionTest, ConvertMeanAnomalyToTrueAnomaly)
     ecc = 0.5 * one;
     ta  = convert_mean_anomaly_to_true_anomaly(ma, ecc);
 
-    ASSERT_TRUE(math::nearly_equal(ta, 1.3624806 * rad, REL_TOL));
+    ASSERT_TRUE(math::nearly_equal(ta, 1.3781106970624375 * rad, TIGHT_TOL));
 }
 
 TEST_F(ConversionTest, ConvertTrueAnomalyToMeanAnomaly)
@@ -308,7 +315,7 @@ TEST_F(ConversionTest, ConvertTrueAnomalyToMeanAnomaly)
     ecc = 0.5 * one;
     ma  = convert_true_anomaly_to_mean_anomaly(ta, ecc);
 
-    ASSERT_TRUE(math::nearly_equal(ma, 0.1522418 * rad, REL_TOL));
+    ASSERT_TRUE(math::nearly_equal(ma, 0.14844898408754711 * rad, TIGHT_TOL));
 }
 
 TEST_F(ConversionTest, ConvertMeanAnomalyToEccentricAnomaly)
@@ -324,7 +331,7 @@ TEST_F(ConversionTest, ConvertMeanAnomalyToEccentricAnomaly)
     ecc = 0.5 * one;
     ea  = convert_mean_anomaly_to_eccentric_anomaly(ma, ecc);
 
-    ASSERT_TRUE(math::nearly_equal(ea, 0.54596 * rad, REL_TOL));
+    ASSERT_TRUE(math::nearly_equal(ea, 0.8878622115708661 * rad, TIGHT_TOL));
 }
 
 TEST_F(ConversionTest, ConvertEccentricAnomalyToMeanAnomaly)
@@ -341,6 +348,79 @@ TEST_F(ConversionTest, ConvertEccentricAnomalyToMeanAnomaly)
     ma  = convert_eccentric_anomaly_to_mean_anomaly(ea, ecc);
 
     ASSERT_TRUE(math::nearly_equal(ma, 0.260287 * rad, REL_TOL));
+}
+
+TEST_F(ConversionTest, AnomalyConversionsAreExactForElliptic)
+{
+    for (const double e : { 0.0, 0.01, 0.3, 0.7, 0.9, 0.99, 0.999 }) {
+        const Unitless ecc = e * one;
+        for (const double m : { -7.0, -3.0, -0.5, 0.0, 0.1, 1.0, 3.1, 3.2, 6.0, 10.0 }) {
+            const Angle ma = m * rad;
+            const Angle ea = convert_mean_anomaly_to_eccentric_anomaly(ma, ecc);
+            const Angle ta = convert_mean_anomaly_to_true_anomaly(ma, ecc);
+
+            // Kepler's equation holds to machine precision
+            ASSERT_LT(abs(ea - ecc * sin(ea) * rad - ma), 1.0e-12 * rad) << "e = " << e << ", M = " << m;
+
+            // The radius is the same whether it is expressed with the eccentric or the true anomaly:
+            // r / a = 1 - e cos(E) = (1 - e^2) / (1 + e cos(nu))
+            ASSERT_LT(abs((1.0 * one - ecc * cos(ea)) * (1.0 * one + ecc * cos(ta)) - (1.0 * one - ecc * ecc)), 1.0e-12 * one)
+                << "e = " << e << ", M = " << m;
+
+            // And back again
+            ASSERT_LT(abs(convert_true_anomaly_to_mean_anomaly(ta, ecc) - ma), 1.0e-12 * rad) << "e = " << e << ", M = " << m;
+            ASSERT_LT(abs(convert_eccentric_anomaly_to_mean_anomaly(ea, ecc) - ma), 1.0e-12 * rad) << "e = " << e << ", M = " << m;
+        }
+    }
+}
+
+TEST_F(ConversionTest, AnomalyConversionsKeepTheRevolutionCount)
+{
+    // A true anomaly is never more than ~2e (plus higher orders) from its mean anomaly, so a wrapped result would be
+    // several revolutions away
+    const Unitless ecc = 0.3 * one;
+    for (const double m : { -9.0, -4.0, 4.0, 9.0, 12.0 }) {
+        const Angle ma = m * rad;
+        ASSERT_LT(abs(convert_mean_anomaly_to_true_anomaly(ma, ecc) - ma), 1.0 * rad);
+        ASSERT_LT(abs(convert_true_anomaly_to_mean_anomaly(ma, ecc) - ma), 1.0 * rad);
+        ASSERT_LT(abs(convert_mean_anomaly_to_eccentric_anomaly(ma, ecc) - ma), 1.0 * rad);
+    }
+}
+
+TEST_F(ConversionTest, AnomalyConversionsAtHighEccentricity)
+{
+    // The old series expansions were off by radians here
+    const Angle ta = convert_mean_anomaly_to_true_anomaly(0.1 * rad, 0.9 * one);
+    ASSERT_LT(abs(ta - 1.9160557773451998 * rad), 1.0e-12 * rad);
+    ASSERT_LT(abs(convert_mean_anomaly_to_eccentric_anomaly(0.1 * rad, 0.9 * one) - 0.6308435275631538 * rad), 1.0e-12 * rad);
+}
+
+TEST_F(ConversionTest, AnomalyConversionsForHyperbolicOrbits)
+{
+    const Unitless ecc = 1.5 * one;
+
+    // The mean anomaly is the mean hyperbolic anomaly, N = e sinh(H) - H
+    const Angle ta = convert_mean_anomaly_to_true_anomaly(1.0 * rad, ecc);
+    ASSERT_LT(abs(ta - 1.7271960073879091 * rad), 1.0e-12 * rad);
+    ASSERT_LT(abs(convert_true_anomaly_to_mean_anomaly(ta, ecc) - 1.0 * rad), 1.0e-12 * rad);
+
+    // Inbound legs mirror outbound legs
+    ASSERT_LT(abs(convert_mean_anomaly_to_true_anomaly(-1.0 * rad, ecc) + 1.7271960073879091 * rad), 1.0e-12 * rad);
+
+    // The true anomaly can't exceed the asymptote, acos(-1 / e) = 131.8 degrees
+    ASSERT_THROW(convert_true_anomaly_to_mean_anomaly(140.0 * deg, ecc), std::domain_error);
+    ASSERT_NO_THROW(convert_true_anomaly_to_mean_anomaly(130.0 * deg, ecc));
+}
+
+TEST_F(ConversionTest, AnomalyConversionsRejectInvalidEccentricities)
+{
+    ASSERT_THROW(convert_mean_anomaly_to_true_anomaly(1.0 * rad, 1.0 * one), std::domain_error);
+    ASSERT_THROW(convert_true_anomaly_to_mean_anomaly(1.0 * rad, 1.0 * one), std::domain_error);
+    ASSERT_THROW(convert_mean_anomaly_to_true_anomaly(1.0 * rad, -0.1 * one), std::domain_error);
+
+    // The eccentric anomaly is an elliptic concept
+    ASSERT_THROW(convert_mean_anomaly_to_eccentric_anomaly(1.0 * rad, 1.2 * one), std::domain_error);
+    ASSERT_THROW(convert_eccentric_anomaly_to_mean_anomaly(1.0 * rad, 1.2 * one), std::domain_error);
 }
 
 TEST_F(ConversionTest, SanitizeAngle)

@@ -220,7 +220,7 @@ TEST_F(TwoLineElementsTest, MeanElements)
     static_assert(decltype(mean)::theory == MeanElementTheory::SGP4);
 
     // The published revolutions per day is converted to an angular rate, so there is a factor of 2π with respect to get_mean_motion()
-    const AngularVelocity expectedMeanMotion = 15.72125391 * 2.0 * std::numbers::pi * rad / (1.0 * day);
+    const AngularVelocity expectedMeanMotion = 15.72125391 * astrea::units::unit_symbols::rev / day;
     ASSERT_TRUE(math::nearly_equal(mean.get_mean_motion(), expectedMeanMotion, REL_TOL));
     ASSERT_TRUE(math::nearly_equal(mean.get_eccentricity(), Unitless(0.0006703), REL_TOL));
     ASSERT_TRUE(math::nearly_equal(mean.get_inclination(), Angle(51.6416 * deg), REL_TOL));

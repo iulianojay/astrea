@@ -215,7 +215,7 @@ TEST_F(GeneralPerturbationsTest, MeanElements)
     static_assert(decltype(mean)::theory == MeanElementTheory::SGP4);
 
     // 15.7 revolutions per day, as an angular rate
-    ASSERT_NEAR(mean.get_mean_motion().numerical_value_in(mp_units::si::unit_symbols::rad / mp_units::si::unit_symbols::s), 15.7 * 2.0 * std::numbers::pi / 86400.0, 1.0e-12);
+    ASSERT_LT(abs(mean.get_mean_motion() - 15.7 * astrea::units::unit_symbols::rev / mp_units::non_si::day), 1.0e-12 * mp_units::si::unit_symbols::rad / mp_units::si::unit_symbols::s);
     ASSERT_EQ(mean.get_eccentricity(), 0.001 * mp_units::one);
     ASSERT_EQ(mean.get_inclination(), 51.6 * deg);
     ASSERT_EQ(mean.get_right_ascension(), 247.5 * deg);

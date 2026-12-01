@@ -92,9 +92,9 @@ GeneralPerturbations::GeneralPerturbations(const nlohmann::json& data) :
 
 MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> GeneralPerturbations::get_mean_elements() const
 {
+    using astrea::units::unit_symbols::rev;
+    using mp_units::non_si::day;
     using mp_units::si::unit_symbols::deg;
-    using mp_units::si::unit_symbols::rad;
-    using mp_units::si::unit_symbols::s;
 
     if (MEAN_ELEMENT_THEORY != "SGP4") {
         throw std::invalid_argument("GP mean elements are only available for the SGP4 mean element theory, not '" + MEAN_ELEMENT_THEORY + "'.");
@@ -104,7 +104,7 @@ MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> GeneralPerturb
     }
 
     // The GP data publishes the mean motion in revolutions per day
-    const AngularVelocity meanMotion = static_cast<double>(*MEAN_MOTION) * (2.0 * std::numbers::pi) * rad / (86400.0 * s);
+    const AngularVelocity meanMotion = static_cast<double>(*MEAN_MOTION) * rev / day;
 
     return { meanMotion,
              static_cast<double>(*ECCENTRICITY) * mp_units::one,
