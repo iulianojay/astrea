@@ -54,5 +54,5 @@ jobs:
         run: |
           git add CHANGELOG.md
           git diff --cached --quiet && echo "No changes to commit" && exit 0
-          git commit -m "docs: update changelog for PR #${{ github.event.pull_request.number }} [skip ci]"
+          git commit -m "docs: update changelog for PR #${{ github.event.pull_request.number }}"
           git push origin HEAD:${{ github.event.pull_request.head.ref }}

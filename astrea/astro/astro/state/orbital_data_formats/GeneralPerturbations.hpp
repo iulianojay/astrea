@@ -24,6 +24,9 @@
 
 #include <nlohmann/json.hpp>
 
+#include <astro/frames/definitions.hpp>
+#include <astro/state/mean_elements/MeanMotionKeplerian.hpp>
+
 namespace astrea {
 namespace astro {
 
@@ -95,6 +98,17 @@ struct GeneralPerturbations { // TODO: Right now, units are implied, but they sh
     std::optional<std::string> TLE_LINE0;         //!< TLE line 0 (usually the satellite name)
     std::optional<std::string> TLE_LINE1;         //!< TLE line 1 (first line of TLE data)
     std::optional<std::string> TLE_LINE2;         //!< TLE line 2 (second line of TLE data)
+
+    /**
+     * @brief Get the SGP4 mean elements of the GP object.
+     *
+     * The mean motion is converted from the published revolutions per day to an angular rate. The elements are
+     * expressed in the TEME frame, in which GP data are published.
+     *
+     * @return The SGP4 mean elements of the GP object.
+     * @throws std::invalid_argument If the mean element theory is not SGP4, or a mean element is missing.
+     */
+    MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> get_mean_elements() const;
 };
 
 /**

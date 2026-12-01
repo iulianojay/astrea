@@ -26,9 +26,10 @@ include(cmake/CPM.cmake)
 # Units
 CPMFindPackage(
     NAME mp-units
-    GIT_TAG master
-    GITHUB_REPOSITORY mpusz/mp-units
-    GIT_SHALLOW TRUE
+    # Pinned to a commit rather than master: master moves daily and its changes broke the build (comparisons of a
+    # quantity with a bare 0.0 stopped compiling). Move this forward deliberately, with the code changes it needs.
+    # A tarball is used because CMake full-clones when GIT_TAG is a bare commit hash, which is very slow.
+    URL https://github.com/mpusz/mp-units/archive/992269d6a95d81d65b66ef2366ddc63a1c39b81f.tar.gz
     SOURCE_SUBDIR src
     SYSTEM YES
     EXCLUDE_FROM_ALL YES

@@ -11,15 +11,20 @@
  * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <cmath>
+#include <numbers>
+
 #include <gtest/gtest.h>
 
 #include <math/operations.hpp>
 #include <units/units.hpp>
 
+#include <astro/frames.hpp>
 #include <astro/platforms/thrusters/Thruster.hpp>
 #include <astro/platforms/vehicles/Spacecraft.hpp>
 #include <astro/state/orbital_data_formats/GeneralPerturbations.hpp>
 #include <astro/systems/system_utilities.hpp>
+#include <astro/time/Date.hpp>
 
 using namespace astrea;
 using namespace astro;
@@ -75,6 +80,55 @@ TEST_F(SpacecraftTest, GpConstructor)
     gp.ARG_OF_PERICENTER = 0.0;
     gp.MEAN_ANOMALY      = 0.0;
     ASSERT_NO_THROW(Spacecraft s(gp));
+}
+
+TEST_F(SpacecraftTest, GpConstructorTreatsAnomalyAsMeanAnomaly)
+{
+    GeneralPerturbations gp;
+    gp.NORAD_CAT_ID      = 25544;
+    gp.OBJECT_NAME       = "ISS";
+    gp.SEMIMAJOR_AXIS    = 7000.0;
+    gp.ECCENTRICITY      = 0.1;
+    gp.INCLINATION       = 51.6;
+    gp.RA_OF_ASC_NODE    = 0.0;
+    gp.ARG_OF_PERICENTER = 0.0;
+    gp.MEAN_ANOMALY      = 90.0;
+    gp.EPOCH             = "2025-09-08T00:00:00";
+    const Spacecraft gpSpacecraft(gp);
+
+    // Solve Kepler's equation for the radius at a mean anomaly of 90 degrees
+    const double ecc = 0.1;
+    double eccentricAnomaly = std::numbers::pi / 2.0;
+    for (int iter = 0; iter < 20; ++iter) {
+        eccentricAnomaly -= (eccentricAnomaly - ecc * std::sin(eccentricAnomaly) - std::numbers::pi / 2.0) / (1.0 - ecc * std::cos(eccentricAnomaly));
+    }
+    const double expectedRadius = 7000.0 * (1.0 - ecc * std::cos(eccentricAnomaly));
+
+    // Reading the mean anomaly as a true anomaly would put the spacecraft ~140 km closer to the central body
+    ASSERT_NEAR(gpSpacecraft.get_initial_state().get_position().norm().numerical_value_in(km), expectedRadius, 5.0);
+}
+
+TEST_F(SpacecraftTest, GpConstructorInterpretsElementsInTemeFrame)
+{
+    GeneralPerturbations gp;
+    gp.NORAD_CAT_ID      = 25544;
+    gp.OBJECT_NAME       = "ISS";
+    gp.SEMIMAJOR_AXIS    = 7000.0;
+    gp.ECCENTRICITY      = 0.0;
+    gp.INCLINATION       = 51.6;
+    gp.RA_OF_ASC_NODE    = 0.0;
+    gp.ARG_OF_PERICENTER = 0.0;
+    gp.MEAN_ANOMALY      = 30.0;
+    gp.EPOCH             = "2025-09-08T00:00:00";
+    const Spacecraft gpSpacecraft(gp);
+
+    // For a circular orbit, the height above the TEME equatorial plane is a * sin(i) * sin(u). Treating the elements as
+    // if they were in the primary frame would be off by tens of kilometers, because the two frames differ by
+    // precession and nutation.
+    const Date epoch(gp.EPOCH.value(), "%Y-%m-%dT%H:%M:%S");
+    const auto temePosition = gpSpacecraft.get_initial_state().get_position().in_frame<frames::earth::teme>(epoch);
+    const double expectedZ  = 7000.0 * std::sin(51.6 * std::numbers::pi / 180.0) * std::sin(30.0 * std::numbers::pi / 180.0);
+    ASSERT_NEAR(temePosition.get_z().numerical_value_in(km), expectedZ, 1.0);
 }
 
 TEST_F(SpacecraftTest, AssignmentOperator)

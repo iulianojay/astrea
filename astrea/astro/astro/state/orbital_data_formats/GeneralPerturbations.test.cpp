@@ -11,6 +11,7 @@
  * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <numbers>
 #include <sstream>
 
 #include <gtest/gtest.h>
@@ -19,7 +20,9 @@
 #include <math/operations.hpp>
 #include <units/units.hpp>
 
+#include <astro/state/mean_elements/MeanKeplerian.hpp>
 #include <astro/state/orbital_data_formats/GeneralPerturbations.hpp>
+#include <astro/systems/system_utilities.hpp>
 
 using namespace astrea;
 using namespace astro;
@@ -200,4 +203,41 @@ TEST_F(GeneralPerturbationsTest, MemberAccess)
 
     ASSERT_TRUE(gp.TLE_LINE2.has_value());
     ASSERT_EQ(gp.TLE_LINE2.value(), "2 25544  51.6416 247.4627 0006703 130.5360 325.0288 15.72125391563537");
+}
+
+TEST_F(GeneralPerturbationsTest, MeanElements)
+{
+    using mp_units::si::unit_symbols::deg;
+    using mp_units::si::unit_symbols::km;
+
+    const GeneralPerturbations gp(data);
+    const auto mean = gp.get_mean_elements();
+    static_assert(decltype(mean)::theory == MeanElementTheory::SGP4);
+
+    // 15.7 revolutions per day, as an angular rate
+    ASSERT_LT(abs(mean.get_mean_motion() - 15.7 * astrea::units::unit_symbols::rev / mp_units::non_si::day), 1.0e-12 * mp_units::si::unit_symbols::rad / mp_units::si::unit_symbols::s);
+    ASSERT_EQ(mean.get_eccentricity(), 0.001 * mp_units::one);
+    ASSERT_EQ(mean.get_inclination(), 51.6 * deg);
+    ASSERT_EQ(mean.get_right_ascension(), 247.5 * deg);
+    ASSERT_EQ(mean.get_argument_of_perigee(), 120.0 * deg);
+    ASSERT_EQ(mean.get_mean_anomaly(), 0.0 * deg);
+
+    // A plausible low earth orbit semimajor axis
+    const MeanKeplerian<frames::earth::teme, MeanElementTheory::SGP4> asMean(mean, get_mu<planets::Earth>());
+    ASSERT_GT(asMean.get_semimajor(), 6600.0 * km);
+    ASSERT_LT(asMean.get_semimajor(), 6900.0 * km);
+}
+
+TEST_F(GeneralPerturbationsTest, MeanElementsRequireSgp4Theory)
+{
+    data["MEAN_ELEMENT_THEORY"] = "DSST";
+    const GeneralPerturbations gp(data);
+    ASSERT_THROW(gp.get_mean_elements(), std::invalid_argument);
+}
+
+TEST_F(GeneralPerturbationsTest, MeanElementsRequireAllElements)
+{
+    data.erase("MEAN_MOTION");
+    const GeneralPerturbations gp(data);
+    ASSERT_THROW(gp.get_mean_elements(), std::invalid_argument);
 }
