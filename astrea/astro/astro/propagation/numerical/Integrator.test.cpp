@@ -18,9 +18,9 @@
 
 #include <astro/platforms/Vehicle.hpp>
 #include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>
-#include <astro/propagation/equations_of_motion/StateTransitionMatrix.hpp>
 #include <astro/propagation/numerical/Integrator.hpp>
 #include <astro/state/StateHistory.hpp>
+#include <astro/state/orbital_elements/jacobians/Jacobian.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <astro/time/Date.hpp>
 #include <astro/time/Interval.hpp>
@@ -39,10 +39,7 @@ class DummyEOM : public EquationsOfMotion {
         return OrbitalElementPartials();
     }
 
-    StateTransitionMatrix compute_stm(const State& state, const Vehicle& vehicle) const override
-    {
-        return StateTransitionMatrix();
-    }
+    Jacobian compute_jacobian(const State& state, const Vehicle& vehicle) const override { return Jacobian(); }
 
     constexpr std::size_t get_expected_set_id() const override { return 0; }
 

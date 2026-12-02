@@ -20,10 +20,10 @@
 #include <units/units.hpp>
 
 #include <astro/platforms/Vehicle.hpp>
-#include <astro/propagation/equations_of_motion/StateTransitionMatrix.hpp>
 #include <astro/propagation/equations_of_motion/TwoBody.hpp>
 #include <astro/state/State.hpp>
 #include <astro/state/orbital_elements/Cartesian.hpp>
+#include <astro/state/orbital_elements/stms/StateTransitionMatrix.hpp>
 
 
 using namespace mp_units;

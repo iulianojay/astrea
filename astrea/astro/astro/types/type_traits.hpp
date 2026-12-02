@@ -18,6 +18,8 @@
  */
 #pragma once
 
+#include <tuple>
+
 #include <type_traits>
 
 namespace astrea {
@@ -25,6 +27,9 @@ namespace astro {
 
 template <typename T>
 using remove_cv_ref = std::remove_cv_t<std::remove_reference_t<T>>;
+
+template <typename... Tuples>
+using tuple_cat_type_t = decltype(std::tuple_cat(std::declval<Tuples>()...));
 
 } // namespace astro
 } // namespace astrea

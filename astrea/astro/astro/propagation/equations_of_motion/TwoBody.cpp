@@ -18,9 +18,10 @@
 
 #include <astro/frames/framework/CartesianVector.hpp>
 #include <astro/platforms/Vehicle.hpp>
-#include <astro/propagation/equations_of_motion/StateTransitionMatrix.hpp>
 #include <astro/state/State.hpp>
 #include <astro/state/orbital_elements/Cartesian.hpp>
+#include <astro/state/orbital_elements/jacobians/CartesianJacobian.hpp>
+#include <astro/state/orbital_elements/jacobians/Jacobian.hpp>
 
 namespace astrea {
 namespace astro {
@@ -54,7 +55,7 @@ OrbitalElementPartials TwoBody::compute_dynamics(
 }
 
 
-StateTransitionMatrix TwoBody::compute_stm(const State& state, const Vehicle& vehicle) const
+Jacobian TwoBody::compute_jacobian(const State& state, const Vehicle& vehicle) const
 {
     /*
         |   0       0       0        1        0        0    |
@@ -85,25 +86,25 @@ StateTransitionMatrix TwoBody::compute_stm(const State& state, const Vehicle& ve
     const auto muOverR3      = mu / pow<3>(R);
     const auto threeMuOverR5 = 3 * mu / pow<5>(R);
 
-    StateTransitionMatrix stm;
+    CartesianJacobian<frames::primary> jacobian;
 
-    stm.set<0, 3>(1.0 * one);
-    stm.set<1, 4>(1.0 * one);
-    stm.set<2, 5>(1.0 * one);
+    jacobian.get<0, 3>() = 1.0 * one;
+    jacobian.get<1, 4>() = 1.0 * one;
+    jacobian.get<2, 5>() = 1.0 * one;
 
-    stm.set<3, 0>(-muOverR3 + threeMuOverR5 * x * x);
-    stm.set<3, 1>(threeMuOverR5 * x * y);
-    stm.set<3, 2>(threeMuOverR5 * x * z);
+    jacobian.get<3, 0>() = -muOverR3 + threeMuOverR5 * x * x;
+    jacobian.get<3, 1>() = threeMuOverR5 * x * y;
+    jacobian.get<3, 2>() = threeMuOverR5 * x * z;
 
-    stm.set<4, 0>(threeMuOverR5 * y * x);
-    stm.set<4, 1>(-muOverR3 + threeMuOverR5 * y * y);
-    stm.set<4, 2>(threeMuOverR5 * y * z);
+    jacobian.get<4, 0>() = threeMuOverR5 * y * x;
+    jacobian.get<4, 1>() = -muOverR3 + threeMuOverR5 * y * y;
+    jacobian.get<4, 2>() = threeMuOverR5 * y * z;
 
-    stm.set<5, 0>(threeMuOverR5 * z * x);
-    stm.set<5, 1>(threeMuOverR5 * z * y);
-    stm.set<5, 2>(-muOverR3 + threeMuOverR5 * z * z);
+    jacobian.get<5, 0>() = threeMuOverR5 * z * x;
+    jacobian.get<5, 1>() = threeMuOverR5 * z * y;
+    jacobian.get<5, 2>() = -muOverR3 + threeMuOverR5 * z * z;
 
-    return stm;
+    return Jacobian(jacobian);
 }
 
 } // namespace astro

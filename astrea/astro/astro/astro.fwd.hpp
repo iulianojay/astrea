@@ -73,10 +73,22 @@ struct GeneralPerturbations;
 class OrbitalElements;
 class OrbitalElementPartials;
 
+template <IsFrame auto _frame_>
 class CartesianStm;
+template <IsFrame auto _frame_>
 class KeplerianStm;
+template <IsFrame auto _frame_>
 class EquinoctialStm;
 class StateTransitionMatrix;
+class StateTransitionMatrixRate;
+
+template <IsFrame auto _frame_>
+class CartesianJacobian;
+template <IsFrame auto _frame_>
+class KeplerianJacobian;
+template <IsFrame auto _frame_>
+class EquinoctialJacobian;
+class Jacobian;
 
 // Quaternions
 template <IsFrame auto _in_frame_, IsFrame auto _out_frame_>

@@ -13,17 +13,23 @@
 
 #include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>
 
+#include <cmath>
+#include <mp-units/math.h>
 #include <optional>
+#include <utility>
 
 #include <mp-units/systems/si.h>
 
 #include <astro/platforms/Vehicle.hpp>
-#include <astro/propagation/equations_of_motion/StateTransitionMatrix.hpp>
 #include <astro/propagation/force_models/ForceModel.hpp>
 #include <astro/propagation/force_models/Perturbation.hpp>
 #include <astro/state/State.hpp>
 #include <astro/state/attitude/Attitude.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
+#include <astro/state/orbital_elements/jacobians/CartesianJacobian.hpp>
+#include <astro/state/orbital_elements/jacobians/EquinoctialJacobian.hpp>
+#include <astro/state/orbital_elements/jacobians/Jacobian.hpp>
+#include <astro/state/orbital_elements/jacobians/KeplerianJacobian.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <astro/types/typedefs.hpp>
 
@@ -35,6 +41,78 @@ using mp_units::si::unit_symbols::s;
 
 namespace astrea {
 namespace astro {
+
+namespace {
+
+template <typename ElemT>
+struct JacobianTypeFor;
+
+template <IsFrame auto frame>
+struct JacobianTypeFor<Cartesian<frame>> {
+    using type = CartesianJacobian<frame>;
+};
+
+template <IsFrame auto frame>
+struct JacobianTypeFor<Keplerian<frame>> {
+    using type = KeplerianJacobian<frame>;
+};
+
+template <IsFrame auto frame>
+struct JacobianTypeFor<Equinoctial<frame>> {
+    using type = EquinoctialJacobian<frame>;
+};
+
+template <typename ElemT>
+struct PartialTypeFor;
+
+template <IsFrame auto frame>
+struct PartialTypeFor<Cartesian<frame>> {
+    using type = CartesianPartial<frame>;
+};
+
+template <IsFrame auto frame>
+struct PartialTypeFor<Keplerian<frame>> {
+    using type = KeplerianPartial<frame>;
+};
+
+template <IsFrame auto frame>
+struct PartialTypeFor<Equinoctial<frame>> {
+    using type = EquinoctialPartial<frame>;
+};
+
+template <std::size_t col, typename ElemT, typename JacobianT, typename EvalPartial>
+void fill_jacobian_column(const ElemT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial)
+{
+    constexpr Unitless relPerturbation = 1.0e-8 * one;
+
+    ElemT elementsPlus  = elements0;
+    ElemT elementsMinus = elements0;
+
+    using ElemScalar         = std::remove_cvref_t<decltype(elements0.template get<col>())>;
+    const ElemScalar x0      = elements0.template get<col>();
+    const ElemScalar absStep = 1.0e-8 * ElemScalar::unit;
+    const ElemScalar dsi     = abs(x0) * relPerturbation + absStep;
+
+    elementsPlus.template get<col>() += dsi;
+    elementsMinus.template get<col>() -= dsi;
+
+    const auto twoDsi = elementsPlus.template get<col>() - elementsMinus.template get<col>();
+
+    const auto fPlus  = eval_partial(elementsPlus);
+    const auto fMinus = eval_partial(elementsMinus);
+
+    [&]<std::size_t... row>(std::index_sequence<row...>) {
+        ((jacobian.template get<row, col>() = (fPlus.template get<row>() - fMinus.template get<row>()) / twoDsi), ...);
+    }(std::make_index_sequence<JacobianT::size>{});
+}
+
+template <typename ElemT, typename JacobianT, typename EvalPartial, std::size_t... col>
+void fill_jacobian(const ElemT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial, std::index_sequence<col...>)
+{
+    (fill_jacobian_column<col>(elements0, jacobian, eval_partial), ...);
+}
+
+} // namespace
 
 EquationsOfMotion::EquationsOfMotion(const ForceModel& forces) :
     forces(forces)
@@ -103,10 +181,37 @@ UserDefinedStatePartial
     }
 }
 
-StateTransitionMatrix EquationsOfMotion::compute_stm(const State& state, const Vehicle& vehicle) const
+Jacobian EquationsOfMotion::compute_jacobian(const State& state, const Vehicle& vehicle) const
 {
-    // Default to numerical STM using finite differences if not overridden by the specific equations of motion implementation
-    return StateTransitionMatrix(*this, state, vehicle);
+    return std::visit(
+        [&](const auto& elements) -> Jacobian {
+            using ElemT = std::remove_cvref_t<decltype(elements)>;
+
+            using JacobianT = typename JacobianTypeFor<ElemT>::type;
+            using PartialT  = typename PartialTypeFor<ElemT>::type;
+
+            const auto eval_partial = [&](const ElemT& perturbedElements) -> PartialT {
+                State perturbedState = state;
+                perturbedState.set_elements(perturbedElements);
+
+                const Perturbation perts =
+                    (forces.size() > 0) ? forces.compute_perturbations(perturbedState, vehicle) : Perturbation();
+                const Perturbation control = vehicle.get_control_authority(perturbedState);
+
+                const OrbitalElementPartials partials = compute_dynamics(perturbedState, vehicle, perts.force, control.force);
+
+                if (!std::holds_alternative<PartialT>(partials.extract())) {
+                    throw std::runtime_error("Dynamics partial type does not match the state element type.");
+                }
+                return std::get<PartialT>(partials.extract());
+            };
+
+            JacobianT jacobian;
+            fill_jacobian(elements, jacobian, eval_partial, std::make_index_sequence<JacobianT::size>{});
+            return Jacobian(jacobian);
+        },
+        state.get_elements().extract()
+    );
 }
 
 } // namespace astro
