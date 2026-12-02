@@ -78,44 +78,51 @@ class StmInterfaceTest : public testing::Test {
 
     static const EarthCartesianStm get_cartesian_stm(const double& start = 0.0)
     {
-        return EarthCartesianStm(
-            (start + 1.0) * one,
-            (start + 2.0) * one,
-            (start + 3.0) * one,
-            (start + 4.0) * s,
-            (start + 5.0) * s,
-            (start + 6.0) * s,
-            (start + 7.0) * one,
-            (start + 8.0) * one,
-            (start + 9.0) * one,
-            (start + 10.0) * s,
-            (start + 11.0) * s,
-            (start + 12.0) * s,
-            (start + 13.0) * one,
-            (start + 14.0) * one,
-            (start + 15.0) * one,
-            (start + 16.0) / s,
-            (start + 17.0) / s,
-            (start + 18.0) / s,
-            (start + 19.0) / s,
-            (start + 20.0) / s,
-            (start + 21.0) / s,
-            (start + 22.0) * one,
-            (start + 23.0) * one,
-            (start + 24.0) * one,
-            (start + 25.0) / s,
-            (start + 26.0) / s,
-            (start + 27.0) / s,
-            (start + 28.0) / one,
-            (start + 29.0) / one,
-            (start + 30.0) / one,
-            (start + 31.0) / s,
-            (start + 32.0) / s,
-            (start + 33.0) / s,
-            (start + 34.0) / one,
-            (start + 35.0) / one,
-            (start + 36.0) / one
-        );
+        EarthCartesianStm stm;
+
+        stm.get<0, 0>() = (start + 1.0) * one;
+        stm.get<0, 1>() = (start + 2.0) * one;
+        stm.get<0, 2>() = (start + 3.0) * one;
+        stm.get<0, 3>() = (start + 4.0) * s;
+        stm.get<0, 4>() = (start + 5.0) * s;
+        stm.get<0, 5>() = (start + 6.0) * s;
+
+        stm.get<1, 0>() = (start + 7.0) * one;
+        stm.get<1, 1>() = (start + 8.0) * one;
+        stm.get<1, 2>() = (start + 9.0) * one;
+        stm.get<1, 3>() = (start + 10.0) * s;
+        stm.get<1, 4>() = (start + 11.0) * s;
+        stm.get<1, 5>() = (start + 12.0) * s;
+
+        stm.get<2, 0>() = (start + 13.0) * one;
+        stm.get<2, 1>() = (start + 14.0) * one;
+        stm.get<2, 2>() = (start + 15.0) * one;
+        stm.get<2, 3>() = (start + 16.0) * s;
+        stm.get<2, 4>() = (start + 17.0) * s;
+        stm.get<2, 5>() = (start + 18.0) * s;
+
+        stm.get<3, 0>() = (start + 19.0) / s;
+        stm.get<3, 1>() = (start + 20.0) / s;
+        stm.get<3, 2>() = (start + 21.0) / s;
+        stm.get<3, 3>() = (start + 22.0) * one;
+        stm.get<3, 4>() = (start + 23.0) * one;
+        stm.get<3, 5>() = (start + 24.0) * one;
+
+        stm.get<4, 0>() = (start + 25.0) / s;
+        stm.get<4, 1>() = (start + 26.0) / s;
+        stm.get<4, 2>() = (start + 27.0) / s;
+        stm.get<4, 3>() = (start + 28.0) * one;
+        stm.get<4, 4>() = (start + 29.0) * one;
+        stm.get<4, 5>() = (start + 30.0) * one;
+
+        stm.get<5, 0>() = (start + 31.0) / s;
+        stm.get<5, 1>() = (start + 32.0) / s;
+        stm.get<5, 2>() = (start + 33.0) / s;
+        stm.get<5, 3>() = (start + 34.0) * one;
+        stm.get<5, 4>() = (start + 35.0) * one;
+        stm.get<5, 5>() = (start + 36.0) * one;
+
+        return stm;
     }
 };
 
@@ -133,15 +140,7 @@ TEST_F(StmInterfaceTest, DefaultConstructor) { ASSERT_NO_THROW(EarthCartesianStm
 
 TEST_F(StmInterfaceTest, ElementConstructor)
 {
-    EarthCartesianStm stm{ (start + 1.0) * one,  (start + 2.0) * one,  (start + 3.0) * one,  (start + 4.0) * s,
-                           (start + 5.0) * s,    (start + 6.0) * s,    (start + 7.0) * one,  (start + 8.0) * one,
-                           (start + 9.0) * one,  (start + 10.0) * s,   (start + 11.0) * s,   (start + 12.0) * s,
-                           (start + 13.0) * one, (start + 14.0) * one, (start + 15.0) * one, (start + 16.0) / s,
-                           (start + 17.0) / s,   (start + 18.0) / s,   (start + 19.0) / s,   (start + 20.0) / s,
-                           (start + 21.0) / s,   (start + 22.0) * one, (start + 23.0) * one, (start + 24.0) * one,
-                           (start + 25.0) / s,   (start + 26.0) / s,   (start + 27.0) / s,   (start + 28.0) / one,
-                           (start + 29.0) / one, (start + 30.0) / one, (start + 31.0) / s,   (start + 32.0) / s,
-                           (start + 33.0) / s,   (start + 34.0) / one, (start + 35.0) / one, (start + 36.0) / one };
+    EarthCartesianStm stm = get_cartesian_stm();
     SUCCEED();
 }
 

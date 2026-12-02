@@ -18,28 +18,29 @@
  */
 #pragma once
 
+#include <iosfwd>
 #include <variant>
-
-#include <mp-units/concepts.h>
 
 #include <units/units.hpp>
 
 #include <astro/astro.fwd.hpp>
-#include <astro/frames.hpp>
-#include <astro/state/framework/ElementMatrix.hpp>
-#include <astro/state/framework/StmInterface.hpp>
+#include <astro/frames/definitions/frame_registry.hpp>
 #include <astro/state/orbital_elements/stms/CartesianStm.hpp>
 #include <astro/state/orbital_elements/stms/EquinoctialStm.hpp>
 #include <astro/state/orbital_elements/stms/KeplerianStm.hpp>
 #include <astro/types/type_traits.hpp>
+#include <astro/types/variant_util.hpp>
 
 namespace astrea {
 namespace astro {
 
 template <template <auto> class... FrameIndexedTypes>
 using StmVariant = typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
-    typename detail::apply_nttp_template<Cartesian, detail::AllRegisteredFrames>::type,
-    typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
+    typename astrea::astro::detail::apply_nttp_template<CartesianStm, astrea::astro::detail::AllRegisteredFrames>::type,
+    typename astrea::astro::detail::apply_nttp_template<FrameIndexedTypes, astrea::astro::detail::AllRegisteredFrames>::type...>::type>::type;
+
+template <typename T>
+concept IsFrameAwareStm = requires { T::frame; };
 
 template <typename T>
 concept IsStm = requires(T) {
@@ -49,19 +50,45 @@ concept IsStm = requires(T) {
     std::is_move_constructible<T>::value;
     std::is_destructible<T>::value;
     requires !std::is_same<T, StateTransitionMatrix>::value;
-    requires IsFrameAware<T>;
+    requires IsFrameAwareStm<T>;
     typename T::StmTag;
 };
 
 class StateTransitionMatrix {
 
-    using VariantType = StmVariant<CartesianStm, KeplerianStm, EquinoctialStm>;
+    using VariantType = StmVariant<KeplerianStm, EquinoctialStm>;
+
+    friend std::ostream& operator<<(std::ostream& os, const StateTransitionMatrix& stm);
 
   public:
     /**
      * @brief Default constructor for StateTransitionMatrix.
      */
-    StateTransitionMatrix() = default;
+    StateTransitionMatrix() :
+        _stm(CartesianStm<frames::primary>())
+    {
+    }
+
+    template <IsFrame auto frame>
+        requires(IsRegisteredFrame<frame>)
+    StateTransitionMatrix(CartesianStm<frame> stm) :
+        _stm(stm)
+    {
+    }
+
+    template <IsFrame auto frame>
+        requires(IsRegisteredFrame<frame>)
+    StateTransitionMatrix(KeplerianStm<frame> stm) :
+        _stm(stm)
+    {
+    }
+
+    template <IsFrame auto frame>
+        requires(IsRegisteredFrame<frame>)
+    StateTransitionMatrix(EquinoctialStm<frame> stm) :
+        _stm(stm)
+    {
+    }
 
     /**
      * @brief Default destructor for StateTransitionMatrix.
@@ -78,6 +105,32 @@ class StateTransitionMatrix {
      * @param vehicle Vehicle object
      */
     StateTransitionMatrix(const EquationsOfMotion& eom, const State& state, const Vehicle& vehicle);
+
+    bool operator==(const StateTransitionMatrix& other) const;
+    StateTransitionMatrix operator+(const StateTransitionMatrix& other) const;
+    StateTransitionMatrix& operator+=(const StateTransitionMatrix& other);
+    StateTransitionMatrix operator-(const StateTransitionMatrix& other) const;
+    StateTransitionMatrix& operator-=(const StateTransitionMatrix& other);
+
+    StateTransitionMatrix operator*(const Unitless& multiplier) const;
+    StateTransitionMatrix& operator*=(const Unitless& multiplier);
+    StateTransitionMatrix operator/(const Unitless& divisor) const;
+    StateTransitionMatrix& operator/=(const Unitless& divisor);
+
+    OrbitalElements operator*(const OrbitalElements& deltaState) const;
+
+    std::vector<double> force_to_double_vector() const;
+
+    const VariantType& extract() const;
+    VariantType& extract();
+
+    constexpr std::size_t index() const { return _stm.index(); }
+
+    template <typename T>
+    static constexpr std::size_t get_set_id()
+    {
+        return get_variant_index<VariantType, T, 0>();
+    }
 
   private:
     VariantType _stm; //!< The underlying variant representing the STM.

@@ -23,7 +23,7 @@
 #include <astro/propagation/equations_of_motion/TwoBody.hpp>
 #include <astro/state/State.hpp>
 #include <astro/state/orbital_elements/Cartesian.hpp>
-#include <astro/state/orbital_elements/stms/StateTransitionMatrix.hpp>
+#include <astro/state/orbital_elements/jacobians/Jacobian.hpp>
 
 
 using namespace mp_units;
@@ -61,14 +61,14 @@ OrbitalElementPartials CowellsMethod::compute_dynamics(
 }
 
 
-StateTransitionMatrix CowellsMethod::compute_stm(const State& state, const Vehicle& vehicle) const
+Jacobian CowellsMethod::compute_jacobian(const State& state, const Vehicle& vehicle) const
 {
     if (forces.size() == 0) {
-        // If no perturbations, use two-body STM
+        // If no perturbations, use two-body Jacobian.
         const TwoBody twoBody;
-        return twoBody.compute_stm(state, vehicle);
+        return twoBody.compute_jacobian(state, vehicle);
     }
-    return StateTransitionMatrix(*this, state, vehicle);
+    return EquationsOfMotion::compute_jacobian(state, vehicle);
 }
 
 } // namespace astro

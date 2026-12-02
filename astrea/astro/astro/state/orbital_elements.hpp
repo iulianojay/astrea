@@ -22,4 +22,6 @@
 #include <astro/state/orbital_elements/Equinoctial.hpp>
 #include <astro/state/orbital_elements/Keplerian.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
+#include <astro/state/orbital_elements/jacobians.hpp>
 #include <astro/state/orbital_elements/partials.hpp>
+#include <astro/state/orbital_elements/stms.hpp>

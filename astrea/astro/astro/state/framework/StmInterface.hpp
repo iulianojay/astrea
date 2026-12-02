@@ -33,10 +33,10 @@ namespace astro {
 namespace {
 
 template <typename PartialType, typename StateTuple, typename Seq>
-struct ColMajorTuplePack;
+struct StmColMajorTuplePack;
 
 template <typename PartialType, typename StateTuple, std::size_t... I>
-struct ColMajorTuplePack<PartialType, StateTuple, std::index_sequence<I...>> {
+struct StmColMajorTuplePack<PartialType, StateTuple, std::index_sequence<I...>> {
     using type = tuple_cat_type_t<typename PartialType::template partial_in_tuple<std::tuple_element_t<I, StateTuple>>...>;
 };
 
@@ -66,7 +66,7 @@ inline consteval auto get_stm_partial_matrix()
     // > -> std::tuple<ds0/ds00, ds1/ds00, ..., dsn/ds00, ds0/ds01, ds1/ds01, ..., dsn/ds01, ...>
     //
     using ColMajorTupleType =
-        typename ColMajorTuplePack<StateArrayType, StateTuple, std::make_index_sequence<std::tuple_size_v<StateTuple>>>::type;
+        typename StmColMajorTuplePack<StateArrayType, StateTuple, std::make_index_sequence<std::tuple_size_v<StateTuple>>>::type;
 
     // Take the flat tuple and convert it into an ElementMatrix of the correct size
     //
