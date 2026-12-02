@@ -1,8 +1,8 @@
 /**
- * @file CartesianStm.hpp
+ * @file covariance.hpp
  * @author Jay Iuliano (iuliano.jay@gmail.com)
- * @brief This file defines the CartesianStm class and its associated methods.
- * @date 2025-08-02
+ * @brief Utility header to include all covariance headers.
+ * @date 2026-12-02
  *
  * @copyright Copyright (c) 2025-2026 Jay Iuliano
  *
@@ -18,28 +18,4 @@
  */
 #pragma once
 
-#include <astro/frames.hpp>
-#include <astro/state/framework/StmInterface.hpp>
-#include <astro/state/orbital_elements/Cartesian.hpp>
-
-namespace astrea {
-namespace astro {
-
-template <IsFrame auto _frame_>
-class CartesianStm : public StmInterface<CartesianStm<_frame_>, Cartesian<_frame_>> {
-    using BaseType = StmInterface<CartesianStm<_frame_>, Cartesian<_frame_>>;
-
-    friend std::ostream& operator<<(std::ostream& os, CartesianStm const& stm)
-    {
-        os << stm._elements << " (CartesianStm)";
-        return os;
-    }
-
-  public:
-    static constexpr auto frame = _frame_;
-    using BaseType::BaseType;
-    using BaseType::operator=;
-};
-
-} // namespace astro
-} // namespace astrea
+#include <astro/state/covariance/Covariance.hpp>

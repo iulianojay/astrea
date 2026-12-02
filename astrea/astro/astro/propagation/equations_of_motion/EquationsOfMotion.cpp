@@ -26,10 +26,7 @@
 #include <astro/state/State.hpp>
 #include <astro/state/attitude/Attitude.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
-#include <astro/state/orbital_elements/jacobians/CartesianJacobian.hpp>
-#include <astro/state/orbital_elements/jacobians/EquinoctialJacobian.hpp>
 #include <astro/state/orbital_elements/jacobians/Jacobian.hpp>
-#include <astro/state/orbital_elements/jacobians/KeplerianJacobian.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <astro/types/typedefs.hpp>
 

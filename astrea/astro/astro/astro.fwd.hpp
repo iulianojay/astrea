@@ -73,22 +73,36 @@ struct GeneralPerturbations;
 class OrbitalElements;
 class OrbitalElementPartials;
 
+template <typename State_T, IsFrame auto _frame_>
+class StmBase;
 template <IsFrame auto _frame_>
-class CartesianStm;
+using CartesianStm = StmBase<Cartesian<_frame_>, _frame_>;
 template <IsFrame auto _frame_>
-class KeplerianStm;
+using KeplerianStm = StmBase<Keplerian<_frame_>, _frame_>;
 template <IsFrame auto _frame_>
-class EquinoctialStm;
+using EquinoctialStm = StmBase<Equinoctial<_frame_>, _frame_>;
 class StateTransitionMatrix;
 class StateTransitionMatrixRate;
 
+template <typename State_T, IsFrame auto _frame_>
+class JacobianBase;
 template <IsFrame auto _frame_>
-class CartesianJacobian;
+using CartesianJacobian = JacobianBase<Cartesian<_frame_>, _frame_>;
 template <IsFrame auto _frame_>
-class KeplerianJacobian;
+using KeplerianJacobian = JacobianBase<Keplerian<_frame_>, _frame_>;
 template <IsFrame auto _frame_>
-class EquinoctialJacobian;
+using EquinoctialJacobian = JacobianBase<Equinoctial<_frame_>, _frame_>;
 class Jacobian;
+
+template <typename State_T, IsFrame auto _frame_>
+class CovarianceBase;
+template <IsFrame auto _frame_>
+using CartesianCovariance = CovarianceBase<Cartesian<_frame_>, _frame_>;
+template <IsFrame auto _frame_>
+using KeplerianCovariance = CovarianceBase<Keplerian<_frame_>, _frame_>;
+template <IsFrame auto _frame_>
+using EquinoctialCovariance = CovarianceBase<Equinoctial<_frame_>, _frame_>;
+class Covariance;
 
 // Quaternions
 template <IsFrame auto _in_frame_, IsFrame auto _out_frame_>

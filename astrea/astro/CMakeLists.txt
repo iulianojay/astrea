@@ -56,6 +56,7 @@ set(ASTRO_SOURCES
     ${ASTRO_BASE}/propagation/equations_of_motion/TwoBody.cpp
 
     ${ASTRO_BASE}/state/orbital_elements/jacobians/Jacobian.cpp
+    ${ASTRO_BASE}/state/covariance/Covariance.cpp
     ${ASTRO_BASE}/state/orbital_elements/stms/StateTransitionMatrix.cpp
     ${ASTRO_BASE}/state/orbital_elements/stms/StateTransitionMatrixRate.cpp
 
@@ -172,12 +173,15 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/state/StateHistory.hpp
     ${ASTRO_BASE}/state/UserDefinedState.hpp
     ${ASTRO_BASE}/state/UserDefinedStatePartial.hpp
+    ${ASTRO_BASE}/state/covariance.hpp
 
     ${ASTRO_BASE}/state/framework/AngularElementsInterface.hpp
+    ${ASTRO_BASE}/state/framework/CovarianceBase.hpp
     ${ASTRO_BASE}/state/framework/ElementMatrix.hpp
+    ${ASTRO_BASE}/state/framework/JacobianBase.hpp
     ${ASTRO_BASE}/state/framework/MeanElementsInterface.hpp
     ${ASTRO_BASE}/state/framework/OrbitalElementsInterface.hpp
-    ${ASTRO_BASE}/state/framework/StmInterface.hpp
+    ${ASTRO_BASE}/state/framework/StmBase.hpp
 
     ${ASTRO_BASE}/state/attitude/Attitude.hpp
     ${ASTRO_BASE}/state/attitude/Quaternion.hpp
@@ -203,6 +207,8 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/state/orbital_elements/Equinoctial.hpp
     ${ASTRO_BASE}/state/orbital_elements/Keplerian.hpp
     ${ASTRO_BASE}/state/orbital_elements/OrbitalElements.hpp
+
+    ${ASTRO_BASE}/state/covariance/Covariance.hpp
     
     ${ASTRO_BASE}/state/orbital_elements/partials/CartesianPartial.hpp
     ${ASTRO_BASE}/state/orbital_elements/partials/KeplerianPartial.hpp

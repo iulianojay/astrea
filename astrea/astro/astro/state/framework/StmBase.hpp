@@ -1,7 +1,7 @@
 /**
- * @file JacobianInterface.hpp
+ * @file StmBase.hpp
  * @author Jay Iuliano (iuliano.jay@gmail.com)
- * @brief This file defines the JacobianInterface class and its associated methods.
+ * @brief This file defines the StmBase class and its associated methods.
  * @date 2025-08-02
  *
  * @copyright Copyright (c) 2025 Jay Iuliano
@@ -18,6 +18,7 @@
  */
 #pragma once
 
+#include <iosfwd>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -33,52 +34,45 @@ namespace astro {
 namespace {
 
 template <typename PartialType, typename StateTuple, typename Seq>
-struct JacobianColMajorTuplePack;
+struct StmColMajorTuplePack;
 
 template <typename PartialType, typename StateTuple, std::size_t... I>
-struct JacobianColMajorTuplePack<PartialType, StateTuple, std::index_sequence<I...>> {
+struct StmColMajorTuplePack<PartialType, StateTuple, std::index_sequence<I...>> {
     using type = tuple_cat_type_t<typename PartialType::template partial_in_tuple<std::tuple_element_t<I, StateTuple>>...>;
 };
 
 } // namespace
 
 template <typename StateArrayType>
-inline consteval auto get_jacobian_partial_matrix()
+inline consteval auto get_stm_partial_matrix()
 {
     /**
-     * f(s) = [f0(s), f1(s), ..., fn(s)] where fi is the ith component of the equations of motion (i.e. the partial of some state representation)
+     * s = [s0, s1, ..., sn] where si is the ith component of the state vector
      *
-     * df/ds = |df0/ds0, df0/ds1, ..., df0/dsn| where dfi/ds is the partial derivative of the ith component with respect to the state vector
-     *         |df1/ds0, df1/ds1, ..., df1/dsn| so each column follows the pattern (dsi/dt)/dsj
-     *         | ...                          |
-     *         |dfn/ds0, dfn/ds1, ..., dfn/dsn|
+     * ds/ds0 = |ds0/ds00, ds0/ds01, ..., ds0/ds0n| where dsi/ds0j is the partial derivative of the ith component with
+     *          |ds1/ds00, ds1/ds01, ..., ds1/ds0n| respect to the state vector so each column follows the pattern
+     *          | ...                             | (dsi/dt)/ds0j
+     *          |dsn/ds00, dsn/ds01, ..., dsn/ds0n|
      */
     using StateTuple = typename StateArrayType::TupleType;
-
-    // The partial of the state partial array with respect to each element of the state array, which is an ElementMatrix
-    //
-    // ElementMatrix<n, 1, ds0/dt, ds1/dt, ..., dsn/dt> = ElementMatrix<n, 1, f0, f1, ..., fn>
-    //
-    // where fi is the partial of the state array with respect to the ith element of the state array
-    using StateArrayPartialType = typename StateArrayType::template partial_in<Time>; // Partial in time is assumed
 
     // Get the partials of the state array with respect to each element of the state array as a tuple, then concatenate
     // all the tuples
     //
     // std::tuple<
-    //   std::tuple<df0/ds0, df1/ds0, ..., dfn/ds0>
-    //   std::tuple<df0/ds1, df1/ds1, ..., dfn/ds1>
-    //   std::tuple<df0/ds2, df1/ds2, ..., dfn/ds2>
+    //   std::tuple<ds0/ds00, ds1/ds00, ..., dsn/ds00>
+    //   std::tuple<ds0/ds01, ds1/ds01, ..., dsn/ds01>
+    //   std::tuple<ds0/ds02, ds1/ds02, ..., dsn/ds02>
     //   ...
-    // > -> std::tuple<df0/ds0, df1/ds0, ..., dfn/ds0, df0/ds1, df1/ds1, ..., dfn/ds1, ...>
+    // > -> std::tuple<ds0/ds00, ds1/ds00, ..., dsn/ds00, ds0/ds01, ds1/ds01, ..., dsn/ds01, ...>
     //
     using ColMajorTupleType =
-        typename JacobianColMajorTuplePack<StateArrayPartialType, StateTuple, std::make_index_sequence<std::tuple_size_v<StateTuple>>>::type;
+        typename StmColMajorTuplePack<StateArrayType, StateTuple, std::make_index_sequence<std::tuple_size_v<StateTuple>>>::type;
 
     // Take the flat tuple and convert it into an ElementMatrix of the correct size
     //
-    // std::tuple<df0/ds0, df1/ds0, ..., dfn/ds0, df0/ds1, df1/ds1, ..., dfn/ds1, ...> ->
-    // ElementMatrix<size, size, df0/ds0, df1/ds0, ..., dfn/ds0, df0/ds1, df1/ds1, ..., dfn/ds1, ...>
+    // std::tuple<ds0/ds00, ds1/ds00, ..., dsn/ds00, ds0/ds01, ds1/ds01, ..., dsn/ds01, ...> ->
+    // ElementMatrix<size, size, ds0/ds00, ds1/ds00, ..., dsn/ds00, ds0/ds01, ds1/ds01, ..., dsn/ds01, ...>
     //
     const auto colMajorElementMatrix = [&]<std::size_t... idx>(std::index_sequence<idx...>) {
         return ElementMatrix<StateArrayType::size, StateArrayType::size, remove_cv_ref<std::tuple_element_t<idx, ColMajorTupleType>>...>{
@@ -91,52 +85,45 @@ inline consteval auto get_jacobian_partial_matrix()
 }
 
 template <typename T>
-concept IsJacobianImpl = requires {
+concept IsStmImpl = requires {
     typename T::MatrixType;
-    typename T::JacobianTag;
+    typename T::StmTag;
     requires IsFrame<std::remove_cvref_t<decltype(T::frame)>>;
 };
 
 template <typename Derived_T, typename Derived_U>
-concept IsCompatibleJacobian = IsJacobianImpl<Derived_U> && IsJacobianImpl<Derived_T> &&
-                               IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
-                               equivalent(Derived_T::frame, Derived_U::frame);
+concept IsCompatibleStm = IsStmImpl<Derived_U> && IsStmImpl<Derived_T> &&
+                          IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
+                          equivalent(Derived_T::frame, Derived_U::frame);
 
 template <typename Derived_T, typename Array_T>
-struct JacobianInterfaceBase;
+struct StmBaseImpl;
 
 template <typename Derived_T, std::size_t _size_, typename... Elements_T>
-struct JacobianInterfaceBase<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
+struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
 
     static constexpr std::size_t size = _size_;                      //!< The width of the matrix
-    using MatrixType = ElementMatrix<_size_, _size_, Elements_T...>; //!< The underlying array type representing the JACOBIAN.
+    using MatrixType = ElementMatrix<_size_, _size_, Elements_T...>; //!< The underlying array type representing the STM.
+
+    inline constexpr StmBaseImpl()          = default;
+    inline constexpr virtual ~StmBaseImpl() = default;
 
     /**
-     * @brief Default constructor for JacobianInterfaceBase.
-     */
-    inline constexpr JacobianInterfaceBase() = default;
-
-    /**
-     * @brief Virtual destructor for JacobianInterfaceBase.
-     */
-    inline constexpr virtual ~JacobianInterfaceBase() = default;
-
-    /**
-     * @brief Constructor for Jacobian with specified elements.
+     * @brief Constructor for Stm with specified elements.
      *
-     * @param elements The elements to initialize the Jacobian with.
+     * @param elements The elements to initialize the Stm with.
      */
-    inline constexpr JacobianInterfaceBase(const Elements_T&... elements) :
+    inline constexpr StmBaseImpl(const Elements_T&... elements) :
         _elements(elements...)
     {
     }
 
     /**
-     * @brief Constructor for Jacobian with an ElementMatrix.
+     * @brief Constructor for Stm with an ElementMatrix.
      *
-     * @param elements The ElementMatrix to initialize the Jacobian with.
+     * @param elements The ElementMatrix to initialize the Stm with.
      */
-    inline constexpr JacobianInterfaceBase(const MatrixType& elements) :
+    inline constexpr StmBaseImpl(const MatrixType& elements) :
         _elements(elements)
     {
     }
@@ -245,7 +232,7 @@ struct JacobianInterfaceBase<Derived_T, ElementMatrix<_size_, _size_, Elements_T
      * @return A reference to the assigned Derived_T.
      */
     template <typename Derived_U>
-        requires(IsCompatibleJacobian<Derived_T, Derived_U>)
+        requires(IsCompatibleStm<Derived_T, Derived_U>)
     inline constexpr Derived_T& operator=(const Derived_U& other)
     {
         _elements = other._elements;
@@ -260,7 +247,7 @@ struct JacobianInterfaceBase<Derived_T, ElementMatrix<_size_, _size_, Elements_T
      * @return A reference to the assigned Derived_T.
      */
     template <typename Derived_U>
-        requires(IsCompatibleJacobian<Derived_T, Derived_U>)
+        requires(IsCompatibleStm<Derived_T, Derived_U>)
     inline constexpr Derived_T& operator=(Derived_U&& other) noexcept
     {
         _elements = std::move(other._elements);
@@ -299,7 +286,7 @@ struct JacobianInterfaceBase<Derived_T, ElementMatrix<_size_, _size_, Elements_T
      * @return A new Derived_T representing the sum of the two arrays.
      */
     template <typename Derived_U>
-        requires(IsCompatibleJacobian<Derived_T, Derived_U>)
+        requires(IsCompatibleStm<Derived_T, Derived_U>)
     inline constexpr Derived_T operator+(const Derived_U& other) const
     {
         return { _elements + other._elements };
@@ -313,7 +300,7 @@ struct JacobianInterfaceBase<Derived_T, ElementMatrix<_size_, _size_, Elements_T
      * @return A reference to the modified Derived_T after addition.
      */
     template <typename Derived_U>
-        requires(IsCompatibleJacobian<Derived_T, Derived_U>)
+        requires(IsCompatibleStm<Derived_T, Derived_U>)
     inline constexpr Derived_T& operator+=(const Derived_U& other)
     {
         _elements += other._elements;
@@ -335,7 +322,7 @@ struct JacobianInterfaceBase<Derived_T, ElementMatrix<_size_, _size_, Elements_T
      * @return A new Derived_T representing the difference of the two arrays.
      */
     template <typename Derived_U>
-        requires(IsCompatibleJacobian<Derived_T, Derived_U>)
+        requires(IsCompatibleStm<Derived_T, Derived_U>)
     inline constexpr Derived_T operator-(const Derived_U& other) const
     {
         return { _elements - other._elements };
@@ -349,7 +336,7 @@ struct JacobianInterfaceBase<Derived_T, ElementMatrix<_size_, _size_, Elements_T
      * @return A reference to the modified Derived_T after subtraction.
      */
     template <typename Derived_U>
-        requires(IsCompatibleJacobian<Derived_T, Derived_U>)
+        requires(IsCompatibleStm<Derived_T, Derived_U>)
     inline constexpr Derived_T& operator-=(const Derived_U& other)
     {
         _elements -= other._elements;
@@ -372,7 +359,7 @@ struct JacobianInterfaceBase<Derived_T, ElementMatrix<_size_, _size_, Elements_T
      * Use a hidden-friend non-member to keep direct comparability without member-operator rewrite ambiguity.
      */
     template <typename Derived_U>
-        requires(IsCompatibleJacobian<Derived_T, Derived_U> && !IsSameUnderlyingType<Derived_T, Derived_U>)
+        requires(IsCompatibleStm<Derived_T, Derived_U> && !IsSameUnderlyingType<Derived_T, Derived_U>)
     friend inline constexpr bool operator==(const Derived_T& lhs, const Derived_U& rhs)
     {
         return lhs._elements == rhs._elements;
@@ -461,36 +448,32 @@ struct JacobianInterfaceBase<Derived_T, ElementMatrix<_size_, _size_, Elements_T
     }
 
   protected:
-    ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the jacobian.
+    ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the stm.
 };
 
-template <typename Derived_T, typename State_T>
-class JacobianInterface
-    : public JacobianInterfaceBase<Derived_T, decltype(get_jacobian_partial_matrix<typename State_T::ArrayType>())> {
+template <typename State_T, IsFrame auto _frame_>
+class StmBase
+    : public StmBaseImpl<StmBase<State_T, _frame_>, decltype(get_stm_partial_matrix<typename State_T::ArrayType>())> {
 
   public:
-    using JacobianTag    = void;                        //!< Tag type used by IsJacobianImpl concept detection.
-    using StateArrayType = typename State_T::ArrayType; //!< The underlying array type representing the state.
-    using MatrixType = decltype(get_jacobian_partial_matrix<StateArrayType>()); //!< The underlying array type representing the jacobian.
+    static constexpr auto frame = _frame_;
+    using StmTag                = void;                        //!< Tag type used by IsStmImpl concept detection.
+    using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
+    using MatrixType = decltype(get_stm_partial_matrix<StateArrayType>()); //!< The underlying array type representing the stm.
 
-    using Base = JacobianInterfaceBase<Derived_T, MatrixType>;
+    using Base = StmBaseImpl<StmBase<State_T, _frame_>, MatrixType>;
     using Base::Base;
     using Base::operator=;
 
     static_assert(StateArrayType::n_row > 0 && StateArrayType::n_col == 1, "State_T::ArrayType must be a column vector with at least one row");
-
-    /**
-     * @brief Default constructor for Jacobian.
-     *
-     * Initializes the Jacobian with default values.
-     */
-    inline constexpr JacobianInterface() = default;
-
-    /**
-     * @brief Virtual destructor for Jacobian.
-     */
-    virtual inline constexpr ~JacobianInterface() = default;
 };
+
+template <typename State_T, IsFrame auto _frame_>
+inline std::ostream& operator<<(std::ostream& os, const StmBase<State_T, _frame_>& stm)
+{
+    os << stm.force_to_element_matrix();
+    return os;
+}
 
 } // namespace astro
 } // namespace astrea

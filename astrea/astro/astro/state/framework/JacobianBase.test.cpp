@@ -16,7 +16,7 @@
 #include <units/units.hpp>
 
 #include <astro/frames.hpp>
-#include <astro/state/framework/JacobianInterface.hpp>
+#include <astro/state/framework/JacobianBase.hpp>
 #include <astro/state/orbital_elements/Cartesian.hpp>
 
 using namespace astrea;
@@ -33,35 +33,13 @@ using mp_units::si::unit_symbols::s;
 // ---------------------------------------------------------------------------
 
 template <IsFrame auto _frame_>
-class TestCartesianJacobian : public JacobianInterface<TestCartesianJacobian<_frame_>, Cartesian<_frame_>> {
-    using BaseType = JacobianInterface<TestCartesianJacobian<_frame_>, Cartesian<_frame_>>;
-
-  public:
-    static constexpr auto frame = _frame_;
-    using BaseType::BaseType;
-    using BaseType::operator=;
-};
+using TestCartesianJacobian = JacobianBase<Cartesian<_frame_>, _frame_>;
 
 template <IsFrame auto _frame_>
-class TestCartesianJacobian2 : public JacobianInterface<TestCartesianJacobian2<_frame_>, Cartesian<_frame_>> {
-    using BaseType = JacobianInterface<TestCartesianJacobian2<_frame_>, Cartesian<_frame_>>;
-
-  public:
-    static constexpr auto frame = _frame_;
-    using BaseType::BaseType;
-    using BaseType::operator=;
-};
-
+using TestCartesianJacobian2 = JacobianBase<Cartesian<_frame_>, _frame_>;
 
 template <IsFrame auto _frame_>
-class TestKeplerianJacobian : public JacobianInterface<TestKeplerianJacobian<_frame_>, Keplerian<_frame_>> {
-    using BaseType = JacobianInterface<TestKeplerianJacobian<_frame_>, Keplerian<_frame_>>;
-
-  public:
-    static constexpr auto frame = _frame_;
-    using BaseType::BaseType;
-    using BaseType::operator=;
-};
+using TestKeplerianJacobian = JacobianBase<Keplerian<_frame_>, _frame_>;
 
 // Convenient aliases
 using EarthCartesianJacobian  = TestCartesianJacobian<frames::earth::icrf>;
@@ -72,9 +50,9 @@ using EarthKeplerianJacobian  = TestKeplerianJacobian<frames::earth::icrf>;
 // Test fixture
 // ---------------------------------------------------------------------------
 
-class JacobianInterfaceTest : public testing::Test {
+class JacobianBaseTest : public testing::Test {
   public:
-    JacobianInterfaceTest() = default;
+    JacobianBaseTest() = default;
 
     static const EarthCartesianJacobian get_cartesian_jacobian(const double& start = 0.0)
     {
@@ -129,9 +107,9 @@ int main(int argc, char** argv)
 // Construction
 // ---------------------------------------------------------------------------
 
-TEST_F(JacobianInterfaceTest, DefaultConstructor) { ASSERT_NO_THROW(EarthCartesianJacobian()); }
+TEST_F(JacobianBaseTest, DefaultConstructor) { ASSERT_NO_THROW(EarthCartesianJacobian()); }
 
-TEST_F(JacobianInterfaceTest, ElementConstructor)
+TEST_F(JacobianBaseTest, ElementConstructor)
 {
     EarthCartesianJacobian jacobian{
         1.0 / s,        2.0 / s,        3.0 / s,        4.0 * one,  5.0 * one,  6.0 * one,
@@ -144,7 +122,7 @@ TEST_F(JacobianInterfaceTest, ElementConstructor)
     SUCCEED();
 }
 
-TEST_F(JacobianInterfaceTest, CopyConstructor)
+TEST_F(JacobianBaseTest, CopyConstructor)
 {
     EarthCartesianJacobian original = get_cartesian_jacobian();
     EarthCartesianJacobian copy(original);
@@ -164,7 +142,7 @@ TEST_F(JacobianInterfaceTest, CopyConstructor)
     ASSERT_EQ(c05, Unitless{ 6.0 * one });
 }
 
-TEST_F(JacobianInterfaceTest, MoveConstructor)
+TEST_F(JacobianBaseTest, MoveConstructor)
 {
     auto original = get_cartesian_jacobian();
 
@@ -190,7 +168,7 @@ TEST_F(JacobianInterfaceTest, MoveConstructor)
 // Metadata
 // ---------------------------------------------------------------------------
 
-TEST_F(JacobianInterfaceTest, MatrixTypeSize)
+TEST_F(JacobianBaseTest, MatrixTypeSize)
 {
     static_assert(EarthKeplerianJacobian::MatrixType::size == 36);
     static_assert(EarthKeplerianJacobian::MatrixType::n_row == 6);
@@ -201,7 +179,7 @@ TEST_F(JacobianInterfaceTest, MatrixTypeSize)
 // Compatible-type concept
 // ---------------------------------------------------------------------------
 
-TEST_F(JacobianInterfaceTest, CompatibleTypeConcept)
+TEST_F(JacobianBaseTest, CompatibleTypeConcept)
 {
     // Same type is always compatible with itself.
     static_assert(IsCompatibleJacobian<EarthCartesianJacobian, EarthCartesianJacobian>);
@@ -217,7 +195,7 @@ TEST_F(JacobianInterfaceTest, CompatibleTypeConcept)
 // Arithmetic: addition and subtraction
 // ---------------------------------------------------------------------------
 
-TEST_F(JacobianInterfaceTest, AdditionSubtraction)
+TEST_F(JacobianBaseTest, AdditionSubtraction)
 {
     EarthCartesianJacobian jacobian1 = get_cartesian_jacobian(0.0);
     EarthCartesianJacobian jacobian2 = get_cartesian_jacobian(1.0);
@@ -252,7 +230,7 @@ TEST_F(JacobianInterfaceTest, AdditionSubtraction)
     ASSERT_EQ(jacobian1, diff);
 }
 
-TEST_F(JacobianInterfaceTest, UnaryNegation)
+TEST_F(JacobianBaseTest, UnaryNegation)
 {
     EarthCartesianJacobian jacobian = get_cartesian_jacobian();
 
@@ -271,7 +249,7 @@ TEST_F(JacobianInterfaceTest, UnaryNegation)
 // Arithmetic: scalar multiplication and division
 // ---------------------------------------------------------------------------
 
-TEST_F(JacobianInterfaceTest, MultiplicationDivisionByArithmeticScalar)
+TEST_F(JacobianBaseTest, MultiplicationDivisionByArithmeticScalar)
 {
     EarthCartesianJacobian jacobian = get_cartesian_jacobian();
 
@@ -301,7 +279,7 @@ TEST_F(JacobianInterfaceTest, MultiplicationDivisionByArithmeticScalar)
     ASSERT_EQ(jacobian, get_cartesian_jacobian());
 }
 
-TEST_F(JacobianInterfaceTest, MultiplicationDivisionByUnitedScalar)
+TEST_F(JacobianBaseTest, MultiplicationDivisionByUnitedScalar)
 {
     EarthCartesianJacobian jacobian = get_cartesian_jacobian();
 
@@ -331,7 +309,7 @@ TEST_F(JacobianInterfaceTest, MultiplicationDivisionByUnitedScalar)
 // Equality
 // ---------------------------------------------------------------------------
 
-TEST_F(JacobianInterfaceTest, Equality)
+TEST_F(JacobianBaseTest, Equality)
 {
     EarthCartesianJacobian jacobian1 = get_cartesian_jacobian();
     EarthCartesianJacobian jacobian2 = get_cartesian_jacobian();
@@ -345,7 +323,7 @@ TEST_F(JacobianInterfaceTest, Equality)
 // Transpose
 // ---------------------------------------------------------------------------
 
-TEST_F(JacobianInterfaceTest, Transpose)
+TEST_F(JacobianBaseTest, Transpose)
 {
     EarthCartesianJacobian jacobian = get_cartesian_jacobian();
 

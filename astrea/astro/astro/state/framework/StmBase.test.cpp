@@ -16,7 +16,7 @@
 #include <units/units.hpp>
 
 #include <astro/frames.hpp>
-#include <astro/state/framework/StmInterface.hpp>
+#include <astro/state/framework/StmBase.hpp>
 #include <astro/state/orbital_elements/Cartesian.hpp>
 
 using namespace astrea;
@@ -33,35 +33,13 @@ using mp_units::si::unit_symbols::s;
 // ---------------------------------------------------------------------------
 
 template <IsFrame auto _frame_>
-class TestCartesianStm : public StmInterface<TestCartesianStm<_frame_>, Cartesian<_frame_>> {
-    using BaseType = StmInterface<TestCartesianStm<_frame_>, Cartesian<_frame_>>;
-
-  public:
-    static constexpr auto frame = _frame_;
-    using BaseType::BaseType;
-    using BaseType::operator=;
-};
+using TestCartesianStm = StmBase<Cartesian<_frame_>, _frame_>;
 
 template <IsFrame auto _frame_>
-class TestCartesianStm2 : public StmInterface<TestCartesianStm2<_frame_>, Cartesian<_frame_>> {
-    using BaseType = StmInterface<TestCartesianStm2<_frame_>, Cartesian<_frame_>>;
-
-  public:
-    static constexpr auto frame = _frame_;
-    using BaseType::BaseType;
-    using BaseType::operator=;
-};
-
+using TestCartesianStm2 = StmBase<Cartesian<_frame_>, _frame_>;
 
 template <IsFrame auto _frame_>
-class TestKeplerianStm : public StmInterface<TestKeplerianStm<_frame_>, Keplerian<_frame_>> {
-    using BaseType = StmInterface<TestKeplerianStm<_frame_>, Keplerian<_frame_>>;
-
-  public:
-    static constexpr auto frame = _frame_;
-    using BaseType::BaseType;
-    using BaseType::operator=;
-};
+using TestKeplerianStm = StmBase<Keplerian<_frame_>, _frame_>;
 
 // Convenient aliases
 using EarthCartesianStm  = TestCartesianStm<frames::earth::icrf>;
@@ -72,9 +50,9 @@ using EarthKeplerianStm  = TestKeplerianStm<frames::earth::icrf>;
 // Test fixture
 // ---------------------------------------------------------------------------
 
-class StmInterfaceTest : public testing::Test {
+class StmBaseTest : public testing::Test {
   public:
-    StmInterfaceTest() = default;
+    StmBaseTest() = default;
 
     static const EarthCartesianStm get_cartesian_stm(const double& start = 0.0)
     {
@@ -136,15 +114,15 @@ int main(int argc, char** argv)
 // Construction
 // ---------------------------------------------------------------------------
 
-TEST_F(StmInterfaceTest, DefaultConstructor) { ASSERT_NO_THROW(EarthCartesianStm()); }
+TEST_F(StmBaseTest, DefaultConstructor) { ASSERT_NO_THROW(EarthCartesianStm()); }
 
-TEST_F(StmInterfaceTest, ElementConstructor)
+TEST_F(StmBaseTest, ElementConstructor)
 {
     EarthCartesianStm stm = get_cartesian_stm();
     SUCCEED();
 }
 
-TEST_F(StmInterfaceTest, CopyConstructor)
+TEST_F(StmBaseTest, CopyConstructor)
 {
     EarthCartesianStm original = get_cartesian_stm();
     EarthCartesianStm copy(original);
@@ -164,7 +142,7 @@ TEST_F(StmInterfaceTest, CopyConstructor)
     ASSERT_EQ(c05, Time{ 6.0 * s });
 }
 
-TEST_F(StmInterfaceTest, MoveConstructor)
+TEST_F(StmBaseTest, MoveConstructor)
 {
     auto original = get_cartesian_stm();
 
@@ -190,7 +168,7 @@ TEST_F(StmInterfaceTest, MoveConstructor)
 // Metadata
 // ---------------------------------------------------------------------------
 
-TEST_F(StmInterfaceTest, MatrixTypeSize)
+TEST_F(StmBaseTest, MatrixTypeSize)
 {
     static_assert(EarthKeplerianStm::MatrixType::size == 36);
     static_assert(EarthKeplerianStm::MatrixType::n_row == 6);
@@ -201,7 +179,7 @@ TEST_F(StmInterfaceTest, MatrixTypeSize)
 // Compatible-type concept
 // ---------------------------------------------------------------------------
 
-TEST_F(StmInterfaceTest, CompatibleTypeConcept)
+TEST_F(StmBaseTest, CompatibleTypeConcept)
 {
     // Same type is always compatible with itself.
     static_assert(IsCompatibleStm<EarthCartesianStm, EarthCartesianStm>);
@@ -217,7 +195,7 @@ TEST_F(StmInterfaceTest, CompatibleTypeConcept)
 // Arithmetic: addition and subtraction
 // ---------------------------------------------------------------------------
 
-TEST_F(StmInterfaceTest, AdditionSubtraction)
+TEST_F(StmBaseTest, AdditionSubtraction)
 {
     EarthCartesianStm stm1 = get_cartesian_stm(0.0);
     EarthCartesianStm stm2 = get_cartesian_stm(1.0);
@@ -252,7 +230,7 @@ TEST_F(StmInterfaceTest, AdditionSubtraction)
     ASSERT_EQ(stm1, diff);
 }
 
-TEST_F(StmInterfaceTest, UnaryNegation)
+TEST_F(StmBaseTest, UnaryNegation)
 {
     EarthCartesianStm stm = get_cartesian_stm();
 
@@ -271,7 +249,7 @@ TEST_F(StmInterfaceTest, UnaryNegation)
 // Arithmetic: scalar multiplication and division
 // ---------------------------------------------------------------------------
 
-TEST_F(StmInterfaceTest, MultiplicationDivisionByArithmeticScalar)
+TEST_F(StmBaseTest, MultiplicationDivisionByArithmeticScalar)
 {
     EarthCartesianStm stm = get_cartesian_stm();
 
@@ -301,7 +279,7 @@ TEST_F(StmInterfaceTest, MultiplicationDivisionByArithmeticScalar)
     ASSERT_EQ(stm, get_cartesian_stm());
 }
 
-TEST_F(StmInterfaceTest, MultiplicationDivisionByUnitedScalar)
+TEST_F(StmBaseTest, MultiplicationDivisionByUnitedScalar)
 {
     EarthCartesianStm stm = get_cartesian_stm();
 
@@ -331,7 +309,7 @@ TEST_F(StmInterfaceTest, MultiplicationDivisionByUnitedScalar)
 // Equality
 // ---------------------------------------------------------------------------
 
-TEST_F(StmInterfaceTest, Equality)
+TEST_F(StmBaseTest, Equality)
 {
     EarthCartesianStm stm1 = get_cartesian_stm();
     EarthCartesianStm stm2 = get_cartesian_stm();
@@ -345,7 +323,7 @@ TEST_F(StmInterfaceTest, Equality)
 // Transpose
 // ---------------------------------------------------------------------------
 
-TEST_F(StmInterfaceTest, Transpose)
+TEST_F(StmBaseTest, Transpose)
 {
     EarthCartesianStm stm = get_cartesian_stm();
 

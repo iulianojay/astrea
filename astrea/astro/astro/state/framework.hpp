@@ -19,8 +19,9 @@
 #pragma once
 
 #include <astro/state/framework/AngularElementsInterface.hpp>
+#include <astro/state/framework/CovarianceBase.hpp>
 #include <astro/state/framework/ElementMatrix.hpp>
-#include <astro/state/framework/JacobianInterface.hpp>
+#include <astro/state/framework/JacobianBase.hpp>
 #include <astro/state/framework/OrbitalElementsInterface.hpp>
-#include <astro/state/framework/StmInterface.hpp>
+#include <astro/state/framework/StmBase.hpp>
 #include <astro/state/framework/element_matrix_concepts.hpp>

@@ -18,6 +18,4 @@
  */
 #pragma once
 
-#include <astro/state/orbital_elements/jacobians/CartesianJacobian.hpp>
-#include <astro/state/orbital_elements/jacobians/EquinoctialJacobian.hpp>
-#include <astro/state/orbital_elements/jacobians/KeplerianJacobian.hpp>
+#include <astro/state/orbital_elements/jacobians/Jacobian.hpp>

@@ -18,7 +18,4 @@
  */
 #pragma once
 
-#include <astro/state/orbital_elements/stms/CartesianStm.hpp>
-#include <astro/state/orbital_elements/stms/EquinoctialStm.hpp>
-#include <astro/state/orbital_elements/stms/KeplerianStm.hpp>
 #include <astro/state/orbital_elements/stms/StateTransitionMatrix.hpp>

@@ -25,14 +25,25 @@
 
 #include <astro/astro.fwd.hpp>
 #include <astro/frames/definitions/frame_registry.hpp>
-#include <astro/state/orbital_elements/stms/CartesianStm.hpp>
-#include <astro/state/orbital_elements/stms/EquinoctialStm.hpp>
-#include <astro/state/orbital_elements/stms/KeplerianStm.hpp>
+#include <astro/frames/framework/frame_concepts.hpp>
+#include <astro/state/framework/StmBase.hpp>
+#include <astro/state/orbital_elements/Cartesian.hpp>
+#include <astro/state/orbital_elements/Equinoctial.hpp>
+#include <astro/state/orbital_elements/Keplerian.hpp>
 #include <astro/types/type_traits.hpp>
 #include <astro/types/variant_util.hpp>
 
 namespace astrea {
 namespace astro {
+
+template <IsFrame auto _frame_>
+using CartesianStm = StmBase<Cartesian<_frame_>, _frame_>;
+
+template <IsFrame auto _frame_>
+using KeplerianStm = StmBase<Keplerian<_frame_>, _frame_>;
+
+template <IsFrame auto _frame_>
+using EquinoctialStm = StmBase<Equinoctial<_frame_>, _frame_>;
 
 template <template <auto> class... FrameIndexedTypes>
 using StmVariant = typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
