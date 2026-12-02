@@ -86,3 +86,28 @@ TEST_F(FieldOfViewTest, PolygonalFieldOfViewContains)
     ASSERT_TRUE(polyFov.contains(boresight, targetInside));
     ASSERT_FALSE(polyFov.contains(boresight, targetOutside));
 }
+
+TEST_F(FieldOfViewTest, RectangularFieldOfViewContains)
+{
+    using mp_units::si::unit_symbols::deg;
+
+    // Boresight along +x, along-track along +y, so cross-track is +z
+    const RadiusVector<frames::earth::icrf> alongTrack(0.0 * m, 1.0 * m, 0.0 * m);
+    const RectangularFieldOfView rectFov(10.0 * deg, 7.5 * deg);
+
+    const auto target = [](const double alongDeg, const double crossDeg) {
+        return RadiusVector<frames::earth::icrf>(
+            1.0 * m,
+            std::tan(alongDeg * std::numbers::pi / 180.0) * m,
+            std::tan(crossDeg * std::numbers::pi / 180.0) * m
+        );
+    };
+
+    ASSERT_TRUE(rectFov.contains(boresight, target(0.0, 0.0), alongTrack));
+    ASSERT_TRUE(rectFov.contains(boresight, target(7.0, -9.5), alongTrack));
+    ASSERT_FALSE(rectFov.contains(boresight, target(8.0, 0.0), alongTrack));  // Outside along-track limit
+    ASSERT_FALSE(rectFov.contains(boresight, target(0.0, 10.5), alongTrack)); // Outside cross-track limit
+    ASSERT_FALSE(rectFov.contains(boresight, RadiusVector<frames::earth::icrf>(-1.0 * m, 0.0 * m, 0.0 * m), alongTrack));
+    ASSERT_ANY_THROW(rectFov.contains(boresight, targetInside)); // Orientation is required
+    ASSERT_ANY_THROW(RectangularFieldOfView(0.0 * deg, 5.0 * deg));
+}

@@ -38,6 +38,7 @@ set(TRACE_SOURCES
     ${TRACE_BASE}/platforms/sensors/fov/FieldOfView.cpp
     ${TRACE_BASE}/platforms/sensors/fov/CircularFieldOfView.cpp
     ${TRACE_BASE}/platforms/sensors/fov/PolygonalFieldOfView.cpp
+    ${TRACE_BASE}/platforms/sensors/fov/RectangularFieldOfView.cpp
 
     ${TRACE_BASE}/risesets/AccessArray.cpp
     ${TRACE_BASE}/risesets/RiseSetArray.cpp
@@ -69,6 +70,7 @@ set(TRACE_HEADERS
     ${TRACE_BASE}/platforms/sensors/fov/FieldOfView.hpp
     ${TRACE_BASE}/platforms/sensors/fov/CircularFieldOfView.hpp
     ${TRACE_BASE}/platforms/sensors/fov/PolygonalFieldOfView.hpp
+    ${TRACE_BASE}/platforms/sensors/fov/RectangularFieldOfView.hpp
 
     ${TRACE_BASE}/platforms/ground/Grid.hpp
     ${TRACE_BASE}/platforms/ground/GroundArchitecture.hpp

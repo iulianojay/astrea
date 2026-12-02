@@ -15,8 +15,8 @@
 
 #include <algorithm>
 #include <execution>
+#include <mutex>
 #include <numeric>
-#include <unordered_set>
 
 #include <mp-units/math.h>
 #include <mp-units/systems/si/math.h>
@@ -64,6 +64,7 @@ struct AccessInfo {
     Time time;                // Time of access
     EcefRadiusVec radius1to2; // Vector from the first object to the second object at the time of access
     bool isOcculted;          // Flag indicating if the access is occulted
+    std::size_t timeIndex = 0;
 };
 
 /// Per-viewer result for one (viewer, ground-point) work item.
@@ -81,18 +82,24 @@ namespace {
 Angle footprint_earth_central_angle(const Distance satR, const Angle halfConeAngle, const Distance rEarth)
 {
     const Unitless sinArg = satR / rEarth * sin(halfConeAngle);
-    if (sinArg >= 1.0 * mp_units::one) { return std::numbers::pi / 2.0 * rad; }
+    if (halfConeAngle >= std::numbers::pi / 2.0 * rad || sinArg >= 1.0 * mp_units::one) {
+        return std::numbers::pi / 2.0 * rad;
+    }
     return asin(sinArg) - halfConeAngle;
 }
 
-/// Maximum off-boresight half-angle across all sensors on a platform.
+/// Maximum angle from nadir covered by any sensor on a platform: the boresight's offset from nadir
+/// plus the sensor's off-boresight half-angle.
 /// Returns 0 rad when no sensor has a valid FOV.
 Angle max_sensor_half_angle(const std::shared_ptr<Viewer>& viewer)
 {
     Angle maxAngle = Angle::zero();
     for (const auto& sensor : static_cast<SensorPlatform*>(viewer.get())->get_payloads()) {
         const FieldOfView* fov = sensor.get_parameters().get_fov();
-        if (fov) { maxAngle = std::max(maxAngle, fov->max_half_angle()); }
+        if (fov) {
+            const Angle offNadir = astro::NADIR_RIC.offset_angle(sensor.get_parameters().get_boresight());
+            maxAngle             = std::max(maxAngle, std::min(offNadir + fov->max_half_angle(), std::numbers::pi * rad));
+        }
     }
     return maxAngle;
 }
@@ -306,28 +313,29 @@ AccessArray AccessAnalyzer::find_accesses(ViewerConstellation& constel, Grid<ast
 
     AccessArray allAccesses = includeInternalAccesses ? find_internal_accesses(constel, false) : AccessArray();
 
-    // Pre-compute ECI boresight per viewer/sensor/timestep.
+    // Pre-compute ECI pointing per viewer/sensor/timestep.
     // Hoists RIC-frame construction out of the O(N_GP) inner loop.
-    std::vector<BoresightTable> viewerBoresights(nViewers);
+    std::vector<PointingTable> viewerPointings(nViewers);
     for (std::size_t iViewer = 0; iViewer < nViewers; ++iViewer) {
-        viewerBoresights[iViewer] = compute_sensor_boresights(viewers[iViewer]);
+        viewerPointings[iViewer] = compute_sensor_pointings(viewers[iViewer]);
     }
 
     // Spatial culling: restrict (viewer, ground) work to pairs where the ground point
     // falls within the satellite's sensor footprint somewhere along its ground track.
-    const SpatialIndex spatialIndex(groundPoints);
-    const auto candidates = compute_candidate_ground_points(viewers, spatialIndex);
+    const SpatialIndex spatialIndex(groundPoints, 2.0 * deg);
+    const auto candidates = compute_candidate_ground_points(viewers, spatialIndex, groundPoints);
 
     // Flatten candidate pairs into a linear work list for parallel dispatch.
     std::vector<std::pair<std::size_t, std::size_t>> workItems;
     for (std::size_t iViewer = 0; iViewer < nViewers; ++iViewer) {
-        for (const std::size_t iGround : candidates[iViewer]) {
-            workItems.emplace_back(iViewer, iGround);
+        for (std::size_t iGround = 0; iGround < nGrounds; ++iGround) {
+            if (!candidates[iViewer][iGround].empty()) { workItems.emplace_back(iViewer, iGround); }
         }
     }
 
     if (_printProgress) { std::cout << std::endl; }
     utilities::ProgressBar progressBar(workItems.size(), "\tSat->Grid Access");
+    std::mutex progressMutex;
 
     // Parallel access computation — each work item writes to a unique index, no locking needed.
     std::vector<PairResult> results(workItems.size());
@@ -336,7 +344,9 @@ AccessArray AccessAnalyzer::find_accesses(ViewerConstellation& constel, Grid<ast
 
     std::for_each(std::execution::par, indices.begin(), indices.end(), [&](std::size_t idx) {
         const auto& [iViewer, iGround] = workItems[idx];
-        const auto accessInfo = build_ground_access_info(viewers[iViewer]->get_id(), groundPoints[iGround]->get_id());
+        const auto accessInfo = build_ground_access_info(
+            viewers[iViewer]->get_id(), groundPoints[iGround]->get_id(), candidates[iViewer][iGround]
+        );
 
         PairResult& result  = results[idx];
         std::size_t iSensor = 0;
@@ -344,7 +354,7 @@ AccessArray AccessAnalyzer::find_accesses(ViewerConstellation& constel, Grid<ast
             const FieldOfView* fov = sensor.get_parameters().get_fov();
             if (fov) {
                 const RiseSetArray sensorAccess =
-                    find_sensor_accesses_precomputed(accessInfo, viewerBoresights[iViewer][iSensor], fov);
+                    find_sensor_accesses_precomputed(accessInfo, viewerPointings[iViewer][iSensor], fov);
                 if (sensorAccess.size() > 0) {
                     result.platformAccess |= sensorAccess;
                     result.sensorAccesses.emplace_back(iSensor, sensorAccess);
@@ -352,7 +362,12 @@ AccessArray AccessAnalyzer::find_accesses(ViewerConstellation& constel, Grid<ast
             }
             ++iSensor;
         }
+        if (_printProgress) {
+            std::lock_guard lock(progressMutex);
+            progressBar();
+        }
     });
+    if (_printProgress && !workItems.empty()) { std::cout << std::endl; }
 
     // Sequential apply: write computed results to platform objects and the output map.
     for (std::size_t idx = 0; idx < workItems.size(); ++idx) {
@@ -376,7 +391,6 @@ AccessArray AccessAnalyzer::find_accesses(ViewerConstellation& constel, Grid<ast
                 groundPoint->add_access(sensors[iSensor].get_id(), sensorAccess);
             }
         }
-        if (_printProgress) { progressBar(); }
     }
 
     return allAccesses;
@@ -398,7 +412,10 @@ std::vector<AccessInfo> AccessAnalyzer::build_access_info(const std::size_t& id1
     return accessInfo;
 }
 
-std::vector<AccessInfo> AccessAnalyzer::build_ground_access_info(const std::size_t& satId, const std::size_t& gpId) const
+std::vector<AccessInfo> AccessAnalyzer::build_ground_access_info(
+    const std::size_t& satId, const std::size_t& gpId,
+    const std::vector<std::pair<std::size_t, std::size_t>>& intervals
+) const
 {
     // Fast path for satellite-to-surface-point access: the ground position is fixed, so
     // pre-compute dot(gp, gp) once and check each timestep with the cheap elevation test
@@ -408,23 +425,41 @@ std::vector<AccessInfo> AccessAnalyzer::build_ground_access_info(const std::size
     const auto gpDotGp    = groundPos.dot(groundPos);
 
     std::vector<AccessInfo> accessInfo;
-    accessInfo.reserve(_dates.size());
-    for (std::size_t ii = 0; ii < _dates.size(); ++ii) {
-        const auto& satPos = _positionCache.get_position_by_id(satId, ii);
+    const auto appendExcluded = [&](std::size_t index) {
         AccessInfo info;
-        info.time       = _dates[ii] - _startDate;
-        info.radius1to2 = groundPos - satPos;
-        info.isOcculted = (satPos.dot(groundPos) < gpDotGp);
+        info.time       = _dates[index] - _startDate;
+        info.isOcculted = true;
+        info.timeIndex  = index;
         accessInfo.push_back(info);
+    };
+    if (!intervals.empty() && intervals.front().first != 0) { appendExcluded(0); }
+    for (const auto& [first, last] : intervals) {
+        for (std::size_t ii = first; ii <= last; ++ii) {
+            const auto& satPos = _positionCache.get_position_by_id(satId, ii);
+            AccessInfo info;
+            info.time       = _dates[ii] - _startDate;
+            info.radius1to2 = groundPos - satPos;
+            info.isOcculted = (satPos.dot(groundPos) < gpDotGp);
+            info.timeIndex  = ii;
+            accessInfo.push_back(info);
+        }
+        if (last + 1 < _dates.size()) { appendExcluded(last + 1); }
+    }
+    if (!accessInfo.empty() && accessInfo.back().timeIndex != _dates.size() - 1) {
+        appendExcluded(_dates.size() - 1);
     }
     return accessInfo;
 }
 
-BoresightTable AccessAnalyzer::compute_sensor_boresights(std::shared_ptr<SensorPlatform> platform) const
+PointingTable AccessAnalyzer::compute_sensor_pointings(std::shared_ptr<SensorPlatform> platform) const
 {
+    static const astro::RadiusVector<astro::frames::dynamic::ric> IN_TRACK_RIC = { 0.0 * astrea::detail::distance_unit,
+                                                                                   1.0 * astrea::detail::distance_unit,
+                                                                                   0.0 * astrea::detail::distance_unit };
+
     const std::size_t nTimesteps = _dates.size();
     const std::size_t nSensors   = platform->get_payloads().size();
-    BoresightTable boresights(nSensors, std::vector<EciRadiusVec>(nTimesteps));
+    PointingTable pointings(nSensors, std::vector<SensorPointing>(nTimesteps));
 
     std::size_t iSensor = 0;
     for (const auto& sensor : platform->get_payloads()) {
@@ -434,37 +469,53 @@ BoresightTable AccessAnalyzer::compute_sensor_boresights(std::shared_ptr<SensorP
                 const auto parentPos = platform->get_position(date);
                 const auto parentVel = platform->get_velocity(date);
                 const auto frame     = astro::frames::dynamic::ric.instantaneous(parentPos, parentVel);
-                boresights[iSensor][iTime] = frame.rotate_out_of_this_frame(sensor.get_parameters().get_boresight(), date);
+                pointings[iSensor][iTime] = { frame.rotate_out_of_this_frame(sensor.get_parameters().get_boresight(), date),
+                                              frame.rotate_out_of_this_frame(IN_TRACK_RIC, date) };
             }
         }
         ++iSensor;
     }
-    return boresights;
+    return pointings;
 }
 
-std::vector<std::vector<std::size_t>>
-    AccessAnalyzer::compute_candidate_ground_points(const ViewerRefVec& viewers, const SpatialIndex& spatialIndex) const
+std::vector<std::vector<std::vector<std::pair<std::size_t, std::size_t>>>>
+    AccessAnalyzer::compute_candidate_ground_points(
+        const ViewerRefVec& viewers, const SpatialIndex& spatialIndex, const GroundPointRefVec& groundPoints
+    ) const
 {
-    static const Distance rEqEarth = astrea::astro::get_equatorial_radius<astro::planets::Earth>();
     const std::size_t nViewers     = viewers.size();
+    const std::size_t nGrounds     = groundPoints.size();
 
-    std::vector<std::vector<std::size_t>> candidates(nViewers);
+    std::vector<std::vector<std::vector<std::pair<std::size_t, std::size_t>>>> candidates(
+        nViewers, std::vector<std::vector<std::pair<std::size_t, std::size_t>>>(nGrounds)
+    );
+    if (groundPoints.empty()) { return candidates; }
+    Distance minGroundRadius = groundPoints.front()->get_position().norm();
+    for (const auto& ground : groundPoints) {
+        minGroundRadius = std::min(minGroundRadius, ground->get_position().norm());
+    }
     for (std::size_t iViewer = 0; iViewer < nViewers; ++iViewer) {
         const Angle maxHalfAngle = max_sensor_half_angle(viewers[iViewer]);
         if (maxHalfAngle <= 0.0 * deg) { continue; }
 
-        std::unordered_set<std::size_t> candidateSet;
         const std::size_t viewerId = viewers[iViewer]->get_id();
         for (std::size_t iTime = 0; iTime < _dates.size(); ++iTime) {
             const auto& satPos    = _positionCache.get_position_by_id(viewerId, iTime);
             const Distance satR   = satPos.norm();
-            const Angle footprint = footprint_earth_central_angle(satR, maxHalfAngle, rEqEarth);
+            const Angle footprint = footprint_earth_central_angle(satR, maxHalfAngle, minGroundRadius);
             const Angle lat       = asin(satPos.get_z() / satR);
             const Angle lon       = atan2(satPos.get_y(), satPos.get_x());
             const auto nearby     = spatialIndex.get_nearby_ground_points(lat, lon, footprint + 1.0 * deg);
-            candidateSet.insert(nearby.begin(), nearby.end());
+            for (const auto iGround : nearby) {
+                auto& intervals = candidates[iViewer][iGround];
+                if (!intervals.empty() && intervals.back().second + 1 == iTime) {
+                    intervals.back().second = iTime;
+                }
+                else {
+                    intervals.emplace_back(iTime, iTime);
+                }
+            }
         }
-        candidates[iViewer].assign(candidateSet.begin(), candidateSet.end());
     }
     return candidates;
 }
@@ -545,7 +596,7 @@ RiseSetArray
 
 RiseSetArray AccessAnalyzer::find_sensor_accesses_precomputed(
     const std::vector<AccessInfo>& accessInfo,
-    const std::vector<EciRadiusVec>& boresightEci,
+    const std::vector<SensorPointing>& pointingEci,
     const FieldOfView* fov
 ) const
 {
@@ -559,7 +610,7 @@ RiseSetArray AccessAnalyzer::find_sensor_accesses_precomputed(
         if (!info.isOcculted) {
             const Date date          = _startDate + info.time;
             const EciRadiusVec r1to2 = info.radius1to2.in_frame<earth::icrf>(date);
-            inView                   = fov->contains(boresightEci[iTime], r1to2);
+            inView                   = fov->contains(pointingEci[info.timeIndex].boresight, r1to2, pointingEci[info.timeIndex].alongTrack);
         }
         visibility.emplace_back(info.time, inView);
     }

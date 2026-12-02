@@ -98,13 +98,23 @@ using GroundPointRefVec = std::vector<std::shared_ptr<GroundPoint<astro::planets
 using PairVec = std::vector<std::pair<std::size_t, std::size_t>>;
 
 /**
- * @brief Pre-computed ECI boresight vectors per sensor per timestep.
+ * @brief ECI pointing of a sensor at a single timestep.
  *
- * Indexed as BoresightTable[sensor_idx][time_idx].
+ * The along-track axis fixes the orientation of non-axisymmetric fields of view about the boresight.
+ */
+struct SensorPointing {
+    EciRadiusVec boresight;  //!< Boresight direction
+    EciRadiusVec alongTrack; //!< In-track direction of the parent platform
+};
+
+/**
+ * @brief Pre-computed ECI sensor pointing per sensor per timestep.
+ *
+ * Indexed as PointingTable[sensor_idx][time_idx].
  * Computed once per satellite before the ground-point loop to avoid
  * rebuilding the RIC frame for every (viewer, ground point) pair.
  */
-using BoresightTable = std::vector<std::vector<EciRadiusVec>>;
+using PointingTable = std::vector<std::vector<SensorPointing>>;
 
 } // namespace trace
 } // namespace astrea

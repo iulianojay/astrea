@@ -58,7 +58,7 @@ class FieldOfView {
      *
      * Ensures proper cleanup of derived classes.
      */
-    ~FieldOfView() = default;
+    virtual ~FieldOfView() = default;
 
     /**
      * @brief Checks if a target is within the field of view.
@@ -72,6 +72,27 @@ class FieldOfView {
         const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
         const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target
     ) const = 0;
+
+    /**
+     * @brief Checks if a target is within the field of view, given the orientation of the sensor about its boresight.
+     *
+     * Shapes that are not rotationally symmetric about the boresight (e.g. rectangular) override this. The default
+     * ignores the orientation and defers to the two-argument overload.
+     *
+     * @param boresight The boresight vector of the sensor.
+     * @param target The target vector to check.
+     * @param alongTrack Vector defining the sensor's along-track axis, in the same frame as the boresight.
+     * @return true If the target is within the field of view.
+     * @return false If the target is outside the field of view.
+     */
+    virtual bool contains(
+        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
+        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target,
+        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& alongTrack
+    ) const
+    {
+        return contains(boresight, target);
+    }
 
     /**
      * @brief Returns the maximum off-boresight half-angle for this field of view.

@@ -14,8 +14,14 @@
 #include <trace/analysis/analysis.hpp>
 
 #include <chrono>
+#include <cstdlib>
+#include <filesystem>
 #include <iostream>
+#include <memory>
 #include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
 
 #include <mp-units/systems/si.h>
 
@@ -28,6 +34,7 @@
 #include <trace/io/output.hpp>
 #include <trace/platforms/ground/Grid.hpp>
 #include <trace/platforms/sensors/fov/CircularFieldOfView.hpp>
+#include <trace/platforms/sensors/fov/RectangularFieldOfView.hpp>
 #include <trace/platforms/vehicles/Viewer.hpp>
 #include <trace/risesets/AccessArray.hpp>
 #include <trace/trace.macros.hpp>
@@ -43,6 +50,22 @@ using std::chrono::nanoseconds;
 
 namespace astrea {
 namespace trace {
+
+static std::string quote_shell_argument(const std::string& value)
+{
+#ifdef _WIN32
+    if (value.find_first_of("\"%!\r\n") != std::string::npos) {
+        throw std::invalid_argument("Plotter path contains characters unsupported by the Windows command shell");
+    }
+    return "\"" + value + (value.ends_with('\\') ? "\\" : "") + "\"";
+#else
+    std::string quoted = "'";
+    for (const char c : value) {
+        quoted += c == '\'' ? "'\\''" : std::string(1, c);
+    }
+    return quoted + "'";
+#endif
+}
 
 template <typename T, typename U>
 static AccessArray
@@ -126,13 +149,24 @@ AnalysisResult run_trace_analysis(const TraceConfig& config)
 
     Constellation<Viewer> constellation(epoch, semimajor, inclination, nSats, nPlanes, phasing, anchorRaan, anchorAnomaly);
 
-    // Attach sensors
-    CircularFieldOfView fovShape(sensorSettings.halfConeAngle);
-    SensorParameters sensor(&fovShape);
+    // Attach sensors. The parameters hold non-owning pointers to the FOVs, so they must outlive the analysis.
+    std::vector<std::unique_ptr<FieldOfView>> fovs;
+    std::vector<SensorParameters> sensors;
+    for (const auto& sensorConfig : sensorSettings) {
+        if (sensorConfig.type == "circular") {
+            fovs.push_back(std::make_unique<CircularFieldOfView>(sensorConfig.halfConeAngle));
+        }
+        else {
+            fovs.push_back(std::make_unique<RectangularFieldOfView>(sensorConfig.halfCrossTrack, sensorConfig.halfAlongTrack));
+        }
+        sensors.emplace_back(fovs.back().get(), sensorConfig.boresight);
+    }
     for (auto& shell : constellation.get_shells()) {
         for (auto& plane : shell.get_planes()) {
             for (auto& sat : plane.get_all_spacecraft()) {
-                sat.attach_payload(sensor);
+                for (const auto& sensor : sensors) {
+                    sat.attach_payload(sensor);
+                }
             }
         }
     }
@@ -171,7 +205,11 @@ AnalysisResult run_trace_analysis(const TraceConfig& config)
         // Call plotter
         if (outputSettings.runPlotter) {
             watch.reset();
-            const std::string cmd = "python3 " + std::string(_TRACE_ROOT_) + "/pytrace/tracer.py " + outdir.string();
+            const auto plotter = std::filesystem::path(_TRACE_ROOT_) / "pytrace" / "tracer.py";
+            const std::string cmd =
+                "uv run --no-project --python 3.13 --with basemap --with basemap-data-hires --with pandas "
+                "--with scipy --with matplotlib python " + quote_shell_argument(plotter.string()) + " " +
+                quote_shell_argument(outdir.string());
             if (printProgress) { std::cout << "[trace] Plotting: " << cmd << std::endl; }
 
             const auto exitCode = std::system(cmd.c_str());

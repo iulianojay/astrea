@@ -235,44 +235,47 @@ class AccessAnalyzer {
      *        Replaces the asin/acos occlusion test with a single dot-product elevation check,
      *        valid because the ground position is fixed on Earth's surface.
      */
-    std::vector<AccessInfo> build_ground_access_info(const std::size_t& satId, const std::size_t& gpId) const;
+    std::vector<AccessInfo> build_ground_access_info(
+        const std::size_t& satId, const std::size_t& gpId,
+        const std::vector<std::pair<std::size_t, std::size_t>>& intervals
+    ) const;
 
     /**
-     * @brief For each viewer, find all ground-point indices (by position in groundPoints)
-     *        reachable at any timestep given the sensor footprints and satellite ground track.
+     * @brief Find consecutive candidate timestep intervals for each viewer and ground point.
      *
      * @param viewers       The satellite platforms.
      * @param spatialIndex  Pre-built spatial index of the ground points.
-     * @return Per-viewer vector of reachable ground-point indices.
+     * @param groundPoints The indexed ground points.
+     * @return Per-viewer, per-ground-point vectors of inclusive timestep intervals.
      */
-    std::vector<std::vector<std::size_t>>
-        compute_candidate_ground_points(const ViewerRefVec& viewers, const SpatialIndex& spatialIndex) const;
+    std::vector<std::vector<std::vector<std::pair<std::size_t, std::size_t>>>>
+        compute_candidate_ground_points(const ViewerRefVec& viewers, const SpatialIndex& spatialIndex, const GroundPointRefVec& groundPoints) const;
 
     /**
-     * @brief Pre-compute ECI boresight vectors for every sensor on a platform at every timestep.
+     * @brief Pre-compute ECI pointing (boresight and along-track axis) for every sensor on a platform at every timestep.
      *
      * Hoists the RIC-frame construction and boresight rotation out of the inner
      * ground-point loop so the cost is O(N_sensors * N_time) instead of
      * O(N_sensors * N_time * N_groundPoints).
      *
      * @param platform The sensor platform.
-     * @return BoresightTable boresights[sensor_idx][time_idx] in ECI.
+     * @return PointingTable pointings[sensor_idx][time_idx] in ECI.
      */
-    BoresightTable compute_sensor_boresights(std::shared_ptr<astro::PayloadPlatform<Sensor>> platform) const;
+    PointingTable compute_sensor_pointings(std::shared_ptr<astro::PayloadPlatform<Sensor>> platform) const;
 
     /**
-     * @brief Find sensor accesses using a pre-computed ECI boresight table.
+     * @brief Find sensor accesses using a pre-computed ECI pointing table.
      *
      * Replaces the per-timestep sensor.contains() call (which rebuilds the RIC
-     * frame) with a direct fov->contains() using a pre-computed boresight vector.
+     * frame) with a direct fov->contains() using a pre-computed boresight and along-track vector.
      *
      * @param accessInfo Per-timestep geometry and occlusion data.
-     * @param boresightEci Pre-computed ECI boresight vector for this sensor, indexed by time.
+     * @param pointingEci Pre-computed ECI pointing for this sensor, indexed by time.
      * @param fov Field of view to check against.
      * @return RiseSetArray Access windows for this sensor.
      */
     RiseSetArray
-        find_sensor_accesses_precomputed(const std::vector<AccessInfo>& accessInfo, const std::vector<EciRadiusVec>& boresightEci, const FieldOfView* fov) const;
+        find_sensor_accesses_precomputed(const std::vector<AccessInfo>& accessInfo, const std::vector<SensorPointing>& pointingEci, const FieldOfView* fov) const;
 };
 
 } // namespace trace

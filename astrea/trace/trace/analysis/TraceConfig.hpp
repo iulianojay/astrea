@@ -18,7 +18,10 @@
  */
 #pragma once
 
+#include <cmath>
+#include <numbers>
 #include <string>
+#include <vector>
 
 #include <mp-units/systems/si.h>
 #include <nlohmann/json.hpp>
@@ -77,31 +80,52 @@ struct ConstellationSettings {
 };
 
 struct SensorSettings {
-    std::string name;                                        //!< Name of the sensor
-    std::string type;                                        //!< Type of sensor (e.g., "circular")
-    Angle halfConeAngle;                                     //!< Half-angle of the sensor's field of view
-    astro::Direction<astro::frames::dynamic::ric> boresight; //!< Boresight direction of the sensor in RIC
+    std::string name;      //!< Name of the sensor
+    std::string type;      //!< Type of field of view ("circular" or "rectangular")
+    Angle halfConeAngle;   //!< Half-angle of a circular field of view
+    Angle halfCrossTrack;  //!< Cross-track half-angle of a rectangular field of view
+    Angle halfAlongTrack;  //!< Along-track half-angle of a rectangular field of view
+    astro::RadiusVector<astro::frames::dynamic::ric> boresight = astro::NADIR_RIC; //!< Boresight direction of the sensor in RIC
 
     SensorSettings() = default;
 
+    /**
+     * The boresight is either "boresight": [r, i, c] in RIC, or "off_nadir_cross_track_deg": the angle from nadir
+     * toward +cross-track (negative toward -cross-track). It defaults to nadir.
+     */
     SensorSettings(const nlohmann::json& json)
     {
         using namespace mp_units;
         using mp_units::si::unit_symbols::deg;
 
-        name          = json.at("name").get<std::string>();
-        type          = json.at("fov").at("type").get<std::string>();
-        halfConeAngle = json.at("fov").at("half_cone_angle_deg").get<double>() * deg;
+        name = json.at("name").get<std::string>();
+
+        const auto& fov = json.at("fov");
+        type            = fov.at("type").get<std::string>();
+        if (type == "circular") { halfConeAngle = fov.at("half_cone_angle_deg").get<double>() * deg; }
+        else if (type == "rectangular") {
+            halfCrossTrack = fov.at("half_cross_track_deg").get<double>() * deg;
+            halfAlongTrack = fov.at("half_along_track_deg").get<double>() * deg;
+        }
+        else {
+            throw std::runtime_error("Unknown sensor field of view type: " + type);
+        }
+
+        constexpr auto unit = astrea::detail::distance_unit;
         if (json.contains("boresight")) {
             const auto& boresightArray = json.at("boresight");
             if (boresightArray.is_array() && boresightArray.size() == 3) {
-                boresight = astro::Direction<astro::frames::dynamic::ric>{ boresightArray[0].get<double>() * one,
-                                                                           boresightArray[1].get<double>() * one,
-                                                                           boresightArray[2].get<double>() * one };
+                boresight = astro::RadiusVector<astro::frames::dynamic::ric>{ boresightArray[0].get<double>() * unit,
+                                                                              boresightArray[1].get<double>() * unit,
+                                                                              boresightArray[2].get<double>() * unit };
             }
             else {
                 throw std::runtime_error("Boresight must be an array of 3 elements.");
             }
+        }
+        else if (json.contains("off_nadir_cross_track_deg")) {
+            const double offNadir = json.at("off_nadir_cross_track_deg").get<double>() * std::numbers::pi / 180.0;
+            boresight = astro::RadiusVector<astro::frames::dynamic::ric>{ -std::cos(offNadir) * unit, 0.0 * unit, std::sin(offNadir) * unit };
         }
     }
 };
@@ -167,7 +191,7 @@ struct OutputSettings {
 struct TraceConfig {
     AnalysisSettings analysisSettings;
     ConstellationSettings constellationSettings;
-    SensorSettings sensorSettings;
+    std::vector<SensorSettings> sensorSettings;
     GroundSettings groundSettings;
     OutputSettings outputSettings;
 
@@ -180,7 +204,9 @@ struct TraceConfig {
     {
         analysisSettings      = AnalysisSettings(json.at("analysis"));
         constellationSettings = ConstellationSettings(json.at("constellation"));
-        sensorSettings        = SensorSettings(json.at("sensors")[0]);
+        for (const auto& sensorJson : json.at("sensors")) {
+            sensorSettings.emplace_back(sensorJson);
+        }
         groundSettings        = GroundSettings(json.at("grounds"));
         outputSettings        = OutputSettings(json.at("output"));
     }

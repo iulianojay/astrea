@@ -12,6 +12,7 @@
  */
 #include <trace/analysis/SpatialIndex.hpp>
 
+#include <algorithm>
 #include <mp-units/math.h>
 #include <mp-units/systems/si/math.h>
 
@@ -50,11 +51,14 @@ SpatialIndex::SpatialIndex(const Angle& binSize) :
     }
 }
 
-SpatialIndex::SpatialIndex(const GroundPointRefVec& groundPoints) :
-    SpatialIndex() // delegate: initialise bins with the default bin size first
+SpatialIndex::SpatialIndex(const GroundPointRefVec& groundPoints, const Angle& binSize) :
+    SpatialIndex(binSize)
 {
     for (std::size_t i = 0; i < groundPoints.size(); ++i) {
-        add_ground_point(i, groundPoints[i]->get_latitude(), groundPoints[i]->get_longitude());
+        const auto position = groundPoints[i]->get_position();
+        const Angle latitude = asin(position.get_z() / position.norm());
+        const Angle longitude = atan2(position.get_y(), position.get_x());
+        add_ground_point(i, latitude, longitude);
     }
 }
 
@@ -72,17 +76,25 @@ std::unordered_set<std::size_t> SpatialIndex::get_nearby_ground_points(const Ang
     const std::size_t centerLatBin = get_lat_bin_index(lat);
     const std::size_t centerLonBin = get_lon_bin_index(lon);
 
-    // Calculate bin radius (how many bins away to check)
-    const std::size_t binRadius = static_cast<std::size_t>(ceil<one>(radius / _binSize)) + 1;
+    const Angle rightAngle = 90.0 * deg;
+    const std::size_t latBinRadius = static_cast<std::size_t>(ceil<one>(radius / _binSize)) + 1;
+    // A spherical cap spans more longitude at high latitudes; if it reaches a pole,
+    // every longitude is potentially nearby.
+    const Angle lonRadius = radius >= rightAngle || abs(lat) + radius >= rightAngle ?
+                                Angle(180.0 * deg) :
+                                asin(sin(radius) / cos(lat));
+    const std::size_t lonBinRadius = static_cast<std::size_t>(ceil<one>(lonRadius / _binSize)) + 1;
 
     // Check all bins within radius
     for (std::size_t iLat = 0; iLat < _nLatBins; ++iLat) {
-        if (abs(static_cast<int>(iLat) - static_cast<int>(centerLatBin)) > static_cast<int>(binRadius)) {
+        if (abs(static_cast<int>(iLat) - static_cast<int>(centerLatBin)) > static_cast<int>(latBinRadius)) {
             continue; // Skip bins too far away
         }
 
         for (std::size_t iLon = 0; iLon < _nLonBins; ++iLon) {
-            if (abs(static_cast<int>(iLon) - static_cast<int>(centerLonBin)) > static_cast<int>(binRadius)) {
+            const std::size_t distance = iLon > centerLonBin ? iLon - centerLonBin : centerLonBin - iLon;
+            const std::size_t wrappedDistance = std::min(distance, _nLonBins - distance);
+            if (wrappedDistance > lonBinRadius) {
                 continue; // Skip bins too far away
             }
 
