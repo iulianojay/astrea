@@ -82,6 +82,13 @@ class AccessArray {
     void erase(const std::size_t& senderId, const std::size_t& receiverId);
 
     /**
+     * @brief Reserve storage for at least the given number of sender/receiver pairs.
+     *
+     * @param nPairs Expected number of RiseSetArrays.
+     */
+    void reserve(const std::size_t& nPairs);
+
+    /**
      * @brief Returns the number of RiseSetArrays in the AccessArray.
      *
      * @return std::size_t The number of RiseSetArrays.

@@ -15,6 +15,7 @@
 
 #include <algorithm>
 #include <mutex>
+#include <numeric>
 #include <optional>
 
 #include <mp-units/math.h>
@@ -543,28 +544,61 @@ AccessArray AccessAnalyzer::find_accesses(ViewerConstellation& constel, Grid<ast
     });
     if (_printProgress && !workItems.empty()) { std::cout << std::endl; }
 
-    // Sequential apply: write computed results to platform objects and the output map.
+    // Apply results. Viewer-side writes only touch one viewer (and its sensors) and ground-side writes only touch
+    // one ground point, so each can be done in parallel without locking. The shared output map is filled serially.
+    std::vector<std::size_t> viewerBegin(nViewers + 1, 0);
+    std::vector<std::size_t> groundBegin(nGrounds + 1, 0);
+    std::size_t nAccessed = 0;
     for (std::size_t idx = 0; idx < workItems.size(); ++idx) {
-        const auto& [iViewer, iGround] = workItems[idx];
-        PairResult& result             = results[idx];
+        ++viewerBegin[workItems[idx].first + 1];
+        if (results[idx].platformAccess.size() > 0) {
+            ++groundBegin[workItems[idx].second + 1];
+            ++nAccessed;
+        }
+    }
+    // workItems is built viewer-major, so each viewer's items are already contiguous.
+    std::partial_sum(viewerBegin.begin(), viewerBegin.end(), viewerBegin.begin());
+    std::partial_sum(groundBegin.begin(), groundBegin.end(), groundBegin.begin());
+    std::vector<std::size_t> groundItems(nAccessed);
+    {
+        std::vector<std::size_t> fill(groundBegin.begin(), groundBegin.end() - 1);
+        for (std::size_t idx = 0; idx < workItems.size(); ++idx) {
+            if (results[idx].platformAccess.size() > 0) { groundItems[fill[workItems[idx].second]++] = idx; }
+        }
+    }
 
-        if (result.platformAccess.size() > 0) {
-            auto& viewer      = viewers[iViewer];
-            auto& groundPoint = groundPoints[iGround];
-            auto& sensors     = static_cast<SensorPlatform*>(viewer.get())->get_payloads();
-
-            const std::size_t viewerId = viewer->get_id();
-            const std::size_t groundId = groundPoint->get_id();
-
+    utilities::parallel_for(nViewers, [&](const std::size_t iViewer) {
+        auto& viewer      = viewers[iViewer];
+        auto& sensors     = static_cast<SensorPlatform*>(viewer.get())->get_payloads();
+        for (std::size_t idx = viewerBegin[iViewer]; idx < viewerBegin[iViewer + 1]; ++idx) {
+            const PairResult& result = results[idx];
+            if (result.platformAccess.size() == 0) { continue; }
+            const std::size_t groundId = groundPoints[workItems[idx].second]->get_id();
             viewer->add_access(groundId, result.platformAccess);
-            groundPoint->add_access(viewerId, result.platformAccess);
-            allAccesses[viewerId, groundId] = result.platformAccess;
+            for (const auto& [iSensor, sensorAccess] : result.sensorAccesses) { sensors[iSensor].add_access(groundId, sensorAccess); }
+        }
+    });
 
+    utilities::parallel_for(nGrounds, [&](const std::size_t iGround) {
+        auto& groundPoint = groundPoints[iGround];
+        for (std::size_t item = groundBegin[iGround]; item < groundBegin[iGround + 1]; ++item) {
+            const std::size_t idx      = groundItems[item];
+            const PairResult& result   = results[idx];
+            auto& viewer               = viewers[workItems[idx].first];
+            const auto& sensors        = static_cast<SensorPlatform*>(viewer.get())->get_payloads();
+            groundPoint->add_access(viewer->get_id(), result.platformAccess);
             for (const auto& [iSensor, sensorAccess] : result.sensorAccesses) {
-                sensors[iSensor].add_access(groundId, sensorAccess);
                 groundPoint->add_access(sensors[iSensor].get_id(), sensorAccess);
             }
         }
+    });
+
+    allAccesses.reserve(allAccesses.size() + nAccessed);
+    for (std::size_t idx = 0; idx < workItems.size(); ++idx) {
+        PairResult& result = results[idx];
+        if (result.platformAccess.size() == 0) { continue; }
+        allAccesses[viewers[workItems[idx].first]->get_id(), groundPoints[workItems[idx].second]->get_id()] =
+            std::move(result.platformAccess);
     }
 
     return allAccesses;
@@ -687,13 +721,15 @@ std::vector<std::vector<std::vector<std::pair<std::size_t, std::size_t>>>>
         if (maxHalfAngle <= 0.0 * deg) { return; }
 
         const std::size_t viewerId = viewers[iViewer]->get_id();
+        std::vector<std::size_t> nearby; // reused across timesteps to avoid reallocating
         for (std::size_t iTime = 0; iTime < _dates.size(); ++iTime) {
             const auto& satPos    = _positionCache.get_position_by_id(viewerId, iTime);
             const Distance satR   = satPos.norm();
             const Angle footprint = footprint_earth_central_angle(satR, maxHalfAngle, minGroundRadius);
             const Angle lat       = asin(satPos.get_z() / satR);
             const Angle lon       = atan2(satPos.get_y(), satPos.get_x());
-            const auto nearby     = spatialIndex.get_nearby_ground_points(lat, lon, footprint + 1.0 * deg);
+            nearby.clear();
+            spatialIndex.get_nearby_ground_points(lat, lon, footprint + 1.0 * deg, nearby);
             for (const auto iGround : nearby) {
                 auto& intervals = candidates[iViewer][iGround];
                 if (!intervals.empty() && intervals.back().second + 1 == iTime) {

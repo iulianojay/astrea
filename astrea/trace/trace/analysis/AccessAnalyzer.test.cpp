@@ -46,6 +46,25 @@ int main(int argc, char** argv)
     return RUN_ALL_TESTS();
 }
 
+TEST(SpatialIndexTest, BufferOverloadMatchesSetOverload)
+{
+    SpatialIndex index(5.0 * deg);
+    std::size_t next = 0;
+    for (int lat = -85; lat <= 85; lat += 10) {
+        for (int lon = -175; lon <= 175; lon += 10) { index.add_ground_point(next++, lat * deg, lon * deg); }
+    }
+
+    // Includes queries that wrap the date line, reach a pole, or span every longitude.
+    for (const auto& [lat, lon, radius] : std::vector<std::tuple<double, double, double>>{
+             { 0.0, 179.0, 3.0 }, { 40.0, -178.0, 12.0 }, { 89.0, 10.0, 3.0 }, { -60.0, 0.0, 25.0 }, { 10.0, 90.0, 95.0 } }) {
+        const auto expected = index.get_nearby_ground_points(lat * deg, lon * deg, radius * deg);
+        std::vector<std::size_t> nearby;
+        index.get_nearby_ground_points(lat * deg, lon * deg, radius * deg, nearby);
+        EXPECT_EQ(std::unordered_set<std::size_t>(nearby.begin(), nearby.end()), expected);
+        EXPECT_EQ(nearby.size(), expected.size()) << "buffer overload returned duplicates";
+    }
+}
+
 TEST_F(AccessAnalyzerTest, Constructor) { ASSERT_NO_THROW(AccessAnalyzer(resolution, startDate, endDate)); }
 
 TEST_F(AccessAnalyzerTest, FindInternalAccessesWithPropagatedMultiViewerConstellation)

@@ -33,6 +33,8 @@ void AccessArray::erase(const std::size_t& senderId, const std::size_t& receiver
     _accesses.erase(IdPair(senderId, receiverId));
 }
 
+void AccessArray::reserve(const std::size_t& nPairs) { _accesses.reserve(nPairs); }
+
 std::size_t AccessArray::size() const { return _accesses.size(); }
 
 RiseSetArray AccessArray::get_all_accesses_to_receiver(const std::size_t& receiverId) const
