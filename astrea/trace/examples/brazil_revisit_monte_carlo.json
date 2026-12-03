@@ -1,6 +1,6 @@
 {
     "analysis": {
-        "sim_time_days": 1,
+        "sim_time_days": 30,
         "resolution_min": 0.16667,
         "epoch": "2026-06-01 00:00:00"
     },
@@ -53,19 +53,11 @@
         "constellation-altitude_km": {
             "start": 400,
             "end": 600,
-            "spacing": 10
-        },
-        "constellation-n_sats": [
-            2,
-            4
-        ],
-        "sensors-fov-half_cross_track_deg": [
-            10,
-            12
-        ]
+            "spacing": 1
+        }
     },
     "output": {
-        "outdir": "astrea/trace/examples/output/brazil_revisit_monte_carlo",
+        "outdir": "astrea/trace/examples/output/brazil_revisit_monte_carlo_fine",
         "db_name": "brazil_revisit.db",
         "print_progress": false,
         "run_plotter": false,

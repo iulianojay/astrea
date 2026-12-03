@@ -19,6 +19,7 @@
 #pragma once
 
 #include <cstddef>
+#include <filesystem>
 #include <string>
 #include <utility>
 #include <vector>
@@ -70,6 +71,18 @@ struct MonteCarloRun {
  * @throws std::runtime_error If the block is malformed or a chain matches nothing.
  */
 std::vector<MonteCarloRun> expand_monte_carlo(const nlohmann::json& baseConfig);
+
+/**
+ * @brief Delete the output of a previous sweep so a smaller or failed sweep cannot be mixed with stale results.
+ *
+ * Conservative by design: it reads "<outdir>/monte_carlo_manifest.json" and removes only the "run_NNNN" directories
+ * that manifest lists, plus the "monte_carlo_*.png" and "monte_carlo_summary.csv" files in "<outdir>/plots".
+ * Anything else in the directory is left alone, and nothing is removed when there is no readable manifest.
+ *
+ * @param outdir The base output directory of the sweep.
+ * @return std::size_t Number of run directories and plot files removed.
+ */
+std::size_t clear_previous_monte_carlo_results(const std::filesystem::path& outdir);
 
 /**
  * @brief Summarize a sweep as JSON so each run's output directory can be traced back to its parameter values.

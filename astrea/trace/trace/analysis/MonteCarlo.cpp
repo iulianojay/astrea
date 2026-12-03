@@ -21,6 +21,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <limits>
 #include <sstream>
 #include <stdexcept>
@@ -32,6 +33,7 @@ namespace {
 
 constexpr const char* MONTE_CARLO_KEY = "monte_carlo";
 constexpr const char* LEGACY_KEY      = "monte-carlo";
+constexpr const char* MANIFEST_NAME   = "monte_carlo_manifest.json";
 
 std::vector<std::string> split_chain(const std::string& chain)
 {
@@ -196,6 +198,40 @@ std::vector<MonteCarloRun> expand_monte_carlo(const nlohmann::json& baseConfig)
         runs.push_back(std::move(entry));
     }
     return runs;
+}
+
+std::size_t clear_previous_monte_carlo_results(const std::filesystem::path& outdir)
+{
+    namespace fs = std::filesystem;
+    std::size_t removed = 0;
+
+    nlohmann::json manifest;
+    {
+        std::ifstream file(outdir / MANIFEST_NAME);
+        if (!file) { return 0; }
+        manifest = nlohmann::json::parse(file, nullptr, false);
+    }
+    if (!manifest.is_object() || !manifest.contains("runs") || !manifest.at("runs").is_array()) { return 0; }
+
+    std::error_code ec;
+    for (const auto& run : manifest.at("runs")) {
+        if (!run.is_object() || !run.contains("outdir") || !run.at("outdir").is_string()) { continue; }
+        // The recorded path may be relative to a different working directory, so locate the run by its name.
+        const std::string name = fs::path(run.at("outdir").get<std::string>()).filename().string();
+        const bool isRunName   = name.size() > 4 && name.starts_with("run_") &&
+                               std::all_of(name.begin() + 4, name.end(), [](const unsigned char c) { return std::isdigit(c); });
+        if (isRunName && fs::is_directory(outdir / name, ec) && fs::remove_all(outdir / name, ec) > 0) { ++removed; }
+    }
+
+    const fs::path plots = outdir / "plots";
+    if (fs::is_directory(plots, ec)) {
+        for (const auto& entry : fs::directory_iterator(plots, ec)) {
+            const std::string name = entry.path().filename().string();
+            const bool ours = name == "monte_carlo_summary.csv" || (name.starts_with("monte_carlo_") && name.ends_with(".png"));
+            if (ours && entry.is_regular_file(ec) && fs::remove(entry.path(), ec)) { ++removed; }
+        }
+    }
+    return removed;
 }
 
 nlohmann::json monte_carlo_manifest(const std::vector<MonteCarloRun>& runs)

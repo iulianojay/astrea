@@ -71,8 +71,12 @@ template <typename T, typename U>
 static AccessArray
     propagate_and_run_access_analysis(astro::Constellation<T>& constellation, U& grounds, const Date& epoch, const Time propTime, const Time accessResolution, const bool printProgress)
 {
-    // Setup integrator
-    J2MeanVop eom;
+    // Setup integrator. Equinoctial elements stay well-behaved for the circular orbits of a Walker constellation, and
+    // the 20x20 oblateness field makes the in-plane gravity effects (which set pass timing and ground-track drift) accurate.
+    // Other perturbations are small by comparison over these analysis windows.
+    ForceModel forces;
+    forces.add<OblatenessForce, planets::Earth, 20, 20>();
+    EquinoctialVop eom(forces);
     Integrator integrator;
     integrator.set_equations_of_motion(eom);
     integrator.switch_fixed_timestep(true, accessResolution);
@@ -115,7 +119,7 @@ static AccessArray
     if (printProgress) { std::cout << "[trace] Running Access Analysis..." << std::endl; }
 
     watch.reset();
-    AccessAnalyzer analyzer(accessResolution, epoch, endDate, true);
+    AccessAnalyzer analyzer(accessResolution, epoch, endDate, printProgress);
     const AccessArray accesses = analyzer.find_accesses(constellation, grounds, true);
 
     if (printProgress) { std::cout << "[trace] Access Analysis Time: " << watch.measure() << std::endl; }
@@ -208,8 +212,8 @@ AnalysisResult run_trace_analysis(const TraceConfig& config)
             const auto plotter = std::filesystem::path(_TRACE_ROOT_) / "pytrace" / "tracer.py";
             const std::string cmd =
                 "uv run --no-project --python 3.13 --with basemap --with basemap-data-hires --with pandas "
-                "--with scipy --with matplotlib python " + quote_shell_argument(plotter.string()) + " " +
-                quote_shell_argument(outdir.string());
+                "--with scipy --with matplotlib python " +
+                quote_shell_argument(plotter.string()) + " " + quote_shell_argument(outdir.string());
             if (printProgress) { std::cout << "[trace] Plotting: " << cmd << std::endl; }
 
             const auto exitCode = std::system(cmd.c_str());
@@ -220,6 +224,20 @@ AnalysisResult run_trace_analysis(const TraceConfig& config)
     }
 
     return results;
+}
+
+void plot_monte_carlo_results(const std::filesystem::path& sweepDir, const bool printProgress)
+{
+    utilities::StopWatch watch;
+    const auto plotter    = std::filesystem::path(_TRACE_ROOT_) / "pytrace" / "monte_carlo.py";
+    const std::string cmd = "uv run --no-project --python 3.13 --with pandas --with matplotlib python " +
+                            quote_shell_argument(plotter.string()) + " " + quote_shell_argument(sweepDir.string());
+    if (printProgress) { std::cout << "[trace] Plotting Monte Carlo summary: " << cmd << std::endl; }
+
+    const auto exitCode = std::system(cmd.c_str());
+
+    if (exitCode != 0) { std::cerr << "[trace] Error: Monte Carlo plotter exited with code " << exitCode << std::endl; }
+    if (printProgress) { std::cout << "[trace] Monte Carlo Plotting Time: " << watch.measure() << std::endl; }
 }
 
 } // namespace trace

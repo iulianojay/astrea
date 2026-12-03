@@ -11,6 +11,9 @@
  * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <filesystem>
+#include <fstream>
+
 #include <gtest/gtest.h>
 
 #include <trace/analysis/MonteCarlo.hpp>
@@ -260,4 +263,86 @@ TEST(MonteCarloTest, ManifestMapsRunsToParameters)
     EXPECT_EQ(manifest.at("runs")[1].at("run"), 1);
     EXPECT_EQ(manifest.at("runs")[1].at("outdir"), "out/brazil/run_0001");
     EXPECT_EQ(manifest.at("runs")[1].at("parameters").at("constellation-altitude_km"), 555);
+}
+
+namespace fs = std::filesystem;
+
+class ClearPreviousResultsTest : public testing::Test {
+  protected:
+    void SetUp() override
+    {
+        root = fs::temp_directory_path() / "astrea_monte_carlo_clear_test";
+        fs::remove_all(root);
+        fs::create_directories(root);
+    }
+
+    void TearDown() override { fs::remove_all(root); }
+
+    void touch(const fs::path& path) const
+    {
+        fs::create_directories(path.parent_path());
+        std::ofstream(path) << "x";
+    }
+
+    void write_manifest(const std::vector<std::string>& outdirs) const
+    {
+        json manifest = { { "runs", json::array() } };
+        for (const auto& outdir : outdirs) { manifest["runs"].push_back({ { "outdir", outdir } }); }
+        std::ofstream(root / "monte_carlo_manifest.json") << manifest.dump();
+    }
+
+    fs::path root;
+};
+
+TEST_F(ClearPreviousResultsTest, RemovesOnlyTheRunsAndPlotsOfThePreviousSweep)
+{
+    touch(root / "run_0000" / "results.db");
+    touch(root / "run_0001" / "plots" / "map.png");
+    touch(root / "plots" / "monte_carlo_gap_p95_hours_max.png");
+    touch(root / "plots" / "monte_carlo_summary.csv");
+    // Not part of the previous sweep: must survive
+    touch(root / "run_0099" / "results.db");
+    touch(root / "plots" / "notes.txt");
+    touch(root / "plots" / "monte_carlo_hand_made.txt");
+    touch(root / "notes.txt");
+    // The manifest records paths relative to wherever the sweep was launched from
+    write_manifest({ "some/other/place/run_0000", "some/other/place/run_0001" });
+
+    EXPECT_EQ(clear_previous_monte_carlo_results(root), 4u);
+
+    EXPECT_FALSE(fs::exists(root / "run_0000"));
+    EXPECT_FALSE(fs::exists(root / "run_0001"));
+    EXPECT_FALSE(fs::exists(root / "plots" / "monte_carlo_gap_p95_hours_max.png"));
+    EXPECT_FALSE(fs::exists(root / "plots" / "monte_carlo_summary.csv"));
+    EXPECT_TRUE(fs::exists(root / "run_0099" / "results.db"));
+    EXPECT_TRUE(fs::exists(root / "plots" / "notes.txt"));
+    EXPECT_TRUE(fs::exists(root / "plots" / "monte_carlo_hand_made.txt"));
+    EXPECT_TRUE(fs::exists(root / "notes.txt"));
+}
+
+TEST_F(ClearPreviousResultsTest, NeverRemovesAnythingThatIsNotARunDirectory)
+{
+    touch(root / "important" / "data.db");
+    touch(root / "run_" / "data.db");
+    touch(root / "run_12ab" / "data.db");
+    write_manifest({ "x/important", "x/run_", "x/run_12ab", "x/..", "" });
+
+    EXPECT_EQ(clear_previous_monte_carlo_results(root), 0u);
+    EXPECT_TRUE(fs::exists(root / "important" / "data.db"));
+    EXPECT_TRUE(fs::exists(root / "run_" / "data.db"));
+    EXPECT_TRUE(fs::exists(root / "run_12ab" / "data.db"));
+}
+
+TEST_F(ClearPreviousResultsTest, DoesNothingWithoutAReadableManifest)
+{
+    touch(root / "run_0000" / "results.db");
+    touch(root / "plots" / "monte_carlo_summary.csv");
+    EXPECT_EQ(clear_previous_monte_carlo_results(root), 0u);
+
+    std::ofstream(root / "monte_carlo_manifest.json") << "{ not json";
+    EXPECT_EQ(clear_previous_monte_carlo_results(root), 0u);
+    EXPECT_EQ(clear_previous_monte_carlo_results(root / "missing"), 0u);
+
+    EXPECT_TRUE(fs::exists(root / "run_0000" / "results.db"));
+    EXPECT_TRUE(fs::exists(root / "plots" / "monte_carlo_summary.csv"));
 }

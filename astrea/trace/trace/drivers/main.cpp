@@ -58,6 +58,9 @@ int main(int argc, char* argv[])
         std::cout << "[trace] Monte Carlo: " << runs.size() << " runs" << std::endl;
         try {
             const std::filesystem::path outdir = root.at("output").at("outdir").get<std::string>();
+            // A previous sweep's leftovers would otherwise mix with this one, e.g. when it had more points or a run fails.
+            const auto removed = clear_previous_monte_carlo_results(outdir);
+            if (removed > 0) { std::cout << "[trace] Removed " << removed << " results from a previous Monte Carlo sweep" << std::endl; }
             std::filesystem::create_directories(outdir);
             std::ofstream manifest(outdir / "monte_carlo_manifest.json");
             manifest << monte_carlo_manifest(runs).dump(4) << "\n";
@@ -82,6 +85,14 @@ int main(int argc, char* argv[])
         catch (const std::exception& e) {
             ++nFailed;
             std::cerr << "[trace] Error: run " << run.index << " failed: " << e.what() << "\n";
+        }
+    }
+
+    // Summary plots across runs follow the same switch as the per-run plots.
+    if (isMonteCarlo) {
+        const auto& output = root.at("output");
+        if (output.at("save_results").get<bool>() && output.at("run_plotter").get<bool>()) {
+            plot_monte_carlo_results(output.at("outdir").get<std::string>(), output.at("print_progress").get<bool>());
         }
     }
 
