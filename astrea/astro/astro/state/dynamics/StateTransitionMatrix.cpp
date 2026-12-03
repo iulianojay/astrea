@@ -1,4 +1,4 @@
-#include <astro/state/orbital_elements/stms/StateTransitionMatrix.hpp>
+#include <astro/state/dynamics/StateTransitionMatrix.hpp>
 
 #include <stdexcept>
 

@@ -1,8 +1,8 @@
-#include <astro/state/orbital_elements/stms/StateTransitionMatrixRate.hpp>
+#include <astro/state/dynamics/StateTransitionMatrixRate.hpp>
 
 #include <stdexcept>
 
-#include <astro/state/orbital_elements/stms/StateTransitionMatrix.hpp>
+#include <astro/state/dynamics/StateTransitionMatrix.hpp>
 
 namespace astrea {
 namespace astro {

@@ -1,4 +1,4 @@
-#include <astro/state/covariance/Covariance.hpp>
+#include <astro/state/dynamics/Covariance.hpp>
 
 #include <stdexcept>
 

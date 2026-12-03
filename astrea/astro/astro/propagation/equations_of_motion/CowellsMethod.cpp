@@ -22,8 +22,8 @@
 #include <astro/platforms/Vehicle.hpp>
 #include <astro/propagation/equations_of_motion/TwoBody.hpp>
 #include <astro/state/State.hpp>
+#include <astro/state/dynamics/Jacobian.hpp>
 #include <astro/state/orbital_elements/Cartesian.hpp>
-#include <astro/state/orbital_elements/jacobians/Jacobian.hpp>
 
 
 using namespace mp_units;

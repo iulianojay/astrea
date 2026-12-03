@@ -1,8 +1,8 @@
 /**
- * @file covariance.hpp
+ * @file dynamics.hpp
  * @author Jay Iuliano (iuliano.jay@gmail.com)
- * @brief Utility header to include all covariance headers.
- * @date 2026-12-02
+ * @brief Header file for the dynamics module
+ * @date 2026-06-01
  *
  * @copyright Copyright (c) 2025-2026 Jay Iuliano
  *
@@ -18,4 +18,7 @@
  */
 #pragma once
 
-#include <astro/state/covariance/Covariance.hpp>
+#include <astro/state/dynamics/Covariance.hpp>
+#include <astro/state/dynamics/Jacobian.hpp>
+#include <astro/state/dynamics/StateTransitionMatrix.hpp>
+#include <astro/state/dynamics/StateTransitionMatrixRate.hpp>

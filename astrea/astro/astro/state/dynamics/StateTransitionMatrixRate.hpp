@@ -25,7 +25,7 @@
 
 #include <astro/astro.fwd.hpp>
 #include <astro/frames/definitions/frame_registry.hpp>
-#include <astro/state/orbital_elements/jacobians/Jacobian.hpp>
+#include <astro/state/dynamics/Jacobian.hpp>
 #include <astro/types/type_traits.hpp>
 #include <astro/types/variant_util.hpp>
 

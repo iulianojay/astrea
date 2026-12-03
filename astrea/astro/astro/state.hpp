@@ -22,9 +22,9 @@
 #include <astro/state/StateHistory.hpp>
 #include <astro/state/UserDefinedState.hpp>
 #include <astro/state/UserDefinedStatePartial.hpp>
-#include <astro/state/covariance.hpp>
 #include <astro/state/angular_elements.hpp>
 #include <astro/state/attitude.hpp>
+#include <astro/state/dynamics.hpp>
 #include <astro/state/mean_elements.hpp>
 #include <astro/state/orbital_data_formats.hpp>
 #include <astro/state/orbital_elements.hpp>

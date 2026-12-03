@@ -55,10 +55,10 @@ set(ASTRO_SOURCES
     ${ASTRO_BASE}/propagation/equations_of_motion/J2MeanVop.cpp
     ${ASTRO_BASE}/propagation/equations_of_motion/TwoBody.cpp
 
-    ${ASTRO_BASE}/state/orbital_elements/jacobians/Jacobian.cpp
-    ${ASTRO_BASE}/state/covariance/Covariance.cpp
-    ${ASTRO_BASE}/state/orbital_elements/stms/StateTransitionMatrix.cpp
-    ${ASTRO_BASE}/state/orbital_elements/stms/StateTransitionMatrixRate.cpp
+    ${ASTRO_BASE}/state/dynamics/Covariance.cpp
+    ${ASTRO_BASE}/state/dynamics/Jacobian.cpp
+    ${ASTRO_BASE}/state/dynamics/StateTransitionMatrix.cpp
+    ${ASTRO_BASE}/state/dynamics/StateTransitionMatrixRate.cpp
 
     ${ASTRO_BASE}/state/State.cpp
     ${ASTRO_BASE}/state/StateHistory.cpp
@@ -165,15 +165,15 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/propagation/equations_of_motion/EquinoctialVop.hpp
     ${ASTRO_BASE}/propagation/equations_of_motion/TwoBody.hpp
 
-    ${ASTRO_BASE}/state/orbital_elements/jacobians/Jacobian.hpp
-    ${ASTRO_BASE}/state/orbital_elements/stms/StateTransitionMatrix.hpp
-    ${ASTRO_BASE}/state/orbital_elements/stms/StateTransitionMatrixRate.hpp
+    ${ASTRO_BASE}/state/dynamics/Covariance.hpp
+    ${ASTRO_BASE}/state/dynamics/Jacobian.hpp
+    ${ASTRO_BASE}/state/dynamics/StateTransitionMatrix.hpp
+    ${ASTRO_BASE}/state/dynamics/StateTransitionMatrixRate.hpp
 
     ${ASTRO_BASE}/state/State.hpp
     ${ASTRO_BASE}/state/StateHistory.hpp
     ${ASTRO_BASE}/state/UserDefinedState.hpp
     ${ASTRO_BASE}/state/UserDefinedStatePartial.hpp
-    ${ASTRO_BASE}/state/covariance.hpp
 
     ${ASTRO_BASE}/state/framework/AngularElementsInterface.hpp
     ${ASTRO_BASE}/state/framework/CovarianceBase.hpp
@@ -207,8 +207,6 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/state/orbital_elements/Equinoctial.hpp
     ${ASTRO_BASE}/state/orbital_elements/Keplerian.hpp
     ${ASTRO_BASE}/state/orbital_elements/OrbitalElements.hpp
-
-    ${ASTRO_BASE}/state/covariance/Covariance.hpp
     
     ${ASTRO_BASE}/state/orbital_elements/partials/CartesianPartial.hpp
     ${ASTRO_BASE}/state/orbital_elements/partials/KeplerianPartial.hpp
