@@ -14,6 +14,7 @@ from monte_carlo import (
     _gap_p95_hours,
     _lookup,
     build_summary,
+    choose_time_unit,
     clear_previous_plots,
     metric_columns,
     parse_stat,
@@ -83,6 +84,8 @@ class SummarizeRunTest(unittest.TestCase):
             summary = summarize_run(path, ("min", "mean", "median", "p95", "max"))
 
         self.assertAlmostEqual(summary["coverage_fraction"], 2 / 4)
+        # Only the first two points have gaps: the third has an empty gap row and the fourth has no row at all
+        self.assertAlmostEqual(summary["revisit_fraction"], 2 / 4)
         # Per point: folds [0.5, 0.25, 0, 0] (the unlisted fourth point counts as zero)
         self.assertAlmostEqual(summary["folds_min"], 0.0)
         self.assertAlmostEqual(summary["folds_mean"], 0.75 / 4)
@@ -185,10 +188,11 @@ class PlotMonteCarloTest(unittest.TestCase):
         self.assertEqual(len(files), self.FIGURES)
         self.assertIn("monte_carlo_gap_p95_hours_p95.png", files)
         self.assertIn("monte_carlo_coverage_fraction.png", files)
+        self.assertIn("monte_carlo_revisit_fraction.png", files)
 
     def test_custom_statistics_choose_the_figures(self):
         _, _, files = self.plot([{"alt": 500}, {"alt": 510}], stats=("max",))
-        self.assertEqual(len(files), 1 + 4)
+        self.assertEqual(len(files), 2 + 4)
         self.assertIn("monte_carlo_folds_max.png", files)
         self.assertNotIn("monte_carlo_folds_mean.png", files)
 
@@ -226,6 +230,26 @@ class PlotSpecsTest(unittest.TestCase):
         titles = {column: title for column, title, _ in plot_specs(("max",))}
         self.assertEqual(titles["mtta_hours_max"], "Mean Time To Access\n(Max across ground points)")
         self.assertEqual(titles["gap_p95_hours_max"], "95th Percentile Revisit Gap\n(Max across ground points)")
+
+
+class ChooseTimeUnitTest(unittest.TestCase):
+    def test_picks_the_largest_unit_a_typical_value_fills(self):
+        self.assertEqual(choose_time_unit([0.0005, 0.0008])[0], "seconds")  # ~2-3 s
+        self.assertEqual(choose_time_unit([0.05, 0.2])[0], "minutes")
+        self.assertEqual(choose_time_unit([5.0, 12.0])[0], "hours")
+        self.assertEqual(choose_time_unit([80.0, 150.0, 120.0])[0], "days")
+        self.assertEqual(choose_time_unit([400.0, 900.0])[0], "weeks")
+        self.assertEqual(choose_time_unit([20000.0])[0], "weeks")  # never larger than weeks
+        self.assertEqual(choose_time_unit([1e-7])[0], "seconds")  # never smaller than seconds
+
+    def test_outliers_and_missing_values_do_not_decide_the_unit(self):
+        self.assertEqual(choose_time_unit([30.0, 40.0, 50.0, 5000.0, np.nan, np.inf, 0.0])[0], "days")
+        self.assertEqual(choose_time_unit([np.nan, 0.0]), ("hours", 1.0))
+
+    def test_returns_the_conversion_factor(self):
+        unit, hours_per_unit = choose_time_unit([48.0])
+        self.assertEqual(unit, "days")
+        self.assertAlmostEqual(48.0 / hours_per_unit, 2.0)
 
 
 class ClearPreviousPlotsTest(unittest.TestCase):

@@ -27,6 +27,7 @@
 
 #include <astro/astro.hpp>
 #include <utilities/StopWatch.hpp>
+#include <utilities/parallel.hpp>
 
 #include <trace/analysis/AccessAnalyzer.hpp>
 #include <trace/analysis/stats/AccessStats.hpp>
@@ -71,22 +72,42 @@ template <typename T, typename U>
 static AccessArray
     propagate_and_run_access_analysis(astro::Constellation<T>& constellation, U& grounds, const Date& epoch, const Time propTime, const Time accessResolution, const bool printProgress)
 {
-    // Setup integrator. Equinoctial elements stay well-behaved for the circular orbits of a Walker constellation, and
-    // the 20x20 oblateness field makes the in-plane gravity effects (which set pass timing and ground-track drift) accurate.
-    // Other perturbations are small by comparison over these analysis windows.
-    ForceModel forces;
-    forces.add<OblatenessForce, planets::Earth, 20, 20>();
-    EquinoctialVop eom(forces);
-    Integrator integrator;
-    integrator.set_equations_of_motion(eom);
-    integrator.switch_fixed_timestep(true, accessResolution);
-
     // Propagate
     if (printProgress) { std::cout << std::endl << "[trace] Propagating..." << std::endl; }
 
     utilities::StopWatch watch;
     const Date endDate = epoch + propTime;
-    constellation.propagate(endDate, integrator);
+
+    std::vector<T*> satellites;
+    for (auto& shell : constellation.get_shells()) {
+        for (auto& plane : shell.get_planes()) {
+            for (auto& sat : plane.get_all_spacecraft()) {
+                satellites.push_back(&sat);
+            }
+        }
+    }
+
+    // Satellites are independent, so each is propagated on its own thread with its own integrator (which carries
+    // per-run state). Equinoctial elements stay well-behaved for the circular orbits of a Walker constellation, and the
+    // 20x20 oblateness field makes the in-plane gravity effects (which set pass timing and ground-track drift)
+    // accurate. Other perturbations are small by comparison over these analysis windows.
+    utilities::parallel_for(satellites.size(), [&](const std::size_t iSat) {
+        T& sat = *satellites[iSat];
+        if (sat.get_state_history().size() == 0) {
+            throw std::runtime_error("Cannot propagate spacecraft with no initial state. Spacecraft id: " + std::to_string(sat.get_id()));
+        }
+
+        ForceModel forces;
+        forces.add<OblatenessForce, planets::Earth, 20, 20>();
+        EquinoctialVop eom(forces);
+        Integrator integrator;
+        integrator.set_equations_of_motion(eom);
+        integrator.switch_fixed_timestep(true, accessResolution);
+
+        Vehicle vehicle{ sat };
+        State state0 = sat.get_state_history().first();
+        sat.set_state_history(integrator.propagate(state0, endDate, vehicle));
+    });
 
     if (printProgress) { std::cout << "[trace] Propagation Time: " << watch.measure() << std::endl; }
 

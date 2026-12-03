@@ -46,7 +46,9 @@ int main(int argc, char* argv[])
         root = nlohmann::json::parse(f);
         runs = expand_monte_carlo(root);
         // Build every config before running anything so a bad value fails fast, not hours into a sweep.
-        for (const auto& run : runs) { configs.emplace_back(run.config); }
+        for (const auto& run : runs) {
+            configs.emplace_back(run.config);
+        }
     }
     catch (const std::exception& e) {
         std::cerr << "[trace] Error: invalid config " << path << ": " << e.what() << "\n";
@@ -60,7 +62,9 @@ int main(int argc, char* argv[])
             const std::filesystem::path outdir = root.at("output").at("outdir").get<std::string>();
             // A previous sweep's leftovers would otherwise mix with this one, e.g. when it had more points or a run fails.
             const auto removed = clear_previous_monte_carlo_results(outdir);
-            if (removed > 0) { std::cout << "[trace] Removed " << removed << " results from a previous Monte Carlo sweep" << std::endl; }
+            if (removed > 0) {
+                std::cout << "[trace] Removed " << removed << " results from a previous Monte Carlo sweep" << std::endl;
+            }
             std::filesystem::create_directories(outdir);
             std::ofstream manifest(outdir / "monte_carlo_manifest.json");
             manifest << monte_carlo_manifest(runs).dump(4) << "\n";
@@ -76,8 +80,15 @@ int main(int argc, char* argv[])
     for (const auto& run : runs) {
         try {
             if (isMonteCarlo) {
-                std::cout << "[trace] Monte Carlo run " << run.index + 1 << "/" << runs.size() << ":";
-                for (const auto& [chain, value] : run.parameters) { std::cout << " " << chain << "=" << value; }
+                static bool firstCall = true;
+                if (firstCall) {
+                    firstCall = false;
+                    std::cout << std::endl;
+                }
+                std::cout << "\r[trace] Monte Carlo run " << run.index + 1 << "/" << runs.size() << ":";
+                for (const auto& [chain, value] : run.parameters) {
+                    std::cout << " " << chain << "=" << value;
+                }
                 std::cout << std::endl;
             }
             run_trace_analysis(configs[run.index]);

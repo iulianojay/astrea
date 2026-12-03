@@ -30,16 +30,47 @@ MANIFEST_NAME = "monte_carlo_manifest.json"
 GAP_PERCENTILES = (1, 5, 10, 25, 50, 75, 90, 95, 99)
 DEFAULT_STATS = ("min", "mean", "median", "p95", "max")
 
+TIME_LABEL = "Time"  # completed with the display unit chosen per figure
+
 COVERAGE = "coverage_fraction"
 COVERAGE_TITLE = ("Coverage Fraction", "Fraction of ground points with access")
+REVISIT = "revisit_fraction"
+REVISIT_TITLE = ("Revisit Fraction", "Fraction of ground points visited at least twice")
 
 # Metrics with one value per ground point: column prefix -> (plot title, axis label)
 POINT_METRICS = {
     "folds": ("Folds of Coverage", "Folds"),
-    "mtta_hours": ("Mean Time To Access", "Time (hrs)"),
-    "gap_p95_hours": ("95th Percentile Revisit Gap", "Time (hrs)"),
-    "daily_vis_hours": ("Average Daily Visibility", "Time (hrs)"),
+    "mtta_hours": ("Mean Time To Access", TIME_LABEL),
+    "gap_p95_hours": ("95th Percentile Revisit Gap", TIME_LABEL),
+    "daily_vis_hours": ("Average Daily Visibility", TIME_LABEL),
 }
+
+# Display units for time metrics (stored in hours), smallest to largest: (name, hours per unit)
+TIME_UNITS = (
+    ("seconds", 1.0 / 3600.0),
+    ("minutes", 1.0 / 60.0),
+    ("hours", 1.0),
+    ("days", 24.0),
+    ("weeks", 168.0),
+)
+
+
+def choose_time_unit(values_hours) -> tuple[str, float]:
+    """Pick the largest unit (seconds to weeks) in which a typical value is at least 1.
+
+    The median of the finite, nonzero magnitudes is used so one outlier cannot push the whole figure into weeks.
+    Returns (unit name, hours per unit); hours when there is nothing to judge by.
+    """
+    values = np.abs(np.asarray(values_hours, dtype=float))
+    values = values[np.isfinite(values) & (values > 0)]
+    if values.size == 0:
+        return "hours", 1.0
+    typical = float(np.median(values))
+    chosen = TIME_UNITS[0]
+    for unit in TIME_UNITS:
+        if typical >= unit[1]:
+            chosen = unit
+    return chosen
 
 
 def parse_stat(name: str) -> tuple[str, str, Callable[[np.ndarray], float]]:
@@ -80,15 +111,15 @@ def parse_stat(name: str) -> tuple[str, str, Callable[[np.ndarray], float]]:
 
 
 def metric_columns(stats: Sequence[str]) -> list[str]:
-    """Summary columns in plotting order: coverage, then each per-point metric under each statistic."""
-    return [COVERAGE] + [
+    """Summary columns in plotting order: coverage, revisit, then each per-point metric under each statistic."""
+    return [COVERAGE, REVISIT] + [
         f"{metric}_{parse_stat(stat)[0]}" for metric in POINT_METRICS for stat in stats
     ]
 
 
 def plot_specs(stats: Sequence[str]) -> list[tuple[str, str, str]]:
     """(column, title, axis label) for every figure."""
-    specs = [(COVERAGE, *COVERAGE_TITLE)]
+    specs = [(COVERAGE, *COVERAGE_TITLE), (REVISIT, *REVISIT_TITLE)]
     for metric, (title, ylabel) in POINT_METRICS.items():
         for stat in stats:
             suffix, label, _ = parse_stat(stat)
@@ -179,6 +210,9 @@ def summarize_run(db_path: str, stats: Sequence[str] = DEFAULT_STATS) -> dict:
         if not gaps.empty
         else np.array([])
     )
+    # A point needs at least two separate accesses to have a gap, so this is also the share of points that the gap
+    # statistics describe
+    summary[REVISIT] = float(np.isfinite(gap_hours).sum() / len(names))
 
     per_point = {
         "folds": np.array([avg_folds.get(name, 0.0) for name in names], dtype=float),
@@ -276,7 +310,7 @@ def _plot_line(summary, param, metric, title, ylabel, outdir) -> str:
     x = values if numeric else list(range(len(values)))
 
     fig, ax = plt.subplots(figsize=(8, 5))
-    ax.plot(x, y, marker="o")
+    ax.plot(x, y, marker="o", markersize=3, linewidth=0.8)
     if not numeric:
         ax.set_xticks(x)
         ax.set_xticklabels([_label(v) for v in values], rotation=30, ha="right")
@@ -414,11 +448,20 @@ def plot_monte_carlo(
         if summary[column].notna().sum() == 0:
             print(f"Skipping {column}: no run produced a value.")
             continue
+        figure_data = summary
+        if ylabel == TIME_LABEL:
+            # One unit per figure so every point, cell and panel shares a scale
+            unit, hours_per_unit = choose_time_unit(summary[column])
+            figure_data = summary.copy()
+            figure_data[column] = summary[column] / hours_per_unit
+            ylabel = f"{TIME_LABEL} ({unit})"
         if len(swept) == 1:
-            written.append(_plot_line(summary, swept[0], column, title, ylabel, outdir))
+            written.append(
+                _plot_line(figure_data, swept[0], column, title, ylabel, outdir)
+            )
         else:
             written.append(
-                _plot_heatmaps(summary, swept, column, title, ylabel, outdir)
+                _plot_heatmaps(figure_data, swept, column, title, ylabel, outdir)
             )
     return written
 
