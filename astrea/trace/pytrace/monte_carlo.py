@@ -316,6 +316,7 @@ def _plot_line(summary, param, metric, title, ylabel, outdir) -> str:
         ax.set_xticklabels([_label(v) for v in values], rotation=30, ha="right")
     ax.set_xlabel(param)
     ax.set_ylabel(ylabel)
+    ax.ticklabel_format(axis="y", style="plain", useOffset=False)
     ax.set_title(title, fontsize=11, fontweight="bold")
     ax.grid(True, alpha=0.3)
     return _save(fig, outdir, metric)

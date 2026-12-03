@@ -38,7 +38,7 @@
             {
                 "type": "uniform",
                 "country": "Brazil",
-                "spacing_deg": 0.01,
+                "spacing_deg": 0.1,
                 "lat_range_deg": [
                     -34,
                     6

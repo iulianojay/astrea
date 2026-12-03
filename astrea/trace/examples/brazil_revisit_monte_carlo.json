@@ -37,7 +37,8 @@
         "grids": [
             {
                 "type": "uniform",
-                "spacing_deg": 2,
+                "country": "Brazil",
+                "spacing_deg": 0.5,
                 "lat_range_deg": [
                     -34,
                     6
@@ -50,14 +51,23 @@
         ]
     },
     "monte_carlo": {
-        "constellation-altitude_km": {
-            "start": 400,
-            "end": 600,
-            "spacing": 1
-        }
+        "analysis-epoch": [
+            "2026-01-01 00:00:00",
+            "2026-02-01 00:00:00",
+            "2026-03-01 00:00:00",
+            "2026-04-01 00:00:00",
+            "2026-05-01 00:00:00",
+            "2026-06-01 00:00:00",
+            "2026-07-01 00:00:00",
+            "2026-08-01 00:00:00",
+            "2026-09-01 00:00:00",
+            "2026-10-01 00:00:00",
+            "2026-11-01 00:00:00",
+            "2026-12-01 00:00:00"
+        ]
     },
     "output": {
-        "outdir": "astrea/trace/examples/output/brazil_revisit_monte_carlo_fine",
+        "outdir": "astrea/trace/examples/output/brazil_revisit_monte_carlo_year",
         "db_name": "brazil_revisit.db",
         "print_progress": false,
         "run_plotter": false,
