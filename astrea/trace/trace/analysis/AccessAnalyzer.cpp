@@ -567,18 +567,7 @@ AccessArray AccessAnalyzer::find_accesses(ViewerConstellation& constel, Grid<ast
         }
     }
 
-    utilities::parallel_for(nViewers, [&](const std::size_t iViewer) {
-        auto& viewer      = viewers[iViewer];
-        auto& sensors     = static_cast<SensorPlatform*>(viewer.get())->get_payloads();
-        for (std::size_t idx = viewerBegin[iViewer]; idx < viewerBegin[iViewer + 1]; ++idx) {
-            const PairResult& result = results[idx];
-            if (result.platformAccess.size() == 0) { continue; }
-            const std::size_t groundId = groundPoints[workItems[idx].second]->get_id();
-            viewer->add_access(groundId, result.platformAccess);
-            for (const auto& [iSensor, sensorAccess] : result.sensorAccesses) { sensors[iSensor].add_access(groundId, sensorAccess); }
-        }
-    });
-
+    // Ground-side writes read the results, so they run before the viewer pass that moves results into per-viewer arrays.
     utilities::parallel_for(nGrounds, [&](const std::size_t iGround) {
         auto& groundPoint = groundPoints[iGround];
         for (std::size_t item = groundBegin[iGround]; item < groundBegin[iGround + 1]; ++item) {
@@ -593,13 +582,24 @@ AccessArray AccessAnalyzer::find_accesses(ViewerConstellation& constel, Grid<ast
         }
     });
 
+    std::vector<AccessArray> viewerAccesses(nViewers);
+    utilities::parallel_for(nViewers, [&](const std::size_t iViewer) {
+        auto& viewer  = viewers[iViewer];
+        auto& sensors = static_cast<SensorPlatform*>(viewer.get())->get_payloads();
+        const std::size_t viewerId = viewer->get_id();
+        viewerAccesses[iViewer].reserve(viewerBegin[iViewer + 1] - viewerBegin[iViewer]);
+        for (std::size_t idx = viewerBegin[iViewer]; idx < viewerBegin[iViewer + 1]; ++idx) {
+            PairResult& result = results[idx];
+            if (result.platformAccess.size() == 0) { continue; }
+            const std::size_t groundId = groundPoints[workItems[idx].second]->get_id();
+            viewer->add_access(groundId, result.platformAccess);
+            for (const auto& [iSensor, sensorAccess] : result.sensorAccesses) { sensors[iSensor].add_access(groundId, sensorAccess); }
+            viewerAccesses[iViewer][viewerId, groundId] = std::move(result.platformAccess);
+        }
+    });
+
     allAccesses.reserve(allAccesses.size() + nAccessed);
-    for (std::size_t idx = 0; idx < workItems.size(); ++idx) {
-        PairResult& result = results[idx];
-        if (result.platformAccess.size() == 0) { continue; }
-        allAccesses[viewers[workItems[idx].first]->get_id(), groundPoints[workItems[idx].second]->get_id()] =
-            std::move(result.platformAccess);
-    }
+    for (auto& accesses : viewerAccesses) { allAccesses.merge(std::move(accesses)); }
 
     return allAccesses;
 }

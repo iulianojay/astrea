@@ -82,6 +82,13 @@ class AccessArray {
     void erase(const std::size_t& senderId, const std::size_t& receiverId);
 
     /**
+     * @brief Moves every entry of another AccessArray into this one, unioning entries that exist in both.
+     *
+     * @param other The AccessArray to drain; it is left empty.
+     */
+    void merge(AccessArray&& other);
+
+    /**
      * @brief Reserve storage for at least the given number of sender/receiver pairs.
      *
      * @param nPairs Expected number of RiseSetArrays.

@@ -33,6 +33,16 @@ void AccessArray::erase(const std::size_t& senderId, const std::size_t& receiver
     _accesses.erase(IdPair(senderId, receiverId));
 }
 
+void AccessArray::merge(AccessArray&& other)
+{
+    for (auto& [ids, risesets] : other._accesses) {
+        // try_emplace leaves risesets untouched when the key already exists
+        const auto [iter, inserted] = _accesses.try_emplace(ids, std::move(risesets));
+        if (!inserted) { iter->second |= risesets; }
+    }
+    other._accesses.clear();
+}
+
 void AccessArray::reserve(const std::size_t& nPairs) { _accesses.reserve(nPairs); }
 
 std::size_t AccessArray::size() const { return _accesses.size(); }
