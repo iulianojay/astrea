@@ -33,6 +33,7 @@ set(EXTERN_BASE ${CMAKE_CURRENT_LIST_DIR}/../../extern)
 set(UTILITIES_HEADERS
     ${UTILITIES_BASE}/json_util.hpp
     ${UTILITIES_BASE}/ProgressBar.hpp
+    ${UTILITIES_BASE}/parallel.hpp
     ${UTILITIES_BASE}/string_util.hpp
 )
 

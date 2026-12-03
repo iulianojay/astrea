@@ -66,6 +66,11 @@ using EciRadiusVec = astro::CartesianVector<Distance, astro::frames::earth::icrf
 using EcefRadiusVec = astro::CartesianVector<Distance, astro::frames::earth::earth_fixed>;
 
 /**
+ * @brief Rotation from ECI to ECEF at a single instant.
+ */
+using EciToEcefDcm = astro::DCM<astro::frames::earth::icrf, astro::frames::earth::earth_fixed>;
+
+/**
  * @brief Type alias for a vector of time values.
  */
 using DateVector = std::vector<astro::Date>;
@@ -98,17 +103,19 @@ using GroundPointRefVec = std::vector<std::shared_ptr<GroundPoint<astro::planets
 using PairVec = std::vector<std::pair<std::size_t, std::size_t>>;
 
 /**
- * @brief ECI pointing of a sensor at a single timestep.
+ * @brief Earth-fixed pointing of a sensor at a single timestep.
  *
+ * Stored in the Earth-fixed frame so the per-pair inner loop can compare it directly against
+ * Earth-fixed relative vectors without rotating every pair at every timestep.
  * The along-track axis fixes the orientation of non-axisymmetric fields of view about the boresight.
  */
 struct SensorPointing {
-    EciRadiusVec boresight;  //!< Boresight direction
-    EciRadiusVec alongTrack; //!< In-track direction of the parent platform
+    EcefRadiusVec boresight;  //!< Boresight direction
+    EcefRadiusVec alongTrack; //!< In-track direction of the parent platform
 };
 
 /**
- * @brief Pre-computed ECI sensor pointing per sensor per timestep.
+ * @brief Pre-computed Earth-fixed sensor pointing per sensor per timestep.
  *
  * Indexed as PointingTable[sensor_idx][time_idx].
  * Computed once per satellite before the ground-point loop to avoid
