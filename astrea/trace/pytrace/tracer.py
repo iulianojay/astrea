@@ -65,6 +65,30 @@ def _smooth_metric_grid(
     return smoothed
 
 
+def _region_mask(
+    lons: np.ndarray,
+    lats: np.ndarray,
+    lon_grid: np.ndarray,
+    lat_grid: np.ndarray,
+) -> np.ndarray:
+    """True for plot cells within about one grid spacing of a ground point, in latitude/longitude degrees.
+
+    Interpolation fills the whole bounding box of the points, so a grid over a country or ocean would otherwise be
+    painted across neighbouring land, water, and concave gaps. Every cell inside a full rectangular grid is within
+    sqrt(2)/2 of a spacing of a point, so the mask leaves rectangular grids untouched.
+    """
+    points = np.unique(np.column_stack((lons, lats)), axis=0)
+    if len(points) < 2:
+        return np.ones(lon_grid.shape, dtype=bool)
+    tree = cKDTree(points)
+    spacing = float(np.median(tree.query(points, k=2)[0][:, 1]))
+    cells = np.column_stack((lon_grid.ravel(), lat_grid.ravel()))
+    finite = np.all(np.isfinite(cells), axis=1)
+    distance = np.full(len(cells), np.inf)
+    distance[finite] = tree.query(cells[finite])[0]
+    return (distance <= 0.75 * spacing).reshape(lon_grid.shape)
+
+
 def _interpolate_grid(
     x: np.ndarray,
     y: np.ndarray,
@@ -273,7 +297,18 @@ class Tracer:
         yi = np.linspace(y.min(), y.max(), self.nLats)
         xi, yi = np.meshgrid(xi, yi)
 
+        # Limit plotted values to the area the ground points actually cover
+        lon_grid, lat_grid = self.map(xi, yi, inverse=True)
+        self.grid_mask = _region_mask(lons, lats, np.asarray(lon_grid), np.asarray(lat_grid))
+
         return x, y, xi, yi
+
+    def apply_grid_mask(self, zi: np.ndarray) -> np.ndarray:
+        """Blank interpolated values outside the area covered by the ground points (see _region_mask)."""
+        mask = getattr(self, "grid_mask", None)
+        if mask is None or mask.shape != np.shape(zi):
+            return zi
+        return np.where(mask, zi, np.nan)
 
     def plot_contourf(
         self,
@@ -295,6 +330,7 @@ class Tracer:
         # otherwise compute it now.
         if zi is None:
             zi = _interpolate_grid(x, y, values, xi, yi, interpolation_method)
+        zi = self.apply_grid_mask(zi)
 
         # Build default levels anchored at zero when not provided by the caller.
         if levels is None:
@@ -577,6 +613,7 @@ class Tracer:
         x, y, xi, yi = grid
         zi = _interpolate_grid(x, y, vals, xi, yi, "cubic")
         zi = np.clip(zi, 0.0, 1.0)
+        zi = self.apply_grid_mask(zi)
 
         plt.clf()
         fig = plt.figure(figsize=(12, 9))

@@ -8,7 +8,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 from scipy.interpolate import griddata
-from tracer import Tracer, _gap_percentile_hours, _smooth_metric_grid
+from tracer import Tracer, _gap_percentile_hours, _region_mask, _smooth_metric_grid
 
 
 class RevisitGapPlotsTest(unittest.TestCase):
@@ -121,6 +121,27 @@ class RevisitGapPlotsTest(unittest.TestCase):
             self.assertTrue(np.any((smoothed > 1.01) & (smoothed < 3.99)))
             self.assertGreaterEqual(np.nanmin(smoothed), 1.0 - 1e-10)
             self.assertLessEqual(np.nanmax(smoothed), 4.0 + 1e-10)
+
+
+class RegionMaskTest(unittest.TestCase):
+    def test_full_rectangular_grid_is_not_masked(self):
+        lons, lats = np.meshgrid(np.arange(-70.0, -49.0, 2.0), np.arange(-30.0, -9.0, 2.0))
+        lon_grid, lat_grid = np.meshgrid(np.linspace(-70.0, -50.0, 101), np.linspace(-30.0, -10.0, 101))
+        mask = _region_mask(lons.ravel(), lats.ravel(), lon_grid, lat_grid)
+        self.assertTrue(mask.all())
+
+    def test_area_without_points_is_masked(self):
+        # An L-shaped region: the north-east quadrant of the box has no points
+        lons, lats = np.meshgrid(np.arange(0.0, 21.0, 1.0), np.arange(0.0, 21.0, 1.0))
+        keep = (lons <= 10.0) | (lats <= 10.0)
+        lon_grid, lat_grid = np.meshgrid(np.linspace(0.0, 20.0, 81), np.linspace(0.0, 20.0, 81))
+        mask = _region_mask(lons[keep], lats[keep], lon_grid, lat_grid)
+        self.assertTrue(mask[(lon_grid <= 10.5) | (lat_grid <= 10.5)].all())
+        self.assertFalse(mask[(lon_grid >= 12.0) & (lat_grid >= 12.0)].any())
+
+    def test_cells_outside_the_projection_are_masked(self):
+        mask = _region_mask(np.array([0.0, 1.0]), np.array([0.0, 0.0]), np.array([[0.5, 1e30]]), np.array([[0.0, 1e30]]))
+        np.testing.assert_array_equal(mask, [[True, False]])
 
 
 if __name__ == "__main__":

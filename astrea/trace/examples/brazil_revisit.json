@@ -5,7 +5,7 @@
         "epoch": "2026-06-01 00:00:00"
     },
     "constellation": {
-        "altitude_km": 555,
+        "altitude_km": 570,
         "inclination_deg": 97.77,
         "n_sats": 2,
         "n_planes": 1,
@@ -37,7 +37,8 @@
         "grids": [
             {
                 "type": "uniform",
-                "spacing_deg": 1,
+                "country": "Brazil",
+                "spacing_deg": 0.01,
                 "lat_range_deg": [
                     -34,
                     6
@@ -50,7 +51,7 @@
         ]
     },
     "output": {
-        "outdir": "astrea/trace/examples/output/brazil_revisit_555",
+        "outdir": "astrea/trace/examples/output/brazil_revisit_570",
         "db_name": "brazil_revisit.db",
         "print_progress": true,
         "run_plotter": true,

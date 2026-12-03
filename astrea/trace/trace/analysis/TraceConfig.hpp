@@ -18,8 +18,12 @@
  */
 #pragma once
 
+#include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <numbers>
+#include <optional>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -29,6 +33,8 @@
 #include <astro/astro.hpp>
 #include <units/units.hpp>
 
+#include <trace/platforms/ground/GeoRegion.hpp>
+#include <trace/types/enums.hpp>
 #include <trace/types/typedefs.hpp>
 
 namespace astrea {
@@ -131,26 +137,65 @@ struct SensorSettings {
 };
 
 struct GridSettings {
-    std::string type;  //!< Type of grid (e.g., "uniform")
-    Angle spacing;     //!< Spacing of the grid points
-    LatRange latRange; //!< Latitude range of the grid
-    LonRange lonRange; //!< Longitude range of the grid
+    GridType type   = GridType::UNIFORM; //!< Grid generation algorithm
+    Angle spacing;                       //!< Spacing of the grid points
+    Unitless weight = 0.0 * mp_units::one; //!< Weighting factor for weighted grid types
+    std::optional<LatRange> latRange;    //!< Latitude range of the grid; optional when a region is given
+    std::optional<LonRange> lonRange;    //!< Longitude range of the grid; optional when a region is given
+    GeoRegion region;                    //!< Countries and oceans to cover; empty for a rectangular grid
 
     GridSettings() = default;
 
+    /**
+     * A grid is either a latitude/longitude box ("lat_range_deg" and "lon_range_deg"), or a region given by "country"
+     * and/or "ocean", each a name or a list of names, e.g. "country": ["Brazil", "Argentina"]. With a region, the
+     * ranges are optional and limit the grid to part of it. "type" is any grid type ("uniform", "equal_area",
+     * "weighted_ns", "weighted_ew"); "weight" applies to the weighted types.
+     */
     GridSettings(const nlohmann::json& json)
     {
         using namespace mp_units;
         using mp_units::si::unit_symbols::deg;
 
-        type    = json.at("type").get<std::string>();
+        type    = parse_type(json.at("type").get<std::string>());
         spacing = json.at("spacing_deg").get<double>() * deg;
+        if (json.contains("weight")) { weight = json.at("weight").get<double>() * one; }
         if (json.contains("lat_range_deg") && json.at("lat_range_deg").is_array() && json.at("lat_range_deg").size() == 2) {
             latRange = LatRange{ json.at("lat_range_deg")[0].get<double>() * deg, json.at("lat_range_deg")[1].get<double>() * deg };
         }
         if (json.contains("lon_range_deg") && json.at("lon_range_deg").is_array() && json.at("lon_range_deg").size() == 2) {
             lonRange = LonRange{ json.at("lon_range_deg")[0].get<double>() * deg, json.at("lon_range_deg")[1].get<double>() * deg };
         }
+
+        // Look the names up now, so a misspelt region fails when the config is read rather than mid-run
+        for (const auto& name : names(json, "country")) { region |= GeoRegion::country(name); }
+        for (const auto& name : names(json, "ocean")) { region |= GeoRegion::ocean(name); }
+
+        if (region.empty() && (!latRange || !lonRange)) {
+            throw std::runtime_error("A grid needs \"lat_range_deg\" and \"lon_range_deg\", or a \"country\" or \"ocean\".");
+        }
+    }
+
+  private:
+    static GridType parse_type(const std::string& name)
+    {
+        std::string upper = name;
+        std::transform(upper.begin(), upper.end(), upper.begin(), [](const unsigned char c) { return std::toupper(c); });
+        for (const auto& [gridType, typeName] : GRID_TYPE_STRINGS) {
+            if (typeName == upper && gridType != GridType::MANUAL) { return gridType; }
+        }
+        throw std::runtime_error("Unknown grid type: " + name + " (use uniform, equal_area, weighted_ns or weighted_ew)");
+    }
+
+    static std::vector<std::string> names(const nlohmann::json& json, const char* key)
+    {
+        if (!json.contains(key)) { return {}; }
+        const auto& value = json.at(key);
+        if (value.is_string()) { return { value.get<std::string>() }; }
+        if (value.is_array() && !value.empty() && std::all_of(value.begin(), value.end(), [](const auto& v) { return v.is_string(); })) {
+            return value.get<std::vector<std::string>>();
+        }
+        throw std::runtime_error(std::string("Grid \"") + key + "\" must be a name or a non-empty list of names.");
     }
 };
 

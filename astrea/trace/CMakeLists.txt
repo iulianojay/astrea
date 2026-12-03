@@ -33,6 +33,7 @@ set(TRACE_SOURCES
     ${TRACE_BASE}/analysis/stats/AccessStats.cpp
     ${TRACE_BASE}/analysis/stats/FoldsOfCoverage.cpp
 
+    ${TRACE_BASE}/platforms/ground/GeoRegion.cpp
     ${TRACE_BASE}/platforms/sensors/Antenna.cpp
     ${TRACE_BASE}/platforms/sensors/Sensor.cpp
 
@@ -74,6 +75,7 @@ set(TRACE_HEADERS
     ${TRACE_BASE}/platforms/sensors/fov/PolygonalFieldOfView.hpp
     ${TRACE_BASE}/platforms/sensors/fov/RectangularFieldOfView.hpp
 
+    ${TRACE_BASE}/platforms/ground/GeoRegion.hpp
     ${TRACE_BASE}/platforms/ground/Grid.hpp
     ${TRACE_BASE}/platforms/ground/GroundArchitecture.hpp
     ${TRACE_BASE}/platforms/ground/GroundPoint.hpp

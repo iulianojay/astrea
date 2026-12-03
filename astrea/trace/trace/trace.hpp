@@ -33,6 +33,7 @@
 
 #include <trace/io/output.hpp>
 
+#include <trace/platforms/ground/GeoRegion.hpp>
 #include <trace/platforms/ground/Grid.hpp>
 #include <trace/platforms/ground/GroundArchitecture.hpp>
 #include <trace/platforms/ground/GroundPoint.hpp>

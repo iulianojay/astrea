@@ -196,13 +196,17 @@ AnalysisResult run_trace_analysis(const TraceConfig& config)
         }
     }
 
-    // Build grid — LatLon is (latitude, longitude)
-    Grid<astro::planets::Earth> grid(
-        groundSettings.gridSettings.latRange,
-        groundSettings.gridSettings.lonRange,
-        GridType::UNIFORM,
-        groundSettings.gridSettings.spacing
-    );
+    // Build grid, either over a latitude/longitude box or over a named region
+    const auto& gridSettings = groundSettings.gridSettings;
+    Grid<astro::planets::Earth> grid =
+        gridSettings.region.empty() ?
+            Grid<astro::planets::Earth>(*gridSettings.latRange, *gridSettings.lonRange, gridSettings.type, gridSettings.spacing, gridSettings.weight) :
+            Grid<astro::planets::Earth>(
+                gridSettings.region, gridSettings.type, gridSettings.spacing, gridSettings.weight, gridSettings.latRange, gridSettings.lonRange
+            );
+    if (grid.size() == 0) {
+        throw std::runtime_error("[trace] Error: The grid has no points. Try a finer spacing for small regions.");
+    }
 
     // Run the access analysis
     const bool printProgress = outputSettings.printProgress;
