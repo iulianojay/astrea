@@ -11,9 +11,11 @@
  * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <vector>
 
 #include <nlohmann/json.hpp>
 
@@ -37,16 +39,55 @@ int main(int argc, char* argv[])
         return 1;
     }
 
-    TraceConfig config;
+    nlohmann::json root;
+    std::vector<MonteCarloRun> runs;
+    std::vector<TraceConfig> configs;
     try {
-        config = TraceConfig(nlohmann::json::parse(f));
+        root = nlohmann::json::parse(f);
+        runs = expand_monte_carlo(root);
+        // Build every config before running anything so a bad value fails fast, not hours into a sweep.
+        for (const auto& run : runs) { configs.emplace_back(run.config); }
     }
     catch (const std::exception& e) {
-        std::cerr << "[trace] Error: JSON parse error in " << path << ": " << e.what() << "\n";
+        std::cerr << "[trace] Error: invalid config " << path << ": " << e.what() << "\n";
         return 1;
     }
 
-    const auto result = run_trace_analysis(config);
+    const bool isMonteCarlo = !runs.front().parameters.empty();
+    if (isMonteCarlo) {
+        std::cout << "[trace] Monte Carlo: " << runs.size() << " runs" << std::endl;
+        try {
+            const std::filesystem::path outdir = root.at("output").at("outdir").get<std::string>();
+            std::filesystem::create_directories(outdir);
+            std::ofstream manifest(outdir / "monte_carlo_manifest.json");
+            manifest << monte_carlo_manifest(runs).dump(4) << "\n";
+        }
+        catch (const std::exception& e) {
+            std::cerr << "[trace] Error: cannot write Monte Carlo manifest: " << e.what() << "\n";
+            return 1;
+        }
+    }
 
+    // Runs are sequential because each analysis already uses every core.
+    std::size_t nFailed = 0;
+    for (const auto& run : runs) {
+        try {
+            if (isMonteCarlo) {
+                std::cout << "[trace] Monte Carlo run " << run.index + 1 << "/" << runs.size() << ":";
+                for (const auto& [chain, value] : run.parameters) { std::cout << " " << chain << "=" << value; }
+                std::cout << std::endl;
+            }
+            run_trace_analysis(configs[run.index]);
+        }
+        catch (const std::exception& e) {
+            ++nFailed;
+            std::cerr << "[trace] Error: run " << run.index << " failed: " << e.what() << "\n";
+        }
+    }
+
+    if (nFailed > 0) {
+        std::cerr << "[trace] " << nFailed << " of " << runs.size() << " runs failed\n";
+        return 1;
+    }
     return 0;
 }

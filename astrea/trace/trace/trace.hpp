@@ -19,6 +19,7 @@
 #pragma once
 
 #include <trace/analysis/AccessAnalyzer.hpp>
+#include <trace/analysis/MonteCarlo.hpp>
 #include <trace/analysis/PositionCache.hpp>
 #include <trace/analysis/SpatialIndex.hpp>
 #include <trace/analysis/TraceConfig.hpp>
