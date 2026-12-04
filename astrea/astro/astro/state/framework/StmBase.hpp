@@ -446,7 +446,8 @@ class StmBase
 
   public:
     static constexpr auto frame = _frame_;
-    using StmTag                = void;                        //!< Tag type used by IsStmImpl concept detection.
+    using StmTag                = void;    //!< Tag type used by IsStmImpl concept detection.
+    using StateType             = State_T; //!< The underlying state type the stm is associated with.
     using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
     using MatrixType = decltype(get_stm_partial_matrix<StateArrayType>()); //!< The underlying array type representing the stm.
 

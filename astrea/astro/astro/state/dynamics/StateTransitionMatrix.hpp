@@ -159,17 +159,6 @@ class StateTransitionMatrix {
     ~StateTransitionMatrix() = default;
 
     /**
-     * @brief Constructor for StateTransitionMatrix. Uses the provided equations of motion
-     *  and state to initialize the STM numerically.
-     *
-     * @param eom Equations of motion object
-     * @param date Current date
-     * @param state Current orbital elements state vector
-     * @param vehicle Vehicle object
-     */
-    StateTransitionMatrix(const EquationsOfMotion& eom, const State& state, const Vehicle& vehicle);
-
-    /**
      * @brief Compares two StateTransitionMatrix objects for equality.
      *
      * @param other Another StateTransitionMatrix object to compare with.
