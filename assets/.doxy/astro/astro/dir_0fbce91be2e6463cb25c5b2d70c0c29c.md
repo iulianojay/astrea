@@ -21,6 +21,7 @@
 
 | Type | Name |
 | ---: | :--- |
+| file | [**axes.hpp**](axes_8hpp.md) <br>_Definition for axes in astrea._  |
 | file | [**body\_centered\_inertial\_frames.hpp**](body__centered__inertial__frames_8hpp.md) <br>_Header file for all (most? common?) body-centered inertial frames._  |
 | file | [**body\_fixed\_frames.hpp**](body__fixed__frames_8hpp.md) <br>_Header file for body-fixed frames. Just ECEF right now._  |
 | file | [**defined\_rotations.hpp**](defined__rotations_8hpp.md) <br>_Header file for defined rotations between common frames._  |

@@ -40,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::saturn\_sun\_barycenter::sss**](structastrea_1_1astro_1_1frames_1_1saturn__sun__barycenter_1_1sss.md) | [**sss**](#variable-sss)  <br> |
+|  astrea::astro::frames::saturn\_sun\_barycenter::sss | [**sss**](#variable-sss)  <br> |
 
 
 

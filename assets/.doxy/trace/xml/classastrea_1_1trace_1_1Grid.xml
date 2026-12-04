@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1Grid" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::Grid</compoundname>
     <includes refid="Grid_8hpp" local="no">Grid.hpp</includes>
@@ -23,7 +23,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="52" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="52" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="54" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="54" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
@@ -40,7 +40,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="116" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="116" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="148" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="148" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classastrea_1_1trace_1_1Grid_1a7f344f1cdb62823c7f69257419fdc2e4" prot="public" static="no">
         <type>typename std::vector&lt; Point &gt;::const_iterator</type>
@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="121" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="121" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="153" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="153" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -72,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="245" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="245" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="277" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="277" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1Grid_1a6de392ddd70ff7c54aa5e21117629629" prot="private" static="no" mutable="no">
         <type><ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4a" kindref="member">GridType</ref></type>
@@ -87,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="246" column="14" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="246" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="278" column="14" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="278" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -105,7 +105,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="60" column="5"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="62" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a6b7d7882a6a844fc69cdba172c1a6cf7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -134,7 +134,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="67" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="67" bodyend="71"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="69" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="69" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1adfb30d1a3bb69974823762f33b011e6e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -143,11 +143,11 @@
         <name>Grid</name>
         <qualifiedname>astrea::trace::Grid::Grid</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kindref="member">LatRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref> &amp;</type>
           <declname>latRange</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kindref="member">LonRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref> &amp;</type>
           <declname>lonRange</declname>
         </param>
         <param>
@@ -213,7 +213,110 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="82" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="82" bodyend="92"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="84" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="84" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a3e105ed1e023dfce853dcbedc28571a1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::trace::Grid&lt; _body_ &gt;::Grid</definition>
+        <argsstring>(const GeoRegion &amp;region, const GridType &amp;gridType, const Angle &amp;spacing=5.0 *mp_units::si::unit_symbols::deg, const Unitless &amp;weight=0.0 *mp_units::one, const std::optional&lt; LatRange &gt; &amp;latRange=std::nullopt, const std::optional&lt; LonRange &gt; &amp;lonRange=std::nullopt)</argsstring>
+        <name>Grid</name>
+        <qualifiedname>astrea::trace::Grid::Grid</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1trace_1_1GeoRegion" kindref="compound">GeoRegion</ref> &amp;</type>
+          <declname>region</declname>
+        </param>
+        <param>
+          <type>const <ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4a" kindref="member">GridType</ref> &amp;</type>
+          <declname>gridType</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>spacing</declname>
+          <defval>5.0 *mp_units::si::unit_symbols::deg</defval>
+        </param>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>weight</declname>
+          <defval>0.0 *mp_units::one</defval>
+        </param>
+        <param>
+          <type>const std::optional&lt; <ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref> &gt; &amp;</type>
+          <declname>latRange</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>const std::optional&lt; <ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref> &gt; &amp;</type>
+          <declname>lonRange</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+<para>Construct a <ref refid="classastrea_1_1trace_1_1Grid" kindref="compound">Grid</ref> covering a geographic region, such as a country or ocean. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Points are laid out with the chosen grid type over the region&apos;s bounding box, or over the given ranges when they are provided (to cover part of a region), and only the points inside the region are kept.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>region</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Region to cover, e.g. <ref refid="classastrea_1_1trace_1_1GeoRegion_1aadd515b6f601f51da3dad126361c5db5" kindref="member">GeoRegion::country</ref>(&quot;Brazil&quot;). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>gridType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classastrea_1_1trace_1_1Grid" kindref="compound">Grid</ref> generation algorithm. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>spacing</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Angular spacing between points (default 5 deg). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>weight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Weighting factor (default 0). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>latRange</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional latitude range limiting the grid; defaults to the region&apos;s extent. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lonRange</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional longitude range limiting the grid; defaults to the region&apos;s extent. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the region is empty. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="110" column="5" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="110" bodyend="124"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a78f005879911c679594aec33f0e633e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -228,7 +331,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="97" column="13"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="129" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1aa7c30c713ee89466365308c27419300c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4a" kindref="member">GridType</ref></type>
@@ -240,13 +343,13 @@
 <para>Get the type of grid. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>GridType The type of grid (uniform, equal area, etc.). </para>
+<para><simplesect kind="return"><para><ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4a" kindref="member">GridType</ref> The type of grid (uniform, equal area, etc.). </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="104" column="14" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="104" bodyend="104"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="136" column="14" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="136" bodyend="136"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a1588d27b21c5a998d78498cf2e650592" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::size_t</type>
@@ -264,7 +367,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="111" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="111" bodyend="111"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="143" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="143" bodyend="143"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a4cfc083449cdfdd8c66e8b1847a5f72c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1Grid_1a8fb1a15f168eb88d1a76f08c795e29af" kindref="member">iterator</ref></type>
@@ -282,7 +385,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="128" column="14" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="128" bodyend="128"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="160" column="14" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="160" bodyend="160"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a36fdbf6e181e10cfebc471c57c75171d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1Grid_1a8fb1a15f168eb88d1a76f08c795e29af" kindref="member">iterator</ref></type>
@@ -300,7 +403,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="135" column="14" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="135" bodyend="135"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="167" column="14" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="167" bodyend="167"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a4af09782ac9bd3b73812d537beaa8834" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1Grid_1a7f344f1cdb62823c7f69257419fdc2e4" kindref="member">const_iterator</ref></type>
@@ -318,7 +421,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="142" column="20" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="142" bodyend="142"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="174" column="20" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="174" bodyend="174"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a84ffd1801f808a4070355fc487f90f0d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1Grid_1a7f344f1cdb62823c7f69257419fdc2e4" kindref="member">const_iterator</ref></type>
@@ -336,7 +439,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="149" column="20" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="149" bodyend="149"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="181" column="20" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="181" bodyend="181"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1acb7453a9eb2f61763802e75c36186925" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1Grid_1a7f344f1cdb62823c7f69257419fdc2e4" kindref="member">const_iterator</ref></type>
@@ -354,7 +457,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="156" column="20" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="156" bodyend="156"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="188" column="20" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="188" bodyend="188"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a529d9b7eff1f603172e7dd2ac89b94e1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1Grid_1a7f344f1cdb62823c7f69257419fdc2e4" kindref="member">const_iterator</ref></type>
@@ -372,7 +475,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="163" column="20" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="163" bodyend="163"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="195" column="20" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="195" bodyend="195"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a21109fe65138aeb4f47ccc249e0d4896" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Point &amp;</type>
@@ -403,7 +506,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="171" column="11" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="171" bodyend="171"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="203" column="11" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="203" bodyend="203"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a27f6672c9d0701e18b1da48d0134ced5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Point &amp;</type>
@@ -434,7 +537,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="179" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="179" bodyend="179"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="211" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="211" bodyend="211"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1ab0a813994412d76466f4f13fc70c2c9d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -463,7 +566,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="186" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="186" bodyend="190"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="218" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="218" bodyend="222"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a5a64b9cb642cf708a8dc3d361bf1d3d2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -492,7 +595,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="197" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="197" bodyend="201"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="229" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="229" bodyend="233"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a73d67d024ef701e034bde9dc032eca23" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -521,7 +624,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="208" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="208" bodyend="212"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="240" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="240" bodyend="244"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a7d7497358a050283445659255f66e37d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -550,7 +653,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="219" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="219" bodyend="223"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="251" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="251" bodyend="255"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a39a04edb59e647d08165df841e17bf3d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -565,7 +668,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="228" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="228" bodyend="228"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="260" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="260" bodyend="260"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a80fb9380305a062453d52b4f3b4700b9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -594,7 +697,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="235" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="235" bodyend="235"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="267" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="267" bodyend="267"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a8c6bec5121f3cfd339038663ec282728" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -623,7 +726,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="242" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="242" bodyend="242"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="274" column="10" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="274" bodyend="274"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -634,11 +737,11 @@
         <name>build_grid</name>
         <qualifiedname>astrea::trace::Grid::build_grid</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kindref="member">LatRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref> &amp;</type>
           <declname>latRange</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kindref="member">LonRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref> &amp;</type>
           <declname>lonRange</declname>
         </param>
         <param>
@@ -704,7 +807,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="259" column="9" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="259" bodyend="270"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="291" column="9" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="291" bodyend="302"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1afd7ecbbd230c44308e232464abad10e9" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; Point &gt;</type>
@@ -713,11 +816,11 @@
         <name>build_uniform_grid</name>
         <qualifiedname>astrea::trace::Grid::build_uniform_grid</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kindref="member">LatRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref> &amp;</type>
           <declname>latRange</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kindref="member">LonRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref> &amp;</type>
           <declname>lonRange</declname>
         </param>
         <param>
@@ -759,7 +862,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="280" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="280" bodyend="290"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="312" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="312" bodyend="322"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a0e3d714968b39b9cb34caa884a8c4876" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; Point &gt;</type>
@@ -768,11 +871,11 @@
         <name>build_equal_area_grid</name>
         <qualifiedname>astrea::trace::Grid::build_equal_area_grid</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kindref="member">LatRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref> &amp;</type>
           <declname>latRange</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kindref="member">LonRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref> &amp;</type>
           <declname>lonRange</declname>
         </param>
         <param>
@@ -814,7 +917,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="300" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="300" bodyend="303"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="332" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="332" bodyend="335"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1ae840d969df0fc620ccaa2b0ea4681e0c" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; Point &gt;</type>
@@ -823,11 +926,11 @@
         <name>build_weighted_grid</name>
         <qualifiedname>astrea::trace::Grid::build_weighted_grid</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kindref="member">LatRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref> &amp;</type>
           <declname>latRange</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kindref="member">LonRange</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref> &amp;</type>
           <declname>lonRange</declname>
         </param>
         <param>
@@ -893,7 +996,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="316" column="9" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="316" bodyend="319"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="348" column="9" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="348" bodyend="351"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1Grid_1a2b68869f2d082da495c01c7a22613630" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; Angle &gt;</type>
@@ -936,7 +1039,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="328" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="328" bodyend="340"/>
+        <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="360" column="17" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="360" bodyend="372"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -955,7 +1058,7 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="50" column="1" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="50" bodyend="341"/>
+    <location file="astrea/trace/trace/platforms/ground/Grid.hpp" line="52" column="1" bodyfile="astrea/trace/trace/platforms/ground/Grid.hpp" bodystart="52" bodyend="373"/>
     <listofallmembers>
       <member refid="classastrea_1_1trace_1_1Grid_1a6de392ddd70ff7c54aa5e21117629629" prot="private" virt="non-virtual"><scope>astrea::trace::Grid</scope><name>_gridType</name></member>
       <member refid="classastrea_1_1trace_1_1Grid_1ac7a04708d4caa1db0f64d1f62a6c4e81" prot="private" virt="non-virtual"><scope>astrea::trace::Grid</scope><name>_groundPoints</name></member>
@@ -978,6 +1081,7 @@
       <member refid="classastrea_1_1trace_1_1Grid_1aff380ed3514ec9e771b49d5d45b6bdd8" prot="public" virt="non-virtual"><scope>astrea::trace::Grid</scope><name>Grid</name></member>
       <member refid="classastrea_1_1trace_1_1Grid_1a6b7d7882a6a844fc69cdba172c1a6cf7" prot="public" virt="non-virtual"><scope>astrea::trace::Grid</scope><name>Grid</name></member>
       <member refid="classastrea_1_1trace_1_1Grid_1adfb30d1a3bb69974823762f33b011e6e" prot="public" virt="non-virtual"><scope>astrea::trace::Grid</scope><name>Grid</name></member>
+      <member refid="classastrea_1_1trace_1_1Grid_1a3e105ed1e023dfce853dcbedc28571a1" prot="public" virt="non-virtual"><scope>astrea::trace::Grid</scope><name>Grid</name></member>
       <member refid="classastrea_1_1trace_1_1Grid_1a8fb1a15f168eb88d1a76f08c795e29af" prot="public" virt="non-virtual"><scope>astrea::trace::Grid</scope><name>iterator</name></member>
       <member refid="classastrea_1_1trace_1_1Grid_1a21109fe65138aeb4f47ccc249e0d4896" prot="public" virt="non-virtual"><scope>astrea::trace::Grid</scope><name>operator[]</name></member>
       <member refid="classastrea_1_1trace_1_1Grid_1a27f6672c9d0701e18b1da48d0134ced5" prot="public" virt="non-virtual"><scope>astrea::trace::Grid</scope><name>operator[]</name></member>

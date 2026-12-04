@@ -60,6 +60,7 @@ class AccessAnalyzer {
         _printProgress(printProgress)
     {
         create_date_vector();
+        build_frame_rotations();
     }
 
     ~AccessAnalyzer() = default;
@@ -75,6 +76,7 @@ class AccessAnalyzer {
     astro::Date _startDate;       
     astro::Date _endDate;         
     DateVector _dates;            
+    std::vector<EciToEcefDcm> _ecefFromEci; 
     PositionCache _positionCache; 
     bool _printProgress;          
 
@@ -84,25 +86,9 @@ class AccessAnalyzer {
 
     void create_date_vector();
 
+    void build_frame_rotations();
+
     bool is_central_body_occulting(const EcefRadiusVec& position1, const EcefRadiusVec& position2, const bool atmosphereBlocks) const;
-
-    RiseSetArray find_platform_to_platform_accesses(
-        std::shared_ptr<astro::PayloadPlatform<Sensor>> platform1,
-        std::shared_ptr<astro::PayloadPlatform<Sensor>> platform2,
-        const bool twoWay = false
-    ) const;
-
-    RiseSetArray find_platform_to_ground_point_accesses(
-        std::shared_ptr<astro::PayloadPlatform<Sensor>> platform,
-        const std::shared_ptr<GroundPoint<astro::planets::Earth>> groundPoint
-    ) const;
-
-    RiseSetArray find_sensor_accesses(
-        const std::vector<AccessInfo>& accessInfo,
-        const Sensor& sensor1,
-        const std::optional<Sensor> sensor2 = std::nullopt,
-        const bool twoWay                   = false
-    ) const;
 
     bool can_objects_ever_access_each_other(const std::size_t& id1, const std::size_t& id2, const bool atmosphereBlocks) const;
 
@@ -114,15 +100,18 @@ class AccessAnalyzer {
 
     std::vector<AccessInfo> build_access_info(const std::size_t& id1, const std::size_t& id2) const;
 
-    std::vector<AccessInfo> build_ground_access_info(const std::size_t& satId, const std::size_t& gpId) const;
+    std::vector<AccessInfo> build_ground_access_info(
+        const std::size_t& satId, const std::size_t& gpId,
+        const std::vector<std::pair<std::size_t, std::size_t>>& intervals
+    ) const;
 
-    std::vector<std::vector<std::size_t>>
-        compute_candidate_ground_points(const ViewerRefVec& viewers, const SpatialIndex& spatialIndex) const;
+    std::vector<std::vector<std::vector<std::pair<std::size_t, std::size_t>>>>
+        compute_candidate_ground_points(const ViewerRefVec& viewers, const SpatialIndex& spatialIndex, const GroundPointRefVec& groundPoints) const;
 
-    BoresightTable compute_sensor_boresights(std::shared_ptr<astro::PayloadPlatform<Sensor>> platform) const;
+    PointingTable compute_sensor_pointings(std::shared_ptr<astro::PayloadPlatform<Sensor>> platform) const;
 
     RiseSetArray
-        find_sensor_accesses_precomputed(const std::vector<AccessInfo>& accessInfo, const std::vector<EciRadiusVec>& boresightEci, const FieldOfView* fov) const;
+        find_sensor_accesses_precomputed(const std::vector<AccessInfo>& accessInfo, const std::vector<SensorPointing>& pointingEarthFixed, const FieldOfView* fov) const;
 };
 
 } // namespace trace

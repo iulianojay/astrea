@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1SpatialIndex" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::SpatialIndex</compoundname>
     <includes refid="SpatialIndex_8hpp" local="no">SpatialIndex.hpp</includes>
@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="99" column="11" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="99" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="113" column="11" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="113" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1SpatialIndex_1af38215452e02f94b50cb35c39ff61745" prot="private" static="no" mutable="no">
         <type>std::size_t</type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="100" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="100" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="114" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="114" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1SpatialIndex_1a3ec01f9b2a9a6a628e72993c67de6787" prot="private" static="no" mutable="no">
         <type>std::size_t</type>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="101" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="101" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="115" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="115" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1SpatialIndex_1ad785294f5324a7ef7551d7686c6a205f" prot="private" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="structastrea_1_1trace_1_1GeographicBin" kindref="compound">GeographicBin</ref> &gt;</type>
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="102" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="102" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="116" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="116" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -90,17 +90,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="58" column="5" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="31" bodyend="51"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="58" column="5" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="32" bodyend="52"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1SpatialIndex_1a5f31e8859e370796d3a99e2d24f49c05" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1SpatialIndex_1ac7f582a1124b6430702bb9c7ef0bbee9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>astrea::trace::SpatialIndex::SpatialIndex</definition>
-        <argsstring>(const GroundPointRefVec &amp;groundPoints)</argsstring>
+        <argsstring>(const GroundPointRefVec &amp;groundPoints, const Angle &amp;binSize=10.0 *mp_units::si::unit_symbols::deg)</argsstring>
         <name>SpatialIndex</name>
         <qualifiedname>astrea::trace::SpatialIndex::SpatialIndex</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a343001e7eb8323eb6ee3ff0f3c3a35a4" kindref="member">GroundPointRefVec</ref> &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1aaf80ea565ac17149e0085f9112168d4c" kindref="member">GroundPointRefVec</ref> &amp;</type>
           <declname>groundPoints</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>binSize</declname>
+          <defval>10.0 *mp_units::si::unit_symbols::deg</defval>
         </param>
         <briefdescription>
 <para>Construct spatial index and populate with ground points. </para>
@@ -114,12 +119,20 @@
 <para>Vector of ground points to add to the index </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>binSize</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Angular size of each bin </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="65" column="5" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="53" bodyend="59"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="66" column="5" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="54" bodyend="63"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1SpatialIndex_1a555bbe79be77a9e687ef302284507ac4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -172,7 +185,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="74" column="10" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="61" bodyend="65"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="75" column="10" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="65" bodyend="69"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1SpatialIndex_1a81f9dc5b3184191688ffd1f58df618c7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_set&lt; std::size_t &gt;</type>
@@ -193,7 +206,7 @@
           <declname>radius</declname>
         </param>
         <briefdescription>
-<para>Get ground points within a radius of a lat/lon position. </para>
+<para>Get a conservative set of ground points near a lat/lon position. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -221,13 +234,79 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Set of ground point indices within radius </para>
+<simplesect kind="return"><para>Set containing all ground points within radius, possibly including extra points in overlapping bins. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="84" column="24" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="67" bodyend="100"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="85" column="24" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="71" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1SpatialIndex_1a5465dbac37d2cb901ccfa81bc481134c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::trace::SpatialIndex::get_nearby_ground_points</definition>
+        <argsstring>(const Angle &amp;lat, const Angle &amp;lon, const Angle &amp;radius, std::vector&lt; std::size_t &gt; &amp;out) const</argsstring>
+        <name>get_nearby_ground_points</name>
+        <qualifiedname>astrea::trace::SpatialIndex::get_nearby_ground_points</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>lat</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>lon</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>radius</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::size_t &gt; &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>Append the indices returned by get_nearby_ground_points to a caller-owned buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Allocation-free once the buffer has grown, which matters in per-satellite, per-timestep loops. Each ground point lives in exactly one bin, so the appended indices are unique, but unordered.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lat</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Latitude of center point </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lon</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Longitude of center point </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>radius</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Angular radius to search </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="inout">out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Buffer the nearby ground point indices are appended to (not cleared). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="98" column="10" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="78" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1SpatialIndex_1a6d8e8863c305d152fc236bb4adb11e20" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::size_t &gt;</type>
@@ -245,7 +324,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="91" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="102" bodyend="111"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="105" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="114" bodyend="123"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1SpatialIndex_1a48e8c8ddf487a01ac26db232de1284fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -260,7 +339,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="96" column="10" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="113" bodyend="118"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="110" column="10" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="125" bodyend="130"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -293,7 +372,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="110" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="120" bodyend="124"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="124" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="132" bodyend="136"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1SpatialIndex_1a1a4d15781dc2c4b40e6be875b36f0fd2" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -324,7 +403,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="118" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="126" bodyend="130"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="132" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="138" bodyend="142"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1SpatialIndex_1ac2edcc809ce65c30790da3bfb249ce64" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -367,7 +446,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="127" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="132" bodyend="135"/>
+        <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="141" column="17" bodyfile="astrea/trace/trace/analysis/SpatialIndex.cpp" bodystart="144" bodyend="147"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -376,7 +455,7 @@
     <detaileddescription>
 <para>Divides the Earth&apos;s surface into geographic bins to quickly find which ground points are near a satellite&apos;s subsatellite point </para>
     </detaileddescription>
-    <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="51" column="1" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="51" bodyend="128"/>
+    <location file="astrea/trace/trace/analysis/SpatialIndex.hpp" line="51" column="1" bodyfile="astrea/trace/trace/analysis/SpatialIndex.hpp" bodystart="51" bodyend="142"/>
     <listofallmembers>
       <member refid="classastrea_1_1trace_1_1SpatialIndex_1ad785294f5324a7ef7551d7686c6a205f" prot="private" virt="non-virtual"><scope>astrea::trace::SpatialIndex</scope><name>_bins</name></member>
       <member refid="classastrea_1_1trace_1_1SpatialIndex_1acb60b2ea0841034a727ca09c9e82dd1f" prot="private" virt="non-virtual"><scope>astrea::trace::SpatialIndex</scope><name>_binSize</name></member>
@@ -389,8 +468,9 @@
       <member refid="classastrea_1_1trace_1_1SpatialIndex_1a39415e6c02e1c57b135cbf16d96ad668" prot="private" virt="non-virtual"><scope>astrea::trace::SpatialIndex</scope><name>get_lat_bin_index</name></member>
       <member refid="classastrea_1_1trace_1_1SpatialIndex_1a1a4d15781dc2c4b40e6be875b36f0fd2" prot="private" virt="non-virtual"><scope>astrea::trace::SpatialIndex</scope><name>get_lon_bin_index</name></member>
       <member refid="classastrea_1_1trace_1_1SpatialIndex_1a81f9dc5b3184191688ffd1f58df618c7" prot="public" virt="non-virtual"><scope>astrea::trace::SpatialIndex</scope><name>get_nearby_ground_points</name></member>
+      <member refid="classastrea_1_1trace_1_1SpatialIndex_1a5465dbac37d2cb901ccfa81bc481134c" prot="public" virt="non-virtual"><scope>astrea::trace::SpatialIndex</scope><name>get_nearby_ground_points</name></member>
       <member refid="classastrea_1_1trace_1_1SpatialIndex_1aae631fecdba886f07b359e602d208f0f" prot="public" virt="non-virtual"><scope>astrea::trace::SpatialIndex</scope><name>SpatialIndex</name></member>
-      <member refid="classastrea_1_1trace_1_1SpatialIndex_1a5f31e8859e370796d3a99e2d24f49c05" prot="public" virt="non-virtual"><scope>astrea::trace::SpatialIndex</scope><name>SpatialIndex</name></member>
+      <member refid="classastrea_1_1trace_1_1SpatialIndex_1ac7f582a1124b6430702bb9c7ef0bbee9" prot="public" virt="non-virtual"><scope>astrea::trace::SpatialIndex</scope><name>SpatialIndex</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

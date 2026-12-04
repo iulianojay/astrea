@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1trace_1_1AnalysisResult" kind="struct" language="C++" prot="public">
     <compoundname>astrea::trace::AnalysisResult</compoundname>
     <includes refid="analysis_8hpp" local="no">analysis.hpp</includes>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/analysis.hpp" line="33" column="17" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="33" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/analysis.hpp" line="35" column="17" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1AnalysisResult_1a82a90bd4b191ce82f80e542bd33ff50a" prot="public" static="no" mutable="no">
         <type><ref refid="structastrea_1_1trace_1_1AccessStats" kindref="compound">AccessStats</ref></type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/analysis.hpp" line="34" column="17" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="34" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/analysis.hpp" line="36" column="17" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="36" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1AnalysisResult_1af22f6126e55ffe84b41c9cde091cc2b5" prot="public" static="no" mutable="no">
         <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref></type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/analysis.hpp" line="35" column="21" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="35" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/analysis.hpp" line="37" column="21" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -82,7 +82,7 @@
         <link refid="classastrea_1_1trace_1_1FoldsOfCoverage"/>
       </node>
     </collaborationgraph>
-    <location file="astrea/trace/trace/analysis/analysis.hpp" line="32" column="1" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="32" bodyend="36"/>
+    <location file="astrea/trace/trace/analysis/analysis.hpp" line="34" column="1" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="34" bodyend="38"/>
     <listofallmembers>
       <member refid="structastrea_1_1trace_1_1AnalysisResult_1a1b5563659c9782eacd773938126ed84d" prot="public" virt="non-virtual"><scope>astrea::trace::AnalysisResult</scope><name>accesses</name></member>
       <member refid="structastrea_1_1trace_1_1AnalysisResult_1af22f6126e55ffe84b41c9cde091cc2b5" prot="public" virt="non-virtual"><scope>astrea::trace::AnalysisResult</scope><name>folds</name></member>

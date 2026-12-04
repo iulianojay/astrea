@@ -12,17 +12,19 @@
 * **avgFolds** ([**astrea::trace::FoldsRecord**](structastrea_1_1trace_1_1FoldsRecord.md))
 * **avg** ([**astrea::trace::HyperStats**](structastrea_1_1trace_1_1HyperStats.md), [**astrea::trace::Stats**](structastrea_1_1trace_1_1Stats.md))
 * **avgTime** ([**astrea::trace::ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md), [**astrea::trace::RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md))
+* **alongTrack** ([**astrea::trace::SensorPointing**](structastrea_1_1trace_1_1SensorPointing.md))
 * **analysisSettings** ([**astrea::trace::TraceConfig**](structastrea_1_1trace_1_1TraceConfig.md))
 
 
 ## b
 
 * **body** ([**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md))
-* **boresight** ([**astrea::trace::SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md))
+* **boresight** ([**astrea::trace::SensorPointing**](structastrea_1_1trace_1_1SensorPointing.md), [**astrea::trace::SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md))
 
 
 ## c
 
+* **config** ([**astrea::trace::MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md))
 * **constellationSettings** ([**astrea::trace::TraceConfig**](structastrea_1_1trace_1_1TraceConfig.md))
 
 
@@ -50,7 +52,9 @@
 
 ## h
 
+* **halfAlongTrack** ([**astrea::trace::SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md))
 * **halfConeAngle** ([**astrea::trace::SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md))
+* **halfCrossTrack** ([**astrea::trace::SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md))
 
 
 ## i
@@ -58,6 +62,7 @@
 * **isOcculted** ([**astrea::trace::AccessInfo**](structastrea_1_1trace_1_1AccessInfo.md))
 * **id** ([**astrea::trace::AccessMetricsRecord**](structastrea_1_1trace_1_1AccessMetricsRecord.md), [**astrea::trace::FoldsRecord**](structastrea_1_1trace_1_1FoldsRecord.md), [**astrea::trace::GroundLocationRecord**](structastrea_1_1trace_1_1GroundLocationRecord.md), [**astrea::trace::GroundTrackRecord**](structastrea_1_1trace_1_1GroundTrackRecord.md), [**astrea::trace::ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md), [**astrea::trace::RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md), [**astrea::trace::RiseSetRecord**](structastrea_1_1trace_1_1RiseSetRecord.md))
 * **inclination** ([**astrea::trace::ConstellationSettings**](structastrea_1_1trace_1_1ConstellationSettings.md))
+* **index** ([**astrea::trace::MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md))
 
 
 ## l
@@ -81,6 +86,10 @@
 * **min** ([**astrea::trace::HyperStats**](structastrea_1_1trace_1_1HyperStats.md), [**astrea::trace::Stats**](structastrea_1_1trace_1_1Stats.md))
 * **maxTime** ([**astrea::trace::ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md), [**astrea::trace::RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md))
 * **minTime** ([**astrea::trace::ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md), [**astrea::trace::RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md))
+* **maxLat** ([**astrea::trace::GeoRegion::BoundedPolygon**](structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon.md))
+* **maxLon** ([**astrea::trace::GeoRegion::BoundedPolygon**](structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon.md))
+* **minLat** ([**astrea::trace::GeoRegion::BoundedPolygon**](structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon.md))
+* **minLon** ([**astrea::trace::GeoRegion::BoundedPolygon**](structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon.md))
 
 
 ## n
@@ -101,6 +110,7 @@
 
 * **phasing** ([**astrea::trace::ConstellationSettings**](structastrea_1_1trace_1_1ConstellationSettings.md))
 * **percentiles** ([**astrea::trace::FoldsRecord**](structastrea_1_1trace_1_1FoldsRecord.md), [**astrea::trace::HyperStats**](structastrea_1_1trace_1_1HyperStats.md), [**astrea::trace::ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md), [**astrea::trace::RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md), [**astrea::trace::Stats**](structastrea_1_1trace_1_1Stats.md))
+* **parameters** ([**astrea::trace::MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md))
 * **printProgress** ([**astrea::trace::OutputSettings**](structastrea_1_1trace_1_1OutputSettings.md))
 * **platformAccess** ([**astrea::trace::PairResult**](structastrea_1_1trace_1_1PairResult.md))
 * **Payload&lt; Sensor, SensorParameters &gt;** ([**astrea::trace::Sensor**](classastrea_1_1trace_1_1Sensor.md))
@@ -110,9 +120,11 @@
 
 * **radius1to2** ([**astrea::trace::AccessInfo**](structastrea_1_1trace_1_1AccessInfo.md))
 * **resolution** ([**astrea::trace::AnalysisSettings**](structastrea_1_1trace_1_1AnalysisSettings.md))
+* **region** ([**astrea::trace::GridSettings**](structastrea_1_1trace_1_1GridSettings.md))
 * **receiver** ([**astrea::trace::IdPair**](structastrea_1_1trace_1_1IdPair.md), [**astrea::trace::RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md), [**astrea::trace::RiseSetRecord**](structastrea_1_1trace_1_1RiseSetRecord.md))
 * **runPlotter** ([**astrea::trace::OutputSettings**](structastrea_1_1trace_1_1OutputSettings.md))
 * **riseSetTimes** ([**astrea::trace::RiseSetRecord**](structastrea_1_1trace_1_1RiseSetRecord.md))
+* **rings** ([**astrea::trace::GeoRegion::BoundedPolygon**](structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon.md))
 
 
 ## s
@@ -131,14 +143,21 @@
 ## t
 
 * **time** ([**astrea::trace::AccessInfo**](structastrea_1_1trace_1_1AccessInfo.md))
+* **timeIndex** ([**astrea::trace::AccessInfo**](structastrea_1_1trace_1_1AccessInfo.md))
 * **timeValue** ([**astrea::trace::AccessMetricsRecord**](structastrea_1_1trace_1_1AccessMetricsRecord.md))
 * **type** ([**astrea::trace::GridSettings**](structastrea_1_1trace_1_1GridSettings.md), [**astrea::trace::SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md))
 * **timeSec** ([**astrea::trace::GroundTrackRecord**](structastrea_1_1trace_1_1GroundTrackRecord.md))
 
 
+## w
+
+* **weight** ([**astrea::trace::GridSettings**](structastrea_1_1trace_1_1GridSettings.md))
+
+
 ## _
 
 * **\_dates** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
+* **\_ecefFromEci** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **\_endDate** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **\_positionCache** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **\_printProgress** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
@@ -167,18 +186,21 @@
 * **\_halfConeAngle** ([**astrea::trace::CircularFieldOfView**](classastrea_1_1trace_1_1CircularFieldOfView.md))
 * **\_storage** ([**astrea::trace::DatabaseOutputManager**](classastrea_1_1trace_1_1DatabaseOutputManager.md))
 * **\_folds** ([**astrea::trace::FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md))
+* **\_name** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md), [**astrea::trace::GroundStation**](classastrea_1_1trace_1_1GroundStation.md))
+* **\_polygons** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
 * **\_gridType** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md))
 * **\_groundPoints** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md))
 * **\_groundStations** ([**astrea::trace::GroundArchitecture**](classastrea_1_1trace_1_1GroundArchitecture.md))
 * **\_id** ([**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md))
 * **\_lla** ([**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md))
-* **\_name** ([**astrea::trace::GroundStation**](classastrea_1_1trace_1_1GroundStation.md))
-* **\_maxHalfAngle** ([**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md))
+* **\_maxHalfAngle** ([**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md), [**astrea::trace::RectangularFieldOfView**](classastrea_1_1trace_1_1RectangularFieldOfView.md))
 * **\_minHalfAngle** ([**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md))
 * **\_points** ([**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md))
 * **\_idToIndex** ([**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
 * **\_platformIds** ([**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
 * **\_positions** ([**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
+* **\_tanHalfAlongTrack** ([**astrea::trace::RectangularFieldOfView**](classastrea_1_1trace_1_1RectangularFieldOfView.md))
+* **\_tanHalfCrossTrack** ([**astrea::trace::RectangularFieldOfView**](classastrea_1_1trace_1_1RectangularFieldOfView.md))
 * **\_fov** ([**astrea::trace::SensorParameters**](classastrea_1_1trace_1_1SensorParameters.md))
 * **\_binSize** ([**astrea::trace::SpatialIndex**](classastrea_1_1trace_1_1SpatialIndex.md))
 * **\_bins** ([**astrea::trace::SpatialIndex**](classastrea_1_1trace_1_1SpatialIndex.md))

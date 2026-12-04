@@ -284,7 +284,7 @@ inline virtual InertiaTensor < frames::dynamic::body > astrea::astro::detail::Ve
 
 **Returns:**
 
-InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the vehicle. 
+[**InertiaTensor&lt;frames::dynamic::body&gt;**](classastrea_1_1astro_1_1InertiaTensor.md) The inertia tensor of the vehicle. 
 
 
 

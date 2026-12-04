@@ -37,6 +37,8 @@ class StateHistory {
 
     void insert(const StateHistory& stateHistory);
 
+    void pop_back() { _states.pop_back(); }
+
     void fast_append(const State& state) { _states.push_back(state); }
 
     void fast_prepend(const State& state) { _states.insert(_states.begin(), state); }

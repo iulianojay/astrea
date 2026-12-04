@@ -46,8 +46,10 @@ _A clock implementation for Terrestrial Time (TT)._ [More...](#detailed-descript
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr bool | [**is\_steady**](#variable-is_steady)   = `false`<br>_TT is not a steady clock; it is anchored to TAI._  |
-|  constexpr [**duration**](structastrea_1_1astro_1_1TerrestrialTimeClock.md#typedef-duration) | [**tt\_tai\_offset**](#variable-tt_tai_offset)   = `{ 32.184 }`<br>_The fixed offset between Terrestrial Time and International Atomic Time._  |
+|  bool | [**is\_steady**](#variable-is_steady)   = `false`<br>_TT is not a steady clock; it is anchored to TAI._  |
+|  std::chrono::time\_point&lt; [**TerrestrialTimeClock**](structastrea_1_1astro_1_1TerrestrialTimeClock.md), [**duration**](structastrea_1_1astro_1_1TerrestrialTimeClock.md#typedef-duration) &gt; | [**j2000**](#variable-j2000)   = `/* multi line expression */`<br>_The J2000.0 epoch (2000-01-01T12:00:00 TT) as a TT time point._  |
+|  std::chrono::time\_point&lt; [**TerrestrialTimeClock**](structastrea_1_1astro_1_1TerrestrialTimeClock.md), [**duration**](structastrea_1_1astro_1_1TerrestrialTimeClock.md#typedef-duration) &gt; | [**t0**](#variable-t0)   = `/* multi line expression */`<br>_The epoch T0 = 1977-01-01T00:00:32.184 TT at which TT, TCG, and TCB coincide (IAU 1991 Resolution A4)._  |
+|  [**duration**](structastrea_1_1astro_1_1TerrestrialTimeClock.md#typedef-duration) | [**tt\_tai\_offset**](#variable-tt_tai_offset)   = `{ 32.184 }`<br>_The fixed offset between Terrestrial Time and International Atomic Time._  |
 
 
 
@@ -174,7 +176,39 @@ using astrea::astro::TerrestrialTimeClock::time_point =  std::chrono::time_point
 
 _TT is not a steady clock; it is anchored to TAI._ 
 ```C++
-constexpr bool astrea::astro::TerrestrialTimeClock::is_steady;
+bool astrea::astro::TerrestrialTimeClock::is_steady;
+```
+
+
+
+
+<hr>
+
+
+
+### variable j2000 
+
+_The J2000.0 epoch (2000-01-01T12:00:00 TT) as a TT time point._ 
+```C++
+std::chrono::time_point<TerrestrialTimeClock, duration> astrea::astro::TerrestrialTimeClock::j2000;
+```
+
+
+
+TT time points share the std::chrono::tai\_clock epoch (1958-01-01T00:00:00 TAI), offset by tt\_tai\_offset. 
+
+
+        
+
+<hr>
+
+
+
+### variable t0 
+
+_The epoch T0 = 1977-01-01T00:00:32.184 TT at which TT, TCG, and TCB coincide (IAU 1991 Resolution A4)._ 
+```C++
+std::chrono::time_point<TerrestrialTimeClock, duration> astrea::astro::TerrestrialTimeClock::t0;
 ```
 
 
@@ -188,7 +222,7 @@ constexpr bool astrea::astro::TerrestrialTimeClock::is_steady;
 
 _The fixed offset between Terrestrial Time and International Atomic Time._ 
 ```C++
-constexpr duration astrea::astro::TerrestrialTimeClock::tt_tai_offset;
+duration astrea::astro::TerrestrialTimeClock::tt_tai_offset;
 ```
 
 
@@ -237,7 +271,7 @@ The conversion route is: UTC (sys) → TAI (via clock\_cast, handling leap secon
 
 **Returns:**
 
-TerrestrialDateTime&lt;TerrestrialTimeClock::duration&gt; The converted TT time point. 
+[**TerrestrialDateTime&lt;TerrestrialTimeClock::duration&gt;**](namespaceastrea_1_1astro.md#typedef-terrestrialdatetime) The converted TT time point. 
 
 
 

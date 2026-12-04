@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1AttitudePartials" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::AttitudePartials</compoundname>
     <includes refid="Attitude_8hpp" local="no">Attitude.hpp</includes>
@@ -11,7 +11,7 @@
         <name>StatePartial</name>
         <qualifiedname>astrea::astro::AttitudePartials::StatePartial</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1StatePartial" kindref="compound">StatePartial</ref></type>
+          <type>StatePartial</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -32,7 +32,7 @@
           <declname>os</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1AttitudePartials" kindref="compound">AttitudePartials</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1AttitudePartials_1a62047979a51be9ab28a44d9736225b62" kindref="member">AttitudePartials</ref> &amp;</type>
           <declname>state</declname>
         </param>
         <briefdescription>
@@ -46,7 +46,7 @@
     </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1AttitudePartials_1a911232122be6d136e15568978a3e2045" prot="private" static="no" mutable="no">
-        <type><ref refid="Attitude_8hpp_1a2a1cc0993fc5e8a4d17064b7546a92d1" kindref="member">BodyQuaternionRate</ref></type>
+        <type><ref refid="Attitude_8hpp_1a0932f1753f5b6d25ed7f324c2027957f" kindref="member">BodyQuaternionRate</ref></type>
         <definition>BodyQuaternionRate astrea::astro::AttitudePartials::_orientationRate</definition>
         <argsstring></argsstring>
         <name>_orientationRate</name>
@@ -61,7 +61,7 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="291" column="24" bodyfile="astrea/astro/astro/state/attitude/Attitude.hpp" bodystart="291" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1AttitudePartials_1a1c527830e6e24e7ccd3161f9a0b603ba" prot="private" static="no" mutable="no">
-        <type><ref refid="Attitude_8hpp_1ab4b6552a5badad4c5a76db3409a19bfe" kindref="member">BodyAngularAcceleration</ref></type>
+        <type><ref refid="Attitude_8hpp_1a3714f8c0868ad88ef6fc3877d2e751a0" kindref="member">BodyAngularAcceleration</ref></type>
         <definition>BodyAngularAcceleration astrea::astro::AttitudePartials::_angularAcceleration</definition>
         <argsstring></argsstring>
         <name>_angularAcceleration</name>
@@ -99,11 +99,11 @@
         <name>AttitudePartials</name>
         <qualifiedname>astrea::astro::AttitudePartials::AttitudePartials</qualifiedname>
         <param>
-          <type>const <ref refid="Attitude_8hpp_1a2a1cc0993fc5e8a4d17064b7546a92d1" kindref="member">BodyQuaternionRate</ref> &amp;</type>
+          <type>const <ref refid="Attitude_8hpp_1a0932f1753f5b6d25ed7f324c2027957f" kindref="member">BodyQuaternionRate</ref> &amp;</type>
           <declname>orientationRate</declname>
         </param>
         <param>
-          <type>const <ref refid="Attitude_8hpp_1ab4b6552a5badad4c5a76db3409a19bfe" kindref="member">BodyAngularAcceleration</ref> &amp;</type>
+          <type>const <ref refid="Attitude_8hpp_1a3714f8c0868ad88ef6fc3877d2e751a0" kindref="member">BodyAngularAcceleration</ref> &amp;</type>
           <declname>angularAcceleration</declname>
         </param>
         <briefdescription>
@@ -187,7 +187,7 @@
 <para>Class representing partial derivatives of orientation. </para>
     </briefdescription>
     <detaileddescription>
-<para>This class encapsulates the partial derivatives of orientation, allowing for operations such as multiplication by time to obtain Cartesian&lt;frames::earth::icrf&gt; state vectors. </para>
+<para>This class encapsulates the partial derivatives of orientation, allowing for operations such as multiplication by time to obtain <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;frames::earth::icrf&gt;</ref> state vectors. </para>
     </detaileddescription>
     <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="255" column="1" bodyfile="astrea/astro/astro/state/attitude/Attitude.hpp" bodystart="255" bodyend="293"/>
     <listofallmembers>

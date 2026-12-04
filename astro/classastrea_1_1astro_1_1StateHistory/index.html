@@ -6361,7 +6361,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-insert-22"><strong>insert</strong></a> (const <a href="./"><strong>StateHistory</strong></a> &amp; stateHistory) <br><em>Inserts multiple states from another</em> <a href="./"><em><strong>StateHistory</strong></em></a> <em>into this history.</em></td>
+<td style="text-align: left;"><a href="#function-insert-22"><strong>insert</strong></a> (const <a href="./#function-statehistory-12"><strong>StateHistory</strong></a> &amp; stateHistory) <br><em>Inserts multiple states from another</em> <a href="./"><em><strong>StateHistory</strong></em></a> <em>into this history.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp;</td>
@@ -6370,6 +6370,10 @@ You're not viewing the latest version.
 <tr>
 <td style="text-align: right;">const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="#function-last-22"><strong>last</strong></a> () const<br><em>Retrieves the last state in the history.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-pop_back"><strong>pop_back</strong></a> () <br><em>Removes the last state from the history.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -6439,7 +6443,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">begin</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A constant iterator to the first state in the history. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A constant iterator to the first state in the history. </p>
 <hr>
 
 <h3 id="function-cbegin">function cbegin<a class="headerlink" href="#function-cbegin" title="Permanent link">&para;</a></h3>
@@ -6447,7 +6451,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">cbegin</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A constant iterator to the first state in the history. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A constant iterator to the first state in the history. </p>
 <hr>
 
 <h3 id="function-cend">function cend<a class="headerlink" href="#function-cend" title="Permanent link">&para;</a></h3>
@@ -6455,7 +6459,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">cend</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A constant iterator to the position after the last state in the history. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A constant iterator to the position after the last state in the history. </p>
 <hr>
 
 <h3 id="function-clear">function clear<a class="headerlink" href="#function-clear" title="Permanent link">&para;</a></h3>
@@ -6496,7 +6500,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">end</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A constant iterator to the position after the last state in the history. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A constant iterator to the position after the last state in the history. </p>
 <hr>
 
 <h3 id="function-epoch">function epoch<a class="headerlink" href="#function-epoch" title="Permanent link">&para;</a></h3>
@@ -6647,11 +6651,17 @@ You're not viewing the latest version.
 <p>const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a>&amp; Reference to the last state. </p>
 <hr>
 
+<h3 id="function-pop_back">function pop_back<a class="headerlink" href="#function-pop_back" title="Permanent link">&para;</a></h3>
+<p><em>Removes the last state from the history.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">pop_back</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</span></code></pre></div></p>
+<hr>
+
 <h3 id="function-set_event_times">function set_event_times<a class="headerlink" href="#function-set_event_times" title="Permanent link">&para;</a></h3>
 <p><em>Sets the event times recorded during propagation.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">set_event_times</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EventTimesMap</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">eventTimes</span>
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">set_event_times</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EventTimesMap</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">eventTimes</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6661,9 +6671,9 @@ You're not viewing the latest version.
 
 <h3 id="function-set_object_id">function set_object_id<a class="headerlink" href="#function-set_object_id" title="Permanent link">&para;</a></h3>
 <p><em>Sets the object ID for this state history.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">set_object_id</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">objectId</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">set_object_id</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">objectId</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6673,7 +6683,7 @@ You're not viewing the latest version.
 
 <h3 id="function-size">function size<a class="headerlink" href="#function-size" title="Permanent link">&para;</a></h3>
 <p><em>Get the number of states in the history.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">size</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">size</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>std::size_t The number of states in the history. </p>
@@ -6681,14 +6691,14 @@ You're not viewing the latest version.
 
 <h3 id="function-sort">function sort<a class="headerlink" href="#function-sort" title="Permanent link">&para;</a></h3>
 <p><em>Sorts the states in the history by date (epoch).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">sort</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::</span><span class="n">sort</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p>This method should typically not be needed since <a href="./#function-insert-12"><strong>insert()</strong></a> maintains sorted order, but can be useful if states were modified after insertion. </p>
 <hr>
 
 <h3 id="function-statehistory">function ~StateHistory<a class="headerlink" href="#function-statehistory" title="Permanent link">&para;</a></h3>
 <p><em>Destructor for</em> <a href="./"><em><strong>StateHistory</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::~</span><span class="n">StateHistory</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateHistory</span><span class="o">::~</span><span class="n">StateHistory</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 

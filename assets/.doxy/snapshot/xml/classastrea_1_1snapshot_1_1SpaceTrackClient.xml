@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1snapshot_1_1SpaceTrackClient" kind="class" language="C++" prot="public">
     <compoundname>astrea::snapshot::SpaceTrackClient</compoundname>
     <includes refid="SpaceTrackClient_8hpp" local="no">SpaceTrackClient.hpp</includes>
     <sectiondef kind="public-type">
       <memberdef kind="enum" id="classastrea_1_1snapshot_1_1SpaceTrackClient_1a1a5335d7518d32adaab49a83b89953b9" prot="public" static="no" strong="yes">
-        <type><ref refid="typedefs_8hpp_1a78a40d0322d13b61bee19f4029e1501b" kindref="member">EnumType</ref></type>
+        <type><ref refid="typedefs_8hpp_1a660647e0c40c15c009a049333ad92447" kindref="member">EnumType</ref></type>
         <name>Controller</name>
         <qualifiedname>astrea::snapshot::SpaceTrackClient::Controller</qualifiedname>
         <enumvalue id="classastrea_1_1snapshot_1_1SpaceTrackClient_1a1a5335d7518d32adaab49a83b89953b9a9c41b050e630b854e5b9b1fa01fd0736" prot="public">
@@ -35,7 +35,7 @@
         <location file="astrea/snapshot/snapshot/http-queries/spacetrack/SpaceTrackClient.hpp" line="50" column="5" bodyfile="astrea/snapshot/snapshot/http-queries/spacetrack/SpaceTrackClient.hpp" bodystart="50" bodyend="56"/>
       </memberdef>
       <memberdef kind="enum" id="classastrea_1_1snapshot_1_1SpaceTrackClient_1a478be44729d2b38e0065c463b2ce656c" prot="public" static="no" strong="yes">
-        <type><ref refid="typedefs_8hpp_1a78a40d0322d13b61bee19f4029e1501b" kindref="member">EnumType</ref></type>
+        <type><ref refid="typedefs_8hpp_1a660647e0c40c15c009a049333ad92447" kindref="member">EnumType</ref></type>
         <name>Action</name>
         <qualifiedname>astrea::snapshot::SpaceTrackClient::Action</qualifiedname>
         <enumvalue id="classastrea_1_1snapshot_1_1SpaceTrackClient_1a478be44729d2b38e0065c463b2ce656ca5662080872eece1e1ceeec5750198283" prot="public">
@@ -65,7 +65,7 @@
         <location file="astrea/snapshot/snapshot/http-queries/spacetrack/SpaceTrackClient.hpp" line="63" column="5" bodyfile="astrea/snapshot/snapshot/http-queries/spacetrack/SpaceTrackClient.hpp" bodystart="63" bodyend="66"/>
       </memberdef>
       <memberdef kind="enum" id="classastrea_1_1snapshot_1_1SpaceTrackClient_1abd8b1d3451fef6133c7f681d02de0942" prot="public" static="no" strong="yes">
-        <type><ref refid="typedefs_8hpp_1a78a40d0322d13b61bee19f4029e1501b" kindref="member">EnumType</ref></type>
+        <type><ref refid="typedefs_8hpp_1a660647e0c40c15c009a049333ad92447" kindref="member">EnumType</ref></type>
         <name>SpaceDataClass</name>
         <qualifiedname>astrea::snapshot::SpaceTrackClient::SpaceDataClass</qualifiedname>
         <enumvalue id="classastrea_1_1snapshot_1_1SpaceTrackClient_1abd8b1d3451fef6133c7f681d02de0942aa9fe662f80887cbacf6776aab8e00965" prot="public">
@@ -167,7 +167,7 @@
         <location file="astrea/snapshot/snapshot/http-queries/spacetrack/SpaceTrackClient.hpp" line="73" column="5" bodyfile="astrea/snapshot/snapshot/http-queries/spacetrack/SpaceTrackClient.hpp" bodystart="73" bodyend="85"/>
       </memberdef>
       <memberdef kind="enum" id="classastrea_1_1snapshot_1_1SpaceTrackClient_1adbf6d6e021c3e6849deef0f85897c020" prot="public" static="no" strong="yes">
-        <type><ref refid="typedefs_8hpp_1a78a40d0322d13b61bee19f4029e1501b" kindref="member">EnumType</ref></type>
+        <type><ref refid="typedefs_8hpp_1a660647e0c40c15c009a049333ad92447" kindref="member">EnumType</ref></type>
         <name>PublicFilesClass</name>
         <qualifiedname>astrea::snapshot::SpaceTrackClient::PublicFilesClass</qualifiedname>
         <enumvalue id="classastrea_1_1snapshot_1_1SpaceTrackClient_1adbf6d6e021c3e6849deef0f85897c020a626f59acaeb60dabe79cff6fee9973c7" prot="public">
@@ -219,7 +219,7 @@
         <name>RequestClass</name>
         <qualifiedname>astrea::snapshot::SpaceTrackClient::RequestClass</qualifiedname>
         <briefdescription>
-<para>Type alias for the request class, which can be either SpaceDataClass or PublicFilesClass. </para>
+<para>Type alias for the request class, which can be either <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1abd8b1d3451fef6133c7f681d02de0942" kindref="member">SpaceDataClass</ref> or <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1adbf6d6e021c3e6849deef0f85897c020" kindref="member">PublicFilesClass</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para>This type alias allows for a unified way to handle different types of requests in the <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient" kindref="compound">SpaceTrackClient</ref>. </para>
@@ -555,7 +555,7 @@
           <declname>controller</declname>
         </param>
         <briefdescription>
-<para>Converts a Controller enum value to its string representation. </para>
+<para>Converts a <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1a1a5335d7518d32adaab49a83b89953b9" kindref="member">Controller</ref> enum value to its string representation. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -563,11 +563,11 @@
 <parametername>controller</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The Controller enum value to convert. </para>
+<para>The <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1a1a5335d7518d32adaab49a83b89953b9" kindref="member">Controller</ref> enum value to convert. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The string representation of the Controller. </para>
+<simplesect kind="return"><para>The string representation of the <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1a1a5335d7518d32adaab49a83b89953b9" kindref="member">Controller</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -586,7 +586,7 @@
           <declname>action</declname>
         </param>
         <briefdescription>
-<para>Converts an Action enum value to its string representation. </para>
+<para>Converts an <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1a478be44729d2b38e0065c463b2ce656c" kindref="member">Action</ref> enum value to its string representation. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -594,11 +594,11 @@
 <parametername>action</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The Action enum value to convert. </para>
+<para>The <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1a478be44729d2b38e0065c463b2ce656c" kindref="member">Action</ref> enum value to convert. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The string representation of the Action. </para>
+<simplesect kind="return"><para>The string representation of the <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1a478be44729d2b38e0065c463b2ce656c" kindref="member">Action</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -617,7 +617,7 @@
           <declname>requestClass</declname>
         </param>
         <briefdescription>
-<para>Converts a RequestClass variant to its string representation. </para>
+<para>Converts a <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1a133f81ff62c371348fa5eb77edd12cdb" kindref="member">RequestClass</ref> variant to its string representation. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -625,11 +625,11 @@
 <parametername>requestClass</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The RequestClass variant to convert. </para>
+<para>The <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1a133f81ff62c371348fa5eb77edd12cdb" kindref="member">RequestClass</ref> variant to convert. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The string representation of the RequestClass. </para>
+<simplesect kind="return"><para>The string representation of the <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1a133f81ff62c371348fa5eb77edd12cdb" kindref="member">RequestClass</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -648,7 +648,7 @@
           <declname>requestClass</declname>
         </param>
         <briefdescription>
-<para>Converts a SpaceDataClass enum value to its string representation. </para>
+<para>Converts a <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1abd8b1d3451fef6133c7f681d02de0942" kindref="member">SpaceDataClass</ref> enum value to its string representation. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -656,11 +656,11 @@
 <parametername>requestClass</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The SpaceDataClass enum value to convert. </para>
+<para>The <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1abd8b1d3451fef6133c7f681d02de0942" kindref="member">SpaceDataClass</ref> enum value to convert. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The string representation of the SpaceDataClass. </para>
+<simplesect kind="return"><para>The string representation of the <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1abd8b1d3451fef6133c7f681d02de0942" kindref="member">SpaceDataClass</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -679,7 +679,7 @@
           <declname>requestClass</declname>
         </param>
         <briefdescription>
-<para>Converts a PublicFilesClass enum value to its string representation. </para>
+<para>Converts a <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1adbf6d6e021c3e6849deef0f85897c020" kindref="member">PublicFilesClass</ref> enum value to its string representation. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -687,11 +687,11 @@
 <parametername>requestClass</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The PublicFilesClass enum value to convert. </para>
+<para>The <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1adbf6d6e021c3e6849deef0f85897c020" kindref="member">PublicFilesClass</ref> enum value to convert. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The string representation of the PublicFilesClass. </para>
+<simplesect kind="return"><para>The string representation of the <ref refid="classastrea_1_1snapshot_1_1SpaceTrackClient_1adbf6d6e021c3e6849deef0f85897c020" kindref="member">PublicFilesClass</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>

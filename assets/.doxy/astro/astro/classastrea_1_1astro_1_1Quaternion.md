@@ -40,8 +40,8 @@ _Class representing a quaternion for attitude rotations between frames._ [More..
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**in\_frame**](#variable-in_frame)   = `\_in\_frame\_`<br> |
-|  constexpr auto | [**out\_frame**](#variable-out_frame)   = `\_out\_frame\_`<br> |
+|  auto | [**in\_frame**](#variable-in_frame)   = `\_in\_frame\_`<br> |
+|  auto | [**out\_frame**](#variable-out_frame)   = `\_out\_frame\_`<br> |
 
 
 
@@ -64,37 +64,38 @@ _Class representing a quaternion for attitude rotations between frames._ [More..
 |   | [**Quaternion**](#function-quaternion-29) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Unitless, in\_frame &gt; & vec) <br>_Constructor for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class from a_[_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
 |   | [**Quaternion**](#function-quaternion-39) (const Unitless & s, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Unitless, in\_frame &gt; & vec) <br>_Constructor for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class from a scalar and a_[_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
 |   | [**Quaternion**](#function-quaternion-49) (const Unitless & s, const Unitless & x, const Unitless & y, const Unitless & z) <br>_Constructor for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class from individual components._ |
-|   | [**Quaternion**](#function-quaternion-59) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md) & other) = default<br>_Default copy constructor._  |
-|   | [**Quaternion**](#function-quaternion-69) ([**Quaternion**](classastrea_1_1astro_1_1Quaternion.md) && other) = default<br>_Default move constructor._  |
-|   | [**Quaternion**](#function-quaternion-79) (const [**DirectionCosineMatrix**](classastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; in\_frame, out\_frame &gt; & dcm) <br>_Constructor for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class from a Direction Cosine Matrix (DCM)._ |
+|   | [**Quaternion**](#function-quaternion-59) (const Quaternion & other) = default<br>_Default copy constructor._  |
+|   | [**Quaternion**](#function-quaternion-69) (Quaternion && other) = default<br>_Default move constructor._  |
+|   | [**Quaternion**](#function-quaternion-79) (const [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; in\_frame, out\_frame &gt; & dcm) <br>_Constructor for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class from a_[_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _)._ |
 |   | [**Quaternion**](#function-quaternion-89) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, in\_frame, out\_frame &gt; & angleSequence) <br>_Constructor for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class from an Euler angle sequence._ |
 |   | [**Quaternion**](#function-quaternion-99) (const Angle & angle, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Unitless, in\_frame &gt; & axis) <br>_Constructor for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class from an angle and rotation axis._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; out\_frame, in\_frame &gt; | [**conjugate**](#function-conjugate) () const<br>_Computes the conjugate of the quaternion._  |
-|  Unitless | [**dot**](#function-dot) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & other) const<br>_Computes the dot product between this quaternion and another quaternion._  |
-|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the quaternion to a vector form for use in numerical integration._  |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; out\_frame, in\_frame &gt; | [**conjugate**](#function-conjugate) () const<br>_Computes the conjugate of the quaternion._  |
+|  Unitless | [**dot**](#function-dot) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & other) const<br>_Computes the dot product between this quaternion and another quaternion._  |
+|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the quaternion to a std::vector of double values for use in numerical integration._  |
+|  [**UniformElementArray**](namespaceastrea_1_1astro.md#typedef-uniformelementarray)&lt; 4, Unitless &gt; | [**force\_to\_element\_array**](#function-force_to_element_array) () const<br>_Converts the quaternion to an element array form for use in numerical integration._  |
 |  const Unitless & | [**get\_scalar\_part**](#function-get_scalar_part) () const<br>_Gets the scalar part of the quaternion._  |
 |  const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Unitless, in\_frame &gt; & | [**get\_vector\_part**](#function-get_vector_part) () const<br>_Gets the vector part of the quaternion as a_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & other, const Time & targetTime) const<br>_Interpolates between this quaternion and another quaternion at a target time using SLERP._  |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; out\_frame, in\_frame &gt; | [**inverse**](#function-inverse) () const<br>_Computes the inverse of the quaternion._  |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & other, const Time & targetTime) const<br>_Interpolates between this quaternion and another quaternion at a target time using SLERP._  |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; out\_frame, in\_frame &gt; | [**inverse**](#function-inverse) () const<br>_Computes the inverse of the quaternion._  |
 |  Unitless | [**norm**](#function-norm) () const<br>_Computes the norm of the quaternion._  |
 |  Unitless | [**norm\_squared**](#function-norm_squared) () const<br>_Computes the square of the magnitude of the quaternion (s^2 + u^2)._  |
 |  void | [**normalize**](#function-normalize) () <br>_Normalizes the quaternion to ensure it represents a valid rotation._  |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; | [**operator\***](#function-operator) (const Unitless & scalar) const<br>_Multiplication operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class by a scalar unitless quantity._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frameu\_ &gt; | [**operator\***](#function-operator_1) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; out\_frame, out\_frameu\_ &gt; & other) const<br>_Multiplication operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & | [**operator\*=**](#function-operator_2) (const Unitless & scalar) <br>_Multiplication operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class by a scalar unitless quantity._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; | [**operator+**](#function-operator_3) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & other) const<br>_Addition operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & | [**operator+=**](#function-operator_4) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & other) <br>_In-place addition operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; | [**operator-**](#function-operator-) () const<br>_Unary negation operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; | [**operator-**](#function-operator-_1) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & other) const<br>_Subtraction operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & | [**operator-=**](#function-operator-_2) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & other) <br>_In-place subtraction operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; | [**operator/**](#function-operator_5) (const Unitless & scalar) const<br>_Division operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class by a scalar unitless quantity._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; | [**operator\***](#function-operator) (const Unitless & scalar) const<br>_Multiplication operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class by a scalar unitless quantity._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame\_u, out\_frame &gt; | [**operator\***](#function-operator_1) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame\_u, in\_frame &gt; & other) const<br>_Hamilton product composing two rotations._  |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & | [**operator\*=**](#function-operator_2) (const Unitless & scalar) <br>_Multiplication operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class by a scalar unitless quantity._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; | [**operator+**](#function-operator_3) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & other) const<br>_Addition operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & | [**operator+=**](#function-operator_4) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & other) <br>_In-place addition operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; | [**operator-**](#function-operator-) () const<br>_Unary negation operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; | [**operator-**](#function-operator-_1) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & other) const<br>_Subtraction operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & | [**operator-=**](#function-operator-_2) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & other) <br>_In-place subtraction operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; | [**operator/**](#function-operator_5) (const Unitless & scalar) const<br>_Division operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class by a scalar unitless quantity._ |
 |  [**QuaternionPartial**](classastrea_1_1astro_1_1QuaternionPartial.md)&lt; in\_frame, out\_frame &gt; | [**operator/**](#function-operator_6) (const Time & dt) const<br>_Division operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class by a scalar time quantity, resulting in a_[_**QuaternionPartial**_](classastrea_1_1astro_1_1QuaternionPartial.md) _._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & | [**operator/=**](#function-operator_7) (const Unitless & scalar) <br>_Division operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class by a scalar unitless quantity._ |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md) & | [**operator=**](#function-operator_8) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md) & other) = default<br>_Default copy assignment operator._  |
-|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md) & | [**operator=**](#function-operator_9) ([**Quaternion**](classastrea_1_1astro_1_1Quaternion.md) && other) = default<br>_Default move assignment operator._  |
-|  bool | [**operator==**](#function-operator_10) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md) & other) const<br>_Equality operator for_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19)&lt; in\_frame, out\_frame &gt; & | [**operator/=**](#function-operator_7) (const Unitless & scalar) <br>_Division operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class by a scalar unitless quantity._ |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19) & | [**operator=**](#function-operator_8) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19) & other) = default<br>_Default copy assignment operator._  |
+|  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19) & | [**operator=**](#function-operator_9) ([**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19) && other) = default<br>_Default move assignment operator._  |
+|  bool | [**operator==**](#function-operator_10) (const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md#function-quaternion-19) & other) const<br>_Equality operator for_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _._ |
 |  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, out\_frame &gt; | [**rotate\_vector**](#function-rotate_vector) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, in\_frame &gt; & vec) const<br>_Rotates a vector from the input frame to the output frame using this quaternion._  |
-|  [**DirectionCosineMatrix**](classastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; in\_frame, out\_frame &gt; | [**to\_dcm**](#function-to_dcm) () const<br>_Get the scalar part of the quaternion._  |
+|  [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; in\_frame, out\_frame &gt; | [**to\_dcm**](#function-to_dcm) () const<br>_Get the scalar part of the quaternion._  |
 |  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, in\_frame, out\_frame &gt; | [**to\_euler\_angles**](#function-to_euler_angles) () const<br>_Convert the quaternion to an Euler angle sequence._  |
 
 
@@ -154,7 +155,7 @@ _Class representing a quaternion for attitude rotations between frames._ [More..
 ### variable in\_frame 
 
 ```C++
-constexpr auto astrea::astro::Quaternion< _in_frame_, _out_frame_ >::in_frame;
+auto astrea::astro::Quaternion< _in_frame_, _out_frame_ >::in_frame;
 ```
 
 
@@ -167,7 +168,7 @@ constexpr auto astrea::astro::Quaternion< _in_frame_, _out_frame_ >::in_frame;
 ### variable out\_frame 
 
 ```C++
-constexpr auto astrea::astro::Quaternion< _in_frame_, _out_frame_ >::out_frame;
+auto astrea::astro::Quaternion< _in_frame_, _out_frame_ >::out_frame;
 ```
 
 
@@ -323,7 +324,7 @@ astrea::astro::Quaternion::Quaternion (
 
 ### function Quaternion [7/9]
 
-_Constructor for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class from a Direction Cosine Matrix (DCM)._
+_Constructor for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class from a_[_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _)._
 ```C++
 inline astrea::astro::Quaternion::Quaternion (
     const DirectionCosineMatrix < in_frame, out_frame > & dcm
@@ -346,7 +347,7 @@ inline astrea::astro::Quaternion::Quaternion (
 Uses Shepperd's method for numerical stability. Algorithm branches based on which element provides the most numerically stable computation.
 
 
-Shepperd, S.W. "Quaternion from rotation matrix." Journal of Guidance and Control, Vol. 1, No. 3, May-June 1978, pp. 223-224. Wertz, J.R. (ed.), "Spacecraft Attitude Determination and Control," Kluwer Academic Publishers, 1978, pp. 414-416. 
+, S.W. "Quaternion from rotation matrix." Journal of Guidance and Control, Vol. 1, No. 3, May-June 1978, pp. 223-224. , J.R. (ed.), "Spacecraft Attitude Determination and Control," Kluwer Academic Publishers, 1978, pp. 414-416. 
 
 
         
@@ -386,7 +387,7 @@ inline astrea::astro::Quaternion::Quaternion (
 
 **Note:**
 
-This constructor converts the Euler angles to a DCM and { uses the DCM constructor to create the quaternion. 
+This constructor converts the Euler angles to a [**DCM**](namespaceastrea_1_1astro.md#typedef-dcm) and { uses the [**DCM**](namespaceastrea_1_1astro.md#typedef-dcm) constructor to create the quaternion. 
 
 
 
@@ -495,7 +496,7 @@ Unitless The dot product of this quaternion and the other quaternion, computed a
 
 ### function force\_to\_double\_vector 
 
-_Converts the quaternion to a vector form for use in numerical integration._ 
+_Converts the quaternion to a std::vector of double values for use in numerical integration._ 
 ```C++
 inline std::vector< double > astrea::astro::Quaternion::force_to_double_vector () const
 ```
@@ -506,7 +507,32 @@ inline std::vector< double > astrea::astro::Quaternion::force_to_double_vector (
 
 **Returns:**
 
-A std::vector of Unitless quantities representing the components of the quaternion, in the order [s, u\_x, u\_y, u\_z]. 
+std::vector&lt;double&gt; A vector containing the components of the quaternion as double values, in the order [s, u\_x, u\_y, u\_z]. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function force\_to\_element\_array 
+
+_Converts the quaternion to an element array form for use in numerical integration._ 
+```C++
+inline UniformElementArray < 4, Unitless > astrea::astro::Quaternion::force_to_element_array () const
+```
+
+
+
+
+
+**Returns:**
+
+An [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md) of Unitless quantities representing the components of the quaternion, in the order [s, u\_x, u\_y, u\_z]. 
 
 
 
@@ -747,14 +773,17 @@ The original quaternion. NO scaling is applied to the quaternion.
 
 ### function operator\* 
 
-_Multiplication operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class._
+_Hamilton product composing two rotations._ 
 ```C++
-template<IsFrame auto out_frameu_>
-inline Quaternion < in_frame, out_frameu_ > astrea::astro::Quaternion::operator* (
-    const Quaternion < out_frame, out_frameu_ > & other
+template<IsFrame auto in_frame_u>
+inline Quaternion < in_frame_u, out_frame > astrea::astro::Quaternion::operator* (
+    const Quaternion < in_frame_u, in_frame > & other
 ) const
 ```
 
+
+
+Follows the same math-order convention as [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md): the right-hand quaternion is applied first, so Quaternion&lt;B, C&gt; \* Quaternion&lt;A, B&gt; -&gt; Quaternion&lt;A, C&gt;.
 
 
 
@@ -762,20 +791,20 @@ inline Quaternion < in_frame, out_frameu_ > astrea::astro::Quaternion::operator*
 **Template parameters:**
 
 
-* `out_frameu_` The output frame type of the other quaternion. 
+* `in_frame_u` The input frame type of the other quaternion. 
 
 
 
 **Parameters:**
 
 
-* `other` The quaternion to multiply with this quaternion. 
+* `other` The quaternion applied before this one. 
 
 
 
 **Returns:**
 
-A new quaternion that is the product of this quaternion and the other quaternion. 
+A new quaternion representing other followed by this rotation. 
 
 
 
@@ -1246,14 +1275,14 @@ inline EulerAngles < sequence, rotation_type, in_frame, out_frame > astrea::astr
 
 **Returns:**
 
-EulerAngles&lt;sequence, rotation\_type, in\_frame, out\_frame&gt; The resulting Euler angle sequence.
+[**EulerAngles&lt;sequence, rotation\_type, in\_frame, out\_frame&gt;**](classastrea_1_1astro_1_1EulerAngles.md) The resulting Euler angle sequence.
 
 
 
 
 **Note:**
 
-This method converts the quaternion to a DCM and then extracts the Euler angles based on the specified sequence and rotation type. It uses this method: [https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/) 
+This method converts the quaternion to a [**DCM**](namespaceastrea_1_1astro.md#typedef-dcm) and then extracts the Euler angles based on the specified sequence and rotation type. It uses this method: [https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/) 
 
 
 

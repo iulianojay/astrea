@@ -6258,7 +6258,7 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-j2meanvop"><strong>J2MeanVop</strong></a> () = default<br><em>Default constructor for the J2 Mean VOP class.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::unique_ptr&lt; <a href="../classastrea_1_1astro_1_1EquationsOfMotion/"><strong>EquationsOfMotion</strong></a> &gt;</td>
+<td style="text-align: right;">virtual std::unique_ptr&lt; <a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-equationsofmotion-12"><strong>EquationsOfMotion</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-clone"><strong>clone</strong></a> () override const<br><em>Creates a clone of the current J2 Mean VOP object.</em></td>
 </tr>
 <tr>
@@ -6266,7 +6266,7 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-compute_dynamics"><strong>compute_dynamics</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle, const <a href="../namespaceastrea_1_1astro/#typedef-forcevector"><strong>ForceVector</strong></a>&lt; frames::primary &gt; &amp; perts, const <a href="../namespaceastrea_1_1astro/#typedef-forcevector"><strong>ForceVector</strong></a>&lt; frames::primary &gt; &amp; control) override const<br><em>Computes the partial derivatives of the orbital elements using the J2 Mean VOP method.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual constexpr std::size_t</td>
+<td style="text-align: right;">virtual std::size_t</td>
 <td style="text-align: left;"><a href="#function-get_expected_set_id"><strong>get_expected_set_id</strong></a> () override const<br><em>Returns the expected set of orbital elements for this equations of motion class.</em></td>
 </tr>
 <tr>
@@ -6294,7 +6294,7 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-equationsofmotion-22"><strong>EquationsOfMotion</strong></a> (const <a href="../classastrea_1_1astro_1_1ForceModel/"><strong>ForceModel</strong></a> &amp; forces) <br><em>Constructor for the Equations of Motion class that takes a</em> <a href="../classastrea_1_1astro_1_1ForceModel/"><em><strong>ForceModel</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::unique_ptr&lt; <a href="../classastrea_1_1astro_1_1EquationsOfMotion/"><strong>EquationsOfMotion</strong></a> &gt;</td>
+<td style="text-align: right;">virtual std::unique_ptr&lt; <a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-equationsofmotion-12"><strong>EquationsOfMotion</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-clone"><strong>clone</strong></a> () const = 0<br><em>Creates a clone of the current</em> <a href="../classastrea_1_1astro_1_1EquationsOfMotion/"><em><strong>EquationsOfMotion</strong></em></a> <em>object.</em></td>
 </tr>
 <tr>
@@ -6310,12 +6310,20 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-compute_stm"><strong>compute_stm</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle) const<br><em>Computes the state transition matrix (STM).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual constexpr std::size_t</td>
+<td style="text-align: right;">virtual <a href="../classastrea_1_1astro_1_1UserDefinedStatePartial/"><strong>UserDefinedStatePartial</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-compute_user_defined_state_partials"><strong>compute_user_defined_state_partials</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle, const <a href="../structastrea_1_1astro_1_1Perturbation/"><strong>Perturbation</strong></a> &amp; perts, const <a href="../structastrea_1_1astro_1_1Perturbation/"><strong>Perturbation</strong></a> &amp; control) const<br><em>Computes the user-defined state partials.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual std::size_t</td>
 <td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-get_expected_set_id"><strong>get_expected_set_id</strong></a> () const = 0<br><em>Returns the expected set of orbital elements for this method.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classastrea_1_1astro_1_1StatePartial/"><strong>StatePartial</strong></a></td>
 <td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-operator"><strong>operator()</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle) const<br><em>Computes the partial derivatives of the state.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-set_user_defined_state_partial_function"><strong>set_user_defined_state_partial_function</strong></a> (const UdsPartialFunc &amp; func) <br><em>Sets the function to compute user-defined state partials.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual</td>
@@ -6336,6 +6344,10 @@ You're not viewing the latest version.
 <tr>
 <td style="text-align: right;"><a href="../classastrea_1_1astro_1_1ForceModel/"><strong>ForceModel</strong></a></td>
 <td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#variable-forces"><strong>forces</strong></a>  <br><em>The force model used in the equations of motion.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">UdsPartialFunc</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#variable-udspartialfunc"><strong>udsPartialFunc</strong></a>  <br><em>Function to compute user-defined state partials.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6378,7 +6390,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_expected_set_id">function get_expected_set_id<a class="headerlink" href="#function-get_expected_set_id" title="Permanent link">&para;</a></h3>
 <p><em>Returns the expected set of orbital elements for this equations of motion class.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">J2MeanVop</span><span class="o">::</span><span class="n">get_expected_set_id</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">J2MeanVop</span><span class="o">::</span><span class="n">get_expected_set_id</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>std::size_t The expected set id of orbital elements. </p>

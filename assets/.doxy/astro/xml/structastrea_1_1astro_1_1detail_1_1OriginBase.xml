@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1detail_1_1OriginBase" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::detail::OriginBase</compoundname>
     <derivedcompoundref refid="structastrea_1_1astro_1_1Origin_3_01__name___01_4" prot="public" virt="non-virtual">astrea::astro::Origin&lt; _name_ &gt;</derivedcompoundref>
     <derivedcompoundref refid="structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4" prot="public" virt="non-virtual">astrea::astro::Origin&lt; _name_, _parent_ &gt;</derivedcompoundref>
     <sectiondef kind="friend">
-      <memberdef kind="friend" id="structastrea_1_1astro_1_1detail_1_1OriginBase_1a23e813faee2357ee58bcaad4329c2d02" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="friend" id="structastrea_1_1astro_1_1detail_1_1OriginBase_1a23e813faee2357ee58bcaad4329c2d02" prot="public" static="no" nodiscard="yes" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>IsOrigin</type>
@@ -18,8 +18,8 @@
             <defname>Rhs</defname>
           </param>
         </templateparamlist>
-        <type>consteval bool</type>
-        <definition>consteval bool operator==</definition>
+        <type>bool</type>
+        <definition>bool operator==</definition>
         <argsstring>(Lhs, Rhs)</argsstring>
         <name>operator==</name>
         <qualifiedname>astrea::astro::detail::OriginBase::operator==</qualifiedname>
@@ -37,7 +37,7 @@
         </inbodydescription>
         <location file="astrea/astro/astro/frames/framework/Origin.hpp" line="36" column="28" bodyfile="astrea/astro/astro/frames/framework/Origin.hpp" bodystart="36" bodyend="39"/>
       </memberdef>
-      <memberdef kind="friend" id="structastrea_1_1astro_1_1detail_1_1OriginBase_1ad4002bfd728d8259384644a5523d4a6e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="friend" id="structastrea_1_1astro_1_1detail_1_1OriginBase_1a949d75519b10b76966f014b4c1082c31" prot="public" static="no" nodiscard="yes" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>IsOrigin</type>
@@ -50,18 +50,18 @@
             <defname>Rhs</defname>
           </param>
         </templateparamlist>
-        <type>consteval bool</type>
-        <definition>consteval bool equivalent</definition>
-        <argsstring>(Lhs, Rhs)</argsstring>
+        <type>bool</type>
+        <definition>bool equivalent</definition>
+        <argsstring>(Lhs lhs, Rhs rhs)</argsstring>
         <name>equivalent</name>
         <qualifiedname>astrea::astro::detail::OriginBase::equivalent</qualifiedname>
         <param>
           <type>Lhs</type>
-          <defname>lhs</defname>
+          <declname>lhs</declname>
         </param>
         <param>
           <type>Rhs</type>
-          <defname>rhs</defname>
+          <declname>rhs</declname>
         </param>
         <briefdescription>
 <para>Checks if two frames are equivalent, considering their parent frames and any fixed offsets (spatial or angular). </para>
@@ -115,6 +115,24 @@
     <detaileddescription>
     </detaileddescription>
     <inheritancegraph>
+      <node id="3">
+        <label>astrea::astro::Barycenter&lt; _name_ &gt;</label>
+        <link refid="structastrea_1_1astro_1_1Barycenter_3_01__name___01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="49">
+        <label>astrea::astro::Barycenter&lt; _name_, _parent_ &gt;</label>
+        <link refid="structastrea_1_1astro_1_1Barycenter_3_01__name___00_01__parent___01_4"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="50">
+        <label>astrea::astro::CelestialBody&lt; _name_, _parent_ &gt;</label>
+        <link refid="structastrea_1_1astro_1_1CelestialBody"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="5">
         <label>astrea::astro::CelestialBody&lt;&quot;Callisto&quot;, planets::Jupiter &gt;</label>
         <link refid="structastrea_1_1astro_1_1CelestialBody"/>
@@ -243,24 +261,6 @@
       </node>
       <node id="45">
         <label>astrea::astro::CelestialBody&lt;&quot;Venus&quot;, barycenters::SolarSystemBarycenter &gt;</label>
-        <link refid="structastrea_1_1astro_1_1CelestialBody"/>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>astrea::astro::Barycenter&lt; _name_ &gt;</label>
-        <link refid="structastrea_1_1astro_1_1Barycenter_3_01__name___01_4"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="49">
-        <label>astrea::astro::Barycenter&lt; _name_, _parent_ &gt;</label>
-        <link refid="structastrea_1_1astro_1_1Barycenter_3_01__name___00_01__parent___01_4"/>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="50">
-        <label>astrea::astro::CelestialBody&lt; _name_, _parent_ &gt;</label>
         <link refid="structastrea_1_1astro_1_1CelestialBody"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
@@ -416,7 +416,7 @@
     </inheritancegraph>
     <location file="astrea/astro/astro/frames/framework/Origin.hpp" line="34" column="1" bodyfile="astrea/astro/astro/frames/framework/Origin.hpp" bodystart="34" bodyend="45"/>
     <listofallmembers>
-      <member refid="structastrea_1_1astro_1_1detail_1_1OriginBase_1ad4002bfd728d8259384644a5523d4a6e" prot="public" virt="non-virtual"><scope>astrea::astro::detail::OriginBase</scope><name>equivalent</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1OriginBase_1a949d75519b10b76966f014b4c1082c31" prot="public" virt="non-virtual"><scope>astrea::astro::detail::OriginBase</scope><name>equivalent</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1OriginBase_1a23e813faee2357ee58bcaad4329c2d02" prot="public" virt="non-virtual"><scope>astrea::astro::detail::OriginBase</scope><name>operator==</name></member>
     </listofallmembers>
   </compounddef>

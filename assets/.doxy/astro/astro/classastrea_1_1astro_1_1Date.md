@@ -52,8 +52,8 @@ _Class representing a date in the astrea astro library._ [More...](#detailed-des
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr | [**Date**](#function-date-12) (const [**JulianDate**](namespaceastrea_1_1astro.md#typedef-juliandate) & jdate=J2000) <br>_Construct a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from a JulianDate._ |
-|   | [**Date**](#function-date-22) (const std::string & epoch, const std::string & format="%Y-%m-%d %H:%M:%S") <br>_Construct a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from a JulianDate._ |
+|  constexpr | [**Date**](#function-date-12) (const [**JulianDate**](namespaceastrea_1_1astro.md#typedef-juliandate) & jdate=J2000) <br>_Construct a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from a_[_**JulianDate**_](namespaceastrea_1_1astro.md#typedef-juliandate) _._ |
+|   | [**Date**](#function-date-22) (const std::string & epoch, const std::string & format="%Y-%m-%d %H:%M:%S") <br>_Construct a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from a_[_**JulianDate**_](namespaceastrea_1_1astro.md#typedef-juliandate) _._ |
 |  Angle | [**body\_sidereal\_time**](#function-body_sidereal_time) () const<br>_Get the equivalent of GMST for an arbitrary celestial body._  |
 |  int | [**day\_of\_year**](#function-day_of_year) () const<br>_Get the day of the year for this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
 |  std::string | [**epoch**](#function-epoch) () const<br>_Get the epoch of this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object as a string._ |
@@ -63,13 +63,13 @@ _Class representing a date in the astrea astro library._ [More...](#detailed-des
 |  [**JulianDate**](namespaceastrea_1_1astro.md#typedef-juliandate) | [**jd**](#function-jd) () const<br>_Get the Julian date representation of this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
 |  double | [**jdn**](#function-jdn) () const<br>_Get the Julian date in days since the epoch._  |
 |  std::chrono::duration&lt; double, std::chrono::days::period &gt; | [**mjd**](#function-mjd) () const<br>_Get the Modified Julian_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _(MJD) representation of this_[_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
-|  [**Date**](classastrea_1_1astro_1_1Date.md) | [**operator+**](#function-operator) (const Time & time) const<br>_Add a Time object to this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
-|  [**Date**](classastrea_1_1astro_1_1Date.md) & | [**operator+=**](#function-operator_1) (const Time & time) <br>_Add a Time object to this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object in place._ |
-|  [**Date**](classastrea_1_1astro_1_1Date.md) | [**operator-**](#function-operator-) (const Time & time) const<br>_Subtract a Time object from this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
-|  Time | [**operator-**](#function-operator-_1) (const [**Date**](classastrea_1_1astro_1_1Date.md) & other) const<br>_Subtract another_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from this_[_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
-|  [**Date**](classastrea_1_1astro_1_1Date.md) & | [**operator-=**](#function-operator-_2) (const Time & time) <br>_Subtract a Time object from this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object in place._ |
-|  auto | [**operator&lt;=&gt;**](#function-operator) (const [**Date**](classastrea_1_1astro_1_1Date.md) & other) const<br>_Compare this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object with another_[_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
-|  bool | [**operator==**](#function-operator_2) (const [**Date**](classastrea_1_1astro_1_1Date.md) & other) const<br>_Check if this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object is equal to another_[_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
+|  [**Date**](classastrea_1_1astro_1_1Date.md#function-date-12) | [**operator+**](#function-operator) (const Time & time) const<br>_Add a Time object to this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
+|  [**Date**](classastrea_1_1astro_1_1Date.md#function-date-12) & | [**operator+=**](#function-operator_1) (const Time & time) <br>_Add a Time object to this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object in place._ |
+|  [**Date**](classastrea_1_1astro_1_1Date.md#function-date-12) | [**operator-**](#function-operator-) (const Time & time) const<br>_Subtract a Time object from this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
+|  Time | [**operator-**](#function-operator-_1) (const [**Date**](classastrea_1_1astro_1_1Date.md#function-date-12) & other) const<br>_Subtract another_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from this_[_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
+|  [**Date**](classastrea_1_1astro_1_1Date.md#function-date-12) & | [**operator-=**](#function-operator-_2) (const Time & time) <br>_Subtract a Time object from this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object in place._ |
+|  auto | [**operator&lt;=&gt;**](#function-operator) (const [**Date**](classastrea_1_1astro_1_1Date.md#function-date-12) & other) const<br>_Compare this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object with another_[_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
+|  bool | [**operator==**](#function-operator_2) (const [**Date**](classastrea_1_1astro_1_1Date.md#function-date-12) & other) const<br>_Check if this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object is equal to another_[_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
 |  Time | [**seconds\_in\_local\_day**](#function-seconds_in_local_day) () const<br>_Get the seconds in the local day for this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
 |  std::chrono::time\_point&lt; std::chrono::system\_clock &gt; | [**sys**](#function-sys) () const<br>_Get the_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _in sys clock format._ |
 |  std::chrono::time\_point&lt; std::chrono::tai\_clock &gt; | [**tai**](#function-tai) () const<br>_Get the_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _in TAI clock format._ |
@@ -77,6 +77,7 @@ _Class representing a date in the astrea astro library._ [More...](#detailed-des
 |  [**GeocentricCoordinateTime**](namespaceastrea_1_1astro.md#typedef-geocentriccoordinatetime) | [**tcg**](#function-tcg) () const<br>_Get the_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _in_[_**Geocentric**_](classastrea_1_1astro_1_1Geocentric.md) _Coordinate Time (TCG) clock format._ |
 |  [**BarycentricDynamicalTime**](namespaceastrea_1_1astro.md#typedef-barycentricdynamicaltime) | [**tdb**](#function-tdb) () const<br>_Get the_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _in Barycentric Dynamical Time (TDB) clock format._ |
 |  [**TerrestrialTime**](namespaceastrea_1_1astro.md#typedef-terrestrialtime) | [**tt**](#function-tt) () const<br>_Get the_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _in Terrestrial Time (TT) clock format._ |
+|  [**UniversalTime**](namespaceastrea_1_1astro.md#typedef-universaltime) | [**ut1**](#function-ut1) () const<br>_Get the_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _in Universal Time (UT1) clock format._ |
 |  std::chrono::time\_point&lt; std::chrono::utc\_clock &gt; | [**utc**](#function-utc) () const<br>_Get the_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _in UTC clock format._ |
 |  std::chrono::year\_month\_day | [**year\_month\_day**](#function-year_month_day) () const<br>_Get the year, month, and day representation of this_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
 |   | [**~Date**](#function-date) () = default<br>_Destructor for_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _._ |
@@ -86,7 +87,7 @@ _Class representing a date in the astrea astro library._ [More...](#detailed-des
 
 | Type | Name |
 | ---: | :--- |
-|  const [**Date**](classastrea_1_1astro_1_1Date.md) | [**now**](#function-now) () noexcept<br>_Get the current date and time as a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
+|  const [**Date**](classastrea_1_1astro_1_1Date.md#function-date-12) | [**now**](#function-now) () noexcept<br>_Get the current date and time as a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object._ |
 
 
 
@@ -127,7 +128,7 @@ This class provides functionality for handling dates, including conversions to a
 
 ### function Date [1/2]
 
-_Construct a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from a JulianDate._
+_Construct a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from a_[_**JulianDate**_](namespaceastrea_1_1astro.md#typedef-juliandate) _._
 ```C++
 inline constexpr astrea::astro::Date::Date (
     const JulianDate & jdate=J2000
@@ -141,7 +142,7 @@ inline constexpr astrea::astro::Date::Date (
 **Parameters:**
 
 
-* `jdate` The JulianDate to initialize the [**Date**](classastrea_1_1astro_1_1Date.md) object. 
+* `jdate` The [**JulianDate**](namespaceastrea_1_1astro.md#typedef-juliandate) to initialize the [**Date**](classastrea_1_1astro_1_1Date.md) object. 
 
 
 
@@ -154,7 +155,7 @@ inline constexpr astrea::astro::Date::Date (
 
 ### function Date [2/2]
 
-_Construct a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from a JulianDate._
+_Construct a_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _object from a_[_**JulianDate**_](namespaceastrea_1_1astro.md#typedef-juliandate) _._
 ```C++
 inline astrea::astro::Date::Date (
     const std::string & epoch,
@@ -169,7 +170,7 @@ inline astrea::astro::Date::Date (
 **Parameters:**
 
 
-* `epoch` The JulianDate to initialize the [**Date**](classastrea_1_1astro_1_1Date.md) object. 
+* `epoch` The [**JulianDate**](namespaceastrea_1_1astro.md#typedef-juliandate) to initialize the [**Date**](classastrea_1_1astro_1_1Date.md) object. 
 * `format` The format of the date string, default is "%Y-%m-%d %H:%M:%S". 
 
 
@@ -363,7 +364,7 @@ inline JulianDate astrea::astro::Date::jd () const
 
 **Returns:**
 
-JulianDate The Julian date representation of this [**Date**](classastrea_1_1astro_1_1Date.md) object. 
+[**JulianDate**](namespaceastrea_1_1astro.md#typedef-juliandate) The Julian date representation of this [**Date**](classastrea_1_1astro_1_1Date.md) object. 
 
 
 
@@ -751,7 +752,7 @@ inline BarycentricCoordinateTime astrea::astro::Date::tcb () const
 
 **Returns:**
 
-BarycentricCoordinateTime The [**Date**](classastrea_1_1astro_1_1Date.md) in TCB clock format. 
+[**BarycentricCoordinateTime**](namespaceastrea_1_1astro.md#typedef-barycentriccoordinatetime) The [**Date**](classastrea_1_1astro_1_1Date.md) in TCB clock format. 
 
 
 
@@ -776,7 +777,7 @@ inline GeocentricCoordinateTime astrea::astro::Date::tcg () const
 
 **Returns:**
 
-GeocentricCoordinateTime The [**Date**](classastrea_1_1astro_1_1Date.md) in TCG clock format. 
+[**GeocentricCoordinateTime**](namespaceastrea_1_1astro.md#typedef-geocentriccoordinatetime) The [**Date**](classastrea_1_1astro_1_1Date.md) in TCG clock format. 
 
 
 
@@ -801,7 +802,7 @@ inline BarycentricDynamicalTime astrea::astro::Date::tdb () const
 
 **Returns:**
 
-BarycentricDynamicalTime The [**Date**](classastrea_1_1astro_1_1Date.md) in TDB clock format. 
+[**BarycentricDynamicalTime**](namespaceastrea_1_1astro.md#typedef-barycentricdynamicaltime) The [**Date**](classastrea_1_1astro_1_1Date.md) in TDB clock format. 
 
 
 
@@ -826,7 +827,32 @@ inline TerrestrialTime astrea::astro::Date::tt () const
 
 **Returns:**
 
-TerrestrialTime The [**Date**](classastrea_1_1astro_1_1Date.md) in TT clock format. 
+[**TerrestrialTime**](namespaceastrea_1_1astro.md#typedef-terrestrialtime) The [**Date**](classastrea_1_1astro_1_1Date.md) in TT clock format. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function ut1 
+
+_Get the_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _in Universal Time (UT1) clock format._
+```C++
+inline UniversalTime astrea::astro::Date::ut1 () const
+```
+
+
+
+
+
+**Returns:**
+
+[**UniversalTime**](namespaceastrea_1_1astro.md#typedef-universaltime) The [**Date**](classastrea_1_1astro_1_1Date.md) in UT1 clock format. 
 
 
 

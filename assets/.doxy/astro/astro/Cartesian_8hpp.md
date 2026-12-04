@@ -14,6 +14,7 @@ _This file defines the Cartesian class and its associated methods._ [More...](#d
 * `#include <units/units.hpp>`
 * `#include <astro/astro.fwd.hpp>`
 * `#include <astro/frames/framework/CartesianVector.hpp>`
+* `#include <astro/state/framework/OrbitalElementsInterface.hpp>`
 * `#include <astro/types/typedefs.hpp>`
 * `#include <astro/state/orbital_elements/Cartesian.ipp>`
 

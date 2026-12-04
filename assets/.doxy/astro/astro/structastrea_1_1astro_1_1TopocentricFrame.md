@@ -47,10 +47,10 @@ Inherits the following classes: [astrea::astro::FixedOffsetFrame](structastrea_1
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**alt**](#variable-alt)   = `\_alt\_`<br>_The altitude of the topocentric frame relative to the parent body._  |
-|  constexpr auto | [**body**](#variable-body)   = `\_parent\_.origin`<br>_The celestial body associated with the parent body-fixed frame._  |
-|  constexpr auto | [**lat**](#variable-lat)   = `\_lat\_`<br>_The latitude of the topocentric frame relative to the parent body._  |
-|  constexpr auto | [**lon**](#variable-lon)   = `\_lon\_`<br>_The longitude of the topocentric frame relative to the parent body._  |
+|  auto | [**alt**](#variable-alt)   = `\_alt\_`<br>_The altitude of the topocentric frame relative to the parent body._  |
+|  auto | [**body**](#variable-body)   = `\_parent\_.origin`<br>_The celestial body associated with the parent body-fixed frame._  |
+|  auto | [**lat**](#variable-lat)   = `\_lat\_`<br>_The latitude of the topocentric frame relative to the parent body._  |
+|  auto | [**lon**](#variable-lon)   = `\_lon\_`<br>_The longitude of the topocentric frame relative to the parent body._  |
 
 
 
@@ -162,7 +162,7 @@ Inherits the following classes: [astrea::astro::FixedOffsetFrame](structastrea_1
 
 _The altitude of the topocentric frame relative to the parent body._ 
 ```C++
-constexpr auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, _alt_ >::alt;
+auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, _alt_ >::alt;
 ```
 
 
@@ -176,7 +176,7 @@ constexpr auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, 
 
 _The celestial body associated with the parent body-fixed frame._ 
 ```C++
-constexpr auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, _alt_ >::body;
+auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, _alt_ >::body;
 ```
 
 
@@ -190,7 +190,7 @@ constexpr auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, 
 
 _The latitude of the topocentric frame relative to the parent body._ 
 ```C++
-constexpr auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, _alt_ >::lat;
+auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, _alt_ >::lat;
 ```
 
 
@@ -204,7 +204,7 @@ constexpr auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, 
 
 _The longitude of the topocentric frame relative to the parent body._ 
 ```C++
-constexpr auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, _alt_ >::lon;
+auto astrea::astro::TopocentricFrame< _name_, _parent_, _lat_, _lon_, _alt_ >::lon;
 ```
 
 

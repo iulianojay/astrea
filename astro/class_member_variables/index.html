@@ -6580,7 +6580,7 @@ You're not viewing the latest version.
 <h2 id="a">a<a class="headerlink" href="#a" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>axialTilt</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
-<li><strong>axis</strong> (<a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4/"><strong>astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___00_01__parent___01_4/"><strong>astrea::astro::Frame&lt; _name_, _origin_, _axis_, _parent_ &gt;</strong></a>)</li>
+<li><strong>axis</strong> (<a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4/"><strong>astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___00_01__parent___01_4/"><strong>astrea::astro::Frame&lt; _name_, _origin_, _axis_, _parent_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1PrimaryFrameSelection/"><strong>astrea::astro::PrimaryFrameSelection</strong></a>)</li>
 <li><strong>APOAPSIS</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>ARG_OF_PERICENTER</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>absTol</strong> (<a href="../structastrea_1_1astro_1_1IntegratorSettings/"><strong>astrea::astro::IntegratorSettings</strong></a>)</li>
@@ -6592,7 +6592,7 @@ You're not viewing the latest version.
 </ul>
 <h2 id="b">b<a class="headerlink" href="#b" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>body</strong> (<a href="../classastrea_1_1astro_1_1Cylindrical/"><strong>astrea::astro::Cylindrical</strong></a>, <a href="../classastrea_1_1astro_1_1Geocentric/"><strong>astrea::astro::Geocentric</strong></a>, <a href="../classastrea_1_1astro_1_1Geodetic/"><strong>astrea::astro::Geodetic</strong></a>, <a href="../classastrea_1_1astro_1_1Spherical/"><strong>astrea::astro::Spherical</strong></a>, <a href="../structastrea_1_1astro_1_1TopocentricFrame/"><strong>astrea::astro::TopocentricFrame</strong></a>)</li>
+<li><strong>body</strong> (<a href="../classastrea_1_1astro_1_1AngularElementsInterface/"><strong>astrea::astro::AngularElementsInterface</strong></a>, <a href="../structastrea_1_1astro_1_1PrimaryFrameSelection/"><strong>astrea::astro::PrimaryFrameSelection</strong></a>, <a href="../structastrea_1_1astro_1_1TopocentricFrame/"><strong>astrea::astro::TopocentricFrame</strong></a>)</li>
 <li><strong>BSTAR</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>bsrn</strong> (<a href="../structastrea_1_1astro_1_1SpaceWeatherParameters/"><strong>astrea::astro::SpaceWeatherParameters</strong></a>)</li>
 </ul>
@@ -6618,7 +6618,6 @@ You're not viewing the latest version.
 </ul>
 <h2 id="d">d<a class="headerlink" href="#d" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>dot</strong> (<a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>astrea::astro::CartesianVector</strong></a>)</li>
 <li><strong>DB_ID</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>DECAY_DATE</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>doWarn</strong> (<a href="../classastrea_1_1astro_1_1KeplerianVop/"><strong>astrea::astro::KeplerianVop</strong></a>)</li>
@@ -6640,25 +6639,27 @@ You're not viewing the latest version.
 <li><strong>eccentricity</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>eccentricityRate</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>equatorialRadius</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
+<li><strong>elements</strong> (<a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>astrea::astro::ElementMatrix</strong></a>, <a href="../classastrea_1_1astro_1_1Plane/"><strong>astrea::astro::Plane</strong></a>)</li>
+<li><strong>eventTriggered</strong> (<a href="../structastrea_1_1astro_1_1EventDetectionResult/"><strong>astrea::astro::EventDetectionResult</strong></a>)</li>
 <li><strong>ECCENTRICITY</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>ELEMENT_SET_NO</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>EPHEMERIS_TYPE</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>EPOCH</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>eccTol</strong> (<a href="../classastrea_1_1astro_1_1J2MeanVop/"><strong>astrea::astro::J2MeanVop</strong></a>)</li>
-<li><strong>elements</strong> (<a href="../classastrea_1_1astro_1_1Plane/"><strong>astrea::astro::Plane</strong></a>)</li>
 <li><strong>event</strong> (<a href="../structastrea_1_1astro_1_1EventDetector_1_1EventTracker/"><strong>astrea::astro::EventDetector::EventTracker</strong></a>)</li>
 <li><strong>explicit_export</strong> (<a href="../structmp__units_1_1quantity__point__like__traits_3_01astrea_1_1astro_1_1Date_01_4/"><strong>mp_units::quantity_point_like_traits&lt; astrea::astro::Date &gt;</strong></a>)</li>
 <li><strong>explicit_import</strong> (<a href="../structmp__units_1_1quantity__point__like__traits_3_01astrea_1_1astro_1_1Date_01_4/"><strong>mp_units::quantity_point_like_traits&lt; astrea::astro::Date &gt;</strong></a>)</li>
 </ul>
 <h2 id="f">f<a class="headerlink" href="#f" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>frame</strong> (<a href="../classastrea_1_1astro_1_1Cartesian/"><strong>astrea::astro::Cartesian</strong></a>, <a href="../classastrea_1_1astro_1_1CartesianPartial/"><strong>astrea::astro::CartesianPartial</strong></a>, <a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>astrea::astro::CartesianVector</strong></a>, <a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>astrea::astro::Equinoctial</strong></a>, <a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>astrea::astro::EquinoctialPartial</strong></a>, <a href="../classastrea_1_1astro_1_1Keplerian/"><strong>astrea::astro::Keplerian</strong></a>, <a href="../classastrea_1_1astro_1_1KeplerianPartial/"><strong>astrea::astro::KeplerianPartial</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1EastNorthUp/"><strong>astrea::astro::frames::EastNorthUp</strong></a>)</li>
+<li><strong>frame</strong> (<a href="../classastrea_1_1astro_1_1Cartesian/"><strong>astrea::astro::Cartesian</strong></a>, <a href="../classastrea_1_1astro_1_1CartesianPartial/"><strong>astrea::astro::CartesianPartial</strong></a>, <a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>astrea::astro::CartesianVector</strong></a>, <a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>astrea::astro::Equinoctial</strong></a>, <a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>astrea::astro::EquinoctialPartial</strong></a>, <a href="../classastrea_1_1astro_1_1Keplerian/"><strong>astrea::astro::Keplerian</strong></a>, <a href="../classastrea_1_1astro_1_1KeplerianPartial/"><strong>astrea::astro::KeplerianPartial</strong></a>, <a href="../classastrea_1_1astro_1_1MeanElementsInterface/"><strong>astrea::astro::MeanElementsInterface</strong></a>, <a href="../structastrea_1_1astro_1_1StateSpec/"><strong>astrea::astro::StateSpec</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1EastNorthUp/"><strong>astrea::astro::frames::EastNorthUp</strong></a>)</li>
 <li><strong>forces</strong> (<a href="../classastrea_1_1astro_1_1EquationsOfMotion/"><strong>astrea::astro::EquationsOfMotion</strong></a>, <a href="../classastrea_1_1astro_1_1ForceModel/"><strong>astrea::astro::ForceModel</strong></a>)</li>
 <li><strong>FILE</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>fixedTimeStep</strong> (<a href="../structastrea_1_1astro_1_1IntegratorSettings/"><strong>astrea::astro::IntegratorSettings</strong></a>)</li>
 <li><strong>force</strong> (<a href="../structastrea_1_1astro_1_1Perturbation/"><strong>astrea::astro::Perturbation</strong></a>)</li>
 <li><strong>f107Adj</strong> (<a href="../structastrea_1_1astro_1_1SpaceWeatherParameters/"><strong>astrea::astro::SpaceWeatherParameters</strong></a>)</li>
 <li><strong>f107Obs</strong> (<a href="../structastrea_1_1astro_1_1SpaceWeatherParameters/"><strong>astrea::astro::SpaceWeatherParameters</strong></a>)</li>
+<li><strong>fraction</strong> (<a href="../structastrea_1_1astro_1_1eop_1_1EopInterpolant/"><strong>astrea::astro::eop::EopInterpolant</strong></a>)</li>
 <li><strong>f107</strong> (<a href="../classastrea_1_1astro_1_1planets_1_1Output/"><strong>astrea::astro::planets::Output</strong></a>)</li>
 <li><strong>f107a</strong> (<a href="../classastrea_1_1astro_1_1planets_1_1Output/"><strong>astrea::astro::planets::Output</strong></a>)</li>
 <li><strong>fullAp</strong> (<a href="../structastrea_1_1astro_1_1planets_1_1Switch/"><strong>astrea::astro::planets::Switch</strong></a>)</li>
@@ -6680,12 +6681,14 @@ You're not viewing the latest version.
 <h2 id="i">i<a class="headerlink" href="#i" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>in_frame</strong> (<a href="../classastrea_1_1astro_1_1AngularAccelerations/"><strong>astrea::astro::AngularAccelerations</strong></a>, <a href="../classastrea_1_1astro_1_1AngularVelocities/"><strong>astrea::astro::AngularVelocities</strong></a>, <a href="../structastrea_1_1astro_1_1DcmInterface/"><strong>astrea::astro::DcmInterface</strong></a>, <a href="../classastrea_1_1astro_1_1EulerAngles/"><strong>astrea::astro::EulerAngles</strong></a>, <a href="../classastrea_1_1astro_1_1Quaternion/"><strong>astrea::astro::Quaternion</strong></a>, <a href="../classastrea_1_1astro_1_1QuaternionPartial/"><strong>astrea::astro::QuaternionPartial</strong></a>)</li>
-<li><strong>is_steady</strong> (<a href="../structastrea_1_1astro_1_1BarycentricCoordinateTimeClock/"><strong>astrea::astro::BarycentricCoordinateTimeClock</strong></a>, <a href="../structastrea_1_1astro_1_1BarycentricDynamicalTimeClock/"><strong>astrea::astro::BarycentricDynamicalTimeClock</strong></a>, <a href="../structastrea_1_1astro_1_1GeocentricCoordinateTimeClock/"><strong>astrea::astro::GeocentricCoordinateTimeClock</strong></a>, <a href="../structastrea_1_1astro_1_1JulianDateClock/"><strong>astrea::astro::JulianDateClock</strong></a>, <a href="../structastrea_1_1astro_1_1TerrestrialTimeClock/"><strong>astrea::astro::TerrestrialTimeClock</strong></a>)</li>
+<li><strong>is_steady</strong> (<a href="../structastrea_1_1astro_1_1BarycentricCoordinateTimeClock/"><strong>astrea::astro::BarycentricCoordinateTimeClock</strong></a>, <a href="../structastrea_1_1astro_1_1BarycentricDynamicalTimeClock/"><strong>astrea::astro::BarycentricDynamicalTimeClock</strong></a>, <a href="../structastrea_1_1astro_1_1GeocentricCoordinateTimeClock/"><strong>astrea::astro::GeocentricCoordinateTimeClock</strong></a>, <a href="../structastrea_1_1astro_1_1JulianDateClock/"><strong>astrea::astro::JulianDateClock</strong></a>, <a href="../structastrea_1_1astro_1_1TerrestrialTimeClock/"><strong>astrea::astro::TerrestrialTimeClock</strong></a>, <a href="../structastrea_1_1astro_1_1UT1Clock/"><strong>astrea::astro::UT1Clock</strong></a>)</li>
 <li><strong>inclination</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>inclinationRate</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>iterSat</strong> (<a href="../classastrea_1_1astro_1_1Constellation_1_1sat__iterator/"><strong>astrea::astro::Constellation::sat_iterator</strong></a>, <a href="../classastrea_1_1astro_1_1Shell_1_1sat__iterator/"><strong>astrea::astro::Shell::sat_iterator</strong></a>)</li>
 <li><strong>iterShell</strong> (<a href="../classastrea_1_1astro_1_1Constellation_1_1sat__iterator/"><strong>astrea::astro::Constellation::sat_iterator</strong></a>)</li>
-<li><strong>id</strong> (<a href="../classastrea_1_1astro_1_1Constellation/"><strong>astrea::astro::Constellation</strong></a>, <a href="../classastrea_1_1astro_1_1Plane/"><strong>astrea::astro::Plane</strong></a>, <a href="../classastrea_1_1astro_1_1Shell/"><strong>astrea::astro::Shell</strong></a>)</li>
+<li><strong>id</strong> (<a href="../classastrea_1_1astro_1_1Constellation/"><strong>astrea::astro::Constellation</strong></a>, <a href="../classastrea_1_1astro_1_1Plane/"><strong>astrea::astro::Plane</strong></a>, <a href="../classastrea_1_1astro_1_1Shell/"><strong>astrea::astro::Shell</strong></a>, <a href="../structastrea_1_1astro_1_1StateSpec/"><strong>astrea::astro::StateSpec</strong></a>, <a href="../structastrea_1_1astro_1_1EventDetector_1_1EventTracker/"><strong>astrea::astro::EventDetector::EventTracker</strong></a>)</li>
+<li><strong>is_element_matrix</strong> (<a href="../structastrea_1_1astro_1_1ElementMatrixElementTypes/"><strong>astrea::astro::ElementMatrixElementTypes</strong></a>, <a href="../structastrea_1_1astro_1_1ElementMatrixElementTypes_3_01ElementMatrix_3_01n__row_00_01n__col_00_01elements_8_8_8_01_4_01_4/"><strong>astrea::astro::ElementMatrixElementTypes&lt; ElementMatrix&lt; n_row, n_col, elements... &gt; &gt;</strong></a>)</li>
+<li><strong>isTerminal</strong> (<a href="../structastrea_1_1astro_1_1EventDetectionResult/"><strong>astrea::astro::EventDetectionResult</strong></a>)</li>
 <li><strong>INCLINATION</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>initialTimeStep</strong> (<a href="../structastrea_1_1astro_1_1IntegratorSettings/"><strong>astrea::astro::IntegratorSettings</strong></a>)</li>
 <li><strong>itMax</strong> (<a href="../structastrea_1_1astro_1_1IntegratorSettings/"><strong>astrea::astro::IntegratorSettings</strong></a>)</li>
@@ -6696,9 +6699,9 @@ You're not viewing the latest version.
 </ul>
 <h2 id="j">j<a class="headerlink" href="#j" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>jdRef</strong> (<a href="../structastrea_1_1astro_1_1BarycentricCoordinateTimeClock/"><strong>astrea::astro::BarycentricCoordinateTimeClock</strong></a>, <a href="../structastrea_1_1astro_1_1BarycentricDynamicalTimeClock/"><strong>astrea::astro::BarycentricDynamicalTimeClock</strong></a>, <a href="../structastrea_1_1astro_1_1GeocentricCoordinateTimeClock/"><strong>astrea::astro::GeocentricCoordinateTimeClock</strong></a>)</li>
 <li><strong>j2</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>j3</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
+<li><strong>j2000</strong> (<a href="../structastrea_1_1astro_1_1TerrestrialTimeClock/"><strong>astrea::astro::TerrestrialTimeClock</strong></a>)</li>
 </ul>
 <h2 id="k">k<a class="headerlink" href="#k" title="Permanent link">&para;</a></h2>
 <ul>
@@ -6714,6 +6717,7 @@ You're not viewing the latest version.
 <li><strong>last81DayAverage</strong> (<a href="../structastrea_1_1astro_1_1SolarFluxData/"><strong>astrea::astro::SolarFluxData</strong></a>)</li>
 <li><strong>lat</strong> (<a href="../structastrea_1_1astro_1_1TopocentricFrame/"><strong>astrea::astro::TopocentricFrame</strong></a>, <a href="../classastrea_1_1astro_1_1planets_1_1Output/"><strong>astrea::astro::planets::Output</strong></a>)</li>
 <li><strong>lon</strong> (<a href="../structastrea_1_1astro_1_1TopocentricFrame/"><strong>astrea::astro::TopocentricFrame</strong></a>, <a href="../classastrea_1_1astro_1_1planets_1_1Output/"><strong>astrea::astro::planets::Output</strong></a>)</li>
+<li><strong>lower</strong> (<a href="../structastrea_1_1astro_1_1eop_1_1EopInterpolant/"><strong>astrea::astro::eop::EopInterpolant</strong></a>)</li>
 <li><strong>legendrePolynomials</strong> (<a href="../classastrea_1_1astro_1_1planets_1_1Output/"><strong>astrea::astro::planets::Output</strong></a>)</li>
 </ul>
 <h2 id="m">m<a class="headerlink" href="#m" title="Permanent link">&para;</a></h2>
@@ -6721,7 +6725,7 @@ You're not viewing the latest version.
 <li><strong>mass</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>meanLongitude</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>meanLongitudeRate</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
-<li><strong>mu</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>, <a href="../classastrea_1_1astro_1_1KeplerianVop/"><strong>astrea::astro::KeplerianVop</strong></a>)</li>
+<li><strong>mu</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>misalignment</strong> (<a href="../structastrea_1_1astro_1_1FixedOffsetAxis/"><strong>astrea::astro::FixedOffsetAxis</strong></a>)</li>
 <li><strong>MEAN_ANOMALY</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>MEAN_ELEMENT_THEORY</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
@@ -6741,6 +6745,8 @@ You're not viewing the latest version.
 <h2 id="n">n<a class="headerlink" href="#n" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>name</strong> (<a href="../structastrea_1_1astro_1_1Axis_3_01__name___01_4/"><strong>astrea::astro::Axis&lt; _name_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1Axis_3_01__name___00_01__parent___01_4/"><strong>astrea::astro::Axis&lt; _name_, _parent_ &gt;</strong></a>, <a href="../classastrea_1_1astro_1_1Constellation/"><strong>astrea::astro::Constellation</strong></a>, <a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4/"><strong>astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___00_01__parent___01_4/"><strong>astrea::astro::Frame&lt; _name_, _origin_, _axis_, _parent_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1Origin_3_01__name___01_4/"><strong>astrea::astro::Origin&lt; _name_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4/"><strong>astrea::astro::Origin&lt; _name_, _parent_ &gt;</strong></a>, <a href="../classastrea_1_1astro_1_1Shell/"><strong>astrea::astro::Shell</strong></a>)</li>
+<li><strong>n_col</strong> (<a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>astrea::astro::ElementMatrix</strong></a>)</li>
+<li><strong>n_row</strong> (<a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>astrea::astro::ElementMatrix</strong></a>)</li>
 <li><strong>NORAD_CAT_ID</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>nominal</strong> (<a href="../structastrea_1_1astro_1_1SolarFluxData/"><strong>astrea::astro::SolarFluxData</strong></a>)</li>
 <li><strong>nd</strong> (<a href="../structastrea_1_1astro_1_1SpaceWeatherParameters/"><strong>astrea::astro::SpaceWeatherParameters</strong></a>)</li>
@@ -6761,7 +6767,6 @@ You're not viewing the latest version.
 <h2 id="p">p<a class="headerlink" href="#p" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>parent</strong> (<a href="../structastrea_1_1astro_1_1Axis_3_01__name___00_01__parent___01_4/"><strong>astrea::astro::Axis&lt; _name_, _parent_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1DynamicFrame/"><strong>astrea::astro::DynamicFrame</strong></a>, <a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___00_01__parent___01_4/"><strong>astrea::astro::Frame&lt; _name_, _origin_, _axis_, _parent_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4/"><strong>astrea::astro::Origin&lt; _name_, _parent_ &gt;</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1LocalHorizontalLocalVertical/"><strong>astrea::astro::frames::LocalHorizontalLocalVertical</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1Perifocal/"><strong>astrea::astro::frames::Perifocal</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1RadialInTrackCrossTrack/"><strong>astrea::astro::frames::RadialInTrackCrossTrack</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1VelocityNormalBinormal/"><strong>astrea::astro::frames::VelocityNormalBinormal</strong></a>)</li>
-<li><strong>P0</strong> (<a href="../structastrea_1_1astro_1_1BarycentricCoordinateTimeClock/"><strong>astrea::astro::BarycentricCoordinateTimeClock</strong></a>)</li>
 <li><strong>polarRadius</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>phi</strong> (<a href="../structastrea_1_1astro_1_1FixedOffsetAxis_1_1Misalignment/"><strong>astrea::astro::FixedOffsetAxis::Misalignment</strong></a>)</li>
 <li><strong>psi</strong> (<a href="../structastrea_1_1astro_1_1FixedOffsetAxis_1_1Misalignment/"><strong>astrea::astro::FixedOffsetAxis::Misalignment</strong></a>)</li>
@@ -6772,6 +6777,7 @@ You're not viewing the latest version.
 <li><strong>planes</strong> (<a href="../classastrea_1_1astro_1_1Shell/"><strong>astrea::astro::Shell</strong></a>)</li>
 <li><strong>primary</strong> (<a href="../structastrea_1_1astro_1_1SynodicAxis/"><strong>astrea::astro::SynodicAxis</strong></a>)</li>
 <li><strong>Payload&lt; Thruster, ThrusterParameters &gt;</strong> (<a href="../classastrea_1_1astro_1_1Thruster/"><strong>astrea::astro::Thruster</strong></a>)</li>
+<li><strong>previousState</strong> (<a href="../structastrea_1_1astro_1_1EventDetector_1_1EventTracker/"><strong>astrea::astro::EventDetector::EventTracker</strong></a>)</li>
 <li><strong>previousTime</strong> (<a href="../structastrea_1_1astro_1_1EventDetector_1_1EventTracker/"><strong>astrea::astro::EventDetector::EventTracker</strong></a>)</li>
 <li><strong>previousValue</strong> (<a href="../structastrea_1_1astro_1_1EventDetector_1_1EventTracker/"><strong>astrea::astro::EventDetector::EventTracker</strong></a>)</li>
 <li><strong>point_origin</strong> (<a href="../structmp__units_1_1quantity__point__like__traits_3_01astrea_1_1astro_1_1Date_01_4/"><strong>mp_units::quantity_point_like_traits&lt; astrea::astro::Date &gt;</strong></a>)</li>
@@ -6799,6 +6805,8 @@ You're not viewing the latest version.
 <li><strong>siderealPeriod</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>sphereOfInfluence</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>shells</strong> (<a href="../classastrea_1_1astro_1_1Constellation/"><strong>astrea::astro::Constellation</strong></a>)</li>
+<li><strong>shape</strong> (<a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>astrea::astro::ElementMatrix</strong></a>)</li>
+<li><strong>size</strong> (<a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>astrea::astro::ElementMatrix</strong></a>)</li>
 <li><strong>sequence</strong> (<a href="../structastrea_1_1astro_1_1FixedOffsetAxis/"><strong>astrea::astro::FixedOffsetAxis</strong></a>)</li>
 <li><strong>SEMIMAJOR_AXIS</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>SITE</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
@@ -6818,6 +6826,7 @@ You're not viewing the latest version.
 </ul>
 <h2 id="t">t<a class="headerlink" href="#t" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>tdb0</strong> (<a href="../structastrea_1_1astro_1_1BarycentricCoordinateTimeClock/"><strong>astrea::astro::BarycentricCoordinateTimeClock</strong></a>)</li>
 <li><strong>type</strong> (<a href="../structastrea_1_1astro_1_1CelestialBodyParameters/"><strong>astrea::astro::CelestialBodyParameters</strong></a>)</li>
 <li><strong>theta</strong> (<a href="../structastrea_1_1astro_1_1FixedOffsetAxis_1_1Misalignment/"><strong>astrea::astro::FixedOffsetAxis::Misalignment</strong></a>)</li>
 <li><strong>TIME_SYSTEM</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
@@ -6826,7 +6835,9 @@ You're not viewing the latest version.
 <li><strong>TLE_LINE2</strong> (<a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>astrea::astro::GeneralPerturbations</strong></a>)</li>
 <li><strong>TOL</strong> (<a href="../classastrea_1_1astro_1_1LambertSolver/"><strong>astrea::astro::LambertSolver</strong></a>)</li>
 <li><strong>tof</strong> (<a href="../structastrea_1_1astro_1_1LambertSolver_1_1Solution/"><strong>astrea::astro::LambertSolver::Solution</strong></a>)</li>
+<li><strong>theory</strong> (<a href="../classastrea_1_1astro_1_1MeanElementsInterface/"><strong>astrea::astro::MeanElementsInterface</strong></a>)</li>
 <li><strong>torque</strong> (<a href="../structastrea_1_1astro_1_1Perturbation/"><strong>astrea::astro::Perturbation</strong></a>)</li>
+<li><strong>t0</strong> (<a href="../structastrea_1_1astro_1_1TerrestrialTimeClock/"><strong>astrea::astro::TerrestrialTimeClock</strong></a>)</li>
 <li><strong>tt_tai_offset</strong> (<a href="../structastrea_1_1astro_1_1TerrestrialTimeClock/"><strong>astrea::astro::TerrestrialTimeClock</strong></a>)</li>
 <li><strong>TwoLineElementsPartial</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
 <li><strong>tag</strong> (<a href="../structastrea_1_1astro_1_1frames_1_1EastNorthUp/"><strong>astrea::astro::frames::EastNorthUp</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1LocalHorizontalLocalVertical/"><strong>astrea::astro::frames::LocalHorizontalLocalVertical</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1Perifocal/"><strong>astrea::astro::frames::Perifocal</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1RadialInTrackCrossTrack/"><strong>astrea::astro::frames::RadialInTrackCrossTrack</strong></a>, <a href="../structastrea_1_1astro_1_1frames_1_1VelocityNormalBinormal/"><strong>astrea::astro::frames::VelocityNormalBinormal</strong></a>)</li>
@@ -6841,7 +6852,9 @@ You're not viewing the latest version.
 </ul>
 <h2 id="u">u<a class="headerlink" href="#u" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>udsPartialFunc</strong> (<a href="../classastrea_1_1astro_1_1EquationsOfMotion/"><strong>astrea::astro::EquationsOfMotion</strong></a>)</li>
 <li><strong>useFixedStep</strong> (<a href="../structastrea_1_1astro_1_1IntegratorSettings/"><strong>astrea::astro::IntegratorSettings</strong></a>)</li>
+<li><strong>upper</strong> (<a href="../structastrea_1_1astro_1_1eop_1_1EopInterpolant/"><strong>astrea::astro::eop::EopInterpolant</strong></a>)</li>
 </ul>
 <h2 id="v">v<a class="headerlink" href="#v" title="Permanent link">&para;</a></h2>
 <ul>
@@ -6868,44 +6881,25 @@ You're not viewing the latest version.
 <h2 id="_">_<a class="headerlink" href="#_" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>_angularAccels</strong> (<a href="../classastrea_1_1astro_1_1AngularAccelerations/"><strong>astrea::astro::AngularAccelerations</strong></a>)</li>
+<li><strong>_elements</strong> (<a href="../classastrea_1_1astro_1_1AngularElementsInterface/"><strong>astrea::astro::AngularElementsInterface</strong></a>, <a href="../classastrea_1_1astro_1_1MeanElementsInterface/"><strong>astrea::astro::MeanElementsInterface</strong></a>, <a href="../classastrea_1_1astro_1_1OrbitalElementPartials/"><strong>astrea::astro::OrbitalElementPartials</strong></a>, <a href="../classastrea_1_1astro_1_1OrbitalElements/"><strong>astrea::astro::OrbitalElements</strong></a>, <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/"><strong>astrea::astro::OrbitalElementsInterface</strong></a>, <a href="../classastrea_1_1astro_1_1State/"><strong>astrea::astro::State</strong></a>, <a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
+<li><strong>_fixed_frame_</strong> (<a href="../classastrea_1_1astro_1_1AngularElementsInterface/"><strong>astrea::astro::AngularElementsInterface</strong></a>)</li>
+<li><strong>_icrf_frame_</strong> (<a href="../classastrea_1_1astro_1_1AngularElementsInterface/"><strong>astrea::astro::AngularElementsInterface</strong></a>)</li>
 <li><strong>_angularVelocities</strong> (<a href="../classastrea_1_1astro_1_1AngularVelocities/"><strong>astrea::astro::AngularVelocities</strong></a>)</li>
 <li><strong>_angularVelocity</strong> (<a href="../classastrea_1_1astro_1_1Attitude/"><strong>astrea::astro::Attitude</strong></a>)</li>
 <li><strong>_orientation</strong> (<a href="../classastrea_1_1astro_1_1Attitude/"><strong>astrea::astro::Attitude</strong></a>)</li>
 <li><strong>_angularAcceleration</strong> (<a href="../classastrea_1_1astro_1_1AttitudePartials/"><strong>astrea::astro::AttitudePartials</strong></a>)</li>
 <li><strong>_orientationRate</strong> (<a href="../classastrea_1_1astro_1_1AttitudePartials/"><strong>astrea::astro::AttitudePartials</strong></a>)</li>
-<li><strong>_r</strong> (<a href="../classastrea_1_1astro_1_1Cartesian/"><strong>astrea::astro::Cartesian</strong></a>)</li>
-<li><strong>_v</strong> (<a href="../classastrea_1_1astro_1_1Cartesian/"><strong>astrea::astro::Cartesian</strong></a>, <a href="../classastrea_1_1astro_1_1CartesianPartial/"><strong>astrea::astro::CartesianPartial</strong></a>)</li>
-<li><strong>_a</strong> (<a href="../classastrea_1_1astro_1_1CartesianPartial/"><strong>astrea::astro::CartesianPartial</strong></a>, <a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_vector</strong> (<a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>astrea::astro::CartesianVector</strong></a>)</li>
-<li><strong>_azimuth</strong> (<a href="../classastrea_1_1astro_1_1Cylindrical/"><strong>astrea::astro::Cylindrical</strong></a>, <a href="../classastrea_1_1astro_1_1Spherical/"><strong>astrea::astro::Spherical</strong></a>)</li>
-<li><strong>_elevation</strong> (<a href="../classastrea_1_1astro_1_1Cylindrical/"><strong>astrea::astro::Cylindrical</strong></a>)</li>
-<li><strong>_fixed_frame_</strong> (<a href="../classastrea_1_1astro_1_1Cylindrical/"><strong>astrea::astro::Cylindrical</strong></a>, <a href="../classastrea_1_1astro_1_1Geocentric/"><strong>astrea::astro::Geocentric</strong></a>, <a href="../classastrea_1_1astro_1_1Geodetic/"><strong>astrea::astro::Geodetic</strong></a>, <a href="../classastrea_1_1astro_1_1Spherical/"><strong>astrea::astro::Spherical</strong></a>)</li>
-<li><strong>_icrf_frame_</strong> (<a href="../classastrea_1_1astro_1_1Cylindrical/"><strong>astrea::astro::Cylindrical</strong></a>, <a href="../classastrea_1_1astro_1_1Geocentric/"><strong>astrea::astro::Geocentric</strong></a>, <a href="../classastrea_1_1astro_1_1Geodetic/"><strong>astrea::astro::Geodetic</strong></a>, <a href="../classastrea_1_1astro_1_1Spherical/"><strong>astrea::astro::Spherical</strong></a>)</li>
-<li><strong>_range</strong> (<a href="../classastrea_1_1astro_1_1Cylindrical/"><strong>astrea::astro::Cylindrical</strong></a>, <a href="../classastrea_1_1astro_1_1Spherical/"><strong>astrea::astro::Spherical</strong></a>)</li>
 <li><strong>_julianDate</strong> (<a href="../classastrea_1_1astro_1_1Date/"><strong>astrea::astro::Date</strong></a>)</li>
 <li><strong>_data</strong> (<a href="../structastrea_1_1astro_1_1DcmInterface/"><strong>astrea::astro::DcmInterface</strong></a>, <a href="../classastrea_1_1astro_1_1SpaceWeatherData/"><strong>astrea::astro::SpaceWeatherData</strong></a>, <a href="../classastrea_1_1astro_1_1SpaceWeatherProvider/"><strong>astrea::astro::SpaceWeatherProvider</strong></a>)</li>
 <li><strong>_triggerAltitude</strong> (<a href="../classastrea_1_1astro_1_1Deorbit/"><strong>astrea::astro::Deorbit</strong></a>, <a href="../classastrea_1_1astro_1_1ImpulsiveBurn/"><strong>astrea::astro::ImpulsiveBurn</strong></a>)</li>
 <li><strong>_position</strong> (<a href="../structastrea_1_1astro_1_1DynamicFrame/"><strong>astrea::astro::DynamicFrame</strong></a>)</li>
 <li><strong>_velocity</strong> (<a href="../structastrea_1_1astro_1_1DynamicFrame/"><strong>astrea::astro::DynamicFrame</strong></a>)</li>
-<li><strong>_f</strong> (<a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>astrea::astro::Equinoctial</strong></a>)</li>
-<li><strong>_g</strong> (<a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>astrea::astro::Equinoctial</strong></a>)</li>
-<li><strong>_h</strong> (<a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>astrea::astro::Equinoctial</strong></a>)</li>
-<li><strong>_k</strong> (<a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>astrea::astro::Equinoctial</strong></a>)</li>
-<li><strong>_semilatus</strong> (<a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>astrea::astro::Equinoctial</strong></a>)</li>
-<li><strong>_trueLongitude</strong> (<a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>astrea::astro::Equinoctial</strong></a>)</li>
-<li><strong>_fPartial</strong> (<a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>astrea::astro::EquinoctialPartial</strong></a>)</li>
-<li><strong>_gPartial</strong> (<a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>astrea::astro::EquinoctialPartial</strong></a>)</li>
-<li><strong>_hPartial</strong> (<a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>astrea::astro::EquinoctialPartial</strong></a>)</li>
-<li><strong>_kPartial</strong> (<a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>astrea::astro::EquinoctialPartial</strong></a>)</li>
-<li><strong>_semilatusPartial</strong> (<a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>astrea::astro::EquinoctialPartial</strong></a>)</li>
-<li><strong>_trueLongitudePartial</strong> (<a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>astrea::astro::EquinoctialPartial</strong></a>)</li>
+<li><strong>_is_quantity_array</strong> (<a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>astrea::astro::ElementMatrix</strong></a>)</li>
 <li><strong>_angles</strong> (<a href="../classastrea_1_1astro_1_1EulerAngles/"><strong>astrea::astro::EulerAngles</strong></a>)</li>
-<li><strong>_ptr</strong> (<a href="../classastrea_1_1astro_1_1Event/"><strong>astrea::astro::Event</strong></a>, <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>astrea::astro::Vehicle</strong></a>)</li>
+<li><strong>_ptr</strong> (<a href="../classastrea_1_1astro_1_1Event/"><strong>astrea::astro::Event</strong></a>, <a href="../classastrea_1_1astro_1_1UserDefinedState/"><strong>astrea::astro::UserDefinedState</strong></a>, <a href="../classastrea_1_1astro_1_1UserDefinedStatePartial/"><strong>astrea::astro::UserDefinedStatePartial</strong></a>, <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>astrea::astro::Vehicle</strong></a>)</li>
 <li><strong>_eventTrackers</strong> (<a href="../classastrea_1_1astro_1_1EventDetector/"><strong>astrea::astro::EventDetector</strong></a>)</li>
 <li><strong>_spaceWeatherProvider</strong> (<a href="../classastrea_1_1astro_1_1ForceModel/"><strong>astrea::astro::ForceModel</strong></a>)</li>
-<li><strong>_altitude</strong> (<a href="../classastrea_1_1astro_1_1Geocentric/"><strong>astrea::astro::Geocentric</strong></a>, <a href="../classastrea_1_1astro_1_1Geodetic/"><strong>astrea::astro::Geodetic</strong></a>)</li>
-<li><strong>_latitude</strong> (<a href="../classastrea_1_1astro_1_1Geocentric/"><strong>astrea::astro::Geocentric</strong></a>, <a href="../classastrea_1_1astro_1_1Geodetic/"><strong>astrea::astro::Geodetic</strong></a>)</li>
-<li><strong>_longitude</strong> (<a href="../classastrea_1_1astro_1_1Geocentric/"><strong>astrea::astro::Geocentric</strong></a>, <a href="../classastrea_1_1astro_1_1Geodetic/"><strong>astrea::astro::Geodetic</strong></a>)</li>
 <li><strong>_burnDirection</strong> (<a href="../classastrea_1_1astro_1_1ImpulsiveBurn/"><strong>astrea::astro::ImpulsiveBurn</strong></a>)</li>
 <li><strong>_nMaxTriggers</strong> (<a href="../classastrea_1_1astro_1_1ImpulsiveBurn/"><strong>astrea::astro::ImpulsiveBurn</strong></a>)</li>
 <li><strong>_trigger</strong> (<a href="../classastrea_1_1astro_1_1ImpulsiveBurn/"><strong>astrea::astro::ImpulsiveBurn</strong></a>)</li>
@@ -6922,6 +6916,7 @@ You're not viewing the latest version.
 <li><strong>_MIN_REL_STEP_SIZE</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_REL_TOL</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_YFinalPrevious</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
+<li><strong>_a</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_b</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_bhat</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_c</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
@@ -6935,7 +6930,6 @@ You're not viewing the latest version.
 <li><strong>_kMatrix</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_maxErrorPrevious</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_nStages</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
-<li><strong>_printOn</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_schedule</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>, <a href="../classastrea_1_1astro_1_1Schedule/"><strong>astrea::astro::Schedule</strong></a>)</li>
 <li><strong>_stepMethod</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_stepWatchers</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
@@ -6944,24 +6938,11 @@ You're not viewing the latest version.
 <li><strong>_timeStepPrevious</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_useFixedStep</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
 <li><strong>_variableStepIteration</strong> (<a href="../classastrea_1_1astro_1_1Integrator/"><strong>astrea::astro::Integrator</strong></a>)</li>
-<li><strong>_argPerigee</strong> (<a href="../classastrea_1_1astro_1_1Keplerian/"><strong>astrea::astro::Keplerian</strong></a>)</li>
-<li><strong>_eccentricity</strong> (<a href="../classastrea_1_1astro_1_1Keplerian/"><strong>astrea::astro::Keplerian</strong></a>)</li>
-<li><strong>_inclination</strong> (<a href="../classastrea_1_1astro_1_1Keplerian/"><strong>astrea::astro::Keplerian</strong></a>, <a href="../classastrea_1_1astro_1_1Spherical/"><strong>astrea::astro::Spherical</strong></a>)</li>
-<li><strong>_rightAscension</strong> (<a href="../classastrea_1_1astro_1_1Keplerian/"><strong>astrea::astro::Keplerian</strong></a>)</li>
-<li><strong>_semimajor</strong> (<a href="../classastrea_1_1astro_1_1Keplerian/"><strong>astrea::astro::Keplerian</strong></a>)</li>
-<li><strong>_trueAnomaly</strong> (<a href="../classastrea_1_1astro_1_1Keplerian/"><strong>astrea::astro::Keplerian</strong></a>)</li>
-<li><strong>_argPerigeePartial</strong> (<a href="../classastrea_1_1astro_1_1KeplerianPartial/"><strong>astrea::astro::KeplerianPartial</strong></a>)</li>
-<li><strong>_eccentricityPartial</strong> (<a href="../classastrea_1_1astro_1_1KeplerianPartial/"><strong>astrea::astro::KeplerianPartial</strong></a>)</li>
-<li><strong>_inclinationPartial</strong> (<a href="../classastrea_1_1astro_1_1KeplerianPartial/"><strong>astrea::astro::KeplerianPartial</strong></a>)</li>
-<li><strong>_rightAscensionPartial</strong> (<a href="../classastrea_1_1astro_1_1KeplerianPartial/"><strong>astrea::astro::KeplerianPartial</strong></a>)</li>
-<li><strong>_semimajorPartial</strong> (<a href="../classastrea_1_1astro_1_1KeplerianPartial/"><strong>astrea::astro::KeplerianPartial</strong></a>)</li>
-<li><strong>_trueAnomalyPartial</strong> (<a href="../classastrea_1_1astro_1_1KeplerianPartial/"><strong>astrea::astro::KeplerianPartial</strong></a>)</li>
 <li><strong>_C</strong> (<a href="../classastrea_1_1astro_1_1LegendreCache/"><strong>astrea::astro::LegendreCache</strong></a>)</li>
 <li><strong>_S</strong> (<a href="../classastrea_1_1astro_1_1LegendreCache/"><strong>astrea::astro::LegendreCache</strong></a>)</li>
 <li><strong>_span</strong> (<a href="../classastrea_1_1astro_1_1LegendreCache/"><strong>astrea::astro::LegendreCache</strong></a>)</li>
 <li><strong>_mass</strong> (<a href="../classastrea_1_1astro_1_1NullVehicle/"><strong>astrea::astro::NullVehicle</strong></a>, <a href="../classastrea_1_1astro_1_1Spacecraft/"><strong>astrea::astro::Spacecraft</strong></a>)</li>
 <li><strong>_legendreCache</strong> (<a href="../classastrea_1_1astro_1_1OblatenessForce/"><strong>astrea::astro::OblatenessForce</strong></a>)</li>
-<li><strong>_elements</strong> (<a href="../classastrea_1_1astro_1_1OrbitalElementPartials/"><strong>astrea::astro::OrbitalElementPartials</strong></a>, <a href="../classastrea_1_1astro_1_1OrbitalElements/"><strong>astrea::astro::OrbitalElements</strong></a>, <a href="../classastrea_1_1astro_1_1State/"><strong>astrea::astro::State</strong></a>, <a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
 <li><strong>_id</strong> (<a href="../classastrea_1_1astro_1_1Payload/"><strong>astrea::astro::Payload</strong></a>, <a href="../classastrea_1_1astro_1_1Spacecraft/"><strong>astrea::astro::Spacecraft</strong></a>)</li>
 <li><strong>_parameters</strong> (<a href="../classastrea_1_1astro_1_1Payload/"><strong>astrea::astro::Payload</strong></a>)</li>
 <li><strong>_parent</strong> (<a href="../classastrea_1_1astro_1_1Payload/"><strong>astrea::astro::Payload</strong></a>)</li>
@@ -6988,11 +6969,13 @@ You're not viewing the latest version.
 <li><strong>_sunArea</strong> (<a href="../classastrea_1_1astro_1_1Spacecraft/"><strong>astrea::astro::Spacecraft</strong></a>)</li>
 <li><strong>_attitude</strong> (<a href="../classastrea_1_1astro_1_1State/"><strong>astrea::astro::State</strong></a>)</li>
 <li><strong>_epoch</strong> (<a href="../classastrea_1_1astro_1_1State/"><strong>astrea::astro::State</strong></a>, <a href="../classastrea_1_1astro_1_1StatePartial/"><strong>astrea::astro::StatePartial</strong></a>, <a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
+<li><strong>_userDefinedState</strong> (<a href="../classastrea_1_1astro_1_1State/"><strong>astrea::astro::State</strong></a>)</li>
 <li><strong>_eventTimes</strong> (<a href="../classastrea_1_1astro_1_1StateHistory/"><strong>astrea::astro::StateHistory</strong></a>)</li>
 <li><strong>_objectId</strong> (<a href="../classastrea_1_1astro_1_1StateHistory/"><strong>astrea::astro::StateHistory</strong></a>)</li>
 <li><strong>_states</strong> (<a href="../classastrea_1_1astro_1_1StateHistory/"><strong>astrea::astro::StateHistory</strong></a>)</li>
 <li><strong>_attitudePartial</strong> (<a href="../classastrea_1_1astro_1_1StatePartial/"><strong>astrea::astro::StatePartial</strong></a>)</li>
 <li><strong>_elementPartials</strong> (<a href="../classastrea_1_1astro_1_1StatePartial/"><strong>astrea::astro::StatePartial</strong></a>)</li>
+<li><strong>_userDefinedStatePartial</strong> (<a href="../classastrea_1_1astro_1_1StatePartial/"><strong>astrea::astro::StatePartial</strong></a>)</li>
 <li><strong>_stm</strong> (<a href="../classastrea_1_1astro_1_1StateTransitionMatrix/"><strong>astrea::astro::StateTransitionMatrix</strong></a>)</li>
 <li><strong>_func</strong> (<a href="../structastrea_1_1astro_1_1StepWatcher/"><strong>astrea::astro::StepWatcher</strong></a>)</li>
 <li><strong>_isOn</strong> (<a href="../classastrea_1_1astro_1_1ThrusterParameters/"><strong>astrea::astro::ThrusterParameters</strong></a>)</li>
@@ -7007,12 +6990,13 @@ You're not viewing the latest version.
 <li><strong>_launchNumber</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
 <li><strong>_launchPiece</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
 <li><strong>_launchYear</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
+<li><strong>_meanAnomaly</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
 <li><strong>_meanMotion</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
 <li><strong>_meanMotion1st</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
 <li><strong>_meanMotion2nd</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
 <li><strong>_rawTLE</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
 <li><strong>_revNumber</strong> (<a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>astrea::astro::TwoLineElements</strong></a>)</li>
-<li><strong>_value</strong> (<a href="../structastrea_1_1astro_1_1detail_1_1EventInner/"><strong>astrea::astro::detail::EventInner</strong></a>, <a href="../structastrea_1_1astro_1_1detail_1_1VehicleInner/"><strong>astrea::astro::detail::VehicleInner</strong></a>)</li>
+<li><strong>_value</strong> (<a href="../structastrea_1_1astro_1_1detail_1_1EventInner/"><strong>astrea::astro::detail::EventInner</strong></a>, <a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner/"><strong>astrea::astro::detail::UserDefinedStateInner</strong></a>, <a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInner/"><strong>astrea::astro::detail::UserDefinedStatePartialInner</strong></a>, <a href="../structastrea_1_1astro_1_1detail_1_1VehicleInner/"><strong>astrea::astro::detail::VehicleInner</strong></a>)</li>
 </ul>
 
 

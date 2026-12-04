@@ -115,8 +115,8 @@ struct DcmInterface {
     }
 
     template <typename Value_U, auto in_frame_u, auto out_frame_u>
-        requires(!(equivalent(in_frame, in_frame_u) && equivalent(out_frame, out_frame_u)) && equivalent(out_frame, in_frame_u))
-    inline constexpr DcmInterface<decltype(Value_T{} * Value_U{}), in_frame, out_frame_u>
+        requires(!(equivalent(in_frame, in_frame_u) && equivalent(out_frame, out_frame_u)) && equivalent(in_frame, out_frame_u))
+    inline constexpr DcmInterface<decltype(Value_T{} * Value_U{}), in_frame_u, out_frame>
         operator*(const DcmInterface<Value_U, in_frame_u, out_frame_u>& other) const
     {
         return _multiply(other.data());

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="file__reader_8hpp" kind="file" language="C++">
     <compoundname>file_reader.hpp</compoundname>
     <includes local="no">filesystem</includes>
@@ -70,13 +70,15 @@
         <link refid="clocks_8hpp"/>
         <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
         </childnode>
       </node>
       <node id="16">
@@ -88,21 +90,17 @@
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
       </node>
-      <node id="19">
+      <node id="18">
         <label>astro/time/clocks/BarycentricDynamicalTimeClock.hpp</label>
         <link refid="BarycentricDynamicalTimeClock_8hpp"/>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="21" relation="include">
         </childnode>
@@ -112,14 +110,12 @@
         <link refid="GeocentricCoordinateTimeClock_8hpp"/>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="21" relation="include">
         </childnode>
       </node>
-      <node id="20">
+      <node id="23">
         <label>astro/time/clocks/JulianDateClock.hpp</label>
         <link refid="JulianDateClock_8hpp"/>
         <childnode refid="9" relation="include">
@@ -132,11 +128,22 @@
         <link refid="TerrestrialTimeClock_8hpp"/>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>astro/time/clocks/UT1Clock.hpp</label>
+        <link refid="UT1Clock_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
         </childnode>
       </node>
       <node id="9">
         <label>chrono</label>
+      </node>
+      <node id="19">
+        <label>cmath</label>
       </node>
       <node id="14">
         <label>concepts</label>
@@ -153,13 +160,13 @@
       <node id="12">
         <label>mp-units/systems/si/chrono.h</label>
       </node>
-      <node id="17">
+      <node id="20">
         <label>numbers</label>
       </node>
       <node id="3">
         <label>optional</label>
       </node>
-      <node id="18">
+      <node id="17">
         <label>ratio</label>
       </node>
       <node id="11">
@@ -229,7 +236,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>read_space_weather_file(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::filesystem::path&amp;<sp/>filePath,<sp/>std::optional&lt;Date&gt;<sp/>startDate<sp/>=<sp/>std::nullopt,<sp/>std::optional&lt;Date&gt;<sp/>endDate<sp/>=<sp/>std::nullopt);</highlight></codeline>
 <codeline lineno="41"><highlight class="normal"></highlight></codeline>
 <codeline lineno="42"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="43"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/astro/astro/propagation/force_models/space_weather/file_reader.hpp"/>
   </compounddef>

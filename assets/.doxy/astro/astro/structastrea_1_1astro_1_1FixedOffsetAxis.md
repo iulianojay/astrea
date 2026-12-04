@@ -51,8 +51,8 @@ Inherits the following classes: [astrea::astro::Axis](structastrea_1_1astro_1_1A
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr [**Misalignment**](structastrea_1_1astro_1_1FixedOffsetAxis_1_1Misalignment.md) | [**misalignment**](#variable-misalignment)   = `{ \_phi\_, \_theta\_, \_psi\_ }`<br>_The fixed angular offset from the parent frame to this frame._  |
-|  constexpr auto | [**sequence**](#variable-sequence)   = `\_sequence\_`<br>_The rotation sequence for the angular offset._  |
+|  [**Misalignment**](structastrea_1_1astro_1_1FixedOffsetAxis_1_1Misalignment.md) | [**misalignment**](#variable-misalignment)   = `{ \_phi\_, \_theta\_, \_psi\_ }`<br>_The fixed angular offset from the parent frame to this frame._  |
+|  auto | [**sequence**](#variable-sequence)   = `\_sequence\_`<br>_The rotation sequence for the angular offset._  |
 
 
 
@@ -146,7 +146,7 @@ Inherits the following classes: [astrea::astro::Axis](structastrea_1_1astro_1_1A
 
 _The fixed angular offset from the parent frame to this frame._ 
 ```C++
-constexpr Misalignment astrea::astro::FixedOffsetAxis< _parent_, _phi_, _theta_, _psi_, _sequence_ >::misalignment;
+Misalignment astrea::astro::FixedOffsetAxis< _parent_, _phi_, _theta_, _psi_, _sequence_ >::misalignment;
 ```
 
 
@@ -160,7 +160,7 @@ constexpr Misalignment astrea::astro::FixedOffsetAxis< _parent_, _phi_, _theta_,
 
 _The rotation sequence for the angular offset._ 
 ```C++
-constexpr auto astrea::astro::FixedOffsetAxis< _parent_, _phi_, _theta_, _psi_, _sequence_ >::sequence;
+auto astrea::astro::FixedOffsetAxis< _parent_, _phi_, _theta_, _psi_, _sequence_ >::sequence;
 ```
 
 

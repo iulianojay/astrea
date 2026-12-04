@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1GroundStation" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::GroundStation</compoundname>
     <basecompoundref refid="classastrea_1_1trace_1_1GroundPoint" prot="public" virt="non-virtual">astrea::trace::GroundPoint&lt; _body_ &gt;</basecompoundref>
@@ -14,7 +14,7 @@
     </templateparamlist>
     <sectiondef kind="private-type">
       <memberdef kind="typedef" id="classastrea_1_1trace_1_1GroundStation_1a785e919803895e4d71648c080864a264" prot="private" static="no">
-        <type><ref refid="classastrea_1_1trace_1_1GroundPoint" kindref="compound">GroundPoint</ref>&lt; _body_ &gt;</type>
+        <type><ref refid="classastrea_1_1trace_1_1GroundPoint_1a88a6cd34026bf2c4dbf71b0d3b9bb47f" kindref="member">GroundPoint</ref>&lt; _body_ &gt;</type>
         <definition>using astrea::trace::GroundStation&lt; _body_ &gt;::Base =  GroundPoint&lt;_body_&gt;</definition>
         <argsstring></argsstring>
         <name>Base</name>
@@ -331,7 +331,7 @@
       <member refid="classastrea_1_1trace_1_1GroundPoint_1ae42d6c51eb5f9e4ff4b83c53ce1b5334" prot="public" virt="non-virtual"><scope>astrea::trace::GroundStation</scope><name>body</name></member>
       <member refid="classastrea_1_1trace_1_1AccessObject_1a2a38e7745542fa7d681c8dbfff7a2332" prot="public" virt="non-virtual"><scope>astrea::trace::GroundStation</scope><name>drop_access</name></member>
       <member refid="classastrea_1_1trace_1_1AccessObject_1a74001e50f522dfb7452c96433698e670" prot="public" virt="non-virtual"><scope>astrea::trace::GroundStation</scope><name>get_accesses</name></member>
-      <member refid="classastrea_1_1trace_1_1AccessObject_1a315695c2948714a7af494d92c4a9f598" prot="public" virt="non-virtual"><scope>astrea::trace::GroundStation</scope><name>get_accesses</name></member>
+      <member refid="classastrea_1_1trace_1_1AccessObject_1a315695c2948714a7af494d92c4a9f598" prot="public" virt="non-virtual" ambiguityscope="astrea::trace::GroundPoint::"><scope>astrea::trace::GroundStation</scope><name>get_accesses</name></member>
       <member refid="classastrea_1_1trace_1_1GroundPoint_1a626d1cc65cc0f558f5bbf537bd7053ef" prot="public" virt="non-virtual"><scope>astrea::trace::GroundStation</scope><name>get_altitude</name></member>
       <member refid="classastrea_1_1trace_1_1GroundStation_1a88155f684459f4921b30e5aae3eb7811" prot="public" virt="virtual"><scope>astrea::trace::GroundStation</scope><name>get_id</name></member>
       <member refid="classastrea_1_1trace_1_1GroundPoint_1a05f023be2059280b1dfcb54a61c9e335" prot="public" virt="non-virtual"><scope>astrea::trace::GroundStation</scope><name>get_latitude</name></member>

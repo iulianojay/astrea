@@ -1,12 +1,21 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="TraceConfig_8hpp" kind="file" language="C++">
     <compoundname>TraceConfig.hpp</compoundname>
+    <includes local="no">algorithm</includes>
+    <includes local="no">cctype</includes>
+    <includes local="no">cmath</includes>
+    <includes local="no">numbers</includes>
+    <includes local="no">optional</includes>
+    <includes local="no">stdexcept</includes>
     <includes local="no">string</includes>
+    <includes local="no">vector</includes>
     <includes local="no">mp-units/systems/si.h</includes>
     <includes local="no">nlohmann/json.hpp</includes>
     <includes local="no">astro/astro.hpp</includes>
     <includes local="no">units/units.hpp</includes>
+    <includes refid="GeoRegion_8hpp" local="no">trace/platforms/ground/GeoRegion.hpp</includes>
+    <includes refid="enums_8hpp" local="no">trace/types/enums.hpp</includes>
     <includes refid="typedefs_8hpp" local="no">trace/types/typedefs.hpp</includes>
     <includedby refid="analysis_8hpp" local="no">astrea/trace/trace/analysis/analysis.hpp</includedby>
     <includedby refid="trace_8hpp" local="no">astrea/trace/trace/trace.hpp</includedby>
@@ -26,16 +35,6 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-      </node>
-      <node id="12">
-        <label>trace/trace.fwd.hpp</label>
-        <link refid="trace_8fwd_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="7">
-        <label>trace/types/typedefs.hpp</label>
-        <link refid="typedefs_8hpp"/>
         <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
@@ -46,36 +45,122 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
       </node>
-      <node id="9">
-        <label>astro/astro.fwd.hpp</label>
+      <node id="14">
+        <label>trace/platforms/ground/GeoRegion.hpp</label>
+        <link refid="GeoRegion_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
       </node>
-      <node id="5">
-        <label>astro/astro.hpp</label>
+      <node id="21">
+        <label>trace/trace.fwd.hpp</label>
+        <link refid="trace_8fwd_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
       </node>
-      <node id="10">
-        <label>astro/frames.hpp</label>
+      <node id="23">
+        <label>trace/types/enums.hpp</label>
+        <link refid="enums_8hpp"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
       </node>
-      <node id="11">
-        <label>astro/systems.hpp</label>
-      </node>
-      <node id="13">
-        <label>astro/systems/system_concepts.hpp</label>
-      </node>
-      <node id="8">
-        <label>cstdint</label>
-      </node>
-      <node id="3">
-        <label>mp-units/systems/si.h</label>
-      </node>
-      <node id="4">
-        <label>nlohmann/json.hpp</label>
+      <node id="16">
+        <label>trace/types/typedefs.hpp</label>
+        <link refid="typedefs_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
       </node>
       <node id="2">
-        <label>string</label>
+        <label>algorithm</label>
+      </node>
+      <node id="24">
+        <label>array</label>
+      </node>
+      <node id="18">
+        <label>astro/astro.fwd.hpp</label>
+      </node>
+      <node id="12">
+        <label>astro/astro.hpp</label>
+      </node>
+      <node id="19">
+        <label>astro/frames.hpp</label>
+      </node>
+      <node id="20">
+        <label>astro/systems.hpp</label>
+      </node>
+      <node id="22">
+        <label>astro/systems/system_concepts.hpp</label>
+      </node>
+      <node id="3">
+        <label>cctype</label>
+      </node>
+      <node id="4">
+        <label>cmath</label>
+      </node>
+      <node id="17">
+        <label>cstdint</label>
+      </node>
+      <node id="25">
+        <label>gtl/phmap.hpp</label>
+      </node>
+      <node id="10">
+        <label>mp-units/systems/si.h</label>
+      </node>
+      <node id="11">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="5">
+        <label>numbers</label>
       </node>
       <node id="6">
+        <label>optional</label>
+      </node>
+      <node id="7">
+        <label>stdexcept</label>
+      </node>
+      <node id="8">
+        <label>string</label>
+      </node>
+      <node id="13">
         <label>units/units.hpp</label>
+      </node>
+      <node id="15">
+        <label>utility</label>
+      </node>
+      <node id="9">
+        <label>vector</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
@@ -124,166 +209,227 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="20"><highlight class="normal"></highlight></codeline>
-<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="22"><highlight class="normal"></highlight></codeline>
-<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;mp-units/systems/si.h&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nlohmann/json.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="25"><highlight class="normal"></highlight></codeline>
-<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;astro/astro.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;units/units.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="28"><highlight class="normal"></highlight></codeline>
-<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="typedefs_8hpp" kindref="compound">trace/types/typedefs.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="30"><highlight class="normal"></highlight></codeline>
-<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astrea<sp/>{</highlight></codeline>
-<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">trace<sp/>{</highlight></codeline>
-<codeline lineno="33"><highlight class="normal"></highlight></codeline>
-<codeline lineno="34" refid="structastrea_1_1trace_1_1AnalysisSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1AnalysisSettings" kindref="compound">AnalysisSettings</ref><sp/>{</highlight></codeline>
-<codeline lineno="35" refid="structastrea_1_1trace_1_1AnalysisSettings_1a5a4a0be73ac818e5ac83f4c6fa8cfdb8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1a5a4a0be73ac818e5ac83f4c6fa8cfdb8" kindref="member">simTime</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="36" refid="structastrea_1_1trace_1_1AnalysisSettings_1a6cd58da49e266064a1f853bcfe6fd9cb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1a6cd58da49e266064a1f853bcfe6fd9cb" kindref="member">resolution</ref>;<sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="37" refid="structastrea_1_1trace_1_1AnalysisSettings_1ac191fb12d55563bf85cf85774b1cc317" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>astro::Date<sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1ac191fb12d55563bf85cf85774b1cc317" kindref="member">epoch</ref>;<sp/></highlight></codeline>
-<codeline lineno="38"><highlight class="normal"></highlight></codeline>
-<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings" kindref="compound">AnalysisSettings</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="40"><highlight class="normal"></highlight></codeline>
-<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings" kindref="compound">AnalysisSettings</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::non_si::day;</highlight></codeline>
-<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::min;</highlight></codeline>
-<codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1a5a4a0be73ac818e5ac83f4c6fa8cfdb8" kindref="member">simTime</ref><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;sim_time_days&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>day;</highlight></codeline>
-<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1a6cd58da49e266064a1f853bcfe6fd9cb" kindref="member">resolution</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;resolution_min&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>min;</highlight></codeline>
-<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1ac191fb12d55563bf85cf85774b1cc317" kindref="member">epoch</ref><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>astro::Date(json.at(</highlight><highlight class="stringliteral">&quot;epoch&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;());</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="50"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="51"><highlight class="normal"></highlight></codeline>
-<codeline lineno="52" refid="structastrea_1_1trace_1_1ConstellationSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1ConstellationSettings" kindref="compound">ConstellationSettings</ref><sp/>{</highlight></codeline>
-<codeline lineno="53" refid="structastrea_1_1trace_1_1ConstellationSettings_1aba5901ca57c588ca42a4cfcaa2698950" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Distance<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1aba5901ca57c588ca42a4cfcaa2698950" kindref="member">altitude</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="54" refid="structastrea_1_1trace_1_1ConstellationSettings_1a7024c96dc09b2a67a5f2c8db55bfe1be" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a7024c96dc09b2a67a5f2c8db55bfe1be" kindref="member">inclination</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="55" refid="structastrea_1_1trace_1_1ConstellationSettings_1a529554d42bf903e5c8cd2b6ca4b03b3c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a529554d42bf903e5c8cd2b6ca4b03b3c" kindref="member">nSats</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="56" refid="structastrea_1_1trace_1_1ConstellationSettings_1aa69acdcb024c3a229b80a6c40f9dbf50" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1aa69acdcb024c3a229b80a6c40f9dbf50" kindref="member">nPlanes</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="57" refid="structastrea_1_1trace_1_1ConstellationSettings_1a2d627a721a0aa7d8e9b3556a0c89b606" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a2d627a721a0aa7d8e9b3556a0c89b606" kindref="member">phasing</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="58" refid="structastrea_1_1trace_1_1ConstellationSettings_1a41f4fd476a176b0effc2c069d6dc69d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a41f4fd476a176b0effc2c069d6dc69d8" kindref="member">anchorRaan</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="59" refid="structastrea_1_1trace_1_1ConstellationSettings_1a21f45e3257f732a6ceca2c2588e2c5f6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a21f45e3257f732a6ceca2c2588e2c5f6" kindref="member">anchorTrueAnomaly</ref>;<sp/></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;algorithm&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cctype&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cmath&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;numbers&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;optional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdexcept&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;mp-units/systems/si.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nlohmann/json.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;astro/astro.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;units/units.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="GeoRegion_8hpp" kindref="compound">trace/platforms/ground/GeoRegion.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="enums_8hpp" kindref="compound">trace/types/enums.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="typedefs_8hpp" kindref="compound">trace/types/typedefs.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astrea<sp/>{</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">trace<sp/>{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="structastrea_1_1trace_1_1AnalysisSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">AnalysisSettings<sp/>{</highlight></codeline>
+<codeline lineno="44" refid="structastrea_1_1trace_1_1AnalysisSettings_1a5a4a0be73ac818e5ac83f4c6fa8cfdb8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1a5a4a0be73ac818e5ac83f4c6fa8cfdb8" kindref="member">simTime</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="45" refid="structastrea_1_1trace_1_1AnalysisSettings_1a6cd58da49e266064a1f853bcfe6fd9cb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1a6cd58da49e266064a1f853bcfe6fd9cb" kindref="member">resolution</ref>;<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="46" refid="structastrea_1_1trace_1_1AnalysisSettings_1ac191fb12d55563bf85cf85774b1cc317" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>astro::Date<sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1ac191fb12d55563bf85cf85774b1cc317" kindref="member">epoch</ref>;<sp/></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>AnalysisSettings()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>AnalysisSettings(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::non_si::day;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::min;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1a5a4a0be73ac818e5ac83f4c6fa8cfdb8" kindref="member">simTime</ref><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;sim_time_days&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>day;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1a6cd58da49e266064a1f853bcfe6fd9cb" kindref="member">resolution</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;resolution_min&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>min;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings_1ac191fb12d55563bf85cf85774b1cc317" kindref="member">epoch</ref><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>astro::Date(json.at(</highlight><highlight class="stringliteral">&quot;epoch&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;());</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="60"><highlight class="normal"></highlight></codeline>
-<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings" kindref="compound">ConstellationSettings</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="62"><highlight class="normal"></highlight></codeline>
-<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings" kindref="compound">ConstellationSettings</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
-<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">mp_units;</highlight></codeline>
-<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::deg;</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::km;</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"></highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1aba5901ca57c588ca42a4cfcaa2698950" kindref="member">altitude</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;altitude_km&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>km;</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a7024c96dc09b2a67a5f2c8db55bfe1be" kindref="member">inclination</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;inclination_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a529554d42bf903e5c8cd2b6ca4b03b3c" kindref="member">nSats</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;n_sats&quot;</highlight><highlight class="normal">).get&lt;std::size_t&gt;();</highlight></codeline>
-<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1aa69acdcb024c3a229b80a6c40f9dbf50" kindref="member">nPlanes</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;n_planes&quot;</highlight><highlight class="normal">).get&lt;std::size_t&gt;();</highlight></codeline>
-<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a2d627a721a0aa7d8e9b3556a0c89b606" kindref="member">phasing</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;phasing&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>one;</highlight></codeline>
-<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a41f4fd476a176b0effc2c069d6dc69d8" kindref="member">anchorRaan</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;anchor_raan_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
-<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a21f45e3257f732a6ceca2c2588e2c5f6" kindref="member">anchorTrueAnomaly</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;anchor_true_anomaly_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="77"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="78"><highlight class="normal"></highlight></codeline>
-<codeline lineno="79" refid="structastrea_1_1trace_1_1SensorSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1SensorSettings" kindref="compound">SensorSettings</ref><sp/>{</highlight></codeline>
-<codeline lineno="80" refid="structastrea_1_1trace_1_1SensorSettings_1aa43bb34337df2ad1f3db51b6ec42a834" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1aa43bb34337df2ad1f3db51b6ec42a834" kindref="member">name</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="81" refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" kindref="member">type</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="82" refid="structastrea_1_1trace_1_1SensorSettings_1a332104afbd06a285832ab6aa17ef8076" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a332104afbd06a285832ab6aa17ef8076" kindref="member">halfConeAngle</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="83" refid="structastrea_1_1trace_1_1SensorSettings_1a19cf9e9ec2c05b3f342319c17653fe02" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>astro::Direction&lt;astro::frames::dynamic::ric&gt;<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a19cf9e9ec2c05b3f342319c17653fe02" kindref="member">boresight</ref>;<sp/></highlight></codeline>
-<codeline lineno="84"><highlight class="normal"></highlight></codeline>
-<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings" kindref="compound">SensorSettings</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="86"><highlight class="normal"></highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings" kindref="compound">SensorSettings</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
-<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">mp_units;</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::deg;</highlight></codeline>
-<codeline lineno="91"><highlight class="normal"></highlight></codeline>
-<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1aa43bb34337df2ad1f3db51b6ec42a834" kindref="member">name</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;name&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;();</highlight></codeline>
-<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" kindref="member">type</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;fov&quot;</highlight><highlight class="normal">).at(</highlight><highlight class="stringliteral">&quot;type&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;();</highlight></codeline>
-<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a332104afbd06a285832ab6aa17ef8076" kindref="member">halfConeAngle</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;fov&quot;</highlight><highlight class="normal">).at(</highlight><highlight class="stringliteral">&quot;half_cone_angle_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
-<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(json.contains(</highlight><highlight class="stringliteral">&quot;boresight&quot;</highlight><highlight class="normal">))<sp/>{</highlight></codeline>
-<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>boresightArray<sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;boresight&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(boresightArray.is_array()<sp/>&amp;&amp;<sp/>boresightArray.size()<sp/>==<sp/>3)<sp/>{</highlight></codeline>
-<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a19cf9e9ec2c05b3f342319c17653fe02" kindref="member">boresight</ref><sp/>=<sp/>astro::Direction&lt;astro::frames::dynamic::ric&gt;{<sp/>boresightArray[0].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>one,</highlight></codeline>
-<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>boresightArray[1].get&lt;double&gt;()<sp/>*<sp/>one,</highlight></codeline>
-<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>boresightArray[2].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>one<sp/>};</highlight></codeline>
-<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;Boresight<sp/>must<sp/>be<sp/>an<sp/>array<sp/>of<sp/>3<sp/>elements.&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="107"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="61" refid="structastrea_1_1trace_1_1ConstellationSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">ConstellationSettings<sp/>{</highlight></codeline>
+<codeline lineno="62" refid="structastrea_1_1trace_1_1ConstellationSettings_1aba5901ca57c588ca42a4cfcaa2698950" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Distance<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1aba5901ca57c588ca42a4cfcaa2698950" kindref="member">altitude</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="63" refid="structastrea_1_1trace_1_1ConstellationSettings_1a7024c96dc09b2a67a5f2c8db55bfe1be" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a7024c96dc09b2a67a5f2c8db55bfe1be" kindref="member">inclination</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="64" refid="structastrea_1_1trace_1_1ConstellationSettings_1a529554d42bf903e5c8cd2b6ca4b03b3c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a529554d42bf903e5c8cd2b6ca4b03b3c" kindref="member">nSats</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="65" refid="structastrea_1_1trace_1_1ConstellationSettings_1aa69acdcb024c3a229b80a6c40f9dbf50" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1aa69acdcb024c3a229b80a6c40f9dbf50" kindref="member">nPlanes</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="66" refid="structastrea_1_1trace_1_1ConstellationSettings_1a2d627a721a0aa7d8e9b3556a0c89b606" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a2d627a721a0aa7d8e9b3556a0c89b606" kindref="member">phasing</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="67" refid="structastrea_1_1trace_1_1ConstellationSettings_1a41f4fd476a176b0effc2c069d6dc69d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a41f4fd476a176b0effc2c069d6dc69d8" kindref="member">anchorRaan</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="68" refid="structastrea_1_1trace_1_1ConstellationSettings_1a21f45e3257f732a6ceca2c2588e2c5f6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a21f45e3257f732a6ceca2c2588e2c5f6" kindref="member">anchorTrueAnomaly</ref>;<sp/></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>ConstellationSettings()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/>ConstellationSettings(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">mp_units;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::deg;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::km;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1aba5901ca57c588ca42a4cfcaa2698950" kindref="member">altitude</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;altitude_km&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>km;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a7024c96dc09b2a67a5f2c8db55bfe1be" kindref="member">inclination</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;inclination_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a529554d42bf903e5c8cd2b6ca4b03b3c" kindref="member">nSats</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;n_sats&quot;</highlight><highlight class="normal">).get&lt;std::size_t&gt;();</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1aa69acdcb024c3a229b80a6c40f9dbf50" kindref="member">nPlanes</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;n_planes&quot;</highlight><highlight class="normal">).get&lt;std::size_t&gt;();</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a2d627a721a0aa7d8e9b3556a0c89b606" kindref="member">phasing</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;phasing&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>one;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a41f4fd476a176b0effc2c069d6dc69d8" kindref="member">anchorRaan</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;anchor_raan_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings_1a21f45e3257f732a6ceca2c2588e2c5f6" kindref="member">anchorTrueAnomaly</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;anchor_true_anomaly_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88" refid="structastrea_1_1trace_1_1SensorSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">SensorSettings<sp/>{</highlight></codeline>
+<codeline lineno="89" refid="structastrea_1_1trace_1_1SensorSettings_1aa43bb34337df2ad1f3db51b6ec42a834" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1aa43bb34337df2ad1f3db51b6ec42a834" kindref="member">name</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="90" refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" kindref="member">type</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="91" refid="structastrea_1_1trace_1_1SensorSettings_1a332104afbd06a285832ab6aa17ef8076" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a332104afbd06a285832ab6aa17ef8076" kindref="member">halfConeAngle</ref>;<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="92" refid="structastrea_1_1trace_1_1SensorSettings_1a692a0ba407c753e2bceed2d4969c5ec4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a692a0ba407c753e2bceed2d4969c5ec4" kindref="member">halfCrossTrack</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="93" refid="structastrea_1_1trace_1_1SensorSettings_1a53473f3decdab66a572265ff285c444c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a53473f3decdab66a572265ff285c444c" kindref="member">halfAlongTrack</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="94" refid="structastrea_1_1trace_1_1SensorSettings_1ae355fff2d83cd9e3d0be83445743baa0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1ae355fff2d83cd9e3d0be83445743baa0" kindref="member">boresight</ref><sp/>=<sp/>astro::NADIR_RIC;<sp/></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>SensorSettings()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102" refid="structastrea_1_1trace_1_1SensorSettings_1a441d5b7ebb51d9aa30ed70a8c065c5d3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a441d5b7ebb51d9aa30ed70a8c065c5d3" kindref="member">SensorSettings</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">mp_units;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::deg;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1aa43bb34337df2ad1f3db51b6ec42a834" kindref="member">name</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;name&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;();</highlight></codeline>
 <codeline lineno="108"><highlight class="normal"></highlight></codeline>
-<codeline lineno="109" refid="structastrea_1_1trace_1_1GridSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1GridSettings" kindref="compound">GridSettings</ref><sp/>{</highlight></codeline>
-<codeline lineno="110" refid="structastrea_1_1trace_1_1GridSettings_1a0f5f217e1a4fbaea014044dd7796ab95" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a0f5f217e1a4fbaea014044dd7796ab95" kindref="member">type</ref>;<sp/><sp/></highlight></codeline>
-<codeline lineno="111" refid="structastrea_1_1trace_1_1GridSettings_1ab7ccac92988018b84724760f533a4de5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1ab7ccac92988018b84724760f533a4de5" kindref="member">spacing</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="112" refid="structastrea_1_1trace_1_1GridSettings_1a94911ea80bd8835fa758db85d5daa957" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kindref="member">LatRange</ref><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a94911ea80bd8835fa758db85d5daa957" kindref="member">latRange</ref>;<sp/></highlight></codeline>
-<codeline lineno="113" refid="structastrea_1_1trace_1_1GridSettings_1ad8efddf5f6e0fee3f6e64f994d814001" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kindref="member">LonRange</ref><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1ad8efddf5f6e0fee3f6e64f994d814001" kindref="member">lonRange</ref>;<sp/></highlight></codeline>
-<codeline lineno="114"><highlight class="normal"></highlight></codeline>
-<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings" kindref="compound">GridSettings</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="116"><highlight class="normal"></highlight></codeline>
-<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings" kindref="compound">GridSettings</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
-<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">mp_units;</highlight></codeline>
-<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::deg;</highlight></codeline>
-<codeline lineno="121"><highlight class="normal"></highlight></codeline>
-<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a0f5f217e1a4fbaea014044dd7796ab95" kindref="member">type</ref><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;type&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;();</highlight></codeline>
-<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1ab7ccac92988018b84724760f533a4de5" kindref="member">spacing</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;spacing_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
-<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(json.contains(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">)<sp/>&amp;&amp;<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">).is_array()<sp/>&amp;&amp;<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">).size()<sp/>==<sp/>2)<sp/>{</highlight></codeline>
-<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a94911ea80bd8835fa758db85d5daa957" kindref="member">latRange</ref><sp/>=<sp/><ref refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kindref="member">LatRange</ref>{<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">)[0].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg,<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">)[1].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg<sp/>};</highlight></codeline>
-<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(json.contains(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">)<sp/>&amp;&amp;<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">).is_array()<sp/>&amp;&amp;<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">).size()<sp/>==<sp/>2)<sp/>{</highlight></codeline>
-<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1ad8efddf5f6e0fee3f6e64f994d814001" kindref="member">lonRange</ref><sp/>=<sp/><ref refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kindref="member">LonRange</ref>{<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">)[0].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg,<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">)[1].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg<sp/>};</highlight></codeline>
-<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="131"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="132"><highlight class="normal"></highlight></codeline>
-<codeline lineno="133" refid="structastrea_1_1trace_1_1GroundSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1GroundSettings" kindref="compound">GroundSettings</ref><sp/>{</highlight></codeline>
-<codeline lineno="134" refid="structastrea_1_1trace_1_1GroundSettings_1a7b3ee6cce05254947f9b554b4d4bc48c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings" kindref="compound">GridSettings</ref><sp/><ref refid="structastrea_1_1trace_1_1GroundSettings_1a7b3ee6cce05254947f9b554b4d4bc48c" kindref="member">gridSettings</ref>;<sp/></highlight></codeline>
-<codeline lineno="135"><highlight class="normal"></highlight></codeline>
-<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GroundSettings" kindref="compound">GroundSettings</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="137"><highlight class="normal"></highlight></codeline>
-<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GroundSettings" kindref="compound">GroundSettings</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)<sp/>{<sp/><ref refid="structastrea_1_1trace_1_1GroundSettings_1a7b3ee6cce05254947f9b554b4d4bc48c" kindref="member">gridSettings</ref><sp/>=<sp/><ref refid="structastrea_1_1trace_1_1GridSettings" kindref="compound">GridSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;grids&quot;</highlight><highlight class="normal">)[0]);<sp/>}</highlight></codeline>
-<codeline lineno="139"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="140"><highlight class="normal"></highlight></codeline>
-<codeline lineno="141" refid="structastrea_1_1trace_1_1OutputSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1OutputSettings" kindref="compound">OutputSettings</ref><sp/>{</highlight></codeline>
-<codeline lineno="142" refid="structastrea_1_1trace_1_1OutputSettings_1ad505da3fe338570f6092b3030a75e766" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1ad505da3fe338570f6092b3030a75e766" kindref="member">outdir</ref>;<sp/></highlight></codeline>
-<codeline lineno="143" refid="structastrea_1_1trace_1_1OutputSettings_1a4e5c272016897917bef667cbcde8f268" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a4e5c272016897917bef667cbcde8f268" kindref="member">dbName</ref>;<sp/></highlight></codeline>
-<codeline lineno="144" refid="structastrea_1_1trace_1_1OutputSettings_1ae468ac0385e4c692b9a11bd8789a0c78" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1ae468ac0385e4c692b9a11bd8789a0c78" kindref="member">printProgress</ref>;<sp/></highlight></codeline>
-<codeline lineno="145" refid="structastrea_1_1trace_1_1OutputSettings_1a3a30a7913929b48f3d372e60bf44613d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a3a30a7913929b48f3d372e60bf44613d" kindref="member">runPlotter</ref>;<sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="146" refid="structastrea_1_1trace_1_1OutputSettings_1a2777800c25b3122b1fee388abe96967d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a2777800c25b3122b1fee388abe96967d" kindref="member">saveResults</ref>;<sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="147"><highlight class="normal"></highlight></codeline>
-<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings" kindref="compound">OutputSettings</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="149"><highlight class="normal"></highlight></codeline>
-<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings" kindref="compound">OutputSettings</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
-<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1ad505da3fe338570f6092b3030a75e766" kindref="member">outdir</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;outdir&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;();</highlight></codeline>
-<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a4e5c272016897917bef667cbcde8f268" kindref="member">dbName</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;db_name&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;();</highlight></codeline>
-<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1ae468ac0385e4c692b9a11bd8789a0c78" kindref="member">printProgress</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;print_progress&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">&gt;();</highlight></codeline>
-<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a3a30a7913929b48f3d372e60bf44613d" kindref="member">runPlotter</ref><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;run_plotter&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">&gt;();</highlight></codeline>
-<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a2777800c25b3122b1fee388abe96967d" kindref="member">saveResults</ref><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;save_results&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">&gt;();</highlight></codeline>
-<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="158"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>fov<sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;fov&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" kindref="member">type</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>fov.at(</highlight><highlight class="stringliteral">&quot;type&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;();</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" kindref="member">type</ref><sp/>==<sp/></highlight><highlight class="stringliteral">&quot;circular&quot;</highlight><highlight class="normal">)<sp/>{<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a332104afbd06a285832ab6aa17ef8076" kindref="member">halfConeAngle</ref><sp/>=<sp/>fov.at(</highlight><highlight class="stringliteral">&quot;half_cone_angle_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;<sp/>}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" kindref="member">type</ref><sp/>==<sp/></highlight><highlight class="stringliteral">&quot;rectangular&quot;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a692a0ba407c753e2bceed2d4969c5ec4" kindref="member">halfCrossTrack</ref><sp/>=<sp/>fov.at(</highlight><highlight class="stringliteral">&quot;half_cross_track_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a53473f3decdab66a572265ff285c444c" kindref="member">halfAlongTrack</ref><sp/>=<sp/>fov.at(</highlight><highlight class="stringliteral">&quot;half_along_track_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>sensor<sp/>field<sp/>of<sp/>view<sp/>type:<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" kindref="member">type</ref>);</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>unit<sp/>=<sp/>astrea::detail::distance_unit;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(json.contains(</highlight><highlight class="stringliteral">&quot;boresight&quot;</highlight><highlight class="normal">))<sp/>{</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>boresightArray<sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;boresight&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(boresightArray.is_array()<sp/>&amp;&amp;<sp/>boresightArray.size()<sp/>==<sp/>3)<sp/>{</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1ae355fff2d83cd9e3d0be83445743baa0" kindref="member">boresight</ref><sp/>=<sp/>astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;{<sp/>boresightArray[0].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>unit,</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>boresightArray[1].get&lt;double&gt;()<sp/>*<sp/>unit,</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>boresightArray[2].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>unit<sp/>};</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;Boresight<sp/>must<sp/>be<sp/>an<sp/>array<sp/>of<sp/>3<sp/>elements.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(json.contains(</highlight><highlight class="stringliteral">&quot;off_nadir_cross_track_deg&quot;</highlight><highlight class="normal">))<sp/>{</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>offNadir<sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;off_nadir_cross_track_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>std::numbers::pi<sp/>/<sp/>180.0;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings_1ae355fff2d83cd9e3d0be83445743baa0" kindref="member">boresight</ref><sp/>=<sp/>astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;{<sp/>-std::cos(offNadir)<sp/>*<sp/>unit,<sp/>0.0<sp/>*<sp/>unit,<sp/>std::sin(offNadir)<sp/>*<sp/>unit<sp/>};</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139" refid="structastrea_1_1trace_1_1GridSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">GridSettings<sp/>{</highlight></codeline>
+<codeline lineno="140" refid="structastrea_1_1trace_1_1GridSettings_1a9cc3c312cd7cba78eb4264d9ca334f91" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4a" kindref="member">GridType</ref><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a9cc3c312cd7cba78eb4264d9ca334f91" kindref="member">type</ref><sp/><sp/><sp/>=<sp/><ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4aa891f35a29c3d51d02ffd42dd6dcc69b2" kindref="member">GridType::UNIFORM</ref>;<sp/></highlight></codeline>
+<codeline lineno="141" refid="structastrea_1_1trace_1_1GridSettings_1ab7ccac92988018b84724760f533a4de5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle<sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1ab7ccac92988018b84724760f533a4de5" kindref="member">spacing</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="142" refid="structastrea_1_1trace_1_1GridSettings_1a237ef9b25ce57741e850e9de878df463" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless<sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a237ef9b25ce57741e850e9de878df463" kindref="member">weight</ref><sp/>=<sp/>0.0<sp/>*<sp/>mp_units::one;<sp/></highlight></codeline>
+<codeline lineno="143" refid="structastrea_1_1trace_1_1GridSettings_1a5b59ce81862640185007183f22e25a7b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;LatRange&gt;<sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a5b59ce81862640185007183f22e25a7b" kindref="member">latRange</ref>;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="144" refid="structastrea_1_1trace_1_1GridSettings_1a8e8d8addb908169ba87222c71c25a167" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;LonRange&gt;<sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a8e8d8addb908169ba87222c71c25a167" kindref="member">lonRange</ref>;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="145" refid="structastrea_1_1trace_1_1GridSettings_1a12ecabd121a677df848a2209e6dfc3ce" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1trace_1_1GeoRegion" kindref="compound">GeoRegion</ref><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a12ecabd121a677df848a2209e6dfc3ce" kindref="member">region</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>GridSettings()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155" refid="structastrea_1_1trace_1_1GridSettings_1a38fec2af578c41b5b790fd7fa594adb1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a38fec2af578c41b5b790fd7fa594adb1" kindref="member">GridSettings</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">mp_units;</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::deg;</highlight></codeline>
 <codeline lineno="159"><highlight class="normal"></highlight></codeline>
-<codeline lineno="167" refid="structastrea_1_1trace_1_1TraceConfig" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1TraceConfig" kindref="compound">TraceConfig</ref><sp/>{</highlight></codeline>
-<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings" kindref="compound">AnalysisSettings</ref><sp/>analysisSettings;</highlight></codeline>
-<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings" kindref="compound">ConstellationSettings</ref><sp/>constellationSettings;</highlight></codeline>
-<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1SensorSettings" kindref="compound">SensorSettings</ref><sp/>sensorSettings;</highlight></codeline>
-<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GroundSettings" kindref="compound">GroundSettings</ref><sp/>groundSettings;</highlight></codeline>
-<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings" kindref="compound">OutputSettings</ref><sp/>outputSettings;</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a9cc3c312cd7cba78eb4264d9ca334f91" kindref="member">type</ref><sp/><sp/><sp/><sp/>=<sp/>parse_type(json.at(</highlight><highlight class="stringliteral">&quot;type&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;());</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1ab7ccac92988018b84724760f533a4de5" kindref="member">spacing</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;spacing_deg&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg;</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(json.contains(</highlight><highlight class="stringliteral">&quot;weight&quot;</highlight><highlight class="normal">))<sp/>{<sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a237ef9b25ce57741e850e9de878df463" kindref="member">weight</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;weight&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>one;<sp/>}</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(json.contains(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">)<sp/>&amp;&amp;<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">).is_array()<sp/>&amp;&amp;<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">).size()<sp/>==<sp/>2)<sp/>{</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a5b59ce81862640185007183f22e25a7b" kindref="member">latRange</ref><sp/>=<sp/><ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref>{<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">)[0].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg,<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lat_range_deg&quot;</highlight><highlight class="normal">)[1].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg<sp/>};</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(json.contains(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">)<sp/>&amp;&amp;<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">).is_array()<sp/>&amp;&amp;<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">).size()<sp/>==<sp/>2)<sp/>{</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a8e8d8addb908169ba87222c71c25a167" kindref="member">lonRange</ref><sp/>=<sp/><ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref>{<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">)[0].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg,<sp/>json.at(</highlight><highlight class="stringliteral">&quot;lon_range_deg&quot;</highlight><highlight class="normal">)[1].get&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;()<sp/>*<sp/>deg<sp/>};</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Look<sp/>the<sp/>names<sp/>up<sp/>now,<sp/>so<sp/>a<sp/>misspelt<sp/>region<sp/>fails<sp/>when<sp/>the<sp/>config<sp/>is<sp/>read<sp/>rather<sp/>than<sp/>mid-run</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>name<sp/>:<sp/>names(json,<sp/></highlight><highlight class="stringliteral">&quot;country&quot;</highlight><highlight class="normal">))<sp/>{<sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a12ecabd121a677df848a2209e6dfc3ce" kindref="member">region</ref><sp/>|=<sp/><ref refid="classastrea_1_1trace_1_1GeoRegion_1aadd515b6f601f51da3dad126361c5db5" kindref="member">GeoRegion::country</ref>(name);<sp/>}</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>name<sp/>:<sp/>names(json,<sp/></highlight><highlight class="stringliteral">&quot;ocean&quot;</highlight><highlight class="normal">))<sp/>{<sp/><ref refid="structastrea_1_1trace_1_1GridSettings_1a12ecabd121a677df848a2209e6dfc3ce" kindref="member">region</ref><sp/>|=<sp/><ref refid="classastrea_1_1trace_1_1GeoRegion_1a60008946b2227bfb0e2f051a74845000" kindref="member">GeoRegion::ocean</ref>(name);<sp/>}</highlight></codeline>
 <codeline lineno="173"><highlight class="normal"></highlight></codeline>
-<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1TraceConfig" kindref="compound">TraceConfig</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="175"><highlight class="normal"></highlight></codeline>
-<codeline lineno="179" refid="structastrea_1_1trace_1_1TraceConfig_1a07b186aa5299ec858a42b30ef9d8026a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1TraceConfig_1a07b186aa5299ec858a42b30ef9d8026a" kindref="member">TraceConfig</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
-<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>analysisSettings<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings" kindref="compound">AnalysisSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;analysis&quot;</highlight><highlight class="normal">));</highlight></codeline>
-<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>constellationSettings<sp/>=<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings" kindref="compound">ConstellationSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;constellation&quot;</highlight><highlight class="normal">));</highlight></codeline>
-<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sensorSettings<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1trace_1_1SensorSettings" kindref="compound">SensorSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;sensors&quot;</highlight><highlight class="normal">)[0]);</highlight></codeline>
-<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>groundSettings<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1trace_1_1GroundSettings" kindref="compound">GroundSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;grounds&quot;</highlight><highlight class="normal">));</highlight></codeline>
-<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>outputSettings<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1trace_1_1OutputSettings" kindref="compound">OutputSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;output&quot;</highlight><highlight class="normal">));</highlight></codeline>
-<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="187"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="188"><highlight class="normal"></highlight></codeline>
-<codeline lineno="189"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="190"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structastrea_1_1trace_1_1GridSettings_1a12ecabd121a677df848a2209e6dfc3ce" kindref="member">region</ref>.empty()<sp/>&amp;&amp;<sp/>(!<ref refid="structastrea_1_1trace_1_1GridSettings_1a5b59ce81862640185007183f22e25a7b" kindref="member">latRange</ref><sp/>||<sp/>!<ref refid="structastrea_1_1trace_1_1GridSettings_1a8e8d8addb908169ba87222c71c25a167" kindref="member">lonRange</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;A<sp/>grid<sp/>needs<sp/>\&quot;lat_range_deg\&quot;<sp/>and<sp/>\&quot;lon_range_deg\&quot;,<sp/>or<sp/>a<sp/>\&quot;country\&quot;<sp/>or<sp/>\&quot;ocean\&quot;.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4a" kindref="member">GridType</ref><sp/>parse_type(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name)</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/>upper<sp/>=<sp/>name;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::transform(upper.begin(),<sp/>upper.end(),<sp/>upper.begin(),<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>c)<sp/>{<sp/>return<sp/>std::toupper(c);<sp/>});</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>[gridType,<sp/>typeName]<sp/>:<sp/>GRID_TYPE_STRINGS)<sp/>{</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(typeName<sp/>==<sp/>upper<sp/>&amp;&amp;<sp/>gridType<sp/>!=<sp/><ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4aaa60a6a471c0681e5a49c4f5d00f6bc5a" kindref="member">GridType::MANUAL</ref>)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>gridType;<sp/>}</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>grid<sp/>type:<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>name<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;<sp/>(use<sp/>uniform,<sp/>equal_area,<sp/>weighted_ns<sp/>or<sp/>weighted_ew)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"></highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;<sp/>names(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>key)</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!json.contains(key))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{};<sp/>}</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>value<sp/>=<sp/>json.at(key);</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(value.is_string())<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<sp/>value.get&lt;std::string&gt;()<sp/>};<sp/>}</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(value.is_array()<sp/>&amp;&amp;<sp/>!value.empty()<sp/>&amp;&amp;<sp/>std::all_of(value.begin(),<sp/>value.end(),<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>v)<sp/>{<sp/>return<sp/>v.is_string();<sp/>}))<sp/>{</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>value.get&lt;std::vector&lt;std::string&gt;&gt;();</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(std::string(</highlight><highlight class="stringliteral">&quot;Grid<sp/>\&quot;&quot;</highlight><highlight class="normal">)<sp/>+<sp/>key<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;\&quot;<sp/>must<sp/>be<sp/>a<sp/>name<sp/>or<sp/>a<sp/>non-empty<sp/>list<sp/>of<sp/>names.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="200"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"></highlight></codeline>
+<codeline lineno="202" refid="structastrea_1_1trace_1_1GroundSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">GroundSettings<sp/>{</highlight></codeline>
+<codeline lineno="203" refid="structastrea_1_1trace_1_1GroundSettings_1a7b3ee6cce05254947f9b554b4d4bc48c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GridSettings" kindref="compound">GridSettings</ref><sp/><ref refid="structastrea_1_1trace_1_1GroundSettings_1a7b3ee6cce05254947f9b554b4d4bc48c" kindref="member">gridSettings</ref>;<sp/></highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/>GroundSettings()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/>GroundSettings(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)<sp/>{<sp/><ref refid="structastrea_1_1trace_1_1GroundSettings_1a7b3ee6cce05254947f9b554b4d4bc48c" kindref="member">gridSettings</ref><sp/>=<sp/><ref refid="structastrea_1_1trace_1_1GridSettings" kindref="compound">GridSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;grids&quot;</highlight><highlight class="normal">)[0]);<sp/>}</highlight></codeline>
+<codeline lineno="208"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"></highlight></codeline>
+<codeline lineno="210" refid="structastrea_1_1trace_1_1OutputSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">OutputSettings<sp/>{</highlight></codeline>
+<codeline lineno="211" refid="structastrea_1_1trace_1_1OutputSettings_1ad505da3fe338570f6092b3030a75e766" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1ad505da3fe338570f6092b3030a75e766" kindref="member">outdir</ref>;<sp/></highlight></codeline>
+<codeline lineno="212" refid="structastrea_1_1trace_1_1OutputSettings_1a4e5c272016897917bef667cbcde8f268" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a4e5c272016897917bef667cbcde8f268" kindref="member">dbName</ref>;<sp/></highlight></codeline>
+<codeline lineno="213" refid="structastrea_1_1trace_1_1OutputSettings_1ae468ac0385e4c692b9a11bd8789a0c78" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1ae468ac0385e4c692b9a11bd8789a0c78" kindref="member">printProgress</ref>;<sp/></highlight></codeline>
+<codeline lineno="214" refid="structastrea_1_1trace_1_1OutputSettings_1a3a30a7913929b48f3d372e60bf44613d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a3a30a7913929b48f3d372e60bf44613d" kindref="member">runPlotter</ref>;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="215" refid="structastrea_1_1trace_1_1OutputSettings_1a2777800c25b3122b1fee388abe96967d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a2777800c25b3122b1fee388abe96967d" kindref="member">saveResults</ref>;<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/>OutputSettings()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/>OutputSettings(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1ad505da3fe338570f6092b3030a75e766" kindref="member">outdir</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;outdir&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;();</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a4e5c272016897917bef667cbcde8f268" kindref="member">dbName</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;db_name&quot;</highlight><highlight class="normal">).get&lt;std::string&gt;();</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1ae468ac0385e4c692b9a11bd8789a0c78" kindref="member">printProgress</ref><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;print_progress&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">&gt;();</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a3a30a7913929b48f3d372e60bf44613d" kindref="member">runPlotter</ref><sp/><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;run_plotter&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">&gt;();</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings_1a2777800c25b3122b1fee388abe96967d" kindref="member">saveResults</ref><sp/><sp/><sp/>=<sp/>json.at(</highlight><highlight class="stringliteral">&quot;save_results&quot;</highlight><highlight class="normal">).get&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">&gt;();</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="227"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"></highlight></codeline>
+<codeline lineno="236" refid="structastrea_1_1trace_1_1TraceConfig" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">TraceConfig<sp/>{</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings" kindref="compound">AnalysisSettings</ref><sp/>analysisSettings;</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings" kindref="compound">ConstellationSettings</ref><sp/>constellationSettings;</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;SensorSettings&gt;<sp/>sensorSettings;</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1GroundSettings" kindref="compound">GroundSettings</ref><sp/>groundSettings;</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1OutputSettings" kindref="compound">OutputSettings</ref><sp/>outputSettings;</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/>TraceConfig()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight></codeline>
+<codeline lineno="248" refid="structastrea_1_1trace_1_1TraceConfig_1a07b186aa5299ec858a42b30ef9d8026a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1TraceConfig_1a07b186aa5299ec858a42b30ef9d8026a" kindref="member">TraceConfig</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>json)</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>analysisSettings<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1trace_1_1AnalysisSettings" kindref="compound">AnalysisSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;analysis&quot;</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>constellationSettings<sp/>=<sp/><ref refid="structastrea_1_1trace_1_1ConstellationSettings" kindref="compound">ConstellationSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;constellation&quot;</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>sensorJson<sp/>:<sp/>json.at(</highlight><highlight class="stringliteral">&quot;sensors&quot;</highlight><highlight class="normal">))<sp/>{</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sensorSettings.emplace_back(sensorJson);</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>groundSettings<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1trace_1_1GroundSettings" kindref="compound">GroundSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;grounds&quot;</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>outputSettings<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1trace_1_1OutputSettings" kindref="compound">OutputSettings</ref>(json.at(</highlight><highlight class="stringliteral">&quot;output&quot;</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="258"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"></highlight></codeline>
+<codeline lineno="260"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/trace/trace/analysis/TraceConfig.hpp"/>
   </compounddef>

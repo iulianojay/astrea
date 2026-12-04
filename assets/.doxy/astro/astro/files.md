@@ -16,6 +16,7 @@ Here is a list of all files with brief descriptions:
                         * **file** [**RadialInTrackCrossTrack.hpp**](RadialInTrackCrossTrack_8hpp.md) _Header file for the RadialInTrackCrossTrack class in the astro namespace._     
                         * **file** [**VelocityNormalBinormal.hpp**](VelocityNormalBinormal_8hpp.md) _Header file for the VelocityNormalBinormal class in the astro namespace._     
                         * **file** [**tags.hpp**](tags_8hpp.md) _Header file for dynamic body frame tags._     
+                    * **file** [**axes.hpp**](axes_8hpp.md) _Definition for axes in astrea._     
                     * **file** [**body\_centered\_inertial\_frames.hpp**](body__centered__inertial__frames_8hpp.md) _Header file for all (most? common?) body-centered inertial frames._     
                     * **file** [**body\_fixed\_frames.hpp**](body__fixed__frames_8hpp.md) _Header file for body-fixed frames. Just ECEF right now._     
                     * **file** [**defined\_rotations.hpp**](defined__rotations_8hpp.md) _Header file for defined rotations between common frames._     
@@ -144,16 +145,14 @@ Here is a list of all files with brief descriptions:
                 * **file** [**State.hpp**](State_8hpp.md) _Class representing the state of an astronomical object._     
                 * **file** [**StateHistory.cpp**](StateHistory_8cpp.md)     
                 * **file** [**StateHistory.hpp**](StateHistory_8hpp.md) _Header file for StateHistory class._     
+                * **file** [**UserDefinedState.hpp**](UserDefinedState_8hpp.md) _Type-erased wrapper for user-defined state extensions._     
+                * **file** [**UserDefinedStatePartial.hpp**](UserDefinedStatePartial_8hpp.md) _Type-erased wrapper for user-defined state partial extensions._     
                 * **file** [**angular\_elements.hpp**](angular__elements_8hpp.md) _Utility header to include all angular element headers._ 
                 * **dir** [**angular\_elements**](dir_8f2f7499654791f4fc4240f01fb9baf6.md)     
                     * **file** [**Cylindrical.hpp**](Cylindrical_8hpp.md) _This file defines the Cylindrical class and its associated methods._     
-                    * **file** [**Cylindrical.ipp**](Cylindrical_8ipp.md)     
                     * **file** [**Geocentric.hpp**](Geocentric_8hpp.md) _This file defines the Geocentric class and its associated methods._     
-                    * **file** [**Geocentric.ipp**](Geocentric_8ipp.md)     
                     * **file** [**Geodetic.hpp**](Geodetic_8hpp.md) _This file defines the Geodetic class and its associated methods._     
-                    * **file** [**Geodetic.ipp**](Geodetic_8ipp.md)     
                     * **file** [**Spherical.hpp**](Spherical_8hpp.md) _This file defines the Spherical class and its associated methods._     
-                    * **file** [**Spherical.ipp**](Spherical_8ipp.md)     
                 * **dir** [**attitude**](dir_d187d1a6cf435d7a067093cc1f3d7926.md)     
                     * **file** [**AngularVelocities.hpp**](AngularVelocities_8hpp.md) _Class representing angular sequence velocities for attitude transformations between state/frames._     
                     * **file** [**Attitude.cpp**](Attitude_8cpp.md)     
@@ -161,6 +160,30 @@ Here is a list of all files with brief descriptions:
                     * **file** [**EulerAngles.hpp**](EulerAngles_8hpp.md) _Class representing a sequence of angles (either Euler or Tait-Bryan) for attitude transformations between state/frames._     
                     * **file** [**EulerAngles.ipp**](EulerAngles_8ipp.md) _Class representing a sequence of angles (either Euler or Tait-Bryan) for attitude transformations between state/frames._     
                     * **file** [**Quaternion.hpp**](Quaternion_8hpp.md) _Class representing a quaternion for attitude transformations between state/frames._     
+                * **dir** [**framework**](dir_ea9aed3cba2b3a23cdf23ac27b695596.md)     
+                    * **file** [**AngularElementsInterface.hpp**](AngularElementsInterface_8hpp.md) _This file defines the AngularElementsInterface class and its associated methods._     
+                    * **file** [**ElementMatrix.hpp**](ElementMatrix_8hpp.md) _Header file for the ElementMatrix module._     
+                    * **file** [**MeanElementsInterface.hpp**](MeanElementsInterface_8hpp.md) _This file defines the MeanElementsInterface class and its associated methods._     
+                    * **file** [**OrbitalElementsInterface.hpp**](OrbitalElementsInterface_8hpp.md) _This file defines the OrbitalElementsInterface class and its associated methods._     
+                    * **file** [**StateSpec.hpp**](StateSpec_8hpp.md) _This file defines the StateSpec class and its associated methods._     
+                    * **file** [**element\_matrix\_concepts.hpp**](element__matrix__concepts_8hpp.md) _Header file for the ElementMatrix concepts._     
+                * **dir** [**mean\_elements**](dir_5d9152e416ade7e7963a7f26c70cbc13.md)     
+                    * **file** [**MeanDelaunay.hpp**](MeanDelaunay_8hpp.md) _This file defines the MeanDelaunay class and its associated methods._     
+                    * **file** [**MeanDelaunay.ipp**](MeanDelaunay_8ipp.md)     
+                    * **file** [**MeanDsstEquinoctial.hpp**](MeanDsstEquinoctial_8hpp.md) _This file defines the MeanDsstEquinoctial class and its associated methods._     
+                    * **file** [**MeanDsstEquinoctial.ipp**](MeanDsstEquinoctial_8ipp.md)     
+                    * **file** [**MeanEquinoctial.hpp**](MeanEquinoctial_8hpp.md) _This file defines the MeanEquinoctial class and its associated methods._     
+                    * **file** [**MeanEquinoctial.ipp**](MeanEquinoctial_8ipp.md)     
+                    * **file** [**MeanKeplerian.hpp**](MeanKeplerian_8hpp.md) _This file defines the MeanKeplerian class and its associated methods._     
+                    * **file** [**MeanKeplerian.ipp**](MeanKeplerian_8ipp.md)     
+                    * **file** [**MeanMotionKeplerian.hpp**](MeanMotionKeplerian_8hpp.md) _This file defines the MeanMotionKeplerian class and its associated methods._     
+                    * **file** [**MeanMotionKeplerian.ipp**](MeanMotionKeplerian_8ipp.md)     
+                    * **file** [**MeanNonsingular.hpp**](MeanNonsingular_8hpp.md) _This file defines the MeanNonsingular class and its associated methods._     
+                    * **file** [**MeanNonsingular.ipp**](MeanNonsingular_8ipp.md)     
+                    * **file** [**MeanPoincare.hpp**](MeanPoincare_8hpp.md) _This file defines the MeanPoincare class and its associated methods._     
+                    * **file** [**MeanPoincare.ipp**](MeanPoincare_8ipp.md)     
+                    * **file** [**mean\_element\_conversions.hpp**](mean__element__conversions_8hpp.md) _Conversions between osculating and mean Keplerian elements._     
+                    * **file** [**mean\_element\_utilities.hpp**](mean__element__utilities_8hpp.md) _Utilities for working with mean element theories._     
                 * **dir** [**orbital\_data\_formats**](dir_dce17fbadb9e43f0864b0608daddb5e0.md)     
                     * **file** [**GeneralPerturbations.cpp**](GeneralPerturbations_8cpp.md)     
                     * **file** [**GeneralPerturbations.hpp**](GeneralPerturbations_8hpp.md) _GeneralPerturbations data structure for the astro module._     
@@ -176,6 +199,7 @@ Here is a list of all files with brief descriptions:
                     * **file** [**OrbitalElements.cpp**](OrbitalElements_8cpp.md)     
                     * **file** [**OrbitalElements.hpp**](OrbitalElements_8hpp.md) _This file defines the OrbitalElements class and its associated methods._     
                 * **file** [**attitude.hpp**](attitude_8hpp.md) _Header file for the attitude module._ 
+                * **file** [**mean\_elements.hpp**](mean__elements_8hpp.md) _Utility header to include all mean element headers._ 
                 * **file** [**orbital\_data\_formats.hpp**](orbital__data__formats_8hpp.md) _Utility header to include all orbital data format headers._ 
                 * **file** [**orbital\_elements.hpp**](orbital__elements_8hpp.md) _Utility header to include all orbital element headers._ 
             * **dir** [**systems**](dir_a5d35e082abd602943cf6d70fa2a6872.md)     
@@ -218,8 +242,10 @@ Here is a list of all files with brief descriptions:
                         * **file** [**Venus.hpp**](Venus_8hpp.md) _Header file for the Venus class._     
                 * **file** [**barycenters.hpp**](barycenters_8hpp.md)     
                 * **file** [**celestial\_bodies.hpp**](celestial__bodies_8hpp.md) _Header file that includes all planetary bodies._ 
-                * **file** [**default\_property\_getters.hpp**](default__property__getters_8hpp.md) _Keplerian-approximation fallback implementations for get\_position\_at / get\_velocity\_at._     
-                * **file** [**property\_getters.hpp**](property__getters_8hpp.md)     
+                * **file** [**celestial\_bodies\_impl.hpp**](celestial__bodies__impl_8hpp.md) _Header file that includes all planetary body declarations and definitions._ 
+                * **file** [**celestial\_body\_utilities.hpp**](celestial__body__utilities_8hpp.md) _Template function definitions for celestial body property accessors and orbital computations._     
+                * **file** [**default\_celestial\_body\_orbits.hpp**](default__celestial__body__orbits_8hpp.md) _Keplerian-approximation fallback implementations for get\_position\_at / get\_velocity\_at._     
+                * **file** [**eop\_interpolation.hpp**](eop__interpolation_8hpp.md) _Linear interpolation of the tabulated Earth Orientation Parameters._     
                 * **file** [**system\_concepts.hpp**](system__concepts_8hpp.md) _Definitions for system concepts and other compile-time utilities._     
                 * **file** [**system\_utilities.hpp**](system__utilities_8hpp.md)     
             * **dir** [**time**](dir_0abd23a91674297917c73da93ecec0fe.md)     
@@ -232,6 +258,8 @@ Here is a list of all files with brief descriptions:
                     * **file** [**GeocentricCoordinateTimeClock.hpp**](GeocentricCoordinateTimeClock_8hpp.md) _A clock implementation for Geocentric Coordinate Time (TCG)._     
                     * **file** [**JulianDateClock.hpp**](JulianDateClock_8hpp.md) _A clock implementation for Julian Dates. Adapted from_ [https://stackoverflow.com/questions/33964461/handling-julian-days-in-c11-14](https://stackoverflow.com/questions/33964461/handling-julian-days-in-c11-14) _._    
                     * **file** [**TerrestrialTimeClock.hpp**](TerrestrialTimeClock_8hpp.md) _A clock implementation for Terrestrial Time (TT)._     
+                    * **file** [**UT1Clock.cpp**](UT1Clock_8cpp.md)     
+                    * **file** [**UT1Clock.hpp**](UT1Clock_8hpp.md) _Clock implementation for Universal Time (UT1)._     
                 * **file** [**clocks.hpp**](clocks_8hpp.md) _A collection of clock implementations for various time scales._ 
             * **dir** [**types**](dir_81b398d2ba04cf47420d9ac22d356bcf.md)     
                 * **file** [**concepts.hpp**](concepts_8hpp.md) _Concept definitions for astrodynamics._     

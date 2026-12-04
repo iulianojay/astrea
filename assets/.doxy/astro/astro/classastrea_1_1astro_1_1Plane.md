@@ -271,7 +271,7 @@ inline const_iterator astrea::astro::Plane::begin () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to the first [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Plane**](classastrea_1_1astro_1_1Plane.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Plane.md#typedef-const_iterator) A const iterator pointing to the first [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Plane**](classastrea_1_1astro_1_1Plane.md). 
 
 
 
@@ -296,7 +296,7 @@ inline const_iterator astrea::astro::Plane::cbegin () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to the first [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Plane**](classastrea_1_1astro_1_1Plane.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Plane.md#typedef-const_iterator) A const iterator pointing to the first [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Plane**](classastrea_1_1astro_1_1Plane.md). 
 
 
 
@@ -321,7 +321,7 @@ inline const_iterator astrea::astro::Plane::cend () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to one past the last [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Plane**](classastrea_1_1astro_1_1Plane.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Plane.md#typedef-const_iterator) A const iterator pointing to one past the last [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Plane**](classastrea_1_1astro_1_1Plane.md). 
 
 
 
@@ -371,7 +371,7 @@ inline const_iterator astrea::astro::Plane::end () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to one past the last [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Plane**](classastrea_1_1astro_1_1Plane.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Plane.md#typedef-const_iterator) A const iterator pointing to one past the last [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Plane**](classastrea_1_1astro_1_1Plane.md). 
 
 
 

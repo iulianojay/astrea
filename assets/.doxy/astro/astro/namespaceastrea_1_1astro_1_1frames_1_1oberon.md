@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::oberon::icrf**](structastrea_1_1astro_1_1frames_1_1oberon_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::oberon::j2000**](structastrea_1_1astro_1_1frames_1_1oberon_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
-|  [**astrea::astro::frames::oberon::oberon\_fixed**](structastrea_1_1astro_1_1frames_1_1oberon_1_1oberon__fixed.md) | [**oberon\_fixed**](#variable-oberon_fixed)  <br> |
+|  astrea::astro::frames::oberon::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::oberon::j2000 | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::oberon::oberon\_fixed | [**oberon\_fixed**](#variable-oberon_fixed)  <br> |
 
 
 

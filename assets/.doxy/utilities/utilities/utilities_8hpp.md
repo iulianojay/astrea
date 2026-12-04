@@ -12,6 +12,7 @@ _Utility functions and classes for the Astrea project._ [More...](#detailed-desc
 
 * `#include <utilities/IdProvider.hpp>`
 * `#include <utilities/ProgressBar.hpp>`
+* `#include <utilities/parallel.hpp>`
 * `#include <utilities/StopWatch.hpp>`
 * `#include <utilities/json_util.hpp>`
 * `#include <utilities/string_util.hpp>`

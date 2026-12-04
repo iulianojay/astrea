@@ -47,7 +47,7 @@ Inherited by the following classes: [astrea::astro::Barycenter&lt; \_name\_ &gt;
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**name**](#variable-name)   = `\_name\_`<br>_The name of the origin._  |
+|  auto | [**name**](#variable-name)   = `\_name\_`<br>_The name of the origin._  |
 
 
 
@@ -141,7 +141,7 @@ Inherited by the following classes: [astrea::astro::Barycenter&lt; \_name\_ &gt;
 
 _The name of the origin._ 
 ```C++
-constexpr auto astrea::astro::Origin< _name_ >::name;
+auto astrea::astro::Origin< _name_ >::name;
 ```
 
 

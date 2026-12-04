@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1FixedOffsetAxis" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::FixedOffsetAxis</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1Axis" prot="public" virt="non-virtual">astrea::astro::Axis&lt;&quot;fixed offset&quot;, _parent_ &gt;</basecompoundref>
@@ -33,8 +33,8 @@
     </templateparamlist>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="structastrea_1_1astro_1_1FixedOffsetAxis_1a855479a3d6275b49a72a553540b8b2d1" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::FixedOffsetAxis&lt; _parent_, _phi_, _theta_, _psi_, _sequence_ &gt;::sequence</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::FixedOffsetAxis&lt; _parent_, _phi_, _theta_, _psi_, _sequence_ &gt;::sequence</definition>
         <argsstring></argsstring>
         <name>sequence</name>
         <qualifiedname>astrea::astro::FixedOffsetAxis::sequence</qualifiedname>
@@ -49,8 +49,8 @@
         <location file="astrea/astro/astro/frames/framework/FixedOffsetFrame.hpp" line="154" column="27" bodyfile="astrea/astro/astro/frames/framework/FixedOffsetFrame.hpp" bodystart="154" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1FixedOffsetAxis_1a5b5a83fdb710356272f088effddeb2fc" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1FixedOffsetAxis_1_1Misalignment" kindref="compound">Misalignment</ref></type>
-        <definition>constexpr Misalignment astrea::astro::FixedOffsetAxis&lt; _parent_, _phi_, _theta_, _psi_, _sequence_ &gt;::misalignment</definition>
+        <type><ref refid="structastrea_1_1astro_1_1FixedOffsetAxis_1_1Misalignment" kindref="compound">Misalignment</ref></type>
+        <definition>Misalignment astrea::astro::FixedOffsetAxis&lt; _parent_, _phi_, _theta_, _psi_, _sequence_ &gt;::misalignment</definition>
         <argsstring></argsstring>
         <name>misalignment</name>
         <qualifiedname>astrea::astro::FixedOffsetAxis::misalignment</qualifiedname>

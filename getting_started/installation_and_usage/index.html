@@ -6265,16 +6265,14 @@ You're not viewing the latest version.
 <p>Before installing Astrea, ensure your development environment meets the following requirements:</p>
 <h3 id="system-requirements">System Requirements<a class="headerlink" href="#system-requirements" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>C++ Compiler</strong>: C++23 compatible compiler<ul>
-<li>GCC 14 or later</li>
+<li><strong>C++ Compiler</strong>: C++26 compatible compiler<ul>
+<li>GCC 16 or later</li>
 </ul>
 </li>
 <li><strong>CMake</strong>: Version 3.20 or later</li>
 <li><strong>Python</strong>: Version 3.12 or later (for build scripts and code generation)</li>
 <li><strong>Git</strong>: For dependency management and version control</li>
 </ul>
-<p>NOTE: It's possible to downgrade to at least GCC 13 but some functionality needs to be replaced or supplanted around the
-inclusion of Howard Hinnat's date library into the official C++ standard chrono library. It's also possible to use earlier versions of Python but a more updated one is used for security.</p>
 <h3 id="platform-support">Platform Support<a class="headerlink" href="#platform-support" title="Permanent link">&para;</a></h3>
 <p>Astrea is tested and supported on the following platforms:</p>
 <table>
@@ -6286,7 +6284,7 @@ inclusion of Howard Hinnat's date library into the official C++ standard chrono 
 </thead>
 <tbody>
 <tr>
-<td>Ubuntu 20.04+</td>
+<td>Ubuntu 24.04+</td>
 <td>✅ Supported</td>
 </tr>
 <tr>
@@ -6295,7 +6293,7 @@ inclusion of Howard Hinnat's date library into the official C++ standard chrono 
 </tr>
 <tr>
 <td>macOS 11.0+</td>
-<td>❓ Untested</td>
+<td>✅ Supported</td>
 </tr>
 </tbody>
 </table>
@@ -6311,12 +6309,12 @@ inclusion of Howard Hinnat's date library into the official C++ standard chrono 
 <tbody>
 <tr>
 <td>GCC</td>
-<td>14.0+</td>
+<td>16.0+</td>
 <td>✅ Supported</td>
 </tr>
 <tr>
 <td>Clang</td>
-<td>14.0+</td>
+<td>21.0+</td>
 <td>✅ Supported</td>
 </tr>
 <tr>
@@ -6327,11 +6325,11 @@ inclusion of Howard Hinnat's date library into the official C++ standard chrono 
 <tr>
 <td>Apple Clang</td>
 <td>14.0+</td>
-<td>❓ Untested</td>
+<td>❌ Unsupported</td>
 </tr>
 </tbody>
 </table>
-<p>MacOS and Apple Clang is currently untested but I expect it works since linux Clang works fine.</p>
+<p>macOS g++-16 is supported, but Apple Clang is currently unsupported due to missing std::chrono support.</p>
 <p>Note: I have not extensively tested every compiler version on every platform, so please make an issue if you encounter any problems or have questions about compatibility.</p>
 <h2 id="installation-methods">Installation Methods<a class="headerlink" href="#installation-methods" title="Permanent link">&para;</a></h2>
 <h3 id="method-1-building-through-make-recipes">Method 1: Building through Make recipes<a class="headerlink" href="#method-1-building-through-make-recipes" title="Permanent link">&para;</a></h3>
@@ -6352,6 +6350,9 @@ inclusion of Howard Hinnat's date library into the official C++ standard chrono 
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>make
 </span></code></pre></div>
 <p>This builds Astrea in Release configuration and installs it to the <code>install/</code> directory.</p>
+<p>When selecting compilers explicitly, use matching Conan profiles. Conan's recipe
+places generated files in <code>build/&lt;compiler&gt;/&lt;compiler&gt;-&lt;major&gt;-26/&lt;build_type&gt;</code>
+relative to the repository root; the Makefile configures CMake in that same directory.</p>
 <h4 id="development-build-with-tests-and-examples">Development Build with Tests and Examples<a class="headerlink" href="#development-build-with-tests-and-examples" title="Permanent link">&para;</a></h4>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Build debug configuration with tests and examples</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>make<span class="w"> </span>debug<span class="w"> </span>tests<span class="w"> </span>examples<span class="w"> </span>build
@@ -6493,7 +6494,7 @@ inclusion of Howard Hinnat's date library into the official C++ standard chrono 
 </span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">astrea::astro</span><span class="p">)</span>
 </span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
 </span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="c"># Set C++ standard</span>
-</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="nb">target_compile_features</span><span class="p">(</span><span class="s">my_app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">cxx_std_23</span><span class="p">)</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="nb">target_compile_features</span><span class="p">(</span><span class="s">my_app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">cxx_std_26</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="using-add_subdirectory">Using add_subdirectory<a class="headerlink" href="#using-add_subdirectory" title="Permanent link">&para;</a></h3>
 <p>If you prefer to include Astrea as a subproject:</p>

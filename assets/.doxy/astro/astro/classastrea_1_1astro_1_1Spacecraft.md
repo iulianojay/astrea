@@ -45,14 +45,14 @@ Inherits the following classes: [astrea::astro::PayloadPlatform](classastrea_1_1
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr Unitless | [**DEFAULT\_COEFFICIENT\_OF\_DRAG**](#variable-default_coefficient_of_drag)   = `2.2 \* mp\_units::one`<br> |
-|  constexpr Unitless | [**DEFAULT\_COEFFICIENT\_OF\_LIFT**](#variable-default_coefficient_of_lift)   = `0.9 \* mp\_units::one`<br> |
-|  constexpr Unitless | [**DEFAULT\_COEFFICIENT\_OF\_REFLECTIVITY**](#variable-default_coefficient_of_reflectivity)   = `1.1 \* mp\_units::one`<br> |
-|  constexpr [**InertiaTensor**](classastrea_1_1astro_1_1InertiaTensor.md)&lt; [**frames::dynamic::body**](structastrea_1_1astro_1_1frames_1_1dynamic_1_1body.md) &gt; | [**DEFAULT\_INERTIA\_TENSOR**](#variable-default_inertia_tensor)   = `/* multi line expression */`<br> |
-|  constexpr SurfaceArea | [**DEFAULT\_LIFT\_AREA**](#variable-default_lift_area)   = `1.0 \* mp\_units::si::unit\_symbols::m \* mp\_units::si::unit\_symbols::m`<br> |
-|  constexpr Mass | [**DEFAULT\_MASS**](#variable-default_mass)   = `1000.0 \* mp\_units::si::unit\_symbols::kg`<br> |
-|  constexpr SurfaceArea | [**DEFAULT\_RAM\_AREA**](#variable-default_ram_area)   = `1.0 \* mp\_units::si::unit\_symbols::m \* mp\_units::si::unit\_symbols::m`<br> |
-|  constexpr SurfaceArea | [**DEFAULT\_SOLAR\_AREA**](#variable-default_solar_area)   = `1.0 \* mp\_units::si::unit\_symbols::m \* mp\_units::si::unit\_symbols::m`<br> |
+|  Unitless | [**DEFAULT\_COEFFICIENT\_OF\_DRAG**](#variable-default_coefficient_of_drag)   = `2.2 \* mp\_units::one`<br> |
+|  Unitless | [**DEFAULT\_COEFFICIENT\_OF\_LIFT**](#variable-default_coefficient_of_lift)   = `0.9 \* mp\_units::one`<br> |
+|  Unitless | [**DEFAULT\_COEFFICIENT\_OF\_REFLECTIVITY**](#variable-default_coefficient_of_reflectivity)   = `1.1 \* mp\_units::one`<br> |
+|  [**InertiaTensor**](classastrea_1_1astro_1_1InertiaTensor.md)&lt; [**frames::dynamic::body**](structastrea_1_1astro_1_1frames_1_1dynamic_1_1body.md) &gt; | [**DEFAULT\_INERTIA\_TENSOR**](#variable-default_inertia_tensor)   = `/* multi line expression */`<br> |
+|  SurfaceArea | [**DEFAULT\_LIFT\_AREA**](#variable-default_lift_area)   = `1.0 \* mp\_units::si::unit\_symbols::m \* mp\_units::si::unit\_symbols::m`<br> |
+|  Mass | [**DEFAULT\_MASS**](#variable-default_mass)   = `1000.0 \* mp\_units::si::unit\_symbols::kg`<br> |
+|  SurfaceArea | [**DEFAULT\_RAM\_AREA**](#variable-default_ram_area)   = `1.0 \* mp\_units::si::unit\_symbols::m \* mp\_units::si::unit\_symbols::m`<br> |
+|  SurfaceArea | [**DEFAULT\_SOLAR\_AREA**](#variable-default_solar_area)   = `1.0 \* mp\_units::si::unit\_symbols::m \* mp\_units::si::unit\_symbols::m`<br> |
 
 
 
@@ -91,20 +91,20 @@ Inherits the following classes: [astrea::astro::PayloadPlatform](classastrea_1_1
 |  Unitless | [**get\_coefficient\_of\_lift**](#function-get_coefficient_of_lift) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the coefficient of lift._  |
 |  Unitless | [**get\_coefficient\_of\_reflectivity**](#function-get_coefficient_of_reflectivity) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the coefficient of reflectivity._  |
 |  [**Perturbation**](structastrea_1_1astro_1_1Perturbation.md) | [**get\_control\_authority**](#function-get_control_authority) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the thrust of the spacecraft._  |
-| virtual std::size\_t | [**get\_id**](#function-get_id) () const<br>_Gets the unique identifier of the spacecraft._  |
+| virtual std::size\_t | [**get\_id**](#function-get_id) () override const<br>_Gets the unique identifier of the spacecraft._  |
 |  [**InertiaTensor**](classastrea_1_1astro_1_1InertiaTensor.md)&lt; [**frames::dynamic::body**](structastrea_1_1astro_1_1frames_1_1dynamic_1_1body.md) &gt; | [**get\_inertia\_tensor**](#function-get_inertia_tensor) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the inertia tensor of the spacecraft._  |
 |  [**State**](classastrea_1_1astro_1_1State.md) & | [**get\_initial\_state**](#function-get_initial_state-12) () <br>_Gets the initial state of the spacecraft._  |
 |  const [**State**](classastrea_1_1astro_1_1State.md) & | [**get\_initial\_state**](#function-get_initial_state-22) () const<br>_Gets the initial state of the spacecraft._  |
 |  SurfaceArea | [**get\_lift\_area**](#function-get_lift_area) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the lift area of the spacecraft._  |
 | virtual Mass | [**get\_mass**](#function-get_mass) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the mass of the spacecraft._  |
 |  std::string | [**get\_name**](#function-get_name) () const<br>_Gets the name of the spacecraft._  |
-| virtual [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; frames::primary &gt; | [**get\_position**](#function-get_position) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) const<br>_Gets the inertial position of the spacecraft at a specific date._  |
+| virtual [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; frames::primary &gt; | [**get\_position**](#function-get_position) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) override const<br>_Gets the inertial position of the spacecraft at a specific date._  |
 |  SurfaceArea | [**get\_ram\_area**](#function-get_ram_area) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the surface areas for ram, solar, and lift._  |
 |  SurfaceArea | [**get\_solar\_area**](#function-get_solar_area) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the solar area of the spacecraft._  |
 |  [**StateHistory**](classastrea_1_1astro_1_1StateHistory.md) & | [**get\_state\_history**](#function-get_state_history-12) () <br>_Gets the state history of the spacecraft._  |
 |  const [**StateHistory**](classastrea_1_1astro_1_1StateHistory.md) & | [**get\_state\_history**](#function-get_state_history-22) () const<br>_Gets the state history of the spacecraft._  |
-| virtual [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; frames::primary &gt; | [**get\_velocity**](#function-get_velocity) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) const<br>_Gets the inertial velocity of the spacecraft at a specific date._  |
-|  bool | [**operator==**](#function-operator) (const [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) & other) const<br>_Equality operator to compare two_ [_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _objects._ |
+| virtual [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; frames::primary &gt; | [**get\_velocity**](#function-get_velocity) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) override const<br>_Gets the inertial velocity of the spacecraft at a specific date._  |
+|  bool | [**operator==**](#function-operator) (const [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md#function-spacecraft-12) & other) const<br>_Equality operator to compare two_ [_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _objects._ |
 |  void | [**set\_coefficient\_of\_drag**](#function-set_coefficient_of_drag) (const Unitless & cd) <br>_Sets the coefficients of drag._  |
 |  void | [**set\_coefficient\_of\_lift**](#function-set_coefficient_of_lift) (const Unitless & cl) <br>_Sets the coefficient of lift._  |
 |  void | [**set\_coefficient\_of\_reflectivity**](#function-set_coefficient_of_reflectivity) (const Unitless & cr) <br>_Sets the coefficient of reflectivity._  |
@@ -210,10 +210,10 @@ See [astrea::astro::PayloadPlatform](classastrea_1_1astro_1_1PayloadPlatform.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-13) () = default<br>_Default constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
-|   | [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-23) (const [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) & other) <br>_Copy constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
-|   | [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-33) ([**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) && other) noexcept<br>_Move constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
-|  [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) & | [**operator=**](classastrea_1_1astro_1_1PayloadPlatform.md#function-operator) (const [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) & other) <br>_Copy assignment operator for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
-|  [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) & | [**operator=**](classastrea_1_1astro_1_1PayloadPlatform.md#function-operator_1) ([**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) && other) noexcept<br>_Move assignment operator for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
+|   | [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-23) (const PayloadPlatform & other) <br>_Copy constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
+|   | [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-33) (PayloadPlatform && other) noexcept<br>_Move constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
+|  [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-13) & | [**operator=**](classastrea_1_1astro_1_1PayloadPlatform.md#function-operator) (const [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-13) & other) <br>_Copy assignment operator for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
+|  [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-13) & | [**operator=**](classastrea_1_1astro_1_1PayloadPlatform.md#function-operator_1) ([**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-13) && other) noexcept<br>_Move assignment operator for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
 |  void | [**reset\_payload\_parentage**](classastrea_1_1astro_1_1PayloadPlatform.md#function-reset_payload_parentage) () <br>_Resets the parentage of all payloads attached to the platform to this._  |
 | virtual  | [**~PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform) () = default<br>_Default destructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
 
@@ -230,7 +230,7 @@ See [astrea::astro::PayloadPlatform](classastrea_1_1astro_1_1PayloadPlatform.md)
 ### variable DEFAULT\_COEFFICIENT\_OF\_DRAG 
 
 ```C++
-constexpr Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_DRAG;
+Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_DRAG;
 ```
 
 
@@ -243,7 +243,7 @@ constexpr Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_DRAG;
 ### variable DEFAULT\_COEFFICIENT\_OF\_LIFT 
 
 ```C++
-constexpr Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_LIFT;
+Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_LIFT;
 ```
 
 
@@ -256,7 +256,7 @@ constexpr Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_LIFT;
 ### variable DEFAULT\_COEFFICIENT\_OF\_REFLECTIVITY 
 
 ```C++
-constexpr Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_REFLECTIVITY;
+Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_REFLECTIVITY;
 ```
 
 
@@ -269,7 +269,7 @@ constexpr Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_REFLECTIVIT
 ### variable DEFAULT\_INERTIA\_TENSOR 
 
 ```C++
-constexpr InertiaTensor<frames::dynamic::body> astrea::astro::Spacecraft::DEFAULT_INERTIA_TENSOR;
+InertiaTensor<frames::dynamic::body> astrea::astro::Spacecraft::DEFAULT_INERTIA_TENSOR;
 ```
 
 
@@ -282,7 +282,7 @@ constexpr InertiaTensor<frames::dynamic::body> astrea::astro::Spacecraft::DEFAUL
 ### variable DEFAULT\_LIFT\_AREA 
 
 ```C++
-constexpr SurfaceArea astrea::astro::Spacecraft::DEFAULT_LIFT_AREA;
+SurfaceArea astrea::astro::Spacecraft::DEFAULT_LIFT_AREA;
 ```
 
 
@@ -295,7 +295,7 @@ constexpr SurfaceArea astrea::astro::Spacecraft::DEFAULT_LIFT_AREA;
 ### variable DEFAULT\_MASS 
 
 ```C++
-constexpr Mass astrea::astro::Spacecraft::DEFAULT_MASS;
+Mass astrea::astro::Spacecraft::DEFAULT_MASS;
 ```
 
 
@@ -308,7 +308,7 @@ constexpr Mass astrea::astro::Spacecraft::DEFAULT_MASS;
 ### variable DEFAULT\_RAM\_AREA 
 
 ```C++
-constexpr SurfaceArea astrea::astro::Spacecraft::DEFAULT_RAM_AREA;
+SurfaceArea astrea::astro::Spacecraft::DEFAULT_RAM_AREA;
 ```
 
 
@@ -321,7 +321,7 @@ constexpr SurfaceArea astrea::astro::Spacecraft::DEFAULT_RAM_AREA;
 ### variable DEFAULT\_SOLAR\_AREA 
 
 ```C++
-constexpr SurfaceArea astrea::astro::Spacecraft::DEFAULT_SOLAR_AREA;
+SurfaceArea astrea::astro::Spacecraft::DEFAULT_SOLAR_AREA;
 ```
 
 
@@ -477,7 +477,7 @@ Perturbation astrea::astro::Spacecraft::get_control_authority (
 
 **Returns:**
 
-ForceVector&lt;frames::primary&gt; The thrust of the spacecraft. 
+[**ForceVector&lt;frames::primary&gt;**](namespaceastrea_1_1astro.md#typedef-forcevector) The thrust of the spacecraft. 
 
 
 
@@ -493,7 +493,7 @@ ForceVector&lt;frames::primary&gt; The thrust of the spacecraft.
 
 _Gets the unique identifier of the spacecraft._ 
 ```C++
-inline virtual std::size_t astrea::astro::Spacecraft::get_id () const
+inline virtual std::size_t astrea::astro::Spacecraft::get_id () override const
 ```
 
 
@@ -531,7 +531,7 @@ InertiaTensor < frames::dynamic::body > astrea::astro::Spacecraft::get_inertia_t
 
 **Returns:**
 
-InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the spacecraft. 
+[**InertiaTensor&lt;frames::dynamic::body&gt;**](classastrea_1_1astro_1_1InertiaTensor.md) The inertia tensor of the spacecraft. 
 
 
 
@@ -680,7 +680,7 @@ _Gets the inertial position of the spacecraft at a specific date._
 ```C++
 virtual RadiusVector < frames::primary > astrea::astro::Spacecraft::get_position (
     const Date & date
-) const
+) override const
 ```
 
 
@@ -696,7 +696,7 @@ virtual RadiusVector < frames::primary > astrea::astro::Spacecraft::get_position
 
 **Returns:**
 
-RadiusVector&lt;frames::primary&gt; The inertial position of the spacecraft. 
+[**RadiusVector&lt;frames::primary&gt;**](namespaceastrea_1_1astro.md#typedef-radiusvector) The inertial position of the spacecraft. 
 
 
 
@@ -820,7 +820,7 @@ _Gets the inertial velocity of the spacecraft at a specific date._
 ```C++
 virtual VelocityVector < frames::primary > astrea::astro::Spacecraft::get_velocity (
     const Date & date
-) const
+) override const
 ```
 
 
@@ -836,7 +836,7 @@ virtual VelocityVector < frames::primary > astrea::astro::Spacecraft::get_veloci
 
 **Returns:**
 
-VelocityVector&lt;frames::primary&gt; The inertial velocity of the spacecraft. 
+[**VelocityVector&lt;frames::primary&gt;**](namespaceastrea_1_1astro.md#typedef-velocityvector) The inertial velocity of the spacecraft. 
 
 
 

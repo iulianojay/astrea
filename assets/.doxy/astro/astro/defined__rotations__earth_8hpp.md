@@ -10,14 +10,17 @@
 
 _Earth-specific DCM explicit specializations._ [More...](#detailed-description)
 
+* `#include <array>`
+* `#include <cmath>`
+* `#include <limits>`
 * `#include <mp-units/systems/si/math.h>`
 * `#include <math/trig.hpp>`
 * `#include <units/units.hpp>`
-* `#include <astro/eop/EarthOrientationParameters.hpp>`
 * `#include <astro/frames/definitions/body_centered_inertial_frames.hpp>`
 * `#include <astro/frames/definitions/body_fixed_frames.hpp>`
 * `#include <astro/frames/definitions/defined_rotations.hpp>`
-* `#include <astro/systems/celestial_bodies.hpp>`
+* `#include <astro/systems/celestial_bodies_impl.hpp>`
+* `#include <astro/systems/eop_interpolation.hpp>`
 * `#include <astro/systems/system_utilities.hpp>`
 * `#include <astro/time/Date.hpp>`
 
@@ -39,6 +42,7 @@ _Earth-specific DCM explicit specializations._ [More...](#detailed-description)
 | ---: | :--- |
 | namespace | [**astrea**](namespaceastrea.md) <br> |
 | namespace | [**astro**](namespaceastrea_1_1astro.md) <br> |
+| namespace | [**detail**](namespaceastrea_1_1astro_1_1detail.md) <br> |
 
 
 
@@ -47,16 +51,6 @@ _Earth-specific DCM explicit specializations._ [More...](#detailed-description)
 
 
 
-## Public Attributes
-
-| Type | Name |
-| ---: | :--- |
-|  mp\_units::quantity&lt; mp\_units::si::arcminute &gt; | [**a0**](#variable-a0)  <br> |
-|  mp\_units::quantity&lt; mp\_units::si::arcsecond &gt; | [**a1**](#variable-a1)  <br> |
-|  mp\_units::quantity&lt; mp\_units::si::arcminute &gt; | [**b0**](#variable-b0)  <br> |
-|  mp\_units::quantity&lt; mp\_units::si::arcsecond &gt; | [**b1**](#variable-b1)  <br> |
-|  std::array&lt; int8\_t, 5 &gt; | [**k**](#variable-k)  <br> |
-|  Time | [**period**](#variable-period)  <br> |
 
 
 
@@ -131,86 +125,6 @@ This file is part of Astrea.
 
 
     
-## Public Attributes Documentation
-
-
-
-
-### variable a0 
-
-```C++
-mp_units::quantity<mp_units::si::arcminute> a0;
-```
-
-
-
-
-<hr>
-
-
-
-### variable a1 
-
-```C++
-mp_units::quantity<mp_units::si::arcsecond> a1;
-```
-
-
-
-
-<hr>
-
-
-
-### variable b0 
-
-```C++
-mp_units::quantity<mp_units::si::arcminute> b0;
-```
-
-
-
-
-<hr>
-
-
-
-### variable b1 
-
-```C++
-mp_units::quantity<mp_units::si::arcsecond> b1;
-```
-
-
-
-
-<hr>
-
-
-
-### variable k 
-
-```C++
-std::array<int8_t, 5> k;
-```
-
-
-
-
-<hr>
-
-
-
-### variable period 
-
-```C++
-Time period;
-```
-
-
-
-
-<hr>
 
 ------------------------------
 The documentation for this class was generated from the following file `astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp`

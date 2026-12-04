@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::callisto::callisto\_fixed**](structastrea_1_1astro_1_1frames_1_1callisto_1_1callisto__fixed.md) | [**callisto\_fixed**](#variable-callisto_fixed)  <br> |
-|  [**astrea::astro::frames::callisto::icrf**](structastrea_1_1astro_1_1frames_1_1callisto_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::callisto::j2000**](structastrea_1_1astro_1_1frames_1_1callisto_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::callisto::callisto\_fixed | [**callisto\_fixed**](#variable-callisto_fixed)  <br> |
+|  astrea::astro::frames::callisto::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::callisto::j2000 | [**j2000**](#variable-j2000)  <br> |
 
 
 

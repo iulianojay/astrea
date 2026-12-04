@@ -1,0 +1,750 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner" kind="struct" language="C++" prot="public" final="yes">
+    <compoundname>astrea::astro::detail::UserDefinedStateInner</compoundname>
+    <basecompoundref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" prot="public" virt="non-virtual">astrea::astro::detail::UserDefinedStateInnerBase</basecompoundref>
+    <includes refid="UserDefinedState_8hpp" local="no">UserDefinedState.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a11eb203c2f415cb2b37820b52d3ff7d3" prot="public" static="no" mutable="no">
+        <type>T</type>
+        <definition>T astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::_value</definition>
+        <argsstring></argsstring>
+        <name>_value</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::_value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="249" column="7" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="249" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a3b7cdb8aa233684bd0cd978c40042153" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::UserDefinedStateInner</definition>
+        <argsstring>()=default</argsstring>
+        <name>UserDefinedStateInner</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::UserDefinedStateInner</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="126" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a7cd1115e188c8a98594728339d49a243" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::UserDefinedStateInner</definition>
+        <argsstring>(const UserDefinedStateInner &amp;)=delete</argsstring>
+        <name>UserDefinedStateInner</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::UserDefinedStateInner</qualifiedname>
+        <param>
+          <type>const UserDefinedStateInner &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="127" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1acd95e59e9fb465e6c2f56f4340bdeb17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::UserDefinedStateInner</definition>
+        <argsstring>(UserDefinedStateInner &amp;&amp;)=delete</argsstring>
+        <name>UserDefinedStateInner</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::UserDefinedStateInner</qualifiedname>
+        <param>
+          <type>UserDefinedStateInner &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="128" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a5c1527443bb1e5fd03c6fd62e1c2dd8a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>UserDefinedStateInner &amp;</type>
+        <definition>UserDefinedStateInner &amp; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::operator=</definition>
+        <argsstring>(const UserDefinedStateInner &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::operator=</qualifiedname>
+        <param>
+          <type>const UserDefinedStateInner &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="129" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1ae1172eab5c40f162c93182ace5582f04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>UserDefinedStateInner &amp;</type>
+        <definition>UserDefinedStateInner &amp; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::operator=</definition>
+        <argsstring>(UserDefinedStateInner &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::operator=</qualifiedname>
+        <param>
+          <type>UserDefinedStateInner &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="130" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a4f082978215de3d05d81dff37e59b51a" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::UserDefinedStateInner</definition>
+        <argsstring>(const T &amp;x)</argsstring>
+        <name>UserDefinedStateInner</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::UserDefinedStateInner</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="132" column="14" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="132" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a78af206fedbfb970d1ed0936afd245af" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::UserDefinedStateInner</definition>
+        <argsstring>(T &amp;&amp;x)</argsstring>
+        <name>UserDefinedStateInner</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::UserDefinedStateInner</qualifiedname>
+        <param>
+          <type>T &amp;&amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="137" column="14" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="137" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a68cd50159c5d3b3b301474150f3f4723" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::force_to_double_vector</definition>
+        <argsstring>() const final</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::force_to_double_vector</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1adf0adfa7a9bb81ad640986b432a8aa3c">force_to_double_vector</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="142" column="17" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="142" bodyend="142"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1ad7008d8dd16004253af06b659135456e" prot="public" static="no" const="no" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::from_double_vector</definition>
+        <argsstring>(const std::vector&lt; double &gt; &amp;vec) final</argsstring>
+        <name>from_double_vector</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::from_double_vector</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1aa91ddc169a5e5a6d6ceeaaa4f68804af">from_double_vector</reimplements>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>vec</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="144" column="10" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="144" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a691b2331aeafdf2b89dc8fcc6def3a34" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; UserDefinedStateInnerBase &gt; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::add</definition>
+        <argsstring>(const UserDefinedStateInnerBase &amp;other) const final</argsstring>
+        <name>add</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::add</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1aaa464899a24cf9697e7d742ae1f29afc">add</reimplements>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="146" column="21" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="146" bodyend="150"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a760d05015f29c89b0421c47bc6599568" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; UserDefinedStateInnerBase &gt; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::subtract</definition>
+        <argsstring>(const UserDefinedStateInnerBase &amp;other) const final</argsstring>
+        <name>subtract</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::subtract</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a94229b4b9a522961eeaf9d04baf77760">subtract</reimplements>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="152" column="21" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="152" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a1f0ca05565b75796ba08add5f4a5ae25" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; UserDefinedStateInnerBase &gt; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::multiply</definition>
+        <argsstring>(const Unitless &amp;scalar) const final</argsstring>
+        <name>multiply</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::multiply</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a08eb5479da6f673e1b1aa3e49bf7202a">multiply</reimplements>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="158" column="21" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="158" bodyend="161"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a9f3183e88e503067e811fc3c4fb81e73" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; UserDefinedStateInnerBase &gt; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::divide</definition>
+        <argsstring>(const Unitless &amp;scalar) const final</argsstring>
+        <name>divide</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::divide</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a65a2718d46b38735fd042887500e4d11">divide</reimplements>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="163" column="21" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="163" bodyend="166"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a772e4a22f406dd12c68e02ee6e1e5a0e" prot="public" static="no" const="no" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::inplace_add</definition>
+        <argsstring>(const UserDefinedStateInnerBase &amp;other) final</argsstring>
+        <name>inplace_add</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::inplace_add</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1ae39cfc90adf01564acdf9d1c23edeedb">inplace_add</reimplements>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="168" column="10" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="168" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a0fe4f6c585b842adba481118b10accd1" prot="public" static="no" const="no" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::inplace_subtract</definition>
+        <argsstring>(const UserDefinedStateInnerBase &amp;other) final</argsstring>
+        <name>inplace_subtract</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::inplace_subtract</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a48ace3cc1b2bacb904ef277f114e871e">inplace_subtract</reimplements>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="169" column="10" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="169" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1aa2a11c7ff8c7e449b468507ef6daabcf" prot="public" static="no" const="no" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::inplace_multiply</definition>
+        <argsstring>(const Unitless &amp;scalar) final</argsstring>
+        <name>inplace_multiply</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::inplace_multiply</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1aaf8ff4c866e45f07bf2a279a0988f8bf">inplace_multiply</reimplements>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="170" column="10" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="170" bodyend="170"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a37917b9d225e1e9cb02cd2bdbaab8077" prot="public" static="no" const="no" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::inplace_divide</definition>
+        <argsstring>(const Unitless &amp;scalar) final</argsstring>
+        <name>inplace_divide</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::inplace_divide</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a1ac786cc9d92ca68861669eb3510ef84">inplace_divide</reimplements>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="171" column="10" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="171" bodyend="171"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a5a7c547cf57ef255c5b064b782617bbe" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::equals</definition>
+        <argsstring>(const UserDefinedStateInnerBase &amp;other) const final</argsstring>
+        <name>equals</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::equals</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1abb21d4777008db58d733687f4d891482">equals</reimplements>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="173" column="10" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="173" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a52aa0e49a563aea4df93a9574ec976bd" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; UserDefinedStateInnerBase &gt; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::clone</definition>
+        <argsstring>() const final</argsstring>
+        <name>clone</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::clone</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1ab186b7fe5bd910576890b75ca137150b">clone</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="179" column="21" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="179" bodyend="182"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a3c186341c97fd1e9e250d759d499a318" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>const void *</type>
+        <definition>const void * astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::get_ptr</definition>
+        <argsstring>() const final</argsstring>
+        <name>get_ptr</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::get_ptr</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a2f6231cdd578f70b52831b585f9331cc">get_ptr</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="184" column="16" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="184" bodyend="184"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1ac0e67135ab9093f586fc368082d3390d" prot="public" static="no" const="no" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>void *</type>
+        <definition>void * astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::get_ptr</definition>
+        <argsstring>() final</argsstring>
+        <name>get_ptr</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::get_ptr</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a0a04f4c6209b62313f2e45d9df7abc7d">get_ptr</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="185" column="10" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="185" bodyend="185"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1af2963d795bf419073508380d90e6f99f" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>const std::type_info &amp;</type>
+        <definition>const std::type_info &amp; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::type</definition>
+        <argsstring>() const final</argsstring>
+        <name>type</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::type</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a803f989ced459b310879aa27012925d6">type</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="187" column="26" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="187" bodyend="187"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1ac06eb340db327f31ac87e5255d8c7e9f" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>std::string</type>
+        <definition>std::string astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::get_name</definition>
+        <argsstring>() const final</argsstring>
+        <name>get_name</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::get_name</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1ab1c71465fccff7f2a1b34f966030703e">get_name</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="189" column="17" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="189" bodyend="189"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1afe81d1482f11a610945a041bbd769098" prot="public" static="no" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::stream</definition>
+        <argsstring>(std::ostream &amp;os) const final</argsstring>
+        <name>stream</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::stream</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a58f9f0e1e5bb7c79382e51f7491b562f">stream</reimplements>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="191" column="18" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="191" bodyend="195"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a3376a17d4c73de6e5ca551b6c2013e73" prot="public" static="no" const="yes" explicit="no" inline="no" final="yes" virt="virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref></type>
+        <definition>UserDefinedStatePartial astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::divide_by_time</definition>
+        <argsstring>(const Time &amp;divisor) const final</argsstring>
+        <name>divide_by_time</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::divide_by_time</qualifiedname>
+        <reimplements refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1a1ffbacc088afd559ce38411face7cf08">divide_by_time</reimplements>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="197" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="595" bodyend="598"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a96b650cf6bc1324a3dbd999b3e0e3fb7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const T &amp;</type>
+        <definition>const T &amp; astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::cast_other</definition>
+        <argsstring>(const UserDefinedStateInnerBase &amp;other) const</argsstring>
+        <name>cast_other</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::cast_other</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" kindref="compound">UserDefinedStateInnerBase</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="241" column="13" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="241" bodyend="247"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1aef5a785a1bf9ff3ef7b52c4ddd64be23" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref></type>
+        <definition>UserDefinedStatePartial astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::divide_by_time_impl</definition>
+        <argsstring>(const U &amp;value, const Time &amp;divisor)</argsstring>
+        <name>divide_by_time_impl</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::divide_by_time_impl</qualifiedname>
+        <param>
+          <type>const U &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>divisor</declname>
+        </param>
+    <requiresclause>requires { value / divisor; }    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="200" column="36" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="602" bodyend="606"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a0839ac4fc60d981be309ec3685e19ed0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref></type>
+        <definition>static UserDefinedStatePartial astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::divide_by_time_impl</definition>
+        <argsstring>(const U &amp;value, const Time &amp;divisor)</argsstring>
+        <name>divide_by_time_impl</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::divide_by_time_impl</qualifiedname>
+        <param>
+          <type>const U &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="204" column="36"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a7f2c42e3a88aeb7ff56c43b7ab646ebb" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::from_double_vector_impl</definition>
+        <argsstring>(U &amp;value, const std::vector&lt; double &gt; &amp;vec)</argsstring>
+        <name>from_double_vector_impl</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::from_double_vector_impl</qualifiedname>
+        <param>
+          <type>U &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>vec</declname>
+        </param>
+    <requiresclause>(HasMutatingFromDoubleVector&lt;U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="208" column="17" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="208" bodyend="211"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a471b237b3428cc240fbf8f27bb3dd01a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::from_double_vector_impl</definition>
+        <argsstring>(U &amp;value, const std::vector&lt; double &gt; &amp;vec)</argsstring>
+        <name>from_double_vector_impl</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::from_double_vector_impl</qualifiedname>
+        <param>
+          <type>U &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>vec</declname>
+        </param>
+    <requiresclause>(!HasMutatingFromDoubleVector&lt;U&gt; &amp;&amp; HasStaticFromDoubleVector&lt;U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="215" column="17" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="215" bodyend="218"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a57fa6661be4c551c29c4d55a0b467686" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::from_double_vector_impl</definition>
+        <argsstring>(U &amp;value, const std::vector&lt; double &gt; &amp;vec)</argsstring>
+        <name>from_double_vector_impl</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::from_double_vector_impl</qualifiedname>
+        <param>
+          <type>U &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>vec</declname>
+        </param>
+    <requiresclause>(!HasMutatingFromDoubleVector&lt;U&gt; &amp;&amp; !HasStaticFromDoubleVector&lt;U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="222" column="17" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="222" bodyend="225"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a126e17920b208857b770b269e5488014" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>static std::string astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::get_name_impl</definition>
+        <argsstring>(const U &amp;)</argsstring>
+        <name>get_name_impl</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::get_name_impl</qualifiedname>
+        <param>
+          <type>const U &amp;</type>
+        </param>
+    <requiresclause>(!HasGetName&lt;U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="229" column="24" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="229" bodyend="232"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a4a08b3d188ac0e37644b13ee828a0783" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>static std::string astrea::astro::detail::UserDefinedStateInner&lt; T &gt;::get_name_impl</definition>
+        <argsstring>(const U &amp;value)</argsstring>
+        <name>get_name_impl</name>
+        <qualifiedname>astrea::astro::detail::UserDefinedStateInner::get_name_impl</qualifiedname>
+        <param>
+          <type>const U &amp;</type>
+          <declname>value</declname>
+        </param>
+    <requiresclause>(HasGetName&lt;U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="236" column="24" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="236" bodyend="239"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Template class for type-erased user-defined state implementations. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The concrete type of the user-defined state. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::detail::UserDefinedStateInner&lt; T &gt;</label>
+        <link refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::detail::UserDefinedStateInnerBase</label>
+        <link refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::detail::UserDefinedStateInner&lt; T &gt;</label>
+        <link refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::detail::UserDefinedStateInnerBase</label>
+        <link refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="124" column="1" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="124" bodyend="250"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a11eb203c2f415cb2b37820b52d3ff7d3" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>_value</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a691b2331aeafdf2b89dc8fcc6def3a34" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>add</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a96b650cf6bc1324a3dbd999b3e0e3fb7" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>cast_other</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a52aa0e49a563aea4df93a9574ec976bd" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>clone</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a9f3183e88e503067e811fc3c4fb81e73" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>divide</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a3376a17d4c73de6e5ca551b6c2013e73" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>divide_by_time</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1aef5a785a1bf9ff3ef7b52c4ddd64be23" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>divide_by_time_impl</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a0839ac4fc60d981be309ec3685e19ed0" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>divide_by_time_impl</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a5a7c547cf57ef255c5b064b782617bbe" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>equals</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a68cd50159c5d3b3b301474150f3f4723" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>force_to_double_vector</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1ad7008d8dd16004253af06b659135456e" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>from_double_vector</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a7f2c42e3a88aeb7ff56c43b7ab646ebb" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>from_double_vector_impl</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a471b237b3428cc240fbf8f27bb3dd01a" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>from_double_vector_impl</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a57fa6661be4c551c29c4d55a0b467686" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>from_double_vector_impl</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1ac06eb340db327f31ac87e5255d8c7e9f" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>get_name</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a126e17920b208857b770b269e5488014" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>get_name_impl</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a4a08b3d188ac0e37644b13ee828a0783" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>get_name_impl</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a3c186341c97fd1e9e250d759d499a318" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>get_ptr</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1ac0e67135ab9093f586fc368082d3390d" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>get_ptr</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a772e4a22f406dd12c68e02ee6e1e5a0e" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>inplace_add</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a37917b9d225e1e9cb02cd2bdbaab8077" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>inplace_divide</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1aa2a11c7ff8c7e449b468507ef6daabcf" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>inplace_multiply</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a0fe4f6c585b842adba481118b10accd1" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>inplace_subtract</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a1f0ca05565b75796ba08add5f4a5ae25" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>multiply</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a5c1527443bb1e5fd03c6fd62e1c2dd8a" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1ae1172eab5c40f162c93182ace5582f04" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1afe81d1482f11a610945a041bbd769098" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>stream</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a760d05015f29c89b0421c47bc6599568" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>subtract</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1af2963d795bf419073508380d90e6f99f" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>type</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a3b7cdb8aa233684bd0cd978c40042153" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>UserDefinedStateInner</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a7cd1115e188c8a98594728339d49a243" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>UserDefinedStateInner</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1acd95e59e9fb465e6c2f56f4340bdeb17" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>UserDefinedStateInner</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a4f082978215de3d05d81dff37e59b51a" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>UserDefinedStateInner</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner_1a78af206fedbfb970d1ed0936afd245af" prot="public" virt="non-virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>UserDefinedStateInner</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase_1ab7d1c93029babd33760e3fc2251182e2" prot="public" virt="virtual"><scope>astrea::astro::detail::UserDefinedStateInner</scope><name>~UserDefinedStateInnerBase</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

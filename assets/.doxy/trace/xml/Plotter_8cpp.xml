@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="Plotter_8cpp" kind="file" language="C++">
     <compoundname>Plotter.cpp</compoundname>
     <includes refid="Plotter_8hpp" local="no">trace/analysis/plots/Plotter.hpp</includes>
@@ -28,7 +28,7 @@
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -85,12 +85,28 @@
         <childnode refid="21" relation="include">
         </childnode>
       </node>
-      <node id="39">
+      <node id="43">
         <label>trace/platforms/AccessObject.hpp</label>
         <link refid="AccessObject_8hpp"/>
-        <childnode refid="40" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>trace/platforms/ground/GeoRegion.hpp</label>
+        <link refid="GeoRegion_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
@@ -106,6 +122,8 @@
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
@@ -114,17 +132,19 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
       </node>
-      <node id="32">
+      <node id="36">
         <label>trace/platforms/ground/GroundPoint.hpp</label>
         <link refid="GroundPoint_8hpp"/>
-        <childnode refid="33" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
@@ -132,33 +152,33 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
         <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="39" relation="include">
         </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
         <childnode refid="23" relation="include">
         </childnode>
       </node>
-      <node id="41">
+      <node id="45">
         <label>trace/risesets/AccessArray.hpp</label>
         <link refid="AccessArray_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
       <node id="19">
@@ -191,12 +211,12 @@
         <childnode refid="11" relation="include">
         </childnode>
       </node>
-      <node id="42">
+      <node id="46">
         <label>trace/types/IdPair.hpp</label>
         <link refid="IdPair_8hpp_source"/>
         <childnode refid="24" relation="include">
         </childnode>
-        <childnode refid="43" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
       </node>
       <node id="21">
@@ -237,10 +257,10 @@
       <node id="25">
         <label>astro/frames.hpp</label>
       </node>
-      <node id="34">
+      <node id="38">
         <label>astro/frames/framework/CartesianVector.hpp</label>
       </node>
-      <node id="35">
+      <node id="39">
         <label>astro/state/angular_elements.hpp</label>
       </node>
       <node id="26">
@@ -249,13 +269,13 @@
       <node id="8">
         <label>astro/systems/celestial_bodies/Earth/Earth.hpp</label>
       </node>
-      <node id="36">
-        <label>astro/systems/property_getters.hpp</label>
+      <node id="40">
+        <label>astro/systems/celestial_body_utilities.hpp</label>
       </node>
       <node id="11">
         <label>astro/systems/system_concepts.hpp</label>
       </node>
-      <node id="37">
+      <node id="41">
         <label>astro/time/Date.hpp</label>
       </node>
       <node id="29">
@@ -270,7 +290,7 @@
       <node id="3">
         <label>filesystem</label>
       </node>
-      <node id="43">
+      <node id="47">
         <label>functional</label>
       </node>
       <node id="15">
@@ -279,7 +299,7 @@
       <node id="6">
         <label>matplot/matplot.h</label>
       </node>
-      <node id="40">
+      <node id="44">
         <label>memory</label>
       </node>
       <node id="18">
@@ -291,13 +311,19 @@
       <node id="13">
         <label>mp-units/systems/si.h</label>
       </node>
-      <node id="30">
-        <label>ranges</label>
+      <node id="35">
+        <label>nlohmann/json.hpp</label>
       </node>
-      <node id="33">
-        <label>sstream</label>
+      <node id="30">
+        <label>optional</label>
       </node>
       <node id="31">
+        <label>ranges</label>
+      </node>
+      <node id="37">
+        <label>sstream</label>
+      </node>
+      <node id="32">
         <label>stdexcept</label>
       </node>
       <node id="4">
@@ -306,8 +332,11 @@
       <node id="9">
         <label>units/units.hpp</label>
       </node>
-      <node id="38">
+      <node id="42">
         <label>utilities/IdProvider.hpp</label>
+      </node>
+      <node id="34">
+        <label>utility</label>
       </node>
       <node id="5">
         <label>vector</label>
@@ -427,7 +456,7 @@
 <codeline lineno="103"><highlight class="normal"></highlight></codeline>
 <codeline lineno="104"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>plotting</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="105"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="106"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/trace/trace/analysis/plots/Plotter.cpp"/>
   </compounddef>

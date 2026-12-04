@@ -1,0 +1,766 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1MeanElementsInterface" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::MeanElementsInterface</compoundname>
+    <includes refid="MeanElementsInterface_8hpp" local="no">MeanElementsInterface.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Derived_T</type>
+      </param>
+      <param>
+        <type>IsFrame auto</type>
+        <declname>_frame_</declname>
+        <defname>_frame_</defname>
+      </param>
+      <param>
+        <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+        <declname>_theory_</declname>
+        <defname>_theory_</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Elements_T</declname>
+        <defname>Elements_T</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1MeanElementsInterface_1a3b07146a91c0bd419fd5a62f35075388" prot="public" static="no">
+        <type>void</type>
+        <definition>using astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::MeanElementsTag =  void</definition>
+        <argsstring></argsstring>
+        <name>MeanElementsTag</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::MeanElementsTag</qualifiedname>
+        <briefdescription>
+<para>Tag type used to detect mean element sets. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="48" column="5" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" prot="public" static="no">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>&lt; sizeof...(Elements_T), 1, Elements_T... &gt;</type>
+        <definition>using astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::ArrayType =  ElementMatrix&lt;sizeof...(Elements_T), 1, Elements_T...&gt;</definition>
+        <argsstring></argsstring>
+        <name>ArrayType</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::ArrayType</qualifiedname>
+        <briefdescription>
+<para>The underlying array type representing the elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="49" column="5" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::frame</definition>
+        <argsstring></argsstring>
+        <name>frame</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::frame</qualifiedname>
+        <initializer>= _frame_</initializer>
+        <briefdescription>
+<para>The reference frame of the mean elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="51" column="27" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementsInterface_1a5d1caee5a5d98f6ba55393d399a9571e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+        <definition>MeanElementTheory astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::theory</definition>
+        <argsstring></argsstring>
+        <name>theory</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::theory</qualifiedname>
+        <initializer>= _theory_</initializer>
+        <briefdescription>
+<para>The mean element theory the elements were created with. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="52" column="40" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" prot="protected" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" kindref="member">ArrayType</ref></type>
+        <definition>ArrayType astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::_elements</definition>
+        <argsstring></argsstring>
+        <name>_elements</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::_elements</qualifiedname>
+        <briefdescription>
+<para>The underlying array of mean elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="254" column="15" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="254" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::MeanElementsInterface</definition>
+        <argsstring>()=default</argsstring>
+        <name>MeanElementsInterface</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::MeanElementsInterface</qualifiedname>
+        <briefdescription>
+<para>Default constructor for MeanElements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="57" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a3f16c53922b84446d4b8ed39a383aa28" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::MeanElementsInterface</definition>
+        <argsstring>(const Elements_T &amp;... elements)</argsstring>
+        <name>MeanElementsInterface</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::MeanElementsInterface</qualifiedname>
+        <param>
+          <type>const Elements_T &amp;...</type>
+          <declname>elements</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for MeanElements with specified elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The elements to initialize the MeanElements with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="64" column="22" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="64" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a38beb2eb6794d58214410da136702e0f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::MeanElementsInterface</definition>
+        <argsstring>(const ArrayType &amp;elements)</argsstring>
+        <name>MeanElementsInterface</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::MeanElementsInterface</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" kindref="member">ArrayType</ref> &amp;</type>
+          <declname>elements</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for MeanElements with an existing array of elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The array of elements to initialize the MeanElements with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="74" column="22" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="74" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1aba179200b67b394224de963693e89de5" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::MeanElementsInterface</definition>
+        <argsstring>(ArrayType &amp;&amp;elements)</argsstring>
+        <name>MeanElementsInterface</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::MeanElementsInterface</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" kindref="member">ArrayType</ref> &amp;&amp;</type>
+          <declname>elements</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for MeanElements by moving an existing array of elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The array of elements to move into the MeanElements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="84" column="22" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="84" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1aaa1c93fc54134eea52e9aaf7f423ca2d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>idx</declname>
+            <defname>idx</defname>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::get</definition>
+        <argsstring>()</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::get</qualifiedname>
+        <briefdescription>
+<para>Access an element of the array by its flat index. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The flat index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element at the specified index. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="96" column="27" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="96" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ae813e775a4aef4109cdcb5ca3cce03ba" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>idx</declname>
+            <defname>idx</defname>
+          </param>
+        </templateparamlist>
+        <type>const auto &amp;</type>
+        <definition>const auto &amp; astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::get</definition>
+        <argsstring>() const</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::get</qualifiedname>
+        <briefdescription>
+<para>Access an element of the array by its flat index (const version). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The flat index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element at the specified index. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="108" column="33" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="108" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::operator+</definition>
+        <argsstring>(const Derived_T &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator+</qualifiedname>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Element-wise addition. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element-wise sum. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="119" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="119" bodyend="119"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::operator+=</definition>
+        <argsstring>(const Derived_T &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator+=</qualifiedname>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Element-wise addition assignment. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="127" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="127" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::operator-</definition>
+        <argsstring>() const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator-</qualifiedname>
+        <briefdescription>
+<para>Unary negation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The negated elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="138" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="138" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::operator-</definition>
+        <argsstring>(const Derived_T &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator-</qualifiedname>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Element-wise subtraction. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element-wise difference. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="146" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="146" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::operator-=</definition>
+        <argsstring>(const Derived_T &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator-=</qualifiedname>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Element-wise subtraction assignment. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="154" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="154" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a42f849004f2df866bdc784fa2dda3d06" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::operator*</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator*</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Multiplication by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to multiply by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The scaled elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="175" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="175" bodyend="178"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a0c49d371268aaa5f11076badb93ab860" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::operator*=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator*=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Multiplication assignment by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to multiply by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="188" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="188" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a50c94d9452c2fc2d7c53a6057f0237d1" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::operator/</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator/</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Division by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The scaled elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="202" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="202" bodyend="205"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ab3b0521cb7468b18a417d24d50674426" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::operator/=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator/=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Division assignment by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="215" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="215" bodyend="219"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::force_to_element_array</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_element_array</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::force_to_element_array</qualifiedname>
+        <briefdescription>
+<para>Convert to a raw <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> containing the elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="226" column="27" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="226" bodyend="226"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" kindref="member">ArrayType::TupleType</ref></type>
+        <definition>ArrayType::TupleType astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::force_to_tuple</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_tuple</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::force_to_tuple</qualifiedname>
+        <briefdescription>
+<para>Convert to a raw tuple. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A tuple containing the elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="233" column="52" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="233" bodyend="233"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::force_to_double_vector</qualifiedname>
+        <briefdescription>
+<para>Flatten to a 1D vector of doubles. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A std::vector&lt;double&gt; representing the flattened elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="240" column="27" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="240" bodyend="240"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanElementsInterface_1a3b9e0484a608a28a3446ff48dd5390a7" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool operator==</definition>
+        <argsstring>(const Derived_T &amp;lhs, const Derived_T &amp;rhs)</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::operator==</qualifiedname>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Equality comparison. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Use a hidden-friend non-member to avoid C++20 rewritten-member ambiguity warnings with <computeroutput>x == y</computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="165" column="34" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="165" bodyend="165"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T</type>
+        <definition>static constexpr Derived_T astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::from_double_vector</definition>
+        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
+        <name>from_double_vector</name>
+        <qualifiedname>astrea::astro::MeanElementsInterface::from_double_vector</qualifiedname>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>vec</declname>
+        </param>
+        <briefdescription>
+<para>Create mean elements from a std::vector of doubles. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vec</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The std::vector&lt;double&gt; to convert. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The mean elements represented by the vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="248" column="39" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="248" bodyend="251"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Base class for mean orbital element sets. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Mean elements are only meaningful relative to the analytical theory that produced them, so unlike the osculating <ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface" kindref="compound">OrbitalElementsInterface</ref> this interface carries the <ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref> alongside the frame. Arithmetic is only defined between sets of the same type, i.e. the same element set, frame and theory, so mean elements can never be silently mixed with osculating elements or with mean elements from a different theory.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Derived_T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The derived element set (CRTP). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The reference frame of the elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_theory_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean element theory the elements were created with. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Elements_T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements, in order. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::ElementMatrix&lt; sizeof...(Elements_T), 1, Elements_T... &gt;</label>
+        <link refid="structastrea_1_1astro_1_1ElementMatrix"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementsInterface"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>_elements</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="46" column="1" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="46" bodyend="255"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>force_to_tuple</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>frame</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aaa1c93fc54134eea52e9aaf7f423ca2d" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae813e775a4aef4109cdcb5ca3cce03ba" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3f16c53922b84446d4b8ed39a383aa28" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a38beb2eb6794d58214410da136702e0f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aba179200b67b394224de963693e89de5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b07146a91c0bd419fd5a62f35075388" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>MeanElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a42f849004f2df866bdc784fa2dda3d06" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a0c49d371268aaa5f11076badb93ab860" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a50c94d9452c2fc2d7c53a6057f0237d1" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab3b0521cb7468b18a417d24d50674426" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b9e0484a608a28a3446ff48dd5390a7" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a5d1caee5a5d98f6ba55393d399a9571e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>theory</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

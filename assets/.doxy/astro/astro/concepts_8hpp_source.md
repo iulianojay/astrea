@@ -9,6 +9,7 @@
 
 ```C++
 
+
 #pragma once
 
 #include <concepts>
@@ -25,17 +26,17 @@ concept IsConstructableTo = requires(T elements, const GravParam& mu) {
     { U(elements, mu) };
 };
 
-template <typename T, IsFrame auto frame>
+template <typename T, auto frame>
 concept HasDirectCartesianConversion = requires(const T elements, const GravParam& mu) {
     { elements.to_cartesian(mu) } -> std::same_as<Cartesian<frame>>;
 };
 
-template <typename T, IsFrame auto frame>
+template <typename T, auto frame>
 concept HasDirectKeplerianConversion = requires(const T elements, const GravParam& mu) {
     { elements.to_keplerian(mu) } -> std::same_as<Keplerian<frame>>;
 };
 
-template <typename T, IsFrame auto frame>
+template <typename T, auto frame>
 concept HasDirectEquinoctialConversion = requires(const T elements, const GravParam& mu) {
     { elements.to_equinoctial(mu) } -> std::same_as<Equinoctial<frame>>;
 };
@@ -72,6 +73,9 @@ template <typename T>
 concept HasGetName = requires(const T event) {
     { event.get_name() } -> std::same_as<std::string>;
 };
+
+template <typename T, typename U>
+concept IsSameUnderlyingType = std::is_same_v<std::remove_cvref_t<T>, std::remove_cvref_t<U>>;
 
 } // namespace astro
 } // namespace astrea

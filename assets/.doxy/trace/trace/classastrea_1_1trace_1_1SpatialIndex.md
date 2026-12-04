@@ -53,11 +53,12 @@ _Spatial index for efficient ground point queries._ [More...](#detailed-descript
 | Type | Name |
 | ---: | :--- |
 |   | [**SpatialIndex**](#function-spatialindex-12) (const Angle & binSize=10.0 \*mp\_units::si::unit\_symbols::deg) <br>_Construct spatial index with specified bin size._  |
-|   | [**SpatialIndex**](#function-spatialindex-22) (const [**GroundPointRefVec**](namespaceastrea_1_1trace.md#typedef-groundpointrefvec) & groundPoints) <br>_Construct spatial index and populate with ground points._  |
+|   | [**SpatialIndex**](#function-spatialindex-22) (const [**GroundPointRefVec**](namespaceastrea_1_1trace.md#typedef-groundpointrefvec) & groundPoints, const Angle & binSize=10.0 \*mp\_units::si::unit\_symbols::deg) <br>_Construct spatial index and populate with ground points._  |
 |  void | [**add\_ground\_point**](#function-add_ground_point) (std::size\_t groundPointIdx, const Angle & lat, const Angle & lon) <br>_Add a ground point to the index._  |
 |  void | [**clear**](#function-clear) () <br>_Clear all ground points from the index._  |
 |  std::vector&lt; std::size\_t &gt; | [**get\_all\_ground\_points**](#function-get_all_ground_points) () const<br>_Get all ground point indices._  |
-|  std::unordered\_set&lt; std::size\_t &gt; | [**get\_nearby\_ground\_points**](#function-get_nearby_ground_points) (const Angle & lat, const Angle & lon, const Angle & radius) const<br>_Get ground points within a radius of a lat/lon position._  |
+|  std::unordered\_set&lt; std::size\_t &gt; | [**get\_nearby\_ground\_points**](#function-get_nearby_ground_points-12) (const Angle & lat, const Angle & lon, const Angle & radius) const<br>_Get a conservative set of ground points near a lat/lon position._  |
+|  void | [**get\_nearby\_ground\_points**](#function-get_nearby_ground_points-22) (const Angle & lat, const Angle & lon, const Angle & radius, std::vector&lt; std::size\_t &gt; & out) const<br>_Append the indices returned by get\_nearby\_ground\_points to a caller-owned buffer._  |
 
 
 
@@ -130,7 +131,8 @@ astrea::trace::SpatialIndex::SpatialIndex (
 _Construct spatial index and populate with ground points._ 
 ```C++
 astrea::trace::SpatialIndex::SpatialIndex (
-    const GroundPointRefVec & groundPoints
+    const GroundPointRefVec & groundPoints,
+    const Angle & binSize=10.0 *mp_units::si::unit_symbols::deg
 ) 
 ```
 
@@ -142,6 +144,7 @@ astrea::trace::SpatialIndex::SpatialIndex (
 
 
 * `groundPoints` Vector of ground points to add to the index 
+* `binSize` Angular size of each bin 
 
 
 
@@ -222,9 +225,9 @@ std::vector&lt;std::size\_t&gt; Vector of all ground point indices in the index
 
 
 
-### function get\_nearby\_ground\_points 
+### function get\_nearby\_ground\_points [1/2]
 
-_Get ground points within a radius of a lat/lon position._ 
+_Get a conservative set of ground points near a lat/lon position._ 
 ```C++
 std::unordered_set< std::size_t > astrea::trace::SpatialIndex::get_nearby_ground_points (
     const Angle & lat,
@@ -248,8 +251,44 @@ std::unordered_set< std::size_t > astrea::trace::SpatialIndex::get_nearby_ground
 
 **Returns:**
 
-Set of ground point indices within radius 
+Set containing all ground points within radius, possibly including extra points in overlapping bins. 
 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_nearby\_ground\_points [2/2]
+
+_Append the indices returned by get\_nearby\_ground\_points to a caller-owned buffer._ 
+```C++
+void astrea::trace::SpatialIndex::get_nearby_ground_points (
+    const Angle & lat,
+    const Angle & lon,
+    const Angle & radius,
+    std::vector< std::size_t > & out
+) const
+```
+
+
+
+Allocation-free once the buffer has grown, which matters in per-satellite, per-timestep loops. Each ground point lives in exactly one bin, so the appended indices are unique, but unordered.
+
+
+
+
+**Parameters:**
+
+
+* `lat` Latitude of center point 
+* `lon` Longitude of center point 
+* `radius` Angular radius to search 
+* `out` Buffer the nearby ground point indices are appended to (not cleared). 
 
 
 

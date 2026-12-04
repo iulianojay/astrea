@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1IsElementMatrixT_3_01ElementMatrix_3_01R_00_01C_00_01Es_8_8_8_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::IsElementMatrixT&lt; ElementMatrix&lt; R, C, Es... &gt; &gt;</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::false_type</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">std::true_type</basecompoundref>
+    <includes refid="element__matrix__concepts_8hpp" local="no">element_matrix_concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>std::size_t</type>
+        <declname>R</declname>
+        <defname>R</defname>
+      </param>
+      <param>
+        <type>std::size_t</type>
+        <declname>C</declname>
+        <defname>C</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Es</declname>
+        <defname>Es</defname>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+<para>Specialization of <ref refid="structastrea_1_1astro_1_1IsElementMatrixT" kindref="compound">IsElementMatrixT</ref> for <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> types. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Es</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::IsElementMatrixT&lt; ElementMatrix&lt; R, C, Es... &gt; &gt;</label>
+        <link refid="structastrea_1_1astro_1_1IsElementMatrixT_3_01ElementMatrix_3_01R_00_01C_00_01Es_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::false_type</label>
+      </node>
+      <node id="3">
+        <label>std::true_type</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::IsElementMatrixT&lt; ElementMatrix&lt; R, C, Es... &gt; &gt;</label>
+        <link refid="structastrea_1_1astro_1_1IsElementMatrixT_3_01ElementMatrix_3_01R_00_01C_00_01Es_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::false_type</label>
+      </node>
+      <node id="3">
+        <label>std::true_type</label>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="108" column="1" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="108" bodyend="108"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

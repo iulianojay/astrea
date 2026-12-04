@@ -41,8 +41,8 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::uranus\_barycenter::icrf**](structastrea_1_1astro_1_1frames_1_1uranus__barycenter_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::uranus\_barycenter::j2000**](structastrea_1_1astro_1_1frames_1_1uranus__barycenter_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::uranus\_barycenter::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::uranus\_barycenter::j2000 | [**j2000**](#variable-j2000)  <br> |
 
 
 

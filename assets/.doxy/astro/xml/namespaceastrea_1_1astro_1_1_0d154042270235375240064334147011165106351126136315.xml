@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespaceastrea_1_1astro_1_1_0d154042270235375240064334147011165106351126136315" kind="namespace" language="C++">
+    <compoundname>astrea::astro</compoundname>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespaceastrea_1_1astro_1_1_0d154042270235375240064334147011165106351126136315_1ae2f59c3602137b515cf1c19f25ddd63c" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>ConicType</name>
+        <qualifiedname>astrea::astro::ConicType</qualifiedname>
+        <enumvalue id="namespaceastrea_1_1astro_1_1_0d154042270235375240064334147011165106351126136315_1ae2f59c3602137b515cf1c19f25ddd63cabb9cd4cd1613cb4705a6214c5ec01780" prot="public">
+          <name>ELLIPTIC</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespaceastrea_1_1astro_1_1_0d154042270235375240064334147011165106351126136315_1ae2f59c3602137b515cf1c19f25ddd63ca332a2a49fc3e2dcb82f1dacbbef4e980" prot="public">
+          <name>HYPERBOLIC</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/utilities/conversions.cpp" line="38" column="1" bodyfile="astrea/astro/astro/utilities/conversions.cpp" bodystart="38" bodyend="38"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/utilities/conversions.cpp" line="33" column="1"/>
+  </compounddef>
+</doxygen>

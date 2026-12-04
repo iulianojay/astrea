@@ -6280,12 +6280,8 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr bool</td>
+<td style="text-align: right;">bool</td>
 <td style="text-align: left;"><a href="#variable-is_steady"><strong>is_steady</strong></a>   = <code>false</code><br><em>TDB is not a steady clock; it is anchored to TAI.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">constexpr auto</td>
-<td style="text-align: left;"><a href="#variable-jdref"><strong>jdRef</strong></a>   = <code>[**JulianDateClock::duration**](structastrea_1_1astro_1_1JulianDateClock.md#typedef-duration){ 2451545.0 }</code><br></td>
 </tr>
 </tbody>
 </table>
@@ -6313,7 +6309,7 @@ You're not viewing the latest version.
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p><a href="../classastrea_1_1astro_1_1Geocentric/"><strong>Geocentric</strong></a> Coordinate Time is a continuous time scale defined by the IAU. It is related to Terrestrial Time (TT) by a linear transformation that accounts for the relativistic effects of Earth's gravitational potential. TCG is commonly used in astrodynamics for high-precision timekeeping in the vicinity of Earth. </p>
+<p>Barycentric Dynamical Time is the independent time argument of barycentric ephemerides. It differs from Terrestrial Time (TT) only by periodic terms caused by the eccentricity of Earth's orbit, the largest of which is ~1.66 ms. This clock uses the two leading periodic terms, which agree with the full series to ~30 us. </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="typedef-duration">typedef duration<a class="headerlink" href="#typedef-duration" title="Permanent link">&para;</a></h3>
 <p><em>The duration type, representing time in seconds.</em> 
@@ -6341,21 +6337,16 @@ You're not viewing the latest version.
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-is_steady">variable is_steady<a class="headerlink" href="#variable-is_steady" title="Permanent link">&para;</a></h3>
 <p><em>TDB is not a steady clock; it is anchored to TAI.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">BarycentricDynamicalTimeClock</span><span class="o">::</span><span class="n">is_steady</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">BarycentricDynamicalTimeClock</span><span class="o">::</span><span class="n">is_steady</span><span class="p">;</span>
 </span></code></pre></div></p>
-<hr>
-
-<h3 id="variable-jdref">variable jdRef<a class="headerlink" href="#variable-jdref" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">BarycentricDynamicalTimeClock</span><span class="o">::</span><span class="n">jdRef</span><span class="p">;</span>
-</span></code></pre></div>
 <hr>
 <h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-from_sys">function from_sys<a class="headerlink" href="#function-from_sys" title="Permanent link">&para;</a></h3>
 <p><em>Converts a system time point to a Barycentric Dynamical Time time point.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Duration</span><span class="o">&gt;</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">BarycentricDynamicalTimeClock</span><span class="o">::</span><span class="n">from_sys</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">sys_time</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">timePoint</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Duration</span><span class="o">&gt;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">BarycentricDynamicalTimeClock</span><span class="o">::</span><span class="n">from_sys</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">sys_time</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">timePoint</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
 <p>The conversion route is: UTC → TT → TDB</p>
 <p><strong>Template parameters:</strong></p>
@@ -6367,13 +6358,13 @@ You're not viewing the latest version.
 <li><code>timePoint</code> The system time point to convert. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>BarycentricDynamicalTimePoint The converted TDB time point.</p>
+<p><a href="../namespaceastrea_1_1astro/#typedef-barycentricdynamicaltimepoint"><strong>BarycentricDynamicalTimePoint</strong></a> The converted TDB time point.</p>
 <p><a href="https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA">https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA</a>%20TP%2020220014814%20final.pdf </p>
 <hr>
 
 <h3 id="function-now">function now<a class="headerlink" href="#function-now" title="Permanent link">&para;</a></h3>
 <p><em>Gets the current time point in Barycentric Dynamical Time format.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">time_point</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">BarycentricDynamicalTimeClock</span><span class="o">::</span><span class="n">now</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">time_point</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">BarycentricDynamicalTimeClock</span><span class="o">::</span><span class="n">now</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p><a href="./#typedef-time_point"><strong>BarycentricDynamicalTimeClock::time_point</strong></a> The current time point in TDB format. </p>
@@ -6381,12 +6372,12 @@ You're not viewing the latest version.
 
 <h3 id="function-to_sys">function to_sys<a class="headerlink" href="#function-to_sys" title="Permanent link">&para;</a></h3>
 <p><em>Converts a Barycentric Dynamical Time time point to a system time point.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Duration</span><span class="o">&gt;</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">BarycentricDynamicalTimeClock</span><span class="o">::</span><span class="n">to_sys</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">BarycentricDynamicalTimePoint</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">timePoint</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Duration</span><span class="o">&gt;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">BarycentricDynamicalTimeClock</span><span class="o">::</span><span class="n">to_sys</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">BarycentricDynamicalTimePoint</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">timePoint</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
-<p>The conversion route is: TDB → TAI (- 32.184 s) → UTC (via clock_cast, handling leap seconds).</p>
+<p>The conversion route is: TDB → TT → UTC. The periodic terms are evaluated at TDB rather than TT, which changes them by less than a nanosecond.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Duration</code> The duration type of the TDB time point. </li>

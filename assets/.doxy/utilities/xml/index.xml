@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.9.8" xml:lang="en-US">
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.15.0" xml:lang="en-US">
   <compound refid="structastrea_1_1utilities_1_1double__wrapper" kind="struct"><name>astrea::utilities::double_wrapper</name>
     <member refid="structastrea_1_1utilities_1_1double__wrapper_1a592239ec36b3463342ad8326d303c523" kind="variable"><name>whole</name></member>
     <member refid="structastrea_1_1utilities_1_1double__wrapper_1ab2e081ac87ed9a8e27c38865879eb371" kind="variable"><name>frac</name></member>
@@ -55,6 +55,7 @@
     <member refid="json__util_8cpp_1a6fcb83cb6fecbeddaeb69ac43a4cd844" kind="function"><name>extract_optional_string_from_json</name></member>
     <member refid="json__util_8hpp_1a4f73a8c26db65fa6db072a0d31d17006" kind="function"><name>extract_from_json</name></member>
     <member refid="json__util_8hpp_1a82d9f58dce61694efbdeedaec890eddf" kind="function"><name>extract_optional_from_json</name></member>
+    <member refid="parallel_8hpp_1a475333f0f2f882c6b18315e082e2e7d8" kind="function"><name>parallel_for</name></member>
     <member refid="string__util_8cpp_1a455229793d7b30219c70666cdb047d1d" kind="function"><name>trim</name></member>
     <member refid="string__util_8cpp_1af336411da30b885e2d9c0bb75e020108" kind="function"><name>replace_all</name></member>
     <member refid="string__util_8cpp_1a3011ed6748a7ac802536103c65071708" kind="function"><name>split</name></member>
@@ -65,6 +66,8 @@
   <compound refid="json__util_8cpp" kind="file"><name>json_util.cpp</name>
   </compound>
   <compound refid="json__util_8hpp" kind="file"><name>json_util.hpp</name>
+  </compound>
+  <compound refid="parallel_8hpp" kind="file"><name>parallel.hpp</name>
   </compound>
   <compound refid="ProgressBar_8hpp" kind="file"><name>ProgressBar.hpp</name>
   </compound>

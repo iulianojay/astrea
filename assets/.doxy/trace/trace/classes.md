@@ -26,6 +26,11 @@
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
+## b
+
+* [**BoundedPolygon**](structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon.md)
+
+
 ## c
 
 * [**CircularFieldOfView**](classastrea_1_1trace_1_1CircularFieldOfView.md)
@@ -53,6 +58,8 @@
 ## g
 
 * [**GeographicBin**](structastrea_1_1trace_1_1GeographicBin.md)
+([**astrea::trace**](namespaceastrea_1_1trace.md))
+* [**GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**Grid**](classastrea_1_1trace_1_1Grid.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
@@ -92,6 +99,12 @@
 ([**std**](namespacestd.md))
 
 
+## m
+
+* [**MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md)
+([**astrea::trace**](namespaceastrea_1_1trace.md))
+
+
 ## o
 
 * [**OutputSettings**](structastrea_1_1trace_1_1OutputSettings.md)
@@ -114,6 +127,8 @@
 
 * [**ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* [**RectangularFieldOfView**](classastrea_1_1trace_1_1RectangularFieldOfView.md)
+([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md)
@@ -129,6 +144,8 @@
 * [**Sensor**](classastrea_1_1trace_1_1Sensor.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**SensorParameters**](classastrea_1_1trace_1_1SensorParameters.md)
+([**astrea::trace**](namespaceastrea_1_1trace.md))
+* [**SensorPointing**](structastrea_1_1trace_1_1SensorPointing.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))

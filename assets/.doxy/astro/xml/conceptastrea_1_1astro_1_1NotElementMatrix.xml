@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1NotElementMatrix" kind="concept">
+    <compoundname>astrea::astro::NotElementMatrix</compoundname>
+    <includes refid="element__matrix__concepts_8hpp" local="no">element_matrix_concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1NotElementMatrix" kindref="compound">astrea::astro::NotElementMatrix</ref> =  !<ref refid="structastrea_1_1astro_1_1IsElementMatrixT" kindref="compound">IsElementMatrixT</ref>&lt;T&gt;::value    </initializer>
+    <briefdescription>
+<para>Concept to check if a type is not an ElementMatrix. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="116" column="1"/>
+  </compounddef>
+</doxygen>

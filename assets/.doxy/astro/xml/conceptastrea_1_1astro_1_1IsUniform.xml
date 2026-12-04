@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsUniform" kind="concept">
+    <compoundname>astrea::astro::IsUniform</compoundname>
+    <includes refid="element__matrix__concepts_8hpp" local="no">element_matrix_concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename first</type>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>rest</declname>
+        <defname>rest</defname>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename first, typename... rest&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsUniform" kindref="compound">astrea::astro::IsUniform</ref> =  std::is_same_v&lt;std::tuple&lt;first, rest...&gt;, std::tuple&lt;rest..., first&gt;&gt;    </initializer>
+    <briefdescription>
+<para>Concept to check if all types in a parameter pack are the same. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first type in the parameter pack. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The remaining types in the parameter pack. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="147" column="1"/>
+  </compounddef>
+</doxygen>

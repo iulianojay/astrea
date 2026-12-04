@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1trace_1_1AccessStats" kind="struct" language="C++" prot="public">
     <compoundname>astrea::trace::AccessStats</compoundname>
     <includes refid="AccessStats_8hpp" local="no">AccessStats.hpp</includes>
@@ -207,7 +207,7 @@
           <declname>metric</declname>
         </param>
         <briefdescription>
-<para>Accesses the access statistics for a given receiver ID and AccessMetric. </para>
+<para>Accesses the access statistics for a given receiver ID and <ref refid="enums_8hpp_1a0564dd7316e854932db767c251b5aee1" kindref="member">AccessMetric</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -223,7 +223,7 @@
 <parametername>metric</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The AccessMetric to access statistics for. </para>
+<para>The <ref refid="enums_8hpp_1a0564dd7316e854932db767c251b5aee1" kindref="member">AccessMetric</ref> to access statistics for. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -295,7 +295,7 @@
           <declname>metric</declname>
         </param>
         <briefdescription>
-<para>Accesses the statistics for a given RiseSetMetric. </para>
+<para>Accesses the statistics for a given <ref refid="enums_8hpp_1a98bbd296fd60144bd48c33814924bcef" kindref="member">RiseSetMetric</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -303,7 +303,7 @@
 <parametername>metric</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The RiseSetMetric to access statistics for. </para>
+<para>The <ref refid="enums_8hpp_1a98bbd296fd60144bd48c33814924bcef" kindref="member">RiseSetMetric</ref> to access statistics for. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -326,7 +326,7 @@
           <declname>metric</declname>
         </param>
         <briefdescription>
-<para>Accesses the statistics for a given RiseSetMetric. </para>
+<para>Accesses the statistics for a given <ref refid="enums_8hpp_1a98bbd296fd60144bd48c33814924bcef" kindref="member">RiseSetMetric</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -334,7 +334,7 @@
 <parametername>metric</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The RiseSetMetric to access statistics for. </para>
+<para>The <ref refid="enums_8hpp_1a98bbd296fd60144bd48c33814924bcef" kindref="member">RiseSetMetric</ref> to access statistics for. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>

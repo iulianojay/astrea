@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="conceptastrea_1_1astro_1_1HasGetCoefficientOfLift" kind="concept">
     <compoundname>astrea::astro::HasGetCoefficientOfLift</compoundname>
     <includes refid="Vehicle_8hpp" local="no">Vehicle.hpp</includes>
@@ -9,7 +9,7 @@
       </param>
     </templateparamlist>
     <initializer>template&lt;typename T&gt;
-concept <ref refid="conceptastrea_1_1astro_1_1HasGetCoefficientOfLift" kindref="compound">astrea::astro::HasGetCoefficientOfLift</ref> =  requires(const T vehicle, const State&amp; state) {
+concept <ref refid="conceptastrea_1_1astro_1_1HasGetCoefficientOfLift" kindref="compound">astrea::astro::HasGetCoefficientOfLift</ref> =  requires(const T vehicle, const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref>&amp; state) {
     { vehicle.get_coefficient_of_lift(state) } -&gt; std::same_as&lt;Unitless&gt;;
 }    </initializer>
     <briefdescription>

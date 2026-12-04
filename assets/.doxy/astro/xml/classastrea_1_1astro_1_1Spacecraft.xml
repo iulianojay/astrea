@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Spacecraft" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Spacecraft</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1PayloadPlatform" prot="public" virt="non-virtual">astrea::astro::PayloadPlatform&lt; Thruster &gt;</basecompoundref>
     <includes refid="Spacecraft_8hpp" local="no">Spacecraft.hpp</includes>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Spacecraft_1a9d2c03455fc32c5fe8f9eb3ccacd7342" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr Mass</type>
-        <definition>constexpr Mass astrea::astro::Spacecraft::DEFAULT_MASS</definition>
+        <type>Mass</type>
+        <definition>Mass astrea::astro::Spacecraft::DEFAULT_MASS</definition>
         <argsstring></argsstring>
         <name>DEFAULT_MASS</name>
         <qualifiedname>astrea::astro::Spacecraft::DEFAULT_MASS</qualifiedname>
@@ -21,8 +21,8 @@
         <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="273" column="27" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" bodystart="273" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Spacecraft_1ab857f0f68d8c763f7fa20568021adf0f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr <ref refid="classastrea_1_1astro_1_1InertiaTensor" kindref="compound">InertiaTensor</ref>&lt; <ref refid="structastrea_1_1astro_1_1frames_1_1dynamic_1_1body" kindref="compound">frames::dynamic::body</ref> &gt;</type>
-        <definition>constexpr InertiaTensor&lt;frames::dynamic::body&gt; astrea::astro::Spacecraft::DEFAULT_INERTIA_TENSOR</definition>
+        <type><ref refid="classastrea_1_1astro_1_1InertiaTensor" kindref="compound">InertiaTensor</ref>&lt; <ref refid="structastrea_1_1astro_1_1frames_1_1dynamic_1_1body" kindref="compound">frames::dynamic::body</ref> &gt;</type>
+        <definition>InertiaTensor&lt;frames::dynamic::body&gt; astrea::astro::Spacecraft::DEFAULT_INERTIA_TENSOR</definition>
         <argsstring></argsstring>
         <name>DEFAULT_INERTIA_TENSOR</name>
         <qualifiedname>astrea::astro::Spacecraft::DEFAULT_INERTIA_TENSOR</qualifiedname>
@@ -37,8 +37,8 @@
         <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="274" column="36" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" bodystart="274" bodyend="275"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Spacecraft_1a9a3409cd6b7caa46bd8f17243c659f8b" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr Unitless</type>
-        <definition>constexpr Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_DRAG</definition>
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_DRAG</definition>
         <argsstring></argsstring>
         <name>DEFAULT_COEFFICIENT_OF_DRAG</name>
         <qualifiedname>astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_DRAG</qualifiedname>
@@ -52,8 +52,8 @@
         <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="276" column="31" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" bodystart="276" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Spacecraft_1a1ea7a37bd316fdbe1130f92c1d7d1f4d" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr Unitless</type>
-        <definition>constexpr Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_LIFT</definition>
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_LIFT</definition>
         <argsstring></argsstring>
         <name>DEFAULT_COEFFICIENT_OF_LIFT</name>
         <qualifiedname>astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_LIFT</qualifiedname>
@@ -67,8 +67,8 @@
         <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="277" column="31" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" bodystart="277" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Spacecraft_1afb6f4e1cfc8c0a3a3287f63928cec0cd" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr Unitless</type>
-        <definition>constexpr Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_REFLECTIVITY</definition>
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_REFLECTIVITY</definition>
         <argsstring></argsstring>
         <name>DEFAULT_COEFFICIENT_OF_REFLECTIVITY</name>
         <qualifiedname>astrea::astro::Spacecraft::DEFAULT_COEFFICIENT_OF_REFLECTIVITY</qualifiedname>
@@ -82,8 +82,8 @@
         <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="278" column="31" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" bodystart="278" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Spacecraft_1ab2c7e15a71892f9805b4c7f1cefd637e" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr SurfaceArea</type>
-        <definition>constexpr SurfaceArea astrea::astro::Spacecraft::DEFAULT_RAM_AREA</definition>
+        <type>SurfaceArea</type>
+        <definition>SurfaceArea astrea::astro::Spacecraft::DEFAULT_RAM_AREA</definition>
         <argsstring></argsstring>
         <name>DEFAULT_RAM_AREA</name>
         <qualifiedname>astrea::astro::Spacecraft::DEFAULT_RAM_AREA</qualifiedname>
@@ -97,8 +97,8 @@
         <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="279" column="34" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" bodystart="279" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Spacecraft_1a3e58fcbc1d2dceca25f5fab0aaa23dc4" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr SurfaceArea</type>
-        <definition>constexpr SurfaceArea astrea::astro::Spacecraft::DEFAULT_SOLAR_AREA</definition>
+        <type>SurfaceArea</type>
+        <definition>SurfaceArea astrea::astro::Spacecraft::DEFAULT_SOLAR_AREA</definition>
         <argsstring></argsstring>
         <name>DEFAULT_SOLAR_AREA</name>
         <qualifiedname>astrea::astro::Spacecraft::DEFAULT_SOLAR_AREA</qualifiedname>
@@ -112,8 +112,8 @@
         <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="280" column="34" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" bodystart="280" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Spacecraft_1a19cde436c8e0a0a91499b0fae4c9358d" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr SurfaceArea</type>
-        <definition>constexpr SurfaceArea astrea::astro::Spacecraft::DEFAULT_LIFT_AREA</definition>
+        <type>SurfaceArea</type>
+        <definition>SurfaceArea astrea::astro::Spacecraft::DEFAULT_LIFT_AREA</definition>
         <argsstring></argsstring>
         <name>DEFAULT_LIFT_AREA</name>
         <qualifiedname>astrea::astro::Spacecraft::DEFAULT_LIFT_AREA</qualifiedname>
@@ -342,7 +342,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="55" column="5" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="45" bodyend="74"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="55" column="5" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="48" bodyend="81"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a0fba6753ca17b0faf12d34c3613e0a2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -366,7 +366,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::astro::Spacecraft::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Spacecraft_1ae4f335c482b285d374c9efb569b572f7" kindref="member">Spacecraft</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -388,12 +388,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="68" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="76" bodyend="82"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="68" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="83" bodyend="89"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a984ff77af42d5cfa052244553c6dc86d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; frames::primary &gt;</type>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1ae764827234638c212e6bf47511649ecb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; frames::primary &gt;</type>
         <definition>RadiusVector&lt; frames::primary &gt; astrea::astro::Spacecraft::get_position</definition>
-        <argsstring>(const Date &amp;date) const</argsstring>
+        <argsstring>(const Date &amp;date) const override</argsstring>
         <name>get_position</name>
         <qualifiedname>astrea::astro::Spacecraft::get_position</qualifiedname>
         <reimplements refid="classastrea_1_1astro_1_1PayloadPlatform_1a13ee5b1977ccfc3b56774bf3a3c2feda">get_position</reimplements>
@@ -414,18 +414,18 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>RadiusVector&lt;frames::primary&gt; The inertial position of the spacecraft. </para>
+<simplesect kind="return"><para><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector&lt;frames::primary&gt;</ref> The inertial position of the spacecraft. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="76" column="18" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="134" bodyend="138"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="76" column="18" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="141" bodyend="145"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a90fe4b7fe6b8d0f1315a234d8eae0c57" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; frames::primary &gt;</type>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a12c657d0224e616f7628960ee66f0259" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; frames::primary &gt;</type>
         <definition>VelocityVector&lt; frames::primary &gt; astrea::astro::Spacecraft::get_velocity</definition>
-        <argsstring>(const Date &amp;date) const</argsstring>
+        <argsstring>(const Date &amp;date) const override</argsstring>
         <name>get_velocity</name>
         <qualifiedname>astrea::astro::Spacecraft::get_velocity</qualifiedname>
         <reimplements refid="classastrea_1_1astro_1_1PayloadPlatform_1a85e2df0e52efc544caef7856abc6bbcc">get_velocity</reimplements>
@@ -446,13 +446,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>VelocityVector&lt;frames::primary&gt; The inertial velocity of the spacecraft. </para>
+<simplesect kind="return"><para><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector&lt;frames::primary&gt;</ref> The inertial velocity of the spacecraft. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="84" column="20" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="140" bodyend="144"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="84" column="20" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="147" bodyend="151"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a046703dab7464bcc88c3fbb1a7c52e58" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -481,7 +481,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="91" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="85" bodyend="85"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="91" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="92" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a2a8cf0eb98d9c8d02491af0c988fd471" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -510,7 +510,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="98" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="88" bodyend="88"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="98" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="95" bodyend="95"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a8c34057c783bf6af8a0d1035acd32bab" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
@@ -564,7 +564,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="119" column="18" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="86" bodyend="86"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="119" column="18" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="93" bodyend="93"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a6bface99bb92bc236fa516ff0af42a17" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="classastrea_1_1astro_1_1StateHistory" kindref="compound">StateHistory</ref> &amp;</type>
@@ -582,7 +582,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="126" column="24" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="87" bodyend="87"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="126" column="24" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="94" bodyend="94"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a8a9a388f8f125a180163d7a36af813ab" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>Mass</type>
@@ -605,7 +605,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="133" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="91" bodyend="91"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="133" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="98" bodyend="98"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a7e4600aa3687fb7714acc647a8402693" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1InertiaTensor" kindref="compound">InertiaTensor</ref>&lt; <ref refid="structastrea_1_1astro_1_1frames_1_1dynamic_1_1body" kindref="compound">frames::dynamic::body</ref> &gt;</type>
@@ -621,13 +621,13 @@
 <para>Gets the inertia tensor of the spacecraft. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the spacecraft. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1InertiaTensor" kindref="compound">InertiaTensor&lt;frames::dynamic::body&gt;</ref> The inertia tensor of the spacecraft. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="140" column="19" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="92" bodyend="92"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="140" column="19" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="99" bodyend="99"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a4e8d5280cfeb27e0593985f82251696c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Unitless</type>
@@ -649,7 +649,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="147" column="14" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="93" bodyend="93"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="147" column="14" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="100" bodyend="100"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a6c746f21a905958077a3d5a5e2c33225" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Unitless</type>
@@ -671,7 +671,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="154" column="14" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="94" bodyend="94"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="154" column="14" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="101" bodyend="101"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a936baa24b2d3e517b8a43e308b322a89" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Unitless</type>
@@ -693,7 +693,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="161" column="14" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="95" bodyend="95"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="161" column="14" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="102" bodyend="102"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a0fc571dc715734c4f7166f59acf8260e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>SurfaceArea</type>
@@ -715,7 +715,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="168" column="17" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="96" bodyend="96"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="168" column="17" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="103" bodyend="103"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a9ae4d34a146b45077b6fa51d703f3442" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>SurfaceArea</type>
@@ -737,7 +737,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="175" column="17" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="97" bodyend="97"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="175" column="17" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="104" bodyend="104"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a7f1ed74883b7eccefa4c1633f6612884" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>SurfaceArea</type>
@@ -759,7 +759,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="182" column="17" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="98" bodyend="98"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="182" column="17" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="105" bodyend="105"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1aac97aea1ed3bfca53de9624fffaea25c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1Perturbation" kindref="compound">Perturbation</ref></type>
@@ -784,18 +784,18 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>ForceVector&lt;frames::primary&gt; The thrust of the spacecraft. </para>
+<simplesect kind="return"><para><ref refid="typedefs_8hpp_1a5c30f20c30b19a4bc1f9b5be60baa9cf" kindref="member">ForceVector&lt;frames::primary&gt;</ref> The thrust of the spacecraft. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="190" column="18" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="101" bodyend="115"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="190" column="18" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="108" bodyend="122"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1ad5f2a44325e18c698cf25e33f71b2b3a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a1ab5db6ae57e1c85e3d9547a5cb10a43" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>std::size_t</type>
         <definition>std::size_t astrea::astro::Spacecraft::get_id</definition>
-        <argsstring>() const</argsstring>
+        <argsstring>() const override</argsstring>
         <name>get_id</name>
         <qualifiedname>astrea::astro::Spacecraft::get_id</qualifiedname>
         <reimplements refid="classastrea_1_1astro_1_1PayloadPlatform_1a9dbb3a6fcb1b3c5482728ca7cbb37627">get_id</reimplements>
@@ -856,7 +856,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="211" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="118" bodyend="118"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="211" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="125" bodyend="125"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1af227c359440463fd19419a207199bae3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -885,7 +885,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="218" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="119" bodyend="122"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="218" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="126" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1ac9a03a464dbae9e5e387a4cf1eb9c7cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -914,7 +914,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="225" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="124" bodyend="124"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="225" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="131" bodyend="131"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a654615ddab6ad93a259e7c4aa4dedf11" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -943,7 +943,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="232" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="125" bodyend="125"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="232" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="132" bodyend="132"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a8126839a1ac0ec6fdcee5c62b788e560" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -972,7 +972,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="239" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="126" bodyend="126"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="239" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="133" bodyend="133"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1aa0fb43dbf65f2fe9a3ef242c43d9bacd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1001,7 +1001,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="246" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="128" bodyend="128"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="246" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="135" bodyend="135"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a38b45d7af5d617429c9648748fa0e727" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1030,7 +1030,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="253" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="129" bodyend="129"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="253" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="136" bodyend="136"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a77c0c157636b94f82d679e29e51140da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1059,7 +1059,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="260" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="130" bodyend="130"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="260" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="137" bodyend="137"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Spacecraft_1a18de684d17e7edf2d0c3bb7f713d1260" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1088,7 +1088,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="267" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="132" bodyend="132"/>
+        <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.hpp" line="267" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp" bodystart="139" bodyend="139"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1109,13 +1109,13 @@
       </node>
     </inheritancegraph>
     <collaborationgraph>
-      <node id="3">
-        <label>astrea::astro::InertiaTensor&lt; astrea::astro::frames::dynamic::body &gt;</label>
-        <link refid="classastrea_1_1astro_1_1InertiaTensor"/>
-      </node>
       <node id="2">
         <label>ThrusterPlatform</label>
         <link refid="classastrea_1_1astro_1_1PayloadPlatform"/>
+      </node>
+      <node id="3">
+        <label>astrea::astro::InertiaTensor&lt; astrea::astro::frames::dynamic::body &gt;</label>
+        <link refid="classastrea_1_1astro_1_1InertiaTensor"/>
       </node>
       <node id="1">
         <label>astrea::astro::Spacecraft</label>
@@ -1163,7 +1163,7 @@
       <member refid="classastrea_1_1astro_1_1Spacecraft_1a6c746f21a905958077a3d5a5e2c33225" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_coefficient_of_lift</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1a936baa24b2d3e517b8a43e308b322a89" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_coefficient_of_reflectivity</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1aac97aea1ed3bfca53de9624fffaea25c" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_control_authority</name></member>
-      <member refid="classastrea_1_1astro_1_1Spacecraft_1ad5f2a44325e18c698cf25e33f71b2b3a" prot="public" virt="virtual"><scope>astrea::astro::Spacecraft</scope><name>get_id</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a1ab5db6ae57e1c85e3d9547a5cb10a43" prot="public" virt="virtual"><scope>astrea::astro::Spacecraft</scope><name>get_id</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1a7e4600aa3687fb7714acc647a8402693" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_inertia_tensor</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1a8c34057c783bf6af8a0d1035acd32bab" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_initial_state</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1ae7e5d81c9636703192735725a352cc7e" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_initial_state</name></member>
@@ -1172,12 +1172,12 @@
       <member refid="classastrea_1_1astro_1_1Spacecraft_1a17f41e05718130f305954359ea42b196" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_name</name></member>
       <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a54d9bf8b1049816166b25c0d4e24d045" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_payloads</name></member>
       <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a4f32c230e8835289ef1c9aaa129c8da1" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_payloads</name></member>
-      <member refid="classastrea_1_1astro_1_1Spacecraft_1a984ff77af42d5cfa052244553c6dc86d" prot="public" virt="virtual"><scope>astrea::astro::Spacecraft</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ae764827234638c212e6bf47511649ecb" prot="public" virt="virtual"><scope>astrea::astro::Spacecraft</scope><name>get_position</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1a0fc571dc715734c4f7166f59acf8260e" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_ram_area</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1a9ae4d34a146b45077b6fa51d703f3442" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_solar_area</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1a9ef9ea61d51187344edcf62143c74624" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_state_history</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1a6bface99bb92bc236fa516ff0af42a17" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>get_state_history</name></member>
-      <member refid="classastrea_1_1astro_1_1Spacecraft_1a90fe4b7fe6b8d0f1315a234d8eae0c57" prot="public" virt="virtual"><scope>astrea::astro::Spacecraft</scope><name>get_velocity</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a12c657d0224e616f7628960ee66f0259" prot="public" virt="virtual"><scope>astrea::astro::Spacecraft</scope><name>get_velocity</name></member>
       <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a5b86342be601a015b7350e019f751991" prot="protected" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>operator=</name></member>
       <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a9fd042c81cc39bab05b7168c6270c6c5" prot="protected" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>operator=</name></member>
       <member refid="classastrea_1_1astro_1_1Spacecraft_1ad3ed7ffc1372f467751a13a1823bd8fc" prot="public" virt="non-virtual"><scope>astrea::astro::Spacecraft</scope><name>operator==</name></member>

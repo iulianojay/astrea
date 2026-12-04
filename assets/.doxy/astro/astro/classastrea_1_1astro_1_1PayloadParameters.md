@@ -115,7 +115,7 @@ inline const astro::RadiusVector < astro::frames::dynamic::ric > & astrea::astro
 
 **Returns:**
 
-astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;Attachment point of the payload. 
+[**astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;**](namespaceastrea_1_1astro.md#typedef-radiusvector)Attachment point of the payload. 
 
 
 
@@ -140,7 +140,7 @@ inline const astro::RadiusVector < astro::frames::dynamic::ric > & astrea::astro
 
 **Returns:**
 
-astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;Boresight direction of the payload. 
+[**astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;**](namespaceastrea_1_1astro.md#typedef-radiusvector)Boresight direction of the payload. 
 
 
 
@@ -168,7 +168,7 @@ inline void astrea::astro::PayloadParameters::set_attachment_point (
 **Parameters:**
 
 
-* `attachmentPoint` astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;Attachment point of the payload. 
+* `attachmentPoint` [**astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;**](namespaceastrea_1_1astro.md#typedef-radiusvector)Attachment point of the payload. 
 
 
 
@@ -195,7 +195,7 @@ inline void astrea::astro::PayloadParameters::set_boresight (
 **Parameters:**
 
 
-* `boresight` astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;Boresight direction of the payload. 
+* `boresight` [**astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;**](namespaceastrea_1_1astro.md#typedef-radiusvector)Boresight direction of the payload. 
 
 
 

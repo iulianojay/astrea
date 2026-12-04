@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1EulerAngles" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::EulerAngles</compoundname>
     <includes refid="EulerAngles_8hpp" local="no">EulerAngles.hpp</includes>
@@ -33,7 +33,7 @@
         <name>Attitude</name>
         <qualifiedname>astrea::astro::EulerAngles::Attitude</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref></type>
+          <type>Attitude</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -41,7 +41,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="128" column="18" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="128" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="141" column="18" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="141" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="classastrea_1_1astro_1_1EulerAngles_1a0bd55b909a11e091303378038b1c6534" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::ostream &amp;</type>
@@ -54,7 +54,7 @@
           <declname>os</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref> &amp;</type>
           <declname>euler</declname>
         </param>
         <briefdescription>
@@ -117,13 +117,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="129" column="12" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="129" bodyend="133"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="142" column="12" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="142" bodyend="146"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1EulerAngles_1a6bd0376b2b0a8cde7ad73aea137c59dc" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::in_frame</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::in_frame</definition>
         <argsstring></argsstring>
         <name>in_frame</name>
         <qualifiedname>astrea::astro::EulerAngles::in_frame</qualifiedname>
@@ -134,11 +134,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="136" column="27" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="136" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="149" column="27" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="149" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1EulerAngles_1ab88286f659315a34f5ede6342032027d" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::out_frame</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::out_frame</definition>
         <argsstring></argsstring>
         <name>out_frame</name>
         <qualifiedname>astrea::astro::EulerAngles::out_frame</qualifiedname>
@@ -149,7 +149,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="137" column="27" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="137" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="150" column="27" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="150" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -165,7 +165,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="565" column="21" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="565" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="585" column="21" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="585" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -182,7 +182,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="142" column="5"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="155" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1aa64db038f397034c2ebb51e5865c8a26" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -235,7 +235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="151" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="151" bodyend="155"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="164" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="164" bodyend="168"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a11bd98984dd8306ed31c30bb6497d51e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -264,7 +264,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="162" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="162" bodyend="166"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="175" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="175" bodyend="179"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ac378d7de2b5c689bc36226535d7e0dac" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
@@ -273,7 +273,7 @@
         <name>EulerAngles</name>
         <qualifiedname>astrea::astro::EulerAngles::EulerAngles</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;</type>
+          <type>const EulerAngles &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -283,7 +283,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="171" column="14"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="184" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a25af3876712b3cc6b77bd2f0b5d68af8" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
@@ -292,7 +292,7 @@
         <name>EulerAngles</name>
         <qualifiedname>astrea::astro::EulerAngles::EulerAngles</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;&amp;</type>
+          <type>EulerAngles &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -301,16 +301,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="172" column="14"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="185" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a8a239b7e205e794fe4681685144f1833" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref> &amp;</type>
         <definition>EulerAngles &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator=</definition>
         <argsstring>(const EulerAngles &amp;other)=default</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::EulerAngles::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -319,16 +319,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="173" column="17"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="186" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ad8d39b2181d64d672f320ab3957282cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref> &amp;</type>
         <definition>EulerAngles &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator=</definition>
         <argsstring>(EulerAngles &amp;&amp;other)=default</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::EulerAngles::operator=</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;&amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -337,7 +337,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="174" column="17"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="187" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1afa80863918b3a1925777e219918c2e70" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -368,7 +368,7 @@
         <name>EulerAngles</name>
         <qualifiedname>astrea::astro::EulerAngles::EulerAngles</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
+          <type>const EulerAngles&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(IsEquivalentEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -379,7 +379,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="183" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="183" bodyend="186"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="196" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="196" bodyend="199"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a23a41b59bfe43a7d4a4a649c9443d347" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -410,7 +410,7 @@
         <name>EulerAngles</name>
         <qualifiedname>astrea::astro::EulerAngles::EulerAngles</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;</type>
+          <type>EulerAngles&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(IsEquivalentEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -420,7 +420,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="190" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="190" bodyend="193"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="203" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="203" bodyend="206"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1af3110ce5062c3940ee2352eb4589e1ce" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -445,13 +445,13 @@
             <defname>_out_frame_u_</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref> &amp;</type>
         <definition>EulerAngles &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator=</definition>
         <argsstring>(const EulerAngles&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;other)</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::EulerAngles::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(IsEquivalentEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -461,7 +461,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="197" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="197" bodyend="201"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="210" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="210" bodyend="214"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1aec5e4b345470fbb294abb03d311f7b07" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -486,13 +486,13 @@
             <defname>_out_frame_u_</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref> &amp;</type>
         <definition>EulerAngles &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator=</definition>
         <argsstring>(EulerAngles&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;other)</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::EulerAngles::operator=</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(IsEquivalentEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -502,7 +502,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="205" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="205" bodyend="209"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="218" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="218" bodyend="222"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ae20dd96c8b8b789eab9bfe221c2f344f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -523,12 +523,12 @@
         <name>EulerAngles</name>
         <qualifiedname>astrea::astro::EulerAngles::EulerAngles</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const EulerAngles&lt; sequence_u, rotation_type_u, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(!IsCompatibleEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_, _out_frame_&gt;)    </requiresclause>
         <briefdescription>
-<para>Explicit copy constructor for incompatible sequences (different specific sequence, different rotation type, or different frames). Converts through the DCM to ensure correct transformations between frames and proper handling of singularities. </para>
+<para>Explicit copy constructor for incompatible sequences (different specific sequence, different rotation type, or different frames). Converts through the <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref> to ensure correct transformations between frames and proper handling of singularities. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -546,10 +546,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="220" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.ipp" bodystart="29" bodyend="32"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="233" column="5" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.ipp" bodystart="29" bodyend="32"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a3d7293bdef014427c3cfefed406616e0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; <ref refid="EulerAngles_8hpp_1a621e09c6f4089da8b3686045e3cb7d3f" kindref="member">get_reverse_sequence</ref>(sequence), rotation_type, _out_frame_, _in_frame_ &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; <ref refid="EulerAngles_8hpp_1a621e09c6f4089da8b3686045e3cb7d3f" kindref="member">get_reverse_sequence</ref>(sequence), rotation_type, _out_frame_, _in_frame_ &gt;</type>
         <definition>EulerAngles&lt; get_reverse_sequence(sequence), rotation_type, _out_frame_, _in_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::get_inverse_sequence</definition>
         <argsstring>() const</argsstring>
         <name>get_inverse_sequence</name>
@@ -564,7 +564,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="229" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="229" bodyend="232"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="242" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="242" bodyend="245"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ad3d6c29685db35c93d76b56e94da6aa1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Angle &amp;</type>
@@ -595,7 +595,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="241" column="11" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="241" bodyend="241"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="254" column="11" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="254" bodyend="254"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a917f13002e05f336ebc3f01b0a0ea04a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Angle &amp;</type>
@@ -626,7 +626,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="249" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="249" bodyend="249"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="262" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="262" bodyend="262"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a59d393b06670da1ad13f36ccd2184fa8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; Angle, _in_frame_ &gt; &amp;</type>
@@ -644,7 +644,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="256" column="21" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="256" bodyend="256"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="269" column="21" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="269" bodyend="269"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ae18deefa261e26beaf7737c4236ab3a8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; Angle, _in_frame_ &gt; &amp;</type>
@@ -662,25 +662,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="263" column="27" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="263" bodyend="263"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="276" column="27" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="276" bodyend="276"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a34cb90dd292d33f0e3b3ecbe59131024" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>DirectionCosineMatrix&lt; _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::to_dcm</definition>
         <argsstring>() const</argsstring>
         <name>to_dcm</name>
         <qualifiedname>astrea::astro::EulerAngles::to_dcm</qualifiedname>
         <briefdescription>
-<para>Converts the angle sequence to a direction cosine matrix (DCM) for transforming vectors between frames. </para>
+<para>Converts the angle sequence to a direction cosine matrix (<ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref>) for transforming vectors between frames. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt;<emphasis>in_frame</emphasis>, <emphasis>out_frame</emphasis>&gt; The resulting direction cosine matrix. </para>
+<para><simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt;<emphasis>in_frame</emphasis>, <emphasis>out_frame</emphasis>&gt; The resulting direction cosine matrix. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="270" column="27" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="270" bodyend="285"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="283" column="27" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="283" bodyend="298"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a5e8d1a8002d031f08dc32dbd4d7fd25b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -690,7 +690,7 @@
             <defname>rotation_u</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; <ref refid="EulerAngles_8hpp_1a621e09c6f4089da8b3686045e3cb7d3f" kindref="member">get_reverse_sequence</ref>(sequence), rotation_u, _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; <ref refid="EulerAngles_8hpp_1a621e09c6f4089da8b3686045e3cb7d3f" kindref="member">get_reverse_sequence</ref>(sequence), rotation_u, _in_frame_, _out_frame_ &gt;</type>
         <definition>EulerAngles&lt; get_reverse_sequence(sequence), rotation_u, _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::to_rotation_type</definition>
         <argsstring>() const</argsstring>
         <name>to_rotation_type</name>
@@ -703,7 +703,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="292" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="292" bodyend="295"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="305" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="305" bodyend="308"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a57920c81982e2a400d36e185c73e019e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -713,7 +713,7 @@
             <defname>rotation_u</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::to_rotation_type</definition>
         <argsstring>() const</argsstring>
         <name>to_rotation_type</name>
@@ -726,7 +726,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="303" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="303" bodyend="306"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="316" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="316" bodyend="319"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a29b177aea32d77754e4083468eaf5ea7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -757,7 +757,7 @@
         <name>EulerAngles</name>
         <qualifiedname>astrea::astro::EulerAngles::EulerAngles</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
+          <type>const EulerAngles&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(!IsCompatibleEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -767,7 +767,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="311" column="5"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="324" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a7d030778f040b392c4b82ebe889c5396" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -798,7 +798,7 @@
         <name>EulerAngles</name>
         <qualifiedname>astrea::astro::EulerAngles::EulerAngles</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;</type>
+          <type>EulerAngles&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(!IsCompatibleEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -808,7 +808,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="315" column="5"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="328" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ae4067436aa0c07ae22c676093b2d36e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -833,13 +833,13 @@
             <defname>_out_frame_u_</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator=</definition>
         <argsstring>(const EulerAngles&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;other)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::EulerAngles::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(!IsCompatibleEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -849,7 +849,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="320" column="9"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="333" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a792e6aefb366da2d188f0424560389ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -874,13 +874,13 @@
             <defname>_out_frame_u_</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator=</definition>
         <argsstring>(EulerAngles&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;other)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::EulerAngles::operator=</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;&amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(!IsCompatibleEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -890,7 +890,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="325" column="9"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="338" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ada08d2809ffec975c2c9501b08fbf519" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -899,7 +899,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::astro::EulerAngles::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -923,7 +923,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="334" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="334" bodyend="337"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="347" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="347" bodyend="350"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ac9bb2576c7264b96521559b32d62b90e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -954,7 +954,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::astro::EulerAngles::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(IsEquivalentEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -964,7 +964,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="341" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="341" bodyend="344"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="354" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="354" bodyend="357"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a919a09d9aa68df142f4e1e458702f18a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -995,7 +995,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::astro::EulerAngles::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>(!IsCompatibleEulerAngles&lt;sequence, rotation_type, _in_frame_, _out_frame_, sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_&gt;)    </requiresclause>
@@ -1020,16 +1020,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="355" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="355" bodyend="358"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="368" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="368" bodyend="371"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a4255f96fb613f8db13e5199c1c47a872" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator+</definition>
         <argsstring>(const EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;other) const</argsstring>
         <name>operator+</name>
         <qualifiedname>astrea::astro::EulerAngles::operator+</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -1051,16 +1051,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="367" column="9" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="367" bodyend="370"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="380" column="9" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="380" bodyend="383"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a354b95a4ad13ff7c2ae9639d5cf44e90" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator+=</definition>
         <argsstring>(const EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;other)</argsstring>
         <name>operator+=</name>
         <qualifiedname>astrea::astro::EulerAngles::operator+=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -1082,16 +1082,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="379" column="9" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="379" bodyend="384"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="392" column="9" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="392" bodyend="397"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a4f48fae1bf4acf156f81844f97599012" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator-</definition>
         <argsstring>(const EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;other) const</argsstring>
         <name>operator-</name>
         <qualifiedname>astrea::astro::EulerAngles::operator-</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -1113,10 +1113,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="394" column="9" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="394" bodyend="397"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="407" column="9" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="407" bodyend="410"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ad02360492ad499891540fcb197160af3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator-</definition>
         <argsstring>() const</argsstring>
         <name>operator-</name>
@@ -1131,16 +1131,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="404" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="404" bodyend="404"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="417" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="417" bodyend="417"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1abf8ff73f7b2ce86a3aa941240cb2ba9a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator-=</definition>
         <argsstring>(const EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;other)</argsstring>
         <name>operator-=</name>
         <qualifiedname>astrea::astro::EulerAngles::operator-=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -1162,10 +1162,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="413" column="9" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="413" bodyend="418"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="426" column="9" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="426" bodyend="431"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1adb89a9f6a5c607069657bd0e63993d20" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator*</definition>
         <argsstring>(const Unitless &amp;scalar) const</argsstring>
         <name>operator*</name>
@@ -1193,10 +1193,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="426" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="426" bodyend="429"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="439" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="439" bodyend="442"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1aed85af953571dcc823be7b8d363c51ff" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator*=</definition>
         <argsstring>(const Unitless &amp;scalar)</argsstring>
         <name>operator*=</name>
@@ -1224,7 +1224,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="437" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="437" bodyend="442"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="450" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="450" bodyend="455"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a402f0cb2d165e76251da87ec9546ca5d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1AngularVelocities" kindref="compound">AngularVelocities</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
@@ -1255,10 +1255,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="451" column="23" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="451" bodyend="451"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="464" column="23" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="464" bodyend="464"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a80220c862923ec1c4a5d248e9634ebb1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator/</definition>
         <argsstring>(const Unitless &amp;scalar) const</argsstring>
         <name>operator/</name>
@@ -1286,10 +1286,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="459" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="459" bodyend="462"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="472" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="472" bodyend="475"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1af83b47193bf01721980ecbd8ee3fd0a0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::operator/=</definition>
         <argsstring>(const Unitless &amp;scalar)</argsstring>
         <name>operator/=</name>
@@ -1317,7 +1317,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="470" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="470" bodyend="475"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="483" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="483" bodyend="488"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1af9b34079ff795ec582a916fe1a3bff91" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -1326,7 +1326,7 @@
         <name>dot</name>
         <qualifiedname>astrea::astro::EulerAngles::dot</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -1348,7 +1348,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="483" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="483" bodyend="486"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="496" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="496" bodyend="499"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ac0abccf3e85939d02a0af4c92d6a280a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1393,7 +1393,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="496" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="496" bodyend="499"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="509" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="509" bodyend="512"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ab3d869c1722754e92c39ca0e6f012e56" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -1402,7 +1402,7 @@
         <name>cross</name>
         <qualifiedname>astrea::astro::EulerAngles::cross</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -1424,7 +1424,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="507" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="507" bodyend="510"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="520" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="520" bodyend="523"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ad138043f4fb69d41852abc5aeffe2384" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1469,7 +1469,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="520" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="520" bodyend="523"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="533" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="533" bodyend="536"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a148aa65d6f9b6ab797dc6b7aa62e88e5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Angle</type>
@@ -1487,7 +1487,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="530" column="11" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="530" bodyend="530"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="543" column="11" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="543" bodyend="543"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1ab49379f9964a7b2f0986283c191cf52e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="ElementMatrix_8hpp_1adf17d6c7da9e5a1c6c6959014149533b" kindref="member">UniformElementArray</ref>&lt; 3, Angle &gt;</type>
+        <definition>UniformElementArray&lt; 3, Angle &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::force_to_element_array</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_element_array</name>
+        <qualifiedname>astrea::astro::EulerAngles::force_to_element_array</qualifiedname>
+        <briefdescription>
+<para>Converts the angle sequence to an element array form for use in numerical integration. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> of Angle quantities representing the components of the angle sequence, in the order [first, second, third]. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="550" column="25" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="550" bodyend="550"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a25dbe7df9d562fad79bfaf5b72987924" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -1496,19 +1514,19 @@
         <name>force_to_double_vector</name>
         <qualifiedname>astrea::astro::EulerAngles::force_to_double_vector</qualifiedname>
         <briefdescription>
-<para>Converts the angle sequence to a vector form for use in numerical integration. </para>
+<para>Converts the angle sequence to a std::vector of double values for use in numerical integration. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>A std::vector of Unitless quantities representing the components of the angle sequence, in the order [first, second, third]. </para>
+<para><simplesect kind="return"><para>std::vector&lt;double&gt; A vector containing the components of the angle sequence as double values, in the order [first, second, third]. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="537" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="537" bodyend="542"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="557" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="557" bodyend="562"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a5a92a3399dd20fca8b867b40b13bbee6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
         <definition>EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::interpolate</definition>
         <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;other, const Time &amp;targetTime) const</argsstring>
         <name>interpolate</name>
@@ -1522,7 +1540,7 @@
           <declname>otherTime</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1EulerAngles_1ab7a89a5968f90b81511b582bc798ae7a" kindref="member">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <param>
@@ -1572,7 +1590,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="554" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="554" bodyend="562"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="574" column="17" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="574" bodyend="582"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1592,49 +1610,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="576" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="576" bodyend="581"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1EulerAngles_1a282e3cff6e8abf18ec8494fcac0cd824" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;</type>
-        <definition>static EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt; astrea::astro::EulerAngles&lt; sequence, rotation_type, _in_frame_, _out_frame_ &gt;::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::EulerAngles::from_double_vector</qualifiedname>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-<para>Constructs an <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> from a vector of Unitless quantities representing the angle components. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>vec</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>A std::vector of Unitless quantities representing the components of the angle sequence, in the order [first, second, third]. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>A new <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref> constructed from the given vector.</para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername>std::invalid_argument</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>if the input vector does not have exactly 3 components. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="591" column="24" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="591" bodyend="599"/>
+        <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="596" column="10" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="596" bodyend="601"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1678,7 +1654,7 @@
 </simplesect>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="126" column="1" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="126" bodyend="600"/>
+    <location file="astrea/astro/astro/state/attitude/EulerAngles.hpp" line="139" column="1" bodyfile="astrea/astro/astro/state/attitude/EulerAngles.hpp" bodystart="139" bodyend="602"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1EulerAngles_1ac5f56150d144ef1103c1d9098baa9f28" prot="private" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>_angles</name></member>
       <member refid="classastrea_1_1astro_1_1EulerAngles_1a07fdd44fdce37f11b4956f47abf1b6b5" prot="private" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>Attitude</name></member>
@@ -1697,7 +1673,7 @@
       <member refid="classastrea_1_1astro_1_1EulerAngles_1a29b177aea32d77754e4083468eaf5ea7" prot="public" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>EulerAngles</name></member>
       <member refid="classastrea_1_1astro_1_1EulerAngles_1a7d030778f040b392c4b82ebe889c5396" prot="public" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>EulerAngles</name></member>
       <member refid="classastrea_1_1astro_1_1EulerAngles_1a25dbe7df9d562fad79bfaf5b72987924" prot="public" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>force_to_double_vector</name></member>
-      <member refid="classastrea_1_1astro_1_1EulerAngles_1a282e3cff6e8abf18ec8494fcac0cd824" prot="private" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1EulerAngles_1ab49379f9964a7b2f0986283c191cf52e" prot="public" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1EulerAngles_1a59d393b06670da1ad13f36ccd2184fa8" prot="public" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>get_angles</name></member>
       <member refid="classastrea_1_1astro_1_1EulerAngles_1ae18deefa261e26beaf7737c4236ab3a8" prot="public" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>get_angles</name></member>
       <member refid="classastrea_1_1astro_1_1EulerAngles_1a3d7293bdef014427c3cfefed406616e0" prot="public" virt="non-virtual"><scope>astrea::astro::EulerAngles</scope><name>get_inverse_sequence</name></member>

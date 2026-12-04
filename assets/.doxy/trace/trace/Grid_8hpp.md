@@ -12,12 +12,14 @@ _Grid class for managing a grid of ground points._ [More...](#detailed-descripti
 
 * `#include <algorithm>`
 * `#include <cmath>`
+* `#include <optional>`
 * `#include <ranges>`
 * `#include <stdexcept>`
 * `#include <vector>`
 * `#include <mp-units/math.h>`
 * `#include <units/units.hpp>`
 * `#include <astro/systems/system_concepts.hpp>`
+* `#include <trace/platforms/ground/GeoRegion.hpp>`
 * `#include <trace/platforms/ground/GroundPoint.hpp>`
 * `#include <trace/types/enums.hpp>`
 * `#include <trace/types/typedefs.hpp>`

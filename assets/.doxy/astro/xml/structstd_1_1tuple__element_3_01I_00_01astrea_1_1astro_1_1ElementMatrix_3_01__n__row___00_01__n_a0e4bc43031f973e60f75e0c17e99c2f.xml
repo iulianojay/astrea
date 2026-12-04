@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structstd_1_1tuple__element_3_01I_00_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n_a0e4bc43031f973e60f75e0c17e99c2f" kind="struct" language="C++" prot="public">
+    <compoundname>std::tuple_element&lt; I, astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::tuple_element&lt; I, std::tuple&lt; Elements_T... &gt; &gt;</basecompoundref>
+    <includes refid="ElementMatrix_8hpp" local="no">ElementMatrix.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>std::size_t</type>
+        <declname>I</declname>
+        <defname>I</defname>
+      </param>
+      <param>
+        <type>std::size_t</type>
+        <declname>_n_row_</declname>
+        <defname>_n_row_</defname>
+      </param>
+      <param>
+        <type>std::size_t</type>
+        <declname>_n_col_</declname>
+        <defname>_n_col_</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Elements_T</declname>
+        <defname>Elements_T</defname>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+<para>Specialization of std::tuple_element for ElementMatrix. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>I</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_n_row_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the ElementMatrix. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_n_col_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the ElementMatrix. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Elements_T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the ElementMatrix. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>std::tuple_element&lt; I, astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</label>
+        <link refid="structstd_1_1tuple__element_3_01I_00_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n_a0e4bc43031f973e60f75e0c17e99c2f"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::tuple_element&lt; I, std::tuple&lt; Elements_T... &gt; &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>std::tuple_element&lt; I, astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</label>
+        <link refid="structstd_1_1tuple__element_3_01I_00_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n_a0e4bc43031f973e60f75e0c17e99c2f"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::tuple_element&lt; I, std::tuple&lt; Elements_T... &gt; &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="739" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="740" bodyend="740"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

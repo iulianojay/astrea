@@ -12,11 +12,9 @@
 #pragma once
 
 #include <chrono>
-#include <numbers>
 #include <ratio>
 
 #include <astro/time/clocks/BarycentricDynamicalTimeClock.hpp>
-#include <astro/time/clocks/JulianDateClock.hpp>
 
 namespace astrea {
 namespace astro {
@@ -34,30 +32,22 @@ struct BarycentricCoordinateTimeClock {
 
     static constexpr bool is_steady = false;          
     static constexpr rep Lb         = 1.550519768e-8; 
-    static constexpr auto P0        = duration{ 6.55e-5 };
-    static constexpr auto jdRef     = JulianDateClock::duration{ 2443144.5 };
+    static constexpr auto tdb0      = duration{ -6.55e-5 }; 
 
     template <class Duration>
     static auto from_sys(std::chrono::sys_time<Duration> const& timePoint) noexcept
     {
-        using namespace std::chrono;
-        const auto tdb = duration_cast<duration>(BarycentricDynamicalTimeClock::from_sys(timePoint).time_since_epoch());
-        const auto jd  = JulianDateClock::from_sys(timePoint).time_since_epoch();
-        const auto jdDiff = duration_cast<days>(jd - jdRef).count();
-        return BarycentricCoordinateTimePoint<duration>{ tdb + duration{ Lb * jdDiff + P0.count() } };
+        const auto tdb = BarycentricDynamicalTimeClock::from_sys(timePoint).time_since_epoch();
+        return BarycentricCoordinateTimePoint<duration>{ tdb + (Lb * (tdb - TerrestrialTimeClock::t0.time_since_epoch()) - tdb0) /
+                                                                   (1.0 - Lb) };
     }
 
     template <class Duration>
     static auto to_sys(BarycentricCoordinateTimePoint<Duration> const& timePoint) noexcept
     {
-        using namespace std::chrono;
-        static const auto sysRef = JulianDateClock::to_sys(JulianDateClock::time_point{ jdRef });
-        static const auto tcbRef = BarycentricCoordinateTimeClock::from_sys(sysRef);
-        const auto jdDiff        = duration_cast<days>(timePoint - tcbRef).count();
-        const auto tdb           = timePoint.time_since_epoch() - duration{ Lb * jdDiff + P0.count() };
-        return BarycentricDynamicalTimeClock::to_sys(
-            BarycentricDynamicalTimeClock::time_point{ BarycentricDynamicalTimeClock::duration{ tdb } }
-        );
+        const auto tcb = std::chrono::duration_cast<duration>(timePoint.time_since_epoch());
+        const auto tdb = tcb - Lb * (tcb - TerrestrialTimeClock::t0.time_since_epoch()) + tdb0;
+        return BarycentricDynamicalTimeClock::to_sys(BarycentricDynamicalTimeClock::time_point{ tdb });
     }
 
     static time_point now() noexcept

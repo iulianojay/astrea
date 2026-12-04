@@ -6244,6 +6244,27 @@ You're not viewing the latest version.
 <ul>
 <li><code>#include &lt;Equinoctial.hpp&gt;</code></li>
 </ul>
+<p>Inherits the following classes: <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
+<h2 id="public-types-inherited-from-astreaastroorbitalelementsinterface">Public Types inherited from astrea::astro::OrbitalElementsInterface<a class="headerlink" href="#public-types-inherited-from-astreaastroorbitalelementsinterface" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">typedef <a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>ElementMatrix</strong></a>&lt; sizeof...(Elements_T), 1, Elements_T... &gt;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-arraytype"><strong>ArrayType</strong></a>  <br><em>The underlying array type representing the orbital elements.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-orbitalelementstag"><strong>OrbitalElementsTag</strong></a>  <br><em>Tag type used by</em> IsOrbitalElementsImpl <em>concept detection.</em></td>
+</tr>
+</tbody>
+</table>
 <h2 id="public-static-attributes">Public Static Attributes<a class="headerlink" href="#public-static-attributes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -6254,8 +6275,8 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
-<td style="text-align: left;"><a href="#variable-frame"><strong>frame</strong></a>   = <code>\_frame\_</code><br><em>The reference frame of the</em> <a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>state vector.</em></td>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="#variable-frame"><strong>frame</strong></a>   = <code>\_frame\_</code><br><em>The reference frame of the</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>state vector.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6270,78 +6291,178 @@ You're not viewing the latest version.
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-equinoctialpartial-12"><strong>EquinoctialPartial</strong></a> () = default<br><em>Default constructor for</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-equinoctialpartial"><strong>EquinoctialPartial</strong></a> () = default<br><em>Default constructor for</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-functions-inherited-from-astreaastroorbitalelementsinterface">Public Functions inherited from astrea::astro::OrbitalElementsInterface<a class="headerlink" href="#public-functions-inherited-from-astreaastroorbitalelementsinterface" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface-14"><strong>OrbitalElementsInterface</strong></a> () = default<br><em>Default constructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-equinoctialpartial-22"><strong>EquinoctialPartial</strong></a> (const Velocity &amp; semilatusPartial, const UnitlessPerTime &amp; fPartial, const UnitlessPerTime &amp; gPartial, const UnitlessPerTime &amp; hPartial, const UnitlessPerTime &amp; kPartial, const AngularVelocity &amp; trueLongitudePartial) <br><em>Constructor for</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>with velocity and acceleration components.</em></td>
+<td style="text-align: right;">constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface-24"><strong>OrbitalElementsInterface</strong></a> (const Elements_T &amp;... elements) <br><em>Constructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>with specified elements.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">std::vector&lt; double &gt;</td>
-<td style="text-align: left;"><a href="#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Converts the</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>state vector to a vector of unitless values.</em></td>
+<td style="text-align: right;">constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface-34"><strong>OrbitalElementsInterface</strong></a> (const <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-arraytype"><strong>ArrayType</strong></a> &amp; elements) <br><em>Constructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>with an existing array of elements.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>Equinoctial</strong></a>&lt; _frame_ &gt;</td>
-<td style="text-align: left;"><a href="#function-operator"><strong>operator*</strong></a> (const Time &amp; time) const<br><em>Multiplication operator for</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>.</em></td>
+<td style="text-align: right;">constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface-44"><strong>OrbitalElementsInterface</strong></a> (<a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-arraytype"><strong>ArrayType</strong></a> &amp;&amp; elements) <br><em>Constructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>by moving an existing array of elements.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-dot"><strong>dot</strong></a> (const Derived_U &amp; other) const<br><em>Dot product between compatible Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Flatten the Derived_T to a 1D vector of doubles.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-force_to_element_array"><strong>force_to_element_array</strong></a> () const<br><em>Convert the Derived_T to a raw</em> <a href="../structastrea_1_1astro_1_1ElementMatrix/"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../structastrea_1_1astro_1_1ElementMatrix/#typedef-tupletype"><strong>ArrayType::TupleType</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-force_to_tuple"><strong>force_to_tuple</strong></a> () const<br><em>Convert the Derived_T to a raw tuple.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-get-12"><strong>get</strong></a> () <br><em>Access an element of the array by its flat index.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const auto &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-get-22"><strong>get</strong></a> () const<br><em>Access an element of the array by its flat index (const version).</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-interpolate"><strong>interpolate</strong></a> (const Time &amp; thisTime, const Time &amp; otherTime, const Derived_T &amp; other, const Time &amp; targetTime) const<br><em>Interpolates between two</em> <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/"><em><strong>OrbitalElementsInterface</strong></em></a> <em>states at a given time.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator"><strong>operator*</strong></a> (const T &amp; scalar) const<br><em>Inequality comparison between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_1"><strong>operator*</strong></a> (const T &amp; scalar) const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_2"><strong>operator*=</strong></a> (const T &amp; scalar) <br><em>Multiplication assignment by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_3"><strong>operator+</strong></a> (const Derived_U &amp; other) const<br><em>Addition between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_4"><strong>operator+=</strong></a> (const Derived_U &amp; other) <br><em>Addition assignment between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator-"><strong>operator-</strong></a> () const<br><em>Unary negation of the Derived_T.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator-_1"><strong>operator-</strong></a> (const Derived_U &amp; other) const<br><em>Subtraction between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator-_2"><strong>operator-=</strong></a> (const Derived_U &amp; other) <br><em>Subtraction assignment between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_5"><strong>operator/</strong></a> (const T &amp; scalar) const<br><em>Division by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_6"><strong>operator/</strong></a> (const T &amp; scalar) const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_7"><strong>operator/=</strong></a> (const T &amp; scalar) <br><em>Division assignment by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_8"><strong>operator=</strong></a> (const Derived_T &amp; other) <br><em>Copy assignment operator for the Derived_T.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_9"><strong>operator=</strong></a> (Derived_T &amp;&amp; other) noexcept<br><em>Move assignment operator for the Derived_T.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_10"><strong>operator=</strong></a> (const Derived_U &amp; other) <br><em>Copy assignment operator for compatible Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_11"><strong>operator=</strong></a> (Derived_U &amp;&amp; other) noexcept<br><em>Move assignment operator for compatible Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-transpose"><strong>transpose</strong></a> () const<br><em>Transpose of the Derived_T.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface"><strong>~OrbitalElementsInterface</strong></a> () = default<br><em>Virtual destructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-static-functions-inherited-from-astreaastroorbitalelementsinterface">Public Static Functions inherited from astrea::astro::OrbitalElementsInterface<a class="headerlink" href="#public-static-functions-inherited-from-astreaastroorbitalelementsinterface" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-from_double_vector"><strong>from_double_vector</strong></a> (const std::vector&lt; double &gt; &amp; vec) <br><em>Create a Derived_T from a std::vector of doubles.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="protected-attributes-inherited-from-astreaastroorbitalelementsinterface">Protected Attributes inherited from astrea::astro::OrbitalElementsInterface<a class="headerlink" href="#protected-attributes-inherited-from-astreaastroorbitalelementsinterface" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-arraytype"><strong>ArrayType</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#variable-_elements"><strong>_elements</strong></a>  <br><em>The underlying Derived_T representing the orbital elements.</em></td>
 </tr>
 </tbody>
 </table>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-frame">variable frame<a class="headerlink" href="#variable-frame" title="Permanent link">&para;</a></h3>
-<p><em>The reference frame of the</em> <a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>state vector.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EquinoctialPartial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">frame</span><span class="p">;</span>
+<p><em>The reference frame of the</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>state vector.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EquinoctialPartial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">frame</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-equinoctialpartial-12">function EquinoctialPartial [1/2]<a class="headerlink" href="#function-equinoctialpartial-12" title="Permanent link">&para;</a></h3>
+<h3 id="function-equinoctialpartial">function EquinoctialPartial<a class="headerlink" href="#function-equinoctialpartial" title="Permanent link">&para;</a></h3>
 <p><em>Default constructor for</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EquinoctialPartial</span><span class="o">::</span><span class="n">EquinoctialPartial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <p>Initializes the <a href="./"><strong>EquinoctialPartial</strong></a> with zero values. </p>
-<hr>
-
-<h3 id="function-equinoctialpartial-22">function EquinoctialPartial [2/2]<a class="headerlink" href="#function-equinoctialpartial-22" title="Permanent link">&para;</a></h3>
-<p><em>Constructor for</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>with velocity and acceleration components.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EquinoctialPartial</span><span class="o">::</span><span class="n">EquinoctialPartial</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Velocity</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">semilatusPartial</span><span class="p">,</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fPartial</span><span class="p">,</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">gPartial</span><span class="p">,</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">hPartial</span><span class="p">,</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">kPartial</span><span class="p">,</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AngularVelocity</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">trueLongitudePartial</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>semilatusPartial</code> Semilatus rectum partial derivative </li>
-<li><code>fPartial</code> First component of the eccentricity vector partial derivative </li>
-<li><code>gPartial</code> Second component of the eccentricity vector partial derivative </li>
-<li><code>hPartial</code> First component of the planar vector partial derivative </li>
-<li><code>kPartial</code> Second component of the planar vector partial derivative </li>
-<li><code>trueLongitudePartial</code> True longitude partial derivative </li>
-</ul>
-<hr>
-
-<h3 id="function-force_to_double_vector">function force_to_double_vector<a class="headerlink" href="#function-force_to_double_vector" title="Permanent link">&para;</a></h3>
-<p><em>Converts the</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>state vector to a vector of unitless values.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EquinoctialPartial</span><span class="o">::</span><span class="n">force_to_double_vector</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Returns:</strong></p>
-<p>std::vector&lt;Unitless&gt; Vector containing the components of the <a href="./"><strong>EquinoctialPartial</strong></a> state vector. </p>
-<hr>
-
-<h3 id="function-operator">function operator*<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
-<p><em>Multiplication operator for</em> <a href="./"><em><strong>EquinoctialPartial</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EquinoctialPartial</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">time</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>time</code> Time to multiply the <a href="./"><strong>EquinoctialPartial</strong></a> by </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p><a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>Equinoctial</strong></a> Resulting <a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>Equinoctial</strong></a> state vector after multiplication. </p>
 <hr>
 
 <hr />

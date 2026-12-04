@@ -12,10 +12,10 @@
 #pragma once
 
 #include <chrono>
+#include <cmath>
 #include <numbers>
 #include <ratio>
 
-#include <astro/time/clocks/JulianDateClock.hpp>
 #include <astro/time/clocks/TerrestrialTimeClock.hpp>
 
 namespace astrea {
@@ -33,34 +33,34 @@ struct BarycentricDynamicalTimeClock {
     using time_point = std::chrono::time_point<BarycentricDynamicalTimeClock>; 
 
     static constexpr bool is_steady = false; 
-    static constexpr auto jdRef     = JulianDateClock::duration{ 2451545.0 };
 
     template <class Duration>
     static auto from_sys(std::chrono::sys_time<Duration> const& timePoint) noexcept
     {
-        using namespace std::chrono;
-        const auto tt     = duration_cast<duration>(TerrestrialTimeClock::from_sys(timePoint).time_since_epoch());
-        const auto jd     = JulianDateClock::from_sys(timePoint).time_since_epoch();
-        const auto jdDiff = duration_cast<days>(jd - jdRef).count();
-        const auto Me = (357.53 + 0.9856003 * jdDiff) * (std::numbers::pi / 180.0); // Mean anomaly of the Earth in rad
-        return BarycentricDynamicalTimePoint<duration>{ tt + duration{ 0.001658 * std::sin(Me) + 0.00001385 * std::sin(2 * Me) } };
+        const auto tt = TerrestrialTimeClock::from_sys(timePoint).time_since_epoch();
+        return BarycentricDynamicalTimePoint<duration>{ tt + tdb_minus_tt(tt) };
     }
 
     template <class Duration>
     static auto to_sys(BarycentricDynamicalTimePoint<Duration> const& timePoint) noexcept
     {
-        using namespace std::chrono;
-        static const auto sysRef = JulianDateClock::to_sys(JulianDateClock::time_point{ jdRef });
-        static const auto tbdRef = BarycentricDynamicalTimeClock::from_sys(sysRef);
-        const auto Me = (357.53 + 0.9856003 * duration_cast<days>(timePoint - tbdRef).count()) * (std::numbers::pi / 180.0); // Mean anomaly of the Earth in rad
-        const auto tt = timePoint.time_since_epoch() - duration{ 0.001658 * std::sin(Me) + 0.00001385 * std::sin(2 * Me) };
-        return TerrestrialTimeClock::to_sys(TerrestrialTimeClock::time_point{ TerrestrialTimeClock::duration{ tt } });
+        const auto tdb = std::chrono::duration_cast<duration>(timePoint.time_since_epoch());
+        return TerrestrialTimeClock::to_sys(TerrestrialTimeClock::time_point{ tdb - tdb_minus_tt(tdb) });
     }
 
     static time_point now() noexcept
     {
         using namespace std::chrono;
         return from_sys(system_clock::now());
+    }
+
+  private:
+    static duration tdb_minus_tt(const TerrestrialTimeClock::duration& time) noexcept
+    {
+        using days_d  = std::chrono::duration<rep, std::chrono::days::period>;
+        const auto dt = std::chrono::duration_cast<days_d>(time - TerrestrialTimeClock::j2000.time_since_epoch());
+        const auto mEarth = (357.53 + 0.9856003 * dt.count()) * (std::numbers::pi / 180.0); // Mean anomaly of the Earth in rad
+        return duration{ 0.001658 * std::sin(mEarth) + 0.00001385 * std::sin(2.0 * mEarth) };
     }
 };
 

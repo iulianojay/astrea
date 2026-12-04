@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1FoldsOfCoverage" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::FoldsOfCoverage</compoundname>
     <includes refid="FoldsOfCoverage_8hpp" local="no">FoldsOfCoverage.hpp</includes>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classastrea_1_1trace_1_1FoldsOfCoverage_1a285ab2f128bfe074c1a37fb8968e633c" prot="public" static="no">
+      <memberdef kind="typedef" id="classastrea_1_1trace_1_1FoldsOfCoverage_1ab90c7e28e3b9f0e3de131e37dfce878e" prot="public" static="no">
         <type>gtl::flat_hash_map&lt; std::size_t, std::vector&lt; double &gt; &gt;::iterator</type>
-        <definition>using astrea::trace::FoldsOfCoverage::iterator =  gtl::flat_hash_map&lt;std::size_t, std::vector&lt;double&gt; &gt;::iterator</definition>
+        <definition>using astrea::trace::FoldsOfCoverage::iterator =  gtl::flat_hash_map&lt;std::size_t, std::vector&lt;double&gt;&gt;::iterator</definition>
         <argsstring></argsstring>
         <name>iterator</name>
         <qualifiedname>astrea::trace::FoldsOfCoverage::iterator</qualifiedname>
@@ -17,11 +17,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="58" column="5" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="58" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="59" column="5" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="59" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classastrea_1_1trace_1_1FoldsOfCoverage_1af0ca65225319eb7c6b9827c69c737c7b" prot="public" static="no">
+      <memberdef kind="typedef" id="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" prot="public" static="no">
         <type>gtl::flat_hash_map&lt; std::size_t, std::vector&lt; double &gt; &gt;::const_iterator</type>
-        <definition>using astrea::trace::FoldsOfCoverage::const_iterator =  gtl::flat_hash_map&lt;std::size_t, std::vector&lt;double&gt; &gt;::const_iterator</definition>
+        <definition>using astrea::trace::FoldsOfCoverage::const_iterator =  gtl::flat_hash_map&lt;std::size_t, std::vector&lt;double&gt;&gt;::const_iterator</definition>
         <argsstring></argsstring>
         <name>const_iterator</name>
         <qualifiedname>astrea::trace::FoldsOfCoverage::const_iterator</qualifiedname>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="63" column="5" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="63" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="64" column="5" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="64" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="116" column="24" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="116" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="117" column="24" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="117" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1FoldsOfCoverage_1a534e7eb286e4d95fb2a044c57d4e0a33" prot="private" static="no" mutable="no">
         <type>gtl::flat_hash_map&lt; std::size_t, <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats</ref>&lt; double &gt; &gt;</type>
@@ -64,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="117" column="24" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="117" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="118" column="24" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="118" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -81,7 +81,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="44" column="5"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="45" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FoldsOfCoverage_1a7c9c4fb7e8d3f0b016678274c8e38c9d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -118,7 +118,7 @@
 <parametername>resolution</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The time resolution for calculating folds of coverage. </para>
+<para>The time step; folds are sampled at the midpoint of each step from 0 to end. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -134,10 +134,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="53" column="5" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.cpp" bodystart="23" bodyend="57"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="54" column="5" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.cpp" bodystart="26" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FoldsOfCoverage_1ae6f5f8f4e2aa3164b6d27030dd0a823d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a285ab2f128bfe074c1a37fb8968e633c" kindref="member">iterator</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ab90c7e28e3b9f0e3de131e37dfce878e" kindref="member">iterator</ref></type>
         <definition>iterator astrea::trace::FoldsOfCoverage::begin</definition>
         <argsstring>()</argsstring>
         <name>begin</name>
@@ -152,10 +152,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="70" column="14" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="70" bodyend="70"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="71" column="14" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="71" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FoldsOfCoverage_1ae6fba7bcc17f9961016758c177561398" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a285ab2f128bfe074c1a37fb8968e633c" kindref="member">iterator</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ab90c7e28e3b9f0e3de131e37dfce878e" kindref="member">iterator</ref></type>
         <definition>iterator astrea::trace::FoldsOfCoverage::end</definition>
         <argsstring>()</argsstring>
         <name>end</name>
@@ -170,10 +170,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="77" column="14" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="77" bodyend="77"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="78" column="14" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="78" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FoldsOfCoverage_1aa60d1d1416c581738db9614d75e29563" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1af0ca65225319eb7c6b9827c69c737c7b" kindref="member">const_iterator</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" kindref="member">const_iterator</ref></type>
         <definition>const_iterator astrea::trace::FoldsOfCoverage::begin</definition>
         <argsstring>() const</argsstring>
         <name>begin</name>
@@ -182,16 +182,16 @@
 <para>Returns a constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" kindref="member">const_iterator</ref> A constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="84" column="20" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="84" bodyend="84"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="85" column="20" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="85" bodyend="85"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FoldsOfCoverage_1ad0c633f447d3b1e837d8bb5c7b480752" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1af0ca65225319eb7c6b9827c69c737c7b" kindref="member">const_iterator</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" kindref="member">const_iterator</ref></type>
         <definition>const_iterator astrea::trace::FoldsOfCoverage::end</definition>
         <argsstring>() const</argsstring>
         <name>end</name>
@@ -200,16 +200,16 @@
 <para>Returns a constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" kindref="member">const_iterator</ref> A constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="91" column="20" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="91" bodyend="91"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="92" column="20" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="92" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FoldsOfCoverage_1a500d8a62e18108f15c0d80d19511238d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1af0ca65225319eb7c6b9827c69c737c7b" kindref="member">const_iterator</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" kindref="member">const_iterator</ref></type>
         <definition>const_iterator astrea::trace::FoldsOfCoverage::cbegin</definition>
         <argsstring>() const</argsstring>
         <name>cbegin</name>
@@ -218,16 +218,16 @@
 <para>Returns a constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" kindref="member">const_iterator</ref> A constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="98" column="20" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="98" bodyend="98"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="99" column="20" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="99" bodyend="99"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FoldsOfCoverage_1af8cafa272ad6aa077931016ea6df8380" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1af0ca65225319eb7c6b9827c69c737c7b" kindref="member">const_iterator</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" kindref="member">const_iterator</ref></type>
         <definition>const_iterator astrea::trace::FoldsOfCoverage::cend</definition>
         <argsstring>() const</argsstring>
         <name>cend</name>
@@ -236,13 +236,13 @@
 <para>Returns a constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" kindref="member">const_iterator</ref> A constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="105" column="20" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="105" bodyend="105"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="106" column="20" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="106" bodyend="106"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FoldsOfCoverage_1aff1de2012c2874928d114050b0b8d818" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats</ref>&lt; double &gt; &amp;</type>
@@ -267,22 +267,22 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Stats&lt;std::size_t&gt; The statistics for the given ID. </para>
+<simplesect kind="return"><para><ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;std::size_t&gt;</ref> The statistics for the given ID. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="113" column="17" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="113" bodyend="113"/>
+        <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="114" column="17" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="114" bodyend="114"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>The <ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref> class represents the folds of coverage (simultaneous accesses) for each receiver ID over time. </para>
     </briefdescription>
     <detaileddescription>
-<para>It calculates the number of accesses (folds) for each receiver ID at each time point based on the provided <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> and time parameters. It also computes statistics for the folds of coverage for each receiver ID. </para>
+<para>It calculates the number of accesses (folds) for each receiver ID in each time step, sampled at the step&apos;s midpoint, based on the provided <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> and time parameters. It also computes statistics for the folds of coverage for each receiver ID. </para>
     </detaileddescription>
-    <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="39" column="1" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="39" bodyend="118"/>
+    <location file="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" line="40" column="1" bodyfile="astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp" bodystart="40" bodyend="119"/>
     <listofallmembers>
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a167ecab77a549778565024623685c802" prot="private" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>_folds</name></member>
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a534e7eb286e4d95fb2a044c57d4e0a33" prot="private" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>_stats</name></member>
@@ -290,13 +290,13 @@
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1aa60d1d1416c581738db9614d75e29563" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>begin</name></member>
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a500d8a62e18108f15c0d80d19511238d" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>cbegin</name></member>
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1af8cafa272ad6aa077931016ea6df8380" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>cend</name></member>
-      <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1af0ca65225319eb7c6b9827c69c737c7b" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>const_iterator</name></member>
+      <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>const_iterator</name></member>
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae6fba7bcc17f9961016758c177561398" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>end</name></member>
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ad0c633f447d3b1e837d8bb5c7b480752" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>end</name></member>
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a0e43c94d84b342bb7106cea5cc0fc246" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>FoldsOfCoverage</name></member>
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a7c9c4fb7e8d3f0b016678274c8e38c9d" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>FoldsOfCoverage</name></member>
       <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1aff1de2012c2874928d114050b0b8d818" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>get_stats</name></member>
-      <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a285ab2f128bfe074c1a37fb8968e633c" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>iterator</name></member>
+      <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ab90c7e28e3b9f0e3de131e37dfce878e" prot="public" virt="non-virtual"><scope>astrea::trace::FoldsOfCoverage</scope><name>iterator</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

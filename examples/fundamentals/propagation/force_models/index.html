@@ -6509,7 +6509,7 @@ The solar radiation pressure model currently uses a single averaged value for th
 </span></code></pre></div>
 Computes gravitational acceleration from each perturbing body:
 $$
-\vec{a}<em>\text{n-body} = \sum_i^N \mu_i \frac{\vec{r}_i - \vec{r}</em>\text{sat}}{|\vec{r}<em>i - \vec{r}</em>\text{sat}|^3} - \mu_i \frac{\vec{r}_i}{|\vec{r}_i|^3}
+\vec{a}_\text{n-body} = \sum_i^N \mu_i \frac{\vec{r}<em>i - \vec{r}</em>\text{sat}}{|\vec{r}<em>i - \vec{r}</em>\text{sat}|^3} - \mu_i \frac{\vec{r}_i}{|\vec{r}_i|^3}
 $$</p>
 <p>where <span class="arithmatex">\(\vec{r}_i\)</span> is position of perturbing body <span class="arithmatex">\(i\)</span> relative to central body</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">AccelerationVector</span><span class="o">&lt;</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="o">&gt;</span><span class="w">  </span><span class="n">nBodyAccel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nBodyForce</span><span class="p">.</span><span class="n">compute_perturbation</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">vehicle</span><span class="p">);</span>

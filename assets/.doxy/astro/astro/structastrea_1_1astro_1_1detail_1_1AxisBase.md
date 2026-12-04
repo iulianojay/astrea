@@ -86,7 +86,7 @@ Inherited by the following classes: [astrea::astro::Axis&lt; \_name\_ &gt;](stru
 _Checks if two frames are equivalent, considering their parent frames and any fixed offsets (spatial or angular)._ 
 ```C++
 template<IsAxis Lhs, IsAxis Rhs>
-inline consteval bool astrea::astro::detail::AxisBase::equivalent (
+inline bool astrea::astro::detail::AxisBase::equivalent (
     Lhs lhs,
     Rhs rhs
 ) 
@@ -130,7 +130,7 @@ true if both frames are equivalent, false otherwise.
 
 ```C++
 template<IsAxis Lhs, IsAxis Rhs>
-inline consteval bool astrea::astro::detail::AxisBase::operator== (
+inline bool astrea::astro::detail::AxisBase::operator== (
     Lhs,
     Rhs
 ) 

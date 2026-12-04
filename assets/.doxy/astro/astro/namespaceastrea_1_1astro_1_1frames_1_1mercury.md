@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::mercury::icrf**](structastrea_1_1astro_1_1frames_1_1mercury_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::mercury::j2000**](structastrea_1_1astro_1_1frames_1_1mercury_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
-|  [**astrea::astro::frames::mercury::mercury\_fixed**](structastrea_1_1astro_1_1frames_1_1mercury_1_1mercury__fixed.md) | [**mercury\_fixed**](#variable-mercury_fixed)  <br> |
+|  astrea::astro::frames::mercury::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::mercury::j2000 | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::mercury::mercury\_fixed | [**mercury\_fixed**](#variable-mercury_fixed)  <br> |
 
 
 

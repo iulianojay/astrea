@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1trace_1_1IdPair" kind="struct" language="C++" prot="public">
     <compoundname>astrea::trace::IdPair</compoundname>
     <includes refid="IdPair_8hpp" local="no">IdPair.hpp</includes>
@@ -99,7 +99,7 @@
         <name>IdPair</name>
         <qualifiedname>astrea::trace::IdPair::IdPair</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1trace_1_1IdPair" kindref="compound">IdPair</ref> &amp;</type>
+          <type>const IdPair &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -143,7 +143,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::trace::IdPair::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1trace_1_1IdPair" kindref="compound">IdPair</ref> &amp;</type>
+          <type>const <ref refid="structastrea_1_1trace_1_1IdPair_1a53ccca170038a290d837982f1734bcf2" kindref="member">IdPair</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>

@@ -40,13 +40,13 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::dynamic::body**](structastrea_1_1astro_1_1frames_1_1dynamic_1_1body.md) | [**body**](#variable-body)  <br> |
-|  constexpr [**EastNorthUpTag**](structastrea_1_1astro_1_1frames_1_1EastNorthUpTag.md)&lt; frames::primary &gt; | [**enu**](#variable-enu)   = `{}`<br> |
-|  constexpr [**LvlhTag**](structastrea_1_1astro_1_1frames_1_1LvlhTag.md)&lt; frames::primary &gt; | [**lvlh**](#variable-lvlh)   = `{}`<br> |
-|  constexpr [**PerifocalTag**](structastrea_1_1astro_1_1frames_1_1PerifocalTag.md)&lt; frames::primary &gt; | [**perifocal**](#variable-perifocal)   = `{}`<br> |
-|  constexpr auto | [**pqw**](#variable-pqw)   = `perifocal`<br> |
-|  constexpr [**RicTag**](structastrea_1_1astro_1_1frames_1_1RicTag.md)&lt; frames::primary &gt; | [**ric**](#variable-ric)   = `{}`<br> |
-|  constexpr [**VnbTag**](structastrea_1_1astro_1_1frames_1_1VnbTag.md)&lt; frames::primary &gt; | [**vnb**](#variable-vnb)   = `{}`<br> |
+|  astrea::astro::frames::dynamic::body | [**body**](#variable-body)  <br> |
+|  [**EastNorthUpTag**](structastrea_1_1astro_1_1frames_1_1EastNorthUpTag.md)&lt; frames::primary &gt; | [**enu**](#variable-enu)   = `{}`<br> |
+|  [**LvlhTag**](structastrea_1_1astro_1_1frames_1_1LvlhTag.md)&lt; frames::primary &gt; | [**lvlh**](#variable-lvlh)   = `{}`<br> |
+|  [**PerifocalTag**](structastrea_1_1astro_1_1frames_1_1PerifocalTag.md)&lt; frames::primary &gt; | [**perifocal**](#variable-perifocal)   = `{}`<br> |
+|  auto | [**pqw**](#variable-pqw)   = `perifocal`<br> |
+|  [**RicTag**](structastrea_1_1astro_1_1frames_1_1RicTag.md)&lt; frames::primary &gt; | [**ric**](#variable-ric)   = `{}`<br> |
+|  [**VnbTag**](structastrea_1_1astro_1_1frames_1_1VnbTag.md)&lt; frames::primary &gt; | [**vnb**](#variable-vnb)   = `{}`<br> |
 
 
 
@@ -112,7 +112,7 @@ astrea::astro::frames::dynamic::body astrea::astro::frames::dynamic::body;
 ### variable enu 
 
 ```C++
-constexpr EastNorthUpTag<frames::primary> astrea::astro::frames::dynamic::enu;
+EastNorthUpTag<frames::primary> astrea::astro::frames::dynamic::enu;
 ```
 
 
@@ -125,7 +125,7 @@ constexpr EastNorthUpTag<frames::primary> astrea::astro::frames::dynamic::enu;
 ### variable lvlh 
 
 ```C++
-constexpr LvlhTag<frames::primary> astrea::astro::frames::dynamic::lvlh;
+LvlhTag<frames::primary> astrea::astro::frames::dynamic::lvlh;
 ```
 
 
@@ -138,7 +138,7 @@ constexpr LvlhTag<frames::primary> astrea::astro::frames::dynamic::lvlh;
 ### variable perifocal 
 
 ```C++
-constexpr PerifocalTag<frames::primary> astrea::astro::frames::dynamic::perifocal;
+PerifocalTag<frames::primary> astrea::astro::frames::dynamic::perifocal;
 ```
 
 
@@ -151,7 +151,7 @@ constexpr PerifocalTag<frames::primary> astrea::astro::frames::dynamic::perifoca
 ### variable pqw 
 
 ```C++
-constexpr auto astrea::astro::frames::dynamic::pqw;
+auto astrea::astro::frames::dynamic::pqw;
 ```
 
 
@@ -164,7 +164,7 @@ constexpr auto astrea::astro::frames::dynamic::pqw;
 ### variable ric 
 
 ```C++
-constexpr RicTag<frames::primary> astrea::astro::frames::dynamic::ric;
+RicTag<frames::primary> astrea::astro::frames::dynamic::ric;
 ```
 
 
@@ -177,7 +177,7 @@ constexpr RicTag<frames::primary> astrea::astro::frames::dynamic::ric;
 ### variable vnb 
 
 ```C++
-constexpr VnbTag<frames::primary> astrea::astro::frames::dynamic::vnb;
+VnbTag<frames::primary> astrea::astro::frames::dynamic::vnb;
 ```
 
 

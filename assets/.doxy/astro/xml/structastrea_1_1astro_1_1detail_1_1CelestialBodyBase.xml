@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1detail_1_1CelestialBodyBase" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::detail::CelestialBodyBase</compoundname>
     <derivedcompoundref refid="structastrea_1_1astro_1_1CelestialBody" prot="public" virt="non-virtual">astrea::astro::CelestialBody&lt;&quot;Callisto&quot;, planets::Jupiter &gt;</derivedcompoundref>
@@ -30,6 +30,12 @@
     <detaileddescription>
     </detaileddescription>
     <inheritancegraph>
+      <node id="46">
+        <label>astrea::astro::CelestialBody&lt; _name_, _parent_ &gt;</label>
+        <link refid="structastrea_1_1astro_1_1CelestialBody"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="2">
         <label>astrea::astro::CelestialBody&lt;&quot;Callisto&quot;, planets::Jupiter &gt;</label>
         <link refid="structastrea_1_1astro_1_1CelestialBody"/>
@@ -158,12 +164,6 @@
       </node>
       <node id="42">
         <label>astrea::astro::CelestialBody&lt;&quot;Venus&quot;, barycenters::SolarSystemBarycenter &gt;</label>
-        <link refid="structastrea_1_1astro_1_1CelestialBody"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="46">
-        <label>astrea::astro::CelestialBody&lt; _name_, _parent_ &gt;</label>
         <link refid="structastrea_1_1astro_1_1CelestialBody"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
@@ -305,7 +305,7 @@
         </childnode>
       </node>
     </inheritancegraph>
-    <location file="astrea/astro/astro/systems/CelestialBody.hpp" line="41" column="1" bodyfile="astrea/astro/astro/systems/CelestialBody.hpp" bodystart="41" bodyend="41"/>
+    <location file="astrea/astro/astro/systems/CelestialBody.hpp" line="42" column="1" bodyfile="astrea/astro/astro/systems/CelestialBody.hpp" bodystart="42" bodyend="42"/>
     <listofallmembers>
     </listofallmembers>
   </compounddef>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1LegendreCache" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::LegendreCache</compoundname>
     <includes refid="LegendreCache_8hpp" local="no">LegendreCache.hpp</includes>
@@ -24,8 +24,8 @@
     </templateparamlist>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1LegendreCache_1acac0bb03922d7a830cb2032e38221ccf" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr std::size_t</type>
-        <definition>constexpr std::size_t astrea::astro::LegendreCache&lt; _body_, _degree_, _order_ &gt;::_span</definition>
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::LegendreCache&lt; _body_, _degree_, _order_ &gt;::_span</definition>
         <argsstring></argsstring>
         <name>_span</name>
         <qualifiedname>astrea::astro::LegendreCache::_span</qualifiedname>
@@ -105,7 +105,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/force_models/LegendreCache.hpp" line="53" column="5" bodyfile="astrea/astro/astro/propagation/force_models/LegendreCache.ipp" bodystart="37" bodyend="103"/>
+        <location file="astrea/astro/astro/propagation/force_models/LegendreCache.hpp" line="53" column="5" bodyfile="astrea/astro/astro/propagation/force_models/LegendreCache.ipp" bodystart="37" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1LegendreCache_1aa31f365db8304aba2f9564586efe3bb2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -163,7 +163,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/force_models/LegendreCache.hpp" line="67" column="20" bodyfile="astrea/astro/astro/propagation/force_models/LegendreCache.ipp" bodystart="107" bodyend="110"/>
+        <location file="astrea/astro/astro/propagation/force_models/LegendreCache.hpp" line="67" column="20" bodyfile="astrea/astro/astro/propagation/force_models/LegendreCache.ipp" bodystart="116" bodyend="119"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1LegendreCache_1a0cf4151d908f1515eede81936436e2d2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const Unitless &amp;</type>
@@ -206,7 +206,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/force_models/LegendreCache.hpp" line="76" column="20" bodyfile="astrea/astro/astro/propagation/force_models/LegendreCache.ipp" bodystart="114" bodyend="117"/>
+        <location file="astrea/astro/astro/propagation/force_models/LegendreCache.hpp" line="76" column="20" bodyfile="astrea/astro/astro/propagation/force_models/LegendreCache.ipp" bodystart="123" bodyend="126"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

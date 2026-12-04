@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_0fbce91be2e6463cb25c5b2d70c0c29c" kind="dir">
     <compoundname>astrea/astro/astro/frames/definitions</compoundname>
     <innerdir refid="dir_212f82f17a8a6ae9a0307bd639427aed">astrea/astro/astro/frames/definitions/dynamic_frames</innerdir>
+    <innerfile refid="axes_8hpp">axes.hpp</innerfile>
     <innerfile refid="body__centered__inertial__frames_8hpp">body_centered_inertial_frames.hpp</innerfile>
     <innerfile refid="body__fixed__frames_8hpp">body_fixed_frames.hpp</innerfile>
     <innerfile refid="defined__rotations_8hpp">defined_rotations.hpp</innerfile>

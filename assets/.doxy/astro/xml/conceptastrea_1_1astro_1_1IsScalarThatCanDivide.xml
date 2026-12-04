@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsScalarThatCanDivide" kind="concept">
+    <compoundname>astrea::astro::IsScalarThatCanDivide</compoundname>
+    <includes refid="element__matrix__concepts_8hpp" local="no">element_matrix_concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>elements</declname>
+        <defname>elements</defname>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T, typename... elements&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanDivide" kindref="compound">astrea::astro::IsScalarThatCanDivide</ref> = 
+    NotElementMatrix&lt;T&gt; &amp;&amp;
+    (std::is_arithmetic_v&lt;T&gt; || ((requires { elements{} / T{}; } || requires { T{} / elements{}; }) &amp;&amp; ...))    </initializer>
+    <briefdescription>
+<para>Concept to check if a scalar can divide the elements of an ElementMatrix. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the ElementMatrix. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="136" column="1"/>
+  </compounddef>
+</doxygen>

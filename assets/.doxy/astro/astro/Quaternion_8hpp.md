@@ -20,6 +20,7 @@ _Class representing a quaternion for attitude transformations between state/fram
 * `#include <astro/frames/framework/DirectionCosineMatrix.hpp>`
 * `#include <astro/frames/framework/frame_concepts.hpp>`
 * `#include <astro/state/attitude/EulerAngles.hpp>`
+* `#include <astro/state/framework/ElementMatrix.hpp>`
 * `#include <astro/types/enums.hpp>`
 * `#include <astro/state/attitude/EulerAngles.ipp>`
 

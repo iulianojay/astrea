@@ -109,7 +109,7 @@ See [astrea::astro::PayloadParameters](classastrea_1_1astro_1_1PayloadParameters
 
 | Type | Name |
 | ---: | :--- |
-|  bool | [**\_isOn**](#variable-_ison)   = `false`<br>[_**Thruster**_](classastrea_1_1astro_1_1Thruster.md) _state (on/off)_ |
+|  bool | [**\_isOn**](#variable-_ison)   = `false`<br>[_**Thruster**_](classastrea_1_1astro_1_1Thruster.md) _state (on/off)._ |
 |  Force | [**\_thrust**](#variable-_thrust)  <br>_Force magnitude._  |
 
 
@@ -298,7 +298,7 @@ virtual astrea::astro::ThrusterParameters::~ThrusterParameters () = default
 
 ### variable \_isOn 
 
-[_**Thruster**_](classastrea_1_1astro_1_1Thruster.md) _state (on/off)_
+[_**Thruster**_](classastrea_1_1astro_1_1Thruster.md) _state (on/off)._
 ```C++
 bool astrea::astro::ThrusterParameters::_isOn;
 ```

@@ -70,12 +70,14 @@ _Represents a collection of access times indexed by sender and receiver IDs. Thi
 |  void | [**erase**](#function-erase) (const std::size\_t & senderId, const std::size\_t & receiverId) <br>_Erases the_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _for a given sender and receiver ID._ |
 |  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) | [**get\_all\_accesses\_from\_sender**](#function-get_all_accesses_from_sender) (const std::size\_t & senderId) const<br>_Retrieves the_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _for all accesses from a specific sender._ |
 |  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) | [**get\_all\_accesses\_to\_receiver**](#function-get_all_accesses_to_receiver) (const std::size\_t & receiverId) const<br>_Retrieves the_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _for all accesses to a specific receiver._ |
-|  [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) | [**operator&**](#function-operator) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & other) const<br>_Const intersection operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
-|  [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & | [**operator&=**](#function-operator_1) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & other) <br>_Intersection operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
-|  bool | [**operator==**](#function-operator_2) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & other) const<br>_Equality operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
+|  void | [**merge**](#function-merge) ([**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) && other) <br>_Moves every entry of another_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _into this one, unioning entries that exist in both._ |
+|  [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) | [**operator&**](#function-operator) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) & other) const<br>_Const intersection operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
+|  [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) & | [**operator&=**](#function-operator_1) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) & other) <br>_Intersection operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
+|  bool | [**operator==**](#function-operator_2) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) & other) const<br>_Equality operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
 |  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & | [**operator[]**](#function-operator_3) (const std::size\_t & senderId, const std::size\_t & receiverId) <br>_Accesses the_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _for a given sender and receiver ID._ |
-|  [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) | [**operator\|**](#function-operator_4) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & other) const<br>_Const union operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
-|  [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & | [**operator\|=**](#function-operator_5) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & other) <br>_Union operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
+|  [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) | [**operator\|**](#function-operator_4) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) & other) const<br>_Const union operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
+|  [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) & | [**operator\|=**](#function-operator_5) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md#function-accessarray) & other) <br>_Union operator for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
+|  void | [**reserve**](#function-reserve) (const std::size\_t & nPairs) <br>_Reserve storage for at least the given number of sender/receiver pairs._  |
 |  std::size\_t | [**size**](#function-size) () const<br>_Returns the number of RiseSetArrays in the_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
 |   | [**~AccessArray**](#function-accessarray) () = default<br>_Default destructor for_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
 
@@ -229,7 +231,7 @@ inline const_iterator astrea::trace::AccessArray::begin () const
 
 **Returns:**
 
-const\_iterator A const iterator to the beginning. 
+[**const\_iterator**](classastrea_1_1trace_1_1AccessArray.md#typedef-const_iterator) A const iterator to the beginning. 
 
 
 
@@ -254,7 +256,7 @@ inline const_iterator astrea::trace::AccessArray::cbegin () const
 
 **Returns:**
 
-const\_iterator A const iterator to the beginning. 
+[**const\_iterator**](classastrea_1_1trace_1_1AccessArray.md#typedef-const_iterator) A const iterator to the beginning. 
 
 
 
@@ -279,7 +281,7 @@ inline const_iterator astrea::trace::AccessArray::cend () const
 
 **Returns:**
 
-const\_iterator A const iterator to the end. 
+[**const\_iterator**](classastrea_1_1trace_1_1AccessArray.md#typedef-const_iterator) A const iterator to the end. 
 
 
 
@@ -363,7 +365,7 @@ inline const_iterator astrea::trace::AccessArray::end () const
 
 **Returns:**
 
-const\_iterator A const iterator to the end. 
+[**const\_iterator**](classastrea_1_1trace_1_1AccessArray.md#typedef-const_iterator) A const iterator to the end. 
 
 
 
@@ -462,6 +464,33 @@ RiseSetArray astrea::trace::AccessArray::get_all_accesses_to_receiver (
 
 [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) The [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) containing all accesses to the specified receiver. 
 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function merge 
+
+_Moves every entry of another_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _into this one, unioning entries that exist in both._
+```C++
+void astrea::trace::AccessArray::merge (
+    AccessArray && other
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `other` The [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) to drain; it is left empty. 
 
 
 
@@ -654,6 +683,33 @@ AccessArray & astrea::trace::AccessArray::operator|= (
 
 
 * `other` The [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) to union with. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function reserve 
+
+_Reserve storage for at least the given number of sender/receiver pairs._ 
+```C++
+void astrea::trace::AccessArray::reserve (
+    const std::size_t & nPairs
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `nPairs` Expected number of RiseSetArrays. 
 
 
 

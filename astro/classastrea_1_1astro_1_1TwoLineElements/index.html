@@ -6266,11 +6266,11 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-twolineelements-45"><strong>TwoLineElements</strong></a> (const <a href="./"><strong>TwoLineElements</strong></a> &amp; other) <br><em>Copy constructor.</em></td>
+<td style="text-align: left;"><a href="#function-twolineelements-45"><strong>TwoLineElements</strong></a> (const TwoLineElements &amp; other) <br><em>Copy constructor.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-twolineelements-55"><strong>TwoLineElements</strong></a> (<a href="./"><strong>TwoLineElements</strong></a> &amp;&amp; other) noexcept<br><em>Move constructor.</em></td>
+<td style="text-align: left;"><a href="#function-twolineelements-55"><strong>TwoLineElements</strong></a> (TwoLineElements &amp;&amp; other) noexcept<br><em>Move constructor.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::string</td>
@@ -6337,6 +6337,14 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-get_launch_year"><strong>get_launch_year</strong></a> () const<br><em>Get the launch year of the satellite.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">Angle</td>
+<td style="text-align: left;"><a href="#function-get_mean_anomaly"><strong>get_mean_anomaly</strong></a> () const<br><em>Get the mean anomaly of the satellite, as published in the TLE.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1MeanMotionKeplerian/"><strong>MeanMotionKeplerian</strong></a>&lt; <a href="../structastrea_1_1astro_1_1frames_1_1earth_1_1teme/"><strong>frames::earth::teme</strong></a>, MeanElementTheory::SGP4 &gt;</td>
+<td style="text-align: left;"><a href="#function-get_mean_elements"><strong>get_mean_elements</strong></a> () const<br><em>Get the SGP4 mean elements of the satellite.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">MeanMotion</td>
 <td style="text-align: left;"><a href="#function-get_mean_motion"><strong>get_mean_motion</strong></a> () const<br><em>Get the mean motion of the satellite.</em></td>
 </tr>
@@ -6374,19 +6382,19 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-operator"><strong>operator!=</strong></a> (const <a href="./"><strong>TwoLineElements</strong></a> &amp; other) const<br><em>Inequality operator.</em></td>
+<td style="text-align: left;"><a href="#function-operator"><strong>operator!=</strong></a> (const <a href="./#function-twolineelements-15"><strong>TwoLineElements</strong></a> &amp; other) const<br><em>Inequality operator.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>TwoLineElements</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_1"><strong>operator=</strong></a> (<a href="./"><strong>TwoLineElements</strong></a> &amp;&amp; other) noexcept<br><em>Move assignment operator.</em></td>
+<td style="text-align: right;"><a href="./#function-twolineelements-15"><strong>TwoLineElements</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator=</strong></a> (<a href="./#function-twolineelements-15"><strong>TwoLineElements</strong></a> &amp;&amp; other) noexcept<br><em>Move assignment operator.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>TwoLineElements</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_2"><strong>operator=</strong></a> (const <a href="./"><strong>TwoLineElements</strong></a> &amp; other) <br><em>Copy assignment operator.</em></td>
+<td style="text-align: right;"><a href="./#function-twolineelements-15"><strong>TwoLineElements</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_2"><strong>operator=</strong></a> (const <a href="./#function-twolineelements-15"><strong>TwoLineElements</strong></a> &amp; other) <br><em>Copy assignment operator.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-operator_3"><strong>operator==</strong></a> (const <a href="./"><strong>TwoLineElements</strong></a> &amp; other) const<br><em>Equality operator.</em></td>
+<td style="text-align: left;"><a href="#function-operator_3"><strong>operator==</strong></a> (const <a href="./#function-twolineelements-15"><strong>TwoLineElements</strong></a> &amp; other) const<br><em>Equality operator.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -6579,9 +6587,26 @@ You're not viewing the latest version.
 <p>std::string The launch year of the satellite. </p>
 <hr>
 
+<h3 id="function-get_mean_anomaly">function get_mean_anomaly<a class="headerlink" href="#function-get_mean_anomaly" title="Permanent link">&para;</a></h3>
+<p><em>Get the mean anomaly of the satellite, as published in the TLE.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_mean_anomaly</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>Angle The mean anomaly of the satellite. </p>
+<hr>
+
+<h3 id="function-get_mean_elements">function get_mean_elements<a class="headerlink" href="#function-get_mean_elements" title="Permanent link">&para;</a></h3>
+<p><em>Get the SGP4 mean elements of the satellite.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">MeanMotionKeplerian</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">teme</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">MeanElementTheory</span><span class="o">::</span><span class="n">SGP4</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_mean_elements</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p>The mean motion is converted from the published revolutions per day to an angular rate. The elements are expressed in the TEME frame, in which TLEs are published.</p>
+<p><strong>Returns:</strong></p>
+<p>The SGP4 mean elements of the satellite. </p>
+<hr>
+
 <h3 id="function-get_mean_motion">function get_mean_motion<a class="headerlink" href="#function-get_mean_motion" title="Permanent link">&para;</a></h3>
 <p><em>Get the mean motion of the satellite.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">MeanMotion</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_mean_motion</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">MeanMotion</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_mean_motion</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>MeanMotion The mean motion of the satellite. </p>
@@ -6589,7 +6614,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_mean_motion_1st_derivative">function get_mean_motion_1st_derivative<a class="headerlink" href="#function-get_mean_motion_1st_derivative" title="Permanent link">&para;</a></h3>
 <p><em>Get the 1st derivative of the mean motion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">MeanMotion1stDer</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_mean_motion_1st_derivative</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">MeanMotion1stDer</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_mean_motion_1st_derivative</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>MeanMotion1stDer The 1st derivative of the mean motion. </p>
@@ -6597,7 +6622,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_mean_motion_2nd_derivative">function get_mean_motion_2nd_derivative<a class="headerlink" href="#function-get_mean_motion_2nd_derivative" title="Permanent link">&para;</a></h3>
 <p><em>Get the 2nd derivative of the mean motion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">MeanMotion2ndDer</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_mean_motion_2nd_derivative</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">MeanMotion2ndDer</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_mean_motion_2nd_derivative</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>MeanMotion2ndDer The 2nd derivative of the mean motion. </p>
@@ -6605,7 +6630,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_name">function get_name<a class="headerlink" href="#function-get_name" title="Permanent link">&para;</a></h3>
 <p><em>Get the name of the satellite.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_name</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_name</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>std::string The name of the satellite. </p>
@@ -6613,7 +6638,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_raw_tle">function get_raw_tle<a class="headerlink" href="#function-get_raw_tle" title="Permanent link">&para;</a></h3>
 <p><em>Get the raw TLE data.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_raw_tle</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_raw_tle</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>std::array&lt;std::string, 2&gt; The raw TLE data. </p>
@@ -6621,7 +6646,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_rev_number">function get_rev_number<a class="headerlink" href="#function-get_rev_number" title="Permanent link">&para;</a></h3>
 <p><em>Get the revolution number of the satellite.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_rev_number</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_rev_number</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>unsigned The revolution number of the satellite. </p>
@@ -6629,7 +6654,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_right_ascension">function get_right_ascension<a class="headerlink" href="#function-get_right_ascension" title="Permanent link">&para;</a></h3>
 <p><em>Get the right ascension of the satellite.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_right_ascension</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_right_ascension</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>Angle The right ascension of the satellite. </p>
@@ -6637,15 +6662,16 @@ You're not viewing the latest version.
 
 <h3 id="function-get_semimajor">function get_semimajor<a class="headerlink" href="#function-get_semimajor" title="Permanent link">&para;</a></h3>
 <p><em>Get the semimajor axis of the satellite.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_semimajor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_semimajor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
+<p>Derived from the mean motion with the unperturbed two-body relation, so it differs from the J2-corrected mean semimajor axis of <a href="./#function-get_mean_elements"><strong>get_mean_elements()</strong></a> by a few kilometers.</p>
 <p><strong>Returns:</strong></p>
 <p>Distance The semimajor axis of the satellite. </p>
 <hr>
 
 <h3 id="function-get_true_anomaly">function get_true_anomaly<a class="headerlink" href="#function-get_true_anomaly" title="Permanent link">&para;</a></h3>
 <p><em>Get the true anomaly of the satellite.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_true_anomaly</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="n">get_true_anomaly</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>Angle The true anomaly of the satellite. </p>
@@ -6653,9 +6679,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator">function operator!=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
 <p><em>Inequality operator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="k">operator</span><span class="o">!=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="k">operator</span><span class="o">!=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6667,9 +6693,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_1">function operator=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
 <p><em>Move assignment operator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6681,9 +6707,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_2">function operator=<a class="headerlink" href="#function-operator_2" title="Permanent link">&para;</a></h3>
 <p><em>Copy assignment operator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6695,9 +6721,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_3">function operator==<a class="headerlink" href="#function-operator_3" title="Permanent link">&para;</a></h3>
 <p><em>Equality operator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TwoLineElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6709,7 +6735,7 @@ You're not viewing the latest version.
 
 <h3 id="function-twolineelements">function ~TwoLineElements<a class="headerlink" href="#function-twolineelements" title="Permanent link">&para;</a></h3>
 <p><em>Default destructor.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::~</span><span class="n">TwoLineElements</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">TwoLineElements</span><span class="o">::~</span><span class="n">TwoLineElements</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 

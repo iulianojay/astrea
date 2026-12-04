@@ -1,0 +1,878 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1UserDefinedStatePartial" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::UserDefinedStatePartial</compoundname>
+    <includes refid="UserDefinedStatePartial_8hpp" local="no">UserDefinedStatePartial.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1ad82df8a631d57bae293607a53dccbac1" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">detail::UserDefinedStatePartialInnerBase</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;detail::UserDefinedStatePartialInnerBase&gt; astrea::astro::UserDefinedStatePartial::_ptr</definition>
+        <argsstring></argsstring>
+        <name>_ptr</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::_ptr</qualifiedname>
+        <briefdescription>
+<para>Unique pointer to the type-erased user-defined state partial implementation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="569" column="21" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="569" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5e0765cc89837840178b03c570f02fec" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const UserDefinedStatePartial &amp;state)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="300" column="12" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="300" bodyend="303"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</definition>
+        <argsstring>()</argsstring>
+        <name>UserDefinedStatePartial</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</qualifiedname>
+        <briefdescription>
+<para>Default constructor that initializes with a NullUserDefinedStatePartial. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="309" column="5" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="309" bodyend="312"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a43ad16e618c143f2ec6bd6b589e25def" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsGenericallyConstructableUserDefinedStatePartial</type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</definition>
+        <argsstring>(T &amp;&amp;x)</argsstring>
+        <name>UserDefinedStatePartial</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</qualifiedname>
+        <param>
+          <type>T &amp;&amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> from a user-defined partial type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the user-defined state partial. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The user-defined state partial instance to wrap. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="328" column="14" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="328" bodyend="332"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a86ccfc23bffb6a8392f8a3e724554de7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</definition>
+        <argsstring>(const UserDefinedStatePartial &amp;other)</argsstring>
+        <name>UserDefinedStatePartial</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</qualifiedname>
+        <param>
+          <type>const UserDefinedStatePartial &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy constructor for <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> instance to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="339" column="5" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="339" bodyend="342"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a65d771c0817191eb7ab5d4330df28f65" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</definition>
+        <argsstring>(UserDefinedStatePartial &amp;&amp;other) noexcept=default</argsstring>
+        <name>UserDefinedStatePartial</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</qualifiedname>
+        <param>
+          <type>UserDefinedStatePartial &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move constructor for <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="349" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a4813839342e36db3ca048746bb71c403" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+        <definition>UserDefinedStatePartial &amp; astrea::astro::UserDefinedStatePartial::operator=</definition>
+        <argsstring>(UserDefinedStatePartial &amp;&amp;other) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>&amp; Reference to the current instance after assignment. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="357" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1af540d16ab2417fc33715d2c316b4879f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+        <definition>UserDefinedStatePartial &amp; astrea::astro::UserDefinedStatePartial::operator=</definition>
+        <argsstring>(const UserDefinedStatePartial &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> instance to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>&amp; Reference to the current instance after assignment. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="365" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="365" bodyend="369"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1adf94ddc6724c2d63ba5f53aae198f627" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsGenericallyConstructableUserDefinedStatePartial</type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+        <definition>UserDefinedStatePartial &amp; astrea::astro::UserDefinedStatePartial::operator=</definition>
+        <argsstring>(T &amp;&amp;x)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator=</qualifiedname>
+        <param>
+          <type>T &amp;&amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Assignment operator for user-defined partial types. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the user-defined partial. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The user-defined partial instance to assign from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>&amp; Reference to the current instance after assignment. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="379" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="379" bodyend="382"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a1fa408df8735d9908115163ebbd235b0" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsGenericallyConstructableUserDefinedStatePartial</type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type>const T *</type>
+        <definition>const T * astrea::astro::UserDefinedStatePartial::extract</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>extract</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::extract</qualifiedname>
+        <briefdescription>
+<para>Extracts a pointer to the underlying user-defined state partial of type T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the user-defined state partial to extract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>const T* Pointer to the underlying user-defined state partial if it matches type T, otherwise nullptr. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="391" column="13" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="391" bodyend="395"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1aafc318fd2d8295a15fb69d65f280faf2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsGenericallyConstructableUserDefinedStatePartial</type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * astrea::astro::UserDefinedStatePartial::extract_mutable_reference</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>extract_mutable_reference</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::extract_mutable_reference</qualifiedname>
+        <briefdescription>
+<para>Extracts a mutable pointer to the underlying user-defined state partial of type T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the user-defined state partial to extract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>T* Pointer to the underlying user-defined state partial if it matches type T, otherwise nullptr. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="404" column="7" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="404" bodyend="408"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1ae1545d1f1dfecfd7b8546a4ee787fea4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; astrea::astro::UserDefinedStatePartial::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::force_to_double_vector</qualifiedname>
+        <briefdescription>
+<para>Forces the user-defined state partial to a vector of double values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>std::vector&lt;double&gt; Vector containing the user-defined state partial as double values. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="415" column="17" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="415" bodyend="415"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a8156e6c4e86bd3a84b90827edf80bcc4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+        <definition>UserDefinedStatePartial &amp; astrea::astro::UserDefinedStatePartial::from_double_vector</definition>
+        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
+        <name>from_double_vector</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::from_double_vector</qualifiedname>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>vec</declname>
+        </param>
+        <briefdescription>
+<para>Mutates the user-defined state partial from a vector of double values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vec</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vector of double values to set the user-defined state partial from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>&amp; Reference to the current instance after mutation. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="423" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="423" bodyend="427"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5f18f217f747b0a8e93cc5bc99459e52" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref></type>
+        <definition>UserDefinedStatePartial astrea::astro::UserDefinedStatePartial::operator+</definition>
+        <argsstring>(const UserDefinedStatePartial &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator+</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Adds another <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> to this <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> The resulting <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="435" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="435" bodyend="438"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a7f6e4f890996f73121a6ca8ad9aba951" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+        <definition>UserDefinedStatePartial &amp; astrea::astro::UserDefinedStatePartial::operator+=</definition>
+        <argsstring>(const UserDefinedStatePartial &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator+=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Adds another <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> to this <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> in place. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>&amp; Reference to the current <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="446" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="446" bodyend="450"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1adb6ea61a5fa3b66b2d458d0a21219897" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref></type>
+        <definition>UserDefinedStatePartial astrea::astro::UserDefinedStatePartial::operator-</definition>
+        <argsstring>(const UserDefinedStatePartial &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator-</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts another <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> from this <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> The resulting <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> after subtraction. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="458" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="458" bodyend="461"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a6878c99710cf9c95a0c4831294ee752c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+        <definition>UserDefinedStatePartial &amp; astrea::astro::UserDefinedStatePartial::operator-=</definition>
+        <argsstring>(const UserDefinedStatePartial &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator-=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts another <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> from this <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> in place. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>&amp; Reference to the current <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> after subtraction. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="469" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="469" bodyend="473"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1ae1af818433954c29a5dffe3c77355375" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref></type>
+        <definition>UserDefinedStatePartial astrea::astro::UserDefinedStatePartial::operator*</definition>
+        <argsstring>(const Unitless &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator*</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to multiply with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> The resulting <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="481" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="481" bodyend="484"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a3a5c7076471f20df9204db6fd4a145db" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+        <definition>UserDefinedStatePartial &amp; astrea::astro::UserDefinedStatePartial::operator*=</definition>
+        <argsstring>(const Unitless &amp;scalar)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator*=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> by a scalar in place. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to multiply with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>&amp; Reference to the current <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="492" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="492" bodyend="496"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1ab14ce139571f726d274b48ef9df71d90" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref></type>
+        <definition>UserDefinedStatePartial astrea::astro::UserDefinedStatePartial::operator/</definition>
+        <argsstring>(const Unitless &amp;scalar) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator/</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Divides the <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> The resulting <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="504" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="504" bodyend="507"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1ac22f96d275b9ff98c2b14902c974c68c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedState" kindref="compound">UserDefinedState</ref></type>
+        <definition>UserDefinedState astrea::astro::UserDefinedStatePartial::operator*</definition>
+        <argsstring>(const Time &amp;time) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator*</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> by Time to produce a <ref refid="classastrea_1_1astro_1_1UserDefinedState" kindref="compound">UserDefinedState</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time multiplier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedState" kindref="compound">UserDefinedState</ref> The resulting user-defined state. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="515" column="22" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="515" bodyend="515"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a33ad733c38ff5090892dc821b1df36bf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+        <definition>UserDefinedStatePartial &amp; astrea::astro::UserDefinedStatePartial::operator/=</definition>
+        <argsstring>(const Unitless &amp;scalar)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator/=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Divides the <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> by a scalar in place. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>&amp; Reference to the current <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="523" column="29" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="523" bodyend="527"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1abd6bbd830aee3447cdca43c24435a09b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::UserDefinedStatePartial::operator==</definition>
+        <argsstring>(const UserDefinedStatePartial &amp;other) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" kindref="member">UserDefinedStatePartial</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Checks if two <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> instances are equal. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> to compare with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the two instances are equal, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="535" column="10" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="535" bodyend="535"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1aac5d6dede4d547e33940301824116b70" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string astrea::astro::UserDefinedStatePartial::get_name</definition>
+        <argsstring>() const</argsstring>
+        <name>get_name</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::get_name</qualifiedname>
+        <briefdescription>
+<para>Gets the name of the user-defined state partial type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>std::string The name of the user-defined state partial type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="542" column="17" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="542" bodyend="542"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a3dc4851c9cc319f1d13fb202653b481a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const void *</type>
+        <definition>const void * astrea::astro::UserDefinedStatePartial::get_ptr</definition>
+        <argsstring>() const</argsstring>
+        <name>get_ptr</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::get_ptr</qualifiedname>
+        <briefdescription>
+<para>Gets a pointer to the underlying user-defined state partial. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const void* Pointer to the underlying user-defined state partial. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="549" column="16" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="549" bodyend="549"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1ad279a6f1f5647c907a7a26aa0c26ae5a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * astrea::astro::UserDefinedStatePartial::get_ptr</definition>
+        <argsstring>()</argsstring>
+        <name>get_ptr</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::get_ptr</qualifiedname>
+        <briefdescription>
+<para>Gets a mutable pointer to the underlying user-defined state partial. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>void* Mutable pointer to the underlying user-defined state partial. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="556" column="10" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="556" bodyend="556"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5ac4d7305f39dab0de2f443c49c42b7a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::UserDefinedStatePartial::generic_ctor_impl</definition>
+        <argsstring>()</argsstring>
+        <name>generic_ctor_impl</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::generic_ctor_impl</qualifiedname>
+        <briefdescription>
+<para>Helper function to handle generic construction of <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="318" column="10" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="318" bodyend="318"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1afe171f3ace7319cf12401fe87dccd87d" prot="private" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</definition>
+        <argsstring>(std::unique_ptr&lt; detail::UserDefinedStatePartialInnerBase &gt; &amp;&amp;ptr)</argsstring>
+        <name>UserDefinedStatePartial</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::UserDefinedStatePartial</qualifiedname>
+        <param>
+          <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">detail::UserDefinedStatePartialInnerBase</ref> &gt; &amp;&amp;</type>
+          <declname>ptr</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> from a unique pointer to a UserDefinedStatePartialInnerBase. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ptr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The unique pointer to the UserDefinedStatePartialInnerBase. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="564" column="14" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="564" bodyend="567"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1a1ebc0ea69b3c52be0af2fe5659db2d0a" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">detail::UserDefinedStatePartialInnerBase</ref> const *</type>
+        <definition>detail::UserDefinedStatePartialInnerBase const  * astrea::astro::UserDefinedStatePartial::ptr</definition>
+        <argsstring>() const</argsstring>
+        <name>ptr</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::ptr</qualifiedname>
+        <briefdescription>
+<para>Gets a pointer to the underlying UserDefinedStatePartialInnerBase. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">detail::UserDefinedStatePartialInnerBase</ref> const* Pointer to the underlying UserDefinedStatePartialInnerBase. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="576" column="52" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="576" bodyend="580"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1UserDefinedStatePartial_1aa3936c4eabbb8a430f0b196c543a363e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">detail::UserDefinedStatePartialInnerBase</ref> *</type>
+        <definition>detail::UserDefinedStatePartialInnerBase * astrea::astro::UserDefinedStatePartial::ptr</definition>
+        <argsstring>()</argsstring>
+        <name>ptr</name>
+        <qualifiedname>astrea::astro::UserDefinedStatePartial::ptr</qualifiedname>
+        <briefdescription>
+<para>Gets a mutable pointer to the underlying UserDefinedStatePartialInnerBase. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">detail::UserDefinedStatePartialInnerBase</ref>* Mutable pointer to the underlying UserDefinedStatePartialInnerBase. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="587" column="46" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="587" bodyend="591"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Type-erased wrapper for user-defined state partial extensions. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="298" column="1" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="298" bodyend="592"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1ad82df8a631d57bae293607a53dccbac1" prot="private" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>_ptr</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a1fa408df8735d9908115163ebbd235b0" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>extract</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1aafc318fd2d8295a15fb69d65f280faf2" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>extract_mutable_reference</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1ae1545d1f1dfecfd7b8546a4ee787fea4" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a8156e6c4e86bd3a84b90827edf80bcc4" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5ac4d7305f39dab0de2f443c49c42b7a" prot="private" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>generic_ctor_impl</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1aac5d6dede4d547e33940301824116b70" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>get_name</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a3dc4851c9cc319f1d13fb202653b481a" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>get_ptr</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1ad279a6f1f5647c907a7a26aa0c26ae5a" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>get_ptr</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1ae1af818433954c29a5dffe3c77355375" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1ac22f96d275b9ff98c2b14902c974c68c" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a3a5c7076471f20df9204db6fd4a145db" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5f18f217f747b0a8e93cc5bc99459e52" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a7f6e4f890996f73121a6ca8ad9aba951" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1adb6ea61a5fa3b66b2d458d0a21219897" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a6878c99710cf9c95a0c4831294ee752c" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1ab14ce139571f726d274b48ef9df71d90" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a33ad733c38ff5090892dc821b1df36bf" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5e0765cc89837840178b03c570f02fec" prot="private" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a4813839342e36db3ca048746bb71c403" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1af540d16ab2417fc33715d2c316b4879f" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1adf94ddc6724c2d63ba5f53aae198f627" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1abd6bbd830aee3447cdca43c24435a09b" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a1ebc0ea69b3c52be0af2fe5659db2d0a" prot="private" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>ptr</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1aa3936c4eabbb8a430f0b196c543a363e" prot="private" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>ptr</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a5b3c1a7ce4f1ac77cea0119eb505595c" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>UserDefinedStatePartial</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a43ad16e618c143f2ec6bd6b589e25def" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>UserDefinedStatePartial</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a86ccfc23bffb6a8392f8a3e724554de7" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>UserDefinedStatePartial</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1a65d771c0817191eb7ab5d4330df28f65" prot="public" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>UserDefinedStatePartial</name></member>
+      <member refid="classastrea_1_1astro_1_1UserDefinedStatePartial_1afe171f3ace7319cf12401fe87dccd87d" prot="private" virt="non-virtual"><scope>astrea::astro::UserDefinedStatePartial</scope><name>UserDefinedStatePartial</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

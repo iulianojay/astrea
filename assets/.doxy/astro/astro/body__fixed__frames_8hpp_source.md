@@ -12,7 +12,7 @@
 #pragma once
 
 #include <astro/frames/framework/BodyFixedFrame.hpp>
-#include <astro/systems/celestial_bodies.hpp>
+#include <astro/systems/celestial_bodies_impl.hpp>
 
 namespace astrea {
 namespace astro {
@@ -40,6 +40,7 @@ inline constexpr auto itrf = earth_fixed;
 // to me if it makes sense to generalize all "Body Celestial Pole" axes/frames or to just use them here.
 inline constexpr struct cep : Frame<"Earth Celestial Pole", planets::Earth, axes::cep> {
 } cep;
+inline constexpr auto tod = cep;
 
 } // namespace earth
 

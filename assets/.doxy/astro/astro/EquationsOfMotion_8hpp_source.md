@@ -21,6 +21,10 @@ namespace astrea {
 namespace astro {
 
 class EquationsOfMotion {
+
+    using UdsPartialFunc =
+        std::function<UserDefinedStatePartial(const State&, const Vehicle&, const Perturbation&, const Perturbation&)>;
+
   public:
     EquationsOfMotion() = default;
 
@@ -44,6 +48,11 @@ class EquationsOfMotion {
         const TorqueVector<frames::primary>& control
     ) const;
 
+    virtual UserDefinedStatePartial
+        compute_user_defined_state_partials(const State& state, const Vehicle& vehicle, const Perturbation& perts, const Perturbation& control) const;
+
+    void set_user_defined_state_partial_function(const UdsPartialFunc& func) { udsPartialFunc = func; }
+
     virtual StateTransitionMatrix compute_stm(const State& state, const Vehicle& vehicle) const;
 
     virtual constexpr std::size_t get_expected_set_id() const = 0;
@@ -51,7 +60,8 @@ class EquationsOfMotion {
     virtual std::unique_ptr<EquationsOfMotion> clone() const = 0;
 
   protected:
-    ForceModel forces; 
+    ForceModel forces;             
+    UdsPartialFunc udsPartialFunc; 
 };
 
 } // namespace astro

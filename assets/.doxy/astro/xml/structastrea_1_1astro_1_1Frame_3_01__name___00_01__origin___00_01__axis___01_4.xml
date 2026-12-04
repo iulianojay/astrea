@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1detail_1_1FrameBase" prot="public" virt="non-virtual">astrea::astro::detail::FrameBase</basecompoundref>
@@ -23,8 +23,8 @@
     </templateparamlist>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4_1acac10d7053bd88c355d60db9a236906f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;::name</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;::name</definition>
         <argsstring></argsstring>
         <name>name</name>
         <qualifiedname>astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;::name</qualifiedname>
@@ -39,8 +39,8 @@
         <location file="astrea/astro/astro/frames/framework/Frame.hpp" line="66" column="27" bodyfile="astrea/astro/astro/frames/framework/Frame.hpp" bodystart="66" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4_1a199cc2effee0a0058399c32376618404" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;::origin</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;::origin</definition>
         <argsstring></argsstring>
         <name>origin</name>
         <qualifiedname>astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;::origin</qualifiedname>
@@ -55,8 +55,8 @@
         <location file="astrea/astro/astro/frames/framework/Frame.hpp" line="67" column="27" bodyfile="astrea/astro/astro/frames/framework/Frame.hpp" bodystart="67" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4_1adc2b54b49870983e05d2c055f6953798" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;::axis</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;::axis</definition>
         <argsstring></argsstring>
         <name>axis</name>
         <qualifiedname>astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;::axis</qualifiedname>
@@ -72,9 +72,10 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para><ref refid="structastrea_1_1astro_1_1Frame" kindref="compound">Frame</ref> with name, origin, and axis (no parent). </para>
+<para><ref refid="structastrea_1_1astro_1_1Frame" kindref="compound">Frame</ref> with origin and axis only (no name, no parent). </para>
     </briefdescription>
     <detaileddescription>
+<para><ref refid="structastrea_1_1astro_1_1Frame" kindref="compound">Frame</ref> with name, origin, and axis (no parent). </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">

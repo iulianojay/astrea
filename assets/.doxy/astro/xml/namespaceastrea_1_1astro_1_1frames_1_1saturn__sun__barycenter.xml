@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1frames_1_1saturn__sun__barycenter" kind="namespace" language="C++">
     <compoundname>astrea::astro::frames::saturn_sun_barycenter</compoundname>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1saturn__sun__barycenter_1_1sss" prot="public">astrea::astro::frames::saturn_sun_barycenter::sss</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="synodic__frames_8hpp_1a0cdf570d4fdb7c385e610283071f813e" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1saturn__sun__barycenter_1_1sss" kindref="compound">astrea::astro::frames::saturn_sun_barycenter::sss</ref></type>
+        <type>astrea::astro::frames::saturn_sun_barycenter::sss</type>
         <definition>astrea::astro::frames::saturn_sun_barycenter::sss astrea::astro::frames::saturn_sun_barycenter::sss</definition>
         <argsstring></argsstring>
         <name>sss</name>

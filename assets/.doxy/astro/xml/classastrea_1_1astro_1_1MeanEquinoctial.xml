@@ -1,0 +1,545 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1MeanEquinoctial" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::MeanEquinoctial</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1MeanElementsInterface" prot="public" virt="non-virtual">astrea::astro::MeanElementsInterface&lt; MeanEquinoctial&lt; _frame_, _theory_ &gt;, _frame_, _theory_, Distance, Unitless, Unitless, Unitless, Unitless, Angle &gt;</basecompoundref>
+    <includes refid="MeanEquinoctial_8hpp" local="no">MeanEquinoctial.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>IsFrame auto</type>
+        <declname>_frame_</declname>
+        <defname>_frame_</defname>
+      </param>
+      <param>
+        <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+        <declname>_theory_</declname>
+        <defname>_theory_</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1MeanEquinoctial_1ad791ab90202e451869e7d09c9f6e0b81" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" kindref="member">MeanElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1MeanEquinoctial_1ab363991a08b732f6c9e2b4ca6df4c47b" kindref="member">MeanEquinoctial</ref>&lt; _frame_, _theory_ &gt;, _frame_, _theory_, Distance, Unitless, Unitless, Unitless, Unitless, Angle &gt;</type>
+        <definition>using astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::BaseType = 
+        MeanElementsInterface&lt;MeanEquinoctial&lt;_frame_, _theory_&gt;, _frame_, _theory_, Distance, Unitless, Unitless, Unitless, Unitless, Angle&gt;</definition>
+        <argsstring></argsstring>
+        <name>BaseType</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::BaseType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanEquinoctial_1a8cb3c74286854b8a3d6532b681abc619" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+          <param>
+            <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+            <declname>theory</declname>
+            <defname>theory</defname>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;, MeanEquinoctial&lt; frame, theory &gt; const &amp;)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1MeanEquinoctial_1ab363991a08b732f6c9e2b4ca6df4c47b" kindref="member">MeanEquinoctial</ref>&lt; <ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" kindref="member">frame</ref>, <ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a5d1caee5a5d98f6ba55393d399a9571e" kindref="member">theory</ref> &gt; const &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="58" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1ab363991a08b732f6c9e2b4ca6df4c47b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::MeanEquinoctial</definition>
+        <argsstring>()=default</argsstring>
+        <name>MeanEquinoctial</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::MeanEquinoctial</qualifiedname>
+        <briefdescription>
+<para>Default constructor for <ref refid="classastrea_1_1astro_1_1MeanEquinoctial" kindref="compound">MeanEquinoctial</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="66" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1ac0d82bb4e3c0a9633db119f04f46b197" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::MeanEquinoctial</definition>
+        <argsstring>(const MeanEquinoctial &amp;other, const GravParam &amp;mu)</argsstring>
+        <name>MeanEquinoctial</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::MeanEquinoctial</qualifiedname>
+        <param>
+          <type>const MeanEquinoctial &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a <ref refid="classastrea_1_1astro_1_1MeanEquinoctial" kindref="compound">MeanEquinoctial</ref> object from another <ref refid="classastrea_1_1astro_1_1MeanEquinoctial" kindref="compound">MeanEquinoctial</ref> object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements to copy. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unused. Present for uniformity with the other element set conversions. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="74" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="74" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1ac38c69058fa651163e36556ee830cde5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::MeanEquinoctial</definition>
+        <argsstring>(const MeanKeplerian&lt; _frame_, _theory_ &gt; &amp;elements, const GravParam &amp;mu)</argsstring>
+        <name>MeanEquinoctial</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::MeanEquinoctial</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref>&lt; _frame_, _theory_ &gt; &amp;</type>
+          <declname>elements</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para>Constructs <ref refid="classastrea_1_1astro_1_1MeanEquinoctial" kindref="compound">MeanEquinoctial</ref> elements from <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref> elements of the same theory. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements to convert. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unused. Present for uniformity with the other element set conversions. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="85" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp" bodystart="27" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1ae646b199a2a7147ecd60a0b257622c2f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::MeanEquinoctial</definition>
+        <argsstring>(const Equinoctial&lt; _frame_ &gt; &amp;osculating, const GravParam &amp;mu)</argsstring>
+        <name>MeanEquinoctial</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::MeanEquinoctial</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+          <declname>osculating</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+    <requiresclause>(<ref refid="mean__element__utilities_8hpp_1a6eaee836493883ea58bbb1368f3c52a3" kindref="member">has_osculating_conversion</ref>(_theory_))    </requiresclause>
+        <briefdescription>
+<para>Constructs mean elements from osculating <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>osculating</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The osculating elements to convert. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::domain_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the elements are outside the validity of the theory (e.g. critical inclination). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="94" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp" bodystart="50" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a8995e5cc521210a452ad9b9fbaa301b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::~MeanEquinoctial</definition>
+        <argsstring>()=default</argsstring>
+        <name>~MeanEquinoctial</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::~MeanEquinoctial</qualifiedname>
+        <briefdescription>
+<para>Default destructor for <ref refid="classastrea_1_1astro_1_1MeanEquinoctial" kindref="compound">MeanEquinoctial</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="100" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1af25f5e56e7d5dc167d3f15daf0837c07" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_semilatus</definition>
+        <argsstring>()</argsstring>
+        <name>get_semilatus</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_semilatus</qualifiedname>
+        <briefdescription>
+<para>Get the mean semilatus rectum. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="105" column="14" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="105" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a8581c8080fc9c06dd2d96a6d997b6040" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_f</definition>
+        <argsstring>()</argsstring>
+        <name>get_f</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_f</qualifiedname>
+        <briefdescription>
+<para>Get the mean f value (e cos(Ω + ω)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="110" column="14" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a8706331a2d09980b734623d54805a711" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_g</definition>
+        <argsstring>()</argsstring>
+        <name>get_g</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_g</qualifiedname>
+        <briefdescription>
+<para>Get the mean g value (e sin(Ω + ω)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="115" column="14" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="115" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a333ce57221dbc805d1947f35cd9110c2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_h</definition>
+        <argsstring>()</argsstring>
+        <name>get_h</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_h</qualifiedname>
+        <briefdescription>
+<para>Get the mean h value (tan(i/2) cos(Ω)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="120" column="14" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="120" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1abe534a74b40068f00a10eabdf141653e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_k</definition>
+        <argsstring>()</argsstring>
+        <name>get_k</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_k</qualifiedname>
+        <briefdescription>
+<para>Get the mean k value (tan(i/2) sin(Ω)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="125" column="14" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="125" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a36e431efb0f09047842047f12a738dea" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_mean_longitude</definition>
+        <argsstring>()</argsstring>
+        <name>get_mean_longitude</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_mean_longitude</qualifiedname>
+        <briefdescription>
+<para>Get the mean longitude (Ω + ω + M). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="130" column="11" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="130" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a0f31def144446e5a84d615fbfd8c2a47" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Distance &amp;</type>
+        <definition>const Distance &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_semilatus</definition>
+        <argsstring>() const</argsstring>
+        <name>get_semilatus</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_semilatus</qualifiedname>
+        <briefdescription>
+<para>Get the mean semilatus rectum. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="135" column="20" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="135" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a9f8565aeee3e2abcacc23e990c831f52" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_f</definition>
+        <argsstring>() const</argsstring>
+        <name>get_f</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_f</qualifiedname>
+        <briefdescription>
+<para>Get the mean f value (e cos(Ω + ω)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="140" column="20" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="140" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a1b5f7ab0e64e0d13f4b42c437a07d6b4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_g</definition>
+        <argsstring>() const</argsstring>
+        <name>get_g</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_g</qualifiedname>
+        <briefdescription>
+<para>Get the mean g value (e sin(Ω + ω)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="145" column="20" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="145" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a012e7dc5efd5fcc57ad86d16ceef0935" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_h</definition>
+        <argsstring>() const</argsstring>
+        <name>get_h</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_h</qualifiedname>
+        <briefdescription>
+<para>Get the mean h value (tan(i/2) cos(Ω)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="150" column="20" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="150" bodyend="150"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1aa02e3a0a725f1509bf56dc9976ab91b3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_k</definition>
+        <argsstring>() const</argsstring>
+        <name>get_k</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_k</qualifiedname>
+        <briefdescription>
+<para>Get the mean k value (tan(i/2) sin(Ω)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="155" column="20" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="155" bodyend="155"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1ab616efcd28b265b39400a63a00f45647" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_mean_longitude</definition>
+        <argsstring>() const</argsstring>
+        <name>get_mean_longitude</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_mean_longitude</qualifiedname>
+        <briefdescription>
+<para>Get the mean longitude (Ω + ω + M). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="160" column="17" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="160" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanEquinoctial_1a87284ff5e5f62b30d71f9606a29c30ed" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanEquinoctialPartial" kindref="compound">MeanEquinoctialPartial</ref>&lt; _frame_, _theory_ &gt;</type>
+        <definition>MeanEquinoctialPartial&lt; _frame_, _theory_ &gt; astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;::get_secular_rates</definition>
+        <argsstring>(const GravParam &amp;mu) const</argsstring>
+        <name>get_secular_rates</name>
+        <qualifiedname>astrea::astro::MeanEquinoctial::get_secular_rates</qualifiedname>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+    <requiresclause>(<ref refid="mean__element__utilities_8hpp_1add98572ce24fb7b313d24fdc44d6ceaf" kindref="member">has_secular_rates</ref>(_theory_))    </requiresclause>
+        <briefdescription>
+<para>Get the secular rates of the mean elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The mean <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> secular rates, expressed in the equinoctial elements. Available for theories where <computeroutput>has_secular_rates(theory)</computeroutput> is true.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The secular rates of the mean elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="171" column="28" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp" bodystart="89" bodyend="106"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1MeanEquinoctial" kindref="compound">MeanEquinoctial</ref> class represents mean equinoctial orbital elements. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The mean counterpart of <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>: the semilatus rectum, the components of the eccentricity vector (f, g) and inclination vector (h, k), and the mean longitude (Ω + ω + M) in place of the true longitude. Like all mean element sets, it carries the mean element theory it was created with, so sets from different theories, or mean and osculating sets, cannot be mixed in arithmetic.</para>
+<para>Conversion to and from <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref> of the same theory is purely algebraic. Conversion to and from osculating <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> elements goes through <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref> and is available for theories where <computeroutput>has_osculating_conversion(theory)</computeroutput> is true.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The reference frame of the mean elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_theory_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean element theory the elements were created with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>astrea::astro::MeanElementsInterface&lt; MeanEquinoctial&lt; _frame_, _theory_ &gt;, _frame_, _theory_, Distance, Unitless, Unitless, Unitless, Unitless, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanEquinoctial"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::MeanElementsInterface&lt; MeanEquinoctial&lt; _frame_, _theory_ &gt;, _frame_, _theory_, Distance, Unitless, Unitless, Unitless, Unitless, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::MeanEquinoctial&lt; _frame_, _theory_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanEquinoctial"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" line="51" column="1" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp" bodystart="52" bodyend="173"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1ad791ab90202e451869e7d09c9f6e0b81" prot="private" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>force_to_tuple</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>frame</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aaa1c93fc54134eea52e9aaf7f423ca2d" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae813e775a4aef4109cdcb5ca3cce03ba" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a8581c8080fc9c06dd2d96a6d997b6040" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_f</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a9f8565aeee3e2abcacc23e990c831f52" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_f</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a8706331a2d09980b734623d54805a711" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_g</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a1b5f7ab0e64e0d13f4b42c437a07d6b4" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_g</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a333ce57221dbc805d1947f35cd9110c2" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_h</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a012e7dc5efd5fcc57ad86d16ceef0935" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_h</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1abe534a74b40068f00a10eabdf141653e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_k</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1aa02e3a0a725f1509bf56dc9976ab91b3" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_k</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a36e431efb0f09047842047f12a738dea" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_mean_longitude</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1ab616efcd28b265b39400a63a00f45647" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_mean_longitude</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a87284ff5e5f62b30d71f9606a29c30ed" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_secular_rates</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1af25f5e56e7d5dc167d3f15daf0837c07" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_semilatus</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a0f31def144446e5a84d615fbfd8c2a47" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>get_semilatus</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3f16c53922b84446d4b8ed39a383aa28" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a38beb2eb6794d58214410da136702e0f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aba179200b67b394224de963693e89de5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b07146a91c0bd419fd5a62f35075388" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>MeanElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1ab363991a08b732f6c9e2b4ca6df4c47b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>MeanEquinoctial</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1ac0d82bb4e3c0a9633db119f04f46b197" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>MeanEquinoctial</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1ac38c69058fa651163e36556ee830cde5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>MeanEquinoctial</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1ae646b199a2a7147ecd60a0b257622c2f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>MeanEquinoctial</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a42f849004f2df866bdc784fa2dda3d06" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a0c49d371268aaa5f11076badb93ab860" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a50c94d9452c2fc2d7c53a6057f0237d1" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab3b0521cb7468b18a417d24d50674426" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a8cb3c74286854b8a3d6532b681abc619" prot="private" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a5d1caee5a5d98f6ba55393d399a9571e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>theory</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanEquinoctial_1a8995e5cc521210a452ad9b9fbaa301b9" prot="public" virt="non-virtual"><scope>astrea::astro::MeanEquinoctial</scope><name>~MeanEquinoctial</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsCompatibleElementMatrix" kind="concept">
+    <compoundname>astrea::astro::IsCompatibleElementMatrix</compoundname>
+    <includes refid="element__matrix__concepts_8hpp" local="no">element_matrix_concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T1</type>
+      </param>
+      <param>
+        <type>typename T2</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T1, typename T2&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsCompatibleElementMatrix" kindref="compound">astrea::astro::IsCompatibleElementMatrix</ref> =  <ref refid="structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl" kindref="compound">IsCompatibleElementMatrixImpl</ref>&lt;T1, T2&gt;::value    </initializer>
+    <briefdescription>
+<para>Concept to check if two ElementMatrices are compatible for operations. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first ElementMatrix type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>T2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second ElementMatrix type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="90" column="1"/>
+  </compounddef>
+</doxygen>

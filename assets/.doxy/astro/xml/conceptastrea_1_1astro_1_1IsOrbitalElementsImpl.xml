@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsOrbitalElementsImpl" kind="concept">
+    <compoundname>astrea::astro::IsOrbitalElementsImpl</compoundname>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsOrbitalElementsImpl" kindref="compound">astrea::astro::IsOrbitalElementsImpl</ref> =  requires {
+    typename T::ArrayType;
+    typename T::OrbitalElementsTag;
+    requires IsFrame&lt;std::remove_cvref_t&lt;decltype(T::frame)&gt;&gt;;
+}    </initializer>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" line="33" column="1"/>
+  </compounddef>
+</doxygen>

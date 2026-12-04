@@ -6254,11 +6254,11 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-in_frame"><strong>in_frame</strong></a>   = <code>\_in\_frame\_</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-out_frame"><strong>out_frame</strong></a>   = <code>\_out\_frame\_</code><br></td>
 </tr>
 </tbody>
@@ -6290,15 +6290,15 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-quaternion-59"><strong>Quaternion</strong></a> (const <a href="./"><strong>Quaternion</strong></a> &amp; other) = default<br><em>Default copy constructor.</em></td>
+<td style="text-align: left;"><a href="#function-quaternion-59"><strong>Quaternion</strong></a> (const Quaternion &amp; other) = default<br><em>Default copy constructor.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-quaternion-69"><strong>Quaternion</strong></a> (<a href="./"><strong>Quaternion</strong></a> &amp;&amp; other) = default<br><em>Default move constructor.</em></td>
+<td style="text-align: left;"><a href="#function-quaternion-69"><strong>Quaternion</strong></a> (Quaternion &amp;&amp; other) = default<br><em>Default move constructor.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-quaternion-79"><strong>Quaternion</strong></a> (const <a href="../classastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a>&lt; in_frame, out_frame &gt; &amp; dcm) <br><em>Constructor for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class from a Direction Cosine Matrix (DCM).</em></td>
+<td style="text-align: left;"><a href="#function-quaternion-79"><strong>Quaternion</strong></a> (const <a href="../structastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a>&lt; in_frame, out_frame &gt; &amp; dcm) <br><em>Constructor for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class from a</em><a href="../namespaceastrea_1_1astro/#typedef-direction"><em><strong>Direction</strong></em></a> <em>Cosine Matrix (</em><a href="../namespaceastrea_1_1astro/#typedef-dcm"><em><strong>DCM</strong></em></a> <em>).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -6309,16 +6309,20 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-quaternion-99"><strong>Quaternion</strong></a> (const Angle &amp; angle, const <a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector</strong></a>&lt; Unitless, in_frame &gt; &amp; axis) <br><em>Constructor for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class from an angle and rotation axis.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; out_frame, in_frame &gt;</td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; out_frame, in_frame &gt;</td>
 <td style="text-align: left;"><a href="#function-conjugate"><strong>conjugate</strong></a> () const<br><em>Computes the conjugate of the quaternion.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">Unitless</td>
-<td style="text-align: left;"><a href="#function-dot"><strong>dot</strong></a> (const <a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) const<br><em>Computes the dot product between this quaternion and another quaternion.</em></td>
+<td style="text-align: left;"><a href="#function-dot"><strong>dot</strong></a> (const <a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) const<br><em>Computes the dot product between this quaternion and another quaternion.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; double &gt;</td>
-<td style="text-align: left;"><a href="#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Converts the quaternion to a vector form for use in numerical integration.</em></td>
+<td style="text-align: left;"><a href="#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Converts the quaternion to a std::vector of double values for use in numerical integration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceastrea_1_1astro/#typedef-uniformelementarray"><strong>UniformElementArray</strong></a>&lt; 4, Unitless &gt;</td>
+<td style="text-align: left;"><a href="#function-force_to_element_array"><strong>force_to_element_array</strong></a> () const<br><em>Converts the quaternion to an element array form for use in numerical integration.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const Unitless &amp;</td>
@@ -6329,11 +6333,11 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-get_vector_part"><strong>get_vector_part</strong></a> () const<br><em>Gets the vector part of the quaternion as a</em> <a href="../structastrea_1_1astro_1_1CartesianVector/"><em><strong>CartesianVector</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
-<td style="text-align: left;"><a href="#function-interpolate"><strong>interpolate</strong></a> (const Time &amp; thisTime, const Time &amp; otherTime, const <a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other, const Time &amp; targetTime) const<br><em>Interpolates between this quaternion and another quaternion at a target time using SLERP.</em></td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
+<td style="text-align: left;"><a href="#function-interpolate"><strong>interpolate</strong></a> (const Time &amp; thisTime, const Time &amp; otherTime, const <a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other, const Time &amp; targetTime) const<br><em>Interpolates between this quaternion and another quaternion at a target time using SLERP.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; out_frame, in_frame &gt;</td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; out_frame, in_frame &gt;</td>
 <td style="text-align: left;"><a href="#function-inverse"><strong>inverse</strong></a> () const<br><em>Computes the inverse of the quaternion.</em></td>
 </tr>
 <tr>
@@ -6349,39 +6353,39 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-normalize"><strong>normalize</strong></a> () <br><em>Normalizes the quaternion to ensure it represents a valid rotation.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
 <td style="text-align: left;"><a href="#function-operator"><strong>operator*</strong></a> (const Unitless &amp; scalar) const<br><em>Multiplication operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar unitless quantity.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frameu_ &gt;</td>
-<td style="text-align: left;"><a href="#function-operator_1"><strong>operator*</strong></a> (const <a href="./"><strong>Quaternion</strong></a>&lt; out_frame, out_frameu_ &gt; &amp; other) const<br><em>Multiplication operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame_u, out_frame &gt;</td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator*</strong></a> (const <a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame_u, in_frame &gt; &amp; other) const<br><em>Hamilton product composing two rotations.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp;</td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp;</td>
 <td style="text-align: left;"><a href="#function-operator_2"><strong>operator*=</strong></a> (const Unitless &amp; scalar) <br><em>Multiplication operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar unitless quantity.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
-<td style="text-align: left;"><a href="#function-operator_3"><strong>operator+</strong></a> (const <a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) const<br><em>Addition operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
+<td style="text-align: left;"><a href="#function-operator_3"><strong>operator+</strong></a> (const <a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) const<br><em>Addition operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_4"><strong>operator+=</strong></a> (const <a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) <br><em>In-place addition operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_4"><strong>operator+=</strong></a> (const <a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) <br><em>In-place addition operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
 <td style="text-align: left;"><a href="#function-operator-"><strong>operator-</strong></a> () const<br><em>Unary negation operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
-<td style="text-align: left;"><a href="#function-operator-_1"><strong>operator-</strong></a> (const <a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) const<br><em>Subtraction operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
+<td style="text-align: left;"><a href="#function-operator-_1"><strong>operator-</strong></a> (const <a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) const<br><em>Subtraction operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp;</td>
-<td style="text-align: left;"><a href="#function-operator-_2"><strong>operator-=</strong></a> (const <a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) <br><em>In-place subtraction operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-operator-_2"><strong>operator-=</strong></a> (const <a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp; other) <br><em>In-place subtraction operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt;</td>
 <td style="text-align: left;"><a href="#function-operator_5"><strong>operator/</strong></a> (const Unitless &amp; scalar) const<br><em>Division operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar unitless quantity.</em></td>
 </tr>
 <tr>
@@ -6389,27 +6393,27 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-operator_6"><strong>operator/</strong></a> (const Time &amp; dt) const<br><em>Division operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar time quantity, resulting in a</em><a href="../classastrea_1_1astro_1_1QuaternionPartial/"><em><strong>QuaternionPartial</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp;</td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a>&lt; in_frame, out_frame &gt; &amp;</td>
 <td style="text-align: left;"><a href="#function-operator_7"><strong>operator/=</strong></a> (const Unitless &amp; scalar) <br><em>Division operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar unitless quantity.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_8"><strong>operator=</strong></a> (const <a href="./"><strong>Quaternion</strong></a> &amp; other) = default<br><em>Default copy assignment operator.</em></td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_8"><strong>operator=</strong></a> (const <a href="./#function-quaternion-19"><strong>Quaternion</strong></a> &amp; other) = default<br><em>Default copy assignment operator.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Quaternion</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_9"><strong>operator=</strong></a> (<a href="./"><strong>Quaternion</strong></a> &amp;&amp; other) = default<br><em>Default move assignment operator.</em></td>
+<td style="text-align: right;"><a href="./#function-quaternion-19"><strong>Quaternion</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_9"><strong>operator=</strong></a> (<a href="./#function-quaternion-19"><strong>Quaternion</strong></a> &amp;&amp; other) = default<br><em>Default move assignment operator.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-operator_10"><strong>operator==</strong></a> (const <a href="./"><strong>Quaternion</strong></a> &amp; other) const<br><em>Equality operator for</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-operator_10"><strong>operator==</strong></a> (const <a href="./#function-quaternion-19"><strong>Quaternion</strong></a> &amp; other) const<br><em>Equality operator for</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector</strong></a>&lt; Value_T, out_frame &gt;</td>
 <td style="text-align: left;"><a href="#function-rotate_vector"><strong>rotate_vector</strong></a> (const <a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector</strong></a>&lt; Value_T, in_frame &gt; &amp; vec) const<br><em>Rotates a vector from the input frame to the output frame using this quaternion.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a>&lt; in_frame, out_frame &gt;</td>
+<td style="text-align: right;"><a href="../structastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a>&lt; in_frame, out_frame &gt;</td>
 <td style="text-align: left;"><a href="#function-to_dcm"><strong>to_dcm</strong></a> () const<br><em>Get the scalar part of the quaternion.</em></td>
 </tr>
 <tr>
@@ -6432,12 +6436,12 @@ You're not viewing the latest version.
 </dl>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-in_frame">variable in_frame<a class="headerlink" href="#variable-in_frame" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">in_frame</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">in_frame</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-out_frame">variable out_frame<a class="headerlink" href="#variable-out_frame" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">out_frame</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">out_frame</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
@@ -6512,7 +6516,7 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-quaternion-79">function Quaternion [7/9]<a class="headerlink" href="#function-quaternion-79" title="Permanent link">&para;</a></h3>
-<p><em>Constructor for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class from a Direction Cosine Matrix (DCM).</em>
+<p><em>Constructor for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class from a</em><a href="../namespaceastrea_1_1astro/#typedef-direction"><em><strong>Direction</strong></em></a> <em>Cosine Matrix (</em><a href="../namespaceastrea_1_1astro/#typedef-dcm"><em><strong>DCM</strong></em></a> <em>).</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">Quaternion</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DirectionCosineMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dcm</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span>
@@ -6523,7 +6527,7 @@ You're not viewing the latest version.
 </ul>
 <p><strong>Note:</strong></p>
 <p>Uses Shepperd's method for numerical stability. Algorithm branches based on which element provides the most numerically stable computation.</p>
-<p>Shepperd, S.W. "Quaternion from rotation matrix." Journal of Guidance and Control, Vol. 1, No. 3, May-June 1978, pp. 223-224. Wertz, J.R. (ed.), "Spacecraft Attitude Determination and Control," Kluwer Academic Publishers, 1978, pp. 414-416. </p>
+<p>, S.W. "Quaternion from rotation matrix." Journal of Guidance and Control, Vol. 1, No. 3, May-June 1978, pp. 223-224. , J.R. (ed.), "Spacecraft Attitude Determination and Control," Kluwer Academic Publishers, 1978, pp. 414-416. </p>
 <hr>
 
 <h3 id="function-quaternion-89">function Quaternion [8/9]<a class="headerlink" href="#function-quaternion-89" title="Permanent link">&para;</a></h3>
@@ -6543,7 +6547,7 @@ You're not viewing the latest version.
 <li><code>angleSequence</code> The Euler angle sequence to convert to a quaternion.</li>
 </ul>
 <p><strong>Note:</strong></p>
-<p>This constructor converts the Euler angles to a DCM and { uses the DCM constructor to create the quaternion. </p>
+<p>This constructor converts the Euler angles to a <a href="../namespaceastrea_1_1astro/#typedef-dcm"><strong>DCM</strong></a> and { uses the <a href="../namespaceastrea_1_1astro/#typedef-dcm"><strong>DCM</strong></a> constructor to create the quaternion. </p>
 <hr>
 
 <h3 id="function-quaternion-99">function Quaternion [9/9]<a class="headerlink" href="#function-quaternion-99" title="Permanent link">&para;</a></h3>
@@ -6585,16 +6589,24 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-force_to_double_vector">function force_to_double_vector<a class="headerlink" href="#function-force_to_double_vector" title="Permanent link">&para;</a></h3>
-<p><em>Converts the quaternion to a vector form for use in numerical integration.</em> 
+<p><em>Converts the quaternion to a std::vector of double values for use in numerical integration.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">force_to_double_vector</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>A std::vector of Unitless quantities representing the components of the quaternion, in the order [s, u_x, u_y, u_z]. </p>
+<p>std::vector&lt;double&gt; A vector containing the components of the quaternion as double values, in the order [s, u_x, u_y, u_z]. </p>
+<hr>
+
+<h3 id="function-force_to_element_array">function force_to_element_array<a class="headerlink" href="#function-force_to_element_array" title="Permanent link">&para;</a></h3>
+<p><em>Converts the quaternion to an element array form for use in numerical integration.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">UniformElementArray</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">force_to_element_array</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>An <a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>ElementMatrix</strong></a> of Unitless quantities representing the components of the quaternion, in the order [s, u_x, u_y, u_z]. </p>
 <hr>
 
 <h3 id="function-get_scalar_part">function get_scalar_part<a class="headerlink" href="#function-get_scalar_part" title="Permanent link">&para;</a></h3>
 <p><em>Gets the scalar part of the quaternion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">get_scalar_part</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">get_scalar_part</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const Unitless&amp; The scalar part of the quaternion. </p>
@@ -6602,7 +6614,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_vector_part">function get_vector_part<a class="headerlink" href="#function-get_vector_part" title="Permanent link">&para;</a></h3>
 <p><em>Gets the vector part of the quaternion as a</em> <a href="../structastrea_1_1astro_1_1CartesianVector/"><em><strong>CartesianVector</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Unitless</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">get_vector_part</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Unitless</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">get_vector_part</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const <a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector&lt;Unitless, in_frame&gt;</strong></a>&amp; The vector part of the quaternion. </p>
@@ -6610,12 +6622,12 @@ You're not viewing the latest version.
 
 <h3 id="function-interpolate">function interpolate<a class="headerlink" href="#function-interpolate" title="Permanent link">&para;</a></h3>
 <p><em>Interpolates between this quaternion and another quaternion at a target time using SLERP.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">interpolate</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">thisTime</span><span class="p">,</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">otherTime</span><span class="p">,</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">,</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">targetTime</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">interpolate</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">thisTime</span><span class="p">,</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">otherTime</span><span class="p">,</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">,</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">targetTime</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6636,7 +6648,7 @@ You're not viewing the latest version.
 
 <h3 id="function-inverse">function inverse<a class="headerlink" href="#function-inverse" title="Permanent link">&para;</a></h3>
 <p><em>Computes the inverse of the quaternion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">out_frame</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">inverse</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">out_frame</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">inverse</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>The inverse of the quaternion.</p>
@@ -6648,7 +6660,7 @@ You're not viewing the latest version.
 
 <h3 id="function-norm">function norm<a class="headerlink" href="#function-norm" title="Permanent link">&para;</a></h3>
 <p><em>Computes the norm of the quaternion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">norm</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">norm</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>The norm of the quaternion as a unitless quantity. </p>
@@ -6656,7 +6668,7 @@ You're not viewing the latest version.
 
 <h3 id="function-norm_squared">function norm_squared<a class="headerlink" href="#function-norm_squared" title="Permanent link">&para;</a></h3>
 <p><em>Computes the square of the magnitude of the quaternion (s^2 + u^2).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">norm_squared</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">norm_squared</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>The square of the magnitude of the quaternion as a unitless quantity. </p>
@@ -6664,15 +6676,15 @@ You're not viewing the latest version.
 
 <h3 id="function-normalize">function normalize<a class="headerlink" href="#function-normalize" title="Permanent link">&para;</a></h3>
 <p><em>Normalizes the quaternion to ensure it represents a valid rotation.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">normalize</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">normalize</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="function-operator">function operator*<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
 <p><em>Multiplication operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar unitless quantity.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6683,29 +6695,30 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-operator_1">function operator*<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
-<p><em>Multiplication operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">out_frameu_</span><span class="o">&gt;</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frameu_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">out_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frameu_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<p><em>Hamilton product composing two rotations.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">in_frame_u</span><span class="o">&gt;</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
+<p>Follows the same math-order convention as <a href="../structastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a>: the right-hand quaternion is applied first, so Quaternion&lt;B, C&gt; * Quaternion&lt;A, B&gt; -&gt; Quaternion&lt;A, C&gt;.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
-<li><code>out_frameu_</code> The output frame type of the other quaternion. </li>
+<li><code>in_frame_u</code> The input frame type of the other quaternion. </li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>other</code> The quaternion to multiply with this quaternion. </li>
+<li><code>other</code> The quaternion applied before this one. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>A new quaternion that is the product of this quaternion and the other quaternion. </p>
+<p>A new quaternion representing other followed by this rotation. </p>
 <hr>
 
 <h3 id="function-operator_2">function operator*=<a class="headerlink" href="#function-operator_2" title="Permanent link">&para;</a></h3>
 <p><em>Multiplication operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar unitless quantity.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">*=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">*=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6717,9 +6730,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_3">function operator+<a class="headerlink" href="#function-operator_3" title="Permanent link">&para;</a></h3>
 <p><em>Addition operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">+</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">+</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6731,9 +6744,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_4">function operator+=<a class="headerlink" href="#function-operator_4" title="Permanent link">&para;</a></h3>
 <p><em>In-place addition operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">+=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">+=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6745,7 +6758,7 @@ You're not viewing the latest version.
 
 <h3 id="function-operator-">function operator-<a class="headerlink" href="#function-operator-" title="Permanent link">&para;</a></h3>
 <p><em>Unary negation operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>A new quaternion that is the negation of this quaternion. </p>
@@ -6753,9 +6766,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator-_1">function operator-<a class="headerlink" href="#function-operator-_1" title="Permanent link">&para;</a></h3>
 <p><em>Subtraction operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6767,9 +6780,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator-_2">function operator-=<a class="headerlink" href="#function-operator-_2" title="Permanent link">&para;</a></h3>
 <p><em>In-place subtraction operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">-=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">-=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6781,9 +6794,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_5">function operator/<a class="headerlink" href="#function-operator_5" title="Permanent link">&para;</a></h3>
 <p><em>Division operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar unitless quantity.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">/</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">/</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6795,9 +6808,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_6">function operator/<a class="headerlink" href="#function-operator_6" title="Permanent link">&para;</a></h3>
 <p><em>Division operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar time quantity, resulting in a</em><a href="../classastrea_1_1astro_1_1QuaternionPartial/"><em><strong>QuaternionPartial</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QuaternionPartial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">/</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dt</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QuaternionPartial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">/</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dt</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6809,9 +6822,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_7">function operator/=<a class="headerlink" href="#function-operator_7" title="Permanent link">&para;</a></h3>
 <p><em>Division operator for the</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>class by a scalar unitless quantity.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">/=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">/=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6823,25 +6836,25 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_8">function operator=<a class="headerlink" href="#function-operator_8" title="Permanent link">&para;</a></h3>
 <p><em>Default copy assignment operator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="function-operator_9">function operator=<a class="headerlink" href="#function-operator_9" title="Permanent link">&para;</a></h3>
 <p><em>Default move assignment operator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="function-operator_10">function operator==<a class="headerlink" href="#function-operator_10" title="Permanent link">&para;</a></h3>
 <p><em>Equality operator for</em> <a href="./"><em><strong>Quaternion</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6855,10 +6868,10 @@ You're not viewing the latest version.
 
 <h3 id="function-rotate_vector">function rotate_vector<a class="headerlink" href="#function-rotate_vector" title="Permanent link">&para;</a></h3>
 <p><em>Rotates a vector from the input frame to the output frame using this quaternion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_T</span><span class="o">&gt;</span>
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">rotate_vector</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vec</span>
-</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_T</span><span class="o">&gt;</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">rotate_vector</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vec</span>
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -6874,7 +6887,7 @@ You're not viewing the latest version.
 
 <h3 id="function-to_dcm">function to_dcm<a class="headerlink" href="#function-to_dcm" title="Permanent link">&para;</a></h3>
 <p><em>Get the scalar part of the quaternion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DirectionCosineMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">to_dcm</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DirectionCosineMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">to_dcm</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>Unitless The scalar part of the quaternion. </p>
@@ -6882,8 +6895,8 @@ You're not viewing the latest version.
 
 <h3 id="function-to_euler_angles">function to_euler_angles<a class="headerlink" href="#function-to_euler_angles" title="Permanent link">&para;</a></h3>
 <p><em>Convert the quaternion to an Euler angle sequence.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">RotationSequence</span><span class="w"> </span><span class="n">sequence</span><span class="p">,</span><span class="w"> </span><span class="n">RotationType</span><span class="w"> </span><span class="n">rotation_type</span><span class="o">&gt;</span>
-</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">EulerAngles</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">sequence</span><span class="p">,</span><span class="w"> </span><span class="n">rotation_type</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">to_euler_angles</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">RotationSequence</span><span class="w"> </span><span class="n">sequence</span><span class="p">,</span><span class="w"> </span><span class="n">RotationType</span><span class="w"> </span><span class="n">rotation_type</span><span class="o">&gt;</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">EulerAngles</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">sequence</span><span class="p">,</span><span class="w"> </span><span class="n">rotation_type</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Quaternion</span><span class="o">::</span><span class="n">to_euler_angles</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -6891,9 +6904,9 @@ You're not viewing the latest version.
 <li><code>rotationType</code> The type of rotation (extrinsic or intrinsic). </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>EulerAngles&lt;sequence, rotation_type, in_frame, out_frame&gt; The resulting Euler angle sequence.</p>
+<p><a href="../classastrea_1_1astro_1_1EulerAngles/"><strong>EulerAngles&lt;sequence, rotation_type, in_frame, out_frame&gt;</strong></a> The resulting Euler angle sequence.</p>
 <p><strong>Note:</strong></p>
-<p>This method converts the quaternion to a DCM and then extracts the Euler angles based on the specified sequence and rotation type. It uses this method: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/</a> </p>
+<p>This method converts the quaternion to a <a href="../namespaceastrea_1_1astro/#typedef-dcm"><strong>DCM</strong></a> and then extracts the Euler angles based on the specified sequence and rotation type. It uses this method: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/</a> </p>
 <hr>
 
 <hr />

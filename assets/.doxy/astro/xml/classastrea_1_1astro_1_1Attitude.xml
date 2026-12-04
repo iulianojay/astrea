@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Attitude" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Attitude</compoundname>
     <includes refid="Attitude_8hpp" local="no">Attitude.hpp</includes>
@@ -11,7 +11,7 @@
         <name>StateTransitionMatrix</name>
         <qualifiedname>astrea::astro::Attitude::StateTransitionMatrix</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref></type>
+          <type>StateTransitionMatrix</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -28,7 +28,7 @@
         <name>State</name>
         <qualifiedname>astrea::astro::Attitude::State</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref></type>
+          <type>State</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -49,7 +49,7 @@
           <declname>os</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
           <declname>state</declname>
         </param>
         <briefdescription>
@@ -63,7 +63,7 @@
     </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Attitude_1ab5733d37060b8745f9c50878012dfba1" prot="private" static="no" mutable="no">
-        <type><ref refid="Attitude_8hpp_1a7262c7974da67dae14d714862459c6f0" kindref="member">BodyQuaternion</ref></type>
+        <type><ref refid="Attitude_8hpp_1a8921f3ab85c2b472f05968c2958f48c4" kindref="member">BodyQuaternion</ref></type>
         <definition>BodyQuaternion astrea::astro::Attitude::_orientation</definition>
         <argsstring></argsstring>
         <name>_orientation</name>
@@ -78,7 +78,7 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="237" column="20" bodyfile="astrea/astro/astro/state/attitude/Attitude.hpp" bodystart="237" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Attitude_1a2039e4e96e1ba8ed9c5a90717d942990" prot="private" static="no" mutable="no">
-        <type><ref refid="Attitude_8hpp_1af46914700f56927c59acc91783824047" kindref="member">BodyAngleVelocities</ref></type>
+        <type><ref refid="Attitude_8hpp_1ad65af2a3c8f63119b8bb052ec50d8bcd" kindref="member">BodyAngleVelocities</ref></type>
         <definition>BodyAngleVelocities astrea::astro::Attitude::_angularVelocity</definition>
         <argsstring></argsstring>
         <name>_angularVelocity</name>
@@ -101,7 +101,7 @@
         <name>Attitude</name>
         <qualifiedname>astrea::astro::Attitude::Attitude</qualifiedname>
         <briefdescription>
-<para>Default constructor initializing to Cartesian&lt;frames::earth::icrf&gt; orientation. </para>
+<para>Default constructor initializing to <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;frames::earth::icrf&gt;</ref> orientation. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -116,11 +116,11 @@
         <name>Attitude</name>
         <qualifiedname>astrea::astro::Attitude::Attitude</qualifiedname>
         <param>
-          <type>const <ref refid="Attitude_8hpp_1a7262c7974da67dae14d714862459c6f0" kindref="member">BodyQuaternion</ref> &amp;</type>
+          <type>const <ref refid="Attitude_8hpp_1a8921f3ab85c2b472f05968c2958f48c4" kindref="member">BodyQuaternion</ref> &amp;</type>
           <declname>orientation</declname>
         </param>
         <param>
-          <type>const <ref refid="Attitude_8hpp_1af46914700f56927c59acc91783824047" kindref="member">BodyAngleVelocities</ref> &amp;</type>
+          <type>const <ref refid="Attitude_8hpp_1ad65af2a3c8f63119b8bb052ec50d8bcd" kindref="member">BodyAngleVelocities</ref> &amp;</type>
           <declname>angularVelocity</declname>
         </param>
         <briefdescription>
@@ -165,7 +165,7 @@
           <declname>angleSequence</declname>
         </param>
         <param>
-          <type>const <ref refid="Attitude_8hpp_1af46914700f56927c59acc91783824047" kindref="member">BodyAngleVelocities</ref> &amp;</type>
+          <type>const <ref refid="Attitude_8hpp_1ad65af2a3c8f63119b8bb052ec50d8bcd" kindref="member">BodyAngleVelocities</ref> &amp;</type>
           <declname>angleSequenceVelocity</declname>
         </param>
         <briefdescription>
@@ -188,16 +188,16 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="117" column="5" bodyfile="astrea/astro/astro/state/attitude/Attitude.hpp" bodystart="117" bodyend="121"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1ad6d83e5972fcddbfbbe20cd61fa50598" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="Attitude_8hpp_1a7262c7974da67dae14d714862459c6f0" kindref="member">BodyQuaternion</ref> &amp;</type>
+        <type>const <ref refid="Attitude_8hpp_1a8921f3ab85c2b472f05968c2958f48c4" kindref="member">BodyQuaternion</ref> &amp;</type>
         <definition>const BodyQuaternion &amp; astrea::astro::Attitude::get_orientation</definition>
         <argsstring>() const</argsstring>
         <name>get_orientation</name>
         <qualifiedname>astrea::astro::Attitude::get_orientation</qualifiedname>
         <briefdescription>
-<para>Gets the orientation as a BodyQuaternion. </para>
+<para>Gets the orientation as a <ref refid="Attitude_8hpp_1a8921f3ab85c2b472f05968c2958f48c4" kindref="member">BodyQuaternion</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const BodyQuaternion&amp; The orientation as a BodyQuaternion. </para>
+<para><simplesect kind="return"><para>const <ref refid="Attitude_8hpp_1a8921f3ab85c2b472f05968c2958f48c4" kindref="member">BodyQuaternion</ref>&amp; The orientation as a <ref refid="Attitude_8hpp_1a8921f3ab85c2b472f05968c2958f48c4" kindref="member">BodyQuaternion</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -206,16 +206,16 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="128" column="26" bodyfile="astrea/astro/astro/state/attitude/Attitude.hpp" bodystart="128" bodyend="128"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1a0e66282ce78c6348e4b65490bb16bfce" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="Attitude_8hpp_1af46914700f56927c59acc91783824047" kindref="member">BodyAngleVelocities</ref> &amp;</type>
+        <type>const <ref refid="Attitude_8hpp_1ad65af2a3c8f63119b8bb052ec50d8bcd" kindref="member">BodyAngleVelocities</ref> &amp;</type>
         <definition>const BodyAngleVelocities &amp; astrea::astro::Attitude::get_angular_velocity</definition>
         <argsstring>() const</argsstring>
         <name>get_angular_velocity</name>
         <qualifiedname>astrea::astro::Attitude::get_angular_velocity</qualifiedname>
         <briefdescription>
-<para>Gets the angular velocity as a BodyAngleVelocities. </para>
+<para>Gets the angular velocity as a <ref refid="Attitude_8hpp_1ad65af2a3c8f63119b8bb052ec50d8bcd" kindref="member">BodyAngleVelocities</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const BodyAngleVelocities&amp; The angular velocity as a BodyAngleVelocities. </para>
+<para><simplesect kind="return"><para>const <ref refid="Attitude_8hpp_1ad65af2a3c8f63119b8bb052ec50d8bcd" kindref="member">BodyAngleVelocities</ref>&amp; The angular velocity as a <ref refid="Attitude_8hpp_1ad65af2a3c8f63119b8bb052ec50d8bcd" kindref="member">BodyAngleVelocities</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -230,7 +230,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::astro::Attitude::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -257,13 +257,13 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="144" column="10" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="42" bodyend="45"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1ae9f79326e41df285cf37d696787b92d3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref></type>
         <definition>Attitude astrea::astro::Attitude::operator+</definition>
         <argsstring>(const Attitude &amp;other) const</argsstring>
         <name>operator+</name>
         <qualifiedname>astrea::astro::Attitude::operator+</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -288,13 +288,13 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="152" column="14" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="47" bodyend="50"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1ac253dbd4730860ebc380ad2fe5190765" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
         <definition>Attitude &amp; astrea::astro::Attitude::operator+=</definition>
         <argsstring>(const Attitude &amp;other)</argsstring>
         <name>operator+=</name>
         <qualifiedname>astrea::astro::Attitude::operator+=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -319,13 +319,13 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="160" column="14" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="52" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1afc104baa7a52b1324b6c38129214238e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref></type>
         <definition>Attitude astrea::astro::Attitude::operator-</definition>
         <argsstring>(const Attitude &amp;other) const</argsstring>
         <name>operator-</name>
         <qualifiedname>astrea::astro::Attitude::operator-</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -350,13 +350,13 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="168" column="14" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="59" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1aae6b43adf81e78ea72ebe68904b90a64" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
         <definition>Attitude &amp; astrea::astro::Attitude::operator-=</definition>
         <argsstring>(const Attitude &amp;other)</argsstring>
         <name>operator-=</name>
         <qualifiedname>astrea::astro::Attitude::operator-=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -381,7 +381,7 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="176" column="14" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="64" bodyend="69"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1a200220546c05c8d0c63e8ec9aee10946" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref></type>
         <definition>Attitude astrea::astro::Attitude::operator*</definition>
         <argsstring>(const Unitless &amp;multiplier) const</argsstring>
         <name>operator*</name>
@@ -412,7 +412,7 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="184" column="14" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="71" bodyend="74"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1a84ae3aa64e9fdc00f8f0d88fabd171f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
         <definition>Attitude &amp; astrea::astro::Attitude::operator*=</definition>
         <argsstring>(const Unitless &amp;multiplier)</argsstring>
         <name>operator*=</name>
@@ -492,7 +492,7 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="207" column="17" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="88" bodyend="94"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1ace1b7617488cf35353a13042669bbe93" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref></type>
         <definition>Attitude astrea::astro::Attitude::operator/</definition>
         <argsstring>(const Unitless &amp;divisor) const</argsstring>
         <name>operator/</name>
@@ -523,7 +523,7 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="215" column="14" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="96" bodyend="99"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1ab75616f761b61125378900b99a20db9f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
         <definition>Attitude &amp; astrea::astro::Attitude::operator/=</definition>
         <argsstring>(const Unitless &amp;divisor)</argsstring>
         <name>operator/=</name>
@@ -554,7 +554,7 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="223" column="14" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="101" bodyend="106"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1ab0bc82f2ba849be72653ad7af9691036" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref></type>
         <definition>Attitude astrea::astro::Attitude::interpolate</definition>
         <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Attitude &amp;other, const Time &amp;targetTime) const</argsstring>
         <name>interpolate</name>
@@ -568,7 +568,7 @@
           <declname>otherTime</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <param>
@@ -623,7 +623,7 @@
     </sectiondef>
     <sectiondef kind="private-static-func">
       <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1a0d25f729fd1e78b90f95f97b4f9f61c6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref></type>
         <definition>Attitude astrea::astro::Attitude::from_double_vector</definition>
         <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
         <name>from_double_vector</name>

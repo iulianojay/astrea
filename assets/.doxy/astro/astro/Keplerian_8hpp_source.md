@@ -19,45 +19,33 @@
 #include <units/units.hpp>
 
 #include <astro/astro.fwd.hpp>
+#include <astro/state/framework/OrbitalElementsInterface.hpp>
+#include <astro/state/mean_elements/mean_element_utilities.hpp>
 #include <astro/types/typedefs.hpp>
 
 namespace astrea {
 namespace astro {
 
 template <IsFrame auto _frame_>
-class Keplerian {
+class Keplerian : public OrbitalElementsInterface<Keplerian<_frame_>, Distance, Unitless, Angle, Angle, Angle, Angle> {
+
+    using BaseType = OrbitalElementsInterface<Keplerian<_frame_>, Distance, Unitless, Angle, Angle, Angle, Angle>;
 
     template <IsFrame auto frame>
     friend std::ostream& operator<<(std::ostream&, Keplerian<frame> const&);
-    friend class OrbitalElements;
 
   public:
     static constexpr auto frame = _frame_; 
+
     template <IsFrame auto F>
-    using BaseType = Keplerian<F>;
+    using Self = Keplerian<F>; // For introspection
+    using BaseType::BaseType;  // Inherit constructors from the base class
+    using BaseType::operator=; // Inherit assignment operator from the base class
 
-    Keplerian(Unitless scale = 0.0 * astrea::detail::unitless) :
-        _semimajor(scale * astrea::detail::distance_unit),
-        _eccentricity(scale * astrea::detail::unitless),
-        _inclination(scale * astrea::detail::angle_unit),
-        _rightAscension(scale * astrea::detail::angle_unit),
-        _argPerigee(scale * astrea::detail::angle_unit),
-        _trueAnomaly(scale * astrea::detail::angle_unit)
-    {
-    }
+    Keplerian() = default;
 
-    Keplerian(const Distance& semimajor, const Unitless& eccentricity, const Angle& inclination, const Angle& rightAscension, const Angle& argPerigee, const Angle& trueAnomaly) :
-        _semimajor(semimajor),
-        _eccentricity(eccentricity),
-        _inclination(inclination),
-        _rightAscension(rightAscension),
-        _argPerigee(argPerigee),
-        _trueAnomaly(trueAnomaly)
-    {
-    }
-
-    Keplerian(const Keplerian<_frame_>& elements, const GravParam& mu) :
-        Keplerian(elements)
+    Keplerian(const Keplerian<_frame_>& other, const GravParam& mu) :
+        BaseType(other._elements)
     {
     }
 
@@ -65,71 +53,47 @@ class Keplerian {
 
     Keplerian(const Equinoctial<_frame_>& elements, const GravParam& mu);
 
-    static Keplerian LEO();
-
-    static Keplerian LMEO();
-
-    static Keplerian GPS();
-
-    static Keplerian HMEO();
-
-    static Keplerian GEO();
-
-    Keplerian(const Keplerian<_frame_>&);
-
-    Keplerian(Keplerian<_frame_>&&) noexcept;
-
-    Keplerian& operator=(Keplerian<_frame_>&&) noexcept;
-
-    Keplerian& operator=(const Keplerian<_frame_>&);
+    template <MeanElementTheory theory>
+        requires(has_osculating_conversion(theory))
+    Keplerian(const MeanKeplerian<_frame_, theory>& mean, const GravParam& mu);
 
     ~Keplerian() = default;
 
-    bool operator==(const Keplerian<_frame_>& other) const;
+    void set_semimajor(const Distance& semimajor) { get_semimajor() = semimajor; }
 
-    bool operator!=(const Keplerian<_frame_>& other) const;
+    void set_eccentricity(const Unitless& eccentricity) { get_eccentricity() = eccentricity; }
 
-    Keplerian operator+(const Keplerian<_frame_>& other) const;
+    void set_inclination(const Angle& inclination) { get_inclination() = inclination; }
 
-    Keplerian& operator+=(const Keplerian<_frame_>& other);
+    void set_right_ascension(const Angle& rightAscension) { get_right_ascension() = rightAscension; }
 
-    Keplerian operator-(const Keplerian<_frame_>& other) const;
+    void set_argument_of_perigee(const Angle& argPerigee) { get_argument_of_perigee() = argPerigee; }
 
-    Keplerian& operator-=(const Keplerian<_frame_>& other);
+    void set_true_anomaly(const Angle& trueAnomaly) { get_true_anomaly() = trueAnomaly; }
 
-    Keplerian operator*(const Unitless& multiplier) const;
+    Distance& get_semimajor() { return this->template get<0>(); }
 
-    Keplerian& operator*=(const Unitless& multiplier);
+    Unitless& get_eccentricity() { return this->template get<1>(); }
 
-    KeplerianPartial<_frame_> operator/(const Time& time) const;
+    Angle& get_inclination() { return this->template get<2>(); }
 
-    Keplerian operator/(const Unitless& divisor) const;
+    Angle& get_right_ascension() { return this->template get<3>(); }
 
-    Keplerian& operator/=(const Unitless& divisor);
+    Angle& get_argument_of_perigee() { return this->template get<4>(); }
 
-    void set_semimajor(const Distance& semimajor) { _semimajor = semimajor; }
+    Angle& get_true_anomaly() { return this->template get<5>(); }
 
-    void set_eccentricity(const Unitless& eccentricity) { _eccentricity = eccentricity; }
+    const Distance& get_semimajor() const { return this->template get<0>(); }
 
-    void set_inclination(const Angle& inclination) { _inclination = inclination; }
+    const Unitless& get_eccentricity() const { return this->template get<1>(); }
 
-    void set_right_ascension(const Angle& rightAscension) { _rightAscension = rightAscension; }
+    const Angle& get_inclination() const { return this->template get<2>(); }
 
-    void set_argument_of_perigee(const Angle& argPerigee) { _argPerigee = argPerigee; }
+    const Angle& get_right_ascension() const { return this->template get<3>(); }
 
-    void set_true_anomaly(const Angle& trueAnomaly) { _trueAnomaly = trueAnomaly; }
+    const Angle& get_argument_of_perigee() const { return this->template get<4>(); }
 
-    const Distance& get_semimajor() const { return _semimajor; }
-
-    const Unitless& get_eccentricity() const { return _eccentricity; }
-
-    const Angle& get_inclination() const { return _inclination; }
-
-    const Angle& get_right_ascension() const { return _rightAscension; }
-
-    const Angle& get_argument_of_perigee() const { return _argPerigee; }
-
-    const Angle& get_true_anomaly() const { return _trueAnomaly; }
+    const Angle& get_true_anomaly() const { return this->template get<5>(); }
 
     Angle get_mean_anomaly() const;
 
@@ -139,68 +103,39 @@ class Keplerian {
 
     SpecificAngularMomentum get_specific_angular_momentum(const GravParam& mu) const;
 
-    Keplerian interpolate(const Time& thisTime, const Time& otherTime, const Keplerian<_frame_>& other, const GravParam& mu, const Time& targetTime) const;
-
-    std::vector<double> force_to_double_vector() const;
-
     template <IsFrame auto target_frame>
-    Keplerian<target_frame> in_frame(const Date& epoch, const GravParam& mu) const;
+    Keplerian<target_frame> in_frame(const Date& epoch, const GravParam& mu) const
+    {
+        if constexpr (equivalent(frame, target_frame)) { return *this; }
+
+        const Cartesian<frame> cartInThisFrame(*this, mu);
+        const Cartesian<target_frame> cartInTargetFrame = cartInThisFrame.template in_frame<target_frame>(epoch);
+        return Keplerian<target_frame>(cartInTargetFrame, mu);
+    }
+
+    Keplerian interpolate(const Time& thisTime, const Time& otherTime, const Keplerian& other, const Time& targetTime) const;
 
   private:
-    Distance _semimajor;    
-    Unitless _eccentricity; 
-    Angle _inclination;     
-    Angle _rightAscension;  
-    Angle _argPerigee;      
-    Angle _trueAnomaly;     
-
     void wrap_angles();
 
     Angle interpolate_angle(const std::array<Time, 2>& times, const std::array<Angle, 2>& angles, const Time& targetTime) const;
-
-
-    static Keplerian from_double_vector(const std::vector<double>& vec);
 };
 
 template <IsFrame auto _frame_>
-class KeplerianPartial {
+class KeplerianPartial
+    : public OrbitalElementsInterface<KeplerianPartial<_frame_>, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity> {
+
+    using BaseType =
+        OrbitalElementsInterface<KeplerianPartial<_frame_>, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity>;
 
     template <IsFrame auto frame>
     friend std::ostream& operator<<(std::ostream&, KeplerianPartial<frame> const&);
 
   public:
     static constexpr auto frame = _frame_; 
+    using BaseType::BaseType;
 
     KeplerianPartial() = default;
-
-    KeplerianPartial(
-        const Velocity& semimajorPartial,
-        const UnitlessPerTime& eccentricityPartial,
-        const AngularVelocity& inclinationPartial,
-        const AngularVelocity& rightAscensionPartial,
-        const AngularVelocity& argPerigeePartial,
-        const AngularVelocity& trueAnomalyPartial
-    ) :
-        _semimajorPartial(semimajorPartial),
-        _eccentricityPartial(eccentricityPartial),
-        _inclinationPartial(inclinationPartial),
-        _rightAscensionPartial(rightAscensionPartial),
-        _argPerigeePartial(argPerigeePartial),
-        _trueAnomalyPartial(trueAnomalyPartial)
-    {
-    }
-
-    Keplerian<_frame_> operator*(const Time& time) const;
-
-    std::vector<double> force_to_double_vector() const;
-
-  private:
-    Velocity _semimajorPartial;             
-    UnitlessPerTime _eccentricityPartial;   
-    AngularVelocity _inclinationPartial;    
-    AngularVelocity _rightAscensionPartial; 
-    AngularVelocity _argPerigeePartial;     
-    AngularVelocity _trueAnomalyPartial;    
 };
 
 } // namespace astro

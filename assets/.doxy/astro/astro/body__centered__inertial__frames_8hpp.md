@@ -10,8 +10,9 @@
 
 _Header file for all (most? common?) body-centered inertial frames._ [More...](#detailed-description)
 
+* `#include <astro/frames/definitions/axes.hpp>`
 * `#include <astro/frames/framework/Frame.hpp>`
-* `#include <astro/systems/celestial_bodies.hpp>`
+* `#include <astro/systems/celestial_bodies_impl.hpp>`
 
 
 
@@ -75,6 +76,7 @@ _Header file for all (most? common?) body-centered inertial frames._ [More...](#
 | struct | [**j2000**](structastrea_1_1astro_1_1frames_1_1deimos_1_1j2000.md) <br> |
 | struct | [**icrf**](structastrea_1_1astro_1_1frames_1_1earth_1_1icrf.md) <br> |
 | struct | [**j2000**](structastrea_1_1astro_1_1frames_1_1earth_1_1j2000.md) <br> |
+| struct | [**teme**](structastrea_1_1astro_1_1frames_1_1earth_1_1teme.md) <br> |
 | struct | [**icrf**](structastrea_1_1astro_1_1frames_1_1earth__barycenter_1_1icrf.md) <br> |
 | struct | [**j2000**](structastrea_1_1astro_1_1frames_1_1earth__barycenter_1_1j2000.md) <br> |
 | struct | [**icrf**](structastrea_1_1astro_1_1frames_1_1europa_1_1icrf.md) <br> |

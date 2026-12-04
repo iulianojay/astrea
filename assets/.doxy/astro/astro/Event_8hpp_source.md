@@ -20,6 +20,12 @@
 namespace astrea {
 namespace astro {
 
+enum class EventDirection {
+    RISING,  
+    FALLING, 
+    ANY      
+};
+
 template <typename T>
 concept HasMeasureEvent = requires(const T event, const Time& time, const State& state, const Vehicle& vehicle) {
     { event.measure_event(time, state, vehicle) } -> std::same_as<Unitless>;
@@ -28,6 +34,11 @@ concept HasMeasureEvent = requires(const T event, const Time& time, const State&
 template <typename T>
 concept HasIsTerminal = requires(const T event) {
     { event.is_terminal() } -> std::same_as<bool>;
+};
+
+template <typename T>
+concept HasGetEventDirection = requires(const T event) {
+    { event.get_event_direction() } -> std::same_as<EventDirection>;
 };
 
 template <typename T>
@@ -58,9 +69,13 @@ struct EventInnerBase {
 
     virtual Unitless measure_event(const Time& time, const State& state, const Vehicle& vehicle) const = 0;
 
+    virtual EventDirection get_event_direction() const = 0;
+
     virtual bool is_terminal() const = 0;
 
     virtual void trigger_action(const Time& time, State& state, Vehicle& vehicle) const = 0;
+
+    virtual bool has_trigger_action() const = 0;
 
     virtual std::unique_ptr<EventInnerBase> clone() const = 0;
 
@@ -103,6 +118,22 @@ struct EventInner final : public EventInnerBase {
 
     bool is_terminal() const override final { return _value.is_terminal(); }
 
+    EventDirection get_event_direction() const override final { return get_event_direction_impl(_value); }
+
+    template <typename U>
+        requires(HasGetEventDirection<U>)
+    EventDirection get_event_direction_impl(const U& value) const
+    {
+        return value.get_event_direction();
+    }
+
+    template <typename U>
+        requires(!HasGetEventDirection<U>)
+    EventDirection get_event_direction_impl(const U& value) const
+    {
+        return EventDirection::ANY;
+    }
+
     void trigger_action(const Time& time, State& state, Vehicle& vehicle) const override final
     {
         return trigger_action_impl(_value, time, state, vehicle);
@@ -119,6 +150,22 @@ struct EventInner final : public EventInnerBase {
         requires(!HasTriggerEvent<U>)
     void trigger_action_impl(const U& value, const Time& time, State& state, Vehicle& vehicle) const
     {
+    }
+
+    bool has_trigger_action() const override final { return has_trigger_action_impl(_value); }
+
+    template <typename U>
+        requires(HasTriggerEvent<U>)
+    bool has_trigger_action_impl(const U& value) const
+    {
+        return true;
+    }
+
+    template <typename U>
+        requires(!HasTriggerEvent<U>)
+    bool has_trigger_action_impl(const U& value) const
+    {
+        return false;
     }
 
     std::unique_ptr<EventInnerBase> clone() const final { return std::make_unique<EventInner>(_value); }
@@ -197,10 +244,14 @@ class Event {
 
     bool is_terminal() const { return ptr()->is_terminal(); }
 
+    EventDirection get_event_direction() const { return ptr()->get_event_direction(); }
+
     void trigger_action(const Time& time, State& state, Vehicle& vehicle) const
     {
         return ptr()->trigger_action(time, state, vehicle);
     }
+
+    bool has_trigger_action() const { return ptr()->has_trigger_action(); }
 
     std::string get_name() const { return ptr()->get_name(); }
 

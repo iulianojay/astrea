@@ -1,34 +1,70 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1detail" kind="namespace" language="C++">
     <compoundname>astrea::astro::detail</compoundname>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" prot="public">astrea::astro::detail::apply_nttp_template</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template_3_01T_00_01std_1_1tuple_3_01Frames_8_8_8_01_4_01_4" prot="public">astrea::astro::detail::apply_nttp_template&lt; T, std::tuple&lt; Frames... &gt; &gt;</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1apply__template" prot="public">astrea::astro::detail::apply_template</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1apply__template_3_01T_00_01std_1_1tuple_3_01Frames_8_8_8_01_4_01_4" prot="public">astrea::astro::detail::apply_template&lt; T, std::tuple&lt; Frames... &gt; &gt;</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1AxisBase" prot="public">astrea::astro::detail::AxisBase</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1BarycenterBase" prot="public">astrea::astro::detail::BarycenterBase</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1BodyFixedFrameBase" prot="public">astrea::astro::detail::BodyFixedFrameBase</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1CelestialBodyBase" prot="public">astrea::astro::detail::CelestialBodyBase</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1EventInner" prot="public">astrea::astro::detail::EventInner</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase" prot="public">astrea::astro::detail::EventInnerBase</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1FrameBase" prot="public">astrea::astro::detail::FrameBase</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat" prot="public">astrea::astro::detail::multi_tuple_cat</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat_3_01First_00_01Rest_8_8_8_01_4" prot="public">astrea::astro::detail::multi_tuple_cat&lt; First, Rest... &gt;</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat_3_01Only_01_4" prot="public">astrea::astro::detail::multi_tuple_cat&lt; Only &gt;</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat_3_4" prot="public">astrea::astro::detail::multi_tuple_cat&lt;&gt;</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1OriginBase" prot="public">astrea::astro::detail::OriginBase</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1SynodicFrameBase" prot="public">astrea::astro::detail::SynodicFrameBase</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1tuple__cat__types" prot="public">astrea::astro::detail::tuple_cat_types</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1tuple__cat__types_3_01std_1_1tuple_3_01As_8_8_8_01_4_00_01std8cf8a2c8692dfec60c2615039d60391f" prot="public">astrea::astro::detail::tuple_cat_types&lt; std::tuple&lt; As... &gt;, std::tuple&lt; Bs... &gt; &gt;</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1apply__template" prot="public">astrea::astro::detail::apply_template</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1apply__template_3_01T_00_01std_1_1tuple_3_01Frames_8_8_8_01_4_01_4" prot="public">astrea::astro::detail::apply_template&lt; T, std::tuple&lt; Frames... &gt; &gt;</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" prot="public">astrea::astro::detail::apply_nttp_template</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template_3_01T_00_01std_1_1tuple_3_01Frames_8_8_8_01_4_01_4" prot="public">astrea::astro::detail::apply_nttp_template&lt; T, std::tuple&lt; Frames... &gt; &gt;</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat" prot="public">astrea::astro::detail::multi_tuple_cat</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat_3_4" prot="public">astrea::astro::detail::multi_tuple_cat&lt;&gt;</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat_3_01Only_01_4" prot="public">astrea::astro::detail::multi_tuple_cat&lt; Only &gt;</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat_3_01First_00_01Rest_8_8_8_01_4" prot="public">astrea::astro::detail::multi_tuple_cat&lt; First, Rest... &gt;</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1tuple__to__variant" prot="public">astrea::astro::detail::tuple_to_variant</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1tuple__to__variant_3_01std_1_1tuple_3_01Ts_8_8_8_01_4_00_01Extra_8_8_8_01_4" prot="public">astrea::astro::detail::tuple_to_variant&lt; std::tuple&lt; Ts... &gt;, Extra... &gt;</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" prot="public">astrea::astro::detail::VehicleInner</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1AxisBase" prot="public">astrea::astro::detail::AxisBase</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1BodyFixedFrameBase" prot="public">astrea::astro::detail::BodyFixedFrameBase</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1FrameBase" prot="public">astrea::astro::detail::FrameBase</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1OriginBase" prot="public">astrea::astro::detail::OriginBase</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1SynodicFrameBase" prot="public">astrea::astro::detail::SynodicFrameBase</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1VehicleInnerBase" prot="public">astrea::astro::detail::VehicleInnerBase</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" prot="public">astrea::astro::detail::VehicleInner</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase" prot="public">astrea::astro::detail::EventInnerBase</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1EventInner" prot="public">astrea::astro::detail::EventInner</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" prot="public">astrea::astro::detail::UserDefinedStateInnerBase</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner" prot="public">astrea::astro::detail::UserDefinedStateInner</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" prot="public">astrea::astro::detail::NullUserDefinedState</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" prot="public">astrea::astro::detail::UserDefinedStatePartialInnerBase</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInner" prot="public">astrea::astro::detail::UserDefinedStatePartialInner</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedStatePartial" prot="public">astrea::astro::detail::NullUserDefinedStatePartial</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1BarycenterBase" prot="public">astrea::astro::detail::BarycenterBase</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1CelestialBodyBase" prot="public">astrea::astro::detail::CelestialBodyBase</innerclass>
+    <innerconcept refid="conceptastrea_1_1astro_1_1detail_1_1SymbolicConstant">astrea::astro::detail::SymbolicConstant</innerconcept>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="mean__element__conversions_8hpp_1a6eb8198652d8d6f3e267cefd0e3a9876" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>MeanOsculatingDirection</name>
+        <qualifiedname>astrea::astro::detail::MeanOsculatingDirection</qualifiedname>
+        <enumvalue id="mean__element__conversions_8hpp_1a6eb8198652d8d6f3e267cefd0e3a9876af56aa3be0ec67c362b6e6bd70c3e4240" prot="public">
+          <name>MEAN_TO_OSCULATING</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="mean__element__conversions_8hpp_1a6eb8198652d8d6f3e267cefd0e3a9876accce85c5d2243abeac8f6d134e67a1b7" prot="public">
+          <name>OSCULATING_TO_MEAN</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The direction of a mean &lt;-&gt; osculating element map. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" line="43" column="1" bodyfile="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" bodystart="43" bodyend="43"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="typedef">
-      <memberdef kind="typedef" id="frame__registry_8hpp_1a981a126ea173202029d90169be1383d8" prot="public" static="no">
-        <type>typename <ref refid="structastrea_1_1astro_1_1detail_1_1tuple__cat__types" kindref="compound">tuple_cat_types</ref>&lt; <ref refid="frame__registry_8hpp_1a036744f4f60261471e1ac2a8cb1bfa77" kindref="member">AutomaticallyRegisteredFrames</ref>, typename <ref refid="structastrea_1_1astro_1_1ExtraRegisteredFrames" kindref="compound">ExtraRegisteredFrames</ref>&lt;&gt;::type &gt;::type</type>
-        <definition>using astrea::astro::detail::AllRegisteredFrames = typedef typename tuple_cat_types&lt;AutomaticallyRegisteredFrames, typename ExtraRegisteredFrames&lt;&gt;::type&gt;::type</definition>
+      <memberdef kind="typedef" id="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" prot="public" static="no">
+        <type>typename <ref refid="structastrea_1_1astro_1_1detail_1_1tuple__cat__types" kindref="compound">tuple_cat_types</ref>&lt; <ref refid="frame__registry_8hpp_1a17c09ea90fd8528efdaa442534402ba4" kindref="member">AutomaticallyRegisteredFrames</ref>, typename <ref refid="structastrea_1_1astro_1_1ExtraRegisteredFrames" kindref="compound">ExtraRegisteredFrames</ref>&lt;&gt;::type &gt;::type</type>
+        <definition>using astrea::astro::detail::AllRegisteredFrames =  typename tuple_cat_types&lt;AutomaticallyRegisteredFrames, typename ExtraRegisteredFrames&lt;&gt;::type&gt;::type</definition>
         <argsstring></argsstring>
         <name>AllRegisteredFrames</name>
         <qualifiedname>astrea::astro::detail::AllRegisteredFrames</qualifiedname>
@@ -42,10 +78,495 @@
         <location file="astrea/astro/astro/frames/definitions/frame_registry.hpp" line="100" column="1" bodyfile="astrea/astro/astro/frames/definitions/frame_registry.hpp" bodystart="100" bodyend="-1"/>
       </memberdef>
     </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="primary__frame_8hpp_1a6e06fe88d723b99d09dcdae53b4ee71a" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool astrea::astro::detail::always_false_type_v</definition>
+        <argsstring></argsstring>
+        <name>always_false_type_v</name>
+        <qualifiedname>astrea::astro::detail::always_false_type_v</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/primary_frame.hpp" line="33" column="23" bodyfile="astrea/astro/astro/frames/definitions/primary_frame.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="defined__rotations__earth_8hpp_1a586fa112ca4eb8ae8d5cd2302e659797" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>in_frame</declname>
+            <defname>in_frame</defname>
+          </param>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>out_frame</declname>
+            <defname>out_frame</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt; in_frame, out_frame &gt;</type>
+        <definition>DirectionCosineMatrix&lt; in_frame, out_frame &gt; astrea::astro::detail::icrf_to_cep</definition>
+        <argsstring>(const Unitless &amp;T, const auto &amp;nutation)</argsstring>
+        <name>icrf_to_cep</name>
+        <qualifiedname>astrea::astro::detail::icrf_to_cep</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>T</declname>
+        </param>
+        <param>
+          <type>const auto &amp;</type>
+          <declname>nutation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp" line="385" column="40" bodyfile="astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp" bodystart="385" bodyend="396"/>
+      </memberdef>
+      <memberdef kind="function" id="defined__rotations__earth_8hpp_1a2b4974510aa9176cc6a3800f9ca7ad19" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt; <ref refid="structastrea_1_1astro_1_1frames_1_1earth_1_1cep" kindref="compound">frames::earth::cep</ref>, frames::earth::itrf &gt;</type>
+        <definition>DirectionCosineMatrix&lt; frames::earth::cep, frames::earth::itrf &gt; astrea::astro::detail::cep_to_itrf</definition>
+        <argsstring>(const Date &amp;date, const auto &amp;nutation)</argsstring>
+        <name>cep_to_itrf</name>
+        <qualifiedname>astrea::astro::detail::cep_to_itrf</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>date</declname>
+        </param>
+        <param>
+          <type>const auto &amp;</type>
+          <declname>nutation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp" line="398" column="40" bodyfile="astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp" bodystart="398" bodyend="415"/>
+      </memberdef>
+      <memberdef kind="function" id="primary__frame_8hpp_1a417a981e07ccf4481fcbfc060e901cf7" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsCelestialBody</type>
+            <declname>Body_T</declname>
+            <defname>Body_T</defname>
+          </param>
+          <param>
+            <type>IsAxis</type>
+            <declname>Axis_T</declname>
+            <defname>Axis_T</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::detail::select_primary_inertial_frame</definition>
+        <argsstring>(Body_T body, Axis_T axis)</argsstring>
+        <name>select_primary_inertial_frame</name>
+        <qualifiedname>astrea::astro::detail::select_primary_inertial_frame</qualifiedname>
+        <param>
+          <type>Body_T</type>
+          <declname>body</declname>
+        </param>
+        <param>
+          <type>Axis_T</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+<para>Compile-time selection of astrea&apos;s primary inertial frame. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/primary_frame.hpp" line="39" column="23" bodyfile="astrea/astro/astro/frames/definitions/primary_frame.hpp" bodystart="39" bodyend="179"/>
+      </memberdef>
+      <memberdef kind="function" id="primary__frame_8hpp_1abb27fe22329fc28feef5d47fb4ab28cb" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsCelestialBody</type>
+            <declname>Body_T</declname>
+            <defname>Body_T</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::detail::select_primary_fixed_frame</definition>
+        <argsstring>(Body_T body)</argsstring>
+        <name>select_primary_fixed_frame</name>
+        <qualifiedname>astrea::astro::detail::select_primary_fixed_frame</qualifiedname>
+        <param>
+          <type>Body_T</type>
+          <declname>body</declname>
+        </param>
+        <briefdescription>
+<para>Compile-time selection of astrea&apos;s primary fixed frame. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/primary_frame.hpp" line="185" column="23" bodyfile="astrea/astro/astro/frames/definitions/primary_frame.hpp" bodystart="185" bodyend="251"/>
+      </memberdef>
+      <memberdef kind="function" id="mean__element__conversions_8hpp_1a7f3b52518a9f343f009f004368fd490f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; frame &gt;</type>
+        <definition>Keplerian&lt; frame &gt; astrea::astro::detail::brouwer_map</definition>
+        <argsstring>(const Keplerian&lt; frame &gt; &amp;in, const MeanOsculatingDirection direction, const Unitless &amp;j2, const Distance &amp;radius)</argsstring>
+        <name>brouwer_map</name>
+        <qualifiedname>astrea::astro::detail::brouwer_map</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; frame &gt; &amp;</type>
+          <declname>in</declname>
+        </param>
+        <param>
+          <type>const <ref refid="mean__element__conversions_8hpp_1a6eb8198652d8d6f3e267cefd0e3a9876" kindref="member">MeanOsculatingDirection</ref></type>
+          <declname>direction</declname>
+        </param>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>j2</declname>
+        </param>
+        <param>
+          <type>const Distance &amp;</type>
+          <declname>radius</declname>
+        </param>
+        <briefdescription>
+<para>First-order J2 short-period map of Brouwer&apos;s theory between mean and osculating <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Formulated as in Schaub &amp; Junkins, &quot;Analytical Mechanics of Space Systems&quot;, Appendix F. The same expressions map mean -&gt; osculating and, with J2 negated, give the first-order inverse osculating -&gt; mean, so the round trip closes to O(J2^2). Both sets are expressed with a true anomaly.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame of the elements. Must be centered on a body whose equator is the reference plane. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>in</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The elements to map. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>direction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether to map mean -&gt; osculating or osculating -&gt; mean. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>j2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The J2 coefficient of the central body. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>radius</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The equatorial radius of the central body. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The mapped elements. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the elements are not elliptic. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>std::domain_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the inclination is critical (cos^2(i) = 1/5), or the result is not elliptic. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" line="62" column="11" bodyfile="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" bodystart="62" bodyend="201"/>
+      </memberdef>
+      <memberdef kind="function" id="mean__element__conversions_8hpp_1a0066bbf179344451dcb0661fad1f7f5e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; frame &gt;</type>
+        <definition>Keplerian&lt; frame &gt; astrea::astro::detail::brouwer_map</definition>
+        <argsstring>(const Keplerian&lt; frame &gt; &amp;in, const MeanOsculatingDirection direction)</argsstring>
+        <name>brouwer_map</name>
+        <qualifiedname>astrea::astro::detail::brouwer_map</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; frame &gt; &amp;</type>
+          <declname>in</declname>
+        </param>
+        <param>
+          <type>const <ref refid="mean__element__conversions_8hpp_1a6eb8198652d8d6f3e267cefd0e3a9876" kindref="member">MeanOsculatingDirection</ref></type>
+          <declname>direction</declname>
+        </param>
+        <briefdescription>
+<para>Brouwer&apos;s first-order J2 map, taking J2 and the equatorial radius from the origin of the frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame of the elements. Must be centered on a celestial body whose equator is the reference plane. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>in</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The elements to map. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>direction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether to map mean -&gt; osculating or osculating -&gt; mean. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The mapped elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" line="212" column="11" bodyfile="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" bodystart="212" bodyend="215"/>
+      </memberdef>
+      <memberdef kind="function" id="mean__element__conversions_8hpp_1ad8fbf9efba4b2d49d7881e1f53fb5ceb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type>AngularVelocity</type>
+        <definition>AngularVelocity astrea::astro::detail::mean_motion_from_semimajor</definition>
+        <argsstring>(const Distance &amp;a, const Unitless &amp;ecc, const Angle &amp;inc, const GravParam &amp;mu)</argsstring>
+        <name>mean_motion_from_semimajor</name>
+        <qualifiedname>astrea::astro::detail::mean_motion_from_semimajor</qualifiedname>
+        <param>
+          <type>const Distance &amp;</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>ecc</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>inc</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para>Mean motion, i.e. the secular rate of the mean anomaly, for a given mean semimajor axis. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>First order in J2: n = sqrt(mu / a^3) * (1 + 3/4 J2 (Re / a)^2 (3 cos^2(i) - 1) / (1 - e^2)^(3/2)). This is the relation shared by the Brouwer and Kozai theories, and used by SGP4 for its &quot;Kozai&quot; mean motion. J2 and the equatorial radius are taken from the origin of the frame.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame of the elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>a</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean semimajor axis. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ecc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean eccentricity. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>inc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean inclination. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The mean motion. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" line="232" column="17" bodyfile="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" bodystart="232" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="mean__element__conversions_8hpp_1aabccd1cceecf217d37a2a457cec6f2ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type>Distance</type>
+        <definition>Distance astrea::astro::detail::semimajor_from_mean_motion</definition>
+        <argsstring>(const AngularVelocity &amp;n, const Unitless &amp;ecc, const Angle &amp;inc, const GravParam &amp;mu)</argsstring>
+        <name>semimajor_from_mean_motion</name>
+        <qualifiedname>astrea::astro::detail::semimajor_from_mean_motion</qualifiedname>
+        <param>
+          <type>const AngularVelocity &amp;</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>ecc</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>inc</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para>Mean semimajor axis for a given mean motion. Inverts mean_motion_from_semimajor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame of the elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean motion. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ecc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean eccentricity. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>inc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean inclination. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The mean semimajor axis. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the mean motion is not positive or the eccentricity is not elliptic. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>std::domain_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the inversion does not converge. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" line="261" column="10" bodyfile="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" bodystart="261" bodyend="285"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/frames/definitions/frame_registry.hpp" line="39" column="1"/>
+    <location file="astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp" line="379" column="1"/>
   </compounddef>
 </doxygen>

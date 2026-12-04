@@ -20,6 +20,7 @@
 #include <astro/frames/framework/frame_concepts.hpp>
 #include <astro/platforms/InertiaTensor.hpp>
 #include <astro/state/attitude/EulerAngles.hpp>
+#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/enums.hpp>
 #include <astro/utilities/conversions.hpp>
 
@@ -165,6 +166,11 @@ class AngularVelocities {
         return _angularVelocities.cross(other._angularVelocities);
     }
 
+    UniformElementArray<3, AngularVelocity> force_to_element_array() const
+    {
+        return { _angularVelocities[0], _angularVelocities[1], _angularVelocities[2] };
+    }
+
     std::vector<double> force_to_double_vector() const
     {
         return { _angularVelocities[0].numerical_value_in(_angularVelocities[0].unit),
@@ -188,17 +194,6 @@ class AngularVelocities {
 
   private:
     CartesianVector<AngularVelocity, in_frame> _angularVelocities;
-
-    static AngularVelocities from_double_vector(const std::vector<double>& vec)
-    {
-        using mp_units::si::unit_symbols::rad;
-        using mp_units::si::unit_symbols::s;
-
-        if (vec.size() != 3) {
-            throw std::invalid_argument("Input vector must have exactly 3 components to convert to an AngularVelocities.");
-        }
-        return { vec[0] * rad / s, vec[1] * rad / s, vec[2] * rad / s };
-    }
 };
 
 template <IsFrame auto in_frame, IsFrame auto ref_frame>
@@ -297,6 +292,13 @@ class AngularAccelerations {
         cross(const AngularAccelerations<in_frame, ref_frame>& other) const
     {
         return _angularAccels.cross(other._angularAccels);
+    }
+
+    UniformElementArray<3, AngularAcceleration> force_to_element_array() const
+    {
+        return { _angularAccels[0].numerical_value_in(_angularAccels[0].unit),
+                 _angularAccels[1].numerical_value_in(_angularAccels[1].unit),
+                 _angularAccels[2].numerical_value_in(_angularAccels[2].unit) };
     }
 
     std::vector<double> force_to_double_vector() const

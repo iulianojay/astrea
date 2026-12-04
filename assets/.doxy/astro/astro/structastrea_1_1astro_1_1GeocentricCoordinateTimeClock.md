@@ -46,9 +46,8 @@ _A clock implementation for_ [_**Geocentric**_](classastrea_1_1astro_1_1Geocentr
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr [**rep**](structastrea_1_1astro_1_1GeocentricCoordinateTimeClock.md#typedef-rep) | [**Lg**](#variable-lg)   = `{ 6.969290134e-10 }`<br>_The dimensionless constant Lg, representing the rate difference between TCG and TT._  |
-|  constexpr bool | [**is\_steady**](#variable-is_steady)   = `false`<br>_TCG is not a steady clock; it is anchored to TAI._  |
-|  constexpr [**JulianDateClock::duration**](structastrea_1_1astro_1_1JulianDateClock.md#typedef-duration) | [**jdRef**](#variable-jdref)   = `{ 2443144.5 }`<br> |
+|  [**rep**](structastrea_1_1astro_1_1GeocentricCoordinateTimeClock.md#typedef-rep) | [**Lg**](#variable-lg)   = `{ 6.969290134e-10 }`<br>_The defining rate difference between TCG and TT (IAU 2000 Resolution B1.9)._  |
+|  bool | [**is\_steady**](#variable-is_steady)   = `false`<br>_TCG is not a steady clock; it is anchored to TAI._  |
 
 
 
@@ -170,9 +169,9 @@ using astrea::astro::GeocentricCoordinateTimeClock::time_point =  std::chrono::t
 
 ### variable Lg 
 
-_The dimensionless constant Lg, representing the rate difference between TCG and TT._ 
+_The defining rate difference between TCG and TT (IAU 2000 Resolution B1.9)._ 
 ```C++
-constexpr rep astrea::astro::GeocentricCoordinateTimeClock::Lg;
+rep astrea::astro::GeocentricCoordinateTimeClock::Lg;
 ```
 
 
@@ -186,20 +185,7 @@ constexpr rep astrea::astro::GeocentricCoordinateTimeClock::Lg;
 
 _TCG is not a steady clock; it is anchored to TAI._ 
 ```C++
-constexpr bool astrea::astro::GeocentricCoordinateTimeClock::is_steady;
-```
-
-
-
-
-<hr>
-
-
-
-### variable jdRef 
-
-```C++
-constexpr JulianDateClock::duration astrea::astro::GeocentricCoordinateTimeClock::jdRef;
+bool astrea::astro::GeocentricCoordinateTimeClock::is_steady;
 ```
 
 
@@ -223,7 +209,7 @@ static inline auto astrea::astro::GeocentricCoordinateTimeClock::from_sys (
 
 
 
-The conversion route is: UTC → TT → TCG
+The conversion route is: UTC → TT → TCG, with TCG - TT = Lg / (1 - Lg) \* (TT - T0).
 
 
 
@@ -244,7 +230,7 @@ The conversion route is: UTC → TT → TCG
 
 **Returns:**
 
-GeocentricCoordinateDateTime The converted TCG time point.
+[**GeocentricCoordinateDateTime**](namespaceastrea_1_1astro.md#typedef-geocentriccoordinatedatetime) The converted TCG time point.
 
 
 [https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA](https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA)%20TP%2020220014814%20final.pdf 
@@ -293,7 +279,7 @@ static inline auto astrea::astro::GeocentricCoordinateTimeClock::to_sys (
 
 
 
-The conversion route is: TCG → TAI (- 32.184 s) → UTC (via clock\_cast, handling leap seconds).
+The conversion route is: TCG → TT → UTC, with TT = TCG - Lg \* (TCG - T0).
 
 
 

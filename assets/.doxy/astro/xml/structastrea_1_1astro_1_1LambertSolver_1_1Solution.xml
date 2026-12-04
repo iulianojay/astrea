@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1LambertSolver_1_1Solution" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::LambertSolver::Solution</compoundname>
     <includes refid="LambertSolver_8hpp" local="no">LambertSolver.hpp</includes>
@@ -27,7 +27,7 @@
         <location file="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" line="87" column="14" bodyfile="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1LambertSolver_1_1Solution_1af2ce8ade01d9217936534a49ae07c501" prot="public" static="no" mutable="no">
-        <type><ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;</type>
+        <type><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;</type>
         <definition>VelocityVector&lt;_frame_&gt; astrea::astro::LambertSolver::Solution&lt; _frame_ &gt;::v0</definition>
         <argsstring></argsstring>
         <name>v0</name>
@@ -42,7 +42,7 @@
         <location file="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" line="88" column="24" bodyfile="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" bodystart="88" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1LambertSolver_1_1Solution_1a49dd93828fc3419e916b2071119014b7" prot="public" static="no" mutable="no">
-        <type><ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;</type>
+        <type><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;</type>
         <definition>VelocityVector&lt;_frame_&gt; astrea::astro::LambertSolver::Solution&lt; _frame_ &gt;::vf</definition>
         <argsstring></argsstring>
         <name>vf</name>
@@ -64,15 +64,8 @@
     </detaileddescription>
     <collaborationgraph>
       <node id="2">
-        <label>astrea::astro::CartesianVector&lt; _frame_ &gt;</label>
+        <label>astrea::astro::CartesianVector&lt; Velocity, frame &gt;&lt; _frame_ &gt;</label>
         <link refid="structastrea_1_1astro_1_1CartesianVector"/>
-        <childnode refid="3" relation="usage">
-          <edgelabel>dot</edgelabel>
-        </childnode>
-      </node>
-      <node id="3">
-        <label>_frame_</label>
-        <link refid="class__frame__"/>
       </node>
       <node id="1">
         <label>astrea::astro::LambertSolver::Solution&lt; _frame_ &gt;</label>

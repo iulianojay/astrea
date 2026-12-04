@@ -6254,11 +6254,11 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-in_frame"><strong>in_frame</strong></a>   = <code>\_in\_frame\_</code><br><em>The input frame of the matrix.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-out_frame"><strong>out_frame</strong></a>   = <code>\_out\_frame\_</code><br><em>The output frame of the matrix.</em></td>
 </tr>
 </tbody>
@@ -6282,70 +6282,70 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">constexpr</td>
-<td style="text-align: left;"><a href="#function-dcminterface-45"><strong>DcmInterface</strong></a> (const <a href="./"><strong>DcmInterface</strong></a>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; matrix) <br></td>
+<td style="text-align: left;"><a href="#function-dcminterface-45"><strong>DcmInterface</strong></a> (const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; matrix) <br></td>
 </tr>
 <tr>
 <td style="text-align: right;">constexpr</td>
-<td style="text-align: left;"><a href="#function-dcminterface-55"><strong>DcmInterface</strong></a> (<a href="./"><strong>DcmInterface</strong></a>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;&amp; matrix) <br></td>
+<td style="text-align: left;"><a href="#function-dcminterface-55"><strong>DcmInterface</strong></a> (DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;&amp; matrix) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr std::array&lt; Value_T, 9 &gt;</td>
+<td style="text-align: right;">std::array&lt; Value_T, 9 &gt;</td>
 <td style="text-align: left;"><a href="#function-data"><strong>data</strong></a> () const<br><em>Get the underlying data of the matrix as an array.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr Value_T</td>
+<td style="text-align: right;">Value_T</td>
 <td style="text-align: left;"><a href="#function-determinant"><strong>determinant</strong></a> () const<br><em>Get the determinant of the matrix.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr void</td>
+<td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-normalize"><strong>normalize</strong></a> () <br><em>Normalizes the matrix to ensure it represents a valid rotation.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="./"><strong>DcmInterface</strong></a>&lt; decltype(Value_T{} *Value_U{}), <a href="./#variable-in_frame"><strong>in_frame</strong></a>, <a href="./#variable-out_frame"><strong>out_frame</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-operator"><strong>operator*</strong></a> (const <a href="./"><strong>DcmInterface</strong></a>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; other) const<br><em>Compose two direction matrices (matrix multiplication).</em></td>
+<td style="text-align: right;">DcmInterface&lt; decltype(Value_T{} *Value_U{}), <a href="./#variable-in_frame"><strong>in_frame</strong></a>, <a href="./#variable-out_frame"><strong>out_frame</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-operator"><strong>operator*</strong></a> (const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; other) const<br><em>Compose two direction matrices (matrix multiplication).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="./"><strong>DcmInterface</strong></a>&lt; decltype(Value_T{} *Value_U{}), <a href="./#variable-in_frame"><strong>in_frame</strong></a>, out_frame_u &gt;</td>
-<td style="text-align: left;"><a href="#function-operator_1"><strong>operator*</strong></a> (const <a href="./"><strong>DcmInterface</strong></a>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; other) const<br><em>Compose two direction matrices (matrix multiplication).</em></td>
+<td style="text-align: right;">DcmInterface&lt; decltype(Value_T{} *Value_U{}), in_frame_u, <a href="./#variable-out_frame"><strong>out_frame</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator*</strong></a> (const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; other) const<br><em>Compose two direction matrices (matrix multiplication).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector</strong></a>&lt; decltype(Value_T{} *Value_U{}), <a href="./#variable-out_frame"><strong>out_frame</strong></a> &gt;</td>
+<td style="text-align: right;"><a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector</strong></a>&lt; decltype(Value_T{} *Value_U{}), <a href="./#variable-out_frame"><strong>out_frame</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-operator_2"><strong>operator*</strong></a> (const <a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector</strong></a>&lt; Value_U, in_frame_u &gt; &amp; vec) const<br><em>Multiply this matrix by a</em> <a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>vector.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="./"><strong>DcmInterface</strong></a>&lt; decltype(Value_T{} *Value_U{}), <a href="./#variable-in_frame"><strong>in_frame</strong></a>, <a href="./#variable-out_frame"><strong>out_frame</strong></a> &gt;</td>
+<td style="text-align: right;">DcmInterface&lt; decltype(Value_T{} *Value_U{}), <a href="./#variable-in_frame"><strong>in_frame</strong></a>, <a href="./#variable-out_frame"><strong>out_frame</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-operator_3"><strong>operator*</strong></a> (const Value_U &amp; scalar) const<br><em>Multiply the matrix by a scalar value (element-wise multiplication).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="./"><strong>DcmInterface</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator_4"><strong>operator+</strong></a> (const <a href="./"><strong>DcmInterface</strong></a>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; other) const<br><em>Add two matrices together (element-wise addition).</em></td>
+<td style="text-align: right;">DcmInterface</td>
+<td style="text-align: left;"><a href="#function-operator_4"><strong>operator+</strong></a> (const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; other) const<br><em>Add two matrices together (element-wise addition).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="./"><strong>DcmInterface</strong></a></td>
+<td style="text-align: right;">DcmInterface</td>
 <td style="text-align: left;"><a href="#function-operator-"><strong>operator-</strong></a> () const<br><em>Negate the matrix (element-wise negation).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="./"><strong>DcmInterface</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator-_1"><strong>operator-</strong></a> (const <a href="./"><strong>DcmInterface</strong></a>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; other) const<br><em>Subtract another matrix from this one (element-wise subtraction).</em></td>
+<td style="text-align: right;">DcmInterface</td>
+<td style="text-align: left;"><a href="#function-operator-_1"><strong>operator-</strong></a> (const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp; other) const<br><em>Subtract another matrix from this one (element-wise subtraction).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr Value_T &amp;</td>
+<td style="text-align: right;">Value_T &amp;</td>
 <td style="text-align: left;"><a href="#function-operator_5"><strong>operator[]</strong></a> (std::size_t row, std::size_t col) <br><em>Access operator for the elements of the matrix.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr const Value_T &amp;</td>
+<td style="text-align: right;">const Value_T &amp;</td>
 <td style="text-align: left;"><a href="#function-operator_6"><strong>operator[]</strong></a> (std::size_t row, std::size_t col) const<br><em>Const access operator for the elements of the matrix.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector</strong></a>&lt; Value_T, _in_frame_ &gt;</td>
+<td style="text-align: right;"><a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector</strong></a>&lt; Value_T, _in_frame_ &gt;</td>
 <td style="text-align: left;"><a href="#function-row"><strong>row</strong></a> (const std::size_t &amp; idx) const<br><em>Get a specific row of the matrix as a</em> <a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>vector.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr Value_T</td>
+<td style="text-align: right;">Value_T</td>
 <td style="text-align: left;"><a href="#function-trace"><strong>trace</strong></a> () const<br><em>Get the trace of the matrix (the sum of the diagonal elements).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="./"><strong>DcmInterface</strong></a>&lt; Value_T, _out_frame_, _in_frame_ &gt;</td>
+<td style="text-align: right;">DcmInterface&lt; Value_T, _out_frame_, _in_frame_ &gt;</td>
 <td style="text-align: left;"><a href="#function-transpose"><strong>transpose</strong></a> () const<br><em>Transposes the matrix, effectively inverting the transformation.</em></td>
 </tr>
 </tbody>
@@ -6379,7 +6379,7 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-_multiply"><strong>_multiply</strong></a> (const std::array&lt; Value_U, 9 &gt; &amp; other) const<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr void</td>
+<td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-_normalize"><strong>_normalize</strong></a> (const Unitless &amp; scale) <br><em>Normalizes the matrix by scaling all elements by the given factor.</em></td>
 </tr>
 </tbody>
@@ -6394,11 +6394,11 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr <a href="./"><strong>DcmInterface</strong></a></td>
+<td style="text-align: right;">DcmInterface</td>
 <td style="text-align: left;"><a href="#function-identity"><strong>identity</strong></a> () <br><em>Creates an identity matrix (no rotation).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="./"><strong>DcmInterface</strong></a></td>
+<td style="text-align: right;">DcmInterface</td>
 <td style="text-align: left;"><a href="#function-zero"><strong>zero</strong></a> () <br><em>Creates a zero matrix (invalid rotation).</em></td>
 </tr>
 </tbody>
@@ -6409,13 +6409,13 @@ You're not viewing the latest version.
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-in_frame">variable in_frame<a class="headerlink" href="#variable-in_frame" title="Permanent link">&para;</a></h3>
 <p><em>The input frame of the matrix.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">in_frame</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">in_frame</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-out_frame">variable out_frame<a class="headerlink" href="#variable-out_frame" title="Permanent link">&para;</a></h3>
 <p><em>The output frame of the matrix.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">out_frame</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">out_frame</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
@@ -6450,7 +6450,7 @@ You're not viewing the latest version.
 <h3 id="function-dcminterface-45">function DcmInterface [4/5]<a class="headerlink" href="#function-dcminterface-45" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_U</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">out_frame_u</span><span class="o">&gt;</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">DcmInterface</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">matrix</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">matrix</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
@@ -6458,14 +6458,14 @@ You're not viewing the latest version.
 <h3 id="function-dcminterface-55">function DcmInterface [5/5]<a class="headerlink" href="#function-dcminterface-55" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_U</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">out_frame_u</span><span class="o">&gt;</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">DcmInterface</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">matrix</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">matrix</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="function-data">function data<a class="headerlink" href="#function-data" title="Permanent link">&para;</a></h3>
 <p><em>Get the underlying data of the matrix as an array.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">data</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">data</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>std::array&lt;Value_T, 9&gt; The elements of the matrix in row-major order. </p>
@@ -6473,7 +6473,7 @@ You're not viewing the latest version.
 
 <h3 id="function-determinant">function determinant<a class="headerlink" href="#function-determinant" title="Permanent link">&para;</a></h3>
 <p><em>Get the determinant of the matrix.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Value_T</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">determinant</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Value_T</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">determinant</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>Value_T The determinant of the matrix. </p>
@@ -6481,7 +6481,7 @@ You're not viewing the latest version.
 
 <h3 id="function-normalize">function normalize<a class="headerlink" href="#function-normalize" title="Permanent link">&para;</a></h3>
 <p><em>Normalizes the matrix to ensure it represents a valid rotation.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">normalize</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">normalize</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p>This method scales the elements of the matrix so that the determinant is 1, which is a requirement for a valid rotation matrix. If the determinant is zero, an exception is thrown since the matrix cannot be normalized. Uses a linear approximation when the determinant is close to 1 for numerical efficiency. </p>
 <hr>
@@ -6489,8 +6489,8 @@ You're not viewing the latest version.
 <h3 id="function-operator">function operator*<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
 <p><em>Compose two direction matrices (matrix multiplication).</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_U</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">out_frame_u</span><span class="o">&gt;</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Value_T</span><span class="p">{}</span><span class="w"> </span><span class="o">*</span><span class="n">Value_U</span><span class="p">{}),</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Value_T</span><span class="p">{}</span><span class="w"> </span><span class="o">*</span><span class="n">Value_U</span><span class="p">{}),</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p>Note: This overload is identically-framed matrices so the output frame is the same as the input frame.</p>
@@ -6509,18 +6509,14 @@ You're not viewing the latest version.
 <h3 id="function-operator_1">function operator*<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
 <p><em>Compose two direction matrices (matrix multiplication).</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_U</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">out_frame_u</span><span class="o">&gt;</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Value_T</span><span class="p">{}</span><span class="w"> </span><span class="o">*</span><span class="n">Value_U</span><span class="p">{}),</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Value_T</span><span class="p">{}</span><span class="w"> </span><span class="o">*</span><span class="n">Value_U</span><span class="p">{}),</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
-<p>Note: This overload is for stacked rotations where mat_1^2 * mat_2^3 -&gt; mat_1^3</p>
-<p><strong>Template parameters:</strong></p>
-<ul>
-<li><code>_newout_frame</code> The output frame of the right-hand-side matrix. </li>
-</ul>
+<p>Note: This overload is for stacked rotations. Vectors transform as v_out = M * v_in, so the right-hand matrix is applied first and composition follows mathematical order: mat_2^3 * mat_1^2 -&gt; mat_1^3</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>other</code> The right-hand-side matrix to compose with. </li>
+<li><code>other</code> The right-hand-side matrix to compose with (applied first). </li>
 </ul>
 <p><strong>Returns:</strong></p>
 <p><a href="./"><strong>DcmInterface</strong></a> The composed matrix. </p>
@@ -6529,7 +6525,7 @@ You're not viewing the latest version.
 <h3 id="function-operator_2">function operator*<a class="headerlink" href="#function-operator_2" title="Permanent link">&para;</a></h3>
 <p><em>Multiply this matrix by a</em> <a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>vector.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_U</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">in_frame_u</span><span class="o">&gt;</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Value_T</span><span class="p">{}</span><span class="w"> </span><span class="o">*</span><span class="n">Value_U</span><span class="p">{}),</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Value_T</span><span class="p">{}</span><span class="w"> </span><span class="o">*</span><span class="n">Value_U</span><span class="p">{}),</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vec</span>
 </span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
@@ -6549,7 +6545,7 @@ You're not viewing the latest version.
 <h3 id="function-operator_3">function operator*<a class="headerlink" href="#function-operator_3" title="Permanent link">&para;</a></h3>
 <p><em>Multiply the matrix by a scalar value (element-wise multiplication).</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_U</span><span class="o">&gt;</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Value_T</span><span class="p">{}</span><span class="w"> </span><span class="o">*</span><span class="n">Value_U</span><span class="p">{}),</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Value_T</span><span class="p">{}</span><span class="w"> </span><span class="o">*</span><span class="n">Value_U</span><span class="p">{}),</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Value_U</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
@@ -6564,8 +6560,8 @@ You're not viewing the latest version.
 <h3 id="function-operator_4">function operator+<a class="headerlink" href="#function-operator_4" title="Permanent link">&para;</a></h3>
 <p><em>Add two matrices together (element-wise addition).</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_U</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">out_frame_u</span><span class="o">&gt;</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">+</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">+</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
 </span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
@@ -6578,7 +6574,7 @@ You're not viewing the latest version.
 
 <h3 id="function-operator-">function operator-<a class="headerlink" href="#function-operator-" title="Permanent link">&para;</a></h3>
 <p><em>Negate the matrix (element-wise negation).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p><a href="./"><strong>DcmInterface</strong></a> The resulting negated matrix. </p>
@@ -6587,8 +6583,8 @@ You're not viewing the latest version.
 <h3 id="function-operator-_1">function operator-<a class="headerlink" href="#function-operator-_1" title="Permanent link">&para;</a></h3>
 <p><em>Subtract another matrix from this one (element-wise subtraction).</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Value_U</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">out_frame_u</span><span class="o">&gt;</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_U</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame_u</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame_u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
 </span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
@@ -6601,7 +6597,7 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_5">function operator[]<a class="headerlink" href="#function-operator_5" title="Permanent link">&para;</a></h3>
 <p><em>Access operator for the elements of the matrix.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Value_T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="p">[]</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Value_T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="p">[]</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row</span><span class="p">,</span>
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col</span>
 </span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span><span class="w"> </span>
@@ -6617,7 +6613,7 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_6">function operator[]<a class="headerlink" href="#function-operator_6" title="Permanent link">&para;</a></h3>
 <p><em>Const access operator for the elements of the matrix.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Value_T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="p">[]</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Value_T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="k">operator</span><span class="p">[]</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row</span><span class="p">,</span>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col</span>
 </span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
@@ -6633,7 +6629,7 @@ You're not viewing the latest version.
 
 <h3 id="function-row">function row<a class="headerlink" href="#function-row" title="Permanent link">&para;</a></h3>
 <p><em>Get a specific row of the matrix as a</em> <a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>vector.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">_in_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">row</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">_in_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">row</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">idx</span>
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
@@ -6647,7 +6643,7 @@ You're not viewing the latest version.
 
 <h3 id="function-trace">function trace<a class="headerlink" href="#function-trace" title="Permanent link">&para;</a></h3>
 <p><em>Get the trace of the matrix (the sum of the diagonal elements).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Value_T</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">trace</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Value_T</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">trace</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>Value_T The trace of the matrix. </p>
@@ -6655,7 +6651,7 @@ You're not viewing the latest version.
 
 <h3 id="function-transpose">function transpose<a class="headerlink" href="#function-transpose" title="Permanent link">&para;</a></h3>
 <p><em>Transposes the matrix, effectively inverting the transformation.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_in_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">transpose</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DcmInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Value_T</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_in_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">transpose</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p><a href="./"><strong>DcmInterface</strong></a> The transposed matrix. </p>
@@ -6677,7 +6673,7 @@ You're not viewing the latest version.
 
 <h3 id="function-_normalize">function _normalize<a class="headerlink" href="#function-_normalize" title="Permanent link">&para;</a></h3>
 <p><em>Normalizes the matrix by scaling all elements by the given factor.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">_normalize</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">_normalize</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scale</span>
 </span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
@@ -6689,7 +6685,7 @@ You're not viewing the latest version.
 <h2 id="protected-static-functions-documentation">Protected Static Functions Documentation<a class="headerlink" href="#protected-static-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-identity">function identity<a class="headerlink" href="#function-identity" title="Permanent link">&para;</a></h3>
 <p><em>Creates an identity matrix (no rotation).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">identity</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">identity</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p><a href="./"><strong>DcmInterface</strong></a> The identity matrix. </p>
@@ -6697,7 +6693,7 @@ You're not viewing the latest version.
 
 <h3 id="function-zero">function zero<a class="headerlink" href="#function-zero" title="Permanent link">&para;</a></h3>
 <p><em>Creates a zero matrix (invalid rotation).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">zero</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">DcmInterface</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">DcmInterface</span><span class="o">::</span><span class="n">zero</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p><a href="./"><strong>DcmInterface</strong></a> The zero matrix. </p>

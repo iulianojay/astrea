@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1ForceModel" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::ForceModel</compoundname>
     <includes refid="ForceModel_8hpp" local="no">ForceModel.hpp</includes>
@@ -189,7 +189,7 @@
         <name>ForceModel</name>
         <qualifiedname>astrea::astro::ForceModel::ForceModel</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1ForceModel" kindref="compound">ForceModel</ref> &amp;</type>
+          <type>const ForceModel &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -218,7 +218,7 @@
         <name>ForceModel</name>
         <qualifiedname>astrea::astro::ForceModel::ForceModel</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1ForceModel" kindref="compound">ForceModel</ref> &amp;&amp;</type>
+          <type>ForceModel &amp;&amp;</type>
         </param>
         <briefdescription>
 <para>Move constructor for <ref refid="classastrea_1_1astro_1_1ForceModel" kindref="compound">ForceModel</ref>. </para>
@@ -240,13 +240,13 @@
         <location file="astrea/astro/astro/propagation/force_models/ForceModel.hpp" line="98" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ForceModel_1adb6c790fd51860b6eec12b5661d80afb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1ForceModel" kindref="compound">ForceModel</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1ForceModel_1ad2e908a5f697554669a771055a139015" kindref="member">ForceModel</ref> &amp;</type>
         <definition>ForceModel &amp; astrea::astro::ForceModel::operator=</definition>
         <argsstring>(const ForceModel &amp;other)</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::ForceModel::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1ForceModel" kindref="compound">ForceModel</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1ForceModel_1ad2e908a5f697554669a771055a139015" kindref="member">ForceModel</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -271,13 +271,13 @@
         <location file="astrea/astro/astro/propagation/force_models/ForceModel.hpp" line="106" column="16" bodyfile="astrea/astro/astro/propagation/force_models/ForceModel.cpp" bodystart="52" bodyend="64"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ForceModel_1aadcd47cbeb1901384848c6b4ef684b30" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1ForceModel" kindref="compound">ForceModel</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1ForceModel_1ad2e908a5f697554669a771055a139015" kindref="member">ForceModel</ref> &amp;</type>
         <definition>ForceModel &amp; astrea::astro::ForceModel::operator=</definition>
         <argsstring>(ForceModel &amp;&amp;) noexcept=default</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::ForceModel::operator=</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1ForceModel" kindref="compound">ForceModel</ref> &amp;&amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1ForceModel_1ad2e908a5f697554669a771055a139015" kindref="member">ForceModel</ref> &amp;&amp;</type>
         </param>
         <briefdescription>
 <para>Move assignment operator for <ref refid="classastrea_1_1astro_1_1ForceModel" kindref="compound">ForceModel</ref>. </para>
@@ -450,7 +450,7 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/force_models/ForceModel.hpp" line="156" column="27" bodyfile="astrea/astro/astro/propagation/force_models/ForceModel.hpp" bodystart="156" bodyend="166"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1ForceModel_1abda6a06c94b289ae58305b3f443ea8aa" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ForceModel_1abda6a06c94b289ae58305b3f443ea8aa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const std::shared_ptr&lt; const <ref refid="classastrea_1_1astro_1_1SpaceWeatherProvider" kindref="compound">SpaceWeatherProvider</ref> &gt; &amp;</type>
         <definition>const std::shared_ptr&lt; const SpaceWeatherProvider &gt; &amp; astrea::astro::ForceModel::space_weather_provider</definition>
         <argsstring>() const noexcept</argsstring>
@@ -488,7 +488,7 @@
 <parametername>state</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Cartesian&lt;frames::primary&gt; state vector of the vehicle </para>
+<para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;frames::primary&gt;</ref> state vector of the vehicle </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>

@@ -6278,11 +6278,35 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="../structastrea_1_1astro_1_1detail_1_1NullUserDefinedState/"><strong>NullUserDefinedState</strong></a> <br><em>A null implementation of a user-defined state, used as a default.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="../structastrea_1_1astro_1_1detail_1_1NullUserDefinedStatePartial/"><strong>NullUserDefinedStatePartial</strong></a> <br><em>A null implementation of a user-defined state partial, used as a default.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
 <td style="text-align: left;"><a href="../structastrea_1_1astro_1_1detail_1_1OriginBase/"><strong>OriginBase</strong></a> <br></td>
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
 <td style="text-align: left;"><a href="../structastrea_1_1astro_1_1detail_1_1SynodicFrameBase/"><strong>SynodicFrameBase</strong></a> <br></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner/"><strong>UserDefinedStateInner</strong></a> &lt;typename T&gt;<br><em>Template class for type-erased user-defined state implementations.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase/"><strong>UserDefinedStateInnerBase</strong></a> <br><em>Base class for type-erased user-defined state implementations.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInner/"><strong>UserDefinedStatePartialInner</strong></a> &lt;typename T&gt;<br><em>Template class for type-erased user-defined state partial implementations.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase/"><strong>UserDefinedStatePartialInnerBase</strong></a> <br><em>Base class for type-erased user-defined state partial implementations.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
@@ -6355,17 +6379,237 @@ You're not viewing the latest version.
 <td style="text-align: right;">typedef typename <a href="../structastrea_1_1astro_1_1detail_1_1tuple__cat__types/"><strong>tuple_cat_types</strong></a>&lt; <a href="../namespaceastrea_1_1astro/#typedef-automaticallyregisteredframes"><strong>AutomaticallyRegisteredFrames</strong></a>, typename <a href="../structastrea_1_1astro_1_1ExtraRegisteredFrames/"><strong>ExtraRegisteredFrames</strong></a>&lt;&gt;::type &gt;::type</td>
 <td style="text-align: left;"><a href="#typedef-allregisteredframes"><strong>AllRegisteredFrames</strong></a>  <br><em>Alias for the full tuple of registered frames (built-in + user-registered).</em></td>
 </tr>
+<tr>
+<td style="text-align: right;">enum</td>
+<td style="text-align: left;"><a href="#enum-meanosculatingdirection"><strong>MeanOsculatingDirection</strong></a>  <br><em>The direction of a mean &lt;-&gt; osculating element map.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-attributes">Public Attributes<a class="headerlink" href="#public-attributes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#variable-always_false_type_v"><strong>always_false_type_v</strong></a>   = <code>false</code><br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1Keplerian/"><strong>Keplerian</strong></a>&lt; frame &gt;</td>
+<td style="text-align: left;"><a href="#function-brouwer_map"><strong>brouwer_map</strong></a> (const <a href="../classastrea_1_1astro_1_1Keplerian/"><strong>Keplerian</strong></a>&lt; frame &gt; &amp; in, const <a href="./#enum-meanosculatingdirection"><strong>MeanOsculatingDirection</strong></a> direction, const Unitless &amp; j2, const Distance &amp; radius) <br><em>First-order J2 short-period map of Brouwer's theory between mean and osculating</em> <a href="../classastrea_1_1astro_1_1Keplerian/"><em><strong>Keplerian</strong></em></a> <em>elements.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1Keplerian/"><strong>Keplerian</strong></a>&lt; frame &gt;</td>
+<td style="text-align: left;"><a href="#function-brouwer_map"><strong>brouwer_map</strong></a> (const <a href="../classastrea_1_1astro_1_1Keplerian/"><strong>Keplerian</strong></a>&lt; frame &gt; &amp; in, const <a href="./#enum-meanosculatingdirection"><strong>MeanOsculatingDirection</strong></a> direction) <br><em>Brouwer's first-order J2 map, taking J2 and the equatorial radius from the origin of the frame.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../structastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a>&lt; <a href="../structastrea_1_1astro_1_1frames_1_1earth_1_1cep/"><strong>frames::earth::cep</strong></a>, frames::earth::itrf &gt;</td>
+<td style="text-align: left;"><a href="#function-cep_to_itrf"><strong>cep_to_itrf</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; date, const auto &amp; nutation) <br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../structastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a>&lt; in_frame, out_frame &gt;</td>
+<td style="text-align: left;"><a href="#function-icrf_to_cep"><strong>icrf_to_cep</strong></a> (const Unitless &amp; T, const auto &amp; nutation) <br></td>
+</tr>
+<tr>
+<td style="text-align: right;">AngularVelocity</td>
+<td style="text-align: left;"><a href="#function-mean_motion_from_semimajor"><strong>mean_motion_from_semimajor</strong></a> (const Distance &amp; a, const Unitless &amp; ecc, const Angle &amp; inc, const GravParam &amp; mu) <br><em>Mean motion, i.e. the secular rate of the mean anomaly, for a given mean semimajor axis.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="#function-select_primary_fixed_frame"><strong>select_primary_fixed_frame</strong></a> (Body_T body) <br><em>Compile-time selection of astrea's primary fixed frame.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="#function-select_primary_inertial_frame"><strong>select_primary_inertial_frame</strong></a> (Body_T body, Axis_T axis) <br><em>Compile-time selection of astrea's primary inertial frame.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Distance</td>
+<td style="text-align: left;"><a href="#function-semimajor_from_mean_motion"><strong>semimajor_from_mean_motion</strong></a> (const AngularVelocity &amp; n, const Unitless &amp; ecc, const Angle &amp; inc, const GravParam &amp; mu) <br><em>Mean semimajor axis for a given mean motion. Inverts mean_motion_from_semimajor.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="typedef-allregisteredframes">typedef AllRegisteredFrames<a class="headerlink" href="#typedef-allregisteredframes" title="Permanent link">&para;</a></h3>
 <p><em>Alias for the full tuple of registered frames (built-in + user-registered).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">AllRegisteredFrames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">tuple_cat_types</span><span class="o">&lt;</span><span class="n">AutomaticallyRegisteredFrames</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">ExtraRegisteredFrames</span><span class="o">&lt;&gt;::</span><span class="n">type</span><span class="o">&gt;::</span><span class="n">type</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">AllRegisteredFrames</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="k">typename</span><span class="w"> </span><span class="nc">tuple_cat_types</span><span class="o">&lt;</span><span class="n">AutomaticallyRegisteredFrames</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">ExtraRegisteredFrames</span><span class="o">&lt;&gt;::</span><span class="n">type</span><span class="o">&gt;::</span><span class="n">type</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
+<h3 id="enum-meanosculatingdirection">enum MeanOsculatingDirection<a class="headerlink" href="#enum-meanosculatingdirection" title="Permanent link">&para;</a></h3>
+<p><em>The direction of a mean &lt;-&gt; osculating element map.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">enum</span><span class="w"> </span><span class="nc">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">MeanOsculatingDirection</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">MEAN_TO_OSCULATING</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">OSCULATING_TO_MEAN</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">};</span>
+</span></code></pre></div></p>
+<hr>
+<h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="variable-always_false_type_v">variable always_false_type_v<a class="headerlink" href="#variable-always_false_type_v" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">always_false_type_v</span><span class="p">;</span>
+</span></code></pre></div>
+<hr>
+<h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-brouwer_map">function brouwer_map<a class="headerlink" href="#function-brouwer_map" title="Permanent link">&para;</a></h3>
+<p><em>First-order J2 short-period map of Brouwer's theory between mean and osculating</em> <a href="../classastrea_1_1astro_1_1Keplerian/"><em><strong>Keplerian</strong></em></a> <em>elements.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">frame</span><span class="o">&gt;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">Keplerian</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">brouwer_map</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Keplerian</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">in</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">MeanOsculatingDirection</span><span class="w"> </span><span class="n">direction</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">j2</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">radius</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Formulated as in Schaub &amp; Junkins, "Analytical Mechanics of Space Systems", Appendix F. The same expressions map mean -&gt; osculating and, with J2 negated, give the first-order inverse osculating -&gt; mean, so the round trip closes to O(J2^2). Both sets are expressed with a true anomaly.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>frame</code> The frame of the elements. Must be centered on a body whose equator is the reference plane. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>in</code> The elements to map. </li>
+<li><code>direction</code> Whether to map mean -&gt; osculating or osculating -&gt; mean. </li>
+<li><code>j2</code> The J2 coefficient of the central body. </li>
+<li><code>radius</code> The equatorial radius of the central body. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The mapped elements. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::invalid_argument</code> If the elements are not elliptic. </li>
+<li><code>std::domain_error</code> If the inclination is critical (cos^2(i) = 1/5), or the result is not elliptic. </li>
+</ul>
+<hr>
+
+<h3 id="function-brouwer_map_1">function brouwer_map<a class="headerlink" href="#function-brouwer_map_1" title="Permanent link">&para;</a></h3>
+<p><em>Brouwer's first-order J2 map, taking J2 and the equatorial radius from the origin of the frame.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">frame</span><span class="o">&gt;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">Keplerian</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">brouwer_map</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Keplerian</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">in</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">MeanOsculatingDirection</span><span class="w"> </span><span class="n">direction</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>frame</code> The frame of the elements. Must be centered on a celestial body whose equator is the reference plane. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>in</code> The elements to map. </li>
+<li><code>direction</code> Whether to map mean -&gt; osculating or osculating -&gt; mean. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The mapped elements. </p>
+<hr>
+
+<h3 id="function-cep_to_itrf">function cep_to_itrf<a class="headerlink" href="#function-cep_to_itrf" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DirectionCosineMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">cep</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">itrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">cep_to_itrf</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">date</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">nutation</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-icrf_to_cep">function icrf_to_cep<a class="headerlink" href="#function-icrf_to_cep" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">out_frame</span><span class="o">&gt;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DirectionCosineMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">icrf_to_cep</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">T</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">nutation</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-mean_motion_from_semimajor">function mean_motion_from_semimajor<a class="headerlink" href="#function-mean_motion_from_semimajor" title="Permanent link">&para;</a></h3>
+<p><em>Mean motion, i.e. the secular rate of the mean anomaly, for a given mean semimajor axis.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">frame</span><span class="o">&gt;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">AngularVelocity</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">mean_motion_from_semimajor</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ecc</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">inc</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>First order in J2: n = sqrt(mu / a^3) * (1 + 3/4 J2 (Re / a)^2 (3 cos^2(i) - 1) / (1 - e^2)^(3/2)). This is the relation shared by the Brouwer and Kozai theories, and used by SGP4 for its "Kozai" mean motion. J2 and the equatorial radius are taken from the origin of the frame.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>frame</code> The frame of the elements. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>a</code> The mean semimajor axis. </li>
+<li><code>ecc</code> The mean eccentricity. </li>
+<li><code>inc</code> The mean inclination. </li>
+<li><code>mu</code> The gravitational parameter of the central body. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The mean motion. </p>
+<hr>
+
+<h3 id="function-select_primary_fixed_frame">function select_primary_fixed_frame<a class="headerlink" href="#function-select_primary_fixed_frame" title="Permanent link">&para;</a></h3>
+<p><em>Compile-time selection of astrea's primary fixed frame.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsCelestialBody</span><span class="w"> </span><span class="n">Body_T</span><span class="o">&gt;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">select_primary_fixed_frame</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">Body_T</span><span class="w"> </span><span class="n">body</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<hr>
+
+<h3 id="function-select_primary_inertial_frame">function select_primary_inertial_frame<a class="headerlink" href="#function-select_primary_inertial_frame" title="Permanent link">&para;</a></h3>
+<p><em>Compile-time selection of astrea's primary inertial frame.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsCelestialBody</span><span class="w"> </span><span class="n">Body_T</span><span class="p">,</span><span class="w"> </span><span class="n">IsAxis</span><span class="w"> </span><span class="n">Axis_T</span><span class="o">&gt;</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">select_primary_inertial_frame</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">Body_T</span><span class="w"> </span><span class="n">body</span><span class="p">,</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="n">Axis_T</span><span class="w"> </span><span class="n">axis</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<hr>
+
+<h3 id="function-semimajor_from_mean_motion">function semimajor_from_mean_motion<a class="headerlink" href="#function-semimajor_from_mean_motion" title="Permanent link">&para;</a></h3>
+<p><em>Mean semimajor axis for a given mean motion. Inverts mean_motion_from_semimajor.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">frame</span><span class="o">&gt;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">Distance</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">semimajor_from_mean_motion</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AngularVelocity</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">n</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ecc</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">inc</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>frame</code> The frame of the elements. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>n</code> The mean motion. </li>
+<li><code>ecc</code> The mean eccentricity. </li>
+<li><code>inc</code> The mean inclination. </li>
+<li><code>mu</code> The gravitational parameter of the central body. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The mean semimajor axis. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::invalid_argument</code> If the mean motion is not positive or the eccentricity is not elliptic. </li>
+<li><code>std::domain_error</code> If the inversion does not converge. </li>
+</ul>
+<hr>
+
 <hr />
-<p>The documentation for this class was generated from the following file <code>astrea/astro/astro/frames/definitions/frame_registry.hpp</code></p>
+<p>The documentation for this class was generated from the following file <code>astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp</code></p>
 
 
 

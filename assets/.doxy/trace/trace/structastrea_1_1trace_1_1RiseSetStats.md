@@ -8,7 +8,7 @@
 
 
 
-_The_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _struct represents statistics for rise and set times based on a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a RiseSetMetric._[More...](#detailed-description)
+_The_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _struct represents statistics for rise and set times based on a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a_[_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._[More...](#detailed-description)
 
 * `#include <RiseSetStats.hpp>`
 
@@ -53,9 +53,9 @@ _The_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _struct rep
 | Type | Name |
 | ---: | :--- |
 |   | [**RiseSetStats**](#function-risesetstats-12) () = default<br>_Default constructor for_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _._ |
-|   | [**RiseSetStats**](#function-risesetstats-22) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & risesets) <br>_Constructs a_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _object from a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a RiseSetMetric._ |
-|  const auto & | [**at**](#function-at) (const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) const<br>_Accesses the statistics for a given RiseSetMetric._  |
-|  auto & | [**operator[]**](#function-operator) (const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) <br>_Accesses the statistics for a given RiseSetMetric._  |
+|   | [**RiseSetStats**](#function-risesetstats-22) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & risesets) <br>_Constructs a_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _object from a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a_[_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._ |
+|  const auto & | [**at**](#function-at) (const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) const<br>_Accesses the statistics for a given_ [_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._ |
+|  auto & | [**operator[]**](#function-operator) (const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) <br>_Accesses the statistics for a given_ [_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._ |
 |  std::vector&lt; std::string &gt; | [**to\_string\_vector**](#function-to_string_vector) () const<br>_Converts the statistics to a vector of strings for output._  |
 
 
@@ -88,7 +88,7 @@ _The_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _struct rep
 ## Detailed Description
 
 
-It contains a map of RiseSetMetric to [**Stats&lt;Time&gt;**](structastrea_1_1trace_1_1Stats.md), which holds the calculated statistics for each metric (GAP and ACCESS\_TIME). 
+It contains a map of [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) to [**Stats&lt;Time&gt;**](structastrea_1_1trace_1_1Stats.md), which holds the calculated statistics for each metric (GAP and ACCESS\_TIME). 
 
 
     
@@ -113,7 +113,7 @@ astrea::trace::RiseSetStats::RiseSetStats () = default
 
 ### function RiseSetStats [2/2]
 
-_Constructs a_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _object from a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a RiseSetMetric._
+_Constructs a_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _object from a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a_[_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._
 ```C++
 astrea::trace::RiseSetStats::RiseSetStats (
     const RiseSetArray & risesets
@@ -134,7 +134,7 @@ astrea::trace::RiseSetStats::RiseSetStats (
 **Exception:**
 
 
-* `std::runtime_error` If the RiseSetMetric is unrecognized. 
+* `std::runtime_error` If the [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) is unrecognized. 
 
 
 
@@ -147,7 +147,7 @@ astrea::trace::RiseSetStats::RiseSetStats (
 
 ### function at 
 
-_Accesses the statistics for a given RiseSetMetric._ 
+_Accesses the statistics for a given_ [_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._
 ```C++
 inline const auto & astrea::trace::RiseSetStats::at (
     const RiseSetMetric & metric
@@ -161,7 +161,7 @@ inline const auto & astrea::trace::RiseSetStats::at (
 **Parameters:**
 
 
-* `metric` The RiseSetMetric to access statistics for. 
+* `metric` The [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) to access statistics for. 
 
 
 
@@ -181,7 +181,7 @@ const [**Stats&lt;Time&gt;**](structastrea_1_1trace_1_1Stats.md)& A reference to
 
 ### function operator[] 
 
-_Accesses the statistics for a given RiseSetMetric._ 
+_Accesses the statistics for a given_ [_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._
 ```C++
 inline auto & astrea::trace::RiseSetStats::operator[] (
     const RiseSetMetric & metric
@@ -195,7 +195,7 @@ inline auto & astrea::trace::RiseSetStats::operator[] (
 **Parameters:**
 
 
-* `metric` The RiseSetMetric to access statistics for. 
+* `metric` The [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) to access statistics for. 
 
 
 

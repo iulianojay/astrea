@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1snapshot" kind="namespace" language="C++">
     <compoundname>astrea::snapshot</compoundname>
     <innerclass refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper" prot="public">astrea::snapshot::DatabaseUtilityWrapper</innerclass>
     <innerclass refid="classastrea_1_1snapshot_1_1EthzClient" prot="public">astrea::snapshot::EthzClient</innerclass>
     <innerclass refid="classastrea_1_1snapshot_1_1SpaceTrackClient" prot="public">astrea::snapshot::SpaceTrackClient</innerclass>
     <sectiondef kind="typedef">
-      <memberdef kind="typedef" id="typedefs_8hpp_1a78a40d0322d13b61bee19f4029e1501b" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a660647e0c40c15c009a049333ad92447" prot="public" static="no">
         <type>uint32_t</type>
-        <definition>using astrea::snapshot::EnumType = typedef uint32_t</definition>
+        <definition>using astrea::snapshot::EnumType =  uint32_t</definition>
         <argsstring></argsstring>
         <name>EnumType</name>
         <qualifiedname>astrea::snapshot::EnumType</qualifiedname>

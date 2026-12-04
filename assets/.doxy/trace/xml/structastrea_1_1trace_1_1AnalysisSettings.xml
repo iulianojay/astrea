@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1trace_1_1AnalysisSettings" kind="struct" language="C++" prot="public">
     <compoundname>astrea::trace::AnalysisSettings</compoundname>
     <sectiondef kind="public-attrib">
@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="35" column="10" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="35" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="44" column="10" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1AnalysisSettings_1a6cd58da49e266064a1f853bcfe6fd9cb" prot="public" static="no" mutable="no">
         <type>Time</type>
@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="36" column="10" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="36" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="45" column="10" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="45" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1AnalysisSettings_1ac191fb12d55563bf85cf85774b1cc317" prot="public" static="no" mutable="no">
         <type>astro::Date</type>
@@ -46,7 +46,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="37" column="17" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="37" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="46" column="17" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="46" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="39" column="5"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="48" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1trace_1_1AnalysisSettings_1ae7f026162f40462c726317da1577ba53" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -80,26 +80,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="41" column="5" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="41" bodyend="49"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="50" column="5" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="50" bodyend="58"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <collaborationgraph>
-      <node id="1">
-        <label>astrea::trace::AnalysisSettings</label>
-        <link refid="structastrea_1_1trace_1_1AnalysisSettings"/>
-        <childnode refid="2" relation="usage">
-          <edgelabel>epoch</edgelabel>
-        </childnode>
-      </node>
-      <node id="2">
-        <label>Date</label>
-      </node>
-    </collaborationgraph>
-    <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="34" column="1" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="34" bodyend="50"/>
+    <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="43" column="1" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="43" bodyend="59"/>
     <listofallmembers>
       <member refid="structastrea_1_1trace_1_1AnalysisSettings_1a4410301bf3fad95051932e7b2c1bcd93" prot="public" virt="non-virtual"><scope>astrea::trace::AnalysisSettings</scope><name>AnalysisSettings</name></member>
       <member refid="structastrea_1_1trace_1_1AnalysisSettings_1ae7f026162f40462c726317da1577ba53" prot="public" virt="non-virtual"><scope>astrea::trace::AnalysisSettings</scope><name>AnalysisSettings</name></member>

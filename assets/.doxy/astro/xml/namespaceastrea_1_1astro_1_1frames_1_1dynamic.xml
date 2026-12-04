@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1frames_1_1dynamic" kind="namespace" language="C++">
     <compoundname>astrea::astro::frames::dynamic</compoundname>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1dynamic_1_1body" prot="public">astrea::astro::frames::dynamic::body</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="tags_8hpp_1aa979ef83dec9b48a5bb1edebf590017b" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1dynamic_1_1body" kindref="compound">astrea::astro::frames::dynamic::body</ref></type>
+        <type>astrea::astro::frames::dynamic::body</type>
         <definition>astrea::astro::frames::dynamic::body astrea::astro::frames::dynamic::body</definition>
         <argsstring></argsstring>
         <name>body</name>
@@ -19,8 +19,8 @@
         <location file="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" line="36" column="6"/>
       </memberdef>
       <memberdef kind="variable" id="tags_8hpp_1ab31bdf477942b4a43f4a71fb4d4b4353" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1frames_1_1EastNorthUpTag" kindref="compound">EastNorthUpTag</ref>&lt; frames::primary &gt;</type>
-        <definition>constexpr EastNorthUpTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::enu</definition>
+        <type><ref refid="structastrea_1_1astro_1_1frames_1_1EastNorthUpTag" kindref="compound">EastNorthUpTag</ref>&lt; frames::primary &gt;</type>
+        <definition>EastNorthUpTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::enu</definition>
         <argsstring></argsstring>
         <name>enu</name>
         <qualifiedname>astrea::astro::frames::dynamic::enu</qualifiedname>
@@ -34,8 +34,8 @@
         <location file="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" line="38" column="33" bodyfile="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" bodystart="38" bodyend="38"/>
       </memberdef>
       <memberdef kind="variable" id="tags_8hpp_1adcf6f6ae2adc51a686f60c56e4bc2ad3" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1frames_1_1LvlhTag" kindref="compound">LvlhTag</ref>&lt; frames::primary &gt;</type>
-        <definition>constexpr LvlhTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::lvlh</definition>
+        <type><ref refid="structastrea_1_1astro_1_1frames_1_1LvlhTag" kindref="compound">LvlhTag</ref>&lt; frames::primary &gt;</type>
+        <definition>LvlhTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::lvlh</definition>
         <argsstring></argsstring>
         <name>lvlh</name>
         <qualifiedname>astrea::astro::frames::dynamic::lvlh</qualifiedname>
@@ -49,8 +49,8 @@
         <location file="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" line="40" column="26" bodyfile="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" bodystart="40" bodyend="40"/>
       </memberdef>
       <memberdef kind="variable" id="tags_8hpp_1a45af076743da834ec3c905b288fc8867" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1frames_1_1RicTag" kindref="compound">RicTag</ref>&lt; frames::primary &gt;</type>
-        <definition>constexpr RicTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::ric</definition>
+        <type><ref refid="structastrea_1_1astro_1_1frames_1_1RicTag" kindref="compound">RicTag</ref>&lt; frames::primary &gt;</type>
+        <definition>RicTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::ric</definition>
         <argsstring></argsstring>
         <name>ric</name>
         <qualifiedname>astrea::astro::frames::dynamic::ric</qualifiedname>
@@ -64,8 +64,8 @@
         <location file="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" line="42" column="25" bodyfile="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" bodystart="42" bodyend="42"/>
       </memberdef>
       <memberdef kind="variable" id="tags_8hpp_1ae683c27ff4ae0e9427eb1294691e8357" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1frames_1_1VnbTag" kindref="compound">VnbTag</ref>&lt; frames::primary &gt;</type>
-        <definition>constexpr VnbTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::vnb</definition>
+        <type><ref refid="structastrea_1_1astro_1_1frames_1_1VnbTag" kindref="compound">VnbTag</ref>&lt; frames::primary &gt;</type>
+        <definition>VnbTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::vnb</definition>
         <argsstring></argsstring>
         <name>vnb</name>
         <qualifiedname>astrea::astro::frames::dynamic::vnb</qualifiedname>
@@ -79,8 +79,8 @@
         <location file="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" line="44" column="25" bodyfile="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" bodystart="44" bodyend="44"/>
       </memberdef>
       <memberdef kind="variable" id="tags_8hpp_1ab1ad73dc1d24db21afed9a73fe230c4c" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1frames_1_1PerifocalTag" kindref="compound">PerifocalTag</ref>&lt; frames::primary &gt;</type>
-        <definition>constexpr PerifocalTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::perifocal</definition>
+        <type><ref refid="structastrea_1_1astro_1_1frames_1_1PerifocalTag" kindref="compound">PerifocalTag</ref>&lt; frames::primary &gt;</type>
+        <definition>PerifocalTag&lt;frames::primary&gt; astrea::astro::frames::dynamic::perifocal</definition>
         <argsstring></argsstring>
         <name>perifocal</name>
         <qualifiedname>astrea::astro::frames::dynamic::perifocal</qualifiedname>
@@ -94,8 +94,8 @@
         <location file="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" line="46" column="31" bodyfile="astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp" bodystart="46" bodyend="46"/>
       </memberdef>
       <memberdef kind="variable" id="tags_8hpp_1a0ef41d70500d6e3234275223b7bb7811" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::frames::dynamic::pqw</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::frames::dynamic::pqw</definition>
         <argsstring></argsstring>
         <name>pqw</name>
         <qualifiedname>astrea::astro::frames::dynamic::pqw</qualifiedname>

@@ -6280,16 +6280,12 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr <a href="./#typedef-rep"><strong>rep</strong></a></td>
-<td style="text-align: left;"><a href="#variable-lg"><strong>Lg</strong></a>   = <code>{ 6.969290134e-10 }</code><br><em>The dimensionless constant Lg, representing the rate difference between TCG and TT.</em></td>
+<td style="text-align: right;"><a href="./#typedef-rep"><strong>rep</strong></a></td>
+<td style="text-align: left;"><a href="#variable-lg"><strong>Lg</strong></a>   = <code>{ 6.969290134e-10 }</code><br><em>The defining rate difference between TCG and TT (IAU 2000 Resolution B1.9).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr bool</td>
+<td style="text-align: right;">bool</td>
 <td style="text-align: left;"><a href="#variable-is_steady"><strong>is_steady</strong></a>   = <code>false</code><br><em>TCG is not a steady clock; it is anchored to TAI.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">constexpr <a href="../structastrea_1_1astro_1_1JulianDateClock/#typedef-duration"><strong>JulianDateClock::duration</strong></a></td>
-<td style="text-align: left;"><a href="#variable-jdref"><strong>jdRef</strong></a>   = <code>{ 2443144.5 }</code><br></td>
 </tr>
 </tbody>
 </table>
@@ -6344,30 +6340,25 @@ You're not viewing the latest version.
 <hr>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-lg">variable Lg<a class="headerlink" href="#variable-lg" title="Permanent link">&para;</a></h3>
-<p><em>The dimensionless constant Lg, representing the rate difference between TCG and TT.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">rep</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">Lg</span><span class="p">;</span>
+<p><em>The defining rate difference between TCG and TT (IAU 2000 Resolution B1.9).</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">rep</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">Lg</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-is_steady">variable is_steady<a class="headerlink" href="#variable-is_steady" title="Permanent link">&para;</a></h3>
 <p><em>TCG is not a steady clock; it is anchored to TAI.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">is_steady</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">is_steady</span><span class="p">;</span>
 </span></code></pre></div></p>
-<hr>
-
-<h3 id="variable-jdref">variable jdRef<a class="headerlink" href="#variable-jdref" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">JulianDateClock</span><span class="o">::</span><span class="n">duration</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">jdRef</span><span class="p">;</span>
-</span></code></pre></div>
 <hr>
 <h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-from_sys">function from_sys<a class="headerlink" href="#function-from_sys" title="Permanent link">&para;</a></h3>
 <p><em>Converts a system time point to a</em> <a href="../classastrea_1_1astro_1_1Geocentric/"><em><strong>Geocentric</strong></em></a> <em>Coordinate Time time point.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Duration</span><span class="o">&gt;</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">from_sys</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">sys_time</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">timePoint</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Duration</span><span class="o">&gt;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">from_sys</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">sys_time</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">timePoint</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
-<p>The conversion route is: UTC → TT → TCG</p>
+<p>The conversion route is: UTC → TT → TCG, with TCG - TT = Lg / (1 - Lg) * (TT - T0).</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Duration</code> The duration type of the system time point. </li>
@@ -6377,13 +6368,13 @@ You're not viewing the latest version.
 <li><code>timePoint</code> The system time point to convert. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>GeocentricCoordinateDateTime The converted TCG time point.</p>
+<p><a href="../namespaceastrea_1_1astro/#typedef-geocentriccoordinatedatetime"><strong>GeocentricCoordinateDateTime</strong></a> The converted TCG time point.</p>
 <p><a href="https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA">https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA</a>%20TP%2020220014814%20final.pdf </p>
 <hr>
 
 <h3 id="function-now">function now<a class="headerlink" href="#function-now" title="Permanent link">&para;</a></h3>
 <p><em>Gets the current time point in</em> <a href="../classastrea_1_1astro_1_1Geocentric/"><em><strong>Geocentric</strong></em></a> <em>Coordinate Time format.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">time_point</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">now</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">time_point</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">now</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p><a href="./#typedef-time_point"><strong>GeocentricCoordinateTimeClock::time_point</strong></a> The current time point in TCG format. </p>
@@ -6391,12 +6382,12 @@ You're not viewing the latest version.
 
 <h3 id="function-to_sys">function to_sys<a class="headerlink" href="#function-to_sys" title="Permanent link">&para;</a></h3>
 <p><em>Converts a</em> <a href="../classastrea_1_1astro_1_1Geocentric/"><em><strong>Geocentric</strong></em></a> <em>Coordinate Time time point to a system time point.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Duration</span><span class="o">&gt;</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">to_sys</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">GeocentricCoordinateDateTime</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">timePoint</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Duration</span><span class="o">&gt;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeocentricCoordinateTimeClock</span><span class="o">::</span><span class="n">to_sys</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">GeocentricCoordinateDateTime</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">timePoint</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
-<p>The conversion route is: TCG → TAI (- 32.184 s) → UTC (via clock_cast, handling leap seconds).</p>
+<p>The conversion route is: TCG → TT → UTC, with TT = TCG - Lg * (TCG - T0).</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Duration</code> The duration type of the TCG time point. </li>

@@ -74,9 +74,9 @@
 |  std::optional&lt; double &gt; | [**SEMIMAJOR\_AXIS**](#variable-semimajor_axis)  <br>_Semimajor axis in kilometers._  |
 |  std::optional&lt; std::string &gt; | [**SITE**](#variable-site)  <br>_Site of the GP object._  |
 |  std::string | [**TIME\_SYSTEM**](#variable-time_system)  <br>_Time system used for the GP object._  |
-|  std::optional&lt; std::string &gt; | [**TLE\_LINE0**](#variable-tle_line0)  <br>_TLE line 0 (usually the satellite name)_  |
-|  std::optional&lt; std::string &gt; | [**TLE\_LINE1**](#variable-tle_line1)  <br>_TLE line 1 (first line of TLE data)_  |
-|  std::optional&lt; std::string &gt; | [**TLE\_LINE2**](#variable-tle_line2)  <br>_TLE line 2 (second line of TLE data)_  |
+|  std::optional&lt; std::string &gt; | [**TLE\_LINE0**](#variable-tle_line0)  <br>_TLE line 0 (usually the satellite name)._  |
+|  std::optional&lt; std::string &gt; | [**TLE\_LINE1**](#variable-tle_line1)  <br>_TLE line 1 (first line of TLE data)._  |
+|  std::optional&lt; std::string &gt; | [**TLE\_LINE2**](#variable-tle_line2)  <br>_TLE line 2 (second line of TLE data)._  |
 
 
 
@@ -99,6 +99,7 @@
 | ---: | :--- |
 |   | [**GeneralPerturbations**](#function-generalperturbations-12) () = default<br>_Default constructor for_ [_**GeneralPerturbations**_](structastrea_1_1astro_1_1GeneralPerturbations.md) _._ |
 |   | [**GeneralPerturbations**](#function-generalperturbations-22) (const nlohmann::json & data) <br>_Constructor that initializes_ [_**GeneralPerturbations**_](structastrea_1_1astro_1_1GeneralPerturbations.md) _from a JSON object._ |
+|  [**MeanMotionKeplerian**](classastrea_1_1astro_1_1MeanMotionKeplerian.md)&lt; [**frames::earth::teme**](structastrea_1_1astro_1_1frames_1_1earth_1_1teme.md), MeanElementTheory::SGP4 &gt; | [**get\_mean\_elements**](#function-get_mean_elements) () const<br>_Get the SGP4 mean elements of the GP object._  |
 |   | [**~GeneralPerturbations**](#function-generalperturbations) () = default<br>_Default destructor for_ [_**GeneralPerturbations**_](structastrea_1_1astro_1_1GeneralPerturbations.md) _._ |
 
 
@@ -684,7 +685,7 @@ std::string astrea::astro::GeneralPerturbations::TIME_SYSTEM;
 
 ### variable TLE\_LINE0 
 
-_TLE line 0 (usually the satellite name)_ 
+_TLE line 0 (usually the satellite name)._ 
 ```C++
 std::optional<std::string> astrea::astro::GeneralPerturbations::TLE_LINE0;
 ```
@@ -698,7 +699,7 @@ std::optional<std::string> astrea::astro::GeneralPerturbations::TLE_LINE0;
 
 ### variable TLE\_LINE1 
 
-_TLE line 1 (first line of TLE data)_ 
+_TLE line 1 (first line of TLE data)._ 
 ```C++
 std::optional<std::string> astrea::astro::GeneralPerturbations::TLE_LINE1;
 ```
@@ -712,7 +713,7 @@ std::optional<std::string> astrea::astro::GeneralPerturbations::TLE_LINE1;
 
 ### variable TLE\_LINE2 
 
-_TLE line 2 (second line of TLE data)_ 
+_TLE line 2 (second line of TLE data)._ 
 ```C++
 std::optional<std::string> astrea::astro::GeneralPerturbations::TLE_LINE2;
 ```
@@ -757,6 +758,41 @@ astrea::astro::GeneralPerturbations::GeneralPerturbations (
 
 
 * `data` The JSON object containing the GP data. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_mean\_elements 
+
+_Get the SGP4 mean elements of the GP object._ 
+```C++
+MeanMotionKeplerian < frames::earth::teme , MeanElementTheory::SGP4 > astrea::astro::GeneralPerturbations::get_mean_elements () const
+```
+
+
+
+The mean motion is converted from the published revolutions per day to an angular rate. The elements are expressed in the TEME frame, in which GP data are published.
+
+
+
+
+**Returns:**
+
+The SGP4 mean elements of the GP object. 
+
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` If the mean element theory is not SGP4, or a mean element is missing. 
 
 
 

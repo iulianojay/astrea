@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="file__reader_8cpp" kind="file" language="C++">
     <compoundname>file_reader.cpp</compoundname>
     <includes refid="file__reader_8hpp" local="no">astro/propagation/force_models/space_weather/file_reader.hpp</includes>
@@ -33,21 +33,21 @@
         <link refid="file__reader_8cpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
         <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="29" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -93,13 +93,15 @@
         <link refid="clocks_8hpp"/>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
         </childnode>
       </node>
       <node id="17">
@@ -111,21 +113,17 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
       </node>
-      <node id="20">
+      <node id="19">
         <label>astro/time/clocks/BarycentricDynamicalTimeClock.hpp</label>
         <link refid="BarycentricDynamicalTimeClock_8hpp"/>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
@@ -135,14 +133,12 @@
         <link refid="GeocentricCoordinateTimeClock_8hpp"/>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="24">
         <label>astro/time/clocks/JulianDateClock.hpp</label>
         <link refid="JulianDateClock_8hpp"/>
         <childnode refid="10" relation="include">
@@ -155,11 +151,22 @@
         <link refid="TerrestrialTimeClock_8hpp"/>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>astro/time/clocks/UT1Clock.hpp</label>
+        <link refid="UT1Clock_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
       <node id="10">
         <label>chrono</label>
+      </node>
+      <node id="20">
+        <label>cmath</label>
       </node>
       <node id="15">
         <label>concepts</label>
@@ -170,31 +177,31 @@
       <node id="3">
         <label>filesystem</label>
       </node>
-      <node id="24">
+      <node id="26">
         <label>fstream</label>
       </node>
       <node id="11">
         <label>iosfwd</label>
       </node>
-      <node id="27">
+      <node id="29">
         <label>mp-units/systems/si.h</label>
       </node>
       <node id="13">
         <label>mp-units/systems/si/chrono.h</label>
       </node>
-      <node id="18">
+      <node id="21">
         <label>numbers</label>
       </node>
       <node id="4">
         <label>optional</label>
       </node>
-      <node id="19">
+      <node id="18">
         <label>ratio</label>
       </node>
-      <node id="25">
+      <node id="27">
         <label>sstream</label>
       </node>
-      <node id="26">
+      <node id="28">
         <label>stdexcept</label>
       </node>
       <node id="12">
@@ -203,7 +210,7 @@
       <node id="8">
         <label>units/units.hpp</label>
       </node>
-      <node id="28">
+      <node id="30">
         <label>utilities/string_util.hpp</label>
       </node>
       <node id="5">
@@ -283,7 +290,7 @@
 <codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Skip<sp/>comments<sp/>and<sp/>empty<sp/>lines</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(line.empty()<sp/>||<sp/>line[0]<sp/>==<sp/></highlight><highlight class="charliteral">&apos;#&apos;</highlight><highlight class="normal">)<sp/>{<sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
 <codeline lineno="66"><highlight class="normal"></highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>SpaceWeatherParameters<sp/>row;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1astro_1_1SpaceWeatherParameters" kindref="compound">SpaceWeatherParameters</ref><sp/>row;</highlight></codeline>
 <codeline lineno="68"><highlight class="normal"></highlight></codeline>
 <codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>0<sp/><sp/>1<sp/><sp/>2<sp/><sp/>3<sp/><sp/><sp/><sp/>4<sp/><sp/>5<sp/><sp/>6<sp/><sp/>7<sp/><sp/>8<sp/><sp/>9<sp/><sp/>10<sp/>11<sp/>12<sp/>13<sp/>14<sp/><sp/><sp/>15<sp/><sp/>16<sp/><sp/>17<sp/><sp/>18<sp/><sp/>19<sp/><sp/>20<sp/><sp/>21<sp/><sp/>22<sp/><sp/>23<sp/>24<sp/>25<sp/><sp/>26<sp/><sp/><sp/><sp/>27<sp/>28<sp/><sp/><sp/><sp/>29<sp/>30<sp/><sp/><sp/><sp/>31<sp/><sp/><sp/><sp/>32</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>yy<sp/>mm<sp/>dd<sp/>BSRN<sp/>ND<sp/>Kp<sp/>Kp<sp/>Kp<sp/>Kp<sp/>Kp<sp/>Kp<sp/>Kp<sp/>Kp<sp/>Sum<sp/>Ap<sp/><sp/>Ap<sp/><sp/>Ap<sp/><sp/>Ap<sp/><sp/>Ap<sp/><sp/>Ap<sp/><sp/>Ap<sp/><sp/>Ap<sp/><sp/>Avg<sp/>Cp<sp/>C9<sp/>ISN<sp/>F10.7<sp/>Q<sp/><sp/>Ctr81<sp/>Lst81<sp/>F10.7<sp/>Ctr81<sp/>Lst81</highlight><highlight class="normal"></highlight></codeline>
@@ -331,7 +338,7 @@
 <codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="113"><highlight class="normal"></highlight></codeline>
 <codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Construct<sp/>the<sp/>date<sp/>from<sp/>the<sp/>first<sp/>three<sp/>tokens<sp/>(year,<sp/>month,<sp/>day)</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>row.date<sp/>=<sp/>Date(tokens[0]<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>tokens[1]<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>tokens[2],<sp/></highlight><highlight class="stringliteral">&quot;%Y<sp/>%m<sp/>%d&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>row.date<sp/>=<sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>(tokens[0]<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>tokens[1]<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>tokens[2],<sp/></highlight><highlight class="stringliteral">&quot;%Y<sp/>%m<sp/>%d&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="116"><highlight class="normal"></highlight></codeline>
 <codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Bartels<sp/>Solar<sp/>Rotation<sp/>Number<sp/>and<sp/>Number<sp/>of<sp/>Day<sp/>within<sp/>the<sp/>Bartels<sp/>27-day<sp/>cycle</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>row.bsrn<sp/>=<sp/>std::stoi(tokens[3]);</highlight></codeline>
@@ -367,7 +374,7 @@
 <codeline lineno="148"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="149"><highlight class="normal"></highlight></codeline>
 <codeline lineno="150"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="151"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="151"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/astro/astro/propagation/force_models/space_weather/file_reader.cpp"/>
   </compounddef>

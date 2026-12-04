@@ -16,13 +16,12 @@ _This file defines the Spherical class and its associated methods._ [More...](#d
 * `#include <units/units.hpp>`
 * `#include <astro/astro.fwd.hpp>`
 * `#include <astro/frames/definitions.hpp>`
-* `#include <astro/frames/framework/CartesianVector.hpp>`
-* `#include <astro/frames/framework/frame_concepts.hpp>`
+* `#include <astro/frames/framework.hpp>`
+* `#include <astro/state/framework/AngularElementsInterface.hpp>`
 * `#include <astro/state/orbital_elements/OrbitalElements.hpp>`
 * `#include <astro/systems/system_concepts.hpp>`
 * `#include <astro/systems/system_utilities.hpp>`
 * `#include <astro/types/typedefs.hpp>`
-* `#include <astro/state/angular_elements/Spherical.ipp>`
 
 
 

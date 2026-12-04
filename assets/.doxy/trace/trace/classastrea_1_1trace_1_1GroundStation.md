@@ -57,7 +57,7 @@ See [astrea::trace::GroundPoint](classastrea_1_1trace_1_1GroundPoint.md)
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**body**](classastrea_1_1trace_1_1GroundPoint.md#variable-body)   = `\_body\_`<br>_The celestial body this ground point resides on._  |
+|  auto | [**body**](classastrea_1_1trace_1_1GroundPoint.md#variable-body)   = `\_body\_`<br>_The celestial body this ground point resides on._  |
 
 
 
@@ -127,7 +127,7 @@ See [astrea::trace::GroundPoint](classastrea_1_1trace_1_1GroundPoint.md)
 |  auto | [**get\_position**](classastrea_1_1trace_1_1GroundPoint.md#function-get_position-12) () const<br>_Returns the position in the body-fixed frame._  |
 |  auto | [**get\_position**](classastrea_1_1trace_1_1GroundPoint.md#function-get_position-22) (const astro::Date & date) const<br>_Returns the inertial position at the given date._  |
 |  auto | [**get\_velocity**](classastrea_1_1trace_1_1GroundPoint.md#function-get_velocity) (const astro::Date & date) const<br>_Returns the inertial velocity at the given date, computed from the body's rotation rate._  |
-|  bool | [**operator==**](classastrea_1_1trace_1_1GroundPoint.md#function-operator) (const [**GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md) & other) const<br>_Equality operator — compares geodetic coordinates._  |
+|  bool | [**operator==**](classastrea_1_1trace_1_1GroundPoint.md#function-operator) (const [**GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md#function-groundpoint) & other) const<br>_Equality operator — compares geodetic coordinates._  |
 | virtual  | [**~GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md#function-groundpoint) () = default<br> |
 
 

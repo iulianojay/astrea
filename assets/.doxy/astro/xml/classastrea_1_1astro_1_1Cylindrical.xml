@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Cylindrical" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Cylindrical</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1AngularElementsInterface" prot="public" virt="non-virtual">astrea::astro::AngularElementsInterface&lt; Cylindrical&lt; _body_ &gt;, _body_, Distance, Angle, Distance &gt;</basecompoundref>
     <includes refid="Cylindrical_8hpp" local="no">Cylindrical.hpp</includes>
     <templateparamlist>
       <param>
@@ -10,122 +11,59 @@
         <defname>_body_</defname>
       </param>
     </templateparamlist>
-    <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cylindrical_1aebfaf8c8c55b043e42da9ce4d3e0a6af" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Cylindrical&lt; _body_ &gt;::body</definition>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Cylindrical_1a96ec71ed2cc7c6070150af0ed3458671" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" kindref="member">AngularElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" kindref="member">Cylindrical</ref>&lt; _body_ &gt;, _body_, Distance, Angle, Distance &gt;</type>
+        <definition>using astrea::astro::Cylindrical&lt; _body_ &gt;::BaseType =  AngularElementsInterface&lt;Cylindrical&lt;_body_&gt;, _body_, Distance, Angle, Distance&gt;</definition>
         <argsstring></argsstring>
-        <name>body</name>
-        <qualifiedname>astrea::astro::Cylindrical::body</qualifiedname>
-        <initializer>= _body_</initializer>
+        <name>BaseType</name>
+        <qualifiedname>astrea::astro::Cylindrical::BaseType</qualifiedname>
         <briefdescription>
-<para>The celestial body of this <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="56" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="56" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cylindrical_1a10c31af2a454aee32b181797990da3a3" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Cylindrical&lt; _body_ &gt;::_icrf_frame_</definition>
-        <argsstring></argsstring>
-        <name>_icrf_frame_</name>
-        <qualifiedname>astrea::astro::Cylindrical::_icrf_frame_</qualifiedname>
-        <initializer>= make_frame(_body_, <ref refid="structastrea_1_1astro_1_1axes_1_1icrf" kindref="compound">axes::icrf</ref>)</initializer>
-        <briefdescription>
-<para>Inertial frame for the body. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="57" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="57" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cylindrical_1a6ef24e5387d60bd423ee9e0536f111a9" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Cylindrical&lt; _body_ &gt;::_fixed_frame_</definition>
-        <argsstring></argsstring>
-        <name>_fixed_frame_</name>
-        <qualifiedname>astrea::astro::Cylindrical::_fixed_frame_</qualifiedname>
-        <initializer>= get_body_fixed_frame&lt;_body_&gt;()</initializer>
-        <briefdescription>
-<para>Body-fixed rotating frame. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="58" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="58" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="52" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cylindrical_1a6918c7fdbcf3cb01e86f2d55ae5ee3bd" prot="private" static="no" mutable="no">
-        <type>Distance</type>
-        <definition>Distance astrea::astro::Cylindrical&lt; _body_ &gt;::_range</definition>
-        <argsstring></argsstring>
-        <name>_range</name>
-        <qualifiedname>astrea::astro::Cylindrical::_range</qualifiedname>
-        <briefdescription>
-<para>Range. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="177" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="177" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cylindrical_1a2f2797f8d857407dbc2232ab54a061db" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Cylindrical&lt; _body_ &gt;::_azimuth</definition>
-        <argsstring></argsstring>
-        <name>_azimuth</name>
-        <qualifiedname>astrea::astro::Cylindrical::_azimuth</qualifiedname>
-        <briefdescription>
-<para>Azimuth. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="178" column="11" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="178" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cylindrical_1a5535acf23d59444d413e36f022503439" prot="private" static="no" mutable="no">
-        <type>Distance</type>
-        <definition>Distance astrea::astro::Cylindrical&lt; _body_ &gt;::_elevation</definition>
-        <argsstring></argsstring>
-        <name>_elevation</name>
-        <qualifiedname>astrea::astro::Cylindrical::_elevation</qualifiedname>
-        <briefdescription>
-<para>Elevation. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="179" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="179" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="friend">
-      <memberdef kind="friend" id="classastrea_1_1astro_1_1Cylindrical_1aa46989b2aed63fbf4dc49dea6ae23734" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Cylindrical_1a5b18b4660746c28cc0406721fceec229" prot="public" static="no">
         <templateparamlist>
           <param>
             <type>IsCelestialBody auto</type>
-            <declname>body</declname>
-            <defname>body</defname>
+            <declname>B</declname>
+            <defname>B</defname>
           </param>
         </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" kindref="member">Cylindrical</ref>&lt; B &gt;</type>
+        <definition>using astrea::astro::Cylindrical&lt; _body_ &gt;::Self =  Cylindrical&lt;B&gt;</definition>
+        <argsstring></argsstring>
+        <name>Self</name>
+        <qualifiedname>astrea::astro::Cylindrical::Self</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="66" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1Cylindrical_1ae6522f6dea351c5df6cca18be9d51db9" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::ostream &amp;</type>
         <definition>std::ostream &amp; operator&lt;&lt;</definition>
-        <argsstring>(std::ostream &amp;, Cylindrical&lt; body &gt; const &amp;)</argsstring>
+        <argsstring>(std::ostream &amp;os, Cylindrical const &amp;elements)</argsstring>
         <name>operator&lt;&lt;</name>
         <qualifiedname>astrea::astro::Cylindrical::operator&lt;&lt;</qualifiedname>
         <param>
           <type>std::ostream &amp;</type>
+          <declname>os</declname>
         </param>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cylindrical_1aebfaf8c8c55b043e42da9ce4d3e0a6af" kindref="member">body</ref> &gt; const &amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" kindref="member">Cylindrical</ref> const &amp;</type>
+          <declname>elements</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -133,37 +71,416 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="53" column="12"/>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="54" column="12" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="54" bodyend="62"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a7ef480e1ba4aa6e49a61362e75d1f79d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>astrea::astro::Cylindrical&lt; _body_ &gt;::Cylindrical</definition>
-        <argsstring>(Unitless scale=0.0 *astrea::detail::unitless)</argsstring>
+        <argsstring>()=default</argsstring>
         <name>Cylindrical</name>
         <qualifiedname>astrea::astro::Cylindrical::Cylindrical</qualifiedname>
-        <param>
-          <type>Unitless</type>
-          <declname>scale</declname>
-          <defval>0.0 *astrea::detail::unitless</defval>
-        </param>
         <briefdescription>
 <para>Default constructor for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para>Initializes the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector with zero values. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="65" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="65" bodyend="70"/>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="73" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a55e0b6606cd8d9f1bf7cad14ea634601" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Cylindrical&lt; _body_ &gt;::Cylindrical</definition>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1af6ee326ec3cc37f1fdebb3a1595ad38d" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Distance &amp;</type>
+        <definition>const Distance &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::get_range</definition>
+        <argsstring>() const</argsstring>
+        <name>get_range</name>
+        <qualifiedname>astrea::astro::Cylindrical::get_range</qualifiedname>
+        <briefdescription>
+<para>Get the range value of the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The range distance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="80" column="37" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="80" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1ad48d4f8c2b0301aa66226075b8f47a1d" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::get_azimuth</definition>
+        <argsstring>() const</argsstring>
+        <name>get_azimuth</name>
+        <qualifiedname>astrea::astro::Cylindrical::get_azimuth</qualifiedname>
+        <briefdescription>
+<para>Get the azimuth value of the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The azimuth angle. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="87" column="34" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="87" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1af3ac93e66c1b39c88767a0381d8a2228" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Distance &amp;</type>
+        <definition>const Distance &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::get_elevation</definition>
+        <argsstring>() const</argsstring>
+        <name>get_elevation</name>
+        <qualifiedname>astrea::astro::Cylindrical::get_elevation</qualifiedname>
+        <briefdescription>
+<para>Get the elevation value of the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The elevation angle. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="94" column="37" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="94" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1ab48312658fcc9cf7d387a4ce0ba7c7d3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::get_range</definition>
+        <argsstring>()</argsstring>
+        <name>get_range</name>
+        <qualifiedname>astrea::astro::Cylindrical::get_range</qualifiedname>
+        <briefdescription>
+<para>Get the range value of the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The range distance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="101" column="31" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="101" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1ab11d0606cb976a785115f4176c92c905" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::get_azimuth</definition>
+        <argsstring>()</argsstring>
+        <name>get_azimuth</name>
+        <qualifiedname>astrea::astro::Cylindrical::get_azimuth</qualifiedname>
+        <briefdescription>
+<para>Get the azimuth value of the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The azimuth angle. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="108" column="28" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="108" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a2a9cea64e9992277e15a93f2a889371c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::get_elevation</definition>
+        <argsstring>()</argsstring>
+        <name>get_elevation</name>
+        <qualifiedname>astrea::astro::Cylindrical::get_elevation</qualifiedname>
+        <briefdescription>
+<para>Get the elevation value of the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The elevation angle. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="115" column="31" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="115" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1aac1f356d1a0d6b85d5db3c565ff62e6a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Cylindrical&lt; _body_ &gt;::set_range</definition>
+        <argsstring>(const Distance &amp;range)</argsstring>
+        <name>set_range</name>
+        <qualifiedname>astrea::astro::Cylindrical::set_range</qualifiedname>
+        <param>
+          <type>const Distance &amp;</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>Set the range value of the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The range to set for the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="122" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="122" bodyend="122"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1aba5b8f7f72f07fea6c98ff1cdbec81e1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Cylindrical&lt; _body_ &gt;::set_azimuth</definition>
+        <argsstring>(const Angle &amp;azimuth)</argsstring>
+        <name>set_azimuth</name>
+        <qualifiedname>astrea::astro::Cylindrical::set_azimuth</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>azimuth</declname>
+        </param>
+        <briefdescription>
+<para>Set the azimuth value of the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>azimuth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The azimuth to set for the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="129" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="129" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a48673f9ca8ed64e3690c0e4bab0b7316" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Cylindrical&lt; _body_ &gt;::set_elevation</definition>
+        <argsstring>(const Distance &amp;elevation)</argsstring>
+        <name>set_elevation</name>
+        <qualifiedname>astrea::astro::Cylindrical::set_elevation</qualifiedname>
+        <param>
+          <type>const Distance &amp;</type>
+          <declname>elevation</declname>
+        </param>
+        <briefdescription>
+<para>Set the elevation value of the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elevation</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The elevation to set for the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state vector. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="136" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="136" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1ab24bb31510e47bc8cabe13f2c90be691" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" kindref="member">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Cylindrical&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Cylindrical::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" kindref="member">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="161" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a2893f38644eff9643bdc2aaf072c66f9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" kindref="member">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Cylindrical&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(Cylindrical&lt; _body_ &gt; &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Cylindrical::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" kindref="member">Cylindrical</ref>&lt; _body_ &gt; &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="173" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1afadbb5b1198c9854b8bc0dab850441b2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" kindref="member">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Cylindrical&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Cylindrical::operator=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="188" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a6534d95166cbc00837912c551a94ecef" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" kindref="member">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Cylindrical&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(Derived_U &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Cylindrical::operator=</qualifiedname>
+        <param>
+          <type>Derived_U &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="203" bodyend="207"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a37b65b6f2bfcf95d337d2e2ad2f207df" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; Distance, Angle, Distance &gt;</type>
+        <definition>static constexpr std::tuple&lt; Distance, Angle, Distance &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::from_body_fixed</definition>
+        <argsstring>(const RadiusVector&lt; frame &gt; &amp;rFixed)</argsstring>
+        <name>from_body_fixed</name>
+        <qualifiedname>astrea::astro::Cylindrical::from_body_fixed</qualifiedname>
+        <param>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; frame &gt; &amp;</type>
+          <declname>rFixed</declname>
+        </param>
+    <requiresclause>(equivalent(frame, <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" kindref="member">BaseType::_fixed_frame_</ref>))    </requiresclause>
+        <briefdescription>
+<para>Convert a body-fixed radius vector to cylindrical coordinates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rFixed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The radius vector in the body-fixed frame. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The range, azimuth, and elevation as a tuple. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="146" column="40" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="146" bodyend="155"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a028f24443b85e582e6a7ac64b56d322c" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; frame &gt;</type>
+        <definition>static constexpr RadiusVector&lt; frame &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::to_body_fixed</definition>
         <argsstring>(const Distance &amp;range, const Angle &amp;azimuth, const Distance &amp;elevation)</argsstring>
-        <name>Cylindrical</name>
-        <qualifiedname>astrea::astro::Cylindrical::Cylindrical</qualifiedname>
+        <name>to_body_fixed</name>
+        <qualifiedname>astrea::astro::Cylindrical::to_body_fixed</qualifiedname>
         <param>
           <type>const Distance &amp;</type>
           <declname>range</declname>
@@ -176,8 +493,9 @@
           <type>const Distance &amp;</type>
           <declname>elevation</declname>
         </param>
+    <requiresclause>(equivalent(frame, <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" kindref="member">BaseType::_fixed_frame_</ref>))    </requiresclause>
         <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> with range, azimuth, and elevation. </para>
+<para>Convert cylindrical coordinates to a body-fixed radius vector. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -185,7 +503,7 @@
 <parametername>range</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Range </para>
+<para>The range. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -193,7 +511,7 @@
 <parametername>azimuth</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> azimuth </para>
+<para>The azimuth in radians. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -201,556 +519,17 @@
 <parametername>elevation</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Elevation </para>
+<para>The elevation. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
+<simplesect kind="return"><para>The radius vector in the body-fixed frame. </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="79" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="79" bodyend="84"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a0283b6b5c33c45bae82bb77171314650" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>auto</type>
-            <declname>_frame_</declname>
-            <defname>_frame_</defname>
-          </param>
-        </templateparamlist>
-        <type></type>
-        <definition>astrea::astro::Cylindrical&lt; _body_ &gt;::Cylindrical</definition>
-        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r, const Date &amp;date)</argsstring>
-        <name>Cylindrical</name>
-        <qualifiedname>astrea::astro::Cylindrical::Cylindrical</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>date</declname>
-        </param>
-    <requiresclause>(equivalent(_frame_, make_frame(_body_, axes::icrf)))    </requiresclause>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> from any inertial radius vector centred on the same body. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>Accepts any frame whose origin matches <emphasis>body</emphasis> and whose axis is the ICRF axis.</para>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>_frame_</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The inertial frame of the radius vector. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>r</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Radius vector in an ICRF-axis frame centred on the body. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> for the frame transformation. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="97" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="37" bodyend="40"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a86d0f776dfdfab50a6d19446ffc88ca6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Cylindrical&lt; _body_ &gt;::Cylindrical</definition>
-        <argsstring>(const RadiusVector&lt; _fixed_frame_ &gt; &amp;r)</argsstring>
-        <name>Cylindrical</name>
-        <qualifiedname>astrea::astro::Cylindrical::Cylindrical</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cylindrical_1a6ef24e5387d60bd423ee9e0536f111a9" kindref="member">_fixed_frame_</ref> &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> from a body-fixed radius vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>r</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Radius vector in the body-fixed frame </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="104" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="43" bodyend="46"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a2fed1102e78e9d8025bf97fc92fe52ab" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsOrbitalElements</type>
-            <declname>T</declname>
-            <defname>T</defname>
-          </param>
-        </templateparamlist>
-        <type></type>
-        <definition>astrea::astro::Cylindrical&lt; _body_ &gt;::Cylindrical</definition>
-        <argsstring>(const T &amp;elements, const Date &amp;date)</argsstring>
-        <name>Cylindrical</name>
-        <qualifiedname>astrea::astro::Cylindrical::Cylindrical</qualifiedname>
-        <param>
-          <type>const T &amp;</type>
-          <declname>elements</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>date</declname>
-        </param>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> from orbital elements. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>elements</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Orbital elements </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> for the frame transformation </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="113" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="113" bodyend="117"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a9ee8b7b26c825af46bf2cba9805cb08b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Cylindrical&lt; _body_ &gt;::Cylindrical</definition>
-        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;)</argsstring>
-        <name>Cylindrical</name>
-        <qualifiedname>astrea::astro::Cylindrical::Cylindrical</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy constructor for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="122" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="50" bodyend="55"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a6cbcdfcc86d606dc85eca9323d4e4def" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Cylindrical&lt; _body_ &gt;::Cylindrical</definition>
-        <argsstring>(Cylindrical&lt; _body_ &gt; &amp;&amp;) noexcept</argsstring>
-        <name>Cylindrical</name>
-        <qualifiedname>astrea::astro::Cylindrical::Cylindrical</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;&amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Move constructor for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="127" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="59" bodyend="64"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a912b345330ca546deb6fe47c5d4b7669" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::operator=</definition>
-        <argsstring>(Cylindrical&lt; _body_ &gt; &amp;&amp;) noexcept</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator=</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;&amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Move assignment operator for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="132" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="68" bodyend="76"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a01160a5a55399be7d23ace0f159c09c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::operator=</definition>
-        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;)</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy assignment operator for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="137" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="80" bodyend="83"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a6a3b9b02e7d1b54bfb74036cc72b3eea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Cylindrical&lt; _body_ &gt;::~Cylindrical</definition>
-        <argsstring>()=default</argsstring>
-        <name>~Cylindrical</name>
-        <qualifiedname>astrea::astro::Cylindrical::~Cylindrical</qualifiedname>
-        <briefdescription>
-<para>Default destructor for <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="142" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a92cf4bcffc65eec5723ff437a5feb0d7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Cylindrical&lt; _body_ &gt;::operator==</definition>
-        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator==</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator==</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="144" column="10" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="87" bodyend="90"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a3fe4c34747d6afa6b0106256f5e43635" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Cylindrical&lt; _body_ &gt;::operator!=</definition>
-        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator!=</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator!=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="145" column="10" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="93" bodyend="96"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a23c8fb1b8a3d98785621b735070b560d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt;</type>
-        <definition>Cylindrical&lt; _body_ &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::operator+</definition>
-        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator+</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator+</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="147" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="100" bodyend="103"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1ac145dc30e99c49fa669ea14b54c5c1b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::operator+=</definition>
-        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;other)</argsstring>
-        <name>operator+=</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator+=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="148" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="106" bodyend="112"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a2bd762a5d7a0655436d487fc11a56cd1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt;</type>
-        <definition>Cylindrical&lt; _body_ &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::operator-</definition>
-        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator-</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator-</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="149" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="115" bodyend="118"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a54ee24a2d84379a00ee3ae1fadaf871a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::operator-=</definition>
-        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;other)</argsstring>
-        <name>operator-=</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator-=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="150" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="121" bodyend="127"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a01a13b926a678ca7790f762437ae6cb2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt;</type>
-        <definition>Cylindrical&lt; _body_ &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::operator*</definition>
-        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
-        <name>operator*</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator*</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="151" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="130" bodyend="133"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1ab4dd5a76bec059326d77c2c051339bac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::operator*=</definition>
-        <argsstring>(const Unitless &amp;multiplier)</argsstring>
-        <name>operator*=</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator*=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="152" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="136" bodyend="142"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a9f4d6611e7752c2ce87de56914db0f38" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; Unitless &gt;</type>
-        <definition>std::vector&lt; Unitless &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::operator/</definition>
-        <argsstring>(const Cylindrical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator/</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="153" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="145" bodyend="148"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a6eb7203464f9ee034f1a1927856934c1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt;</type>
-        <definition>Cylindrical&lt; _body_ &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::operator/</definition>
-        <argsstring>(const Unitless &amp;divisor) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator/</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="154" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="151" bodyend="154"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a3972680cbafd4c3024a51673dc738049" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Cylindrical&lt; _body_ &gt; &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::operator/=</definition>
-        <argsstring>(const Unitless &amp;divisor)</argsstring>
-        <name>operator/=</name>
-        <qualifiedname>astrea::astro::Cylindrical::operator/=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="155" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="157" bodyend="163"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a7b691b79165cecf9287492216f3646f0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cylindrical_1a6ef24e5387d60bd423ee9e0536f111a9" kindref="member">_fixed_frame_</ref> &gt;</type>
-        <definition>RadiusVector&lt; Cylindrical&lt; _body_ &gt;::_fixed_frame_ &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::get_position</definition>
-        <argsstring>() const</argsstring>
-        <name>get_position</name>
-        <qualifiedname>astrea::astro::Cylindrical::get_position</qualifiedname>
-        <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state to a body-fixed radius vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="160" column="18" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="180" bodyend="183"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a7fee5ba5c28537cd53bce21b4f130e19" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cylindrical_1a10c31af2a454aee32b181797990da3a3" kindref="member">_icrf_frame_</ref> &gt;</type>
-        <definition>RadiusVector&lt; Cylindrical&lt; _body_ &gt;::_icrf_frame_ &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::get_position</definition>
-        <argsstring>(const Date &amp;date) const</argsstring>
-        <name>get_position</name>
-        <qualifiedname>astrea::astro::Cylindrical::get_position</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>date</declname>
-        </param>
-        <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref> state to an inertial radius vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> for the frame transformation </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="167" column="18" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="186" bodyend="189"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a3cc2cb7acfb9724d62bdefcbdcc3c003" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Angle &amp;</type>
-        <definition>const Angle &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::get_azimuth</definition>
-        <argsstring>() const</argsstring>
-        <name>get_azimuth</name>
-        <qualifiedname>astrea::astro::Cylindrical::get_azimuth</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="169" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="169" bodyend="169"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1ae899dfd79467e027b774c147ba305626" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Distance &amp;</type>
-        <definition>const Distance &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::get_elevation</definition>
-        <argsstring>() const</argsstring>
-        <name>get_elevation</name>
-        <qualifiedname>astrea::astro::Cylindrical::get_elevation</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="170" column="20" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="170" bodyend="170"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1acb9746e7875a8585193d782e63b9af8d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Distance &amp;</type>
-        <definition>const Distance &amp; astrea::astro::Cylindrical&lt; _body_ &gt;::get_range</definition>
-        <argsstring>() const</argsstring>
-        <name>get_range</name>
-        <qualifiedname>astrea::astro::Cylindrical::get_range</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="171" column="20" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="171" bodyend="171"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cylindrical_1a416d3bf20bec6d09e6ac22e66cedba25" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt;</type>
-        <definition>Cylindrical&lt; _body_ &gt; astrea::astro::Cylindrical&lt; _body_ &gt;::interpolate</definition>
-        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Cylindrical&lt; _body_ &gt; &amp;other, const Time &amp;targetTime) const</argsstring>
-        <name>interpolate</name>
-        <qualifiedname>astrea::astro::Cylindrical::interpolate</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>thisTime</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>otherTime</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cylindrical" kindref="compound">Cylindrical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>targetTime</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="174" column="9" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.ipp" bodystart="167" bodyend="177"/>
+        <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="167" column="42" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="167" bodyend="173"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -769,42 +548,87 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="50" column="1" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="50" bodyend="180"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>astrea::astro::AngularElementsInterface&lt; Cylindrical&lt; _body_ &gt;, _body_, Distance, Angle, Distance &gt;</label>
+        <link refid="classastrea_1_1astro_1_1AngularElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::Cylindrical&lt; _body_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Cylindrical"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::AngularElementsInterface&lt; Cylindrical&lt; _body_ &gt;, _body_, Distance, Angle, Distance &gt;</label>
+        <link refid="classastrea_1_1astro_1_1AngularElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::Cylindrical&lt; _body_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Cylindrical"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" line="50" column="1" bodyfile="astrea/astro/astro/state/angular_elements/Cylindrical.hpp" bodystart="50" bodyend="174"/>
     <listofallmembers>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a2f2797f8d857407dbc2232ab54a061db" prot="private" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>_azimuth</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a5535acf23d59444d413e36f022503439" prot="private" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>_elevation</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a6ef24e5387d60bd423ee9e0536f111a9" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>_fixed_frame_</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a10c31af2a454aee32b181797990da3a3" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>_icrf_frame_</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a6918c7fdbcf3cb01e86f2d55ae5ee3bd" prot="private" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>_range</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1aebfaf8c8c55b043e42da9ce4d3e0a6af" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>body</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a7ef480e1ba4aa6e49a61362e75d1f79d" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>Cylindrical</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a55e0b6606cd8d9f1bf7cad14ea634601" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>Cylindrical</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a0283b6b5c33c45bae82bb77171314650" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>Cylindrical</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a86d0f776dfdfab50a6d19446ffc88ca6" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>Cylindrical</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a2fed1102e78e9d8025bf97fc92fe52ab" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>Cylindrical</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a9ee8b7b26c825af46bf2cba9805cb08b" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>Cylindrical</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a6cbcdfcc86d606dc85eca9323d4e4def" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>Cylindrical</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a3cc2cb7acfb9724d62bdefcbdcc3c003" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_azimuth</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1ae899dfd79467e027b774c147ba305626" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_elevation</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a7b691b79165cecf9287492216f3646f0" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_position</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a7fee5ba5c28537cd53bce21b4f130e19" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_position</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1acb9746e7875a8585193d782e63b9af8d" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_range</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a416d3bf20bec6d09e6ac22e66cedba25" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>interpolate</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a3fe4c34747d6afa6b0106256f5e43635" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator!=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a01a13b926a678ca7790f762437ae6cb2" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator*</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1ab4dd5a76bec059326d77c2c051339bac" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator*=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a23c8fb1b8a3d98785621b735070b560d" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator+</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1ac145dc30e99c49fa669ea14b54c5c1b9" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator+=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a2bd762a5d7a0655436d487fc11a56cd1" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator-</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a54ee24a2d84379a00ee3ae1fadaf871a" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator-=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a9f4d6611e7752c2ce87de56914db0f38" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a6eb7203464f9ee034f1a1927856934c1" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a3972680cbafd4c3024a51673dc738049" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator/=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1aa46989b2aed63fbf4dc49dea6ae23734" prot="private" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator&lt;&lt;</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a912b345330ca546deb6fe47c5d4b7669" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a01160a5a55399be7d23ace0f159c09c3" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a92cf4bcffc65eec5723ff437a5feb0d7" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator==</name></member>
-      <member refid="classastrea_1_1astro_1_1Cylindrical_1a6a3b9b02e7d1b54bfb74036cc72b3eea" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>~Cylindrical</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1acc0b7fca6efac3c5e1e4269a1487af82" prot="protected" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>_fixed_frame_</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac98627e3f1d5d58602a85d73470524e5" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>_icrf_frame_</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad3c3df0441a4ae59fd748184a433e8b1" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a73090067767b933064a6908b1b3c2eed" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a74ecf8828b9d11357f27e2a0075acc56" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a2a4933cd42c9ca1fb29f3fe3c35ae8b7" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a28655c004230e3a6e816a9b84e84f892" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a1f57996da43d47cdaa5044046ad0ec94" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8fffb36c283a461c5dc66935839cc896" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>AngularElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad5da0ca0703d93bd9708291b075bebaa" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1a96ec71ed2cc7c6070150af0ed3458671" prot="private" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1aba799f87dfdccb24d2e1e86d93820965" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>body</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1afdb0e0a8868d7eb6f46e73932996452a" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>Cylindrical</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8d42a12dab84a49328e8c23478380f2b" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>dot</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a88ff39655437fe2e9c618588249753f7" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1accf3fddceb90218bd73fa9567ac35fd4" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac9e8a6235706ee12ef7d80a4829bd4d5" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>force_to_tuple</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1a37b65b6f2bfcf95d337d2e2ad2f207df" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>from_body_fixed</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad6c4bb70dcac55a2bc444e5d27eb72d8" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a124e3c53e1f0250cbb7f6a95c0310ad5" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad44458896c6ba5e62f59d551c9519a42" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1ad48d4f8c2b0301aa66226075b8f47a1d" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_azimuth</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1ab11d0606cb976a785115f4176c92c905" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_azimuth</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1af3ac93e66c1b39c88767a0381d8a2228" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_elevation</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1a2a9cea64e9992277e15a93f2a889371c" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_elevation</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a9061820e7b315a8d69804e6296fffc30" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a3d405ff79e3efa8078013ff9e7538f94" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1af6ee326ec3cc37f1fdebb3a1595ad38d" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_range</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1ab48312658fcc9cf7d387a4ce0ba7c7d3" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>get_range</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1af601c877a187a0606bb46fa7b2ceabec" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>interpolate</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ab8e0ad7735d52aea3cfc8da0c01565ee" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a378a13111fb120f0896d25dd0dba588b" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1aa78a958783312e0a37898a9035dd3b89" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac19982c334708419f2a727a507b51443" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a9870a09d1f4b903c274ba208c20c842f" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a917e7f606721e79665b0bf91a7166559" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a4a7d4282c8d8518b924065f8264073fc" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8b5ee980debd6a5febe6a3bbcd53711e" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a443a4e00557f84a048c20d31427085cc" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a4d395021aa5bda10e91ab1adc0218de6" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a0aa1361f564ae19e1c1a02473c50da35" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1ae6522f6dea351c5df6cca18be9d51db9" prot="private" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1ab24bb31510e47bc8cabe13f2c90be691" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1a2893f38644eff9643bdc2aaf072c66f9" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1afadbb5b1198c9854b8bc0dab850441b2" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1a6534d95166cbc00837912c551a94ecef" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1a5b18b4660746c28cc0406721fceec229" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>Self</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1aba5b8f7f72f07fea6c98ff1cdbec81e1" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>set_azimuth</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1a48673f9ca8ed64e3690c0e4bab0b7316" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>set_elevation</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1aac1f356d1a0d6b85d5db3c565ff62e6a" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>set_range</name></member>
+      <member refid="classastrea_1_1astro_1_1Cylindrical_1a028f24443b85e582e6a7ac64b56d322c" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>to_body_fixed</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a3a39c317727c752d4edaadaf11a79377" prot="public" virt="non-virtual"><scope>astrea::astro::Cylindrical</scope><name>transpose</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a31417399e652c5237c8479917968cee3" prot="public" virt="virtual"><scope>astrea::astro::Cylindrical</scope><name>~AngularElementsInterface</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

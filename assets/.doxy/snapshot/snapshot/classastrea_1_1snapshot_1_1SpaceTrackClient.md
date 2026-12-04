@@ -35,7 +35,7 @@
 | enum [**EnumType**](namespaceastrea_1_1snapshot.md#typedef-enumtype) | [**Action**](#enum-action)  <br>_Enumeration for the different actions that can be performed in SpaceTrack._  |
 | enum [**EnumType**](namespaceastrea_1_1snapshot.md#typedef-enumtype) | [**Controller**](#enum-controller)  <br>_Enumeration for the different controllers available in SpaceTrack._  |
 | enum [**EnumType**](namespaceastrea_1_1snapshot.md#typedef-enumtype) | [**PublicFilesClass**](#enum-publicfilesclass)  <br>_Enumeration for the different classes of public files available in SpaceTrack._  |
-| typedef std::variant&lt; [**SpaceDataClass**](classastrea_1_1snapshot_1_1SpaceTrackClient.md#enum-spacedataclass), [**PublicFilesClass**](classastrea_1_1snapshot_1_1SpaceTrackClient.md#enum-publicfilesclass) &gt; | [**RequestClass**](#typedef-requestclass)  <br>_Type alias for the request class, which can be either SpaceDataClass or PublicFilesClass._  |
+| typedef std::variant&lt; [**SpaceDataClass**](classastrea_1_1snapshot_1_1SpaceTrackClient.md#enum-spacedataclass), [**PublicFilesClass**](classastrea_1_1snapshot_1_1SpaceTrackClient.md#enum-publicfilesclass) &gt; | [**RequestClass**](#typedef-requestclass)  <br>_Type alias for the request class, which can be either_ [_**SpaceDataClass**_](classastrea_1_1snapshot_1_1SpaceTrackClient.md#enum-spacedataclass) _or_[_**PublicFilesClass**_](classastrea_1_1snapshot_1_1SpaceTrackClient.md#enum-publicfilesclass) _._ |
 | enum [**EnumType**](namespaceastrea_1_1snapshot.md#typedef-enumtype) | [**SpaceDataClass**](#enum-spacedataclass)  <br>_Enumeration for the different classes of space data available in SpaceTrack._  |
 
 
@@ -180,7 +180,7 @@ This enumeration defines the various classes of public files that can be accesse
 
 ### typedef RequestClass 
 
-_Type alias for the request class, which can be either SpaceDataClass or PublicFilesClass._ 
+_Type alias for the request class, which can be either_ [_**SpaceDataClass**_](classastrea_1_1snapshot_1_1SpaceTrackClient.md#enum-spacedataclass) _or_[_**PublicFilesClass**_](classastrea_1_1snapshot_1_1SpaceTrackClient.md#enum-publicfilesclass) _._
 ```C++
 using astrea::snapshot::SpaceTrackClient::RequestClass =  std::variant<SpaceDataClass, PublicFilesClass>;
 ```

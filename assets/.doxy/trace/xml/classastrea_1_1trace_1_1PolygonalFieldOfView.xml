@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1PolygonalFieldOfView" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::PolygonalFieldOfView</compoundname>
     <basecompoundref refid="classastrea_1_1trace_1_1FieldOfView" prot="public" virt="non-virtual">astrea::trace::FieldOfView</basecompoundref>
@@ -195,10 +195,10 @@
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="73" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1a94e74f07885ff88b1099a5280eb65b4d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c6a2bdc54211d085e71b38dff529b9f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
         <definition>bool astrea::trace::PolygonalFieldOfView::contains</definition>
-        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target) const</argsstring>
+        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target) const override</argsstring>
         <name>contains</name>
         <qualifiedname>astrea::trace::PolygonalFieldOfView::contains</qualifiedname>
         <reimplements refid="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76">contains</reimplements>
@@ -333,14 +333,15 @@
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a8909f8e42b015203296905b475a98479" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>_minHalfAngle</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a390fa94deace1fde2ebd94b1f9b84f5f" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>_points</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a31473aee8361b7f92306307fdab8a78b" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>build_polygon</name></member>
-      <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a94e74f07885ff88b1099a5280eb65b4d" prot="public" virt="virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c6a2bdc54211d085e71b38dff529b9f" prot="public" virt="virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7" prot="public" virt="virtual" ambiguityscope="astrea::trace::FieldOfView::"><scope>astrea::trace::PolygonalFieldOfView</scope><name>contains</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a81d04b924ac5862bd4b38072237bc3bb" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>FieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a7c1c848443028ab3115d6886b48571d7" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>find_min_and_max_angles</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1ac3b66a99fa67b73802346d2693cdcdc7" prot="public" virt="virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>max_half_angle</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1abe155797fd84f564812b6e0dd8cb2eb5" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>PolygonalFieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a398ce6e768a32ffd8c4e497ec2aa1345" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>PolygonalFieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1aed8b1a5d877e7fa808f2fc131fde4e7f" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>PolygonalFieldOfView</name></member>
-      <member refid="classastrea_1_1trace_1_1FieldOfView_1a7a73e0a1fcad3b8d1e6ac0cd7c13f0e1" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>~FieldOfView</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" prot="public" virt="virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>~FieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1ae1ad07b56ac0f6c8918df5677eeb3180" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>~PolygonalFieldOfView</name></member>
     </listofallmembers>
   </compounddef>

@@ -42,6 +42,11 @@
 | namespace | [**non\_si**](namespacemp__units_1_1non__si.md) <br> |
 
 
+## Classes
+
+| Type | Name |
+| ---: | :--- |
+| struct | [**ems**](structastrea_1_1astro_1_1ems.md) <br> |
 
 
 

@@ -52,7 +52,7 @@
 | Type | Name |
 | ---: | :--- |
 |   | [**StatePartial**](#function-statepartial-12) () = default<br>_Default constructor for_ [_**StatePartial**_](classastrea_1_1astro_1_1StatePartial.md) _._ |
-|   | [**StatePartial**](#function-statepartial-22) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) & elementPartials, const std::optional&lt; [**AttitudePartials**](classastrea_1_1astro_1_1AttitudePartials.md) &gt; & attitudePartial=std::nullopt) <br>_Constructs a_ [_**StatePartial**_](classastrea_1_1astro_1_1StatePartial.md) _with given orbital element partials and astrodynamics system._ |
+|   | [**StatePartial**](#function-statepartial-22) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) & elementPartials, const std::optional&lt; [**AttitudePartials**](classastrea_1_1astro_1_1AttitudePartials.md) &gt; & attitudePartial=std::nullopt, const std::optional&lt; [**UserDefinedStatePartial**](classastrea_1_1astro_1_1UserDefinedStatePartial.md) &gt; & userDefinedStatePartial=std::nullopt) <br>_Constructs a_ [_**StatePartial**_](classastrea_1_1astro_1_1StatePartial.md) _with given orbital element partials and astrodynamics system._ |
 |  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the_ [_**State**_](classastrea_1_1astro_1_1State.md) _to a vector of Unitless values._ |
 |  const [**Date**](classastrea_1_1astro_1_1Date.md) & | [**get\_epoch**](#function-get_epoch) () const<br>_Gets the epoch of the state partial._  |
 |  [**State**](classastrea_1_1astro_1_1State.md) | [**operator\***](#function-operator) (const Time & time) const<br>_Multiplies the_ [_**StatePartial**_](classastrea_1_1astro_1_1StatePartial.md) _by a time to get a_[_**State**_](classastrea_1_1astro_1_1State.md) _._ |
@@ -110,7 +110,8 @@ _Constructs a_ [_**StatePartial**_](classastrea_1_1astro_1_1StatePartial.md) _wi
 inline astrea::astro::StatePartial::StatePartial (
     const Date & epoch,
     const OrbitalElementPartials & elementPartials,
-    const std::optional< AttitudePartials > & attitudePartial=std::nullopt
+    const std::optional< AttitudePartials > & attitudePartial=std::nullopt,
+    const std::optional< UserDefinedStatePartial > & userDefinedStatePartial=std::nullopt
 ) 
 ```
 
@@ -125,6 +126,7 @@ inline astrea::astro::StatePartial::StatePartial (
 * `sys` The astrodynamics system associated with the state. 
 * `elementPartials` The orbital element partials of the state. 
 * `attitudePartial` The attitude partial of the state, represented as a quaternion derivative. 
+* `userDefinedStatePartial` The user-defined state partial of the state. 
 
 
 
@@ -164,7 +166,7 @@ std::vector&lt;Unitless&gt; Vector containing the orbital element partials and a
 
 _Gets the epoch of the state partial._ 
 ```C++
-const Date & astrea::astro::StatePartial::get_epoch () const
+inline const Date & astrea::astro::StatePartial::get_epoch () const
 ```
 
 

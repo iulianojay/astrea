@@ -1,10 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.9.8" xml:lang="en-US">
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.15.0" xml:lang="en-US">
   <compound refid="classastrea_1_1trace_1_1AccessAnalyzer" kind="class"><name>astrea::trace::AccessAnalyzer</name>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1adbaf5780cdd95189c2d2b2b48a815e2a" kind="variable"><name>_resolution</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a723c1372f27256aea420a3cfe6489711" kind="variable"><name>_startDate</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a44ffcc6b137924f0db6f43457212323a" kind="variable"><name>_endDate</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1adf86378c31cf85124b4033ff6178d20a" kind="variable"><name>_dates</name></member>
+    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a0ff83ade2392db3c208f21711f8b0b6f" kind="variable"><name>_ecefFromEci</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ab4b659089d8c6e3521e61f7c901ab893" kind="variable"><name>_positionCache</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a00bcc7905e27b24902356f57c70f3abf" kind="variable"><name>_printProgress</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a7873a17961dfbc1a21366a6f4c889fff" kind="function"><name>AccessAnalyzer</name></member>
@@ -13,19 +14,17 @@
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ae2fbeafdef97e3202d2b6b30fcc37442" kind="function"><name>find_accesses</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a2b45762206e5ec82d1e58f22d10be546" kind="function"><name>find_accesses</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1aeb047942c3b6de75d54ea3f1e5e927f0" kind="function"><name>create_date_vector</name></member>
+    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ac53c12e7833b80025f5ee69c5ab02796" kind="function"><name>build_frame_rotations</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a61c2291d5ab0311b54080134f08c7891" kind="function"><name>is_central_body_occulting</name></member>
-    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ae3858c5242f8375440101b224384e0ac" kind="function"><name>find_platform_to_platform_accesses</name></member>
-    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a897aa9fa1315d46b87f8e2b22758e9ae" kind="function"><name>find_platform_to_ground_point_accesses</name></member>
-    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a65afb6da60cf87ce860b77b3398afdb8" kind="function"><name>find_sensor_accesses</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a28f00379eb505451a6cb6a0c1f9d7da0" kind="function"><name>can_objects_ever_access_each_other</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1affcfa946c62f719f120d94fa23b0ff2a" kind="function"><name>cache_viewers</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ae3168714ac59e979a1ebc8efd867f5b4" kind="function"><name>cache_ground_points</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1aa47d54ece5bf38dcff32300bcbe8cc5f" kind="function"><name>cache_ground_points</name></member>
     <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a35fed5ffc965812dc852a7e70689748e" kind="function"><name>build_access_info</name></member>
-    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a9b545598f7205fee6609e45747d876e4" kind="function"><name>build_ground_access_info</name></member>
-    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1af67cf57bf8e47bfde6caaf59aeaaea2f" kind="function"><name>compute_candidate_ground_points</name></member>
-    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a8909ac37bfe197afe7bd167a9603edb6" kind="function"><name>compute_sensor_boresights</name></member>
-    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a6e92247eac99b56537e47b788c0ff24a" kind="function"><name>find_sensor_accesses_precomputed</name></member>
+    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a6cef45c8888f912276fd3ac2f9ec1105" kind="function"><name>build_ground_access_info</name></member>
+    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a0c8ed2d11860261c44a95eb259f4406e" kind="function"><name>compute_candidate_ground_points</name></member>
+    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a57f5b33532f1c0ad383b51a31a62393b" kind="function"><name>compute_sensor_pointings</name></member>
+    <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1acf6a74353711b207922cce81425488a4" kind="function"><name>find_sensor_accesses_precomputed</name></member>
   </compound>
   <compound refid="classastrea_1_1trace_1_1AccessArray" kind="class"><name>astrea::trace::AccessArray</name>
     <member refid="classastrea_1_1trace_1_1AccessArray_1a1ab2e729bec95a5d07ca0b34a0dfe6da" kind="typedef"><name>iterator</name></member>
@@ -38,6 +37,8 @@
     <member refid="classastrea_1_1trace_1_1AccessArray_1ab3fd965346bde3aea6c1b96f360e0c44" kind="function"><name>at</name></member>
     <member refid="classastrea_1_1trace_1_1AccessArray_1a45b22f7f513d0e7504ab067437833c80" kind="function"><name>contains</name></member>
     <member refid="classastrea_1_1trace_1_1AccessArray_1ad5cb315480cbaead4072ed44e71e3a7b" kind="function"><name>erase</name></member>
+    <member refid="classastrea_1_1trace_1_1AccessArray_1a87ab6acb60195e8e5f92ce787db8887c" kind="function"><name>merge</name></member>
+    <member refid="classastrea_1_1trace_1_1AccessArray_1a46fd13bc4bd860db2762b62b8b9d665f" kind="function"><name>reserve</name></member>
     <member refid="classastrea_1_1trace_1_1AccessArray_1a5144597232ad2ac6b7a4231ad1b51638" kind="function"><name>size</name></member>
     <member refid="classastrea_1_1trace_1_1AccessArray_1a2cbf08887dd6b6bbc303cf4d38bac2a6" kind="function"><name>get_all_accesses_to_receiver</name></member>
     <member refid="classastrea_1_1trace_1_1AccessArray_1a5e689020f09f91d688a5d0dc3503ff8a" kind="function"><name>get_all_accesses_from_sender</name></member>
@@ -57,6 +58,7 @@
     <member refid="structastrea_1_1trace_1_1AccessInfo_1a5b5f93be17a781dee393b042199a558c" kind="variable"><name>time</name></member>
     <member refid="structastrea_1_1trace_1_1AccessInfo_1a32931a0c03365033cab3938e0afa874e" kind="variable"><name>radius1to2</name></member>
     <member refid="structastrea_1_1trace_1_1AccessInfo_1a196e58dd538116c3eb71ce3450315b4f" kind="variable"><name>isOcculted</name></member>
+    <member refid="structastrea_1_1trace_1_1AccessInfo_1a1f659a9971911ab18612a5cee8f36e5c" kind="variable"><name>timeIndex</name></member>
   </compound>
   <compound refid="structastrea_1_1trace_1_1AccessMetricsRecord" kind="struct"><name>astrea::trace::AccessMetricsRecord</name>
     <member refid="structastrea_1_1trace_1_1AccessMetricsRecord_1a12839ca7e926ddbea1489c30d3a0d4fb" kind="variable"><name>id</name></member>
@@ -159,12 +161,19 @@
     <member refid="classastrea_1_1trace_1_1AntennaParameters_1aa3451a9b814839ffb0acf71b90d3ecec" kind="function"><name>set_receiver_loss</name></member>
     <member refid="classastrea_1_1trace_1_1AntennaParameters_1a92289414f4fae2423980157b565eb206" kind="function"><name>set_pattern</name></member>
   </compound>
+  <compound refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon" kind="struct"><name>astrea::trace::GeoRegion::BoundedPolygon</name>
+    <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1af941b219b7dadd65073776e81b6a3099" kind="variable"><name>rings</name></member>
+    <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a1955609a98ff01abe905dd792027d77a" kind="variable"><name>minLon</name></member>
+    <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a7b8e6abd7620cf777ce30976da4c45ff" kind="variable"><name>maxLon</name></member>
+    <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a6b04c6df2c1c1767db843ecb702ae838" kind="variable"><name>minLat</name></member>
+    <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a256bbf24865b257df5aa9d8ca634ca02" kind="variable"><name>maxLat</name></member>
+  </compound>
   <compound refid="classastrea_1_1trace_1_1CircularFieldOfView" kind="class"><name>astrea::trace::CircularFieldOfView</name>
     <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1ae4ba3fd97987e5963a9c1c45537559e3" kind="variable"><name>_halfConeAngle</name></member>
     <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a495b89cecec1748f24e8e6a20274a2b4" kind="variable"><name>_cosHalfConeAngle</name></member>
     <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a083b01e6c0133797b7d1cea923cbbc24" kind="function"><name>CircularFieldOfView</name></member>
     <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1af5553e9b512fcf92a1a8c27ce761bc59" kind="function"><name>~CircularFieldOfView</name></member>
-    <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a6653ae918da14811e07ab37e4fd99cc6" kind="function"><name>contains</name></member>
+    <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1ad20ec230228ec8e48933b212f5cd1872" kind="function"><name>contains</name></member>
     <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a29ff07554d053330704102a5b50ba291" kind="function"><name>max_half_angle</name></member>
   </compound>
   <compound refid="structastrea_1_1trace_1_1ConstellationSettings" kind="struct"><name>astrea::trace::ConstellationSettings</name>
@@ -197,13 +206,14 @@
   </compound>
   <compound refid="classastrea_1_1trace_1_1FieldOfView" kind="class"><name>astrea::trace::FieldOfView</name>
     <member refid="classastrea_1_1trace_1_1FieldOfView_1a81d04b924ac5862bd4b38072237bc3bb" kind="function"><name>FieldOfView</name></member>
-    <member refid="classastrea_1_1trace_1_1FieldOfView_1a7a73e0a1fcad3b8d1e6ac0cd7c13f0e1" kind="function"><name>~FieldOfView</name></member>
+    <member refid="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" kind="function"><name>~FieldOfView</name></member>
     <member refid="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76" kind="function"><name>contains</name></member>
+    <member refid="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7" kind="function"><name>contains</name></member>
     <member refid="classastrea_1_1trace_1_1FieldOfView_1aecfc83f0135def39939cce4108753388" kind="function"><name>max_half_angle</name></member>
   </compound>
   <compound refid="classastrea_1_1trace_1_1FoldsOfCoverage" kind="class"><name>astrea::trace::FoldsOfCoverage</name>
-    <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a285ab2f128bfe074c1a37fb8968e633c" kind="typedef"><name>iterator</name></member>
-    <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1af0ca65225319eb7c6b9827c69c737c7b" kind="typedef"><name>const_iterator</name></member>
+    <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ab90c7e28e3b9f0e3de131e37dfce878e" kind="typedef"><name>iterator</name></member>
+    <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1ae43a140acfc4cb54993d1acda7332609" kind="typedef"><name>const_iterator</name></member>
     <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a167ecab77a549778565024623685c802" kind="variable"><name>_folds</name></member>
     <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a534e7eb286e4d95fb2a044c57d4e0a33" kind="variable"><name>_stats</name></member>
     <member refid="classastrea_1_1trace_1_1FoldsOfCoverage_1a0e43c94d84b342bb7106cea5cc0fc246" kind="function"><name>FoldsOfCoverage</name></member>
@@ -232,6 +242,24 @@
     <member refid="structastrea_1_1trace_1_1GeographicBin_1a96f14e937527a8c7abccbe402395f4d1" kind="variable"><name>groundPointIndices</name></member>
     <member refid="structastrea_1_1trace_1_1GeographicBin_1af32075b648fc0d7955bdcd55e81bb8ef" kind="function"><name>contains</name></member>
   </compound>
+  <compound refid="classastrea_1_1trace_1_1GeoRegion" kind="class"><name>astrea::trace::GeoRegion</name>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1adf059c68835d4ac29d620b349243d478" kind="typedef"><name>Ring</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a2e3f863a9f1d0424429bbfe09e0e0fc2" kind="typedef"><name>Polygon</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1abc2f8702b3610761c3c4704a05620eef" kind="variable"><name>_polygons</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a9129993f6855b03d7a873bbe846f3237" kind="variable"><name>_name</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a2f1fbbb8931bd77cce5bf47d5961cae7" kind="function"><name>GeoRegion</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a477d4413ea55a5c3b9af9c3015c849c2" kind="function"><name>GeoRegion</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a6494ca2422f0219b0977ae969e3ef8fb" kind="function"><name>operator|=</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1aec4a0c242353fc78174e2780573df23a" kind="function"><name>contains</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1ac9d3a9a5abd0e0ce3e0a5d6845013dae" kind="function"><name>lat_bounds</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a3b58c10547873c33186259f69da28d0e" kind="function"><name>lon_bounds</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a10815c28759c1dcf42340239f16cea2f" kind="function"><name>get_name</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a4d4f8aaac3e86caa447f55e955f648c6" kind="function"><name>empty</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1aadd515b6f601f51da3dad126361c5db5" kind="function"><name>country</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a60008946b2227bfb0e2f051a74845000" kind="function"><name>ocean</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1a50383f47d1ddc78ad98bb345e1f5a1b6" kind="function"><name>from_geojson</name></member>
+    <member refid="classastrea_1_1trace_1_1GeoRegion_1ac04104115591028f3ce3b3c63ab863e2" kind="function"><name>add_polygon</name></member>
+  </compound>
   <compound refid="classastrea_1_1trace_1_1Grid" kind="class"><name>astrea::trace::Grid</name>
     <member refid="classastrea_1_1trace_1_1Grid_1a450b6bb9d5126d0086a108922360566b" kind="typedef"><name>Point</name></member>
     <member refid="classastrea_1_1trace_1_1Grid_1a8fb1a15f168eb88d1a76f08c795e29af" kind="typedef"><name>iterator</name></member>
@@ -241,6 +269,7 @@
     <member refid="classastrea_1_1trace_1_1Grid_1aff380ed3514ec9e771b49d5d45b6bdd8" kind="function"><name>Grid</name></member>
     <member refid="classastrea_1_1trace_1_1Grid_1a6b7d7882a6a844fc69cdba172c1a6cf7" kind="function"><name>Grid</name></member>
     <member refid="classastrea_1_1trace_1_1Grid_1adfb30d1a3bb69974823762f33b011e6e" kind="function"><name>Grid</name></member>
+    <member refid="classastrea_1_1trace_1_1Grid_1a3e105ed1e023dfce853dcbedc28571a1" kind="function"><name>Grid</name></member>
     <member refid="classastrea_1_1trace_1_1Grid_1a78f005879911c679594aec33f0e633e0" kind="function"><name>~Grid</name></member>
     <member refid="classastrea_1_1trace_1_1Grid_1aa7c30c713ee89466365308c27419300c" kind="function"><name>get_grid_type</name></member>
     <member refid="classastrea_1_1trace_1_1Grid_1a1588d27b21c5a998d78498cf2e650592" kind="function"><name>size</name></member>
@@ -266,12 +295,16 @@
     <member refid="classastrea_1_1trace_1_1Grid_1a2b68869f2d082da495c01c7a22613630" kind="function"><name>create_uniformly_spaced_vector</name></member>
   </compound>
   <compound refid="structastrea_1_1trace_1_1GridSettings" kind="struct"><name>astrea::trace::GridSettings</name>
-    <member refid="structastrea_1_1trace_1_1GridSettings_1a0f5f217e1a4fbaea014044dd7796ab95" kind="variable"><name>type</name></member>
+    <member refid="structastrea_1_1trace_1_1GridSettings_1a9cc3c312cd7cba78eb4264d9ca334f91" kind="variable"><name>type</name></member>
     <member refid="structastrea_1_1trace_1_1GridSettings_1ab7ccac92988018b84724760f533a4de5" kind="variable"><name>spacing</name></member>
-    <member refid="structastrea_1_1trace_1_1GridSettings_1a94911ea80bd8835fa758db85d5daa957" kind="variable"><name>latRange</name></member>
-    <member refid="structastrea_1_1trace_1_1GridSettings_1ad8efddf5f6e0fee3f6e64f994d814001" kind="variable"><name>lonRange</name></member>
+    <member refid="structastrea_1_1trace_1_1GridSettings_1a237ef9b25ce57741e850e9de878df463" kind="variable"><name>weight</name></member>
+    <member refid="structastrea_1_1trace_1_1GridSettings_1a5b59ce81862640185007183f22e25a7b" kind="variable"><name>latRange</name></member>
+    <member refid="structastrea_1_1trace_1_1GridSettings_1a8e8d8addb908169ba87222c71c25a167" kind="variable"><name>lonRange</name></member>
+    <member refid="structastrea_1_1trace_1_1GridSettings_1a12ecabd121a677df848a2209e6dfc3ce" kind="variable"><name>region</name></member>
     <member refid="structastrea_1_1trace_1_1GridSettings_1adbc2d04551bf94cd343c909c090c70b9" kind="function"><name>GridSettings</name></member>
     <member refid="structastrea_1_1trace_1_1GridSettings_1a38fec2af578c41b5b790fd7fa594adb1" kind="function"><name>GridSettings</name></member>
+    <member refid="structastrea_1_1trace_1_1GridSettings_1a22d9df361aa1085d40a1ef81022779c3" kind="function"><name>parse_type</name></member>
+    <member refid="structastrea_1_1trace_1_1GridSettings_1a961eaea5528053dbd06efb463a0c1aff" kind="function"><name>names</name></member>
   </compound>
   <compound refid="classastrea_1_1trace_1_1GroundArchitecture" kind="class"><name>astrea::trace::GroundArchitecture</name>
     <member refid="classastrea_1_1trace_1_1GroundArchitecture_1ab8f5656df866403bb544064e54a64135" kind="typedef"><name>Station</name></member>
@@ -362,6 +395,11 @@
   <compound refid="structstd_1_1less_3_01astrea_1_1trace_1_1IdPair_01_4" kind="struct"><name>std::less&lt; astrea::trace::IdPair &gt;</name>
     <member refid="structstd_1_1less_3_01astrea_1_1trace_1_1IdPair_01_4_1a27f6193445ffd68d9703ed20d7060ce5" kind="function"><name>operator()</name></member>
   </compound>
+  <compound refid="structastrea_1_1trace_1_1MonteCarloRun" kind="struct"><name>astrea::trace::MonteCarloRun</name>
+    <member refid="structastrea_1_1trace_1_1MonteCarloRun_1a1f610f563a05ab739b9f46f2cbd69853" kind="variable"><name>index</name></member>
+    <member refid="structastrea_1_1trace_1_1MonteCarloRun_1ad13415ee1f2a4406dd10b8aeb65c22b3" kind="variable"><name>config</name></member>
+    <member refid="structastrea_1_1trace_1_1MonteCarloRun_1a9fe20773ea6ce143df14994ec45fc04f" kind="variable"><name>parameters</name></member>
+  </compound>
   <compound refid="structastrea_1_1trace_1_1OutputSettings" kind="struct"><name>astrea::trace::OutputSettings</name>
     <member refid="structastrea_1_1trace_1_1OutputSettings_1ad505da3fe338570f6092b3030a75e766" kind="variable"><name>outdir</name></member>
     <member refid="structastrea_1_1trace_1_1OutputSettings_1a4e5c272016897917bef667cbcde8f268" kind="variable"><name>dbName</name></member>
@@ -396,7 +434,7 @@
     <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a398ce6e768a32ffd8c4e497ec2aa1345" kind="function"><name>PolygonalFieldOfView</name></member>
     <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1aed8b1a5d877e7fa808f2fc131fde4e7f" kind="function"><name>PolygonalFieldOfView</name></member>
     <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1ae1ad07b56ac0f6c8918df5677eeb3180" kind="function"><name>~PolygonalFieldOfView</name></member>
-    <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a94e74f07885ff88b1099a5280eb65b4d" kind="function"><name>contains</name></member>
+    <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c6a2bdc54211d085e71b38dff529b9f" kind="function"><name>contains</name></member>
     <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1ac3b66a99fa67b73802346d2693cdcdc7" kind="function"><name>max_half_angle</name></member>
     <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a7c1c848443028ab3115d6886b48571d7" kind="function"><name>find_min_and_max_angles</name></member>
     <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a31473aee8361b7f92306307fdab8a78b" kind="function"><name>build_polygon</name></member>
@@ -427,6 +465,16 @@
     <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a06f42116b8fab3ef09f046f77fc5f333" kind="variable"><name>avgTime</name></member>
     <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a8fa9da1939e71467aee9f996f998629d" kind="variable"><name>maxTime</name></member>
     <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a7a1e02d8f3b01075b90304d334e3d48e" kind="variable"><name>percentiles</name></member>
+  </compound>
+  <compound refid="classastrea_1_1trace_1_1RectangularFieldOfView" kind="class"><name>astrea::trace::RectangularFieldOfView</name>
+    <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a56a51279c8789de6d5c562bf4d08a701" kind="variable"><name>_tanHalfCrossTrack</name></member>
+    <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a3b548c5e4ec42e3fd782179d1d8ff45e" kind="variable"><name>_tanHalfAlongTrack</name></member>
+    <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1aaf55bd5a5b4dc1629826198714284242" kind="variable"><name>_maxHalfAngle</name></member>
+    <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a42a9eb26fa09e21dc169a54e0d3f049b" kind="function"><name>RectangularFieldOfView</name></member>
+    <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1acc437ff0b1c649e56c5b0ee30eb571cb" kind="function"><name>~RectangularFieldOfView</name></member>
+    <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a5e279c162bad07b977469db198894afd" kind="function"><name>contains</name></member>
+    <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1ad1415a7f671052ede7f44515fc7626b4" kind="function"><name>contains</name></member>
+    <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a639dd965df180737543ade6621a3fbde" kind="function"><name>max_half_angle</name></member>
   </compound>
   <compound refid="classastrea_1_1trace_1_1RiseSetArray" kind="class"><name>astrea::trace::RiseSetArray</name>
     <member refid="classastrea_1_1trace_1_1RiseSetArray_1ab256024b973b212c6311954db59e61e8" kind="typedef"><name>iterator</name></member>
@@ -510,11 +558,17 @@
     <member refid="classastrea_1_1trace_1_1SensorParameters_1a83c96f21e33ce56aebc0705d7237613f" kind="function"><name>get_fov</name></member>
     <member refid="classastrea_1_1trace_1_1SensorParameters_1a5c7a6dc96910faed8201d4e65e4bd07a" kind="function"><name>set_fov</name></member>
   </compound>
+  <compound refid="structastrea_1_1trace_1_1SensorPointing" kind="struct"><name>astrea::trace::SensorPointing</name>
+    <member refid="structastrea_1_1trace_1_1SensorPointing_1ae1ed3b0734f793515305a410e4d6b52f" kind="variable"><name>boresight</name></member>
+    <member refid="structastrea_1_1trace_1_1SensorPointing_1a64155321e72a150a415d5cf119dcf9df" kind="variable"><name>alongTrack</name></member>
+  </compound>
   <compound refid="structastrea_1_1trace_1_1SensorSettings" kind="struct"><name>astrea::trace::SensorSettings</name>
     <member refid="structastrea_1_1trace_1_1SensorSettings_1aa43bb34337df2ad1f3db51b6ec42a834" kind="variable"><name>name</name></member>
     <member refid="structastrea_1_1trace_1_1SensorSettings_1a16cde7b3418aec3f4811bc02b57dcc52" kind="variable"><name>type</name></member>
     <member refid="structastrea_1_1trace_1_1SensorSettings_1a332104afbd06a285832ab6aa17ef8076" kind="variable"><name>halfConeAngle</name></member>
-    <member refid="structastrea_1_1trace_1_1SensorSettings_1a19cf9e9ec2c05b3f342319c17653fe02" kind="variable"><name>boresight</name></member>
+    <member refid="structastrea_1_1trace_1_1SensorSettings_1a692a0ba407c753e2bceed2d4969c5ec4" kind="variable"><name>halfCrossTrack</name></member>
+    <member refid="structastrea_1_1trace_1_1SensorSettings_1a53473f3decdab66a572265ff285c444c" kind="variable"><name>halfAlongTrack</name></member>
+    <member refid="structastrea_1_1trace_1_1SensorSettings_1ae355fff2d83cd9e3d0be83445743baa0" kind="variable"><name>boresight</name></member>
     <member refid="structastrea_1_1trace_1_1SensorSettings_1a500533fb35582e91df29b6a59b580a0d" kind="function"><name>SensorSettings</name></member>
     <member refid="structastrea_1_1trace_1_1SensorSettings_1a441d5b7ebb51d9aa30ed70a8c065c5d3" kind="function"><name>SensorSettings</name></member>
   </compound>
@@ -524,9 +578,10 @@
     <member refid="classastrea_1_1trace_1_1SpatialIndex_1a3ec01f9b2a9a6a628e72993c67de6787" kind="variable"><name>_nLonBins</name></member>
     <member refid="classastrea_1_1trace_1_1SpatialIndex_1ad785294f5324a7ef7551d7686c6a205f" kind="variable"><name>_bins</name></member>
     <member refid="classastrea_1_1trace_1_1SpatialIndex_1aae631fecdba886f07b359e602d208f0f" kind="function"><name>SpatialIndex</name></member>
-    <member refid="classastrea_1_1trace_1_1SpatialIndex_1a5f31e8859e370796d3a99e2d24f49c05" kind="function"><name>SpatialIndex</name></member>
+    <member refid="classastrea_1_1trace_1_1SpatialIndex_1ac7f582a1124b6430702bb9c7ef0bbee9" kind="function"><name>SpatialIndex</name></member>
     <member refid="classastrea_1_1trace_1_1SpatialIndex_1a555bbe79be77a9e687ef302284507ac4" kind="function"><name>add_ground_point</name></member>
     <member refid="classastrea_1_1trace_1_1SpatialIndex_1a81f9dc5b3184191688ffd1f58df618c7" kind="function"><name>get_nearby_ground_points</name></member>
+    <member refid="classastrea_1_1trace_1_1SpatialIndex_1a5465dbac37d2cb901ccfa81bc481134c" kind="function"><name>get_nearby_ground_points</name></member>
     <member refid="classastrea_1_1trace_1_1SpatialIndex_1a6d8e8863c305d152fc236bb4adb11e20" kind="function"><name>get_all_ground_points</name></member>
     <member refid="classastrea_1_1trace_1_1SpatialIndex_1a48e8c8ddf487a01ac26db232de1284fa" kind="function"><name>clear</name></member>
     <member refid="classastrea_1_1trace_1_1SpatialIndex_1a39415e6c02e1c57b135cbf16d96ad668" kind="function"><name>get_lat_bin_index</name></member>
@@ -549,7 +604,7 @@
   <compound refid="structastrea_1_1trace_1_1TraceConfig" kind="struct"><name>astrea::trace::TraceConfig</name>
     <member refid="structastrea_1_1trace_1_1TraceConfig_1a0546da7bf4c36c98ea0b31910e7471f6" kind="variable"><name>analysisSettings</name></member>
     <member refid="structastrea_1_1trace_1_1TraceConfig_1ac73bcbd566100435f0146079215ecb91" kind="variable"><name>constellationSettings</name></member>
-    <member refid="structastrea_1_1trace_1_1TraceConfig_1abfd39c34653869842a8d8603727b3aab" kind="variable"><name>sensorSettings</name></member>
+    <member refid="structastrea_1_1trace_1_1TraceConfig_1a2ca96e4fce551b8fcdd9b948a28eab61" kind="variable"><name>sensorSettings</name></member>
     <member refid="structastrea_1_1trace_1_1TraceConfig_1a4c616cae4df69ca8a32a88fdde4027f2" kind="variable"><name>groundSettings</name></member>
     <member refid="structastrea_1_1trace_1_1TraceConfig_1a2364d93586c5719c7e07dc0330221a9d" kind="variable"><name>outputSettings</name></member>
     <member refid="structastrea_1_1trace_1_1TraceConfig_1a3e19b5c03aaab5ce82ae3fda88af97b1" kind="function"><name>TraceConfig</name></member>
@@ -559,11 +614,11 @@
     <member refid="classastrea_1_1trace_1_1Viewer_1a3820234d00fc9bb42c33f9d84339f63e" kind="function"><name>Viewer</name></member>
     <member refid="classastrea_1_1trace_1_1Viewer_1a6ea664e16ce300a280f02f1b01c6294d" kind="function"><name>Viewer</name></member>
     <member refid="classastrea_1_1trace_1_1Viewer_1a3f794b31a184b07044fc1a46e436f92b" kind="function"><name>~Viewer</name></member>
-    <member refid="classastrea_1_1trace_1_1Viewer_1a8808274d1fa9589e17d57475a8e20eae" kind="function"><name>get_id</name></member>
+    <member refid="classastrea_1_1trace_1_1Viewer_1ad59b275f3533a7d0f52c6b807506e4e4" kind="function"><name>get_id</name></member>
     <member refid="classastrea_1_1trace_1_1Viewer_1a513a18cb9ce42ff994d98a34adea411b" kind="function"><name>get_name</name></member>
     <member refid="classastrea_1_1trace_1_1Viewer_1a4039f09099ebc6ad94b6e5abd82411be" kind="function"><name>get_mass</name></member>
-    <member refid="classastrea_1_1trace_1_1Viewer_1a4917ec9cf49138d4958db447dc018a9e" kind="function"><name>get_position</name></member>
-    <member refid="classastrea_1_1trace_1_1Viewer_1aecc380685935a6b2839558c4f820c655" kind="function"><name>get_velocity</name></member>
+    <member refid="classastrea_1_1trace_1_1Viewer_1ab76182b2e0603def67308dd9775617aa" kind="function"><name>get_position</name></member>
+    <member refid="classastrea_1_1trace_1_1Viewer_1a01193aa2eb4808dd12e3939b8003c78b" kind="function"><name>get_velocity</name></member>
   </compound>
   <compound refid="conceptastrea_1_1trace_1_1HasSize" kind="concept"><name>astrea::trace::HasSize</name>
   </compound>
@@ -594,20 +649,21 @@
     <member refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4aa9cc6ba9c88824eab6a1726f408bc517e" kind="enumvalue"><name>WEIGHTED_NS</name></member>
     <member refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4aa6da717095ae1c345cef22912acb622a7" kind="enumvalue"><name>WEIGHTED_EW</name></member>
     <member refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4aaa60a6a471c0681e5a49c4f5d00f6bc5a" kind="enumvalue"><name>MANUAL</name></member>
-    <member refid="Plotter_8hpp_1a6577a4b6ee15f2bc01192d4e545278e5" kind="typedef"><name>ViewerConstellation</name></member>
-    <member refid="PositionCache_8hpp_1afe793f30269c8d02fd6e9d89649ff7c9" kind="typedef"><name>EcefRadiusVec</name></member>
-    <member refid="CircularFieldOfView_8cpp_1ab92356a7ce98b80bb5915098ef85764a" kind="typedef"><name>EciRadiusVec</name></member>
-    <member refid="Sensor_8hpp_1a28fece046a4c051e91df7fe3f68f9e11" kind="typedef"><name>SensorPlatform</name></member>
-    <member refid="typedefs_8hpp_1a433642ed3c2878bcde24598bdf615893" kind="typedef"><name>EnumType</name></member>
-    <member refid="typedefs_8hpp_1a1f5b508729d8e61c11b9fadb9f101bb4" kind="typedef"><name>LatLon</name></member>
-    <member refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kind="typedef"><name>LatRange</name></member>
-    <member refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kind="typedef"><name>LonRange</name></member>
-    <member refid="typedefs_8hpp_1aba5ee9c881a98fb1fdd78cce68fdc378" kind="typedef"><name>DateVector</name></member>
-    <member refid="typedefs_8hpp_1a6e01e2965d87fedc35dcd4b9da8bf8fa" kind="typedef"><name>ViewerRefVec</name></member>
-    <member refid="typedefs_8hpp_1a58a4b43ed97587828db93eab81e2fafb" kind="typedef"><name>GroundStationRefVec</name></member>
-    <member refid="typedefs_8hpp_1a343001e7eb8323eb6ee3ff0f3c3a35a4" kind="typedef"><name>GroundPointRefVec</name></member>
-    <member refid="typedefs_8hpp_1ad15872bf64dbeccb549ccad1986be66d" kind="typedef"><name>PairVec</name></member>
-    <member refid="typedefs_8hpp_1adec0f497a15d2aa470499fdac84de9f7" kind="typedef"><name>BoresightTable</name></member>
+    <member refid="Plotter_8hpp_1a185f47ce9ba35b9dcd23ed8ede2f1560" kind="typedef"><name>ViewerConstellation</name></member>
+    <member refid="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" kind="typedef"><name>EcefRadiusVec</name></member>
+    <member refid="CircularFieldOfView_8cpp_1aac0ae879361ff03c9a8bed259449bf15" kind="typedef"><name>EciRadiusVec</name></member>
+    <member refid="Sensor_8hpp_1a4d70b3c8b277c94caa10a369c220cb45" kind="typedef"><name>SensorPlatform</name></member>
+    <member refid="typedefs_8hpp_1ae3f6dec9c7d48e54f0d6f4684de89b6a" kind="typedef"><name>EnumType</name></member>
+    <member refid="typedefs_8hpp_1ac790d4e4cdccc6a105c5ef7d2100e680" kind="typedef"><name>LatLon</name></member>
+    <member refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kind="typedef"><name>LatRange</name></member>
+    <member refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kind="typedef"><name>LonRange</name></member>
+    <member refid="typedefs_8hpp_1aed62770c07c91d74dfb4aacb676f13e5" kind="typedef"><name>EciToEcefDcm</name></member>
+    <member refid="typedefs_8hpp_1a62110f7fdbd007ff4fbef921bcdb62d9" kind="typedef"><name>DateVector</name></member>
+    <member refid="typedefs_8hpp_1a84a0f648fc45f43bde0a314ee50e611c" kind="typedef"><name>ViewerRefVec</name></member>
+    <member refid="typedefs_8hpp_1af828bef9a4f12123fdd170d18d233248" kind="typedef"><name>GroundStationRefVec</name></member>
+    <member refid="typedefs_8hpp_1aaf80ea565ac17149e0085f9112168d4c" kind="typedef"><name>GroundPointRefVec</name></member>
+    <member refid="typedefs_8hpp_1ae2eb26d94f3dde5d0942192a8ea31b96" kind="typedef"><name>PairVec</name></member>
+    <member refid="typedefs_8hpp_1ae0a09e5caf3e469650d6c09866ab7baa" kind="typedef"><name>PointingTable</name></member>
     <member refid="Stats_8hpp_1aa805cd28f9825ba3b62958800fb83217" kind="variable"><name>DEFAULT_PERCENTILES</name></member>
     <member refid="enums_8hpp_1a744e83b01257ef3f1e19038d58f195cf" kind="variable"><name>ALL_STAT_TYPES</name></member>
     <member refid="enums_8hpp_1a60efc7c8de173c11236e5c400d6760ad" kind="variable"><name>STAT_TYPE_STRINGS</name></member>
@@ -617,8 +673,13 @@
     <member refid="enums_8hpp_1ad5f1557d53b44f838eb11362a9ca6afd" kind="variable"><name>ACCESS_METRIC_STRINGS</name></member>
     <member refid="enums_8hpp_1ab3e624800826bc5d851135ea3f3285de" kind="variable"><name>ALL_GRID_TYPES</name></member>
     <member refid="enums_8hpp_1af6ffba5dd455b32385610d986959e62e" kind="variable"><name>GRID_TYPE_STRINGS</name></member>
+    <member refid="analysis_8cpp_1a9c09bf9dc2fc9b52310db4ea3a605162" kind="function"><name>quote_shell_argument</name></member>
     <member refid="analysis_8cpp_1a1e87b5657ee989bec5220a6c223e7c19" kind="function"><name>propagate_and_run_access_analysis</name></member>
     <member refid="analysis_8cpp_1a06af763838a86e16bcb5e87723f541ac" kind="function"><name>run_trace_analysis</name></member>
+    <member refid="analysis_8cpp_1a5218a9fdda53a1c46274313395b1a81f" kind="function"><name>plot_monte_carlo_results</name></member>
+    <member refid="MonteCarlo_8cpp_1a454a1a867baced0cd4b6b5dd67615ff0" kind="function"><name>expand_monte_carlo</name></member>
+    <member refid="MonteCarlo_8cpp_1a3552c389531189c2eada9eeba9b82f37" kind="function"><name>clear_previous_monte_carlo_results</name></member>
+    <member refid="MonteCarlo_8cpp_1af5531691219d0f8e89b39f75991fb173" kind="function"><name>monte_carlo_manifest</name></member>
     <member refid="output_8hpp_1ac3903f13ee71145329aeae88d4e04524" kind="function"><name>make_database_storage</name></member>
     <member refid="output_8hpp_1ab8f1484c3c3060a93c3bb00c1efb73a1" kind="function"><name>get_object_name_from_id</name></member>
     <member refid="FieldOfView_8cpp_1affa19a9aa828894a4617995076cfcb38" kind="function"><name>calculate_angle_between_vectors</name></member>
@@ -631,11 +692,15 @@
     <member refid="riseset__utils_8cpp_1a7cd188aabd3d2dd2bd78b147085e0a87" kind="function"><name>riseset_difference</name></member>
     <member refid="RiseSetArray_8cpp_1aa789a66bcde8642549ad9900cb43fe6a" kind="function"><name>operator&lt;&lt;</name></member>
   </compound>
-  <compound refid="namespaceastrea_1_1trace_1_1_0d0" kind="namespace"><name>astrea::trace::@0</name>
+  <compound refid="namespaceastrea_1_1trace_1_1_0d203301006110211050323166154011133017364347115305" kind="namespace"><name>astrea::trace::@203301006110211050323166154011133017364347115305</name>
+  </compound>
+  <compound refid="namespaceastrea_1_1trace_1_1_0d206310261355013021137126272200343306366373162305" kind="namespace"><name>astrea::trace::@206310261355013021137126272200343306366373162305</name>
+  </compound>
+  <compound refid="namespaceastrea_1_1trace_1_1_0d276363356267257220005072016375011350276176176037" kind="namespace"><name>astrea::trace::@276363356267257220005072016375011350276176176037</name>
   </compound>
   <compound refid="namespaceastrea_1_1trace_1_1plotting" kind="namespace"><name>astrea::trace::plotting</name>
   </compound>
-  <compound refid="namespaceastrea_1_1trace_1_1plotting_1_1_0d4" kind="namespace"><name>astrea::trace::plotting::@4</name>
+  <compound refid="namespaceastrea_1_1trace_1_1plotting_1_1_0d373150206240176301043375116331142173050131212102" kind="namespace"><name>astrea::trace::plotting::@373150206240176301043375116331142173050131212102</name>
   </compound>
   <compound refid="namespaceastro" kind="namespace"><name>astro</name>
   </compound>
@@ -656,6 +721,10 @@
   <compound refid="analysis_8cpp" kind="file"><name>analysis.cpp</name>
   </compound>
   <compound refid="analysis_8hpp" kind="file"><name>analysis.hpp</name>
+  </compound>
+  <compound refid="MonteCarlo_8cpp" kind="file"><name>MonteCarlo.cpp</name>
+  </compound>
+  <compound refid="MonteCarlo_8hpp" kind="file"><name>MonteCarlo.hpp</name>
   </compound>
   <compound refid="Plotter_8cpp" kind="file"><name>Plotter.cpp</name>
   </compound>
@@ -694,6 +763,10 @@
   </compound>
   <compound refid="AccessObject_8hpp" kind="file"><name>AccessObject.hpp</name>
   </compound>
+  <compound refid="GeoRegion_8cpp" kind="file"><name>GeoRegion.cpp</name>
+  </compound>
+  <compound refid="GeoRegion_8hpp" kind="file"><name>GeoRegion.hpp</name>
+  </compound>
   <compound refid="Grid_8hpp" kind="file"><name>Grid.hpp</name>
   </compound>
   <compound refid="GroundArchitecture_8hpp" kind="file"><name>GroundArchitecture.hpp</name>
@@ -717,6 +790,10 @@
   <compound refid="PolygonalFieldOfView_8cpp" kind="file"><name>PolygonalFieldOfView.cpp</name>
   </compound>
   <compound refid="PolygonalFieldOfView_8hpp" kind="file"><name>PolygonalFieldOfView.hpp</name>
+  </compound>
+  <compound refid="RectangularFieldOfView_8cpp" kind="file"><name>RectangularFieldOfView.cpp</name>
+  </compound>
+  <compound refid="RectangularFieldOfView_8hpp" kind="file"><name>RectangularFieldOfView.hpp</name>
   </compound>
   <compound refid="Sensor_8cpp" kind="file"><name>Sensor.cpp</name>
   </compound>

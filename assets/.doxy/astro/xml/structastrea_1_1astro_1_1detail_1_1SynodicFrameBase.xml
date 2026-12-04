@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1detail_1_1SynodicFrameBase" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::detail::SynodicFrameBase</compoundname>
     <derivedcompoundref refid="structastrea_1_1astro_1_1SynodicFrame" prot="public" virt="non-virtual">astrea::astro::SynodicFrame&lt;&quot;Earth-Moon Synodic Frame&quot;, barycenters::EarthMoonBarycenter, planets::Earth, moons::Moon &gt;</derivedcompoundref>
@@ -17,6 +17,12 @@
     <detaileddescription>
     </detaileddescription>
     <inheritancegraph>
+      <node id="20">
+        <label>astrea::astro::SynodicFrame&lt; _name_, _origin_, _primary_, _secondary_ &gt;</label>
+        <link refid="structastrea_1_1astro_1_1SynodicFrame"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="2">
         <label>astrea::astro::SynodicFrame&lt;&quot;Earth-Moon Synodic Frame&quot;, barycenters::EarthMoonBarycenter, planets::Earth, moons::Moon &gt;</label>
         <link refid="structastrea_1_1astro_1_1SynodicFrame"/>
@@ -67,12 +73,6 @@
       </node>
       <node id="18">
         <label>astrea::astro::SynodicFrame&lt;&quot;Venus-Sun Synodic Frame&quot;, barycenters::VenusSunBarycenter, planets::Venus, star::Sun &gt;</label>
-        <link refid="structastrea_1_1astro_1_1SynodicFrame"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="20">
-        <label>astrea::astro::SynodicFrame&lt; _name_, _origin_, _primary_, _secondary_ &gt;</label>
         <link refid="structastrea_1_1astro_1_1SynodicFrame"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>

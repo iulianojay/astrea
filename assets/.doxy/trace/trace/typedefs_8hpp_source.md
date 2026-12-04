@@ -34,6 +34,8 @@ using EciRadiusVec = astro::CartesianVector<Distance, astro::frames::earth::icrf
 
 using EcefRadiusVec = astro::CartesianVector<Distance, astro::frames::earth::earth_fixed>;
 
+using EciToEcefDcm = astro::DCM<astro::frames::earth::icrf, astro::frames::earth::earth_fixed>;
+
 using DateVector = std::vector<astro::Date>;
 
 using ViewerConstellation = astro::Constellation<Viewer>;
@@ -46,7 +48,12 @@ using GroundPointRefVec = std::vector<std::shared_ptr<GroundPoint<astro::planets
 
 using PairVec = std::vector<std::pair<std::size_t, std::size_t>>;
 
-using BoresightTable = std::vector<std::vector<EciRadiusVec>>;
+struct SensorPointing {
+    EcefRadiusVec boresight;  
+    EcefRadiusVec alongTrack; 
+};
+
+using PointingTable = std::vector<std::vector<SensorPointing>>;
 
 } // namespace trace
 } // namespace astrea

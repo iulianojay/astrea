@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1PrimaryFrameSelection" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::PrimaryFrameSelection</compoundname>
+    <includes refid="frame__registry_8fwd_8hpp" local="no">frame_registry.fwd.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename</type>
+        <defval>void</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1PrimaryFrameSelection_1ac150d870b255ab39d175825a7cb772e5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::PrimaryFrameSelection&lt; typename &gt;::body</definition>
+        <argsstring></argsstring>
+        <name>body</name>
+        <qualifiedname>astrea::astro::PrimaryFrameSelection::body</qualifiedname>
+        <initializer>= <ref refid="structastrea_1_1astro_1_1planets_1_1Earth" kindref="compound">planets::Earth</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/frame_registry.fwd.hpp" line="79" column="27" bodyfile="astrea/astro/astro/frames/definitions/frame_registry.fwd.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1PrimaryFrameSelection_1a5e979708ab5111f5733b31edc8ad3891" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::PrimaryFrameSelection&lt; typename &gt;::axis</definition>
+        <argsstring></argsstring>
+        <name>axis</name>
+        <qualifiedname>astrea::astro::PrimaryFrameSelection::axis</qualifiedname>
+        <initializer>= <ref refid="structastrea_1_1astro_1_1axes_1_1icrf" kindref="compound">axes::icrf</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/frame_registry.fwd.hpp" line="80" column="27" bodyfile="astrea/astro/astro/frames/definitions/frame_registry.fwd.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Compile-time selection of astrea&apos;s primary inertial frame. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Users may specialize this trait before including headers that depend on frames::primary (for example <ref refid="frame__registry_8hpp" kindref="compound">frame_registry.hpp</ref> / <ref refid="astro_8hpp" kindref="compound">astro.hpp</ref>).</para>
+<para>Example: <programlisting><codeline><highlight class="preprocessor">#include<sp/>&lt;astro/frames/definitions/frame_registry.fwd.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astrea::astro<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;&gt;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1astro_1_1PrimaryFrameSelection" kindref="compound">PrimaryFrameSelection</ref>&lt;&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>body<sp/>=<sp/>planets::Mars;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>axis<sp/>=<sp/>axes::j2000;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>};</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/frames/definitions/frame_registry.fwd.hpp" line="78" column="1" bodyfile="astrea/astro/astro/frames/definitions/frame_registry.fwd.hpp" bodystart="78" bodyend="81"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1PrimaryFrameSelection_1a5e979708ab5111f5733b31edc8ad3891" prot="public" virt="non-virtual"><scope>astrea::astro::PrimaryFrameSelection</scope><name>axis</name></member>
+      <member refid="structastrea_1_1astro_1_1PrimaryFrameSelection_1ac150d870b255ab39d175825a7cb772e5" prot="public" virt="non-virtual"><scope>astrea::astro::PrimaryFrameSelection</scope><name>body</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

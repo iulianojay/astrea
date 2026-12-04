@@ -23,6 +23,8 @@
 | ---: | :--- |
 | file | [**AccessAnalyzer.cpp**](AccessAnalyzer_8cpp.md) <br> |
 | file | [**AccessAnalyzer.hpp**](AccessAnalyzer_8hpp.md) <br>_Header file for access analysis functions in the astrea access library._  |
+| file | [**MonteCarlo.cpp**](MonteCarlo_8cpp.md) <br> |
+| file | [**MonteCarlo.hpp**](MonteCarlo_8hpp.md) <br>_Expands a trace configuration with a "monte\_carlo" block into one configuration per parameter combination._  |
 | file | [**PositionCache.cpp**](PositionCache_8cpp.md) <br> |
 | file | [**PositionCache.hpp**](PositionCache_8hpp.md) <br>_Header file for position caching trace library._  |
 | file | [**SpatialIndex.cpp**](SpatialIndex_8cpp.md) <br> |

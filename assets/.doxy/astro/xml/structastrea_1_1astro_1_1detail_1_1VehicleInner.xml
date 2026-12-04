@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1detail_1_1VehicleInner" kind="struct" language="C++" prot="public" final="yes">
     <compoundname>astrea::astro::detail::VehicleInner</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1detail_1_1VehicleInnerBase" prot="public" virt="non-virtual">astrea::astro::detail::VehicleInnerBase</basecompoundref>
@@ -49,7 +49,7 @@
         <name>VehicleInner</name>
         <qualifiedname>astrea::astro::detail::VehicleInner::VehicleInner</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" kindref="compound">VehicleInner</ref> &amp;</type>
+          <type>const VehicleInner &amp;</type>
         </param>
         <briefdescription>
 <para>Deleted copy assignment operator. </para>
@@ -67,7 +67,7 @@
         <name>VehicleInner</name>
         <qualifiedname>astrea::astro::detail::VehicleInner::VehicleInner</qualifiedname>
         <param>
-          <type><ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" kindref="compound">VehicleInner</ref> &amp;&amp;</type>
+          <type>VehicleInner &amp;&amp;</type>
         </param>
         <briefdescription>
 <para>Deleted move assignment operator. </para>
@@ -79,13 +79,13 @@
         <location file="astrea/astro/astro/platforms/Vehicle.hpp" line="290" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1VehicleInner_1abbf75fb5646959d20d498243f77d4cc2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" kindref="compound">VehicleInner</ref> &amp;</type>
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner_1ac9cae797e402a4facbecf46e9cac5e45" kindref="member">VehicleInner</ref> &amp;</type>
         <definition>VehicleInner &amp; astrea::astro::detail::VehicleInner&lt; T &gt;::operator=</definition>
         <argsstring>(const VehicleInner &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::detail::VehicleInner::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" kindref="compound">VehicleInner</ref> &amp;</type>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner_1ac9cae797e402a4facbecf46e9cac5e45" kindref="member">VehicleInner</ref> &amp;</type>
         </param>
         <briefdescription>
 <para>Deleted copy assignment operator. </para>
@@ -97,13 +97,13 @@
         <location file="astrea/astro/astro/platforms/Vehicle.hpp" line="295" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1VehicleInner_1ac904e8aef94ea696f103cfd7aafaf2b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" kindref="compound">VehicleInner</ref> &amp;</type>
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner_1ac9cae797e402a4facbecf46e9cac5e45" kindref="member">VehicleInner</ref> &amp;</type>
         <definition>VehicleInner &amp; astrea::astro::detail::VehicleInner&lt; T &gt;::operator=</definition>
         <argsstring>(VehicleInner &amp;&amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::detail::VehicleInner::operator=</qualifiedname>
         <param>
-          <type><ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" kindref="compound">VehicleInner</ref> &amp;&amp;</type>
+          <type><ref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner_1ac9cae797e402a4facbecf46e9cac5e45" kindref="member">VehicleInner</ref> &amp;&amp;</type>
         </param>
         <briefdescription>
 <para>Deleted move assignment operator. </para>
@@ -228,7 +228,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the vehicle. </para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1InertiaTensor" kindref="compound">InertiaTensor&lt;frames::dynamic::body&gt;</ref> The inertia tensor of the vehicle. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -792,7 +792,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the vehicle. </para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1InertiaTensor" kindref="compound">InertiaTensor&lt;frames::dynamic::body&gt;</ref> The inertia tensor of the vehicle. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -850,7 +850,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the vehicle. </para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1InertiaTensor" kindref="compound">InertiaTensor&lt;frames::dynamic::body&gt;</ref> The inertia tensor of the vehicle. </para>
 </simplesect>
 </para>
         </detaileddescription>

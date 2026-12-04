@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1SynodicAxis" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::SynodicAxis</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1Axis" prot="public" virt="non-virtual">astrea::astro::Axis&lt; _primary_.name+mp_units::symbol_text{ &quot;-&quot; }+_secondary_.name+mp_units::symbol_text{ &quot; synodic axis&quot; }&gt;</basecompoundref>
@@ -18,8 +18,8 @@
     </templateparamlist>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="structastrea_1_1astro_1_1SynodicAxis_1a0101d82022c8e4da62665142b8fa622c" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::SynodicAxis&lt; _primary_, _secondary_ &gt;::primary</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::SynodicAxis&lt; _primary_, _secondary_ &gt;::primary</definition>
         <argsstring></argsstring>
         <name>primary</name>
         <qualifiedname>astrea::astro::SynodicAxis::primary</qualifiedname>
@@ -33,8 +33,8 @@
         <location file="astrea/astro/astro/frames/framework/SynodicFrame.hpp" line="49" column="27" bodyfile="astrea/astro/astro/frames/framework/SynodicFrame.hpp" bodystart="49" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1SynodicAxis_1ae0dff3361a458465bc41267d4071cce6" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::SynodicAxis&lt; _primary_, _secondary_ &gt;::secondary</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::SynodicAxis&lt; _primary_, _secondary_ &gt;::secondary</definition>
         <argsstring></argsstring>
         <name>secondary</name>
         <qualifiedname>astrea::astro::SynodicAxis::secondary</qualifiedname>

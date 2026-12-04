@@ -121,7 +121,7 @@ template <mp_units::ReferenceOf<mp_units::dimensionless> auto R, typename Rep>
     }
 }
 
-template <mp_units::Quantity auto R, typename Rep>
+template <mp_units::Reference auto R, typename Rep>
     requires requires(Rep v, Rep w) { atan2(v, w); } || requires(Rep v, Rep w) { gcem::atan2(v, w); }
 [[nodiscard]] inline constexpr mp_units::QuantityOf<mp_units::isq::angular_measure> auto
     atan2(const mp_units::quantity<R, Rep>& y, const mp_units::quantity<R, Rep>& x) noexcept
@@ -187,6 +187,40 @@ template <mp_units::ReferenceOf<mp_units::isq::angular_measure> auto R, typename
     }
     else {
         return mp_units::quantity{ sinh(q.numerical_value_in(mp_units::si::radian)), mp_units::one };
+    }
+}
+
+template <mp_units::ReferenceOf<mp_units::dimensionless> auto R, typename Rep>
+    requires requires(Rep v) { asinh(v); } || requires(Rep v) { gcem::asinh(v); }
+[[nodiscard]] inline constexpr mp_units::QuantityOf<mp_units::isq::angular_measure> auto
+    asinh(const mp_units::quantity<R, Rep>& q) noexcept
+{
+    using gcem::asinh;
+    if constexpr (!mp_units::treat_as_floating_point<Rep>) {
+        // check what is the return type when called with the integral value
+        using rep = decltype(asinh(q.numerical_value_in(mp_units::one)));
+        // use this type ahead of calling the function to prevent narrowing if a unit conversion is needed
+        return mp_units::quantity{ asinh(value_cast<rep>(q).numerical_value_in(mp_units::one)), mp_units::si::radian };
+    }
+    else {
+        return mp_units::quantity{ asinh(q.numerical_value_in(mp_units::one)), mp_units::si::radian };
+    }
+}
+
+template <mp_units::ReferenceOf<mp_units::dimensionless> auto R, typename Rep>
+    requires requires(Rep v) { atanh(v); } || requires(Rep v) { gcem::atanh(v); }
+[[nodiscard]] inline constexpr mp_units::QuantityOf<mp_units::isq::angular_measure> auto
+    atanh(const mp_units::quantity<R, Rep>& q) noexcept
+{
+    using gcem::atanh;
+    if constexpr (!mp_units::treat_as_floating_point<Rep>) {
+        // check what is the return type when called with the integral value
+        using rep = decltype(atanh(q.numerical_value_in(mp_units::one)));
+        // use this type ahead of calling the function to prevent narrowing if a unit conversion is needed
+        return mp_units::quantity{ atanh(value_cast<rep>(q).numerical_value_in(mp_units::one)), mp_units::si::radian };
+    }
+    else {
+        return mp_units::quantity{ atanh(q.numerical_value_in(mp_units::one)), mp_units::si::radian };
     }
 }
 

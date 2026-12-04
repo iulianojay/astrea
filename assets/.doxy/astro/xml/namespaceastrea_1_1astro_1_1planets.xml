@@ -1,18 +1,18 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1planets" kind="namespace" language="C++">
     <compoundname>astrea::astro::planets</compoundname>
     <innerclass refid="structastrea_1_1astro_1_1planets_1_1BatesProfileParams" prot="public">astrea::astro::planets::BatesProfileParams</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1planets_1_1SpeciesModelParams" prot="public">astrea::astro::planets::SpeciesModelParams</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1planets_1_1Switch" prot="public">astrea::astro::planets::Switch</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1planets_1_1Output" prot="public">astrea::astro::planets::Output</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1planets_1_1Nrlmsise00Atmosphere" prot="public">astrea::astro::planets::Nrlmsise00Atmosphere</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1planets_1_1Earth" prot="public">astrea::astro::planets::Earth</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1planets_1_1Jupiter" prot="public">astrea::astro::planets::Jupiter</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1planets_1_1Mars" prot="public">astrea::astro::planets::Mars</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1planets_1_1Mercury" prot="public">astrea::astro::planets::Mercury</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1planets_1_1Neptune" prot="public">astrea::astro::planets::Neptune</innerclass>
-    <innerclass refid="classastrea_1_1astro_1_1planets_1_1Nrlmsise00Atmosphere" prot="public">astrea::astro::planets::Nrlmsise00Atmosphere</innerclass>
-    <innerclass refid="classastrea_1_1astro_1_1planets_1_1Output" prot="public">astrea::astro::planets::Output</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1planets_1_1Saturn" prot="public">astrea::astro::planets::Saturn</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1planets_1_1SpeciesModelParams" prot="public">astrea::astro::planets::SpeciesModelParams</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1planets_1_1Switch" prot="public">astrea::astro::planets::Switch</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1planets_1_1Uranus" prot="public">astrea::astro::planets::Uranus</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1planets_1_1Venus" prot="public">astrea::astro::planets::Venus</innerclass>
     <sectiondef kind="enum">
@@ -817,7 +817,7 @@
         <location file="astrea/astro/astro/propagation/force_models/space_weather/atmosphere/experimental/NRLMSISE00.cpp" line="943" column="20" bodyfile="astrea/astro/astro/propagation/force_models/space_weather/atmosphere/experimental/NRLMSISE00.cpp" bodystart="943" bodyend="965"/>
       </memberdef>
       <memberdef kind="variable" id="Earth_8hpp_1a030527f7c06527a0b003359fa1a3b5fd" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1planets_1_1Earth" kindref="compound">astrea::astro::planets::Earth</ref></type>
+        <type>astrea::astro::planets::Earth</type>
         <definition>astrea::astro::planets::Earth astrea::astro::planets::Earth</definition>
         <argsstring></argsstring>
         <name>Earth</name>
@@ -831,7 +831,7 @@
         <location file="astrea/astro/astro/systems/celestial_bodies/Earth/Earth.hpp" line="50" column="7"/>
       </memberdef>
       <memberdef kind="variable" id="Jupiter_8hpp_1a72bd1bb284c5290fcfbceae8b17c7b40" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1planets_1_1Jupiter" kindref="compound">astrea::astro::planets::Jupiter</ref></type>
+        <type>astrea::astro::planets::Jupiter</type>
         <definition>astrea::astro::planets::Jupiter astrea::astro::planets::Jupiter</definition>
         <argsstring></argsstring>
         <name>Jupiter</name>
@@ -845,7 +845,7 @@
         <location file="astrea/astro/astro/systems/celestial_bodies/Jupiter/Jupiter.hpp" line="44" column="9"/>
       </memberdef>
       <memberdef kind="variable" id="Mars_8hpp_1a2f14352cfddb70a5dc2e2da62b1a681d" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1planets_1_1Mars" kindref="compound">astrea::astro::planets::Mars</ref></type>
+        <type>astrea::astro::planets::Mars</type>
         <definition>astrea::astro::planets::Mars astrea::astro::planets::Mars</definition>
         <argsstring></argsstring>
         <name>Mars</name>
@@ -859,7 +859,7 @@
         <location file="astrea/astro/astro/systems/celestial_bodies/Mars/Mars.hpp" line="46" column="6"/>
       </memberdef>
       <memberdef kind="variable" id="Mercury_8hpp_1aa6c1e91461b034c3d9daa35a72aee150" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1planets_1_1Mercury" kindref="compound">astrea::astro::planets::Mercury</ref></type>
+        <type>astrea::astro::planets::Mercury</type>
         <definition>astrea::astro::planets::Mercury astrea::astro::planets::Mercury</definition>
         <argsstring></argsstring>
         <name>Mercury</name>
@@ -873,7 +873,7 @@
         <location file="astrea/astro/astro/systems/celestial_bodies/Mercury/Mercury.hpp" line="44" column="9"/>
       </memberdef>
       <memberdef kind="variable" id="Neptune_8hpp_1a15a26e65fe0c62dc3bf97ff05717a777" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1planets_1_1Neptune" kindref="compound">astrea::astro::planets::Neptune</ref></type>
+        <type>astrea::astro::planets::Neptune</type>
         <definition>astrea::astro::planets::Neptune astrea::astro::planets::Neptune</definition>
         <argsstring></argsstring>
         <name>Neptune</name>
@@ -887,7 +887,7 @@
         <location file="astrea/astro/astro/systems/celestial_bodies/Neptune/Neptune.hpp" line="43" column="9"/>
       </memberdef>
       <memberdef kind="variable" id="Saturn_8hpp_1a369855f0ba00f548643894f197ba0c05" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1planets_1_1Saturn" kindref="compound">astrea::astro::planets::Saturn</ref></type>
+        <type>astrea::astro::planets::Saturn</type>
         <definition>astrea::astro::planets::Saturn astrea::astro::planets::Saturn</definition>
         <argsstring></argsstring>
         <name>Saturn</name>
@@ -901,7 +901,7 @@
         <location file="astrea/astro/astro/systems/celestial_bodies/Saturn/Saturn.hpp" line="43" column="8"/>
       </memberdef>
       <memberdef kind="variable" id="Uranus_8hpp_1aa4b3bdf50cd767a6b2387cd5e93daf03" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1planets_1_1Uranus" kindref="compound">astrea::astro::planets::Uranus</ref></type>
+        <type>astrea::astro::planets::Uranus</type>
         <definition>astrea::astro::planets::Uranus astrea::astro::planets::Uranus</definition>
         <argsstring></argsstring>
         <name>Uranus</name>
@@ -915,7 +915,7 @@
         <location file="astrea/astro/astro/systems/celestial_bodies/Uranus/Uranus.hpp" line="43" column="8"/>
       </memberdef>
       <memberdef kind="variable" id="Venus_8hpp_1a79411097e98838bb158f8e3b82c97a6a" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1planets_1_1Venus" kindref="compound">astrea::astro::planets::Venus</ref></type>
+        <type>astrea::astro::planets::Venus</type>
         <definition>astrea::astro::planets::Venus astrea::astro::planets::Venus</definition>
         <argsstring></argsstring>
         <name>Venus</name>

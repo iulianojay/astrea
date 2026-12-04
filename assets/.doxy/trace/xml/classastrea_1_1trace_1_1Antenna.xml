@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1Antenna" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::Antenna</compoundname>
     <basecompoundref refid="classastrea_1_1trace_1_1Sensor" prot="public" virt="non-virtual">astrea::trace::Sensor</basecompoundref>
@@ -56,7 +56,7 @@
         <name>carrier_to_noise_ratio</name>
         <qualifiedname>astrea::trace::Antenna::carrier_to_noise_ratio</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1Antenna" kindref="compound">Antenna</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1Antenna_1af56cada8d90b9777886a01aa88745b36" kindref="member">Antenna</ref> &amp;</type>
           <declname>receiver</declname>
         </param>
         <param>
@@ -111,7 +111,7 @@
         <name>carrier_to_noise_density</name>
         <qualifiedname>astrea::trace::Antenna::carrier_to_noise_density</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1Antenna" kindref="compound">Antenna</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1Antenna_1af56cada8d90b9777886a01aa88745b36" kindref="member">Antenna</ref> &amp;</type>
           <declname>receiver</declname>
         </param>
         <param>
@@ -166,7 +166,7 @@
         <name>recieved_power</name>
         <qualifiedname>astrea::trace::Antenna::recieved_power</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1Antenna" kindref="compound">Antenna</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1Antenna_1af56cada8d90b9777886a01aa88745b36" kindref="member">Antenna</ref> &amp;</type>
           <declname>receiver</declname>
         </param>
         <param>
@@ -252,7 +252,7 @@
         <name>system_loss</name>
         <qualifiedname>astrea::trace::Antenna::system_loss</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1Antenna" kindref="compound">Antenna</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1Antenna_1af56cada8d90b9777886a01aa88745b36" kindref="member">Antenna</ref> &amp;</type>
           <declname>receiver</declname>
         </param>
         <param>
@@ -295,7 +295,7 @@
         <name>mispointing_loss</name>
         <qualifiedname>astrea::trace::Antenna::mispointing_loss</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1Antenna" kindref="compound">Antenna</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1Antenna_1af56cada8d90b9777886a01aa88745b36" kindref="member">Antenna</ref> &amp;</type>
           <declname>receiver</declname>
         </param>
         <param>
@@ -338,7 +338,7 @@
         <name>polarization_loss</name>
         <qualifiedname>astrea::trace::Antenna::polarization_loss</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1Antenna" kindref="compound">Antenna</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1Antenna_1af56cada8d90b9777886a01aa88745b36" kindref="member">Antenna</ref> &amp;</type>
           <declname>receiver</declname>
         </param>
         <briefdescription>

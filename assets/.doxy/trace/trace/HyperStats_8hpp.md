@@ -45,7 +45,7 @@ _Contains utilities for calculating statistics of statistics._ [More...](#detail
 
 | Type | Name |
 | ---: | :--- |
-| struct | [**HyperStats**](structastrea_1_1trace_1_1HyperStats.md) &lt;class T&gt;<br>_The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represents statistics of statistics, allowing for the calculation of statistics on a vector of Stats&lt;T&gt;._ |
+| struct | [**HyperStats**](structastrea_1_1trace_1_1HyperStats.md) &lt;class T&gt;<br>_The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represents statistics of statistics, allowing for the calculation of statistics on a vector of_[_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _._ |
 
 
 

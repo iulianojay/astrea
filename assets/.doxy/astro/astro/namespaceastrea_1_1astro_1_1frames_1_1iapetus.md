@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::iapetus::iapetus\_fixed**](structastrea_1_1astro_1_1frames_1_1iapetus_1_1iapetus__fixed.md) | [**iapetus\_fixed**](#variable-iapetus_fixed)  <br> |
-|  [**astrea::astro::frames::iapetus::icrf**](structastrea_1_1astro_1_1frames_1_1iapetus_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::iapetus::j2000**](structastrea_1_1astro_1_1frames_1_1iapetus_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::iapetus::iapetus\_fixed | [**iapetus\_fixed**](#variable-iapetus_fixed)  <br> |
+|  astrea::astro::frames::iapetus::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::iapetus::j2000 | [**j2000**](#variable-j2000)  <br> |
 
 
 

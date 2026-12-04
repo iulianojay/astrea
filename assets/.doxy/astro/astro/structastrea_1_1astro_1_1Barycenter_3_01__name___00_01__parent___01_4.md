@@ -63,8 +63,8 @@ See [astrea::astro::Origin&lt; \_name\_, \_parent\_ &gt;](structastrea_1_1astro_
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**name**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md#variable-name)   = `\_name\_`<br>_The name of the origin._  |
-|  constexpr auto | [**parent**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md#variable-parent)   = `\_parent\_`<br>_The parent origin of this origin, if any._  |
+|  auto | [**name**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md#variable-name)   = `\_name\_`<br>_The name of the origin._  |
+|  auto | [**parent**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md#variable-parent)   = `\_parent\_`<br>_The parent origin of this origin, if any._  |
 
 
 

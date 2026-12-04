@@ -9,6 +9,7 @@
 
 ```C++
 
+
 #pragma once
 
 #include <stdint.h>
@@ -31,6 +32,13 @@ enum class FrameAxis : EnumType {
     RIC,
     VNB,
     ENU
+};
+
+enum class MeanElementTheory : EnumType {
+    BROUWER,
+    KOZAI,
+    SGP4,
+    DSST
 };
 
 enum class RotationSequence {

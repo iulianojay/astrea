@@ -87,7 +87,7 @@ _Class representing partial derivatives of orientation._ [More...](#detailed-des
 ## Detailed Description
 
 
-This class encapsulates the partial derivatives of orientation, allowing for operations such as multiplication by time to obtain Cartesian&lt;frames::earth::icrf&gt; state vectors. 
+This class encapsulates the partial derivatives of orientation, allowing for operations such as multiplication by time to obtain [**Cartesian&lt;frames::earth::icrf&gt;**](classastrea_1_1astro_1_1Cartesian.md) state vectors. 
 
 
     

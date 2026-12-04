@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1uniform__element__array__impl_3_01size_00_01Element__T_00_01std_1_1inde505323003a2db73f98650448953019ea" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::uniform_element_array_impl&lt; size, Element_T, std::index_sequence&lt; I... &gt; &gt;</compoundname>
+    <templateparamlist>
+      <param>
+        <type>std::size_t</type>
+        <declname>size</declname>
+        <defname>size</defname>
+      </param>
+      <param>
+        <type>typename Element_T</type>
+      </param>
+      <param>
+        <type>std::size_t...</type>
+        <declname>I</declname>
+        <defname>I</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1uniform__element__array__impl_3_01size_00_01Element__T_00_01std_1_1inde505323003a2db73f98650448953019ea_1ab2c765243fe35248edab65749a170493" prot="public" static="no">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>&lt; size, 1, std::conditional_t&lt; true, Element_T, std::integral_constant&lt; std::size_t, I &gt; &gt;... &gt;</type>
+        <definition>using astrea::astro::uniform_element_array_impl&lt; size, Element_T, std::index_sequence&lt; I... &gt; &gt;::type =  ElementMatrix&lt;size, 1, std::conditional_t&lt;true, Element_T, std::integral_constant&lt;std::size_t, I&gt;&gt;...&gt;</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>astrea::astro::uniform_element_array_impl&lt; size, Element_T, std::index_sequence&lt; I... &gt; &gt;::type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="707" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="707" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="706" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="706" bodyend="708"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1uniform__element__array__impl_3_01size_00_01Element__T_00_01std_1_1inde505323003a2db73f98650448953019ea_1ab2c765243fe35248edab65749a170493" prot="public" virt="non-virtual"><scope>astrea::astro::uniform_element_array_impl&lt; size, Element_T, std::index_sequence&lt; I... &gt; &gt;</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

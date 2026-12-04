@@ -16,6 +16,7 @@ _The_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _class represents 
 
 
 
+Inherits the following classes: [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
 
 
 
@@ -34,7 +35,21 @@ _The_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _class represents 
 
 | Type | Name |
 | ---: | :--- |
-| typedef [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; F &gt; | [**BaseType**](#typedef-basetype)  <br> |
+| typedef [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15)&lt; F &gt; | [**Self**](#typedef-self)  <br> |
+
+
+## Public Types inherited from astrea::astro::OrbitalElementsInterface
+
+See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+| typedef [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md)&lt; sizeof...(Elements\_T), 1, Elements\_T... &gt; | [**ArrayType**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-arraytype)  <br>_The underlying array type representing the orbital elements._  |
+| typedef void | [**OrbitalElementsTag**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-orbitalelementstag)  <br>_Tag type used by_ IsOrbitalElementsImpl _concept detection._ |
+
+
+
+
 
 
 
@@ -45,7 +60,21 @@ _The_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _class represents 
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**frame**](#variable-frame)   = `\_frame\_`<br>_The reference frame of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements._ |
+|  auto | [**frame**](#variable-frame)   = `\_frame\_`<br>_The reference frame of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements._ |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -64,39 +93,33 @@ _The_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _class represents 
 
 | Type | Name |
 | ---: | :--- |
-|   | [**Keplerian**](#function-keplerian-17) (Unitless scale=0.0 \*astrea::detail::unitless) <br>_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object with default values._ |
-|   | [**Keplerian**](#function-keplerian-27) (const Distance & semimajor, const Unitless & eccentricity, const Angle & inclination, const Angle & rightAscension, const Angle & argPerigee, const Angle & trueAnomaly) <br>_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object with specified values._ |
-|   | [**Keplerian**](#function-keplerian-37) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & elements, const GravParam & mu) <br>_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from another_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object._ |
-|   | [**Keplerian**](#function-keplerian-47) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & elements, const GravParam & mu) <br>_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _elements._ |
-|   | [**Keplerian**](#function-keplerian-57) (const [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; & elements, const GravParam & mu) <br>_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from_[_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _elements._ |
-|   | [**Keplerian**](#function-keplerian-67) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & other) <br>_Copy constructor for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._ |
-|   | [**Keplerian**](#function-keplerian-77) ([**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; && other) noexcept<br>_Move constructor for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._ |
-|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector to a vector of unitless values._ |
-|  const Angle & | [**get\_argument\_of\_perigee**](#function-get_argument_of_perigee) () const<br>_Get the argument of perigee of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
-|  const Unitless & | [**get\_eccentricity**](#function-get_eccentricity) () const<br>_Get the eccentricity of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
-|  const Angle & | [**get\_inclination**](#function-get_inclination) () const<br>_Get the inclination of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|   | [**Keplerian**](#function-keplerian-15) () = default<br>_Default constructor for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._ |
+|   | [**Keplerian**](#function-keplerian-25) (const Keplerian&lt; \_frame\_ &gt; & other, const GravParam & mu) <br>_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from another_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object._ |
+|   | [**Keplerian**](#function-keplerian-35) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & elements, const GravParam & mu) <br>_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _elements._ |
+|   | [**Keplerian**](#function-keplerian-45) (const [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; & elements, const GravParam & mu) <br>_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from_[_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _elements._ |
+|   | [**Keplerian**](#function-keplerian-55) (const [**MeanKeplerian**](classastrea_1_1astro_1_1MeanKeplerian.md)&lt; \_frame\_, theory &gt; & mean, const GravParam & mu) <br>_Constructs osculating_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements from mean_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements._ |
+|  Angle & | [**get\_argument\_of\_perigee**](#function-get_argument_of_perigee-12) () <br>_Get the argument of perigee of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  const Angle & | [**get\_argument\_of\_perigee**](#function-get_argument_of_perigee-22) () const<br>_Get the argument of perigee of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  Unitless & | [**get\_eccentricity**](#function-get_eccentricity-12) () <br>_Get the eccentricity of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  const Unitless & | [**get\_eccentricity**](#function-get_eccentricity-22) () const<br>_Get the eccentricity of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  Angle & | [**get\_inclination**](#function-get_inclination-12) () <br>_Get the inclination of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  const Angle & | [**get\_inclination**](#function-get_inclination-22) () const<br>_Get the inclination of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
 |  Angle | [**get\_mean\_anomaly**](#function-get_mean_anomaly) () const<br>_Get the mean anomaly of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
 |  MeanMotion | [**get\_mean\_motion**](#function-get_mean_motion) (const GravParam & mu) const<br>_Get the mean motion of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
 |  Time | [**get\_orbital\_period**](#function-get_orbital_period) (const GravParam & mu) const<br>_Get the orbital period of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
-|  const Angle & | [**get\_right\_ascension**](#function-get_right_ascension) () const<br>_Get the right ascension of the ascending node of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
-|  const Distance & | [**get\_semimajor**](#function-get_semimajor) () const<br>_Get the semimajor axis of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  Angle & | [**get\_right\_ascension**](#function-get_right_ascension-12) () <br>_Get the right ascension of the ascending node of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  const Angle & | [**get\_right\_ascension**](#function-get_right_ascension-22) () const<br>_Get the right ascension of the ascending node of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  Distance & | [**get\_semimajor**](#function-get_semimajor-12) () <br>_Get the semimajor axis of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  const Distance & | [**get\_semimajor**](#function-get_semimajor-22) () const<br>_Get the semimajor axis of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
 |  SpecificAngularMomentum | [**get\_specific\_angular\_momentum**](#function-get_specific_angular_momentum) (const GravParam & mu) const<br>_Get the specific angular momentum of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
-|  const Angle & | [**get\_true\_anomaly**](#function-get_true_anomaly) () const<br>_Get the true anomaly of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; target\_frame &gt; | [**in\_frame**](#function-in_frame) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam & mu) const<br>_Converts this_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state to_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements expressed in a different frame._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & other, const GravParam & mu, const Time & targetTime) const<br>_Interpolates between two_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors._ |
-|  bool | [**operator!=**](#function-operator) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & other) const<br>_Checks if two_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _objects are not equal._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**operator\***](#function-operator_1) (const Unitless & multiplier) const<br>_Multiplies the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by a scalar._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) & | [**operator\*=**](#function-operator_2) (const Unitless & multiplier) <br>_Multiplies the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by a scalar._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**operator+**](#function-operator_3) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & other) const<br>_Adds two_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _objects._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) & | [**operator+=**](#function-operator_4) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & other) <br>_Adds another_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object to the current one._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**operator-**](#function-operator-) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & other) const<br>_Subtracts another_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from the current one._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) & | [**operator-=**](#function-operator-_1) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & other) <br>_Subtracts another_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from the current one._ |
-|  [**KeplerianPartial**](classastrea_1_1astro_1_1KeplerianPartial.md)&lt; \_frame\_ &gt; | [**operator/**](#function-operator_5) (const Time & time) const<br>_Divides the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by a time._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**operator/**](#function-operator_6) (const Unitless & divisor) const<br>_Divides the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by another_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) & | [**operator/=**](#function-operator_7) (const Unitless & divisor) <br>_Divides the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by a scalar._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) & | [**operator=**](#function-operator_8) ([**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; && other) noexcept<br>_Move assignment operator for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) & | [**operator=**](#function-operator_9) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & other) <br>_Copy assignment operator for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._ |
-|  bool | [**operator==**](#function-operator_10) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & other) const<br>_Checks if two_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _objects are equal._ |
+|  Angle & | [**get\_true\_anomaly**](#function-get_true_anomaly-12) () <br>_Get the true anomaly of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  const Angle & | [**get\_true\_anomaly**](#function-get_true_anomaly-22) () const<br>_Get the true anomaly of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
+|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15)&lt; target\_frame &gt; | [**in\_frame**](#function-in_frame) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam & mu) const<br>_Converts this_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state to an equivalent_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state in a different frame._ |
+|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15) | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15) & other, const Time & targetTime) const<br>_Interpolates between two_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors._ |
+|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15)&lt; \_frame\_ &gt; & | [**operator=**](#function-operator) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15)&lt; \_frame\_ &gt; & other) <br>_Copy assignment operator for the Derived\_T._  |
+|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15)&lt; \_frame\_ &gt; & | [**operator=**](#function-operator_1) ([**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15)&lt; \_frame\_ &gt; && other) noexcept<br>_Move assignment operator for the Derived\_T._  |
+|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15)&lt; \_frame\_ &gt; & | [**operator=**](#function-operator_2) (const Derived\_U & other) <br>_Copy assignment operator for compatible Derived\_Ts._  |
+|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md#function-keplerian-15)&lt; \_frame\_ &gt; & | [**operator=**](#function-operator_3) (Derived\_U && other) noexcept<br>_Move assignment operator for compatible Derived\_Ts._  |
 |  void | [**set\_argument\_of\_perigee**](#function-set_argument_of_perigee) (const Angle & argPerigee) <br>_Get the argument of perigee of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
 |  void | [**set\_eccentricity**](#function-set_eccentricity) (const Unitless & eccentricity) <br>_Set the eccentricity of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
 |  void | [**set\_inclination**](#function-set_inclination) (const Angle & inclination) <br>_Set the inclination of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._ |
@@ -106,15 +129,82 @@ _The_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _class represents 
 |   | [**~Keplerian**](#function-keplerian) () = default<br>_Destructor for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._ |
 
 
-## Public Static Functions
+## Public Functions inherited from astrea::astro::OrbitalElementsInterface
+
+See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**GEO**](#function-geo) () <br>_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a GEO orbit._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**GPS**](#function-gps) () <br>_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a GPS orbit._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**HMEO**](#function-hmeo) () <br>_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a HMEO orbit._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**LEO**](#function-leo) () <br>_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a LEO orbit._ |
-|  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) | [**LMEO**](#function-lmeo) () <br>_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a LMEO orbit._ |
+|  constexpr | [**OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface-14) () = default<br>_Default constructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _._ |
+|  constexpr | [**OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface-24) (const Elements\_T &... elements) <br>_Constructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _with specified elements._ |
+|  constexpr | [**OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface-34) (const [**ArrayType**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-arraytype) & elements) <br>_Constructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _with an existing array of elements._ |
+|  constexpr | [**OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface-44) ([**ArrayType**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-arraytype) && elements) <br>_Constructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by moving an existing array of elements._ |
+|  auto | [**dot**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-dot) (const Derived\_U & other) const<br>_Dot product between compatible Derived\_Ts._  |
+|  auto | [**force\_to\_double\_vector**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-force_to_double_vector) () const<br>_Flatten the Derived\_T to a 1D vector of doubles._  |
+|  auto | [**force\_to\_element\_array**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-force_to_element_array) () const<br>_Convert the Derived\_T to a raw_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|  [**ArrayType::TupleType**](structastrea_1_1astro_1_1ElementMatrix.md#typedef-tupletype) | [**force\_to\_tuple**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-force_to_tuple) () const<br>_Convert the Derived\_T to a raw tuple._  |
+|  auto & | [**get**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-get-12) () <br>_Access an element of the array by its flat index._  |
+|  const auto & | [**get**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-get-22) () const<br>_Access an element of the array by its flat index (const version)._  |
+|  Derived\_T | [**interpolate**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-interpolate) (const Time & thisTime, const Time & otherTime, const Derived\_T & other, const Time & targetTime) const<br>_Interpolates between two_ [_**OrbitalElementsInterface**_](classastrea_1_1astro_1_1OrbitalElementsInterface.md) _states at a given time._ |
+|  Derived\_T | [**operator\***](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator) (const T & scalar) const<br>_Inequality comparison between equivalent Derived\_Ts._  |
+|  auto | [**operator\***](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_1) (const T & scalar) const<br> |
+|  Derived\_T & | [**operator\*=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_2) (const T & scalar) <br>_Multiplication assignment by a scalar._  |
+|  Derived\_T | [**operator+**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_3) (const Derived\_U & other) const<br>_Addition between equivalent Derived\_Ts._  |
+|  Derived\_T & | [**operator+=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_4) (const Derived\_U & other) <br>_Addition assignment between equivalent Derived\_Ts._  |
+|  Derived\_T | [**operator-**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator-) () const<br>_Unary negation of the Derived\_T._  |
+|  Derived\_T | [**operator-**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator-_1) (const Derived\_U & other) const<br>_Subtraction between equivalent Derived\_Ts._  |
+|  Derived\_T & | [**operator-=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator-_2) (const Derived\_U & other) <br>_Subtraction assignment between equivalent Derived\_Ts._  |
+|  Derived\_T | [**operator/**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_5) (const T & scalar) const<br>_Division by a scalar._  |
+|  auto | [**operator/**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_6) (const T & scalar) const<br> |
+|  Derived\_T & | [**operator/=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_7) (const T & scalar) <br>_Division assignment by a scalar._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_8) (const Derived\_T & other) <br>_Copy assignment operator for the Derived\_T._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_9) (Derived\_T && other) noexcept<br>_Move assignment operator for the Derived\_T._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_10) (const Derived\_U & other) <br>_Copy assignment operator for compatible Derived\_Ts._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_11) (Derived\_U && other) noexcept<br>_Move assignment operator for compatible Derived\_Ts._  |
+|  auto | [**transpose**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-transpose) () const<br>_Transpose of the Derived\_T._  |
+| virtual constexpr | [**~OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface) () = default<br>_Virtual destructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _._ |
+
+
+
+
+## Public Static Functions inherited from astrea::astro::OrbitalElementsInterface
+
+See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  Derived\_T | [**from\_double\_vector**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create a Derived\_T from a std::vector of doubles._  |
+
+
+
+
+
+
+
+
+
+
+
+
+## Protected Attributes inherited from astrea::astro::OrbitalElementsInterface
+
+See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  [**ArrayType**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-arraytype) | [**\_elements**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#variable-_elements)  <br>_The underlying Derived\_T representing the orbital elements._  |
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -153,10 +243,10 @@ The [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) elements are a set of 
 
 
 
-### typedef BaseType 
+### typedef Self 
 
 ```C++
-using astrea::astro::Keplerian< _frame_ >::BaseType =  Keplerian<F>;
+using astrea::astro::Keplerian< _frame_ >::Self =  Keplerian<F>;
 ```
 
 
@@ -172,7 +262,7 @@ using astrea::astro::Keplerian< _frame_ >::BaseType =  Keplerian<F>;
 
 _The reference frame of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements._
 ```C++
-constexpr auto astrea::astro::Keplerian< _frame_ >::frame;
+auto astrea::astro::Keplerian< _frame_ >::frame;
 ```
 
 
@@ -184,76 +274,26 @@ constexpr auto astrea::astro::Keplerian< _frame_ >::frame;
 
 
 
-### function Keplerian [1/7]
+### function Keplerian [1/5]
 
-_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object with default values._
+_Default constructor for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._
 ```C++
-inline astrea::astro::Keplerian::Keplerian (
-    Unitless scale=0.0 *astrea::detail::unitless
-) 
+astrea::astro::Keplerian::Keplerian () = default
 ```
 
 
 
 
-
-**Parameters:**
-
-
-* `scale` A scaling factor to initialize the elements, typically used for unit conversion. 
-
-
-
-
-        
-
 <hr>
 
 
 
-### function Keplerian [2/7]
-
-_Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object with specified values._
-```C++
-inline astrea::astro::Keplerian::Keplerian (
-    const Distance & semimajor,
-    const Unitless & eccentricity,
-    const Angle & inclination,
-    const Angle & rightAscension,
-    const Angle & argPerigee,
-    const Angle & trueAnomaly
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `semimajor` The semimajor axis of the orbit. 
-* `eccentricity` The eccentricity of the orbit. 
-* `inclination` The inclination of the orbit. 
-* `rightAscension` The right ascension of the ascending node. 
-* `argPerigee` The argument of perigee. 
-* `trueAnomaly` The true anomaly of the orbit. 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function Keplerian [3/7]
+### function Keplerian [2/5]
 
 _Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from another_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object._
 ```C++
 inline astrea::astro::Keplerian::Keplerian (
-    const Keplerian < _frame_ > & elements,
+    const Keplerian< _frame_ > & other,
     const GravParam & mu
 ) 
 ```
@@ -277,7 +317,7 @@ inline astrea::astro::Keplerian::Keplerian (
 
 
 
-### function Keplerian [4/7]
+### function Keplerian [3/5]
 
 _Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _elements._
 ```C++
@@ -306,7 +346,7 @@ astrea::astro::Keplerian::Keplerian (
 
 
 
-### function Keplerian [5/7]
+### function Keplerian [4/5]
 
 _Constructs a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from_[_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _elements._
 ```C++
@@ -335,23 +375,36 @@ astrea::astro::Keplerian::Keplerian (
 
 
 
-### function Keplerian [6/7]
+### function Keplerian [5/5]
 
-_Copy constructor for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._
+_Constructs osculating_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements from mean_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements._
 ```C++
+template<MeanElementTheory theory>
 astrea::astro::Keplerian::Keplerian (
-    const Keplerian < _frame_ > & other
+    const MeanKeplerian < _frame_, theory > & mean,
+    const GravParam & mu
 ) 
 ```
 
 
 
+Available for mean element theories with an osculating conversion. Include [**MeanKeplerian.hpp**](MeanKeplerian_8hpp.md) to use.
+
+
+
+
+**Template parameters:**
+
+
+* `theory` The mean element theory of the mean elements. 
+
 
 
 **Parameters:**
 
 
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
+* `mean` The mean elements to convert. 
+* `mu` Unused by the current theories. Present for uniformity with the other element set conversions. 
 
 
 
@@ -362,38 +415,11 @@ astrea::astro::Keplerian::Keplerian (
 
 
 
-### function Keplerian [7/7]
+### function get\_argument\_of\_perigee [1/2]
 
-_Move constructor for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._
+_Get the argument of perigee of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
 ```C++
-astrea::astro::Keplerian::Keplerian (
-    Keplerian < _frame_ > && other
-) noexcept
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function force\_to\_double\_vector 
-
-_Converts the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector to a vector of unitless values._
-```C++
-std::vector< double > astrea::astro::Keplerian::force_to_double_vector () const
+inline Angle & astrea::astro::Keplerian::get_argument_of_perigee () 
 ```
 
 
@@ -402,7 +428,7 @@ std::vector< double > astrea::astro::Keplerian::force_to_double_vector () const
 
 **Returns:**
 
-std::vector&lt;Unitless&gt; Vector containing the semimajor axis, eccentricity, inclination, right ascension, argument of perigee, and true anomaly components of the [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector. 
+Angle& Reference to the argument of perigee component of the [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector. 
 
 
 
@@ -414,7 +440,7 @@ std::vector&lt;Unitless&gt; Vector containing the semimajor axis, eccentricity, 
 
 
 
-### function get\_argument\_of\_perigee 
+### function get\_argument\_of\_perigee [2/2]
 
 _Get the argument of perigee of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
 ```C++
@@ -439,7 +465,32 @@ const Angle& Reference to the argument of perigee component of the [**Keplerian*
 
 
 
-### function get\_eccentricity 
+### function get\_eccentricity [1/2]
+
+_Get the eccentricity of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
+```C++
+inline Unitless & astrea::astro::Keplerian::get_eccentricity () 
+```
+
+
+
+
+
+**Returns:**
+
+Unitless& Reference to the eccentricity component of the [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_eccentricity [2/2]
 
 _Get the eccentricity of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
 ```C++
@@ -464,7 +515,32 @@ const Unitless& Reference to the eccentricity component of the [**Keplerian**](c
 
 
 
-### function get\_inclination 
+### function get\_inclination [1/2]
+
+_Get the inclination of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
+```C++
+inline Angle & astrea::astro::Keplerian::get_inclination () 
+```
+
+
+
+
+
+**Returns:**
+
+Angle& Reference to the inclination component of the [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_inclination [2/2]
 
 _Get the inclination of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
 ```C++
@@ -582,7 +658,32 @@ Time Orbital period of the [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)
 
 
 
-### function get\_right\_ascension 
+### function get\_right\_ascension [1/2]
+
+_Get the right ascension of the ascending node of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
+```C++
+inline Angle & astrea::astro::Keplerian::get_right_ascension () 
+```
+
+
+
+
+
+**Returns:**
+
+Angle& Reference to the right ascension component of the [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_right\_ascension [2/2]
 
 _Get the right ascension of the ascending node of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
 ```C++
@@ -607,7 +708,32 @@ const Angle& Reference to the right ascension component of the [**Keplerian**](c
 
 
 
-### function get\_semimajor 
+### function get\_semimajor [1/2]
+
+_Get the semimajor axis of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
+```C++
+inline Distance & astrea::astro::Keplerian::get_semimajor () 
+```
+
+
+
+
+
+**Returns:**
+
+Distance& Reference to the semimajor axis component of the [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_semimajor [2/2]
 
 _Get the semimajor axis of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
 ```C++
@@ -666,7 +792,32 @@ SpecificAngularMomentum Specific angular momentum of the [**Keplerian**](classas
 
 
 
-### function get\_true\_anomaly 
+### function get\_true\_anomaly [1/2]
+
+_Get the true anomaly of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
+```C++
+inline Angle & astrea::astro::Keplerian::get_true_anomaly () 
+```
+
+
+
+
+
+**Returns:**
+
+Angle& Reference to the true anomaly component of the [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_true\_anomaly [2/2]
 
 _Get the true anomaly of the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector._
 ```C++
@@ -693,10 +844,10 @@ const Angle& Reference to the true anomaly component of the [**Keplerian**](clas
 
 ### function in\_frame 
 
-_Converts this_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state to_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements expressed in a different frame._
+_Converts this_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state to an equivalent_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state in a different frame._
 ```C++
 template<IsFrame auto target_frame>
-Keplerian < target_frame > astrea::astro::Keplerian::in_frame (
+inline Keplerian < target_frame > astrea::astro::Keplerian::in_frame (
     const Date & epoch,
     const GravParam & mu
 ) const
@@ -704,7 +855,7 @@ Keplerian < target_frame > astrea::astro::Keplerian::in_frame (
 
 
 
-First converts to [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) in the native frame, applies the physical frame transformation, then converts the result back to [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) elements.
+Translates first to [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) elements in the current frame, then transforms to [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) elements in the target frame, and finally converts to [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) elements in the target frame.
 
 
 
@@ -745,8 +896,7 @@ _Interpolates between two_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.m
 Keplerian astrea::astro::Keplerian::interpolate (
     const Time & thisTime,
     const Time & otherTime,
-    const Keplerian < _frame_ > & other,
-    const GravParam & mu,
+    const Keplerian & other,
     const Time & targetTime
 ) const
 ```
@@ -764,7 +914,6 @@ This method performs linear interpolation between two [**Keplerian**](classastre
 * `thisTime` The time of the first [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector. 
 * `otherTime` The time of the second [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector. 
 * `other` The second [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector to interpolate with. 
-* `mu` The gravitational parameter of the central body. 
 * `targetTime` The target time for interpolation. 
 
 
@@ -783,147 +932,11 @@ This method performs linear interpolation between two [**Keplerian**](classastre
 
 
 
-### function operator!= 
+### function operator= 
 
-_Checks if two_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _objects are not equal._
+_Copy assignment operator for the Derived\_T._ 
 ```C++
-bool astrea::astro::Keplerian::operator!= (
-    const Keplerian < _frame_ > & other
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
-
-
-
-**Returns:**
-
-true if the two [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) objects are not equal, false otherwise. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator\* 
-
-_Multiplies the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by a scalar._
-```C++
-Keplerian astrea::astro::Keplerian::operator* (
-    const Unitless & multiplier
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `multiplier` Scalar value to multiply with 
-
-
-
-**Returns:**
-
-Resultant [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) after multiplication. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator\*= 
-
-_Multiplies the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by a scalar._
-```C++
-Keplerian & astrea::astro::Keplerian::operator*= (
-    const Unitless & multiplier
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `multiplier` Scalar value to multiply with 
-
-
-
-**Returns:**
-
-Reference to the current [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object after multiplication. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator+ 
-
-_Adds two_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _objects._
-```C++
-Keplerian astrea::astro::Keplerian::operator+ (
-    const Keplerian < _frame_ > & other
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
-
-
-
-**Returns:**
-
-Resultant [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) sum. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator+= 
-
-_Adds another_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object to the current one._
-```C++
-Keplerian & astrea::astro::Keplerian::operator+= (
+inline Keplerian < _frame_ > & astrea::astro::Keplerian::operator= (
     const Keplerian < _frame_ > & other
 ) 
 ```
@@ -935,183 +948,13 @@ Keplerian & astrea::astro::Keplerian::operator+= (
 **Parameters:**
 
 
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
+* `other` The Derived\_T to copy from. 
 
 
 
 **Returns:**
 
-Reference to the current [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object after addition. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator- 
-
-_Subtracts another_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from the current one._
-```C++
-Keplerian astrea::astro::Keplerian::operator- (
-    const Keplerian < _frame_ > & other
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
-
-
-
-**Returns:**
-
-Resultant [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) after subtraction. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator-= 
-
-_Subtracts another_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object from the current one._
-```C++
-Keplerian & astrea::astro::Keplerian::operator-= (
-    const Keplerian < _frame_ > & other
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
-
-
-
-**Returns:**
-
-Reference to the current [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object after subtraction. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator/ 
-
-_Divides the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by a time._
-```C++
-KeplerianPartial < _frame_ > astrea::astro::Keplerian::operator/ (
-    const Time & time
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `time` Time value to divide by 
-
-
-
-**Returns:**
-
-Resultant [**KeplerianPartial**](classastrea_1_1astro_1_1KeplerianPartial.md) after division. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator/ 
-
-_Divides the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by another_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _object._
-```C++
-Keplerian astrea::astro::Keplerian::operator/ (
-    const Unitless & divisor
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
-
-
-
-**Returns:**
-
-Resultant vector of unitless values after division. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator/= 
-
-_Divides the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vector by a scalar._
-```C++
-Keplerian & astrea::astro::Keplerian::operator/= (
-    const Unitless & divisor
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `divisor` Scalar value to divide with 
-
-
-
-**Returns:**
-
-Reference to the current [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object after division. 
+A reference to the assigned Derived\_T. 
 
 
 
@@ -1125,9 +968,9 @@ Reference to the current [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) o
 
 ### function operator= 
 
-_Move assignment operator for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._
+_Move assignment operator for the Derived\_T._ 
 ```C++
-Keplerian & astrea::astro::Keplerian::operator= (
+inline Keplerian < _frame_ > & astrea::astro::Keplerian::operator= (
     Keplerian < _frame_ > && other
 ) noexcept
 ```
@@ -1139,13 +982,13 @@ Keplerian & astrea::astro::Keplerian::operator= (
 **Parameters:**
 
 
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
+* `other` The Derived\_T to move from. 
 
 
 
 **Returns:**
 
-[**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)& Reference to the current object 
+A reference to the assigned Derived\_T. 
 
 
 
@@ -1159,10 +1002,10 @@ Keplerian & astrea::astro::Keplerian::operator= (
 
 ### function operator= 
 
-_Copy assignment operator for_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _._
+_Copy assignment operator for compatible Derived\_Ts._ 
 ```C++
-Keplerian & astrea::astro::Keplerian::operator= (
-    const Keplerian < _frame_ > & other
+inline Keplerian < _frame_ > & astrea::astro::Keplerian::operator= (
+    const Derived_U & other
 ) 
 ```
 
@@ -1170,16 +1013,23 @@ Keplerian & astrea::astro::Keplerian::operator= (
 
 
 
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other Derived\_T. 
+
+
+
 **Parameters:**
 
 
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
+* `other` The Derived\_T to copy from. 
 
 
 
 **Returns:**
 
-[**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)& Reference to the current object 
+A reference to the assigned Derived\_T. 
 
 
 
@@ -1191,29 +1041,36 @@ Keplerian & astrea::astro::Keplerian::operator= (
 
 
 
-### function operator== 
+### function operator= 
 
-_Checks if two_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _objects are equal._
+_Move assignment operator for compatible Derived\_Ts._ 
 ```C++
-bool astrea::astro::Keplerian::operator== (
-    const Keplerian < _frame_ > & other
-) const
+inline Keplerian < _frame_ > & astrea::astro::Keplerian::operator= (
+    Derived_U && other
+) noexcept
 ```
 
 
 
 
 
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other Derived\_T. 
+
+
+
 **Parameters:**
 
 
-* `other` Another [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object 
+* `other` The Derived\_T to move from. 
 
 
 
 **Returns:**
 
-true if the two [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) objects are equal, false otherwise. 
+A reference to the assigned Derived\_T. 
 
 
 
@@ -1331,183 +1188,6 @@ astrea::astro::Keplerian::~Keplerian () = default
 
 
 Cleans up the [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) object. 
-
-
-        
-
-<hr>
-## Public Static Functions Documentation
-
-
-
-
-### function GEO 
-
-_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a GEO orbit._
-```C++
-static Keplerian astrea::astro::Keplerian::GEO () 
-```
-
-
-
-This method return predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) Predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector for a GEO orbit. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function GPS 
-
-_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a GPS orbit._
-```C++
-static Keplerian astrea::astro::Keplerian::GPS () 
-```
-
-
-
-This method return predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) Predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector for a GPS orbit. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function HMEO 
-
-_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a HMEO orbit._
-```C++
-static Keplerian astrea::astro::Keplerian::HMEO () 
-```
-
-
-
-This method return predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) Predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector for a HMEO orbit. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function LEO 
-
-_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a LEO orbit._
-```C++
-static Keplerian astrea::astro::Keplerian::LEO () 
-```
-
-
-
-This method return predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) Predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector for a LEO orbit. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function LMEO 
-
-_A static method to create_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state vectors for a LMEO orbit._
-```C++
-static Keplerian astrea::astro::Keplerian::LMEO () 
-```
-
-
-
-This method return predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) Predefined [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) state vector for a LMEO orbit. 
-
-
-
 
 
         

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1plotting" kind="namespace" language="C++">
     <compoundname>astrea::astro::plotting</compoundname>
     <sectiondef kind="func">
@@ -42,7 +42,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/utilities/plotting.cpp" line="334" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="334" bodyend="388" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="39" declcolumn="6"/>
+        <location file="astrea/astro/astro/utilities/plotting.cpp" line="342" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="342" bodyend="396" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="39" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="plotting_8cpp_1a55627a17b3d0bba31570d06cc8ff2a07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -83,7 +83,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/utilities/plotting.cpp" line="391" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="391" bodyend="473" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="47" declcolumn="6"/>
+        <location file="astrea/astro/astro/utilities/plotting.cpp" line="399" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="399" bodyend="481" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="47" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="plotting_8cpp_1a26c3e8b2860cb322b0c19a699eadf03a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -136,7 +136,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/utilities/plotting.cpp" line="476" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="476" bodyend="537" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="56" declcolumn="6"/>
+        <location file="astrea/astro/astro/utilities/plotting.cpp" line="484" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="484" bodyend="546" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="56" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="plotting_8cpp_1a3efa936a26c81e468b919f2993b2f37a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -189,7 +189,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/utilities/plotting.cpp" line="540" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="540" bodyend="634" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="64" declcolumn="6"/>
+        <location file="astrea/astro/astro/utilities/plotting.cpp" line="549" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="549" bodyend="643" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="64" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="plotting_8cpp_1a42b6894fd551459515ed2808fdd7dac3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -246,7 +246,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/utilities/plotting.cpp" line="636" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="636" bodyend="711" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="73" declcolumn="6"/>
+        <location file="astrea/astro/astro/utilities/plotting.cpp" line="645" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="645" bodyend="721" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="73" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="plotting_8cpp_1a85b01b82365a5c3a67597372a72bfe21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -303,7 +303,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/utilities/plotting.cpp" line="713" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="713" bodyend="819" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="86" declcolumn="6"/>
+        <location file="astrea/astro/astro/utilities/plotting.cpp" line="723" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="723" bodyend="829" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="86" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="plotting_8cpp_1a816171299f139ae0bea66548de23c13c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -344,7 +344,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/utilities/plotting.cpp" line="821" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="821" bodyend="868" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="99" declcolumn="6"/>
+        <location file="astrea/astro/astro/utilities/plotting.cpp" line="831" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="831" bodyend="879" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="99" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="plotting_8cpp_1a2781fb08d876f7fce70c8b2013db3d06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -397,7 +397,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/utilities/plotting.cpp" line="871" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="871" bodyend="931" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="108" declcolumn="6"/>
+        <location file="astrea/astro/astro/utilities/plotting.cpp" line="882" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="882" bodyend="943" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="108" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="plotting_8cpp_1a070f15c4eb0c791a0dbb50f2168d315c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -463,7 +463,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/utilities/plotting.cpp" line="934" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="934" bodyend="1010" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="120" declcolumn="6"/>
+        <location file="astrea/astro/astro/utilities/plotting.cpp" line="946" column="6" bodyfile="astrea/astro/astro/utilities/plotting.cpp" bodystart="946" bodyend="1023" declfile="astrea/astro/astro/utilities/plotting.hpp" declline="120" declcolumn="6"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

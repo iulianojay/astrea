@@ -11,7 +11,7 @@
 _Header file for body-fixed frames. Just ECEF right now._ [More...](#detailed-description)
 
 * `#include <astro/frames/framework/BodyFixedFrame.hpp>`
-* `#include <astro/systems/celestial_bodies.hpp>`
+* `#include <astro/systems/celestial_bodies_impl.hpp>`
 
 
 

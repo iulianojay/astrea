@@ -40,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::mercury\_sun\_barycenter::mss**](structastrea_1_1astro_1_1frames_1_1mercury__sun__barycenter_1_1mss.md) | [**mss**](#variable-mss)  <br> |
+|  astrea::astro::frames::mercury\_sun\_barycenter::mss | [**mss**](#variable-mss)  <br> |
 
 
 

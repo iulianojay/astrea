@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1JulianDateClock" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::JulianDateClock</compoundname>
     <includes refid="JulianDateClock_8hpp" local="no">JulianDateClock.hpp</includes>
@@ -67,8 +67,8 @@
     </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="structastrea_1_1astro_1_1JulianDateClock_1a52daa0cf2e58c9d28309de76e0161daa" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr bool</type>
-        <definition>constexpr bool astrea::astro::JulianDateClock::is_steady</definition>
+        <type>bool</type>
+        <definition>bool astrea::astro::JulianDateClock::is_steady</definition>
         <argsstring></argsstring>
         <name>is_steady</name>
         <qualifiedname>astrea::astro::JulianDateClock::is_steady</qualifiedname>
@@ -122,7 +122,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>JulianDateTime&lt;Duration&gt; The converted Julian <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> time point. </para>
+<simplesect kind="return"><para><ref refid="JulianDateClock_8hpp_1a06ae604cc4465843fd24e85a0bcdaebd" kindref="member">JulianDateTime&lt;Duration&gt;</ref> The converted Julian <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> time point. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -142,7 +142,7 @@
         <name>to_sys</name>
         <qualifiedname>astrea::astro::JulianDateClock::to_sys</qualifiedname>
         <param>
-          <type><ref refid="JulianDateClock_8hpp_1a9cd2c18af82d89f0ac24f11106b7ccce" kindref="member">JulianDateTime</ref>&lt; Duration &gt; const &amp;</type>
+          <type><ref refid="JulianDateClock_8hpp_1a06ae604cc4465843fd24e85a0bcdaebd" kindref="member">JulianDateTime</ref>&lt; Duration &gt; const &amp;</type>
           <declname>timePoint</declname>
         </param>
         <briefdescription>

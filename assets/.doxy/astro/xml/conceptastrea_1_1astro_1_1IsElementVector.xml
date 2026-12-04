@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsElementVector" kind="concept">
+    <compoundname>astrea::astro::IsElementVector</compoundname>
+    <includes refid="element__matrix__concepts_8hpp" local="no">element_matrix_concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>std::size_t</type>
+        <declname>n_row</declname>
+        <defname>n_row</defname>
+      </param>
+      <param>
+        <type>std::size_t</type>
+        <declname>n_col</declname>
+        <defname>n_col</defname>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;std::size_t n_row, std::size_t n_col&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsElementVector" kindref="compound">astrea::astro::IsElementVector</ref> =  (n_row == 1 || n_col == 1)    </initializer>
+    <briefdescription>
+<para>Concept to check if an ElementMatrix is a vector (either a row or column vector). </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>n_row</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the ElementMatrix. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>n_col</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the ElementMatrix. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="156" column="1"/>
+  </compounddef>
+</doxygen>

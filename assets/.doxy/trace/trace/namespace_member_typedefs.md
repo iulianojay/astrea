@@ -3,11 +3,6 @@
 
 
 
-## b
-
-* **BoresightTable** ([**astrea::trace**](namespaceastrea_1_1trace.md))
-
-
 ## d
 
 * **DateVector** ([**astrea::trace**](namespaceastrea_1_1trace.md))
@@ -17,6 +12,7 @@
 
 * **EcefRadiusVec** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **EciRadiusVec** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **EciToEcefDcm** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **EnumType** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
@@ -36,6 +32,7 @@
 ## p
 
 * **PairVec** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **PointingTable** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## s

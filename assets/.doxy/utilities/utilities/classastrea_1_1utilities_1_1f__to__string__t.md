@@ -54,22 +54,22 @@ _Provides the ability to convert a floating-point number to a string at compile-
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto & | [**back**](#function-back-12) () noexcept<br> |
-|  constexpr const auto & | [**back**](#function-back-22) () noexcept const<br> |
-|  constexpr auto | [**begin**](#function-begin-12) () noexcept<br> |
-|  constexpr auto | [**begin**](#function-begin-22) () noexcept const<br> |
-|  constexpr auto | [**data**](#function-data-12) () noexcept<br> |
-|  constexpr auto | [**data**](#function-data-22) () noexcept const<br> |
-|  constexpr auto | [**end**](#function-end-12) () noexcept<br> |
-|  constexpr auto | [**end**](#function-end-22) () noexcept const<br> |
+|  auto & | [**back**](#function-back-12) () noexcept<br> |
+|  const auto & | [**back**](#function-back-22) () noexcept const<br> |
+|  auto | [**begin**](#function-begin-12) () noexcept<br> |
+|  auto | [**begin**](#function-begin-22) () noexcept const<br> |
+|  auto | [**data**](#function-data-12) () noexcept<br> |
+|  auto | [**data**](#function-data-22) () noexcept const<br> |
+|  auto | [**end**](#function-end-12) () noexcept<br> |
+|  auto | [**end**](#function-end-22) () noexcept const<br> |
 |  constexpr | [**f\_to\_string\_t**](#function-f_to_string_t) () noexcept<br> |
-|  constexpr auto & | [**front**](#function-front-12) () noexcept<br> |
-|  constexpr const auto & | [**front**](#function-front-22) () noexcept const<br> |
+|  auto & | [**front**](#function-front-12) () noexcept<br> |
+|  const auto & | [**front**](#function-front-22) () noexcept const<br> |
 |  constexpr | [**operator char\_type \***](#function-operator-char_type-*) () noexcept<br> |
 |  constexpr | [**operator const char\_type \***](#function-operator-const-char_type-*) () noexcept const<br> |
-|  constexpr auto & | [**operator[]**](#function-operator) (unsigned int i) noexcept<br> |
-|  constexpr const auto & | [**operator[]**](#function-operator_1) (unsigned int i) noexcept const<br> |
-|  constexpr auto | [**size**](#function-size) () noexcept const<br> |
+|  auto & | [**operator[]**](#function-operator) (unsigned int i) noexcept<br> |
+|  const auto & | [**operator[]**](#function-operator_1) (unsigned int i) noexcept const<br> |
+|  auto | [**size**](#function-size) () noexcept const<br> |
 
 
 
@@ -120,7 +120,7 @@ _Provides the ability to convert a floating-point number to a string at compile-
 ### function back [1/2]
 
 ```C++
-inline constexpr auto & astrea::utilities::f_to_string_t::back () noexcept
+inline auto & astrea::utilities::f_to_string_t::back () noexcept
 ```
 
 
@@ -133,7 +133,7 @@ inline constexpr auto & astrea::utilities::f_to_string_t::back () noexcept
 ### function back [2/2]
 
 ```C++
-inline constexpr const auto & astrea::utilities::f_to_string_t::back () noexcept const
+inline const auto & astrea::utilities::f_to_string_t::back () noexcept const
 ```
 
 
@@ -146,7 +146,7 @@ inline constexpr const auto & astrea::utilities::f_to_string_t::back () noexcept
 ### function begin [1/2]
 
 ```C++
-inline constexpr auto astrea::utilities::f_to_string_t::begin () noexcept
+inline auto astrea::utilities::f_to_string_t::begin () noexcept
 ```
 
 
@@ -159,7 +159,7 @@ inline constexpr auto astrea::utilities::f_to_string_t::begin () noexcept
 ### function begin [2/2]
 
 ```C++
-inline constexpr auto astrea::utilities::f_to_string_t::begin () noexcept const
+inline auto astrea::utilities::f_to_string_t::begin () noexcept const
 ```
 
 
@@ -172,7 +172,7 @@ inline constexpr auto astrea::utilities::f_to_string_t::begin () noexcept const
 ### function data [1/2]
 
 ```C++
-inline constexpr auto astrea::utilities::f_to_string_t::data () noexcept
+inline auto astrea::utilities::f_to_string_t::data () noexcept
 ```
 
 
@@ -185,7 +185,7 @@ inline constexpr auto astrea::utilities::f_to_string_t::data () noexcept
 ### function data [2/2]
 
 ```C++
-inline constexpr auto astrea::utilities::f_to_string_t::data () noexcept const
+inline auto astrea::utilities::f_to_string_t::data () noexcept const
 ```
 
 
@@ -198,7 +198,7 @@ inline constexpr auto astrea::utilities::f_to_string_t::data () noexcept const
 ### function end [1/2]
 
 ```C++
-inline constexpr auto astrea::utilities::f_to_string_t::end () noexcept
+inline auto astrea::utilities::f_to_string_t::end () noexcept
 ```
 
 
@@ -211,7 +211,7 @@ inline constexpr auto astrea::utilities::f_to_string_t::end () noexcept
 ### function end [2/2]
 
 ```C++
-inline constexpr auto astrea::utilities::f_to_string_t::end () noexcept const
+inline auto astrea::utilities::f_to_string_t::end () noexcept const
 ```
 
 
@@ -241,7 +241,7 @@ Constructs the object, filling `buf` with the string representation of N.
 ### function front [1/2]
 
 ```C++
-inline constexpr auto & astrea::utilities::f_to_string_t::front () noexcept
+inline auto & astrea::utilities::f_to_string_t::front () noexcept
 ```
 
 
@@ -254,7 +254,7 @@ inline constexpr auto & astrea::utilities::f_to_string_t::front () noexcept
 ### function front [2/2]
 
 ```C++
-inline constexpr const auto & astrea::utilities::f_to_string_t::front () noexcept const
+inline const auto & astrea::utilities::f_to_string_t::front () noexcept const
 ```
 
 
@@ -293,7 +293,7 @@ inline constexpr astrea::utilities::f_to_string_t::operator const char_type * ()
 ### function operator[] 
 
 ```C++
-inline constexpr auto & astrea::utilities::f_to_string_t::operator[] (
+inline auto & astrea::utilities::f_to_string_t::operator[] (
     unsigned int i
 ) noexcept
 ```
@@ -308,7 +308,7 @@ inline constexpr auto & astrea::utilities::f_to_string_t::operator[] (
 ### function operator[] 
 
 ```C++
-inline constexpr const auto & astrea::utilities::f_to_string_t::operator[] (
+inline const auto & astrea::utilities::f_to_string_t::operator[] (
     unsigned int i
 ) noexcept const
 ```
@@ -323,7 +323,7 @@ inline constexpr const auto & astrea::utilities::f_to_string_t::operator[] (
 ### function size 
 
 ```C++
-inline constexpr auto astrea::utilities::f_to_string_t::size () noexcept const
+inline auto astrea::utilities::f_to_string_t::size () noexcept const
 ```
 
 

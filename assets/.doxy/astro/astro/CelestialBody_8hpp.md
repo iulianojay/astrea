@@ -14,6 +14,7 @@ _Header file for the CelestialBody class, which represents a celestial body in a
 * `#include <mp-units/systems/si.h>`
 * `#include <units/units.hpp>`
 * `#include <astro/astro.fwd.hpp>`
+* `#include <astro/frames/definitions/axes.hpp>`
 * `#include <astro/frames/framework/Axis.hpp>`
 * `#include <astro/frames/framework/BodyFixedFrame.hpp>`
 * `#include <astro/frames/framework/CartesianVector.hpp>`
@@ -22,7 +23,7 @@ _Header file for the CelestialBody class, which represents a celestial body in a
 * `#include <astro/systems/CelestialBodyParameters.hpp>`
 * `#include <astro/systems/system_concepts.hpp>`
 * `#include <astro/time/Date.hpp>`
-* `#include <astro/systems/property_getters.hpp>`
+* `#include <astro/systems/celestial_body_utilities.hpp>`
 
 
 

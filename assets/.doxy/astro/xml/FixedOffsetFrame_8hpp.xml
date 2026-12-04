@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="FixedOffsetFrame_8hpp" kind="file" language="C++">
     <compoundname>FixedOffsetFrame.hpp</compoundname>
     <includes local="no">type_traits</includes>
@@ -24,8 +24,10 @@
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
       </node>
-      <node id="18">
+      <node id="19">
         <label>astro/frames/framework/Axis.hpp</label>
         <link refid="Axis_8hpp"/>
         <childnode refid="2" relation="include">
@@ -52,7 +54,7 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
@@ -72,14 +74,14 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
-      <node id="17">
+      <node id="18">
         <label>astro/frames/framework/Frame.hpp</label>
         <link refid="Frame_8hpp"/>
         <childnode refid="2" relation="include">
@@ -88,14 +90,14 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
         <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="20">
         <label>astro/frames/framework/Origin.hpp</label>
         <link refid="Origin_8hpp"/>
         <childnode refid="2" relation="include">
@@ -114,9 +116,15 @@
         </childnode>
       </node>
       <node id="15">
+        <label>astro/systems/system_concepts.hpp</label>
+        <link refid="system__concepts_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
         <label>astro/types/enums.hpp</label>
         <link refid="enums_8hpp"/>
-        <childnode refid="16" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
       </node>
       <node id="8">
@@ -137,7 +145,7 @@
       <node id="11">
         <label>mp-units/systems/si.h</label>
       </node>
-      <node id="16">
+      <node id="17">
         <label>stdint.h</label>
       </node>
       <node id="2">
@@ -175,13 +183,13 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
         <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
@@ -191,117 +199,43 @@
         </childnode>
         <childnode refid="40" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="55" relation="include">
         </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
         <childnode refid="57" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
       </node>
-      <node id="73">
-        <label>astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp</label>
-        <link refid="body__centered__inertial__frames_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="74" relation="include">
-        </childnode>
-        <childnode refid="75" relation="include">
-        </childnode>
-        <childnode refid="76" relation="include">
-        </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
-        <childnode refid="78" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-      </node>
-      <node id="81">
-        <label>astrea/astro/astro/frames/definitions/body_fixed_frames.hpp</label>
-        <link refid="body__fixed__frames_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="74" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-      </node>
-      <node id="82">
-        <label>astrea/astro/astro/frames/definitions/defined_rotations.hpp</label>
-        <link refid="defined__rotations_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="74" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-      </node>
-      <node id="74">
+      <node id="86">
         <label>astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp</label>
         <link refid="defined__rotations__earth_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="44">
+      <node id="42">
         <label>astrea/astro/astro/frames/definitions/dynamic_frames.hpp</label>
         <link refid="dynamic__frames_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="43">
+      <node id="41">
         <label>astrea/astro/astro/frames/definitions/dynamic_frames/EastNorthUp.hpp</label>
         <link refid="EastNorthUp_8hpp"/>
-        <childnode refid="44" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="75">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/LocalHorizontalLocalVertical.hpp</label>
-        <link refid="LocalHorizontalLocalVertical_8hpp"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
-      <node id="76">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/Perifocal.hpp</label>
-        <link refid="Perifocal_8hpp"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="77">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/RadialInTrackCrossTrack.hpp</label>
-        <link refid="RadialInTrackCrossTrack_8hpp"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="78">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/VelocityNormalBinormal.hpp</label>
-        <link refid="VelocityNormalBinormal_8hpp"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="45">
+      <node id="43">
         <label>astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp</label>
         <link refid="tags_8hpp"/>
-        <childnode refid="44" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -309,49 +243,23 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="47" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
       </node>
-      <node id="60">
+      <node id="58">
         <label>astrea/astro/astro/frames/definitions/frame_registry.hpp</label>
         <link refid="frame__registry_8hpp"/>
-        <childnode refid="45" relation="include">
-        </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
-        </childnode>
-      </node>
-      <node id="79">
-        <label>astrea/astro/astro/frames/definitions/primary_frame.hpp</label>
-        <link refid="primary__frame_8hpp"/>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
-        </childnode>
-      </node>
-      <node id="83">
-        <label>astrea/astro/astro/frames/definitions/synodic_frames.hpp</label>
-        <link refid="synodic__frames_8hpp"/>
         <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -359,29 +267,33 @@
         <link refid="transformations_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
         <childnode refid="41" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
+        <childnode refid="58" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="64" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
       </node>
-      <node id="61">
+      <node id="87">
         <label>astrea/astro/astro/frames/framework.hpp</label>
         <link refid="framework_8hpp_source"/>
         <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -389,12 +301,12 @@
         <link refid="FixedOffsetFrame_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="87" relation="include">
         </childnode>
-        <childnode refid="54" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
       </node>
-      <node id="54">
+      <node id="52">
         <label>astrea/astro/astro/frames/framework/TopocentricFrame.hpp</label>
         <link refid="TopocentricFrame_8hpp"/>
       </node>
@@ -404,26 +316,20 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="46">
+      <node id="44">
         <label>astrea/astro/astro/platforms/InertiaTensor.hpp</label>
         <link refid="InertiaTensor_8hpp"/>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
       </node>
       <node id="6">
         <label>astrea/astro/astro/platforms/Payload.hpp</label>
         <link refid="Payload_8hpp"/>
         <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="80">
-        <label>astrea/astro/astro/platforms/PayloadPlatform.hpp</label>
-        <link refid="PayloadPlatform_8hpp"/>
-        <childnode refid="6" relation="include">
         </childnode>
       </node>
       <node id="13">
@@ -435,9 +341,9 @@
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
         <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
       </node>
       <node id="12">
@@ -484,28 +390,26 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="22">
+      <node id="23">
         <label>astrea/astro/astro/propagation/analytic/LambertSolver.hpp</label>
         <link refid="LambertSolver_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="24">
+      <node id="25">
         <label>astrea/astro/astro/propagation/equations_of_motion/CircularRestrictedThreeBodyProblem.hpp</label>
         <link refid="CircularRestrictedThreeBodyProblem_8hpp"/>
       </node>
-      <node id="25">
+      <node id="26">
         <label>astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp</label>
         <link refid="CowellsMethod_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="23">
+      <node id="24">
         <label>astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp</label>
         <link refid="EquationsOfMotion_8hpp"/>
         <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="25" relation="include">
         </childnode>
@@ -517,28 +421,30 @@
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
         <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="26">
+      <node id="27">
         <label>astrea/astro/astro/propagation/equations_of_motion/EquinoctialVop.hpp</label>
         <link refid="EquinoctialVop_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="27">
+      <node id="28">
         <label>astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.hpp</label>
         <link refid="J2MeanVop_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="28">
+      <node id="29">
         <label>astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp</label>
         <link refid="KeplerianVop_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="29">
+      <node id="30">
         <label>astrea/astro/astro/propagation/equations_of_motion/TwoBody.hpp</label>
         <link refid="TwoBody_8hpp"/>
         <childnode refid="15" relation="include">
@@ -552,6 +458,8 @@
         <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
         </childnode>
       </node>
       <node id="16">
@@ -568,7 +476,7 @@
         <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="30">
+      <node id="19">
         <label>astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp</label>
         <link refid="ImpulsiveBurn_8hpp"/>
         <childnode refid="15" relation="include">
@@ -585,13 +493,11 @@
         <link refid="ForceModel_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
         <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
         <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -599,35 +505,37 @@
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
-      </node>
-      <node id="85">
-        <label>astrea/astro/astro/propagation/force_models/LegendreCache.hpp</label>
-        <link refid="LegendreCache_8hpp"/>
-        <childnode refid="21" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
       <node id="84">
-        <label>astrea/astro/astro/propagation/force_models/LegendreCache.ipp</label>
-        <link refid="LegendreCache_8ipp_source"/>
-        <childnode refid="85" relation="include">
+        <label>astrea/astro/astro/propagation/force_models/LegendreCache.hpp</label>
+        <link refid="LegendreCache_8hpp"/>
+        <childnode refid="22" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="83">
+        <label>astrea/astro/astro/propagation/force_models/LegendreCache.ipp</label>
+        <link refid="LegendreCache_8ipp_source"/>
+        <childnode refid="84" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
         <label>astrea/astro/astro/propagation/force_models/NBodyForce.hpp</label>
         <link refid="NBodyForce_8hpp_source"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="22">
         <label>astrea/astro/astro/propagation/force_models/OblatenessForce.hpp</label>
         <link refid="OblatenessForce_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="20">
+      <node id="21">
         <label>astrea/astro/astro/propagation/force_models/OblatenessForce.ipp</label>
         <link refid="OblatenessForce_8ipp_source"/>
-        <childnode refid="21" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
       </node>
       <node id="31">
@@ -649,9 +557,9 @@
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
@@ -662,18 +570,18 @@
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="52">
+      <node id="50">
         <label>astrea/astro/astro/propagation/force_models/space_weather.hpp</label>
         <link refid="space__weather_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="51">
+      <node id="49">
         <label>astrea/astro/astro/propagation/force_models/space_weather/atmosphere.hpp</label>
         <link refid="atmosphere_8hpp_source"/>
         <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
       </node>
       <node id="17">
@@ -694,27 +602,27 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="50">
+      <node id="48">
         <label>astrea/astro/astro/state/State.hpp</label>
         <link refid="State_8hpp"/>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="51" relation="include">
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
       </node>
-      <node id="53">
+      <node id="51">
         <label>astrea/astro/astro/state/StateHistory.hpp</label>
         <link refid="StateHistory_8hpp"/>
         <childnode refid="9" relation="include">
@@ -725,7 +633,7 @@
       <node id="37">
         <label>astrea/astro/astro/state/angular_elements.hpp</label>
         <link refid="angular__elements_8hpp"/>
-        <childnode refid="20" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="38" relation="include">
         </childnode>
@@ -737,105 +645,229 @@
         </childnode>
       </node>
       <node id="39">
-        <label>astrea/astro/astro/state/angular_elements/Cylindrical.ipp</label>
-        <link refid="Cylindrical_8ipp_source"/>
-        <childnode refid="36" relation="include">
-        </childnode>
-      </node>
-      <node id="40">
         <label>astrea/astro/astro/state/angular_elements/Geocentric.hpp</label>
         <link refid="Geocentric_8hpp"/>
         <childnode refid="37" relation="include">
         </childnode>
       </node>
-      <node id="41">
-        <label>astrea/astro/astro/state/angular_elements/Geocentric.ipp</label>
-        <link refid="Geocentric_8ipp_source"/>
-        <childnode refid="40" relation="include">
-        </childnode>
-      </node>
-      <node id="42">
+      <node id="40">
         <label>astrea/astro/astro/state/angular_elements/Geodetic.hpp</label>
         <link refid="Geodetic_8hpp"/>
-        <childnode refid="43" relation="include">
+        <childnode refid="41" relation="include">
         </childnode>
-        <childnode refid="54" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="51" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
       </node>
-      <node id="55">
-        <label>astrea/astro/astro/state/angular_elements/Geodetic.ipp</label>
-        <link refid="Geodetic_8ipp_source"/>
-        <childnode refid="42" relation="include">
-        </childnode>
-      </node>
-      <node id="56">
+      <node id="53">
         <label>astrea/astro/astro/state/angular_elements/Spherical.hpp</label>
         <link refid="Spherical_8hpp"/>
         <childnode refid="37" relation="include">
         </childnode>
       </node>
-      <node id="57">
-        <label>astrea/astro/astro/state/angular_elements/Spherical.ipp</label>
-        <link refid="Spherical_8ipp_source"/>
-        <childnode refid="56" relation="include">
-        </childnode>
-      </node>
-      <node id="48">
+      <node id="46">
         <label>astrea/astro/astro/state/attitude.hpp</label>
         <link refid="attitude_8hpp"/>
         <childnode refid="38" relation="include">
         </childnode>
       </node>
-      <node id="47">
+      <node id="45">
         <label>astrea/astro/astro/state/attitude/AngularVelocities.hpp</label>
         <link refid="AngularVelocities_8hpp"/>
-        <childnode refid="48" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
       </node>
-      <node id="49">
+      <node id="47">
         <label>astrea/astro/astro/state/attitude/Attitude.hpp</label>
         <link refid="Attitude_8hpp"/>
-        <childnode refid="50" relation="include">
-        </childnode>
         <childnode refid="48" relation="include">
         </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
       </node>
-      <node id="59">
+      <node id="54">
+        <label>astrea/astro/astro/state/framework/AngularElementsInterface.hpp</label>
+        <link refid="AngularElementsInterface_8hpp"/>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+      </node>
+      <node id="88">
+        <label>astrea/astro/astro/state/framework/MeanElementsInterface.hpp</label>
+        <link refid="MeanElementsInterface_8hpp"/>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="89">
+        <label>astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp</label>
+        <link refid="OrbitalElementsInterface_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>astrea/astro/astro/state/mean_elements.hpp</label>
+        <link refid="mean__elements_8hpp"/>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="72">
+        <label>astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp</label>
+        <link refid="MeanDelaunay_8hpp"/>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+      </node>
+      <node id="75">
+        <label>astrea/astro/astro/state/mean_elements/MeanDsstEquinoctial.hpp</label>
+        <link refid="MeanDsstEquinoctial_8hpp"/>
+        <childnode refid="65" relation="include">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp</label>
+        <link refid="MeanEquinoctial_8hpp"/>
+        <childnode refid="65" relation="include">
+        </childnode>
+      </node>
+      <node id="63">
+        <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp</label>
+        <link refid="MeanEquinoctial_8ipp_source"/>
+        <childnode refid="64" relation="include">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp</label>
+        <link refid="MeanKeplerian_8hpp"/>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="70">
+        <label>astrea/astro/astro/state/mean_elements/MeanKeplerian.ipp</label>
+        <link refid="MeanKeplerian_8ipp_source"/>
+        <childnode refid="71" relation="include">
+        </childnode>
+      </node>
+      <node id="76">
+        <label>astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp</label>
+        <link refid="MeanMotionKeplerian_8hpp"/>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+      </node>
+      <node id="79">
+        <label>astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.ipp</label>
+        <link refid="MeanMotionKeplerian_8ipp_source"/>
+        <childnode refid="76" relation="include">
+        </childnode>
+      </node>
+      <node id="77">
+        <label>astrea/astro/astro/state/mean_elements/MeanNonsingular.hpp</label>
+        <link refid="MeanNonsingular_8hpp"/>
+        <childnode refid="65" relation="include">
+        </childnode>
+      </node>
+      <node id="74">
+        <label>astrea/astro/astro/state/mean_elements/MeanPoincare.hpp</label>
+        <link refid="MeanPoincare_8hpp"/>
+        <childnode refid="65" relation="include">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>astrea/astro/astro/state/mean_elements/MeanPoincare.ipp</label>
+        <link refid="MeanPoincare_8ipp_source"/>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp</label>
+        <link refid="mean__element__conversions_8hpp"/>
+        <childnode refid="70" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+      </node>
+      <node id="56">
         <label>astrea/astro/astro/state/orbital_data_formats.hpp</label>
         <link refid="orbital__data__formats_8hpp"/>
         <childnode refid="38" relation="include">
         </childnode>
       </node>
-      <node id="58">
-        <label>astrea/astro/astro/state/orbital_data_formats/TwoLineElements.hpp</label>
-        <link refid="TwoLineElements_8hpp"/>
-        <childnode refid="59" relation="include">
+      <node id="55">
+        <label>astrea/astro/astro/state/orbital_data_formats/GeneralPerturbations.hpp</label>
+        <link refid="GeneralPerturbations_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
         </childnode>
       </node>
-      <node id="63">
+      <node id="57">
+        <label>astrea/astro/astro/state/orbital_data_formats/TwoLineElements.hpp</label>
+        <link refid="TwoLineElements_8hpp"/>
+        <childnode refid="56" relation="include">
+        </childnode>
+      </node>
+      <node id="60">
         <label>astrea/astro/astro/state/orbital_elements.hpp</label>
         <link refid="orbital__elements_8hpp"/>
         <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
         </childnode>
       </node>
       <node id="67">
         <label>astrea/astro/astro/state/orbital_elements/Cartesian.hpp</label>
         <link refid="Cartesian_8hpp"/>
-        <childnode refid="20" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="63" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
-        <childnode refid="62" relation="include">
+        <childnode refid="59" relation="include">
         </childnode>
-        <childnode refid="70" relation="include">
+        <childnode refid="80" relation="include">
         </childnode>
       </node>
       <node id="66">
@@ -844,30 +876,24 @@
         <childnode refid="67" relation="include">
         </childnode>
       </node>
-      <node id="65">
+      <node id="62">
         <label>astrea/astro/astro/state/orbital_elements/Equinoctial.hpp</label>
         <link refid="Equinoctial_8hpp"/>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
         <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
         </childnode>
         <childnode refid="66" relation="include">
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
-        <childnode refid="62" relation="include">
+        <childnode refid="59" relation="include">
         </childnode>
       </node>
-      <node id="64">
+      <node id="61">
         <label>astrea/astro/astro/state/orbital_elements/Equinoctial.ipp</label>
         <link refid="Equinoctial_8ipp_source"/>
-        <childnode refid="65" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
       </node>
       <node id="69">
@@ -875,25 +901,21 @@
         <link refid="Keplerian_8hpp"/>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="70" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
+        <childnode refid="78" relation="include">
         </childnode>
         <childnode refid="57" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
         <childnode refid="66" relation="include">
         </childnode>
-        <childnode refid="64" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
-        <childnode refid="62" relation="include">
+        <childnode refid="59" relation="include">
         </childnode>
-        <childnode refid="70" relation="include">
+        <childnode refid="80" relation="include">
         </childnode>
       </node>
       <node id="68">
@@ -902,11 +924,9 @@
         <childnode refid="69" relation="include">
         </childnode>
       </node>
-      <node id="62">
+      <node id="59">
         <label>astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp</label>
         <link refid="OrbitalElements_8hpp"/>
-        <childnode refid="24" relation="include">
-        </childnode>
         <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
@@ -917,73 +937,13 @@
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-      </node>
-      <node id="71">
-        <label>astrea/astro/astro/systems.hpp</label>
-        <link refid="systems_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="72">
-        <label>astrea/astro/astro/systems/celestial_bodies.hpp</label>
-        <link refid="celestial__bodies_8hpp"/>
-        <childnode refid="73" relation="include">
-        </childnode>
-        <childnode refid="81" relation="include">
-        </childnode>
-        <childnode refid="82" relation="include">
-        </childnode>
-        <childnode refid="74" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-        <childnode refid="83" relation="include">
-        </childnode>
-        <childnode refid="84" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="71" relation="include">
-        </childnode>
-        <childnode refid="86" relation="include">
-        </childnode>
-      </node>
-      <node id="70">
-        <label>astrea/astro/astro/systems/default_property_getters.hpp</label>
-        <link refid="default__property__getters_8hpp"/>
-        <childnode refid="71" relation="include">
-        </childnode>
-        <childnode refid="72" relation="include">
-        </childnode>
-      </node>
-      <node id="86">
-        <label>astrea/astro/astro/systems/system_utilities.hpp</label>
-        <link refid="system__utilities_8hpp_source"/>
-        <childnode refid="74" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="36" relation="include">
         </childnode>
@@ -991,21 +951,65 @@
         </childnode>
         <childnode refid="40" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
+      </node>
+      <node id="81">
+        <label>astrea/astro/astro/systems.hpp</label>
+        <link refid="systems_8hpp"/>
+        <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="56" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+      </node>
+      <node id="82">
+        <label>astrea/astro/astro/systems/celestial_bodies.hpp</label>
+        <link refid="celestial__bodies_8hpp"/>
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+      </node>
+      <node id="80">
+        <label>astrea/astro/astro/systems/default_celestial_body_orbits.hpp</label>
+        <link refid="default__celestial__body__orbits_8hpp"/>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+      </node>
+      <node id="85">
+        <label>astrea/astro/astro/systems/system_utilities.hpp</label>
+        <link refid="system__utilities_8hpp_source"/>
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
         </childnode>
         <childnode refid="66" relation="include">
         </childnode>
-        <childnode refid="64" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
-        <childnode refid="71" relation="include">
+        <childnode refid="81" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
@@ -1074,30 +1078,30 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="77" refid="FixedOffsetFrame_8hpp_1a97889ad4f352adb3de2e1c915c2f1fde" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">consteval</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a97889ad4f352adb3de2e1c915c2f1fde" kindref="member">quantity_list_to_fixed_string</ref>()</highlight></codeline>
 <codeline lineno="78"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">...(_rest_)<sp/>==<sp/>0)</highlight></codeline>
-<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>quantity_to_fixed_string&lt;_first_&gt;();</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a0bbaba9fc200df99d935fea538366cf5" kindref="member">quantity_to_fixed_string&lt;_first_&gt;</ref>();</highlight></codeline>
 <codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>quantity_to_fixed_string&lt;_first_&gt;()<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;,<sp/>&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/><ref refid="FixedOffsetFrame_8hpp_1a97889ad4f352adb3de2e1c915c2f1fde" kindref="member">quantity_list_to_fixed_string</ref>&lt;_rest_...&gt;();</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a0bbaba9fc200df99d935fea538366cf5" kindref="member">quantity_to_fixed_string&lt;_first_&gt;</ref>()<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;,<sp/>&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/><ref refid="FixedOffsetFrame_8hpp_1a97889ad4f352adb3de2e1c915c2f1fde" kindref="member">quantity_list_to_fixed_string</ref>&lt;_rest_...&gt;();</highlight></codeline>
 <codeline lineno="83"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="84"><highlight class="normal"></highlight></codeline>
 <codeline lineno="95"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;mp_units::symbol_text<sp/>_parent_name_,<sp/>Distance<sp/>_x_,<sp/>Distance<sp/>_y_,<sp/>Distance<sp/>_z_&gt;</highlight></codeline>
 <codeline lineno="96" refid="FixedOffsetFrame_8hpp_1a1e66e71e21314d05a28bbab2242e950c" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">consteval</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a1e66e71e21314d05a28bbab2242e950c" kindref="member">compose_name</ref>()</highlight></codeline>
 <codeline lineno="97"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_parent_name_<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;<sp/>+<sp/>[&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/>quantity_list_to_fixed_string&lt;_x_,<sp/>_y_,<sp/>_z_&gt;()<sp/>+</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_parent_name_<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;<sp/>+<sp/>[&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/><ref refid="FixedOffsetFrame_8hpp_1a97889ad4f352adb3de2e1c915c2f1fde" kindref="member">quantity_list_to_fixed_string&lt;_x_, _y_, _z_&gt;</ref>()<sp/>+</highlight></codeline>
 <codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;]&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
 <codeline lineno="100"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="101"><highlight class="normal"></highlight></codeline>
 <codeline lineno="111"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;mp_units::symbol_text<sp/>_parent_name_,<sp/>Angle<sp/>_phi_,<sp/>Angle<sp/>_theta_,<sp/>Angle<sp/>_psi_&gt;</highlight></codeline>
-<codeline lineno="112"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">consteval</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>compose_name()</highlight></codeline>
+<codeline lineno="112" refid="FixedOffsetFrame_8hpp_1a1e66e71e21314d05a28bbab2242e950c" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">consteval</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a1e66e71e21314d05a28bbab2242e950c" kindref="member">compose_name</ref>()</highlight></codeline>
 <codeline lineno="113"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_parent_name_<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;<sp/>+<sp/>[&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/>quantity_list_to_fixed_string&lt;_phi_,<sp/>_theta_,<sp/>_psi_&gt;()<sp/>+</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_parent_name_<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;<sp/>+<sp/>[&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/><ref refid="FixedOffsetFrame_8hpp_1a97889ad4f352adb3de2e1c915c2f1fde" kindref="member">quantity_list_to_fixed_string&lt;_phi_, _theta_, _psi_&gt;</ref>()<sp/>+</highlight></codeline>
 <codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;]&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
 <codeline lineno="116"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="117"><highlight class="normal"></highlight></codeline>
 <codeline lineno="131"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;mp_units::symbol_text<sp/>_parent_name_,<sp/>Distance<sp/>_x_,<sp/>Distance<sp/>_y_,<sp/>Distance<sp/>_z_,<sp/>Angle<sp/>_phi_,<sp/>Angle<sp/>_theta_,<sp/>Angle<sp/>_psi_&gt;</highlight></codeline>
 <codeline lineno="132" refid="FixedOffsetFrame_8hpp_1a76aeacd674122d05b6408cf24214f9d0" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">consteval</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a1e66e71e21314d05a28bbab2242e950c" kindref="member">compose_name</ref>()</highlight></codeline>
 <codeline lineno="133"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_parent_name_<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;<sp/>+<sp/>[&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/>quantity_list_to_fixed_string&lt;_x_,<sp/>_y_,<sp/>_z_&gt;()<sp/>+</highlight></codeline>
-<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;;<sp/>&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/>quantity_list_to_fixed_string&lt;_phi_,<sp/>_theta_,<sp/>_psi_&gt;()<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;]&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_parent_name_<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;<sp/>+<sp/>[&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/><ref refid="FixedOffsetFrame_8hpp_1a97889ad4f352adb3de2e1c915c2f1fde" kindref="member">quantity_list_to_fixed_string&lt;_x_, _y_, _z_&gt;</ref>()<sp/>+</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;;<sp/>&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/><ref refid="FixedOffsetFrame_8hpp_1a97889ad4f352adb3de2e1c915c2f1fde" kindref="member">quantity_list_to_fixed_string&lt;_phi_, _theta_, _psi_&gt;</ref>()<sp/>+<sp/>mp_units::symbol_text{<sp/></highlight><highlight class="stringliteral">&quot;]&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
 <codeline lineno="136"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="137"><highlight class="normal"></highlight></codeline>
 <codeline lineno="138"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">detail<sp/>{</highlight></codeline>
@@ -1141,13 +1145,13 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="176"><highlight class="normal"></highlight></codeline>
 <codeline lineno="177"><highlight class="normal"></highlight></codeline>
 <codeline lineno="178"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsOrigin<sp/>Lhs,<sp/>IsOrigin<sp/>Rhs&gt;</highlight></codeline>
-<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(HasSpatialOffset&lt;Lhs&gt;<sp/>||<sp/>HasSpatialOffset&lt;Rhs&gt;)</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1HasSpatialOffset" kindref="compound">HasSpatialOffset&lt;Lhs&gt;</ref><sp/>||<sp/><ref refid="conceptastrea_1_1astro_1_1HasSpatialOffset" kindref="compound">HasSpatialOffset&lt;Rhs&gt;</ref>)</highlight></codeline>
 <codeline lineno="180"><highlight class="normal">[[nodiscard]]<sp/></highlight><highlight class="keyword">consteval</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>equivalent(Lhs<sp/>lhs,<sp/>Rhs<sp/>rhs)</highlight></codeline>
 <codeline lineno="181"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(HasSpatialOffset&lt;Lhs&gt;<sp/>&amp;&amp;<sp/>!HasSpatialOffset&lt;Rhs&gt;)<sp/>{</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1HasSpatialOffset" kindref="compound">HasSpatialOffset&lt;Lhs&gt;</ref><sp/>&amp;&amp;<sp/>!<ref refid="conceptastrea_1_1astro_1_1HasSpatialOffset" kindref="compound">HasSpatialOffset&lt;Rhs&gt;</ref>)<sp/>{</highlight></codeline>
 <codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>equivalent(lhs.parent,<sp/>rhs)<sp/>&amp;&amp;<sp/>offset_is_zero(lhs);</highlight></codeline>
 <codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(!HasSpatialOffset&lt;Lhs&gt;<sp/>&amp;&amp;<sp/>HasSpatialOffset&lt;Rhs&gt;)<sp/>{</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(!<ref refid="conceptastrea_1_1astro_1_1HasSpatialOffset" kindref="compound">HasSpatialOffset&lt;Lhs&gt;</ref><sp/>&amp;&amp;<sp/><ref refid="conceptastrea_1_1astro_1_1HasSpatialOffset" kindref="compound">HasSpatialOffset&lt;Rhs&gt;</ref>)<sp/>{</highlight></codeline>
 <codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>equivalent(lhs,<sp/>rhs.parent)<sp/>&amp;&amp;<sp/>offset_is_zero(rhs);</highlight></codeline>
 <codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
@@ -1157,13 +1161,13 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="192"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="193"><highlight class="normal"></highlight></codeline>
 <codeline lineno="194"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsAxis<sp/>Lhs,<sp/>IsAxis<sp/>Rhs&gt;</highlight></codeline>
-<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(HasAngularOffset&lt;Lhs&gt;<sp/>||<sp/>HasAngularOffset&lt;Rhs&gt;)</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1HasAngularOffset" kindref="compound">HasAngularOffset&lt;Lhs&gt;</ref><sp/>||<sp/><ref refid="conceptastrea_1_1astro_1_1HasAngularOffset" kindref="compound">HasAngularOffset&lt;Rhs&gt;</ref>)</highlight></codeline>
 <codeline lineno="196"><highlight class="normal">[[nodiscard]]<sp/></highlight><highlight class="keyword">consteval</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>equivalent(Lhs<sp/>lhs,<sp/>Rhs<sp/>rhs)</highlight></codeline>
 <codeline lineno="197"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(HasAngularOffset&lt;Lhs&gt;<sp/>&amp;&amp;<sp/>!HasAngularOffset&lt;Rhs&gt;)<sp/>{</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1HasAngularOffset" kindref="compound">HasAngularOffset&lt;Lhs&gt;</ref><sp/>&amp;&amp;<sp/>!<ref refid="conceptastrea_1_1astro_1_1HasAngularOffset" kindref="compound">HasAngularOffset&lt;Rhs&gt;</ref>)<sp/>{</highlight></codeline>
 <codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>equivalent(lhs.parent,<sp/>rhs)<sp/>&amp;&amp;<sp/>misalignment_is_zero(lhs);</highlight></codeline>
 <codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(!HasAngularOffset&lt;Lhs&gt;<sp/>&amp;&amp;<sp/>HasAngularOffset&lt;Rhs&gt;)<sp/>{</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(!<ref refid="conceptastrea_1_1astro_1_1HasAngularOffset" kindref="compound">HasAngularOffset&lt;Lhs&gt;</ref><sp/>&amp;&amp;<sp/><ref refid="conceptastrea_1_1astro_1_1HasAngularOffset" kindref="compound">HasAngularOffset&lt;Rhs&gt;</ref>)<sp/>{</highlight></codeline>
 <codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>equivalent(lhs,<sp/>rhs.parent)<sp/>&amp;&amp;<sp/>misalignment_is_zero(rhs);</highlight></codeline>
 <codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
@@ -1274,60 +1278,45 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="424"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFixedOffsetFrame<sp/>auto<sp/>frame&gt;</highlight></codeline>
 <codeline lineno="425" refid="FixedOffsetFrame_8hpp_1a02bd40629cb8ea922045a2bc3622bb39" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a02bd40629cb8ea922045a2bc3622bb39" kindref="member">get_offset_from_frame</ref>()</highlight></codeline>
 <codeline lineno="426"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="427"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1HasSpatialOffset" kindref="compound">HasSpatialOffset</ref>&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame)&gt;)<sp/>{</highlight></codeline>
-<codeline lineno="428"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>off<sp/>=<sp/>frame.origin.offset;</highlight></codeline>
-<codeline lineno="429"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt;Distance,<sp/>frame.parent&gt;(off.x,<sp/>off.y,<sp/>off.z);</highlight></codeline>
-<codeline lineno="430"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="431"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="432"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt;Distance,<sp/>frame.parent&gt;{};</highlight></codeline>
+<codeline lineno="427"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(</highlight></codeline>
+<codeline lineno="428"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="conceptastrea_1_1astro_1_1HasSpatialOffset" kindref="compound">HasSpatialOffset</ref>&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame)&gt;<sp/>&amp;&amp;</highlight></codeline>
+<codeline lineno="429"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>!std::is_same_v&lt;std::remove_cv_t&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame.origin)&gt;,<sp/>std::remove_cv_t&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame.parent.origin)&gt;&gt;</highlight></codeline>
+<codeline lineno="430"><highlight class="normal"><sp/><sp/><sp/><sp/>)<sp/>{</highlight></codeline>
+<codeline lineno="431"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>off<sp/>=<sp/>frame.origin.offset;</highlight></codeline>
+<codeline lineno="432"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt;Distance,<sp/>frame.parent&gt;(off.x,<sp/>off.y,<sp/>off.z);</highlight></codeline>
 <codeline lineno="433"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="434"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="435"><highlight class="normal"></highlight></codeline>
-<codeline lineno="439"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFixedOffsetFrame<sp/>auto<sp/>frame&gt;</highlight></codeline>
-<codeline lineno="440" refid="FixedOffsetFrame_8hpp_1a02366710ad1621b770d36fd765527873" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a02366710ad1621b770d36fd765527873" kindref="member">get_offset_from_root_frame</ref>()</highlight></codeline>
-<codeline lineno="441"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="442"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1HasSpatialOffset" kindref="compound">HasSpatialOffset</ref>&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame)&gt;)<sp/>{</highlight></codeline>
-<codeline lineno="443"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1IsDerivedFrame" kindref="compound">IsDerivedFrame</ref>&lt;std::remove_cv_t&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame.parent)&gt;&gt;)<sp/>{</highlight></codeline>
-<codeline lineno="444"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>r_grandparent-&gt;parent<sp/>+<sp/>r_parent-&gt;child<sp/>=<sp/>r_grandparent-&gt;child</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="445"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Force-convert<sp/>the<sp/>accumulated<sp/>parent<sp/>offset<sp/>into<sp/>frame::parent&apos;s<sp/>frame<sp/>type<sp/>so</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="446"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>both<sp/>operands<sp/>of<sp/>operator+<sp/>share<sp/>the<sp/>same<sp/>CartesianVector<sp/>frame<sp/>parameter.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="447"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a02366710ad1621b770d36fd765527873" kindref="member">get_offset_from_root_frame</ref>&lt;frame.parent&gt;().</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>force_frame_conversion&lt;frame.parent&gt;()<sp/>+</highlight></codeline>
-<codeline lineno="448"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>get_offset_from_frame&lt;frame&gt;();</highlight></codeline>
-<codeline lineno="449"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="450"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="451"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>get_offset_from_frame&lt;frame&gt;();</highlight></codeline>
-<codeline lineno="452"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="453"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="454"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="455"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt;Distance,<sp/>frame.parent&gt;{};</highlight></codeline>
-<codeline lineno="456"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="457"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="458"><highlight class="normal"></highlight></codeline>
-<codeline lineno="462"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFixedOffsetFrame<sp/>auto<sp/>frame&gt;</highlight></codeline>
-<codeline lineno="463" refid="FixedOffsetFrame_8hpp_1a4f56f195934062cfe6a131b7df1451da" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a4f56f195934062cfe6a131b7df1451da" kindref="member">get_dcm_from_root_frame</ref>()</highlight></codeline>
-<codeline lineno="464"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="465"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref><sp/>dummyDate;</highlight></codeline>
-<codeline lineno="466"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1HasAngularOffset" kindref="compound">HasAngularOffset</ref>&lt;std::remove_cv_t&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame)&gt;&gt;)<sp/>{</highlight></codeline>
-<codeline lineno="467"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1IsDerivedFrame" kindref="compound">IsDerivedFrame</ref>&lt;std::remove_cv_t&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame.parent)&gt;&gt;)<sp/>{</highlight></codeline>
-<codeline lineno="468"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>DCM&lt;grandparent,<sp/>parent&gt;<sp/>*<sp/>DCM&lt;parent,<sp/>child&gt;<sp/>=<sp/>DCM&lt;grandparent,<sp/>child&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="469"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a4f56f195934062cfe6a131b7df1451da" kindref="member">get_dcm_from_root_frame</ref>&lt;frame.parent&gt;()<sp/>*<sp/>get_dcm&lt;frame.parent,<sp/>frame&gt;(dummyDate);</highlight></codeline>
-<codeline lineno="470"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="471"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="472"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="defined__rotations_8hpp_1aa15efe6a24b91db4ec4ca040303a2655" kindref="member">get_dcm</ref>&lt;frame.parent,<sp/>frame&gt;(dummyDate);</highlight></codeline>
-<codeline lineno="473"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="474"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="475"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="476"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1IsDerivedFrame" kindref="compound">IsDerivedFrame</ref>&lt;std::remove_cv_t&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame.parent)&gt;&gt;)<sp/>{</highlight></codeline>
-<codeline lineno="477"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a4f56f195934062cfe6a131b7df1451da" kindref="member">get_dcm_from_root_frame</ref>&lt;frame.parent&gt;();</highlight></codeline>
-<codeline lineno="478"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="479"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="480"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DCM&lt;frame.parent, frame&gt;::identity</ref>();</highlight></codeline>
-<codeline lineno="481"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="482"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="483"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="484"><highlight class="normal"></highlight></codeline>
-<codeline lineno="485"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="486"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="434"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="435"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt;Distance,<sp/>frame.parent&gt;{};</highlight></codeline>
+<codeline lineno="436"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="437"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="438"><highlight class="normal"></highlight></codeline>
+<codeline lineno="442"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFixedOffsetFrame<sp/>auto<sp/>frame&gt;</highlight></codeline>
+<codeline lineno="443" refid="FixedOffsetFrame_8hpp_1a4f56f195934062cfe6a131b7df1451da" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a4f56f195934062cfe6a131b7df1451da" kindref="member">get_dcm_from_root_frame</ref>()</highlight></codeline>
+<codeline lineno="444"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="445"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref><sp/>dummyDate;</highlight></codeline>
+<codeline lineno="446"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1IsDerivedFrame" kindref="compound">IsDerivedFrame</ref>&lt;std::remove_cv_t&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame.parent)&gt;&gt;)<sp/>{</highlight></codeline>
+<codeline lineno="447"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="defined__rotations_8hpp_1aa15efe6a24b91db4ec4ca040303a2655" kindref="member">get_dcm</ref>&lt;frame.parent,<sp/>frame&gt;(dummyDate)<sp/>*<sp/><ref refid="FixedOffsetFrame_8hpp_1a4f56f195934062cfe6a131b7df1451da" kindref="member">get_dcm_from_root_frame&lt;frame.parent&gt;</ref>();</highlight></codeline>
+<codeline lineno="448"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="449"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="450"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="defined__rotations_8hpp_1aa15efe6a24b91db4ec4ca040303a2655" kindref="member">get_dcm</ref>&lt;frame.parent,<sp/>frame&gt;(dummyDate);</highlight></codeline>
+<codeline lineno="451"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="452"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="453"><highlight class="normal"></highlight></codeline>
+<codeline lineno="457"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFixedOffsetFrame<sp/>auto<sp/>frame&gt;</highlight></codeline>
+<codeline lineno="458" refid="FixedOffsetFrame_8hpp_1a02366710ad1621b770d36fd765527873" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a02366710ad1621b770d36fd765527873" kindref="member">get_offset_from_root_frame</ref>()</highlight></codeline>
+<codeline lineno="459"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="460"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(<ref refid="conceptastrea_1_1astro_1_1IsDerivedFrame" kindref="compound">IsDerivedFrame</ref>&lt;std::remove_cv_t&lt;</highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(frame.parent)&gt;&gt;)<sp/>{</highlight></codeline>
+<codeline lineno="461"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>parentOffset<sp/>=<sp/><ref refid="FixedOffsetFrame_8hpp_1a02366710ad1621b770d36fd765527873" kindref="member">get_offset_from_root_frame</ref>&lt;frame.parent&gt;();</highlight></codeline>
+<codeline lineno="462"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>localOffset<sp/>=<sp/><ref refid="FixedOffsetFrame_8hpp_1a02bd40629cb8ea922045a2bc3622bb39" kindref="member">get_offset_from_frame&lt;frame&gt;</ref>();</highlight></codeline>
+<codeline lineno="463"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>parentOffset<sp/>+<sp/><ref refid="FixedOffsetFrame_8hpp_1a4f56f195934062cfe6a131b7df1451da" kindref="member">get_dcm_from_root_frame</ref>&lt;frame.parent&gt;().transpose()<sp/>*<sp/>localOffset;</highlight></codeline>
+<codeline lineno="464"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="465"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="466"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="FixedOffsetFrame_8hpp_1a02bd40629cb8ea922045a2bc3622bb39" kindref="member">get_offset_from_frame&lt;frame&gt;</ref>();</highlight></codeline>
+<codeline lineno="467"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="468"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="469"><highlight class="normal"></highlight></codeline>
+<codeline lineno="470"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="471"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/astro/astro/frames/framework/FixedOffsetFrame.hpp"/>
   </compounddef>

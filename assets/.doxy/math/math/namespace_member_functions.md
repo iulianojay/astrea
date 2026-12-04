@@ -7,10 +7,12 @@
 
 * **acos** ([**astrea::math**](namespaceastrea_1_1math.md))
 * **asin** ([**astrea::math**](namespaceastrea_1_1math.md))
+* **asinh** ([**astrea::math**](namespaceastrea_1_1math.md))
 * **assoc\_legendre** ([**astrea::math**](namespaceastrea_1_1math.md))
 * **atan** ([**astrea::math**](namespaceastrea_1_1math.md))
 * **atan2** ([**astrea::math**](namespaceastrea_1_1math.md))
 * **atan3** ([**astrea::math**](namespaceastrea_1_1math.md))
+* **atanh** ([**astrea::math**](namespaceastrea_1_1math.md))
 
 
 ## c
@@ -60,6 +62,7 @@
 * **sin\_cos\_pack** ([**astrea::math**](namespaceastrea_1_1math.md))
 * **sinc** ([**astrea::math**](namespaceastrea_1_1math.md))
 * **sinh** ([**astrea::math**](namespaceastrea_1_1math.md))
+* **sqrt** ([**astrea::math**](namespaceastrea_1_1math.md))
 
 
 ## t

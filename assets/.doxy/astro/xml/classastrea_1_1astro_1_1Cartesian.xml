@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Cartesian" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Cartesian</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1OrbitalElementsInterface" prot="public" virt="non-virtual">astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Distance, Distance, Distance, Velocity, Velocity, Velocity &gt;</basecompoundref>
     <includes refid="Cartesian_8hpp" local="no">Cartesian.hpp</includes>
     <templateparamlist>
       <param>
@@ -10,17 +11,10 @@
         <defname>_frame_</defname>
       </param>
     </templateparamlist>
-    <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Cartesian_1abd4d7484598a7d847c9ce4baaf834661" prot="public" static="no">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>F</declname>
-            <defname>F</defname>
-          </param>
-        </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; F &gt;</type>
-        <definition>using astrea::astro::Cartesian&lt; _frame_ &gt;::BaseType =  Cartesian&lt;F&gt;</definition>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Cartesian_1aaf00cd809ef44de065ee2d5425309454" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" kindref="member">OrbitalElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;, Distance, Distance, Distance, Velocity, Velocity, Velocity &gt;</type>
+        <definition>using astrea::astro::Cartesian&lt; _frame_ &gt;::BaseType =  OrbitalElementsInterface&lt;Cartesian&lt;_frame_&gt;, Distance, Distance, Distance, Velocity, Velocity, Velocity&gt;</definition>
         <argsstring></argsstring>
         <name>BaseType</name>
         <qualifiedname>astrea::astro::Cartesian::BaseType</qualifiedname>
@@ -30,27 +24,51 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="53" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="53" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="42" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="friend">
-      <memberdef kind="friend" id="classastrea_1_1astro_1_1Cartesian_1ac71ddc6f2d42864c6ea75240b1086ffc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>class</type>
-        <definition>friend class OrbitalElements</definition>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Cartesian_1af067207b2b97040cf1d2c342385d23a3" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>F</declname>
+            <defname>F</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; F &gt;</type>
+        <definition>using astrea::astro::Cartesian&lt; _frame_ &gt;::Self =  Cartesian&lt;F&gt;</definition>
         <argsstring></argsstring>
-        <name>OrbitalElements</name>
-        <qualifiedname>astrea::astro::Cartesian::OrbitalElements</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
-        </param>
+        <name>Self</name>
+        <qualifiedname>astrea::astro::Cartesian::Self</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="48" column="18" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="48" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="50" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="50" bodyend="-1"/>
       </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cartesian_1a00cdee5ef841bc0a8a7c57cac3f9d5dc" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::Cartesian&lt; _frame_ &gt;::frame</definition>
+        <argsstring></argsstring>
+        <name>frame</name>
+        <qualifiedname>astrea::astro::Cartesian::frame</qualifiedname>
+        <initializer>= _frame_</initializer>
+        <briefdescription>
+<para>The reference frame of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="48" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
       <memberdef kind="friend" id="classastrea_1_1astro_1_1Cartesian_1a91082c6635ba1d906040828365b15d96" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
@@ -68,7 +86,7 @@
           <type>std::ostream &amp;</type>
         </param>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cartesian_1a00cdee5ef841bc0a8a7c57cac3f9d5dc" kindref="member">frame</ref> &gt; const &amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cartesian_1a00cdee5ef841bc0a8a7c57cac3f9d5dc" kindref="member">frame</ref> &gt; const &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -76,71 +94,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="47" column="12"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cartesian_1a00cdee5ef841bc0a8a7c57cac3f9d5dc" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Cartesian&lt; _frame_ &gt;::frame</definition>
-        <argsstring></argsstring>
-        <name>frame</name>
-        <qualifiedname>astrea::astro::Cartesian::frame</qualifiedname>
-        <initializer>= _frame_</initializer>
-        <briefdescription>
-<para>The reference frame of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="51" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="51" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cartesian_1a2d4c46456eae5beaefa4e2d6aef8de11" prot="private" static="no" mutable="no">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt;</type>
-        <definition>RadiusVector&lt;_frame_&gt; astrea::astro::Cartesian&lt; _frame_ &gt;::_r</definition>
-        <argsstring></argsstring>
-        <name>_r</name>
-        <qualifiedname>astrea::astro::Cartesian::_r</qualifiedname>
-        <briefdescription>
-<para>Position vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="420" column="18" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="420" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Cartesian_1a52643901e15936472bbb5f690b7e0d48" prot="private" static="no" mutable="no">
-        <type><ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;</type>
-        <definition>VelocityVector&lt;_frame_&gt; astrea::astro::Cartesian&lt; _frame_ &gt;::_v</definition>
-        <argsstring></argsstring>
-        <name>_v</name>
-        <qualifiedname>astrea::astro::Cartesian::_v</qualifiedname>
-        <briefdescription>
-<para>Velocity vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="421" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="421" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="45" column="12"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a462e6421947b0e16100a793b0fa9e4de" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>astrea::astro::Cartesian&lt; _frame_ &gt;::Cartesian</definition>
-        <argsstring>(Unitless scale=0.0 *astrea::detail::unitless)</argsstring>
+        <argsstring>()=default</argsstring>
         <name>Cartesian</name>
         <qualifiedname>astrea::astro::Cartesian::Cartesian</qualifiedname>
-        <param>
-          <type>Unitless</type>
-          <declname>scale</declname>
-          <defval>0.0 *astrea::detail::unitless</defval>
-        </param>
         <briefdescription>
 <para>Default constructor for <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>. </para>
         </briefdescription>
@@ -149,7 +112,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="60" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="60" bodyend="66"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="67" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a4ee0dfb603118b2ee26f73f6c7490dcb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -158,11 +121,11 @@
         <name>Cartesian</name>
         <qualifiedname>astrea::astro::Cartesian::Cartesian</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>r</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>v</declname>
         </param>
         <briefdescription>
@@ -190,96 +153,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="74" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="74" bodyend="78"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a39a12b35b186050f1cfb45db2f033a67" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Cartesian&lt; _frame_ &gt;::Cartesian</definition>
-        <argsstring>(const Distance &amp;x, const Distance &amp;y, const Distance &amp;z, const Velocity &amp;vx, const Velocity &amp;vy, const Velocity &amp;vz)</argsstring>
-        <name>Cartesian</name>
-        <qualifiedname>astrea::astro::Cartesian::Cartesian</qualifiedname>
-        <param>
-          <type>const Distance &amp;</type>
-          <declname>x</declname>
-        </param>
-        <param>
-          <type>const Distance &amp;</type>
-          <declname>y</declname>
-        </param>
-        <param>
-          <type>const Distance &amp;</type>
-          <declname>z</declname>
-        </param>
-        <param>
-          <type>const Velocity &amp;</type>
-          <declname>vx</declname>
-        </param>
-        <param>
-          <type>const Velocity &amp;</type>
-          <declname>vy</declname>
-        </param>
-        <param>
-          <type>const Velocity &amp;</type>
-          <declname>vz</declname>
-        </param>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> with individual position and velocity components. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>x</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>X component of position </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>y</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Y component of position </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>z</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Z component of position </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>vx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>X component of velocity </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>vy</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Y component of velocity </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>vz</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Z component of velocity </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="90" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="90" bodyend="94"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="75" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="75" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a0ab515eb03e679dd1cc0e6b736ad96d4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -288,7 +162,7 @@
         <name>Cartesian</name>
         <qualifiedname>astrea::astro::Cartesian::Cartesian</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
+          <type>const Cartesian &amp;</type>
           <declname>elements</declname>
         </param>
         <param>
@@ -320,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="102" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="102" bodyend="105"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="86" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="86" bodyend="89"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a190f34d71f3267f3ccf990ed06dcafb6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -361,7 +235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="113" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="43" bodyend="88"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="97" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="43" bodyend="99"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1afe4981d90bcd21b84a6e5dfe639c5e9e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -402,126 +276,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="121" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="91" bodyend="141"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a8f850133f5f5318d8eb5e6aa95eda0e7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Cartesian&lt; _frame_ &gt;::Cartesian</definition>
-        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;)</argsstring>
-        <name>Cartesian</name>
-        <qualifiedname>astrea::astro::Cartesian::Cartesian</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy constructor for <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="178" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="174" bodyend="178"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a241871a7eab599c56494ae677cebd463" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Cartesian&lt; _frame_ &gt;::Cartesian</definition>
-        <argsstring>(Cartesian&lt; _frame_ &gt; &amp;&amp;) noexcept=default</argsstring>
-        <name>Cartesian</name>
-        <qualifiedname>astrea::astro::Cartesian::Cartesian</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;&amp;</type>
-        </param>
-        <briefdescription>
-<para>Move constructor for <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="185" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a5e3feacc4efd826dc953128367990abc" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
-        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator=</definition>
-        <argsstring>(Cartesian&lt; _frame_ &gt; &amp;&amp;) noexcept</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Cartesian::operator=</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;&amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Move assignment operator for <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&amp; Reference to the current object </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="193" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="183" bodyend="190"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a1e44642a510827dd3a22a35eeb213e73" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
-        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator=</definition>
-        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;)</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Cartesian::operator=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy assignment operator for <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&amp; Reference to the current object </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="201" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="194" bodyend="197"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="105" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="102" bodyend="152"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a99912d196b21bbca2481aa25569c9425" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -536,94 +291,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="206" column="5"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="110" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a0bfa81133471fece8a689490eea81563" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Cartesian&lt; _frame_ &gt;::operator==</definition>
-        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator==</name>
-        <qualifiedname>astrea::astro::Cartesian::operator==</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Compares two <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> objects for equality. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> objects are equal </para>
-</simplesect>
-<simplesect kind="return"><para>false if the two <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> objects are not equal </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="215" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="201" bodyend="204"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a4e0ae7ebe41f27e27afaacf0c6f1eb65" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Cartesian&lt; _frame_ &gt;::operator!=</definition>
-        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator!=</name>
-        <qualifiedname>astrea::astro::Cartesian::operator!=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Compares two <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> objects for inequality. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> objects are not equal </para>
-</simplesect>
-<simplesect kind="return"><para>false if the two <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> objects are equal </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="224" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="207" bodyend="210"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a119c9067e2a0e73c15e708c6c1982bfa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ac5bf5bf703e5162a717e722ea7a2d484" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref></type>
         <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator+</definition>
-        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;other) const</argsstring>
+        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r) const</argsstring>
         <name>operator+</name>
         <qualifiedname>astrea::astro::Cartesian::operator+</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <declname>r</declname>
         </param>
         <briefdescription>
-<para>Adds two <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> objects. </para>
+<para>Adds a <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref> to the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>other</parametername>
+<parametername>r</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
+<para>Radius vector to add </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -633,64 +322,59 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="232" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="215" bodyend="218"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ac5bf5bf703e5162a717e722ea7a2d484" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator+</definition>
-        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r) const</argsstring>
-        <name>operator+</name>
-        <qualifiedname>astrea::astro::Cartesian::operator+</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="234" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="229" bodyend="232"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="118" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="156" bodyend="159"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a5bb18126cd23e4e65135b8357b995cad" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref></type>
         <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator+</definition>
         <argsstring>(const VelocityVector&lt; _frame_ &gt; &amp;v) const</argsstring>
         <name>operator+</name>
         <qualifiedname>astrea::astro::Cartesian::operator+</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>v</declname>
         </param>
         <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="235" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="242" bodyend="245"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a08eedf60cbace7ab9d5f861d8a8c4513" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
-        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator+=</definition>
-        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;other)</argsstring>
-        <name>operator+=</name>
-        <qualifiedname>astrea::astro::Cartesian::operator+=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Adds another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object to the current one. </para>
+<para>Adds a <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref> to the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>other</parametername>
+<parametername>v</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
+<para>Velocity vector to add </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> sum. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="126" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="171" bodyend="174"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1aff089cf988431ee46c9ba26b715edc16" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref> &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator+=</definition>
+        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator+=</qualifiedname>
+        <param>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+<para>Adds a <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref> to the current <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Radius vector to add </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -700,64 +384,59 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="243" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="221" bodyend="226"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1aff089cf988431ee46c9ba26b715edc16" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
-        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator+=</definition>
-        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r)</argsstring>
-        <name>operator+=</name>
-        <qualifiedname>astrea::astro::Cartesian::operator+=</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="245" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="235" bodyend="239"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="134" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="162" bodyend="168"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a66100e1e5a4ab2771682c90745ada68a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref> &amp;</type>
         <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator+=</definition>
         <argsstring>(const VelocityVector&lt; _frame_ &gt; &amp;v)</argsstring>
         <name>operator+=</name>
         <qualifiedname>astrea::astro::Cartesian::operator+=</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>v</declname>
         </param>
         <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="246" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="248" bodyend="252"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a30eebcad59abba8f632627f6be6ce3c5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator-</definition>
-        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator-</name>
-        <qualifiedname>astrea::astro::Cartesian::operator-</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object from the current one. </para>
+<para>Adds a <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref> to the current <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>other</parametername>
+<parametername>v</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
+<para>Velocity vector to add </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="142" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="177" bodyend="183"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a68e666a564674caca64978b4c3ec6042" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref></type>
+        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator-</definition>
+        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::Cartesian::operator-</qualifiedname>
+        <param>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts a <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref> from the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Radius vector to subtract </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -767,64 +446,59 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="254" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="255" bodyend="258"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a68e666a564674caca64978b4c3ec6042" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator-</definition>
-        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r) const</argsstring>
-        <name>operator-</name>
-        <qualifiedname>astrea::astro::Cartesian::operator-</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="256" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="269" bodyend="272"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="150" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="186" bodyend="189"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1afe8498c4556a50f3f96f64213daa1745" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref></type>
         <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator-</definition>
         <argsstring>(const VelocityVector&lt; _frame_ &gt; &amp;v) const</argsstring>
         <name>operator-</name>
         <qualifiedname>astrea::astro::Cartesian::operator-</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>v</declname>
         </param>
         <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="257" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="282" bodyend="285"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a7bfae2ed16e72cb296a65863a0932229" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
-        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator-=</definition>
-        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;other)</argsstring>
-        <name>operator-=</name>
-        <qualifiedname>astrea::astro::Cartesian::operator-=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object from the current one. </para>
+<para>Subtracts a <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref> from the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>other</parametername>
+<parametername>v</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
+<para>Velocity vector to subtract </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> difference. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="158" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="201" bodyend="204"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a3ac919a63552c8d1024df2b3cc1c327d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref> &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator-=</definition>
+        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator-=</qualifiedname>
+        <param>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts a <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref> from the current <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Radius vector to subtract </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -834,231 +508,40 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="265" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="261" bodyend="266"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a3ac919a63552c8d1024df2b3cc1c327d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
-        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator-=</definition>
-        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r)</argsstring>
-        <name>operator-=</name>
-        <qualifiedname>astrea::astro::Cartesian::operator-=</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="267" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="275" bodyend="279"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="166" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="192" bodyend="198"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ad208bd87bcb90591709c1acbd509e12d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref> &amp;</type>
         <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator-=</definition>
         <argsstring>(const VelocityVector&lt; _frame_ &gt; &amp;v)</argsstring>
         <name>operator-=</name>
         <qualifiedname>astrea::astro::Cartesian::operator-=</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>v</declname>
         </param>
         <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="268" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="288" bodyend="292"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1abc893914f676388e95ee5667bfc36584" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator*</definition>
-        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
-        <name>operator*</name>
-        <qualifiedname>astrea::astro::Cartesian::operator*</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector by a scalar. </para>
+<para>Subtracts a <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref> from the current <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>multiplier</parametername>
+<parametername>v</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Scalar value to multiply with </para>
+<para>Velocity vector to subtract </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> after multiplication. </para>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object after subtraction. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="276" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="295" bodyend="298"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="174" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="207" bodyend="213"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a22c02b565f6e0e63cfc96d9241bc899a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
-        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator*=</definition>
-        <argsstring>(const Unitless &amp;multiplier)</argsstring>
-        <name>operator*=</name>
-        <qualifiedname>astrea::astro::Cartesian::operator*=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>multiplier</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to multiply with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object after multiplication. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="284" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="301" bodyend="306"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1afd513d2199a038f07fb9f498a33975ac" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1CartesianPartial" kindref="compound">CartesianPartial</ref>&lt; _frame_ &gt;</type>
-        <definition>CartesianPartial&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator/</definition>
-        <argsstring>(const Time &amp;time) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Cartesian::operator/</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>time</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector by a time. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>time</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time value to divide by </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1CartesianPartial" kindref="compound">CartesianPartial</ref> after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="292" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="309" bodyend="312"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a117e17d75625c904f308c443ff80dc54" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; Unitless &gt;</type>
-        <definition>std::vector&lt; Unitless &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator/</definition>
-        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Cartesian::operator/</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector by another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant vector of unitless values after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="300" column="17"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a0dd904f3602c72ec13be8e74782f69a8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::operator/</definition>
-        <argsstring>(const Unitless &amp;divisor) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Cartesian::operator/</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>divisor</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to divide with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="308" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="315" bodyend="318"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a977610c5a81c21335b60a9083d2371b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> &amp;</type>
-        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::operator/=</definition>
-        <argsstring>(const Unitless &amp;divisor)</argsstring>
-        <name>operator/=</name>
-        <qualifiedname>astrea::astro::Cartesian::operator/=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>divisor</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to divide with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="316" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="321" bodyend="326"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a2aa9c71ad58d117f22d875960626b7af" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a958a95740afbef7cc5b66f5eced581e6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>IsFrame auto</type>
@@ -1066,14 +549,19 @@
             <defname>target_frame</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; target_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; target_frame &gt;</type>
         <definition>Cartesian&lt; target_frame &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::in_frame</definition>
-        <argsstring>(const Date &amp;epoch) const</argsstring>
+        <argsstring>(const Date &amp;epoch, const GravParam &amp;mu={}) const</argsstring>
         <name>in_frame</name>
         <qualifiedname>astrea::astro::Cartesian::in_frame</qualifiedname>
         <param>
           <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
           <declname>epoch</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+          <defval>{}</defval>
         </param>
         <briefdescription>
 <para>Converts this <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state to an equivalent <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state in a different frame. </para>
@@ -1097,6 +585,14 @@
 <para>The epoch at which to evaluate the frame transformation. </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body (not used in this function). </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>Cartesian&lt;target_frame&gt; This state expressed in the target frame. </para>
 </simplesect>
@@ -1104,71 +600,97 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="330" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="330" bodyend="336"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="189" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="189" bodyend="200"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1aa1bd8f74c6e0c33c5fe19b685323727b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>target_frame</declname>
-            <defname>target_frame</defname>
-          </param>
-        </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; target_frame &gt;</type>
-        <definition>Cartesian&lt; target_frame &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::in_frame</definition>
-        <argsstring>(const Date &amp;epoch, const GravParam &amp;) const</argsstring>
-        <name>in_frame</name>
-        <qualifiedname>astrea::astro::Cartesian::in_frame</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>epoch</declname>
-        </param>
-        <param>
-          <type>const GravParam &amp;</type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="339" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="339" bodyend="342"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a4f23efa7ab97881f4fd9ded21fa60de7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
-        <definition>const RadiusVector&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::get_position</definition>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a7c25982860f3ec2ea7061f12d625f609" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt;</type>
+        <definition>RadiusVector&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::get_position</definition>
         <argsstring>() const</argsstring>
         <name>get_position</name>
         <qualifiedname>astrea::astro::Cartesian::get_position</qualifiedname>
         <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector to a RadiusVector&lt;<emphasis>frame</emphasis>&gt;. </para>
+<para>Converts the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector to a <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt;<emphasis>frame</emphasis>&gt;. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>RadiusVector&lt;<emphasis>frame</emphasis>&gt; The position vector in <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> coordinates. </para>
+<para><simplesect kind="return"><para><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt;<emphasis>frame</emphasis>&gt; The position vector in <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> coordinates. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="349" column="24" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="349" bodyend="349"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="207" column="18" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="207" bodyend="207"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a80949983c8dbd4b5c73cb5d968886187" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &amp;</type>
-        <definition>const VelocityVector&lt; _frame_ &gt; &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::get_velocity</definition>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a63194c2e8520896237291988e5bf0fa7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;</type>
+        <definition>VelocityVector&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::get_velocity</definition>
         <argsstring>() const</argsstring>
         <name>get_velocity</name>
         <qualifiedname>astrea::astro::Cartesian::get_velocity</qualifiedname>
         <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector to a VelocityVector&lt;<emphasis>frame</emphasis>&gt;. </para>
+<para>Converts the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector to a <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt;<emphasis>frame</emphasis>&gt;. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>VelocityVector&lt;<emphasis>frame</emphasis>&gt; The velocity vector in <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> coordinates. </para>
+<para><simplesect kind="return"><para><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt;<emphasis>frame</emphasis>&gt; The velocity vector in <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> coordinates. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="356" column="26" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="356" bodyend="356"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="214" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="214" bodyend="214"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a787e240c100090fde9c19e0073a4b5e7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::get_x</definition>
+        <argsstring>()</argsstring>
+        <name>get_x</name>
+        <qualifiedname>astrea::astro::Cartesian::get_x</qualifiedname>
+        <briefdescription>
+<para>Get the x value of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Distance&amp; Reference to the x component of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="221" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="221" bodyend="221"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1af3bbb9d234e267439fe52e36564729e9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::get_y</definition>
+        <argsstring>()</argsstring>
+        <name>get_y</name>
+        <qualifiedname>astrea::astro::Cartesian::get_y</qualifiedname>
+        <briefdescription>
+<para>Get the y value of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Distance&amp; Reference to the y component of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="228" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="228" bodyend="228"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a48abb27212ab7be5127edb1e5f5b3004" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::get_z</definition>
+        <argsstring>()</argsstring>
+        <name>get_z</name>
+        <qualifiedname>astrea::astro::Cartesian::get_z</qualifiedname>
+        <briefdescription>
+<para>Get the z value of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Distance&amp; Reference to the z component of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="235" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="235" bodyend="235"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a6ded177c48135213928499c3aea5387b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Distance &amp;</type>
@@ -1186,7 +708,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="363" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="363" bodyend="363"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="242" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="242" bodyend="242"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a9b81de62d0fdcc4a0ee39aaaf738fbcc" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Distance &amp;</type>
@@ -1204,7 +726,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="370" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="370" bodyend="370"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="249" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="249" bodyend="249"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ae3db6e3f47978f5204e81e44e3d9aa77" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Distance &amp;</type>
@@ -1222,7 +744,61 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="377" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="377" bodyend="377"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="256" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="256" bodyend="256"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1adcbf78a446a863ddf5a6cb147caca362" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Velocity &amp;</type>
+        <definition>Velocity &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::get_vx</definition>
+        <argsstring>()</argsstring>
+        <name>get_vx</name>
+        <qualifiedname>astrea::astro::Cartesian::get_vx</qualifiedname>
+        <briefdescription>
+<para>Get the vx value of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Velocity&amp; Reference to the vx component of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="263" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="263" bodyend="263"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1aa1d3f54e3164509137817a7c5862490e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Velocity &amp;</type>
+        <definition>Velocity &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::get_vy</definition>
+        <argsstring>()</argsstring>
+        <name>get_vy</name>
+        <qualifiedname>astrea::astro::Cartesian::get_vy</qualifiedname>
+        <briefdescription>
+<para>Get the vy value of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Velocity&amp; Reference to the vy component of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="270" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="270" bodyend="270"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a6d0b414d6dd61cb9c3eb86748089fb78" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Velocity &amp;</type>
+        <definition>Velocity &amp; astrea::astro::Cartesian&lt; _frame_ &gt;::get_vz</definition>
+        <argsstring>()</argsstring>
+        <name>get_vz</name>
+        <qualifiedname>astrea::astro::Cartesian::get_vz</qualifiedname>
+        <briefdescription>
+<para>Get the vz value of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Velocity&amp; Reference to the vz component of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="277" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="277" bodyend="277"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a117c16369510274fc61a04bd086ce9b9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Velocity &amp;</type>
@@ -1240,7 +816,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="384" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="384" bodyend="384"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="284" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="284" bodyend="284"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a3846a918c28016bd5450c1980c4102a0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Velocity &amp;</type>
@@ -1258,7 +834,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="391" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="391" bodyend="391"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="291" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="291" bodyend="291"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ac36298de2d46f57bbad6420055076799" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Velocity &amp;</type>
@@ -1276,299 +852,487 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="398" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="398" bodyend="398"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="298" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="298" bodyend="298"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1adf100b896aa9824f037b40700395dc34" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; double &gt;</type>
-        <definition>std::vector&lt; double &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::force_to_double_vector</definition>
-        <argsstring>() const</argsstring>
-        <name>force_to_double_vector</name>
-        <qualifiedname>astrea::astro::Cartesian::force_to_double_vector</qualifiedname>
-        <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector to a vector of unitless values. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>std::vector&lt;Unitless&gt; Vector containing the x, y, z, vx, vy, and vz components of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="405" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="344" bodyend="349"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ad0fca0ff94d0c7b34ddd2304b1fee9dc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::interpolate</definition>
-        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Cartesian&lt; _frame_ &gt; &amp;other, const GravParam &amp;mu, const Time &amp;targetTime) const</argsstring>
-        <name>interpolate</name>
-        <qualifiedname>astrea::astro::Cartesian::interpolate</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a9456655ecb169410b47d8dd3fab68ce4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator=</qualifiedname>
         <param>
-          <type>const Time &amp;</type>
-          <declname>thisTime</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>otherTime</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>targetTime</declname>
-        </param>
         <briefdescription>
-<para>Interpolates between two <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> states at a given time. </para>
+<para>Copy assignment operator for the Derived_T. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>thisTime</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time of the current state </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>otherTime</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time of the other state </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
 <parameternamelist>
 <parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Other <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state to interpolate with </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>targetTime</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Target time for interpolation </para>
+<para>The Derived_T to copy from. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> Interpolated <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state at the target time. </para>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="417" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="330" bodyend="341"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="98" bodyend="102"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a94fadf95d91ea12bb68e1bc250fd6f2b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::LEO</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>LEO</name>
-        <qualifiedname>astrea::astro::Cartesian::LEO</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a876b09f19afd01983e4086db2faff82f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(Cartesian&lt; _frame_ &gt; &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator=</qualifiedname>
         <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
+          <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;&amp;</type>
+          <declname>other</declname>
         </param>
         <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for a LEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector for a LEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="131" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="144" bodyend="147"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1af3e5d24df777c366aa3aa931b87a4ee8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::LMEO</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>LMEO</name>
-        <qualifiedname>astrea::astro::Cartesian::LMEO</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for a LMEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector for a LMEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="141" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="150" bodyend="153"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1afc671516bd2051a4de9b84af50948c3d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::GPS</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>GPS</name>
-        <qualifiedname>astrea::astro::Cartesian::GPS</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for a GPS orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector for a GPS orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="151" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="156" bodyend="159"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a7c767ff2d05d6fb907653dd166d111c4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::HMEO</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>HMEO</name>
-        <qualifiedname>astrea::astro::Cartesian::HMEO</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for a HMEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector for a HMEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="161" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="162" bodyend="165"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1adb883071daeb3e91f079080e4966e13c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::GEO</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>GEO</name>
-        <qualifiedname>astrea::astro::Cartesian::GEO</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for a GEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector for a GEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="171" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="168" bodyend="171"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ab4aafc08cdf63c13b6628eea8c10feac" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref></type>
-        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::Cartesian&lt; _frame_ &gt;::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::Cartesian::from_double_vector</qualifiedname>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-<para>Creates a <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object from a vector of unitless values. </para>
+<para>Move assignment operator for the Derived_T. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>vec</parametername>
+<parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Vector containing the x, y, z, vx, vy, and vz components of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+<para>The Derived_T to move from. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> Constructed <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> object. </para>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="429" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="352" bodyend="366"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="110" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a86e06ca280b1111590ac7ed22ebd24d0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="125" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a224c3fba34f08b7832d8902b88ea48ee" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(Derived_U &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator=</qualifiedname>
+        <param>
+          <type>Derived_U &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="140" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ae1fad7fcc9cefbf23f3d1100118a8b9f" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
+        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator+</definition>
+        <argsstring>(const Derived_U &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::Cartesian::operator+</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Addition between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new Derived_T representing the sum of the two arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="53" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="179" bodyend="182"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a71ad61326da897e4a216118741cd4e47" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
+        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator-</definition>
+        <argsstring>() const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::Cartesian::operator-</qualifiedname>
+        <briefdescription>
+<para>Unary negation of the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A new Derived_T with all elements negated. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="204" bodyend="204"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1afb0c4d134ab8c7d5810b8f110f6210ae" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
+        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator-</definition>
+        <argsstring>(const Derived_U &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::Cartesian::operator-</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtraction between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new Derived_T representing the difference of the two arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="215" bodyend="218"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ac077bdd575d5c5a19520ba4de60b41b9" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
+        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator*</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::Cartesian::operator*</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Inequality comparison between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to compare. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if any corresponding elements are not equal, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="266" bodyend="269"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a1933ae52ef572d6f16edfa4614d85224" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
+        <definition>Cartesian&lt; _frame_ &gt; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator/</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::Cartesian::operator/</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Division by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new Derived_T representing the result of the division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="56" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="302" bodyend="305"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1abc11801dcb1845cfc797aae8ab53c57f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator+=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator+=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Addition assignment between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified Derived_T after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="57" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="193" bodyend="197"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a2c49ee59d10ca2e11f316d664d6a1617" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator-=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator-=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtraction assignment between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified Derived_T after subtraction. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="58" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="229" bodyend="233"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a4c3fb7f1897f9fa1f02699774d57efa4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator*=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator*=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Multiplication assignment by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to multiply by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified Derived_T after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="59" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="287" bodyend="291"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1aed6e2a97b0a8a4243405649b32d9e1c2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Cartesian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Elements_T &gt;::operator/=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::Cartesian::operator/=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Division assignment by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified Derived_T after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="60" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="323" bodyend="327"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1577,63 +1341,95 @@
     <detaileddescription>
 <para>This class encapsulates the position and velocity of a vehicle in <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> coordinates. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="44" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="44" bodyend="430"/>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::Cartesian&lt; _frame_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Cartesian"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Distance, Distance, Distance, Velocity, Velocity, Velocity &gt;</label>
+        <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::Cartesian&lt; _frame_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Cartesian"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::OrbitalElementsInterface&lt; Cartesian&lt; _frame_ &gt;, Distance, Distance, Distance, Velocity, Velocity, Velocity &gt;</label>
+        <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="39" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="40" bodyend="299"/>
     <listofallmembers>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a2d4c46456eae5beaefa4e2d6aef8de11" prot="private" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>_r</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a52643901e15936472bbb5f690b7e0d48" prot="private" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>_v</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1abd4d7484598a7d847c9ce4baaf834661" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>BaseType</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a462e6421947b0e16100a793b0fa9e4de" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Cartesian</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ab3ef3325507b334245c21810322c4900" prot="protected" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ade07ac140f0423628115f9dd239f10a3" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1aaf00cd809ef44de065ee2d5425309454" prot="private" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Cartesian</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a4ee0dfb603118b2ee26f73f6c7490dcb" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Cartesian</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a39a12b35b186050f1cfb45db2f033a67" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Cartesian</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a0ab515eb03e679dd1cc0e6b736ad96d4" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Cartesian</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a190f34d71f3267f3ccf990ed06dcafb6" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Cartesian</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1afe4981d90bcd21b84a6e5dfe639c5e9e" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Cartesian</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a8f850133f5f5318d8eb5e6aa95eda0e7" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Cartesian</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a241871a7eab599c56494ae677cebd463" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Cartesian</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1adf100b896aa9824f037b40700395dc34" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a03b0868b00b6c556234109a55491d902" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>dot</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a599d3ba3c64173bb0d10e8176a83a137" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1add3164a042276e0c7ae0247e6503eaec" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0dd56910a8fb22554df3c550fc4e133f" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a00cdee5ef841bc0a8a7c57cac3f9d5dc" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1ab4aafc08cdf63c13b6628eea8c10feac" prot="private" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>from_double_vector</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1adb883071daeb3e91f079080e4966e13c" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>GEO</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a4f23efa7ab97881f4fd9ded21fa60de7" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_position</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a80949983c8dbd4b5c73cb5d968886187" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_velocity</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af3a2d7595b06cd3ce474cb45b075deab" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a7c25982860f3ec2ea7061f12d625f609" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a63194c2e8520896237291988e5bf0fa7" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_velocity</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1adcbf78a446a863ddf5a6cb147caca362" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_vx</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a117c16369510274fc61a04bd086ce9b9" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_vx</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1aa1d3f54e3164509137817a7c5862490e" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_vy</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a3846a918c28016bd5450c1980c4102a0" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_vy</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a6d0b414d6dd61cb9c3eb86748089fb78" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_vz</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1ac36298de2d46f57bbad6420055076799" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_vz</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a787e240c100090fde9c19e0073a4b5e7" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_x</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a6ded177c48135213928499c3aea5387b" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_x</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1af3bbb9d234e267439fe52e36564729e9" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_y</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a9b81de62d0fdcc4a0ee39aaaf738fbcc" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_y</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a48abb27212ab7be5127edb1e5f5b3004" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_z</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1ae3db6e3f47978f5204e81e44e3d9aa77" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_z</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1afc671516bd2051a4de9b84af50948c3d" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>GPS</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a7c767ff2d05d6fb907653dd166d111c4" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>HMEO</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a2aa9c71ad58d117f22d875960626b7af" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>in_frame</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1aa1bd8f74c6e0c33c5fe19b685323727b" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>in_frame</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1ad0fca0ff94d0c7b34ddd2304b1fee9dc" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>interpolate</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a94fadf95d91ea12bb68e1bc250fd6f2b" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>LEO</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1af3e5d24df777c366aa3aa931b87a4ee8" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>LMEO</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a4e0ae7ebe41f27e27afaacf0c6f1eb65" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator!=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1abc893914f676388e95ee5667bfc36584" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator*</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a22c02b565f6e0e63cfc96d9241bc899a" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator*=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a119c9067e2a0e73c15e708c6c1982bfa" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a958a95740afbef7cc5b66f5eced581e6" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>in_frame</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3834ac20ea1b672132e8f47a82bda2c3" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>interpolate</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1ac077bdd575d5c5a19520ba4de60b41b9" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a4c3fb7f1897f9fa1f02699774d57efa4" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator*=</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1ac5bf5bf703e5162a717e722ea7a2d484" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator+</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a5bb18126cd23e4e65135b8357b995cad" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator+</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a08eedf60cbace7ab9d5f861d8a8c4513" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1ae1fad7fcc9cefbf23f3d1100118a8b9f" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator+</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1aff089cf988431ee46c9ba26b715edc16" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator+=</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a66100e1e5a4ab2771682c90745ada68a" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator+=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a30eebcad59abba8f632627f6be6ce3c5" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1abc11801dcb1845cfc797aae8ab53c57f" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator+=</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a68e666a564674caca64978b4c3ec6042" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator-</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1afe8498c4556a50f3f96f64213daa1745" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator-</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a7bfae2ed16e72cb296a65863a0932229" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a71ad61326da897e4a216118741cd4e47" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1afb0c4d134ab8c7d5810b8f110f6210ae" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator-</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a3ac919a63552c8d1024df2b3cc1c327d" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator-=</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1ad208bd87bcb90591709c1acbd509e12d" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator-=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1afd513d2199a038f07fb9f498a33975ac" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a117e17d75625c904f308c443ff80dc54" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a0dd904f3602c72ec13be8e74782f69a8" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a977610c5a81c21335b60a9083d2371b0" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a2c49ee59d10ca2e11f316d664d6a1617" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a1933ae52ef572d6f16edfa4614d85224" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1aed6e2a97b0a8a4243405649b32d9e1c2" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator/=</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a91082c6635ba1d906040828365b15d96" prot="private" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator&lt;&lt;</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a5e3feacc4efd826dc953128367990abc" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a1e44642a510827dd3a22a35eeb213e73" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1a0bfa81133471fece8a689490eea81563" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator==</name></member>
-      <member refid="classastrea_1_1astro_1_1Cartesian_1ac71ddc6f2d42864c6ea75240b1086ffc" prot="private" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>OrbitalElements</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a9456655ecb169410b47d8dd3fab68ce4" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a876b09f19afd01983e4086db2faff82f" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a86e06ca280b1111590ac7ed22ebd24d0" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1a224c3fba34f08b7832d8902b88ea48ee" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af5fd5211a01061a088dd447225825b1f" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a970aad37822555171c4c25cf61fe3bda" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a522df17386962ec4a93801cc0bff7668" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ad2a90b244bf3d13bc40b969648100f62" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>OrbitalElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1Cartesian_1af067207b2b97040cf1d2c342385d23a3" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>Self</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af8d202cdc4fd314ba2899997c7369b73" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>transpose</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a99912d196b21bbca2481aa25569c9425" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>~Cartesian</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1aa5775efe29dab5e705fe6f6c3ccebc5a" prot="public" virt="virtual"><scope>astrea::astro::Cartesian</scope><name>~OrbitalElementsInterface</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

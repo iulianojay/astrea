@@ -12,17 +12,25 @@
 
 * `#include <trace/analysis/analysis.hpp>`
 * `#include <chrono>`
+* `#include <cstdlib>`
+* `#include <filesystem>`
 * `#include <iostream>`
+* `#include <memory>`
 * `#include <sstream>`
+* `#include <stdexcept>`
+* `#include <string>`
+* `#include <vector>`
 * `#include <mp-units/systems/si.h>`
 * `#include <astro/astro.hpp>`
 * `#include <utilities/StopWatch.hpp>`
+* `#include <utilities/parallel.hpp>`
 * `#include <trace/analysis/AccessAnalyzer.hpp>`
 * `#include <trace/analysis/stats/AccessStats.hpp>`
 * `#include <trace/analysis/stats/FoldsOfCoverage.hpp>`
 * `#include <trace/io/output.hpp>`
 * `#include <trace/platforms/ground/Grid.hpp>`
 * `#include <trace/platforms/sensors/fov/CircularFieldOfView.hpp>`
+* `#include <trace/platforms/sensors/fov/RectangularFieldOfView.hpp>`
 * `#include <trace/platforms/vehicles/Viewer.hpp>`
 * `#include <trace/risesets/AccessArray.hpp>`
 * `#include <trace/trace.macros.hpp>`

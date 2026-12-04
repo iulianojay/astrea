@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="GroundArchitecture_8hpp" kind="file" language="C++">
     <compoundname>GroundArchitecture.hpp</compoundname>
     <includes local="no">vector</includes>
@@ -210,7 +210,7 @@
         <label>astro/systems.hpp</label>
       </node>
       <node id="14">
-        <label>astro/systems/property_getters.hpp</label>
+        <label>astro/systems/celestial_body_utilities.hpp</label>
       </node>
       <node id="3">
         <label>astro/systems/system_concepts.hpp</label>
@@ -308,7 +308,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">trace<sp/>{</highlight></codeline>
 <codeline lineno="29"><highlight class="normal"></highlight></codeline>
 <codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;astro::IsCelestialBody<sp/>auto<sp/>_body_&gt;</highlight></codeline>
-<codeline lineno="39" refid="classastrea_1_1trace_1_1GroundArchitecture" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1trace_1_1GroundArchitecture" kindref="compound">GroundArchitecture</ref><sp/>{</highlight></codeline>
+<codeline lineno="39" refid="classastrea_1_1trace_1_1GroundArchitecture" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1trace_1_1GroundArchitecture_1a2d04df46e53226530f5b2fdff7f255e4" kindref="member">GroundArchitecture</ref><sp/>{</highlight></codeline>
 <codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Station<sp/>=<sp/><ref refid="classastrea_1_1trace_1_1GroundStation" kindref="compound">GroundStation&lt;_body_&gt;</ref>;</highlight></codeline>
 <codeline lineno="41"><highlight class="normal"></highlight></codeline>
 <codeline lineno="42"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
@@ -346,7 +346,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="135"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="136"><highlight class="normal"></highlight></codeline>
 <codeline lineno="137"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="138"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="138"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/trace/trace/platforms/ground/GroundArchitecture.hpp"/>
   </compounddef>

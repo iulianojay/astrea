@@ -40,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::earth\_sun\_barycenter::ess**](structastrea_1_1astro_1_1frames_1_1earth__sun__barycenter_1_1ess.md) | [**ess**](#variable-ess)  <br> |
+|  astrea::astro::frames::earth\_sun\_barycenter::ess | [**ess**](#variable-ess)  <br> |
 
 
 

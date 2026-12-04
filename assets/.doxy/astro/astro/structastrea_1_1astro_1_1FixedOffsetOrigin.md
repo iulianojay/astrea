@@ -51,7 +51,7 @@ Inherits the following classes: [astrea::astro::Origin](structastrea_1_1astro_1_
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr [**Offset**](structastrea_1_1astro_1_1FixedOffsetOrigin_1_1Offset.md) | [**offset**](#variable-offset)   = `{ \_x\_, \_y\_, \_z\_ }`<br>_The fixed offset vector from the parent frame to this frame._  |
+|  [**Offset**](structastrea_1_1astro_1_1FixedOffsetOrigin_1_1Offset.md) | [**offset**](#variable-offset)   = `{ \_x\_, \_y\_, \_z\_ }`<br>_The fixed offset vector from the parent frame to this frame._  |
 
 
 
@@ -145,7 +145,7 @@ Inherits the following classes: [astrea::astro::Origin](structastrea_1_1astro_1_
 
 _The fixed offset vector from the parent frame to this frame._ 
 ```C++
-constexpr Offset astrea::astro::FixedOffsetOrigin< _parent_, _x_, _y_, _z_ >::offset;
+Offset astrea::astro::FixedOffsetOrigin< _parent_, _x_, _y_, _z_ >::offset;
 ```
 
 

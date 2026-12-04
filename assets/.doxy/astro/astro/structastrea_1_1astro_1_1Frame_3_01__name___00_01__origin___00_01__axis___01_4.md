@@ -10,7 +10,7 @@
 
 
 
-[_**Frame**_](structastrea_1_1astro_1_1Frame.md) _with name, origin, and axis (no parent)._
+[_**Frame**_](structastrea_1_1astro_1_1Frame.md) _with origin and axis only (no name, no parent)._[More...](#detailed-description)
 
 * `#include <Frame.hpp>`
 
@@ -47,9 +47,9 @@ Inherits the following classes: [astrea::astro::detail::FrameBase](structastrea_
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**axis**](#variable-axis)   = `\_axis\_`<br>_The axis type of the frame._  |
-|  constexpr auto | [**name**](#variable-name)   = `\_name\_`<br>_The name of the frame._  |
-|  constexpr auto | [**origin**](#variable-origin)   = `\_origin\_`<br>_The central body associated with the frame._  |
+|  auto | [**axis**](#variable-axis)   = `\_axis\_`<br>_The axis type of the frame._  |
+|  auto | [**name**](#variable-name)   = `\_name\_`<br>_The name of the frame._  |
+|  auto | [**origin**](#variable-origin)   = `\_origin\_`<br>_The central body associated with the frame._  |
 
 
 
@@ -134,6 +134,13 @@ Inherits the following classes: [astrea::astro::detail::FrameBase](structastrea_
 
 
 
+## Detailed Description
+
+
+[**Frame**](structastrea_1_1astro_1_1Frame.md) with name, origin, and axis (no parent). 
+
+
+    
 ## Public Static Attributes Documentation
 
 
@@ -143,7 +150,7 @@ Inherits the following classes: [astrea::astro::detail::FrameBase](structastrea_
 
 _The axis type of the frame._ 
 ```C++
-constexpr auto astrea::astro::Frame< _name_, _origin_, _axis_ >::axis;
+auto astrea::astro::Frame< _name_, _origin_, _axis_ >::axis;
 ```
 
 
@@ -157,7 +164,7 @@ constexpr auto astrea::astro::Frame< _name_, _origin_, _axis_ >::axis;
 
 _The name of the frame._ 
 ```C++
-constexpr auto astrea::astro::Frame< _name_, _origin_, _axis_ >::name;
+auto astrea::astro::Frame< _name_, _origin_, _axis_ >::name;
 ```
 
 
@@ -171,7 +178,7 @@ constexpr auto astrea::astro::Frame< _name_, _origin_, _axis_ >::name;
 
 _The central body associated with the frame._ 
 ```C++
-constexpr auto astrea::astro::Frame< _name_, _origin_, _axis_ >::origin;
+auto astrea::astro::Frame< _name_, _origin_, _axis_ >::origin;
 ```
 
 

@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::europa::europa\_fixed**](structastrea_1_1astro_1_1frames_1_1europa_1_1europa__fixed.md) | [**europa\_fixed**](#variable-europa_fixed)  <br> |
-|  [**astrea::astro::frames::europa::icrf**](structastrea_1_1astro_1_1frames_1_1europa_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::europa::j2000**](structastrea_1_1astro_1_1frames_1_1europa_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::europa::europa\_fixed | [**europa\_fixed**](#variable-europa_fixed)  <br> |
+|  astrea::astro::frames::europa::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::europa::j2000 | [**j2000**](#variable-j2000)  <br> |
 
 
 

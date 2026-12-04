@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1DcmInterface" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::DcmInterface</compoundname>
     <includes refid="DcmInterface_8hpp" local="no">DcmInterface.hpp</includes>
@@ -41,7 +41,7 @@
         <name>DcmInterface</name>
         <qualifiedname>astrea::astro::DcmInterface::DcmInterface</qualifiedname>
         <param>
-          <type><ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref></type>
+          <type>DcmInterface</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -62,7 +62,7 @@
           <declname>os</declname>
         </param>
         <param>
-          <type>const <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref> &amp;</type>
+          <type>const DcmInterface &amp;</type>
           <declname>matrix</declname>
         </param>
         <briefdescription>
@@ -76,8 +76,8 @@
     </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::in_frame</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::in_frame</definition>
         <argsstring></argsstring>
         <name>in_frame</name>
         <qualifiedname>astrea::astro::DcmInterface::in_frame</qualifiedname>
@@ -92,8 +92,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="51" column="27" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="51" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::out_frame</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::out_frame</definition>
         <argsstring></argsstring>
         <name>out_frame</name>
         <qualifiedname>astrea::astro::DcmInterface::out_frame</qualifiedname>
@@ -128,7 +128,7 @@
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1a15a722c4753d19be8d1d0a185c382f49" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
-        <definition>constexpr astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::DcmInterface</definition>
+        <definition>astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::DcmInterface</definition>
         <argsstring>(const std::array&lt; Value_T, 9 &gt; &amp;matrix)</argsstring>
         <name>DcmInterface</name>
         <qualifiedname>astrea::astro::DcmInterface::DcmInterface</qualifiedname>
@@ -157,7 +157,7 @@
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1ab43cc271116cb7f145f353ffd60f0b41" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
-        <definition>constexpr astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::DcmInterface</definition>
+        <definition>astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::DcmInterface</definition>
         <argsstring>(const std::array&lt; Value_T, 3 &gt; &amp;row1, const std::array&lt; Value_T, 3 &gt; &amp;row2, const std::array&lt; Value_T, 3 &gt; &amp;row3)</argsstring>
         <name>DcmInterface</name>
         <qualifiedname>astrea::astro::DcmInterface::DcmInterface</qualifiedname>
@@ -225,15 +225,15 @@
           </param>
         </templateparamlist>
         <type>constexpr</type>
-        <definition>constexpr astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::DcmInterface</definition>
+        <definition>astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::DcmInterface</definition>
         <argsstring>(const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;matrix)</argsstring>
         <name>DcmInterface</name>
         <qualifiedname>astrea::astro::DcmInterface::DcmInterface</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
+          <type>const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
           <declname>matrix</declname>
         </param>
-    <requiresclause>(requires { Value_T{ Value_U{} }; } &amp;&amp; equivalent(in_frame, in_frame_u) &amp;&amp; equivalent(out_frame, out_frame_u))    </requiresclause>
+    <requiresclause>(requires { Value_T{ Value_U{} }; } &amp;&amp; equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, in_frame_u) &amp;&amp; equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref>, out_frame_u))    </requiresclause>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -259,15 +259,15 @@
           </param>
         </templateparamlist>
         <type>constexpr</type>
-        <definition>constexpr astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::DcmInterface</definition>
+        <definition>astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::DcmInterface</definition>
         <argsstring>(DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;&amp;matrix)</argsstring>
         <name>DcmInterface</name>
         <qualifiedname>astrea::astro::DcmInterface::DcmInterface</qualifiedname>
         <param>
-          <type><ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;&amp;</type>
+          <type>DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;&amp;</type>
           <declname>matrix</declname>
         </param>
-    <requiresclause>(requires { Value_T{ Value_U{} }; } &amp;&amp; equivalent(in_frame, in_frame_u) &amp;&amp; equivalent(out_frame, out_frame_u))    </requiresclause>
+    <requiresclause>(requires { Value_T{ Value_U{} }; } &amp;&amp; equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, in_frame_u) &amp;&amp; equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref>, out_frame_u))    </requiresclause>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -277,8 +277,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="97" column="22" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="97" bodyend="100"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1a473de739a35c7b812f87f4ffcb420832" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr Value_T &amp;</type>
-        <definition>constexpr Value_T &amp; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator[]</definition>
+        <type>Value_T &amp;</type>
+        <definition>Value_T &amp; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator[]</definition>
         <argsstring>(std::size_t row, std::size_t col)</argsstring>
         <name>operator[]</name>
         <qualifiedname>astrea::astro::DcmInterface::operator[]</qualifiedname>
@@ -320,8 +320,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="109" column="30" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="109" bodyend="109"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1afa37976598d95d7eb9e579494b0b3e48" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr const Value_T &amp;</type>
-        <definition>constexpr const Value_T &amp; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator[]</definition>
+        <type>const Value_T &amp;</type>
+        <definition>const Value_T &amp; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator[]</definition>
         <argsstring>(std::size_t row, std::size_t col) const</argsstring>
         <name>operator[]</name>
         <qualifiedname>astrea::astro::DcmInterface::operator[]</qualifiedname>
@@ -378,16 +378,16 @@
             <defname>out_frame_u</defname>
           </param>
         </templateparamlist>
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref></type>
-        <definition>constexpr DcmInterface astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator+</definition>
+        <type>DcmInterface</type>
+        <definition>DcmInterface astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator+</definition>
         <argsstring>(const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;other) const</argsstring>
         <name>operator+</name>
         <qualifiedname>astrea::astro::DcmInterface::operator+</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
+          <type>const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
           <declname>other</declname>
         </param>
-    <requiresclause>(equivalent(in_frame, in_frame_u) &amp;&amp; equivalent(out_frame, out_frame_u))    </requiresclause>
+    <requiresclause>(equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, in_frame_u) &amp;&amp; equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref>, out_frame_u))    </requiresclause>
         <briefdescription>
 <para>Add two matrices together (element-wise addition). </para>
         </briefdescription>
@@ -410,8 +410,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="128" column="35" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="128" bodyend="139"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1a30723a4c1e490bddf21357fb7899a6ed" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref></type>
-        <definition>constexpr DcmInterface astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator-</definition>
+        <type>DcmInterface</type>
+        <definition>DcmInterface astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator-</definition>
         <argsstring>() const</argsstring>
         <name>operator-</name>
         <qualifiedname>astrea::astro::DcmInterface::operator-</qualifiedname>
@@ -443,16 +443,16 @@
             <defname>out_frame_u</defname>
           </param>
         </templateparamlist>
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref></type>
-        <definition>constexpr DcmInterface astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator-</definition>
+        <type>DcmInterface</type>
+        <definition>DcmInterface astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator-</definition>
         <argsstring>(const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;other) const</argsstring>
         <name>operator-</name>
         <qualifiedname>astrea::astro::DcmInterface::operator-</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
+          <type>const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
           <declname>other</declname>
         </param>
-    <requiresclause>(equivalent(in_frame, in_frame_u) &amp;&amp; equivalent(out_frame, out_frame_u))    </requiresclause>
+    <requiresclause>(equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, in_frame_u) &amp;&amp; equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref>, out_frame_u))    </requiresclause>
         <briefdescription>
 <para>Subtract another matrix from this one (element-wise subtraction). </para>
         </briefdescription>
@@ -490,16 +490,16 @@
             <defname>out_frame_u</defname>
           </param>
         </templateparamlist>
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; decltype(Value_T{} *Value_U{}), <ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, <ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref> &gt;</type>
-        <definition>constexpr DcmInterface&lt; decltype(Value_T{} *Value_U{}), in_frame, out_frame &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator*</definition>
+        <type>DcmInterface&lt; decltype(Value_T{} *Value_U{}), <ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, <ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref> &gt;</type>
+        <definition>DcmInterface&lt; decltype(Value_T{} *Value_U{}), in_frame, out_frame &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator*</definition>
         <argsstring>(const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;other) const</argsstring>
         <name>operator*</name>
         <qualifiedname>astrea::astro::DcmInterface::operator*</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
+          <type>const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
           <declname>other</declname>
         </param>
-    <requiresclause>(equivalent(in_frame, in_frame_u) &amp;&amp; equivalent(out_frame, out_frame_u))    </requiresclause>
+    <requiresclause>(equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, in_frame_u) &amp;&amp; equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref>, out_frame_u))    </requiresclause>
         <briefdescription>
 <para>Compose two direction matrices (matrix multiplication). </para>
         </briefdescription>
@@ -531,7 +531,7 @@
         </inbodydescription>
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="176" column="9" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="176" bodyend="179"/>
       </memberdef>
-      <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1a638b3f83502dd0690135fc50cacb2d31" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1a16e88a55fccd52c6e1b27a779e001f65" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Value_U</type>
@@ -547,36 +547,27 @@
             <defname>out_frame_u</defname>
           </param>
         </templateparamlist>
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; decltype(Value_T{} *Value_U{}), <ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, out_frame_u &gt;</type>
-        <definition>constexpr DcmInterface&lt; decltype(Value_T{} *Value_U{}), in_frame, out_frame_u &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator*</definition>
+        <type>DcmInterface&lt; decltype(Value_T{} *Value_U{}), in_frame_u, <ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref> &gt;</type>
+        <definition>DcmInterface&lt; decltype(Value_T{} *Value_U{}), in_frame_u, out_frame &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator*</definition>
         <argsstring>(const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;other) const</argsstring>
         <name>operator*</name>
         <qualifiedname>astrea::astro::DcmInterface::operator*</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
+          <type>const DcmInterface&lt; Value_U, in_frame_u, out_frame_u &gt; &amp;</type>
           <declname>other</declname>
         </param>
-    <requiresclause>(!(equivalent(in_frame, in_frame_u) &amp;&amp; equivalent(out_frame, out_frame_u)) &amp;&amp; equivalent(out_frame, in_frame_u))    </requiresclause>
+    <requiresclause>(!(equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, in_frame_u) &amp;&amp; equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref>, out_frame_u)) &amp;&amp; equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, out_frame_u))    </requiresclause>
         <briefdescription>
 <para>Compose two direction matrices (matrix multiplication). </para>
         </briefdescription>
         <detaileddescription>
-<para>Note: This overload is for stacked rotations where mat_1^2 * mat_2^3 -&gt; mat_1^3</para>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>_newout_frame</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The output frame of the right-hand-side matrix. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
+<para>Note: This overload is for stacked rotations. Vectors transform as v_out = M * v_in, so the right-hand matrix is applied first and composition follows mathematical order: mat_2^3 * mat_1^2 -&gt; mat_1^3</para>
+<para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The right-hand-side matrix to compose with. </para>
+<para>The right-hand-side matrix to compose with (applied first). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -599,8 +590,8 @@
             <defname>in_frame_u</defname>
           </param>
         </templateparamlist>
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; decltype(Value_T{} *Value_U{}), <ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref> &gt;</type>
-        <definition>constexpr CartesianVector&lt; decltype(Value_T{} *Value_U{}), out_frame &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator*</definition>
+        <type><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; decltype(Value_T{} *Value_U{}), <ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref> &gt;</type>
+        <definition>CartesianVector&lt; decltype(Value_T{} *Value_U{}), out_frame &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator*</definition>
         <argsstring>(const CartesianVector&lt; Value_U, in_frame_u &gt; &amp;vec) const</argsstring>
         <name>operator*</name>
         <qualifiedname>astrea::astro::DcmInterface::operator*</qualifiedname>
@@ -608,7 +599,7 @@
           <type>const <ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; Value_U, in_frame_u &gt; &amp;</type>
           <declname>vec</declname>
         </param>
-    <requiresclause>(equivalent(in_frame, in_frame_u))    </requiresclause>
+    <requiresclause>(equivalent(<ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, in_frame_u))    </requiresclause>
         <briefdescription>
 <para>Multiply this matrix by a <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> vector. </para>
         </briefdescription>
@@ -653,8 +644,8 @@
             <type>typename Value_U</type>
           </param>
         </templateparamlist>
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; decltype(Value_T{} *Value_U{}), <ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, <ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref> &gt;</type>
-        <definition>constexpr DcmInterface&lt; decltype(Value_T{} *Value_U{}), in_frame, out_frame &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator*</definition>
+        <type>DcmInterface&lt; decltype(Value_T{} *Value_U{}), <ref refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" kindref="member">in_frame</ref>, <ref refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" kindref="member">out_frame</ref> &gt;</type>
+        <definition>DcmInterface&lt; decltype(Value_T{} *Value_U{}), in_frame, out_frame &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::operator*</definition>
         <argsstring>(const Value_U &amp;scalar) const</argsstring>
         <name>operator*</name>
         <qualifiedname>astrea::astro::DcmInterface::operator*</qualifiedname>
@@ -685,8 +676,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="222" column="35" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="222" bodyend="227"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1abc192d4a40875c4973570c42b97d3fc5" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; Value_T, _in_frame_ &gt;</type>
-        <definition>constexpr CartesianVector&lt; Value_T, _in_frame_ &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::row</definition>
+        <type><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; Value_T, _in_frame_ &gt;</type>
+        <definition>CartesianVector&lt; Value_T, _in_frame_ &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::row</definition>
         <argsstring>(const std::size_t &amp;idx) const</argsstring>
         <name>row</name>
         <qualifiedname>astrea::astro::DcmInterface::row</qualifiedname>
@@ -716,8 +707,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="235" column="38" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="235" bodyend="238"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1a125c845e66fc94b94ba7e552dca2ca4e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; Value_T, _out_frame_, _in_frame_ &gt;</type>
-        <definition>constexpr DcmInterface&lt; Value_T, _out_frame_, _in_frame_ &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::transpose</definition>
+        <type>DcmInterface&lt; Value_T, _out_frame_, _in_frame_ &gt;</type>
+        <definition>DcmInterface&lt; Value_T, _out_frame_, _in_frame_ &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::transpose</definition>
         <argsstring>() const</argsstring>
         <name>transpose</name>
         <qualifiedname>astrea::astro::DcmInterface::transpose</qualifiedname>
@@ -734,8 +725,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="245" column="35" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="245" bodyend="248"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1a67c8b821d1bb9ccbfc81961c5fb012da" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr Value_T</type>
-        <definition>constexpr Value_T astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::trace</definition>
+        <type>Value_T</type>
+        <definition>Value_T astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::trace</definition>
         <argsstring>() const</argsstring>
         <name>trace</name>
         <qualifiedname>astrea::astro::DcmInterface::trace</qualifiedname>
@@ -752,8 +743,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="255" column="30" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="255" bodyend="255"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1a2315bb7302b2c649f58b65947533cf02" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr Value_T</type>
-        <definition>constexpr Value_T astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::determinant</definition>
+        <type>Value_T</type>
+        <definition>Value_T astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::determinant</definition>
         <argsstring>() const</argsstring>
         <name>determinant</name>
         <qualifiedname>astrea::astro::DcmInterface::determinant</qualifiedname>
@@ -770,8 +761,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="262" column="30" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="262" bodyend="266"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1afdefad21f497cf49cc1fd6818d03e5d9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr void</type>
-        <definition>constexpr void astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::normalize</definition>
+        <type>void</type>
+        <definition>void astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::normalize</definition>
         <argsstring>()</argsstring>
         <name>normalize</name>
         <qualifiedname>astrea::astro::DcmInterface::normalize</qualifiedname>
@@ -786,8 +777,8 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="275" column="27" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="275" bodyend="292"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1a62b273617fa7a7d343353b0ba2837fa1" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr std::array&lt; Value_T, 9 &gt;</type>
-        <definition>constexpr std::array&lt; Value_T, 9 &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::data</definition>
+        <type>std::array&lt; Value_T, 9 &gt;</type>
+        <definition>std::array&lt; Value_T, 9 &gt; astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::data</definition>
         <argsstring>() const</argsstring>
         <name>data</name>
         <qualifiedname>astrea::astro::DcmInterface::data</qualifiedname>
@@ -806,8 +797,8 @@
     </sectiondef>
     <sectiondef kind="protected-func">
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1acfc3d24723f5a2201b53310700e070f0" prot="protected" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr void</type>
-        <definition>constexpr void astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::_normalize</definition>
+        <type>void</type>
+        <definition>void astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::_normalize</definition>
         <argsstring>(const Unitless &amp;scale)</argsstring>
         <name>_normalize</name>
         <qualifiedname>astrea::astro::DcmInterface::_normalize</qualifiedname>
@@ -860,7 +851,7 @@
     </sectiondef>
     <sectiondef kind="protected-static-func">
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1abffe5fcb4ea0cb166734e7ffc724681d" prot="protected" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref></type>
+        <type>DcmInterface</type>
         <definition>static constexpr DcmInterface astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::identity</definition>
         <argsstring>()</argsstring>
         <name>identity</name>
@@ -878,7 +869,7 @@
         <location file="astrea/astro/astro/frames/framework/DcmInterface.hpp" line="341" column="42" bodyfile="astrea/astro/astro/frames/framework/DcmInterface.hpp" bodystart="341" bodyend="347"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DcmInterface_1ad69e7a9e2b853b7dd6d9cedca3bba94d" prot="protected" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref></type>
+        <type>DcmInterface</type>
         <definition>static constexpr DcmInterface astrea::astro::DcmInterface&lt; Value_T, _in_frame_, _out_frame_ &gt;::zero</definition>
         <argsstring>()</argsstring>
         <name>zero</name>
@@ -920,7 +911,7 @@
       <member refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" prot="public" virt="non-virtual"><scope>astrea::astro::DcmInterface</scope><name>in_frame</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1afdefad21f497cf49cc1fd6818d03e5d9" prot="public" virt="non-virtual"><scope>astrea::astro::DcmInterface</scope><name>normalize</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1ab2ce6540f87db2510d7d0120e4da93e7" prot="public" virt="non-virtual"><scope>astrea::astro::DcmInterface</scope><name>operator*</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1a638b3f83502dd0690135fc50cacb2d31" prot="public" virt="non-virtual"><scope>astrea::astro::DcmInterface</scope><name>operator*</name></member>
+      <member refid="structastrea_1_1astro_1_1DcmInterface_1a16e88a55fccd52c6e1b27a779e001f65" prot="public" virt="non-virtual"><scope>astrea::astro::DcmInterface</scope><name>operator*</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1a7c7edfbb79b165dd0dc2327b0e0328ec" prot="public" virt="non-virtual"><scope>astrea::astro::DcmInterface</scope><name>operator*</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1abc0bff04bbdc1abc84a46a794df38de4" prot="public" virt="non-virtual"><scope>astrea::astro::DcmInterface</scope><name>operator*</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1ae6d056075b72aabcbab32283ccf728bb" prot="public" virt="non-virtual"><scope>astrea::astro::DcmInterface</scope><name>operator+</name></member>

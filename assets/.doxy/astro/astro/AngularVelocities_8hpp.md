@@ -18,6 +18,7 @@ _Class representing angular sequence velocities for attitude transformations bet
 * `#include <astro/frames/framework/frame_concepts.hpp>`
 * `#include <astro/platforms/InertiaTensor.hpp>`
 * `#include <astro/state/attitude/EulerAngles.hpp>`
+* `#include <astro/state/framework/ElementMatrix.hpp>`
 * `#include <astro/types/enums.hpp>`
 * `#include <astro/utilities/conversions.hpp>`
 

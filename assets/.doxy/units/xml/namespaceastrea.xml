@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea" kind="namespace" language="C++">
     <compoundname>astrea</compoundname>
-    <innernamespace refid="namespaceastrea_1_1detail">astrea::detail</innernamespace>
     <innernamespace refid="namespaceastrea_1_1units">astrea::units</innernamespace>
+    <innernamespace refid="namespaceastrea_1_1detail">astrea::detail</innernamespace>
     <sectiondef kind="typedef">
-      <memberdef kind="typedef" id="time_8hpp_1a0d37b40890ae4cdb604d24c5ebc0f369" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1a65bf5b94f8586c06d7793144cb16062f" prot="public" static="no">
         <type>std::chrono::duration&lt; double, std::nano &gt;</type>
-        <definition>using astrea::nanoseconds = typedef std::chrono::duration&lt;double, std::nano&gt;</definition>
+        <definition>using astrea::nanoseconds =  std::chrono::duration&lt;double, std::nano&gt;</definition>
         <argsstring></argsstring>
         <name>nanoseconds</name>
         <qualifiedname>astrea::nanoseconds</qualifiedname>
@@ -19,9 +19,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="26" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="26" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="time_8hpp_1af257e36981f50afc08a8477da7393aff" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1a37891d272438cbe3af73a1cd8ebee44c" prot="public" static="no">
         <type>std::chrono::duration&lt; double, std::micro &gt;</type>
-        <definition>using astrea::microseconds = typedef std::chrono::duration&lt;double, std::micro&gt;</definition>
+        <definition>using astrea::microseconds =  std::chrono::duration&lt;double, std::micro&gt;</definition>
         <argsstring></argsstring>
         <name>microseconds</name>
         <qualifiedname>astrea::microseconds</qualifiedname>
@@ -33,9 +33,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="29" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="29" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="time_8hpp_1a78c82c98686748f9ec1e49930557f75c" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1a59e4bb7e3fa3be1c1d2f0a286bd7230d" prot="public" static="no">
         <type>std::chrono::duration&lt; double, std::milli &gt;</type>
-        <definition>using astrea::milliseconds = typedef std::chrono::duration&lt;double, std::milli&gt;</definition>
+        <definition>using astrea::milliseconds =  std::chrono::duration&lt;double, std::milli&gt;</definition>
         <argsstring></argsstring>
         <name>milliseconds</name>
         <qualifiedname>astrea::milliseconds</qualifiedname>
@@ -47,9 +47,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="32" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="32" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="time_8hpp_1aba7af4c5cebd5c230888eb04f9d609de" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1a5f0d504535b7c5968e17099352d9f498" prot="public" static="no">
         <type>std::chrono::duration&lt; double &gt;</type>
-        <definition>using astrea::seconds = typedef std::chrono::duration&lt;double&gt;</definition>
+        <definition>using astrea::seconds =  std::chrono::duration&lt;double&gt;</definition>
         <argsstring></argsstring>
         <name>seconds</name>
         <qualifiedname>astrea::seconds</qualifiedname>
@@ -61,9 +61,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="35" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="time_8hpp_1a7a86a50c1b2259b6cde821a6b87cd359" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1aa2d9fe09afd86f8f72ebe9d3ac537c94" prot="public" static="no">
         <type>std::chrono::duration&lt; double, std::ratio&lt; 60 &gt; &gt;</type>
-        <definition>using astrea::minutes = typedef std::chrono::duration&lt;double, std::ratio&lt;60&gt; &gt;</definition>
+        <definition>using astrea::minutes =  std::chrono::duration&lt;double, std::ratio&lt;60&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>minutes</name>
         <qualifiedname>astrea::minutes</qualifiedname>
@@ -75,9 +75,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="38" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="38" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="time_8hpp_1a4d7522d4aef314be5fff1574fbaeae9c" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1adaf50f00464b2025063516ba2d82d157" prot="public" static="no">
         <type>std::chrono::duration&lt; double, std::ratio&lt; 3600 &gt; &gt;</type>
-        <definition>using astrea::hours = typedef std::chrono::duration&lt;double, std::ratio&lt;3600&gt; &gt;</definition>
+        <definition>using astrea::hours =  std::chrono::duration&lt;double, std::ratio&lt;3600&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>hours</name>
         <qualifiedname>astrea::hours</qualifiedname>
@@ -89,9 +89,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="41" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="41" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="time_8hpp_1a3489500b71118d4dd3c263ad6a9748ad" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1a635b2fe8913643d84be1a410c98ea0a3" prot="public" static="no">
         <type>std::chrono::duration&lt; double, std::ratio&lt; 86400 &gt; &gt;</type>
-        <definition>using astrea::days = typedef std::chrono::duration&lt;double, std::ratio&lt;86400&gt; &gt;</definition>
+        <definition>using astrea::days =  std::chrono::duration&lt;double, std::ratio&lt;86400&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>days</name>
         <qualifiedname>astrea::days</qualifiedname>
@@ -103,9 +103,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="44" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="time_8hpp_1af782e5059767701614e4a77eb89ad86c" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1a9a0b3ffa6cb630da33e5aa32ecd889a3" prot="public" static="no">
         <type>std::chrono::duration&lt; double, std::ratio&lt; 604800 &gt; &gt;</type>
-        <definition>using astrea::weeks = typedef std::chrono::duration&lt;double, std::ratio&lt;604800&gt; &gt;</definition>
+        <definition>using astrea::weeks =  std::chrono::duration&lt;double, std::ratio&lt;604800&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>weeks</name>
         <qualifiedname>astrea::weeks</qualifiedname>
@@ -117,9 +117,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="47" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="47" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="time_8hpp_1a2d34af24e4f8a522ada1eec5f4d88739" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1aa7b0a98ec4d7c847a0b51f68ebccb539" prot="public" static="no">
         <type>std::chrono::duration&lt; double, std::ratio&lt; 2629746 &gt; &gt;</type>
-        <definition>using astrea::months = typedef std::chrono::duration&lt;double, std::ratio&lt;2629746&gt; &gt;</definition>
+        <definition>using astrea::months =  std::chrono::duration&lt;double, std::ratio&lt;2629746&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>months</name>
         <qualifiedname>astrea::months</qualifiedname>
@@ -131,9 +131,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="50" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="50" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="time_8hpp_1acffad12990452bf56a7321374347f301" prot="public" static="no">
+      <memberdef kind="typedef" id="time_8hpp_1a09b40fc08101c00951259037d7e87ffd" prot="public" static="no">
         <type>std::chrono::duration&lt; double, std::ratio&lt; 31556952 &gt; &gt;</type>
-        <definition>using astrea::years = typedef std::chrono::duration&lt;double, std::ratio&lt;31556952&gt; &gt;</definition>
+        <definition>using astrea::years =  std::chrono::duration&lt;double, std::ratio&lt;31556952&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>years</name>
         <qualifiedname>astrea::years</qualifiedname>
@@ -145,9 +145,9 @@
         </inbodydescription>
         <location file="astrea/units/units/time.hpp" line="53" column="1" bodyfile="astrea/units/units/time.hpp" bodystart="53" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a83dc69de0788f82a8e7bb522aa4cffc8" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ae9bcdd83cb2a89b65ef9d368cb9c549e" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::distance_unit &gt;</type>
-        <definition>using astrea::Distance = typedef mp_units::quantity&lt;detail::distance_unit&gt;</definition>
+        <definition>using astrea::Distance =  mp_units::quantity&lt;detail::distance_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Distance</name>
         <qualifiedname>astrea::Distance</qualifiedname>
@@ -160,9 +160,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="33" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="33" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a0dec00c0cf893869d7348b3072f8f740" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1aba7435673e5ee9bd3f5bc81e815c2fae" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::angle_unit &gt;</type>
-        <definition>using astrea::Angle = typedef mp_units::quantity&lt;detail::angle_unit&gt;</definition>
+        <definition>using astrea::Angle =  mp_units::quantity&lt;detail::angle_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Angle</name>
         <qualifiedname>astrea::Angle</qualifiedname>
@@ -175,9 +175,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="38" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="38" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a80ad3651d734badc1e6eabbb50920ee6" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1aaeabb7372320255510cca555f9bc20fb" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::unitless &gt;</type>
-        <definition>using astrea::Unitless = typedef mp_units::quantity&lt;detail::unitless&gt;</definition>
+        <definition>using astrea::Unitless =  mp_units::quantity&lt;detail::unitless&gt;</definition>
         <argsstring></argsstring>
         <name>Unitless</name>
         <qualifiedname>astrea::Unitless</qualifiedname>
@@ -190,9 +190,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="43" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="43" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a226a4fe21c911c15a3ef55b516bd844b" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a92a87b85e1b5b37179434689fb1a7b40" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::mass_unit &gt;</type>
-        <definition>using astrea::Mass = typedef mp_units::quantity&lt;detail::mass_unit&gt;</definition>
+        <definition>using astrea::Mass =  mp_units::quantity&lt;detail::mass_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Mass</name>
         <qualifiedname>astrea::Mass</qualifiedname>
@@ -205,9 +205,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="48" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="48" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1adf54634ce27335f274cb7964a9acc29a" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ae55a2a71aaf390d297205671d586eea4" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::time_unit &gt;</type>
-        <definition>using astrea::Time = typedef mp_units::quantity&lt;detail::time_unit&gt;</definition>
+        <definition>using astrea::Time =  mp_units::quantity&lt;detail::time_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Time</name>
         <qualifiedname>astrea::Time</qualifiedname>
@@ -220,9 +220,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="53" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="53" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1aabcc047fd3c3d7453d946ad144a2e7f7" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1aa6a3671643f3082053e5a8b920cdbece" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::distance_unit &gt;</type>
-        <definition>using astrea::Length = typedef mp_units::quantity&lt;detail::distance_unit&gt;</definition>
+        <definition>using astrea::Length =  mp_units::quantity&lt;detail::distance_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Length</name>
         <qualifiedname>astrea::Length</qualifiedname>
@@ -235,9 +235,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="58" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="58" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a2ea1a91b86e77b6b1e422452f9d77e3f" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a16b5fa6a43d782a1cdbaff5af967ec99" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::distance_unit/detail::time_unit &gt;</type>
-        <definition>using astrea::Velocity = typedef mp_units::quantity&lt;detail::distance_unit / detail::time_unit&gt;</definition>
+        <definition>using astrea::Velocity =  mp_units::quantity&lt;detail::distance_unit / detail::time_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Velocity</name>
         <qualifiedname>astrea::Velocity</qualifiedname>
@@ -250,9 +250,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="63" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="63" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ae24380d670e134713a828cbc44cbcfde" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1af2fd69cc127d0b5d3dcb89ce6d5e0a31" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::force_unit &gt;</type>
-        <definition>using astrea::Force = typedef mp_units::quantity&lt;detail::force_unit&gt;</definition>
+        <definition>using astrea::Force =  mp_units::quantity&lt;detail::force_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Force</name>
         <qualifiedname>astrea::Force</qualifiedname>
@@ -265,9 +265,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="68" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="68" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a7055a454ffa41c09bc15784526596d85" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1af1e095d50062dd42c667ffc327d391b4" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::distance_unit *detail::distance_unit/detail::time_unit &gt;</type>
-        <definition>using astrea::SpecificAngularMomentum = typedef mp_units::quantity&lt;detail::distance_unit * detail::distance_unit / detail::time_unit&gt;</definition>
+        <definition>using astrea::SpecificAngularMomentum =  mp_units::quantity&lt;detail::distance_unit * detail::distance_unit / detail::time_unit&gt;</definition>
         <argsstring></argsstring>
         <name>SpecificAngularMomentum</name>
         <qualifiedname>astrea::SpecificAngularMomentum</qualifiedname>
@@ -280,9 +280,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="73" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="73" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a16e4b8824994a598ed5229489bc2431b" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a9a3b5274b17697668359c194dcad74a6" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::unitless/detail::time_unit &gt;</type>
-        <definition>using astrea::UnitlessPerTime = typedef mp_units::quantity&lt;detail::unitless / detail::time_unit&gt;</definition>
+        <definition>using astrea::UnitlessPerTime =  mp_units::quantity&lt;detail::unitless / detail::time_unit&gt;</definition>
         <argsstring></argsstring>
         <name>UnitlessPerTime</name>
         <qualifiedname>astrea::UnitlessPerTime</qualifiedname>
@@ -295,9 +295,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="78" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="78" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ae89815f4df4de419243bf37978b70023" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a319cb2c18e31c662deb53630075aac16" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::angle_unit/detail::time_unit &gt;</type>
-        <definition>using astrea::AngularVelocity = typedef mp_units::quantity&lt;detail::angle_unit / detail::time_unit&gt;</definition>
+        <definition>using astrea::AngularVelocity =  mp_units::quantity&lt;detail::angle_unit / detail::time_unit&gt;</definition>
         <argsstring></argsstring>
         <name>AngularVelocity</name>
         <qualifiedname>astrea::AngularVelocity</qualifiedname>
@@ -310,9 +310,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="83" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="83" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a9cf291136c699a7098cb2b274f0efbc5" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a88869444e4ad545edb2165a202422c02" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::angle_unit/(detail::time_unit *detail::time_unit)&gt;</type>
-        <definition>using astrea::AngularAcceleration = typedef mp_units::quantity&lt;detail::angle_unit / (detail::time_unit * detail::time_unit)&gt;</definition>
+        <definition>using astrea::AngularAcceleration =  mp_units::quantity&lt;detail::angle_unit / (detail::time_unit * detail::time_unit)&gt;</definition>
         <argsstring></argsstring>
         <name>AngularAcceleration</name>
         <qualifiedname>astrea::AngularAcceleration</qualifiedname>
@@ -325,9 +325,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="88" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="88" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ac731536c87104f12d3929445ade035e1" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a1cfc048a00e1d9c102102a296347d996" prot="public" static="no">
         <type>mp_units::quantity&lt; mp_units::iau::unit_symbols::au &gt;</type>
-        <definition>using astrea::InterplanetaryDistance = typedef mp_units::quantity&lt;mp_units::iau::unit_symbols::au&gt;</definition>
+        <definition>using astrea::InterplanetaryDistance =  mp_units::quantity&lt;mp_units::iau::unit_symbols::au&gt;</definition>
         <argsstring></argsstring>
         <name>InterplanetaryDistance</name>
         <qualifiedname>astrea::InterplanetaryDistance</qualifiedname>
@@ -340,9 +340,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="93" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="93" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a21eafe045ab0055d538a90c43561fc0e" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a73ce37c4e411889272a8284a93a128b9" prot="public" static="no">
         <type>mp_units::quantity&lt; mp_units::iau::unit_symbols::au/astrea::units::unit_symbols::jc &gt;</type>
-        <definition>using astrea::InterplanetaryVelocity = typedef mp_units::quantity&lt;mp_units::iau::unit_symbols::au / astrea::units::unit_symbols::jc&gt;</definition>
+        <definition>using astrea::InterplanetaryVelocity =  mp_units::quantity&lt;mp_units::iau::unit_symbols::au / astrea::units::unit_symbols::jc&gt;</definition>
         <argsstring></argsstring>
         <name>InterplanetaryVelocity</name>
         <qualifiedname>astrea::InterplanetaryVelocity</qualifiedname>
@@ -355,9 +355,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="98" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="98" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a9985e7e30ad46074a668c42c9a2cc9f2" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a342284054ca4a17cc268ca1ae2440268" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::unitless/astrea::units::unit_symbols::jc &gt;</type>
-        <definition>using astrea::BodyUnitlessPerTime = typedef mp_units::quantity&lt;detail::unitless / astrea::units::unit_symbols::jc&gt;</definition>
+        <definition>using astrea::BodyUnitlessPerTime =  mp_units::quantity&lt;detail::unitless / astrea::units::unit_symbols::jc&gt;</definition>
         <argsstring></argsstring>
         <name>BodyUnitlessPerTime</name>
         <qualifiedname>astrea::BodyUnitlessPerTime</qualifiedname>
@@ -370,9 +370,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="103" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="103" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a095bd57504ee817d196cd11a8dac5e43" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ade361b8fb5195e1f1f7454d1e0ee0f02" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::angle_unit/astrea::units::unit_symbols::jc &gt;</type>
-        <definition>using astrea::BodyAngularVelocity = typedef mp_units::quantity&lt;detail::angle_unit / astrea::units::unit_symbols::jc&gt;</definition>
+        <definition>using astrea::BodyAngularVelocity =  mp_units::quantity&lt;detail::angle_unit / astrea::units::unit_symbols::jc&gt;</definition>
         <argsstring></argsstring>
         <name>BodyAngularVelocity</name>
         <qualifiedname>astrea::BodyAngularVelocity</qualifiedname>
@@ -385,9 +385,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="108" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="108" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a40fd242d6644918ba0f3faf68fffa444" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ac6b2829d17b8c1fc6137b70ce6064518" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::distance_unit/(detail::time_unit *detail::time_unit)&gt;</type>
-        <definition>using astrea::Acceleration = typedef mp_units::quantity&lt;detail::distance_unit / (detail::time_unit * detail::time_unit)&gt;</definition>
+        <definition>using astrea::Acceleration =  mp_units::quantity&lt;detail::distance_unit / (detail::time_unit * detail::time_unit)&gt;</definition>
         <argsstring></argsstring>
         <name>Acceleration</name>
         <qualifiedname>astrea::Acceleration</qualifiedname>
@@ -400,9 +400,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="113" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="113" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ae9d06e3617726532e6d8ce8aedb0bfe7" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1af237b0321dfef79c6d3dca7261ebf82e" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::distance_unit *detail::distance_unit &gt;</type>
-        <definition>using astrea::SurfaceArea = typedef mp_units::quantity&lt;detail::distance_unit * detail::distance_unit&gt;</definition>
+        <definition>using astrea::SurfaceArea =  mp_units::quantity&lt;detail::distance_unit * detail::distance_unit&gt;</definition>
         <argsstring></argsstring>
         <name>SurfaceArea</name>
         <qualifiedname>astrea::SurfaceArea</qualifiedname>
@@ -415,9 +415,10 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="118" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="118" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ace778074af5121fd4ac9940dfc7dfa50" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1af735e3a0f5955c79d107d7f58b8310ed" prot="public" static="no">
         <type>mp_units::quantity&lt;(detail::distance_unit *detail::distance_unit *detail::distance_unit)/(detail::time_unit *detail::time_unit)&gt;</type>
-        <definition>using astrea::GravParam = typedef mp_units::quantity&lt;(detail::distance_unit * detail::distance_unit * detail::distance_unit) / (detail::time_unit * detail::time_unit)&gt;</definition>
+        <definition>using astrea::GravParam = 
+    mp_units::quantity&lt;(detail::distance_unit * detail::distance_unit * detail::distance_unit) / (detail::time_unit * detail::time_unit)&gt;</definition>
         <argsstring></argsstring>
         <name>GravParam</name>
         <qualifiedname>astrea::GravParam</qualifiedname>
@@ -428,11 +429,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/units/units/typedefs.hpp" line="123" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="124" bodyend="-1"/>
+        <location file="astrea/units/units/typedefs.hpp" line="123" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="123" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a3ab148f4a87cd84162f5744422ba0447" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ad8a0667cc0d1214b5c48ca05026d3517" prot="public" static="no">
         <type>mp_units::quantity&lt; mp_units::one/mp_units::non_si::day &gt;</type>
-        <definition>using astrea::MeanMotion = typedef mp_units::quantity&lt;mp_units::one / mp_units::non_si::day&gt;</definition>
+        <definition>using astrea::MeanMotion =  mp_units::quantity&lt;mp_units::one / mp_units::non_si::day&gt;</definition>
         <argsstring></argsstring>
         <name>MeanMotion</name>
         <qualifiedname>astrea::MeanMotion</qualifiedname>
@@ -445,9 +446,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="129" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="129" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ac34d87b9bd291bda863893469b0a8c91" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1af6e1d51137366b51b0ed44bb1fece424" prot="public" static="no">
         <type>mp_units::quantity&lt; mp_units::one/(mp_units::non_si::day *mp_units::non_si::day)&gt;</type>
-        <definition>using astrea::MeanMotion1stDer = typedef mp_units::quantity&lt;mp_units::one / (mp_units::non_si::day * mp_units::non_si::day)&gt;</definition>
+        <definition>using astrea::MeanMotion1stDer =  mp_units::quantity&lt;mp_units::one / (mp_units::non_si::day * mp_units::non_si::day)&gt;</definition>
         <argsstring></argsstring>
         <name>MeanMotion1stDer</name>
         <qualifiedname>astrea::MeanMotion1stDer</qualifiedname>
@@ -460,9 +461,10 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="134" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="134" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a86c6d1a6d337cc35a6ebdf3b87db7a73" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a8383ec938237ef68ced1a44c00a05665" prot="public" static="no">
         <type>mp_units::quantity&lt; mp_units::one/(mp_units::non_si::day *mp_units::non_si::day *mp_units::non_si::day)&gt;</type>
-        <definition>using astrea::MeanMotion2ndDer = typedef mp_units::quantity&lt;mp_units::one / (mp_units::non_si::day * mp_units::non_si::day * mp_units::non_si::day)&gt;</definition>
+        <definition>using astrea::MeanMotion2ndDer = 
+    mp_units::quantity&lt;mp_units::one / (mp_units::non_si::day * mp_units::non_si::day * mp_units::non_si::day)&gt;</definition>
         <argsstring></argsstring>
         <name>MeanMotion2ndDer</name>
         <qualifiedname>astrea::MeanMotion2ndDer</qualifiedname>
@@ -473,11 +475,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/units/units/typedefs.hpp" line="139" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="140" bodyend="-1"/>
+        <location file="astrea/units/units/typedefs.hpp" line="139" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="139" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a9d2e958f1ea9f070069446c9b17e54e1" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1af7961ed15717245a42101dd3d66837e7" prot="public" static="no">
         <type>mp_units::quantity&lt; mp_units::one/astrea::units::unit_symbols::re &gt;</type>
-        <definition>using astrea::BallisticCoefficient = typedef mp_units::quantity&lt;mp_units::one / astrea::units::unit_symbols::re&gt;</definition>
+        <definition>using astrea::BallisticCoefficient =  mp_units::quantity&lt;mp_units::one / astrea::units::unit_symbols::re&gt;</definition>
         <argsstring></argsstring>
         <name>BallisticCoefficient</name>
         <qualifiedname>astrea::BallisticCoefficient</qualifiedname>
@@ -490,9 +492,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="145" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="145" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ace99d35da7c0508e31af1dfe944f9978" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ab19fc65b05c7247d2cff8e7d1d2b71c2" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::mass_unit/(detail::distance_unit *detail::distance_unit *detail::distance_unit)&gt;</type>
-        <definition>using astrea::Density = typedef mp_units::quantity&lt;detail::mass_unit / (detail::distance_unit * detail::distance_unit * detail::distance_unit)&gt;</definition>
+        <definition>using astrea::Density =  mp_units::quantity&lt;detail::mass_unit / (detail::distance_unit * detail::distance_unit * detail::distance_unit)&gt;</definition>
         <argsstring></argsstring>
         <name>Density</name>
         <qualifiedname>astrea::Density</qualifiedname>
@@ -505,9 +507,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="150" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="150" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a34659ce3f5ce5a3a7cffa511900891e9" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a513546c06e4808cab3e97cbc4777b6ec" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::distance_unit &gt;</type>
-        <definition>using astrea::Altitude = typedef mp_units::quantity&lt;detail::distance_unit&gt;</definition>
+        <definition>using astrea::Altitude =  mp_units::quantity&lt;detail::distance_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Altitude</name>
         <qualifiedname>astrea::Altitude</qualifiedname>
@@ -520,9 +522,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="155" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="155" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ad05638f2c98324c8eeefdc20b08733e9" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1adbef5a97f68efa97c105373f77269ac7" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::unitless &gt;</type>
-        <definition>using astrea::Gain = typedef mp_units::quantity&lt;detail::unitless&gt;</definition>
+        <definition>using astrea::Gain =  mp_units::quantity&lt;detail::unitless&gt;</definition>
         <argsstring></argsstring>
         <name>Gain</name>
         <qualifiedname>astrea::Gain</qualifiedname>
@@ -535,9 +537,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="160" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="160" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ae82601c99b7f520c56ead1ec36bfd9cf" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a5d744d15b8276d5a343b12a04bf9363e" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::unitless &gt;</type>
-        <definition>using astrea::SNR = typedef mp_units::quantity&lt;detail::unitless&gt;</definition>
+        <definition>using astrea::SNR =  mp_units::quantity&lt;detail::unitless&gt;</definition>
         <argsstring></argsstring>
         <name>SNR</name>
         <qualifiedname>astrea::SNR</qualifiedname>
@@ -550,9 +552,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="165" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="165" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a14fa1dff38c53d71a8636cc7b52d1ccb" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a45663da982e7b524c74c6bc059b74e1b" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::unitless &gt;</type>
-        <definition>using astrea::CNR = typedef mp_units::quantity&lt;detail::unitless&gt;</definition>
+        <definition>using astrea::CNR =  mp_units::quantity&lt;detail::unitless&gt;</definition>
         <argsstring></argsstring>
         <name>CNR</name>
         <qualifiedname>astrea::CNR</qualifiedname>
@@ -565,9 +567,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="170" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="170" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a40ef0484449f79e0484ffb7964f6a699" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a02db0316c01d988506be822eeab218bf" prot="public" static="no">
         <type>mp_units::quantity&lt; mp_units::one/detail::time_unit &gt;</type>
-        <definition>using astrea::Frequency = typedef mp_units::quantity&lt;mp_units::one / detail::time_unit&gt;</definition>
+        <definition>using astrea::Frequency =  mp_units::quantity&lt;mp_units::one / detail::time_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Frequency</name>
         <qualifiedname>astrea::Frequency</qualifiedname>
@@ -580,9 +582,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="175" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="175" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1aa59ee11525abb160f196de85354a21ba" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ae9bcff3851503d78911b6cd445ed75c3" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::power_unit &gt;</type>
-        <definition>using astrea::Power = typedef mp_units::quantity&lt;detail::power_unit&gt;</definition>
+        <definition>using astrea::Power =  mp_units::quantity&lt;detail::power_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Power</name>
         <qualifiedname>astrea::Power</qualifiedname>
@@ -595,9 +597,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="180" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="180" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a237c20933cfc5b616b568a4cc8ea90fe" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a572b055fdc5f529d010f84d04d4f26b8" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::power_unit/(detail::distance_unit *detail::distance_unit)&gt;</type>
-        <definition>using astrea::PowerFluxDensity = typedef mp_units::quantity&lt;detail::power_unit / (detail::distance_unit * detail::distance_unit)&gt;</definition>
+        <definition>using astrea::PowerFluxDensity =  mp_units::quantity&lt;detail::power_unit / (detail::distance_unit * detail::distance_unit)&gt;</definition>
         <argsstring></argsstring>
         <name>PowerFluxDensity</name>
         <qualifiedname>astrea::PowerFluxDensity</qualifiedname>
@@ -610,9 +612,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="185" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="185" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a2ad23da189a19f524b0b40678bee874f" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a9a988d72b8bbbaa18ab834094165a416" prot="public" static="no">
         <type>mp_units::quantity_point&lt; detail::temperature_unit &gt;</type>
-        <definition>using astrea::Temperature = typedef mp_units::quantity_point&lt;detail::temperature_unit&gt;</definition>
+        <definition>using astrea::Temperature =  mp_units::quantity_point&lt;detail::temperature_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Temperature</name>
         <qualifiedname>astrea::Temperature</qualifiedname>
@@ -625,9 +627,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="190" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="190" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a0c1e2ad627aa8aad05ab166fd0ec1bf1" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a9db732d04a4781078ea791b8e5aa303f" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::pressure_unit &gt;</type>
-        <definition>using astrea::Pressure = typedef mp_units::quantity&lt;detail::pressure_unit&gt;</definition>
+        <definition>using astrea::Pressure =  mp_units::quantity&lt;detail::pressure_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Pressure</name>
         <qualifiedname>astrea::Pressure</qualifiedname>
@@ -640,9 +642,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="195" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="195" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a1a82907e178e6486e013bb8b7d32c1f6" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a5ac4263e60401ecade452b4218b0c7d1" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::force_unit *detail::distance_unit &gt;</type>
-        <definition>using astrea::Moment = typedef mp_units::quantity&lt;detail::force_unit * detail::distance_unit&gt;</definition>
+        <definition>using astrea::Moment =  mp_units::quantity&lt;detail::force_unit * detail::distance_unit&gt;</definition>
         <argsstring></argsstring>
         <name>Moment</name>
         <qualifiedname>astrea::Moment</qualifiedname>
@@ -655,9 +657,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="200" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="200" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ae45e400c928348f292b572fcc16beadc" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a207ac66120f7edd3b3ef44dfdfc00f07" prot="public" static="no">
         <type>mp_units::quantity&lt; detail::mass_unit *detail::distance_unit *detail::distance_unit &gt;</type>
-        <definition>using astrea::MomentOfInertia = typedef mp_units::quantity&lt;detail::mass_unit * detail::distance_unit * detail::distance_unit&gt;</definition>
+        <definition>using astrea::MomentOfInertia =  mp_units::quantity&lt;detail::mass_unit * detail::distance_unit * detail::distance_unit&gt;</definition>
         <argsstring></argsstring>
         <name>MomentOfInertia</name>
         <qualifiedname>astrea::MomentOfInertia</qualifiedname>
@@ -670,9 +672,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="205" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="205" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a7f5e2fc5047071b3d6edb3c1761da650" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a0e35210734cf11694f5768c5bd0d57cf" prot="public" static="no">
         <type>mp_units::quantity&lt; astrea::units::unit_symbols::sfu &gt;</type>
-        <definition>using astrea::SolarFlux = typedef mp_units::quantity&lt;astrea::units::unit_symbols::sfu&gt;</definition>
+        <definition>using astrea::SolarFlux =  mp_units::quantity&lt;astrea::units::unit_symbols::sfu&gt;</definition>
         <argsstring></argsstring>
         <name>SolarFlux</name>
         <qualifiedname>astrea::SolarFlux</qualifiedname>
@@ -685,9 +687,9 @@
         </inbodydescription>
         <location file="astrea/units/units/typedefs.hpp" line="210" column="1" bodyfile="astrea/units/units/typedefs.hpp" bodystart="210" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a3f8d3b365a3206b0ced656d8e2f76420" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1afc67d685c324d198ad92a988375c2879" prot="public" static="no">
         <type>mp_units::quantity&lt; mp_units::one/(detail::time_unit *detail::time_unit)&gt;</type>
-        <definition>using astrea::Chirp = typedef mp_units::quantity&lt;mp_units::one / (detail::time_unit * detail::time_unit)&gt;</definition>
+        <definition>using astrea::Chirp =  mp_units::quantity&lt;mp_units::one / (detail::time_unit * detail::time_unit)&gt;</definition>
         <argsstring></argsstring>
         <name>Chirp</name>
         <qualifiedname>astrea::Chirp</qualifiedname>
@@ -703,8 +705,8 @@
     </sectiondef>
     <sectiondef kind="var">
       <memberdef kind="variable" id="constants_8hpp_1ae2529f1aa430f2dbfd071a8511a78310" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr <ref refid="typedefs_8hpp_1a2ea1a91b86e77b6b1e422452f9d77e3f" kindref="member">Velocity</ref></type>
-        <definition>constexpr Velocity astrea::speed_of_light_in_vacuum</definition>
+        <type><ref refid="typedefs_8hpp_1a16b5fa6a43d782a1cdbaff5af967ec99" kindref="member">Velocity</ref></type>
+        <definition>Velocity astrea::speed_of_light_in_vacuum</definition>
         <argsstring></argsstring>
         <name>speed_of_light_in_vacuum</name>
         <qualifiedname>astrea::speed_of_light_in_vacuum</qualifiedname>
@@ -718,8 +720,8 @@
         <location file="astrea/units/units/constants.hpp" line="28" column="20" bodyfile="astrea/units/units/constants.hpp" bodystart="28" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="constants_8hpp_1a8abc18858e1a30c20ea4e3f484dbbc22" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::boltzmann_constant</definition>
+        <type>auto</type>
+        <definition>auto astrea::boltzmann_constant</definition>
         <argsstring></argsstring>
         <name>boltzmann_constant</name>
         <qualifiedname>astrea::boltzmann_constant</qualifiedname>

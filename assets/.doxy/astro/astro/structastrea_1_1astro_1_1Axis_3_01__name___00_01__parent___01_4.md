@@ -46,8 +46,8 @@ Inherits the following classes: [astrea::astro::detail::AxisBase](structastrea_1
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**name**](#variable-name)   = `\_name\_`<br>_The name of the axis._  |
-|  constexpr auto | [**parent**](#variable-parent)   = `\_parent\_`<br>_The parent axis of this axis, if any._  |
+|  auto | [**name**](#variable-name)   = `\_name\_`<br>_The name of the axis._  |
+|  auto | [**parent**](#variable-parent)   = `\_parent\_`<br>_The parent axis of this axis, if any._  |
 
 
 
@@ -141,7 +141,7 @@ Inherits the following classes: [astrea::astro::detail::AxisBase](structastrea_1
 
 _The name of the axis._ 
 ```C++
-constexpr auto astrea::astro::Axis< _name_, _parent_ >::name;
+auto astrea::astro::Axis< _name_, _parent_ >::name;
 ```
 
 
@@ -155,7 +155,7 @@ constexpr auto astrea::astro::Axis< _name_, _parent_ >::name;
 
 _The parent axis of this axis, if any._ 
 ```C++
-constexpr auto astrea::astro::Axis< _name_, _parent_ >::parent;
+auto astrea::astro::Axis< _name_, _parent_ >::parent;
 ```
 
 

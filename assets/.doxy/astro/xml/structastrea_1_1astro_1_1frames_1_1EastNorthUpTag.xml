@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1frames_1_1EastNorthUpTag" kind="struct" language="C++" prot="public" final="yes">
     <compoundname>astrea::astro::frames::EastNorthUpTag</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1Frame" prot="public" virt="non-virtual">astrea::astro::Frame&lt;&quot;East-North-Up&quot;, DynamicOrigin{}, DynamicAxis{}, _parent_ &gt;</basecompoundref>
@@ -19,11 +19,11 @@
         <name>instantaneous</name>
         <qualifiedname>astrea::astro::frames::EastNorthUpTag::instantaneous</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _parent_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _parent_ &gt; &amp;</type>
           <declname>r</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _parent_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _parent_ &gt; &amp;</type>
           <declname>v</declname>
         </param>
         <briefdescription>

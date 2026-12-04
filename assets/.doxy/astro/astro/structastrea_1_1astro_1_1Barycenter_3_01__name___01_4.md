@@ -63,7 +63,7 @@ See [astrea::astro::Origin&lt; \_name\_ &gt;](structastrea_1_1astro_1_1Origin_3_
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**name**](structastrea_1_1astro_1_1Origin_3_01__name___01_4.md#variable-name)   = `\_name\_`<br>_The name of the origin._  |
+|  auto | [**name**](structastrea_1_1astro_1_1Origin_3_01__name___01_4.md#variable-name)   = `\_name\_`<br>_The name of the origin._  |
 
 
 

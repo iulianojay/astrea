@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1detail_1_1BodyFixedFrameBase" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::detail::BodyFixedFrameBase</compoundname>
     <derivedcompoundref refid="structastrea_1_1astro_1_1BodyFixedFrame" prot="public" virt="non-virtual">astrea::astro::BodyFixedFrame&lt;&quot;Callisto Fixed Frame&quot;, moons::Callisto &gt;</derivedcompoundref>
@@ -29,6 +29,12 @@
     <detaileddescription>
     </detaileddescription>
     <inheritancegraph>
+      <node id="44">
+        <label>astrea::astro::BodyFixedFrame&lt; _name_, _origin_, _axis_ &gt;</label>
+        <link refid="structastrea_1_1astro_1_1BodyFixedFrame"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="2">
         <label>astrea::astro::BodyFixedFrame&lt;&quot;Callisto Fixed Frame&quot;, moons::Callisto &gt;</label>
         <link refid="structastrea_1_1astro_1_1BodyFixedFrame"/>
@@ -151,12 +157,6 @@
       </node>
       <node id="42">
         <label>astrea::astro::BodyFixedFrame&lt;&quot;Venus Fixed Frame&quot;, planets::Venus &gt;</label>
-        <link refid="structastrea_1_1astro_1_1BodyFixedFrame"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="44">
-        <label>astrea::astro::BodyFixedFrame&lt; _name_, _origin_, _axis_ &gt;</label>
         <link refid="structastrea_1_1astro_1_1BodyFixedFrame"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>

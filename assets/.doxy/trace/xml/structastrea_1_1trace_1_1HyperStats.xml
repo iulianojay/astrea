@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1trace_1_1HyperStats" kind="struct" language="C++" prot="public">
     <compoundname>astrea::trace::HyperStats</compoundname>
     <includes refid="HyperStats_8hpp" local="no">HyperStats.hpp</includes>
@@ -17,7 +17,7 @@
         <name>min</name>
         <qualifiedname>astrea::trace::HyperStats::min</qualifiedname>
         <briefdescription>
-<para>Statistics for the minimum values across the input Stats&lt;T&gt; vector. </para>
+<para>Statistics for the minimum values across the input <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref> vector. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -32,7 +32,7 @@
         <name>max</name>
         <qualifiedname>astrea::trace::HyperStats::max</qualifiedname>
         <briefdescription>
-<para>Statistics for the maximum values across the input Stats&lt;T&gt; vector. </para>
+<para>Statistics for the maximum values across the input <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref> vector. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -47,7 +47,7 @@
         <name>avg</name>
         <qualifiedname>astrea::trace::HyperStats::avg</qualifiedname>
         <briefdescription>
-<para>Statistics for the average values across the input Stats&lt;T&gt; vector. </para>
+<para>Statistics for the average values across the input <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref> vector. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -62,7 +62,7 @@
         <name>percentiles</name>
         <qualifiedname>astrea::trace::HyperStats::percentiles</qualifiedname>
         <briefdescription>
-<para>Statistics for each percentile across the input Stats&lt;T&gt; vector. </para>
+<para>Statistics for each percentile across the input <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref> vector. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -98,7 +98,7 @@
           <declname>statsVec</declname>
         </param>
         <briefdescription>
-<para>Constructs a <ref refid="structastrea_1_1trace_1_1HyperStats" kindref="compound">HyperStats</ref> object from a vector of Stats&lt;T&gt;. </para>
+<para>Constructs a <ref refid="structastrea_1_1trace_1_1HyperStats" kindref="compound">HyperStats</ref> object from a vector of <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -106,7 +106,7 @@
 <parametername>statsVec</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>A vector of Stats&lt;T&gt; to calculate the statistics of. </para>
+<para>A vector of <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref> to calculate the statistics of. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -146,7 +146,7 @@
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="structastrea_1_1trace_1_1HyperStats_1ad8c6a68e40dae07a284f92b25ba8b5e4" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr std::size_t</type>
+        <type>std::size_t</type>
         <definition>static constexpr std::size_t astrea::trace::HyperStats&lt; T &gt;::size</definition>
         <argsstring>()</argsstring>
         <name>size</name>
@@ -161,16 +161,12 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>The <ref refid="structastrea_1_1trace_1_1HyperStats" kindref="compound">HyperStats</ref> struct represents statistics of statistics, allowing for the calculation of statistics on a vector of Stats&lt;T&gt;. </para>
+<para>The <ref refid="structastrea_1_1trace_1_1HyperStats" kindref="compound">HyperStats</ref> struct represents statistics of statistics, allowing for the calculation of statistics on a vector of <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref>. </para>
     </briefdescription>
     <detaileddescription>
-<para>It contains Stats&lt;T&gt; for the minimum, maximum, and average values across the input Stats&lt;T&gt; vector, as well as a vector of Stats&lt;T&gt; for each percentile. </para>
+<para>It contains <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref> for the minimum, maximum, and average values across the input <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref> vector, as well as a vector of <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref> for each percentile. </para>
     </detaileddescription>
     <collaborationgraph>
-      <node id="2">
-        <label>astrea::trace::Stats&lt; Time &gt;</label>
-        <link refid="structastrea_1_1trace_1_1Stats"/>
-      </node>
       <node id="1">
         <label>astrea::trace::HyperStats&lt; T &gt;</label>
         <link refid="structastrea_1_1trace_1_1HyperStats"/>
@@ -179,6 +175,10 @@
           <edgelabel>max</edgelabel>
           <edgelabel>min</edgelabel>
         </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::trace::Stats&lt; Time &gt;</label>
+        <link refid="structastrea_1_1trace_1_1Stats"/>
       </node>
     </collaborationgraph>
     <location file="astrea/trace/trace/analysis/stats/HyperStats.hpp" line="44" column="1" bodyfile="astrea/trace/trace/analysis/stats/HyperStats.hpp" bodystart="44" bodyend="129"/>

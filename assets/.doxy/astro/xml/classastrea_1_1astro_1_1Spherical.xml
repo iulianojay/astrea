@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Spherical" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Spherical</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1AngularElementsInterface" prot="public" virt="non-virtual">astrea::astro::AngularElementsInterface&lt; Spherical&lt; _body_ &gt;, _body_, Distance, Angle, Angle &gt;</basecompoundref>
     <includes refid="Spherical_8hpp" local="no">Spherical.hpp</includes>
     <templateparamlist>
       <param>
@@ -10,122 +11,59 @@
         <defname>_body_</defname>
       </param>
     </templateparamlist>
-    <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Spherical_1a42f48d61ad7b27cb542cfd01a730fa8f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Spherical&lt; _body_ &gt;::body</definition>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Spherical_1ac50ae6a0aa65dc10aba40bd199008877" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" kindref="member">AngularElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" kindref="member">Spherical</ref>&lt; _body_ &gt;, _body_, Distance, Angle, Angle &gt;</type>
+        <definition>using astrea::astro::Spherical&lt; _body_ &gt;::BaseType =  AngularElementsInterface&lt;Spherical&lt;_body_&gt;, _body_, Distance, Angle, Angle&gt;</definition>
         <argsstring></argsstring>
-        <name>body</name>
-        <qualifiedname>astrea::astro::Spherical::body</qualifiedname>
-        <initializer>= _body_</initializer>
+        <name>BaseType</name>
+        <qualifiedname>astrea::astro::Spherical::BaseType</qualifiedname>
         <briefdescription>
-<para>The celestial body of this <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="56" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="56" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Spherical_1aa63bba3d83033672d439f67508f6c8b5" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Spherical&lt; _body_ &gt;::_icrf_frame_</definition>
-        <argsstring></argsstring>
-        <name>_icrf_frame_</name>
-        <qualifiedname>astrea::astro::Spherical::_icrf_frame_</qualifiedname>
-        <initializer>= make_frame(_body_, <ref refid="structastrea_1_1astro_1_1axes_1_1icrf" kindref="compound">axes::icrf</ref>)</initializer>
-        <briefdescription>
-<para>Inertial frame for the body. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="57" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="57" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Spherical_1a9081f9def7fe47b66f9df40923864012" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Spherical&lt; _body_ &gt;::_fixed_frame_</definition>
-        <argsstring></argsstring>
-        <name>_fixed_frame_</name>
-        <qualifiedname>astrea::astro::Spherical::_fixed_frame_</qualifiedname>
-        <initializer>= get_body_fixed_frame&lt;_body_&gt;()</initializer>
-        <briefdescription>
-<para>Body-fixed rotating frame. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="58" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="58" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="52" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Spherical_1aea12d97c2508648cccf111edf167e4ac" prot="private" static="no" mutable="no">
-        <type>Distance</type>
-        <definition>Distance astrea::astro::Spherical&lt; _body_ &gt;::_range</definition>
-        <argsstring></argsstring>
-        <name>_range</name>
-        <qualifiedname>astrea::astro::Spherical::_range</qualifiedname>
-        <briefdescription>
-<para>Range. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="177" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="177" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Spherical_1adf767eaaee7d738c235622dff6c198f0" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Spherical&lt; _body_ &gt;::_inclination</definition>
-        <argsstring></argsstring>
-        <name>_inclination</name>
-        <qualifiedname>astrea::astro::Spherical::_inclination</qualifiedname>
-        <briefdescription>
-<para>Inclination. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="178" column="11" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="178" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Spherical_1a63b3d800d585606f21f85210dc8655cc" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Spherical&lt; _body_ &gt;::_azimuth</definition>
-        <argsstring></argsstring>
-        <name>_azimuth</name>
-        <qualifiedname>astrea::astro::Spherical::_azimuth</qualifiedname>
-        <briefdescription>
-<para>Azimuth. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="179" column="11" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="179" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="friend">
-      <memberdef kind="friend" id="classastrea_1_1astro_1_1Spherical_1ace13b8c59e81336c0be383fdf206ed4e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Spherical_1a691b5fcd5c811365fbd5d7f042cff9bf" prot="public" static="no">
         <templateparamlist>
           <param>
             <type>IsCelestialBody auto</type>
-            <declname>body</declname>
-            <defname>body</defname>
+            <declname>B</declname>
+            <defname>B</defname>
           </param>
         </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" kindref="member">Spherical</ref>&lt; B &gt;</type>
+        <definition>using astrea::astro::Spherical&lt; _body_ &gt;::Self =  Spherical&lt;B&gt;</definition>
+        <argsstring></argsstring>
+        <name>Self</name>
+        <qualifiedname>astrea::astro::Spherical::Self</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="66" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1Spherical_1a406257689b2b03c05aa2b5d27d645b8e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::ostream &amp;</type>
         <definition>std::ostream &amp; operator&lt;&lt;</definition>
-        <argsstring>(std::ostream &amp;, Spherical&lt; body &gt; const &amp;)</argsstring>
+        <argsstring>(std::ostream &amp;os, Spherical const &amp;elements)</argsstring>
         <name>operator&lt;&lt;</name>
         <qualifiedname>astrea::astro::Spherical::operator&lt;&lt;</qualifiedname>
         <param>
           <type>std::ostream &amp;</type>
+          <declname>os</declname>
         </param>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; <ref refid="classastrea_1_1astro_1_1Spherical_1a42f48d61ad7b27cb542cfd01a730fa8f" kindref="member">body</ref> &gt; const &amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" kindref="member">Spherical</ref> const &amp;</type>
+          <declname>elements</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -133,21 +71,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="53" column="12"/>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="54" column="12" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="54" bodyend="62"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a83f41bbd9bb6c0eb92208a8c96b6e083" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>astrea::astro::Spherical&lt; _body_ &gt;::Spherical</definition>
-        <argsstring>(Unitless scale=0.0 *astrea::detail::unitless)</argsstring>
+        <argsstring>()=default</argsstring>
         <name>Spherical</name>
         <qualifiedname>astrea::astro::Spherical::Spherical</qualifiedname>
-        <param>
-          <type>Unitless</type>
-          <declname>scale</declname>
-          <defval>0.0 *astrea::detail::unitless</defval>
-        </param>
         <briefdescription>
 <para>Default constructor for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>. </para>
         </briefdescription>
@@ -156,14 +89,399 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="65" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="65" bodyend="70"/>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="75" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a88368e8ee1894385168368942c7127aa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Spherical&lt; _body_ &gt;::Spherical</definition>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1ac4719a479b28c5520201775ddce7a6be" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Distance &amp;</type>
+        <definition>const Distance &amp; astrea::astro::Spherical&lt; _body_ &gt;::get_range</definition>
+        <argsstring>() const</argsstring>
+        <name>get_range</name>
+        <qualifiedname>astrea::astro::Spherical::get_range</qualifiedname>
+        <briefdescription>
+<para>Get the range value of the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The range value. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="82" column="37" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="82" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1abcc0befba5142751035bc0a2c4719aa8" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::Spherical&lt; _body_ &gt;::get_inclination</definition>
+        <argsstring>() const</argsstring>
+        <name>get_inclination</name>
+        <qualifiedname>astrea::astro::Spherical::get_inclination</qualifiedname>
+        <briefdescription>
+<para>Get the inclination value of the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The inclination value. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="89" column="34" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="89" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a41d98add2ba2377c1a8144ecb01683f5" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::Spherical&lt; _body_ &gt;::get_azimuth</definition>
+        <argsstring>() const</argsstring>
+        <name>get_azimuth</name>
+        <qualifiedname>astrea::astro::Spherical::get_azimuth</qualifiedname>
+        <briefdescription>
+<para>Get the azimuth value of the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The azimuth value. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="96" column="34" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="96" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a6388ce28111ad79cfc2474186c8a0b13" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::Spherical&lt; _body_ &gt;::get_range</definition>
+        <argsstring>()</argsstring>
+        <name>get_range</name>
+        <qualifiedname>astrea::astro::Spherical::get_range</qualifiedname>
+        <briefdescription>
+<para>Get the range value of the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The range value. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="103" column="31" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="103" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1aaa71c369b1f12b92bbdd9b4a7c10e3df" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Spherical&lt; _body_ &gt;::get_inclination</definition>
+        <argsstring>()</argsstring>
+        <name>get_inclination</name>
+        <qualifiedname>astrea::astro::Spherical::get_inclination</qualifiedname>
+        <briefdescription>
+<para>Get the inclination value of the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The inclination value. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="110" column="28" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1ad4b211585bd9419c00ca287266b6b1ff" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Spherical&lt; _body_ &gt;::get_azimuth</definition>
+        <argsstring>()</argsstring>
+        <name>get_azimuth</name>
+        <qualifiedname>astrea::astro::Spherical::get_azimuth</qualifiedname>
+        <briefdescription>
+<para>Get the azimuth value of the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The azimuth value. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="117" column="28" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="117" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a7d091092cf0eeb671b907a7eea053c8b" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Spherical&lt; _body_ &gt;::set_range</definition>
+        <argsstring>(const Distance &amp;range)</argsstring>
+        <name>set_range</name>
+        <qualifiedname>astrea::astro::Spherical::set_range</qualifiedname>
+        <param>
+          <type>const Distance &amp;</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>Set the range value of the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The range value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="124" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="124" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a22ad383a545ee35c3d668d7dc6571958" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Spherical&lt; _body_ &gt;::set_inclination</definition>
+        <argsstring>(const Angle &amp;inclination)</argsstring>
+        <name>set_inclination</name>
+        <qualifiedname>astrea::astro::Spherical::set_inclination</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>inclination</declname>
+        </param>
+        <briefdescription>
+<para>Set the inclination value of the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>inclination</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The inclination value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="131" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="131" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a28c8fd0f9b9068e27b3571cffd3e8201" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Spherical&lt; _body_ &gt;::set_azimuth</definition>
+        <argsstring>(const Angle &amp;azimuth)</argsstring>
+        <name>set_azimuth</name>
+        <qualifiedname>astrea::astro::Spherical::set_azimuth</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>azimuth</declname>
+        </param>
+        <briefdescription>
+<para>Set the azimuth value of the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>azimuth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The azimuth value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="138" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="138" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a52637af709de1239543d4f211b19ee9a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" kindref="member">Spherical</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Spherical&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Spherical&lt; _body_ &gt; &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Spherical::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" kindref="member">Spherical</ref>&lt; _body_ &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="161" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1ab35730f57396d9d22968a54770d4f551" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" kindref="member">Spherical</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Spherical&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(Spherical&lt; _body_ &gt; &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Spherical::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" kindref="member">Spherical</ref>&lt; _body_ &gt; &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="173" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a5d2bb422a10d30e08957d9e02a5f72f9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" kindref="member">Spherical</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Spherical&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Spherical::operator=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="188" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a4b4477639cef5d1cf7b41209e25a00e8" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" kindref="member">Spherical</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Spherical&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(Derived_U &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Spherical::operator=</qualifiedname>
+        <param>
+          <type>Derived_U &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="203" bodyend="207"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a6cf123cfbc2cb22059cb4f07581c0c7a" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; Distance, Angle, Angle &gt;</type>
+        <definition>static constexpr std::tuple&lt; Distance, Angle, Angle &gt; astrea::astro::Spherical&lt; _body_ &gt;::from_body_fixed</definition>
+        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;rFixed)</argsstring>
+        <name>from_body_fixed</name>
+        <qualifiedname>astrea::astro::Spherical::from_body_fixed</qualifiedname>
+        <param>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <declname>rFixed</declname>
+        </param>
+    <requiresclause>(IsBodyFixedFrame&lt;decltype(_frame_)&gt;)    </requiresclause>
+        <briefdescription>
+<para>Convert a body-fixed radius vector to spherical coordinates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rFixed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The radius vector in the body-fixed frame. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The range, inclination, and azimuth as a tuple. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="149" column="40" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="149" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1ab46abb78f74fc507fd931a2aac5133f2" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt;</type>
+        <definition>static constexpr RadiusVector&lt; _frame_ &gt; astrea::astro::Spherical&lt; _body_ &gt;::to_body_fixed</definition>
         <argsstring>(const Distance &amp;range, const Angle &amp;inclination, const Angle &amp;azimuth)</argsstring>
-        <name>Spherical</name>
-        <qualifiedname>astrea::astro::Spherical::Spherical</qualifiedname>
+        <name>to_body_fixed</name>
+        <qualifiedname>astrea::astro::Spherical::to_body_fixed</qualifiedname>
         <param>
           <type>const Distance &amp;</type>
           <declname>range</declname>
@@ -176,8 +494,9 @@
           <type>const Angle &amp;</type>
           <declname>azimuth</declname>
         </param>
+    <requiresclause>(IsBodyFixedFrame&lt;decltype(_frame_)&gt;)    </requiresclause>
         <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> with range, inclination, and azimuth. </para>
+<para>Convert spherical coordinates to a body-fixed radius vector. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -185,7 +504,7 @@
 <parametername>range</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Range </para>
+<para>The range. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -193,7 +512,7 @@
 <parametername>inclination</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Inclination </para>
+<para>The inclination in radians. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -201,556 +520,17 @@
 <parametername>azimuth</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Azimuth </para>
+<para>The azimuth in radians. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
+<simplesect kind="return"><para>The radius vector in the body-fixed frame. </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="79" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="79" bodyend="84"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a057fcfce396e689daa1ce31f95286acb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>auto</type>
-            <declname>_frame_</declname>
-            <defname>_frame_</defname>
-          </param>
-        </templateparamlist>
-        <type></type>
-        <definition>astrea::astro::Spherical&lt; _body_ &gt;::Spherical</definition>
-        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r, const Date &amp;date)</argsstring>
-        <name>Spherical</name>
-        <qualifiedname>astrea::astro::Spherical::Spherical</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>date</declname>
-        </param>
-    <requiresclause>(equivalent(_frame_, make_frame(_body_, axes::icrf)))    </requiresclause>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> from any inertial radius vector centred on the same body. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>Accepts any frame whose origin matches <emphasis>body</emphasis> and whose axis is the ICRF axis.</para>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>_frame_</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The inertial frame of the radius vector. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>r</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Radius vector in an ICRF-axis frame centred on the body. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> for the frame transformation. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="97" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="37" bodyend="40"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1aeb6f1b611397b74163d54514507f72ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Spherical&lt; _body_ &gt;::Spherical</definition>
-        <argsstring>(const RadiusVector&lt; _fixed_frame_ &gt; &amp;r)</argsstring>
-        <name>Spherical</name>
-        <qualifiedname>astrea::astro::Spherical::Spherical</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1Spherical_1a9081f9def7fe47b66f9df40923864012" kindref="member">_fixed_frame_</ref> &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> from a body-fixed radius vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>r</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Radius vector in the body-fixed frame </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="104" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="43" bodyend="46"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a4077ebc48027448fe961dd23961184eb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsOrbitalElements</type>
-            <declname>T</declname>
-            <defname>T</defname>
-          </param>
-        </templateparamlist>
-        <type></type>
-        <definition>astrea::astro::Spherical&lt; _body_ &gt;::Spherical</definition>
-        <argsstring>(const T &amp;elements, const Date &amp;date)</argsstring>
-        <name>Spherical</name>
-        <qualifiedname>astrea::astro::Spherical::Spherical</qualifiedname>
-        <param>
-          <type>const T &amp;</type>
-          <declname>elements</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>date</declname>
-        </param>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> from orbital elements. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>elements</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Orbital elements </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> for the frame transformation </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="113" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="113" bodyend="117"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a5e3c531a586793b870a0c29132a37a9e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Spherical&lt; _body_ &gt;::Spherical</definition>
-        <argsstring>(const Spherical&lt; _body_ &gt; &amp;)</argsstring>
-        <name>Spherical</name>
-        <qualifiedname>astrea::astro::Spherical::Spherical</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy constructor for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="122" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="50" bodyend="55"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a783ad97d7a47ca6db9740d6cb63fe3dc" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Spherical&lt; _body_ &gt;::Spherical</definition>
-        <argsstring>(Spherical&lt; _body_ &gt; &amp;&amp;) noexcept</argsstring>
-        <name>Spherical</name>
-        <qualifiedname>astrea::astro::Spherical::Spherical</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;&amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Move constructor for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="127" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="59" bodyend="64"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a66b7243f606054e0b46b0eab258dc089" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::Spherical&lt; _body_ &gt;::operator=</definition>
-        <argsstring>(Spherical&lt; _body_ &gt; &amp;&amp;) noexcept</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Spherical::operator=</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;&amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Move assignment operator for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="132" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="68" bodyend="76"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1adab2c8d31d5d8fe8a071733cbe2686f4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::Spherical&lt; _body_ &gt;::operator=</definition>
-        <argsstring>(const Spherical&lt; _body_ &gt; &amp;)</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Spherical::operator=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy assignment operator for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="137" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="80" bodyend="83"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a61ada08ec9c9781804fbb83b6197dbad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Spherical&lt; _body_ &gt;::~Spherical</definition>
-        <argsstring>()=default</argsstring>
-        <name>~Spherical</name>
-        <qualifiedname>astrea::astro::Spherical::~Spherical</qualifiedname>
-        <briefdescription>
-<para>Default destructor for <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="142" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a9481ee16c7eb621473d4fce02e1976ff" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Spherical&lt; _body_ &gt;::operator==</definition>
-        <argsstring>(const Spherical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator==</name>
-        <qualifiedname>astrea::astro::Spherical::operator==</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="144" column="10" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="87" bodyend="90"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a7f1fb5eb334b9e9a3adb182684a8a9b9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Spherical&lt; _body_ &gt;::operator!=</definition>
-        <argsstring>(const Spherical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator!=</name>
-        <qualifiedname>astrea::astro::Spherical::operator!=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="145" column="10" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="93" bodyend="96"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1aefea744a6c70c2d095126f229e1a1364" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt;</type>
-        <definition>Spherical&lt; _body_ &gt; astrea::astro::Spherical&lt; _body_ &gt;::operator+</definition>
-        <argsstring>(const Spherical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator+</name>
-        <qualifiedname>astrea::astro::Spherical::operator+</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="147" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="100" bodyend="103"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1ad9bfc9a1a5ad78e9f64028979e1de112" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::Spherical&lt; _body_ &gt;::operator+=</definition>
-        <argsstring>(const Spherical&lt; _body_ &gt; &amp;other)</argsstring>
-        <name>operator+=</name>
-        <qualifiedname>astrea::astro::Spherical::operator+=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="148" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="106" bodyend="112"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1aaf1e8e8241ce5971f3be8ad8512b20ce" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt;</type>
-        <definition>Spherical&lt; _body_ &gt; astrea::astro::Spherical&lt; _body_ &gt;::operator-</definition>
-        <argsstring>(const Spherical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator-</name>
-        <qualifiedname>astrea::astro::Spherical::operator-</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="149" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="115" bodyend="118"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a11960f4903fb37269588687983628b76" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::Spherical&lt; _body_ &gt;::operator-=</definition>
-        <argsstring>(const Spherical&lt; _body_ &gt; &amp;other)</argsstring>
-        <name>operator-=</name>
-        <qualifiedname>astrea::astro::Spherical::operator-=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="150" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="121" bodyend="127"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a9e4d01bdde4054842417beed6b0fb78c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt;</type>
-        <definition>Spherical&lt; _body_ &gt; astrea::astro::Spherical&lt; _body_ &gt;::operator*</definition>
-        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
-        <name>operator*</name>
-        <qualifiedname>astrea::astro::Spherical::operator*</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="151" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="130" bodyend="133"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1ad7663bdac58e45a12f9122feb886bc5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::Spherical&lt; _body_ &gt;::operator*=</definition>
-        <argsstring>(const Unitless &amp;multiplier)</argsstring>
-        <name>operator*=</name>
-        <qualifiedname>astrea::astro::Spherical::operator*=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="152" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="136" bodyend="142"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1ae1f16eae343f1c8a79a82a76bff51900" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; Unitless &gt;</type>
-        <definition>std::vector&lt; Unitless &gt; astrea::astro::Spherical&lt; _body_ &gt;::operator/</definition>
-        <argsstring>(const Spherical&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Spherical::operator/</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="153" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="145" bodyend="148"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1ace777a1f513152183a8a9fb5b5895de4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt;</type>
-        <definition>Spherical&lt; _body_ &gt; astrea::astro::Spherical&lt; _body_ &gt;::operator/</definition>
-        <argsstring>(const Unitless &amp;divisor) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Spherical::operator/</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="154" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="151" bodyend="154"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a1450aae5f9497bc892cf7675a1ec019b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-        <definition>Spherical&lt; _body_ &gt; &amp; astrea::astro::Spherical&lt; _body_ &gt;::operator/=</definition>
-        <argsstring>(const Unitless &amp;divisor)</argsstring>
-        <name>operator/=</name>
-        <qualifiedname>astrea::astro::Spherical::operator/=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="155" column="15" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="157" bodyend="163"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a4e5e6d17710328b484c41392d17ee8be" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1Spherical_1a9081f9def7fe47b66f9df40923864012" kindref="member">_fixed_frame_</ref> &gt;</type>
-        <definition>RadiusVector&lt; Spherical&lt; _body_ &gt;::_fixed_frame_ &gt; astrea::astro::Spherical&lt; _body_ &gt;::get_position</definition>
-        <argsstring>() const</argsstring>
-        <name>get_position</name>
-        <qualifiedname>astrea::astro::Spherical::get_position</qualifiedname>
-        <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state to a body-fixed radius vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="160" column="18" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="180" bodyend="183"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1ab0b7ad63ca11a6cabbcc16b4b77a0b07" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1Spherical_1aa63bba3d83033672d439f67508f6c8b5" kindref="member">_icrf_frame_</ref> &gt;</type>
-        <definition>RadiusVector&lt; Spherical&lt; _body_ &gt;::_icrf_frame_ &gt; astrea::astro::Spherical&lt; _body_ &gt;::get_position</definition>
-        <argsstring>(const Date &amp;date) const</argsstring>
-        <name>get_position</name>
-        <qualifiedname>astrea::astro::Spherical::get_position</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>date</declname>
-        </param>
-        <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref> state to an inertial radius vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> for the frame transformation </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="167" column="18" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="186" bodyend="189"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a2288c35f13d24d9cba4d05c5ff20dfe9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Angle &amp;</type>
-        <definition>const Angle &amp; astrea::astro::Spherical&lt; _body_ &gt;::get_azimuth</definition>
-        <argsstring>() const</argsstring>
-        <name>get_azimuth</name>
-        <qualifiedname>astrea::astro::Spherical::get_azimuth</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="169" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="169" bodyend="169"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a7338bd5aeb4dd98ea7161396b5735d04" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Angle &amp;</type>
-        <definition>const Angle &amp; astrea::astro::Spherical&lt; _body_ &gt;::get_inclination</definition>
-        <argsstring>() const</argsstring>
-        <name>get_inclination</name>
-        <qualifiedname>astrea::astro::Spherical::get_inclination</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="170" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="170" bodyend="170"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1aa7a41986720f8e9d686f3fb4e6f4d0a1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Distance &amp;</type>
-        <definition>const Distance &amp; astrea::astro::Spherical&lt; _body_ &gt;::get_range</definition>
-        <argsstring>() const</argsstring>
-        <name>get_range</name>
-        <qualifiedname>astrea::astro::Spherical::get_range</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="171" column="20" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="171" bodyend="171"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Spherical_1a033d387a6fe20628e0c9a29ffed1043a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt;</type>
-        <definition>Spherical&lt; _body_ &gt; astrea::astro::Spherical&lt; _body_ &gt;::interpolate</definition>
-        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Spherical&lt; _body_ &gt; &amp;other, const Time &amp;targetTime) const</argsstring>
-        <name>interpolate</name>
-        <qualifiedname>astrea::astro::Spherical::interpolate</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>thisTime</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>otherTime</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Spherical" kindref="compound">Spherical</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>targetTime</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="174" column="9" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.ipp" bodystart="167" bodyend="177"/>
+        <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="181" column="42" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="181" bodyend="187"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -769,42 +549,87 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="50" column="1" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="50" bodyend="180"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>astrea::astro::AngularElementsInterface&lt; Spherical&lt; _body_ &gt;, _body_, Distance, Angle, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1AngularElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::Spherical&lt; _body_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Spherical"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::AngularElementsInterface&lt; Spherical&lt; _body_ &gt;, _body_, Distance, Angle, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1AngularElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::Spherical&lt; _body_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Spherical"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/angular_elements/Spherical.hpp" line="50" column="1" bodyfile="astrea/astro/astro/state/angular_elements/Spherical.hpp" bodystart="50" bodyend="188"/>
     <listofallmembers>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a63b3d800d585606f21f85210dc8655cc" prot="private" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>_azimuth</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a9081f9def7fe47b66f9df40923864012" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>_fixed_frame_</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1aa63bba3d83033672d439f67508f6c8b5" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>_icrf_frame_</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1adf767eaaee7d738c235622dff6c198f0" prot="private" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>_inclination</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1aea12d97c2508648cccf111edf167e4ac" prot="private" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>_range</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a42f48d61ad7b27cb542cfd01a730fa8f" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>body</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a2288c35f13d24d9cba4d05c5ff20dfe9" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_azimuth</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a7338bd5aeb4dd98ea7161396b5735d04" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_inclination</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a4e5e6d17710328b484c41392d17ee8be" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_position</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1ab0b7ad63ca11a6cabbcc16b4b77a0b07" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_position</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1aa7a41986720f8e9d686f3fb4e6f4d0a1" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_range</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a033d387a6fe20628e0c9a29ffed1043a" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>interpolate</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a7f1fb5eb334b9e9a3adb182684a8a9b9" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator!=</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a9e4d01bdde4054842417beed6b0fb78c" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator*</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1ad7663bdac58e45a12f9122feb886bc5d" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator*=</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1aefea744a6c70c2d095126f229e1a1364" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator+</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1ad9bfc9a1a5ad78e9f64028979e1de112" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator+=</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1aaf1e8e8241ce5971f3be8ad8512b20ce" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator-</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a11960f4903fb37269588687983628b76" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator-=</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1ae1f16eae343f1c8a79a82a76bff51900" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1ace777a1f513152183a8a9fb5b5895de4" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a1450aae5f9497bc892cf7675a1ec019b" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator/=</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1ace13b8c59e81336c0be383fdf206ed4e" prot="private" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator&lt;&lt;</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a66b7243f606054e0b46b0eab258dc089" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1adab2c8d31d5d8fe8a071733cbe2686f4" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a9481ee16c7eb621473d4fce02e1976ff" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator==</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a83f41bbd9bb6c0eb92208a8c96b6e083" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>Spherical</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a88368e8ee1894385168368942c7127aa" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>Spherical</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a057fcfce396e689daa1ce31f95286acb" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>Spherical</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1aeb6f1b611397b74163d54514507f72ce" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>Spherical</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a4077ebc48027448fe961dd23961184eb" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>Spherical</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a5e3c531a586793b870a0c29132a37a9e" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>Spherical</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a783ad97d7a47ca6db9740d6cb63fe3dc" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>Spherical</name></member>
-      <member refid="classastrea_1_1astro_1_1Spherical_1a61ada08ec9c9781804fbb83b6197dbad" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>~Spherical</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1acc0b7fca6efac3c5e1e4269a1487af82" prot="protected" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>_fixed_frame_</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac98627e3f1d5d58602a85d73470524e5" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>_icrf_frame_</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad3c3df0441a4ae59fd748184a433e8b1" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a73090067767b933064a6908b1b3c2eed" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a74ecf8828b9d11357f27e2a0075acc56" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a2a4933cd42c9ca1fb29f3fe3c35ae8b7" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a28655c004230e3a6e816a9b84e84f892" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a1f57996da43d47cdaa5044046ad0ec94" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8fffb36c283a461c5dc66935839cc896" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>AngularElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad5da0ca0703d93bd9708291b075bebaa" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1ac50ae6a0aa65dc10aba40bd199008877" prot="private" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1aba799f87dfdccb24d2e1e86d93820965" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>body</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8d42a12dab84a49328e8c23478380f2b" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>dot</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a88ff39655437fe2e9c618588249753f7" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1accf3fddceb90218bd73fa9567ac35fd4" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac9e8a6235706ee12ef7d80a4829bd4d5" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>force_to_tuple</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a6cf123cfbc2cb22059cb4f07581c0c7a" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>from_body_fixed</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad6c4bb70dcac55a2bc444e5d27eb72d8" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a124e3c53e1f0250cbb7f6a95c0310ad5" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad44458896c6ba5e62f59d551c9519a42" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a41d98add2ba2377c1a8144ecb01683f5" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_azimuth</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1ad4b211585bd9419c00ca287266b6b1ff" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_azimuth</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1abcc0befba5142751035bc0a2c4719aa8" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_inclination</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1aaa71c369b1f12b92bbdd9b4a7c10e3df" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_inclination</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a9061820e7b315a8d69804e6296fffc30" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a3d405ff79e3efa8078013ff9e7538f94" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1ac4719a479b28c5520201775ddce7a6be" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_range</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a6388ce28111ad79cfc2474186c8a0b13" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>get_range</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1af601c877a187a0606bb46fa7b2ceabec" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>interpolate</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ab8e0ad7735d52aea3cfc8da0c01565ee" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a378a13111fb120f0896d25dd0dba588b" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1aa78a958783312e0a37898a9035dd3b89" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac19982c334708419f2a727a507b51443" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a9870a09d1f4b903c274ba208c20c842f" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a917e7f606721e79665b0bf91a7166559" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a4a7d4282c8d8518b924065f8264073fc" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8b5ee980debd6a5febe6a3bbcd53711e" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a443a4e00557f84a048c20d31427085cc" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a4d395021aa5bda10e91ab1adc0218de6" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a0aa1361f564ae19e1c1a02473c50da35" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a406257689b2b03c05aa2b5d27d645b8e" prot="private" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a52637af709de1239543d4f211b19ee9a" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1ab35730f57396d9d22968a54770d4f551" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a5d2bb422a10d30e08957d9e02a5f72f9" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a4b4477639cef5d1cf7b41209e25a00e8" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a691b5fcd5c811365fbd5d7f042cff9bf" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>Self</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a28c8fd0f9b9068e27b3571cffd3e8201" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>set_azimuth</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a22ad383a545ee35c3d668d7dc6571958" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>set_inclination</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a7d091092cf0eeb671b907a7eea053c8b" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>set_range</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1a0afd4eba3ec071aad34fc418dce2037e" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>Spherical</name></member>
+      <member refid="classastrea_1_1astro_1_1Spherical_1ab46abb78f74fc507fd931a2aac5133f2" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>to_body_fixed</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a3a39c317727c752d4edaadaf11a79377" prot="public" virt="non-virtual"><scope>astrea::astro::Spherical</scope><name>transpose</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a31417399e652c5237c8479917968cee3" prot="public" virt="virtual"><scope>astrea::astro::Spherical</scope><name>~AngularElementsInterface</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

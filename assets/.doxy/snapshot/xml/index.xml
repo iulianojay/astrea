@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.9.8" xml:lang="en-US">
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.15.0" xml:lang="en-US">
   <compound refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper" kind="class"><name>astrea::snapshot::DatabaseUtilityWrapper</name>
     <member refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1ac0986f667088af6520c69455c6065a40" kind="variable"><name>_database</name></member>
     <member refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1ace420c8f9c4ca101cfd6f121025d08cb" kind="function"><name>DatabaseUtilityWrapper</name></member>
@@ -72,7 +72,7 @@
   <compound refid="namespaceastrea" kind="namespace"><name>astrea</name>
   </compound>
   <compound refid="namespaceastrea_1_1snapshot" kind="namespace"><name>astrea::snapshot</name>
-    <member refid="typedefs_8hpp_1a78a40d0322d13b61bee19f4029e1501b" kind="typedef"><name>EnumType</name></member>
+    <member refid="typedefs_8hpp_1a660647e0c40c15c009a049333ad92447" kind="typedef"><name>EnumType</name></member>
     <member refid="Database_8hpp_1ab92cb51524a78de36681420facc2e14a" kind="function"><name>make_database</name></member>
     <member refid="Database_8hpp_1a4b3edf3a977a3468929b6eabf3802ba5" kind="function"><name>get_snapshot</name></member>
     <member refid="Database_8hpp_1a34837a44992cb6cc96879ae9beb9691c" kind="function"><name>make_snapshot_wrapper</name></member>

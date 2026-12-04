@@ -31,7 +31,7 @@ namespace astrea {
 namespace astro {
 
 template <IsFrame auto _in_frame_, IsFrame auto _out_frame_>
-class DirectionCosineMatrixAccel;
+struct DirectionCosineMatrixAccel;
 
 template <IsFrame auto _in_frame_, IsFrame auto _out_frame_>
 struct DirectionCosineMatrixRate : public DcmInterface<Frequency, _in_frame_, _out_frame_> {

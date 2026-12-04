@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1ElementMatrixElementTypes" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::ElementMatrixElementTypes</compoundname>
+    <includes refid="element__matrix__concepts_8hpp" local="no">element_matrix_concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1ElementMatrixElementTypes_1a1a6be7cc6b78278ac6b8105e2a3cfae0" prot="public" static="no">
+        <type>void</type>
+        <definition>using astrea::astro::ElementMatrixElementTypes&lt; T &gt;::type =  void</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>astrea::astro::ElementMatrixElementTypes::type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="42" column="5" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrixElementTypes_1a1432a0417c3504ecbe5b8e75752d88aa" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::ElementMatrixElementTypes&lt; T &gt;::is_element_matrix</definition>
+        <argsstring></argsstring>
+        <name>is_element_matrix</name>
+        <qualifiedname>astrea::astro::ElementMatrixElementTypes::is_element_matrix</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="41" column="27" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Helper trait that exposes the ordered element type list for <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> types. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>For non-ElementMatrix types, is_element_matrix is false. </para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="40" column="1" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="40" bodyend="43"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1ElementMatrixElementTypes_1a1432a0417c3504ecbe5b8e75752d88aa" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrixElementTypes</scope><name>is_element_matrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrixElementTypes_1a1a6be7cc6b78278ac6b8105e2a3cfae0" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrixElementTypes</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

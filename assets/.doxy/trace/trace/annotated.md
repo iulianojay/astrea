@@ -22,6 +22,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md) _Base class for Field of View (FoV) representations._     
         * **class** [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md) _The_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _class represents the folds of coverage (simultaneous accesses) for each receiver ID over time._    
         * **struct** [**FoldsRecord**](structastrea_1_1trace_1_1FoldsRecord.md)     
+        * **class** [**GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md) _A region of the Earth's surface bounded by one or more polygons in geodetic latitude/longitude._     
         * **struct** [**GeographicBin**](structastrea_1_1trace_1_1GeographicBin.md) _Geographic bin for spatial partitioning._     
         * **class** [**Grid**](classastrea_1_1trace_1_1Grid.md) _Class representing a grid of ground points on the surface of a celestial body._     
         * **struct** [**GridSettings**](structastrea_1_1trace_1_1GridSettings.md)     
@@ -31,28 +32,34 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**GroundSettings**](structastrea_1_1trace_1_1GroundSettings.md)     
         * **class** [**GroundStation**](classastrea_1_1trace_1_1GroundStation.md) _Ground station on the surface of a celestial body, with sensors._     
         * **struct** [**GroundTrackRecord**](structastrea_1_1trace_1_1GroundTrackRecord.md)     
-        * **struct** [**HyperStats**](structastrea_1_1trace_1_1HyperStats.md) _The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represents statistics of statistics, allowing for the calculation of statistics on a vector of Stats&lt;T&gt;._    
+        * **struct** [**HyperStats**](structastrea_1_1trace_1_1HyperStats.md) _The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represents statistics of statistics, allowing for the calculation of statistics on a vector of_[_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _._    
         * **struct** [**IdPair**](structastrea_1_1trace_1_1IdPair.md) _Represents a pair of IDs for sender and receiver._     
+        * **struct** [**MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md) _One fully resolved configuration produced by expand\_monte\_carlo._     
         * **struct** [**OutputSettings**](structastrea_1_1trace_1_1OutputSettings.md)     
         * **struct** [**PairResult**](structastrea_1_1trace_1_1PairResult.md) _Per-viewer result for one (viewer, ground-point) work item._     
         * **class** [**PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _Polygonal field of view implementation._     
         * **class** [**PositionCache**](classastrea_1_1trace_1_1PositionCache.md) _Contiguous memory cache for platform positions across time._     
         * **struct** [**ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md)     
+        * **class** [**RectangularFieldOfView**](classastrea_1_1trace_1_1RectangularFieldOfView.md) _Rectangular field of view defined by half-angles about the boresight._     
         * **class** [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) _Represents an array of rise and set times._     
         * **struct** [**RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md)     
         * **struct** [**RiseSetRecord**](structastrea_1_1trace_1_1RiseSetRecord.md)     
-        * **struct** [**RiseSetStats**](structastrea_1_1trace_1_1RiseSetStats.md) _The_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _struct represents statistics for rise and set times based on a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a RiseSetMetric._    
+        * **struct** [**RiseSetStats**](structastrea_1_1trace_1_1RiseSetStats.md) _The_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _struct represents statistics for rise and set times based on a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a_[_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._    
         * **class** [**Sensor**](classastrea_1_1trace_1_1Sensor.md) [_**Sensor**_](classastrea_1_1trace_1_1Sensor.md) _class representing a sensor on a platform._    
         * **class** [**SensorParameters**](classastrea_1_1trace_1_1SensorParameters.md) _Class for storing and managing sensor parameters._     
+        * **struct** [**SensorPointing**](structastrea_1_1trace_1_1SensorPointing.md) _Earth-fixed pointing of a sensor at a single timestep._     
         * **struct** [**SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md)     
         * **class** [**SpatialIndex**](classastrea_1_1trace_1_1SpatialIndex.md) _Spatial index for efficient ground point queries._     
         * **struct** [**Stats**](structastrea_1_1trace_1_1Stats.md) _The_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _struct represents basic statistics (min, max, average, and percentiles) for a vector of values of type T._    
         * **struct** [**TraceConfig**](structastrea_1_1trace_1_1TraceConfig.md) _Configuration for a trace analysis run._     
-        * **class** [**Viewer**](classastrea_1_1trace_1_1Viewer.md) [_**Viewer**_](classastrea_1_1trace_1_1Viewer.md) _class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,_[_**AccessObject**_](classastrea_1_1trace_1_1AccessObject.md) _, and SensorPlatform. It provides functionality to manage sensors and access rights for the spacecraft._    
+        * **class** [**Viewer**](classastrea_1_1trace_1_1Viewer.md) [_**Viewer**_](classastrea_1_1trace_1_1Viewer.md) _class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,_[_**AccessObject**_](classastrea_1_1trace_1_1AccessObject.md) _, and_[_**SensorPlatform**_](namespaceastrea_1_1trace.md#typedef-sensorplatform) _. It provides functionality to manage sensors and access rights for the spacecraft._    
         * **namespace** [**plotting**](namespaceastrea_1_1trace_1_1plotting.md)     
             * **class** [**Plotter**](classastrea_1_1trace_1_1plotting_1_1Plotter.md)     
-* **namespace** [**trace**](namespaceastrea_1_1trace_1_1_0d0.md) 
-* **namespace** [**plotting**](namespaceastrea_1_1trace_1_1plotting_1_1_0d4.md) 
+* **namespace** [**trace**](namespaceastrea_1_1trace_1_1_0d203301006110211050323166154011133017364347115305.md) 
+* **namespace** [**trace**](namespaceastrea_1_1trace_1_1_0d206310261355013021137126272200343306366373162305.md) 
+* **namespace** [**trace**](namespaceastrea_1_1trace_1_1_0d276363356267257220005072016375011350276176176037.md) 
+* **struct** [**BoundedPolygon**](structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon.md) _A polygon together with its bounding box, so most points are rejected without walking its edges._     
+* **namespace** [**plotting**](namespaceastrea_1_1trace_1_1plotting_1_1_0d373150206240176301043375116331142173050131212102.md) 
 * **namespace** [**astro**](namespaceastro.md) 
 * **namespace** [**frames**](namespaceastro_1_1frames.md) 
 * **namespace** [**matplot**](namespacematplot.md) 

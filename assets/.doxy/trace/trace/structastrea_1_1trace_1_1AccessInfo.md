@@ -38,6 +38,7 @@
 |  bool | [**isOcculted**](#variable-isocculted)  <br> |
 |  [**EcefRadiusVec**](namespaceastrea_1_1trace.md#typedef-ecefradiusvec) | [**radius1to2**](#variable-radius1to2)  <br> |
 |  Time | [**time**](#variable-time)  <br> |
+|  std::size\_t | [**timeIndex**](#variable-timeindex)   = `0`<br> |
 
 
 
@@ -117,6 +118,19 @@ EcefRadiusVec astrea::trace::AccessInfo::radius1to2;
 
 ```C++
 Time astrea::trace::AccessInfo::time;
+```
+
+
+
+
+<hr>
+
+
+
+### variable timeIndex 
+
+```C++
+std::size_t astrea::trace::AccessInfo::timeIndex;
 ```
 
 

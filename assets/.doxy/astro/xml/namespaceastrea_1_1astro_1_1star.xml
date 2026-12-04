@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1star" kind="namespace" language="C++">
     <compoundname>astrea::astro::star</compoundname>
     <innerclass refid="structastrea_1_1astro_1_1star_1_1Sun" prot="public">astrea::astro::star::Sun</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="Sun_8hpp_1a99fe1115badeff9f6d5b1f902c3f56e7" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1star_1_1Sun" kindref="compound">astrea::astro::star::Sun</ref></type>
+        <type>astrea::astro::star::Sun</type>
         <definition>astrea::astro::star::Sun astrea::astro::star::Sun</definition>
         <argsstring></argsstring>
         <name>Sun</name>

@@ -6310,17 +6310,17 @@ You're not viewing the latest version.
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>It calculates the number of accesses (folds) for each receiver ID at each time point based on the provided <a href="../classastrea_1_1trace_1_1AccessArray/"><strong>AccessArray</strong></a> and time parameters. It also computes statistics for the folds of coverage for each receiver ID. </p>
+<p>It calculates the number of accesses (folds) for each receiver ID in each time step, sampled at the step's midpoint, based on the provided <a href="../classastrea_1_1trace_1_1AccessArray/"><strong>AccessArray</strong></a> and time parameters. It also computes statistics for the folds of coverage for each receiver ID. </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="typedef-const_iterator">typedef const_iterator<a class="headerlink" href="#typedef-const_iterator" title="Permanent link">&para;</a></h3>
 <p><em>Constant iterator type for the</em> <a href="./"><em><strong>FoldsOfCoverage</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FoldsOfCoverage</span><span class="o">::</span><span class="n">const_iterator</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">const_iterator</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FoldsOfCoverage</span><span class="o">::</span><span class="n">const_iterator</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&gt;::</span><span class="n">const_iterator</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="typedef-iterator">typedef iterator<a class="headerlink" href="#typedef-iterator" title="Permanent link">&para;</a></h3>
 <p><em>Iterator type for the</em> <a href="./"><em><strong>FoldsOfCoverage</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FoldsOfCoverage</span><span class="o">::</span><span class="n">iterator</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">iterator</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FoldsOfCoverage</span><span class="o">::</span><span class="n">iterator</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&gt;::</span><span class="n">iterator</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
@@ -6341,7 +6341,7 @@ You're not viewing the latest version.
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>access</code> The <a href="../classastrea_1_1trace_1_1AccessArray/"><strong>AccessArray</strong></a> containing the rise sets for each sender-receiver pair. </li>
-<li><code>resolution</code> The time resolution for calculating folds of coverage. </li>
+<li><code>resolution</code> The time step; folds are sampled at the midpoint of each step from 0 to end. </li>
 <li><code>end</code> The end time for calculating folds of coverage. </li>
 </ul>
 <hr>
@@ -6359,7 +6359,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FoldsOfCoverage</span><span class="o">::</span><span class="n">begin</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A constant iterator to the beginning of the <a href="./"><strong>FoldsOfCoverage</strong></a>. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A constant iterator to the beginning of the <a href="./"><strong>FoldsOfCoverage</strong></a>. </p>
 <hr>
 
 <h3 id="function-cbegin">function cbegin<a class="headerlink" href="#function-cbegin" title="Permanent link">&para;</a></h3>
@@ -6367,7 +6367,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FoldsOfCoverage</span><span class="o">::</span><span class="n">cbegin</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A constant iterator to the beginning of the <a href="./"><strong>FoldsOfCoverage</strong></a>. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A constant iterator to the beginning of the <a href="./"><strong>FoldsOfCoverage</strong></a>. </p>
 <hr>
 
 <h3 id="function-cend">function cend<a class="headerlink" href="#function-cend" title="Permanent link">&para;</a></h3>
@@ -6375,7 +6375,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FoldsOfCoverage</span><span class="o">::</span><span class="n">cend</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A constant iterator to the end of the <a href="./"><strong>FoldsOfCoverage</strong></a>. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A constant iterator to the end of the <a href="./"><strong>FoldsOfCoverage</strong></a>. </p>
 <hr>
 
 <h3 id="function-end-12">function end [1/2]<a class="headerlink" href="#function-end-12" title="Permanent link">&para;</a></h3>
@@ -6391,7 +6391,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FoldsOfCoverage</span><span class="o">::</span><span class="n">end</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A constant iterator to the end of the <a href="./"><strong>FoldsOfCoverage</strong></a>. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A constant iterator to the end of the <a href="./"><strong>FoldsOfCoverage</strong></a>. </p>
 <hr>
 
 <h3 id="function-get_stats">function get_stats<a class="headerlink" href="#function-get_stats" title="Permanent link">&para;</a></h3>
@@ -6405,7 +6405,7 @@ You're not viewing the latest version.
 <li><code>id</code> The ID to get the statistics for. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>Stats&lt;std::size_t&gt; The statistics for the given ID. </p>
+<p><a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats&lt;std::size_t&gt;</strong></a> The statistics for the given ID. </p>
 <hr>
 
 <hr />

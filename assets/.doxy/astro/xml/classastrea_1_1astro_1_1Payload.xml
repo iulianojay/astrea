@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Payload" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>astrea::astro::Payload</compoundname>
     <includes refid="Payload_8hpp" local="no">Payload.hpp</includes>
@@ -94,7 +94,7 @@
           <type>const PayloadParameters_T &amp;</type>
           <declname>parameters</declname>
         </param>
-    <requiresclause>(std::is_base_of_v&lt;PayloadPlatform&lt;Payload_T&gt;, Parent_T&gt;)    </requiresclause>
+    <requiresclause>(std::is_base_of_v&lt;<ref refid="classastrea_1_1astro_1_1PayloadPlatform" kindref="compound">PayloadPlatform</ref>&lt;Payload_T&gt;, Parent_T&gt;)    </requiresclause>
         <briefdescription>
 <para>Constructs a <ref refid="classastrea_1_1astro_1_1Payload" kindref="compound">Payload</ref> from a FieldOfView object. </para>
         </briefdescription>
@@ -152,7 +152,7 @@
           <type>const Parent_T &amp;</type>
           <declname>parent</declname>
         </param>
-    <requiresclause>(std::is_base_of_v&lt;PayloadPlatform&lt;Payload_T&gt;, Parent_T&gt;)    </requiresclause>
+    <requiresclause>(std::is_base_of_v&lt;<ref refid="classastrea_1_1astro_1_1PayloadPlatform" kindref="compound">PayloadPlatform</ref>&lt;Payload_T&gt;, Parent_T&gt;)    </requiresclause>
         <briefdescription>
 <para>Set the parent platform of the payload. </para>
         </briefdescription>
@@ -212,7 +212,7 @@
 <para>Get the parent platform of the payload. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const PayloadPlatform&lt;Payload_T, PayloadParameters_T&gt;* Pointer to the parent platform. </para>
+<para><simplesect kind="return"><para>const <ref refid="classastrea_1_1astro_1_1PayloadPlatform" kindref="compound">PayloadPlatform&lt;Payload_T, PayloadParameters_T&gt;</ref>* Pointer to the parent platform. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -297,7 +297,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>CartesianVector&lt;Distance, frames::primary&gt; Position of the payload in the primary frame. </para>
+<simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector&lt;Distance, frames::primary&gt;</ref> Position of the payload in the primary frame. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -328,7 +328,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>CartesianVector&lt;Velocity, frames::primary&gt; Velocity of the payload in the primary frame. </para>
+<simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector&lt;Velocity, frames::primary&gt;</ref> Velocity of the payload in the primary frame. </para>
 </simplesect>
 </para>
         </detaileddescription>

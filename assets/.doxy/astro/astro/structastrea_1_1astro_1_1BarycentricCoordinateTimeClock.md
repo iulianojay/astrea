@@ -46,10 +46,9 @@ _A clock implementation for Barycentric Coordinate Time (TCB)._ [More...](#detai
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr [**rep**](structastrea_1_1astro_1_1BarycentricCoordinateTimeClock.md#typedef-rep) | [**Lb**](#variable-lb)   = `1.550519768e-8`<br>_The rate difference between TCB and TT, defined by the IAU._  |
-|  constexpr auto | [**P0**](#variable-p0)   = `[**duration**](structastrea_1_1astro_1_1BarycentricCoordinateTimeClock.md#typedef-duration){ 6.55e-5 }`<br> |
-|  constexpr bool | [**is\_steady**](#variable-is_steady)   = `false`<br>_TCB is not a steady clock; it is anchored to TAI._  |
-|  constexpr auto | [**jdRef**](#variable-jdref)   = `[**JulianDateClock::duration**](structastrea_1_1astro_1_1JulianDateClock.md#typedef-duration){ 2443144.5 }`<br> |
+|  [**rep**](structastrea_1_1astro_1_1BarycentricCoordinateTimeClock.md#typedef-rep) | [**Lb**](#variable-lb)   = `1.550519768e-8`<br>_The defining rate difference between TCB and TDB._  |
+|  bool | [**is\_steady**](#variable-is_steady)   = `false`<br>_TCB is not a steady clock; it is anchored to TAI._  |
+|  auto | [**tdb0**](#variable-tdb0)   = `[**duration**](structastrea_1_1astro_1_1BarycentricCoordinateTimeClock.md#typedef-duration){ -6.55e-5 }`<br>_The defining offset TDB0._  |
 
 
 
@@ -102,7 +101,7 @@ _A clock implementation for Barycentric Coordinate Time (TCB)._ [More...](#detai
 ## Detailed Description
 
 
-[**Geocentric**](classastrea_1_1astro_1_1Geocentric.md) Coordinate Time is a continuous time scale defined by the IAU. It is related to Terrestrial Time (TT) by a linear transformation that accounts for the relativistic effects of Earth's gravitational potential. TCG is commonly used in astrodynamics for high-precision timekeeping in the vicinity of Earth. 
+Barycentric Coordinate Time is the coordinate time of the Barycentric Celestial Reference System. It is related to Barycentric Dynamical Time (TDB) by the linear transformation TDB = TCB - LB \* (TCB - T0) + TDB0 (IAU 2006 Resolution B3), so it runs ahead of TDB by ~0.49 s per year. 
 
 
     
@@ -171,22 +170,9 @@ using astrea::astro::BarycentricCoordinateTimeClock::time_point =  std::chrono::
 
 ### variable Lb 
 
-_The rate difference between TCB and TT, defined by the IAU._ 
+_The defining rate difference between TCB and TDB._ 
 ```C++
-constexpr rep astrea::astro::BarycentricCoordinateTimeClock::Lb;
-```
-
-
-
-
-<hr>
-
-
-
-### variable P0 
-
-```C++
-constexpr auto astrea::astro::BarycentricCoordinateTimeClock::P0;
+rep astrea::astro::BarycentricCoordinateTimeClock::Lb;
 ```
 
 
@@ -200,7 +186,7 @@ constexpr auto astrea::astro::BarycentricCoordinateTimeClock::P0;
 
 _TCB is not a steady clock; it is anchored to TAI._ 
 ```C++
-constexpr bool astrea::astro::BarycentricCoordinateTimeClock::is_steady;
+bool astrea::astro::BarycentricCoordinateTimeClock::is_steady;
 ```
 
 
@@ -210,10 +196,11 @@ constexpr bool astrea::astro::BarycentricCoordinateTimeClock::is_steady;
 
 
 
-### variable jdRef 
+### variable tdb0 
 
+_The defining offset TDB0._ 
 ```C++
-constexpr auto astrea::astro::BarycentricCoordinateTimeClock::jdRef;
+auto astrea::astro::BarycentricCoordinateTimeClock::tdb0;
 ```
 
 
@@ -237,7 +224,7 @@ static inline auto astrea::astro::BarycentricCoordinateTimeClock::from_sys (
 
 
 
-The conversion route is: UTC → TT → TCB
+The conversion route is: UTC → TT → TDB → TCB, with TCB - TDB = (LB \* (TDB - T0) - TDB0) / (1 - LB).
 
 
 
@@ -258,7 +245,7 @@ The conversion route is: UTC → TT → TCB
 
 **Returns:**
 
-BarycentricCoordinateTimePoint The converted TCB time point.
+[**BarycentricCoordinateTimePoint**](namespaceastrea_1_1astro.md#typedef-barycentriccoordinatetimepoint) The converted TCB time point.
 
 
 [https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA](https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA)%20TP%2020220014814%20final.pdf 
@@ -307,7 +294,7 @@ static inline auto astrea::astro::BarycentricCoordinateTimeClock::to_sys (
 
 
 
-The conversion route is: TCB → TAI (- 32.184 s) → UTC (via clock\_cast, handling leap seconds).
+The conversion route is: TCB → TDB → TT → UTC, with TDB = TCB - LB \* (TCB - T0) + TDB0.
 
 
 

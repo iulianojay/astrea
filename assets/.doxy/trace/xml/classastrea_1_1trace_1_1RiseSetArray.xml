@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1RiseSetArray" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::RiseSetArray</compoundname>
     <includes refid="RiseSetArray_8hpp" local="no">RiseSetArray.hpp</includes>
@@ -64,7 +64,7 @@
           <declname>os</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
           <declname>risesets</declname>
         </param>
         <briefdescription>
@@ -144,7 +144,7 @@
         <name>RiseSetArray</name>
         <qualifiedname>astrea::trace::RiseSetArray::RiseSetArray</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const RiseSetArray &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -173,7 +173,7 @@
         <name>RiseSetArray</name>
         <qualifiedname>astrea::trace::RiseSetArray::RiseSetArray</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;&amp;</type>
+          <type>RiseSetArray &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -196,13 +196,13 @@
         <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="74" column="5" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="42" bodyend="45"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1RiseSetArray_1aee722eec217d90c85d06fd5d7fcc877f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
         <definition>RiseSetArray &amp; astrea::trace::RiseSetArray::operator=</definition>
         <argsstring>(RiseSetArray &amp;&amp;other) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::trace::RiseSetArray::operator=</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;&amp;</type>
+          <type><ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -227,13 +227,13 @@
         <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="82" column="18" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="47" bodyend="51"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1RiseSetArray_1a918f98fc0869fcab144640b0e5a007c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
         <definition>RiseSetArray &amp; astrea::trace::RiseSetArray::operator=</definition>
         <argsstring>(const RiseSetArray &amp;other)</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::trace::RiseSetArray::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -562,7 +562,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::trace::RiseSetArray::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -589,13 +589,13 @@
         <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="163" column="10" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="53" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1RiseSetArray_1a8dc0e7156869bfabacc5c3db742cdeb2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref></type>
         <definition>RiseSetArray astrea::trace::RiseSetArray::operator-</definition>
         <argsstring>(const RiseSetArray &amp;other) const</argsstring>
         <name>operator-</name>
         <qualifiedname>astrea::trace::RiseSetArray::operator-</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -620,13 +620,13 @@
         <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="171" column="18" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="81" bodyend="81"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1RiseSetArray_1a1754732751f90b7afddaf778af359202" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
         <definition>RiseSetArray &amp; astrea::trace::RiseSetArray::operator-=</definition>
         <argsstring>(const RiseSetArray &amp;other)</argsstring>
         <name>operator-=</name>
         <qualifiedname>astrea::trace::RiseSetArray::operator-=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -651,13 +651,13 @@
         <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="179" column="18" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="83" bodyend="87"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1RiseSetArray_1a8592783de48f50c9ad9e95afdc3a0465" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref></type>
         <definition>RiseSetArray astrea::trace::RiseSetArray::operator|</definition>
         <argsstring>(const RiseSetArray &amp;other) const</argsstring>
         <name>operator|</name>
         <qualifiedname>astrea::trace::RiseSetArray::operator|</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -682,13 +682,13 @@
         <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="187" column="18" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="73" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1RiseSetArray_1a7373a1fc0953fba58369480f7aac0243" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
         <definition>RiseSetArray &amp; astrea::trace::RiseSetArray::operator|=</definition>
         <argsstring>(const RiseSetArray &amp;other)</argsstring>
         <name>operator|=</name>
         <qualifiedname>astrea::trace::RiseSetArray::operator|=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -713,13 +713,13 @@
         <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="195" column="18" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="75" bodyend="75"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1RiseSetArray_1a7e310770af520d6d6558277cd4894558" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref></type>
         <definition>RiseSetArray astrea::trace::RiseSetArray::operator&amp;</definition>
         <argsstring>(const RiseSetArray &amp;other) const</argsstring>
         <name>operator&amp;</name>
         <qualifiedname>astrea::trace::RiseSetArray::operator&amp;</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -744,13 +744,13 @@
         <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="203" column="18" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="77" bodyend="77"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1RiseSetArray_1a5c0925ba598ccad14ca8d421873f8797" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
         <definition>RiseSetArray &amp; astrea::trace::RiseSetArray::operator&amp;=</definition>
         <argsstring>(const RiseSetArray &amp;other)</argsstring>
         <name>operator&amp;=</name>
         <qualifiedname>astrea::trace::RiseSetArray::operator&amp;=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1RiseSetArray_1ad4e1f0103c5c6b188eca310fca6b4b72" kindref="member">RiseSetArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -1017,7 +1017,7 @@ MMTA is the mean time to access, or the mean height of the shaded regions MMTA =
 <para>Returns a constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1RiseSetArray_1a7ecd7a7a9185e1c62d85a2b0afcc497f" kindref="member">const_iterator</ref> A constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -1035,7 +1035,7 @@ MMTA is the mean time to access, or the mean height of the shaded regions MMTA =
 <para>Returns a constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1RiseSetArray_1a7ecd7a7a9185e1c62d85a2b0afcc497f" kindref="member">const_iterator</ref> A constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -1053,7 +1053,7 @@ MMTA is the mean time to access, or the mean height of the shaded regions MMTA =
 <para>Returns a constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1RiseSetArray_1a7ecd7a7a9185e1c62d85a2b0afcc497f" kindref="member">const_iterator</ref> A constant iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -1071,7 +1071,7 @@ MMTA is the mean time to access, or the mean height of the shaded regions MMTA =
 <para>Returns a constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1RiseSetArray_1a7ecd7a7a9185e1c62d85a2b0afcc497f" kindref="member">const_iterator</ref> A constant iterator to the end of the <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>

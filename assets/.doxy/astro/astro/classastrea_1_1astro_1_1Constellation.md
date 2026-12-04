@@ -532,7 +532,7 @@ inline const_iterator astrea::astro::Constellation::begin () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to the first [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Constellation**](classastrea_1_1astro_1_1Constellation.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Constellation.md#typedef-const_iterator) A const iterator pointing to the first [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Constellation**](classastrea_1_1astro_1_1Constellation.md). 
 
 
 
@@ -557,7 +557,7 @@ inline const_iterator astrea::astro::Constellation::cbegin () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to the first [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Constellation**](classastrea_1_1astro_1_1Constellation.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Constellation.md#typedef-const_iterator) A const iterator pointing to the first [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Constellation**](classastrea_1_1astro_1_1Constellation.md). 
 
 
 
@@ -582,7 +582,7 @@ inline const_iterator astrea::astro::Constellation::cend () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to one past the last [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Constellation**](classastrea_1_1astro_1_1Constellation.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Constellation.md#typedef-const_iterator) A const iterator pointing to one past the last [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Constellation**](classastrea_1_1astro_1_1Constellation.md). 
 
 
 
@@ -632,7 +632,7 @@ inline const_iterator astrea::astro::Constellation::end () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to one past the last [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Constellation**](classastrea_1_1astro_1_1Constellation.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Constellation.md#typedef-const_iterator) A const iterator pointing to one past the last [**Spacecraft**](classastrea_1_1astro_1_1Spacecraft.md) in the [**Constellation**](classastrea_1_1astro_1_1Constellation.md). 
 
 
 

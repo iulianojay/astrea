@@ -39,6 +39,7 @@
 
 ## e
 
+* **ElementArray** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **EnumType** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
@@ -65,10 +66,20 @@
 * **OrbitalElementVariant** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
+## p
+
+* **PoincareMomentum** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+
+
 ## r
 
 * **RadiusVector** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **remove\_cv\_ref** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+
+
+## s
+
+* **SelectedPrimaryFrame** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 ## t
@@ -77,6 +88,13 @@
 * **TerrestrialTime** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **ThrusterPlatform** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **TorqueVector** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+
+
+## u
+
+* **UniformElementArray** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **UniversalDateTime** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **UniversalTime** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 ## v

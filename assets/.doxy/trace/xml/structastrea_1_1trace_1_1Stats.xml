@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1trace_1_1Stats" kind="struct" language="C++" prot="public">
     <compoundname>astrea::trace::Stats</compoundname>
     <includes refid="Stats_8hpp" local="no">Stats.hpp</includes>
@@ -200,7 +200,7 @@
           <declname>metric</declname>
         </param>
         <briefdescription>
-<para>Specialization of the <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats</ref> struct for Time type, which can be constructed from a <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> and a RiseSetMetric. </para>
+<para>Specialization of the <ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats</ref> struct for Time type, which can be constructed from a <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> and a <ref refid="enums_8hpp_1a98bbd296fd60144bd48c33814924bcef" kindref="member">RiseSetMetric</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -225,7 +225,7 @@
 <parametername>metric</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The RiseSetMetric indicating which metric to calculate statistics for (ACCESS_TIME or GAP). </para>
+<para>The <ref refid="enums_8hpp_1a98bbd296fd60144bd48c33814924bcef" kindref="member">RiseSetMetric</ref> indicating which metric to calculate statistics for (ACCESS_TIME or GAP). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -234,7 +234,7 @@
 <parametername>std::runtime_error</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>If the RiseSetMetric is unrecognized. </para>
+<para>If the <ref refid="enums_8hpp_1a98bbd296fd60144bd48c33814924bcef" kindref="member">RiseSetMetric</ref> is unrecognized. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -265,7 +265,7 @@
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="structastrea_1_1trace_1_1Stats_1ab29cd3fb1920d42f43d94a0b8e91d367" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr std::size_t</type>
+        <type>std::size_t</type>
         <definition>static constexpr std::size_t astrea::trace::Stats&lt; T &gt;::size</definition>
         <argsstring>()</argsstring>
         <name>size</name>

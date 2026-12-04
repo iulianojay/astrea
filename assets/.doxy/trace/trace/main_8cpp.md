@@ -10,9 +10,11 @@
 
 
 
+* `#include <filesystem>`
 * `#include <fstream>`
 * `#include <iostream>`
 * `#include <string>`
+* `#include <vector>`
 * `#include <nlohmann/json.hpp>`
 * `#include <trace/analysis/analysis.hpp>`
 * `#include <trace/trace.hpp>`

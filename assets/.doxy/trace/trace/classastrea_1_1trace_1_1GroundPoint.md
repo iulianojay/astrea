@@ -48,7 +48,7 @@ Inherited by the following classes: [astrea::trace::GroundStation](classastrea_1
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**body**](#variable-body)   = `\_body\_`<br>_The celestial body this ground point resides on._  |
+|  auto | [**body**](#variable-body)   = `\_body\_`<br>_The celestial body this ground point resides on._  |
 
 
 
@@ -91,7 +91,7 @@ Inherited by the following classes: [astrea::trace::GroundStation](classastrea_1
 |  auto | [**get\_position**](#function-get_position-12) () const<br>_Returns the position in the body-fixed frame._  |
 |  auto | [**get\_position**](#function-get_position-22) (const astro::Date & date) const<br>_Returns the inertial position at the given date._  |
 |  auto | [**get\_velocity**](#function-get_velocity) (const astro::Date & date) const<br>_Returns the inertial velocity at the given date, computed from the body's rotation rate._  |
-|  bool | [**operator==**](#function-operator) (const [**GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md) & other) const<br>_Equality operator — compares geodetic coordinates._  |
+|  bool | [**operator==**](#function-operator) (const [**GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md#function-groundpoint) & other) const<br>_Equality operator — compares geodetic coordinates._  |
 | virtual  | [**~GroundPoint**](#function-groundpoint) () = default<br> |
 
 
@@ -197,7 +197,7 @@ See [astrea::trace::AccessObject](classastrea_1_1trace_1_1AccessObject.md)
 
 _The celestial body this ground point resides on._ 
 ```C++
-constexpr auto astrea::trace::GroundPoint< _body_ >::body;
+auto astrea::trace::GroundPoint< _body_ >::body;
 ```
 
 

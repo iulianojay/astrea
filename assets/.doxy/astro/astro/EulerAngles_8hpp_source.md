@@ -18,6 +18,7 @@
 #include <astro/frames/framework/CartesianVector.hpp>
 #include <astro/frames/framework/DirectionCosineMatrix.hpp>
 #include <astro/frames/framework/frame_concepts.hpp>
+#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/enums.hpp>
 #include <astro/utilities/conversions.hpp>
 
@@ -70,24 +71,36 @@ constexpr std::array<int, 3> get_sequence_numbers(RotationSequence sequence)
     }
 }
 
-template <RotationSequence sequence_t, RotationType rotation_t, IsFrame auto _in_frame_, IsFrame auto _out_frame_, RotationSequence sequence_u, RotationType rotation_u, IsFrame auto _in_frame_u_, IsFrame auto _out_frame_u_>
+template <RotationSequence sequence_t, RotationType rotation_t, auto _in_frame_, auto _out_frame_, RotationSequence sequence_u, RotationType rotation_u, auto _in_frame_u_, auto _out_frame_u_>
 concept IsSameEulerAngles =
-    (sequence_t == sequence_u) && // Must both be the same specific sequence (e.g., ZXZ)
-    (rotation_t == rotation_u) && // Must both be the same rotation type (intrinsic or extrinsic)
+    IsFrame<decltype(_in_frame_)> &&    //
+    IsFrame<decltype(_out_frame_)> &&   //
+    IsFrame<decltype(_in_frame_u_)> &&  //
+    IsFrame<decltype(_out_frame_u_)> && //
+    (sequence_t == sequence_u) &&       // Must both be the same specific sequence (e.g., ZXZ)
+    (rotation_t == rotation_u) &&       // Must both be the same rotation type (intrinsic or extrinsic)
     std::is_same_v<decltype(_in_frame_), decltype(_in_frame_u_)> && // Must have the same input frame
     std::is_same_v<decltype(_out_frame_), decltype(_out_frame_u_)>; // Must have the same output frame
 
-template <RotationSequence sequence_t, RotationType rotation_t, IsFrame auto _in_frame_, IsFrame auto _out_frame_, RotationSequence sequence_u, RotationType rotation_u, IsFrame auto _in_frame_u_, IsFrame auto _out_frame_u_>
+template <RotationSequence sequence_t, RotationType rotation_t, auto _in_frame_, auto _out_frame_, RotationSequence sequence_u, RotationType rotation_u, auto _in_frame_u_, auto _out_frame_u_>
 concept IsEquivalentEulerAngles =
+    IsFrame<decltype(_in_frame_)> &&                    //
+    IsFrame<decltype(_out_frame_)> &&                   //
+    IsFrame<decltype(_in_frame_u_)> &&                  //
+    IsFrame<decltype(_out_frame_u_)> &&                 //
     (get_reverse_sequence(sequence_t) == sequence_u) && // Must be the reverse sequence (e.g., ZXZ vs ZXZ with reversed angles)
     (rotation_t != rotation_u) &&                       // Must be opposite rotation types (intrinsic vs extrinsic)
     std::is_same_v<decltype(_in_frame_), decltype(_in_frame_u_)> && // Must have the same input frame
     std::is_same_v<decltype(_out_frame_), decltype(_out_frame_u_)>; // Must have the same output frame
 
-template <RotationSequence sequence_t, RotationType rotation_t, IsFrame auto _in_frame_, IsFrame auto _out_frame_, RotationSequence sequence_u, RotationType rotation_u, IsFrame auto _in_frame_u_, IsFrame auto _out_frame_u_>
+template <RotationSequence sequence_t, RotationType rotation_t, auto _in_frame_, auto _out_frame_, RotationSequence sequence_u, RotationType rotation_u, auto _in_frame_u_, auto _out_frame_u_>
 concept IsCompatibleEulerAngles =
-    IsSameEulerAngles<sequence_t, rotation_t, _in_frame_, _out_frame_, sequence_u, rotation_u, _in_frame_u_, _out_frame_u_> ||
-    IsEquivalentEulerAngles<sequence_t, rotation_t, _in_frame_, _out_frame_, sequence_u, rotation_u, _in_frame_u_, _out_frame_u_>;
+    IsFrame<decltype(_in_frame_)> &&    //
+    IsFrame<decltype(_out_frame_)> &&   //
+    IsFrame<decltype(_in_frame_u_)> &&  //
+    IsFrame<decltype(_out_frame_u_)> && //
+    (IsSameEulerAngles<sequence_t, rotation_t, _in_frame_, _out_frame_, sequence_u, rotation_u, _in_frame_u_, _out_frame_u_> ||
+     IsEquivalentEulerAngles<sequence_t, rotation_t, _in_frame_, _out_frame_, sequence_u, rotation_u, _in_frame_u_, _out_frame_u_>);
 
 template <RotationSequence sequence, RotationType rotation_type, IsFrame auto _in_frame_, IsFrame auto _out_frame_>
 class EulerAngles {
@@ -319,6 +332,8 @@ class EulerAngles {
 
     Angle norm() const { return _angles.norm(); }
 
+    UniformElementArray<3, Angle> force_to_element_array() const { return { _angles[0], _angles[1], _angles[2] }; }
+
     std::vector<double> force_to_double_vector() const
     {
         return { _angles[0].numerical_value_in(_angles[0].unit),
@@ -344,16 +359,6 @@ class EulerAngles {
         _angles[0] = wrap_angle(_angles[0]);       // φ - [0, 2π)
         _angles[1] = wrap_angle_to_pi(_angles[1]); // θ - [0, π)
         _angles[2] = wrap_angle(_angles[2]);       // ψ - [0, 2π)
-    }
-
-    static EulerAngles<sequence, rotation_type, _in_frame_, _out_frame_> from_double_vector(const std::vector<double>& vec)
-    {
-        using mp_units::si::unit_symbols::rad;
-
-        if (vec.size() != 3) {
-            throw std::invalid_argument("Input vector must have exactly 3 components to convert to an EulerAngles.");
-        }
-        return { vec[0] * rad, vec[1] * rad, vec[2] * rad };
     }
 };
 

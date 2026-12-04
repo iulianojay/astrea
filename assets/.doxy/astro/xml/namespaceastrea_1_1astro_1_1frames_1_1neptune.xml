@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1frames_1_1neptune" kind="namespace" language="C++">
     <compoundname>astrea::astro::frames::neptune</compoundname>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1neptune_1_1icrf" prot="public">astrea::astro::frames::neptune::icrf</innerclass>
@@ -7,7 +7,7 @@
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1neptune_1_1neptune__fixed" prot="public">astrea::astro::frames::neptune::neptune_fixed</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1ab9d025251ccc1caca15ea9d2a992b036" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1neptune_1_1icrf" kindref="compound">astrea::astro::frames::neptune::icrf</ref></type>
+        <type>astrea::astro::frames::neptune::icrf</type>
         <definition>astrea::astro::frames::neptune::icrf astrea::astro::frames::neptune::icrf</definition>
         <argsstring></argsstring>
         <name>icrf</name>
@@ -18,10 +18,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="171" column="6"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="174" column="6"/>
       </memberdef>
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1ac95202957f6db58b36949f67d4fa9aa1" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1neptune_1_1j2000" kindref="compound">astrea::astro::frames::neptune::j2000</ref></type>
+        <type>astrea::astro::frames::neptune::j2000</type>
         <definition>astrea::astro::frames::neptune::j2000 astrea::astro::frames::neptune::j2000</definition>
         <argsstring></argsstring>
         <name>j2000</name>
@@ -32,10 +32,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="173" column="7"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="176" column="7"/>
       </memberdef>
       <memberdef kind="variable" id="body__fixed__frames_8hpp_1a1a54b147d5c0058ec25b9afc1083c6e8" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1neptune_1_1neptune__fixed" kindref="compound">astrea::astro::frames::neptune::neptune_fixed</ref></type>
+        <type>astrea::astro::frames::neptune::neptune_fixed</type>
         <definition>astrea::astro::frames::neptune::neptune_fixed astrea::astro::frames::neptune::neptune_fixed</definition>
         <argsstring></argsstring>
         <name>neptune_fixed</name>
@@ -46,13 +46,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="135" column="15"/>
+        <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="136" column="15"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="169" column="1"/>
+    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="172" column="1"/>
   </compounddef>
 </doxygen>

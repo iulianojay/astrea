@@ -65,7 +65,7 @@ _The_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _struct represents basic 
 |   | [**Stats**](#function-stats-14) () = default<br>_Default constructor for_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _._ |
 |   | [**Stats**](#function-stats-24) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & risesets, const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) = delete<br>_Constructs a_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _object from a vector of values of type T. Deleted for non-Time types._ |
 |   | [**Stats**](#function-stats-34) (std::vector&lt; T &gt; values) <br>_Constructs a_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _object from a vector of values of type T._ |
-|   | [**Stats**](#function-stats-44) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & risesets, const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) <br>_Specialization of the_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _struct for Time type, which can be constructed from a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a RiseSetMetric._ |
+|   | [**Stats**](#function-stats-44) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & risesets, const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) <br>_Specialization of the_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _struct for Time type, which can be constructed from a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a_[_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._ |
 |  std::vector&lt; std::string &gt; | [**to\_string\_vector**](#function-to_string_vector-12) () const<br>_Converts the statistics to a vector of strings for output._  |
 |  std::vector&lt; std::string &gt; | [**to\_string\_vector**](#function-to_string_vector-22) () const<br>_Specialization of the to\_string\_vector method for Time type, which formats the Time values as strings._  |
 
@@ -74,7 +74,7 @@ _The_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _struct represents basic 
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr std::size\_t | [**size**](#function-size) () <br> |
+|  std::size\_t | [**size**](#function-size) () <br> |
 
 
 
@@ -249,7 +249,7 @@ inline astrea::trace::Stats::Stats (
 
 ### function Stats [4/4]
 
-_Specialization of the_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _struct for Time type, which can be constructed from a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a RiseSetMetric._
+_Specialization of the_ [_**Stats**_](structastrea_1_1trace_1_1Stats.md) _struct for Time type, which can be constructed from a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a_[_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._
 ```C++
 inline astrea::trace::Stats::Stats (
     const RiseSetArray & risesets,
@@ -272,14 +272,14 @@ inline astrea::trace::Stats::Stats (
 
 
 * `risesets` The [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) containing the rise and set times to calculate statistics for. 
-* `metric` The RiseSetMetric indicating which metric to calculate statistics for (ACCESS\_TIME or GAP). 
+* `metric` The [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) indicating which metric to calculate statistics for (ACCESS\_TIME or GAP). 
 
 
 
 **Exception:**
 
 
-* `std::runtime_error` If the RiseSetMetric is unrecognized. 
+* `std::runtime_error` If the [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) is unrecognized. 
 
 
 
@@ -345,7 +345,7 @@ std::vector&lt;std::string&gt; A vector of strings representing the statistics, 
 ### function size 
 
 ```C++
-static inline constexpr std::size_t astrea::trace::Stats::size () 
+static inline std::size_t astrea::trace::Stats::size () 
 ```
 
 

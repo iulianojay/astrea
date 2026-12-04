@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1frames_1_1moon_1_1moon__fixed" kind="struct" language="C++" prot="public" final="yes">
     <compoundname>astrea::astro::frames::moon::moon_fixed</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1BodyFixedFrame" prot="public" virt="non-virtual">astrea::astro::BodyFixedFrame&lt;&quot;Moon Fixed Frame&quot;, moons::Moon &gt;</basecompoundref>
@@ -17,7 +17,7 @@
         </childnode>
       </node>
       <node id="3">
-        <label>astrea::astro::Frame&lt; symbol_text,... &gt;</label>
+        <label>astrea::astro::Frame&lt; _name_, _origin_, _origin_.reference_axes &gt;</label>
         <link refid="structastrea_1_1astro_1_1Frame"/>
       </node>
       <node id="4">
@@ -41,7 +41,7 @@
         </childnode>
       </node>
       <node id="3">
-        <label>astrea::astro::Frame&lt; symbol_text,... &gt;</label>
+        <label>astrea::astro::Frame&lt; _name_, _origin_, _origin_.reference_axes &gt;</label>
         <link refid="structastrea_1_1astro_1_1Frame"/>
       </node>
       <node id="4">
@@ -55,7 +55,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="54" column="17" bodyfile="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" bodystart="54" bodyend="55"/>
+    <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="55" column="17" bodyfile="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" bodystart="55" bodyend="56"/>
     <listofallmembers>
     </listofallmembers>
   </compounddef>

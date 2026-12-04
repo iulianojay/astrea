@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1utilities_1_1double__wrapper" kind="struct" language="C++" prot="public">
     <compoundname>astrea::utilities::double_wrapper</compoundname>
     <includes refid="string__util_8hpp" local="no">string_util.hpp</includes>
@@ -38,7 +38,7 @@
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structastrea_1_1utilities_1_1double__wrapper_1ac65a308f054f98879951c50d41f016d4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
-        <definition>constexpr astrea::utilities::double_wrapper::double_wrapper</definition>
+        <definition>astrea::utilities::double_wrapper::double_wrapper</definition>
         <argsstring>(double v, int prec=5)</argsstring>
         <name>double_wrapper</name>
         <qualifiedname>astrea::utilities::double_wrapper::double_wrapper</qualifiedname>
@@ -63,7 +63,7 @@
     <briefdescription>
     </briefdescription>
     <detaileddescription>
-<para>Credit to <ulink url="https://github.com/tcsullivan/constexpr-to-string/tree/master">https://github.com/tcsullivan/constexpr-to-string/tree/master</ulink> for the following implementation of <computeroutput>f_to_string</computeroutput> </para>
+<para>Credit to <ulink url="https://github.com/tcsullivan/constexpr-to-string/tree/master">https://github.com/tcsullivan/constexpr-to-string/tree/master</ulink> for the following implementation of <computeroutput><ref refid="string__util_8hpp_1ab0fcf94ac3be9a2e1abf8b1accbd956a" kindref="member">f_to_string</ref></computeroutput> </para>
     </detaileddescription>
     <location file="astrea/utilities/utilities/string_util.hpp" line="95" column="1" bodyfile="astrea/utilities/utilities/string_util.hpp" bodystart="95" bodyend="107"/>
     <listofallmembers>

@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::detail::NullUserDefinedState</compoundname>
+    <includes refid="UserDefinedState_8hpp" local="no">UserDefinedState.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1aae908071261f45be8dec6b3886444074" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; astrea::astro::detail::NullUserDefinedState::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::force_to_double_vector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="256" column="17" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="256" bodyend="256"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ae54ec3e62810d5bec7db6139af52a148" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::detail::NullUserDefinedState::from_double_vector</definition>
+        <argsstring>(const std::vector&lt; double &gt; &amp;)</argsstring>
+        <name>from_double_vector</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::from_double_vector</qualifiedname>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="257" column="10" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="257" bodyend="257"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1aee0a49d4bf0210dea044cb2acfb2c191" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref></type>
+        <definition>NullUserDefinedState astrea::astro::detail::NullUserDefinedState::operator+</definition>
+        <argsstring>(const NullUserDefinedState &amp;) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator+</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="258" column="26" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="258" bodyend="258"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a18f664d7f712198bbf19e7ca56f99cbe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        <definition>NullUserDefinedState &amp; astrea::astro::detail::NullUserDefinedState::operator+=</definition>
+        <argsstring>(const NullUserDefinedState &amp;)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator+=</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="259" column="26" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="259" bodyend="259"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ab180796a455eb7916c60d58fe74670de" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref></type>
+        <definition>NullUserDefinedState astrea::astro::detail::NullUserDefinedState::operator-</definition>
+        <argsstring>(const NullUserDefinedState &amp;) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator-</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="260" column="26" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="260" bodyend="260"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ad05e59d2b178e260affc7f6134a14082" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        <definition>NullUserDefinedState &amp; astrea::astro::detail::NullUserDefinedState::operator-=</definition>
+        <argsstring>(const NullUserDefinedState &amp;)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator-=</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="261" column="26" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="261" bodyend="261"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ad04d580767b665e5faca4c3b604bf530" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref></type>
+        <definition>NullUserDefinedState astrea::astro::detail::NullUserDefinedState::operator*</definition>
+        <argsstring>(const Unitless &amp;) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator*</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="262" column="26" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="262" bodyend="262"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a0d559d56b5effe36e34693f2f0ad0d2d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        <definition>NullUserDefinedState &amp; astrea::astro::detail::NullUserDefinedState::operator*=</definition>
+        <argsstring>(const Unitless &amp;)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator*=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="263" column="26" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="263" bodyend="263"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a2ba32101b0bb0d7af48cfc6c48bc507e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref></type>
+        <definition>NullUserDefinedState astrea::astro::detail::NullUserDefinedState::operator/</definition>
+        <argsstring>(const Unitless &amp;) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator/</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="264" column="26" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="264" bodyend="264"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a76874178f3aa67dfae51271ab733b2e8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        <definition>NullUserDefinedState &amp; astrea::astro::detail::NullUserDefinedState::operator/=</definition>
+        <argsstring>(const Unitless &amp;)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator/=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="265" column="26" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="265" bodyend="265"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ae3af8c88db3830e484106ba39a8c9212" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::detail::NullUserDefinedState::operator==</definition>
+        <argsstring>(const NullUserDefinedState &amp;) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="266" column="10" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="266" bodyend="266"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a9cd121caf58b32b4f1b710881e1448d5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string astrea::astro::detail::NullUserDefinedState::get_name</definition>
+        <argsstring>() const</argsstring>
+        <name>get_name</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::get_name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="267" column="17" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="267" bodyend="267"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a6b4c7d2819ee2137148091454c0b9ef5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const NullUserDefinedState &amp;)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::detail::NullUserDefinedState::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" kindref="compound">NullUserDefinedState</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="268" column="12" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="268" bodyend="272"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A null implementation of a user-defined state, used as a default. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="255" column="1" bodyfile="astrea/astro/astro/state/UserDefinedState.hpp" bodystart="255" bodyend="273"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1aae908071261f45be8dec6b3886444074" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>force_to_double_vector</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ae54ec3e62810d5bec7db6139af52a148" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>from_double_vector</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a9cd121caf58b32b4f1b710881e1448d5" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>get_name</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ad04d580767b665e5faca4c3b604bf530" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator*</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a0d559d56b5effe36e34693f2f0ad0d2d" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator*=</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1aee0a49d4bf0210dea044cb2acfb2c191" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator+</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a18f664d7f712198bbf19e7ca56f99cbe" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator+=</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ab180796a455eb7916c60d58fe74670de" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator-</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ad05e59d2b178e260affc7f6134a14082" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator-=</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a2ba32101b0bb0d7af48cfc6c48bc507e" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator/</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a76874178f3aa67dfae51271ab733b2e8" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator/=</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1a6b4c7d2819ee2137148091454c0b9ef5" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator&lt;&lt;</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState_1ae3af8c88db3830e484106ba39a8c9212" prot="public" virt="non-virtual"><scope>astrea::astro::detail::NullUserDefinedState</scope><name>operator==</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

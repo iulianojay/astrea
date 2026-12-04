@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="EthzClient_8hpp" kind="file" language="C++">
     <compoundname>EthzClient.hpp</compoundname>
     <includes local="no">string</includes>
@@ -76,7 +76,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astrea<sp/>{</highlight></codeline>
 <codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">snapshot<sp/>{</highlight></codeline>
 <codeline lineno="30"><highlight class="normal"></highlight></codeline>
-<codeline lineno="37" refid="classastrea_1_1snapshot_1_1EthzClient" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1snapshot_1_1EthzClient" kindref="compound">EthzClient</ref><sp/>{</highlight></codeline>
+<codeline lineno="37" refid="classastrea_1_1snapshot_1_1EthzClient" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1snapshot_1_1EthzClient_1ae9b039d7bb242b5f23b04999ec66c5fe" kindref="member">EthzClient</ref><sp/>{</highlight></codeline>
 <codeline lineno="38"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="44" refid="classastrea_1_1snapshot_1_1EthzClient_1ae9b039d7bb242b5f23b04999ec66c5fe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1snapshot_1_1EthzClient_1ae9b039d7bb242b5f23b04999ec66c5fe" kindref="member">EthzClient</ref>()<sp/>:</highlight></codeline>
 <codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_minStartDate(</highlight><highlight class="stringliteral">&quot;2023-03-10<sp/>00:00:00.0&quot;</highlight><highlight class="normal">)<sp/>{};</highlight></codeline>
@@ -109,7 +109,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="120"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="121"><highlight class="normal"></highlight></codeline>
 <codeline lineno="122"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>snapshot</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="123"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="123"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/snapshot/snapshot/http-queries/ethz/EthzClient.hpp"/>
   </compounddef>

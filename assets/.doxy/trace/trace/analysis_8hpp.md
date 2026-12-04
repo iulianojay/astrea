@@ -10,6 +10,7 @@
 
 _Header file for trace analysis functions in the astrea trace library._ [More...](#detailed-description)
 
+* `#include <filesystem>`
 * `#include <trace/analysis/TraceConfig.hpp>`
 * `#include <trace/analysis/stats/AccessStats.hpp>`
 * `#include <trace/analysis/stats/FoldsOfCoverage.hpp>`

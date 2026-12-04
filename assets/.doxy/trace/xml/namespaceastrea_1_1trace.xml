@@ -1,50 +1,57 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1trace" kind="namespace" language="C++">
     <compoundname>astrea::trace</compoundname>
-    <innerclass refid="classastrea_1_1trace_1_1AccessAnalyzer" prot="public">astrea::trace::AccessAnalyzer</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1AccessArray" prot="public">astrea::trace::AccessArray</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1AccessInfo" prot="public">astrea::trace::AccessInfo</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1AccessMetricsRecord" prot="public">astrea::trace::AccessMetricsRecord</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1AccessObject" prot="public">astrea::trace::AccessObject</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1AccessStats" prot="public">astrea::trace::AccessStats</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1AnalysisResult" prot="public">astrea::trace::AnalysisResult</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1AnalysisSettings" prot="public">astrea::trace::AnalysisSettings</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1Antenna" prot="public">astrea::trace::Antenna</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1AntennaParameters" prot="public">astrea::trace::AntennaParameters</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1CircularFieldOfView" prot="public">astrea::trace::CircularFieldOfView</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1ConstellationSettings" prot="public">astrea::trace::ConstellationSettings</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1DatabaseOutputManager" prot="public">astrea::trace::DatabaseOutputManager</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1FieldOfView" prot="public">astrea::trace::FieldOfView</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1FoldsOfCoverage" prot="public">astrea::trace::FoldsOfCoverage</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1FoldsRecord" prot="public">astrea::trace::FoldsRecord</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1GeographicBin" prot="public">astrea::trace::GeographicBin</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1Grid" prot="public">astrea::trace::Grid</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1GridSettings" prot="public">astrea::trace::GridSettings</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1GroundArchitecture" prot="public">astrea::trace::GroundArchitecture</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1GroundLocationRecord" prot="public">astrea::trace::GroundLocationRecord</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1GroundPoint" prot="public">astrea::trace::GroundPoint</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1GroundSettings" prot="public">astrea::trace::GroundSettings</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1GroundStation" prot="public">astrea::trace::GroundStation</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1GroundTrackRecord" prot="public">astrea::trace::GroundTrackRecord</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1HyperStats" prot="public">astrea::trace::HyperStats</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1IdPair" prot="public">astrea::trace::IdPair</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1OutputSettings" prot="public">astrea::trace::OutputSettings</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1PairResult" prot="public">astrea::trace::PairResult</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1PolygonalFieldOfView" prot="public">astrea::trace::PolygonalFieldOfView</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1AccessAnalyzer" prot="public">astrea::trace::AccessAnalyzer</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1AnalysisResult" prot="public">astrea::trace::AnalysisResult</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1MonteCarloRun" prot="public">astrea::trace::MonteCarloRun</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1PositionCache" prot="public">astrea::trace::PositionCache</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord" prot="public">astrea::trace::ReceiverRiseSetMetricsRecord</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1RiseSetArray" prot="public">astrea::trace::RiseSetArray</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1RiseSetMetricsRecord" prot="public">astrea::trace::RiseSetMetricsRecord</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1RiseSetRecord" prot="public">astrea::trace::RiseSetRecord</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1RiseSetStats" prot="public">astrea::trace::RiseSetStats</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1Sensor" prot="public">astrea::trace::Sensor</innerclass>
-    <innerclass refid="classastrea_1_1trace_1_1SensorParameters" prot="public">astrea::trace::SensorParameters</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1SensorSettings" prot="public">astrea::trace::SensorSettings</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1GeographicBin" prot="public">astrea::trace::GeographicBin</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1SpatialIndex" prot="public">astrea::trace::SpatialIndex</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1AccessStats" prot="public">astrea::trace::AccessStats</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1FoldsOfCoverage" prot="public">astrea::trace::FoldsOfCoverage</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1HyperStats" prot="public">astrea::trace::HyperStats</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1RiseSetStats" prot="public">astrea::trace::RiseSetStats</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1Stats" prot="public">astrea::trace::Stats</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1AnalysisSettings" prot="public">astrea::trace::AnalysisSettings</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1ConstellationSettings" prot="public">astrea::trace::ConstellationSettings</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1SensorSettings" prot="public">astrea::trace::SensorSettings</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1GridSettings" prot="public">astrea::trace::GridSettings</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1GroundSettings" prot="public">astrea::trace::GroundSettings</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1OutputSettings" prot="public">astrea::trace::OutputSettings</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1TraceConfig" prot="public">astrea::trace::TraceConfig</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1RiseSetRecord" prot="public">astrea::trace::RiseSetRecord</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1RiseSetMetricsRecord" prot="public">astrea::trace::RiseSetMetricsRecord</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord" prot="public">astrea::trace::ReceiverRiseSetMetricsRecord</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1AccessMetricsRecord" prot="public">astrea::trace::AccessMetricsRecord</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1FoldsRecord" prot="public">astrea::trace::FoldsRecord</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1GroundLocationRecord" prot="public">astrea::trace::GroundLocationRecord</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1GroundTrackRecord" prot="public">astrea::trace::GroundTrackRecord</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1DatabaseOutputManager" prot="public">astrea::trace::DatabaseOutputManager</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1AccessObject" prot="public">astrea::trace::AccessObject</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1GeoRegion" prot="public">astrea::trace::GeoRegion</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1Grid" prot="public">astrea::trace::Grid</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1GroundArchitecture" prot="public">astrea::trace::GroundArchitecture</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1GroundPoint" prot="public">astrea::trace::GroundPoint</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1GroundStation" prot="public">astrea::trace::GroundStation</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1AntennaParameters" prot="public">astrea::trace::AntennaParameters</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1Antenna" prot="public">astrea::trace::Antenna</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1CircularFieldOfView" prot="public">astrea::trace::CircularFieldOfView</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1FieldOfView" prot="public">astrea::trace::FieldOfView</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1PolygonalFieldOfView" prot="public">astrea::trace::PolygonalFieldOfView</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1RectangularFieldOfView" prot="public">astrea::trace::RectangularFieldOfView</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1SensorParameters" prot="public">astrea::trace::SensorParameters</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1Sensor" prot="public">astrea::trace::Sensor</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1Viewer" prot="public">astrea::trace::Viewer</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1AccessArray" prot="public">astrea::trace::AccessArray</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1RiseSetArray" prot="public">astrea::trace::RiseSetArray</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1IdPair" prot="public">astrea::trace::IdPair</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1SensorPointing" prot="public">astrea::trace::SensorPointing</innerclass>
+    <innerconcept refid="conceptastrea_1_1trace_1_1HasSize">astrea::trace::HasSize</innerconcept>
+    <innerconcept refid="conceptastrea_1_1trace_1_1HasSubscriptOperator">astrea::trace::HasSubscriptOperator</innerconcept>
+    <innerconcept refid="conceptastrea_1_1trace_1_1IsPlatformContainer">astrea::trace::IsPlatformContainer</innerconcept>
     <innernamespace refid="namespaceastrea_1_1trace_1_1plotting">astrea::trace::plotting</innernamespace>
     <sectiondef kind="enum">
       <memberdef kind="enum" id="Antenna_8hpp_1a3f173333c669af7a588ec9d6f32545a7" prot="public" static="no" strong="yes">
@@ -77,7 +84,7 @@
         <location file="astrea/trace/trace/platforms/sensors/Antenna.hpp" line="38" column="1" bodyfile="astrea/trace/trace/platforms/sensors/Antenna.hpp" bodystart="38" bodyend="41"/>
       </memberdef>
       <memberdef kind="enum" id="enums_8hpp_1a43d18a2897eda0c9b826af4fe4ac5dc7" prot="public" static="no" strong="yes">
-        <type><ref refid="typedefs_8hpp_1a433642ed3c2878bcde24598bdf615893" kindref="member">EnumType</ref></type>
+        <type><ref refid="typedefs_8hpp_1ae3f6dec9c7d48e54f0d6f4684de89b6a" kindref="member">EnumType</ref></type>
         <name>StatType</name>
         <qualifiedname>astrea::trace::StatType</qualifiedname>
         <enumvalue id="enums_8hpp_1a43d18a2897eda0c9b826af4fe4ac5dc7ace31e2a082d17e038fcc6e3006166653" prot="public">
@@ -122,13 +129,13 @@
         <location file="astrea/trace/trace/types/enums.hpp" line="34" column="1" bodyfile="astrea/trace/trace/types/enums.hpp" bodystart="34" bodyend="39"/>
       </memberdef>
       <memberdef kind="enum" id="enums_8hpp_1a98bbd296fd60144bd48c33814924bcef" prot="public" static="no" strong="yes">
-        <type><ref refid="typedefs_8hpp_1a433642ed3c2878bcde24598bdf615893" kindref="member">EnumType</ref></type>
+        <type><ref refid="typedefs_8hpp_1ae3f6dec9c7d48e54f0d6f4684de89b6a" kindref="member">EnumType</ref></type>
         <name>RiseSetMetric</name>
         <qualifiedname>astrea::trace::RiseSetMetric</qualifiedname>
         <enumvalue id="enums_8hpp_1a98bbd296fd60144bd48c33814924bcefae80ae93ca3e3a2f0af277594318d456a" prot="public">
           <name>GAP</name>
           <briefdescription>
-<para>Time gap between rise and set (equal to revisit) </para>
+<para>Time gap between rise and set (equal to revisit). </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -151,7 +158,7 @@
         <location file="astrea/trace/trace/types/enums.hpp" line="50" column="1" bodyfile="astrea/trace/trace/types/enums.hpp" bodystart="50" bodyend="53"/>
       </memberdef>
       <memberdef kind="enum" id="enums_8hpp_1a0564dd7316e854932db767c251b5aee1" prot="public" static="no" strong="yes">
-        <type><ref refid="typedefs_8hpp_1a433642ed3c2878bcde24598bdf615893" kindref="member">EnumType</ref></type>
+        <type><ref refid="typedefs_8hpp_1ae3f6dec9c7d48e54f0d6f4684de89b6a" kindref="member">EnumType</ref></type>
         <name>AccessMetric</name>
         <qualifiedname>astrea::trace::AccessMetric</qualifiedname>
         <enumvalue id="enums_8hpp_1a0564dd7316e854932db767c251b5aee1a7aaede8985c2eb40ea974cfa68dac0dd" prot="public">
@@ -180,7 +187,7 @@
         <location file="astrea/trace/trace/types/enums.hpp" line="61" column="1" bodyfile="astrea/trace/trace/types/enums.hpp" bodystart="61" bodyend="64"/>
       </memberdef>
       <memberdef kind="enum" id="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4a" prot="public" static="no" strong="yes">
-        <type><ref refid="typedefs_8hpp_1a433642ed3c2878bcde24598bdf615893" kindref="member">EnumType</ref></type>
+        <type><ref refid="typedefs_8hpp_1ae3f6dec9c7d48e54f0d6f4684de89b6a" kindref="member">EnumType</ref></type>
         <name>GridType</name>
         <qualifiedname>astrea::trace::GridType</qualifiedname>
         <enumvalue id="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4aa891f35a29c3d51d02ffd42dd6dcc69b2" prot="public">
@@ -234,9 +241,9 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="typedef">
-      <memberdef kind="typedef" id="Plotter_8hpp_1a6577a4b6ee15f2bc01192d4e545278e5" prot="public" static="no">
+      <memberdef kind="typedef" id="Plotter_8hpp_1a185f47ce9ba35b9dcd23ed8ede2f1560" prot="public" static="no">
         <type>astro::Constellation&lt; <ref refid="classastrea_1_1trace_1_1Viewer" kindref="compound">Viewer</ref> &gt;</type>
-        <definition>typedef astro::Constellation&lt; Viewer &gt; astrea::trace::ViewerConstellation</definition>
+        <definition>typedef astro::Constellation&lt; Viewer &gt; astrea::trace::ViewerConstellation =  astro::Constellation&lt;Viewer&gt;</definition>
         <argsstring></argsstring>
         <name>ViewerConstellation</name>
         <qualifiedname>astrea::trace::ViewerConstellation</qualifiedname>
@@ -249,9 +256,9 @@
         </inbodydescription>
         <location file="astrea/trace/trace/analysis/plots/Plotter.hpp" line="37" column="1" bodyfile="astrea/trace/trace/analysis/plots/Plotter.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="PositionCache_8hpp_1afe793f30269c8d02fd6e9d89649ff7c9" prot="public" static="no">
+      <memberdef kind="typedef" id="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" prot="public" static="no">
         <type>astro::RadiusVector&lt; astro::frames::earth::earth_fixed &gt;</type>
-        <definition>typedef astro::CartesianVector&lt; Distance, astro::frames::earth::earth_fixed &gt; astrea::trace::EcefRadiusVec</definition>
+        <definition>typedef astro::CartesianVector&lt; Distance, astro::frames::earth::earth_fixed &gt; astrea::trace::EcefRadiusVec =  astro::RadiusVector&lt;astro::frames::earth::earth_fixed&gt;</definition>
         <argsstring></argsstring>
         <name>EcefRadiusVec</name>
         <qualifiedname>astrea::trace::EcefRadiusVec</qualifiedname>
@@ -264,9 +271,9 @@
         </inbodydescription>
         <location file="astrea/trace/trace/analysis/PositionCache.hpp" line="34" column="1" bodyfile="astrea/trace/trace/analysis/PositionCache.hpp" bodystart="34" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="CircularFieldOfView_8cpp_1ab92356a7ce98b80bb5915098ef85764a" prot="public" static="no">
+      <memberdef kind="typedef" id="CircularFieldOfView_8cpp_1aac0ae879361ff03c9a8bed259449bf15" prot="public" static="no">
         <type>astro::RadiusVector&lt; astro::frames::earth::icrf &gt;</type>
-        <definition>typedef astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; astrea::trace::EciRadiusVec</definition>
+        <definition>typedef astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; astrea::trace::EciRadiusVec =  astro::RadiusVector&lt;astro::frames::earth::icrf&gt;</definition>
         <argsstring></argsstring>
         <name>EciRadiusVec</name>
         <qualifiedname>astrea::trace::EciRadiusVec</qualifiedname>
@@ -279,9 +286,9 @@
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.cpp" line="27" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.cpp" bodystart="27" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="Sensor_8hpp_1a28fece046a4c051e91df7fe3f68f9e11" prot="public" static="no">
+      <memberdef kind="typedef" id="Sensor_8hpp_1a4d70b3c8b277c94caa10a369c220cb45" prot="public" static="no">
         <type>astro::PayloadPlatform&lt; <ref refid="classastrea_1_1trace_1_1Sensor" kindref="compound">Sensor</ref> &gt;</type>
-        <definition>using astrea::trace::SensorPlatform = typedef astro::PayloadPlatform&lt;Sensor&gt;</definition>
+        <definition>using astrea::trace::SensorPlatform =  astro::PayloadPlatform&lt;Sensor&gt;</definition>
         <argsstring></argsstring>
         <name>SensorPlatform</name>
         <qualifiedname>astrea::trace::SensorPlatform</qualifiedname>
@@ -294,9 +301,9 @@
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/sensors/Sensor.hpp" line="134" column="1" bodyfile="astrea/trace/trace/platforms/sensors/Sensor.hpp" bodystart="134" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a433642ed3c2878bcde24598bdf615893" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ae3f6dec9c7d48e54f0d6f4684de89b6a" prot="public" static="no">
         <type>uint32_t</type>
-        <definition>using astrea::trace::EnumType = typedef uint32_t</definition>
+        <definition>using astrea::trace::EnumType =  uint32_t</definition>
         <argsstring></argsstring>
         <name>EnumType</name>
         <qualifiedname>astrea::trace::EnumType</qualifiedname>
@@ -309,9 +316,9 @@
         </inbodydescription>
         <location file="astrea/trace/trace/types/typedefs.hpp" line="35" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a1f5b508729d8e61c11b9fadb9f101bb4" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ac790d4e4cdccc6a105c5ef7d2100e680" prot="public" static="no">
         <type>std::pair&lt; Angle, Angle &gt;</type>
-        <definition>using astrea::trace::LatLon = typedef std::pair&lt;Angle, Angle&gt;</definition>
+        <definition>using astrea::trace::LatLon =  std::pair&lt;Angle, Angle&gt;</definition>
         <argsstring></argsstring>
         <name>LatLon</name>
         <qualifiedname>astrea::trace::LatLon</qualifiedname>
@@ -325,9 +332,9 @@
         </inbodydescription>
         <location file="astrea/trace/trace/types/typedefs.hpp" line="42" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" prot="public" static="no">
         <type>std::pair&lt; Angle, Angle &gt;</type>
-        <definition>using astrea::trace::LatRange = typedef std::pair&lt;Angle, Angle&gt;</definition>
+        <definition>using astrea::trace::LatRange =  std::pair&lt;Angle, Angle&gt;</definition>
         <argsstring></argsstring>
         <name>LatRange</name>
         <qualifiedname>astrea::trace::LatRange</qualifiedname>
@@ -341,9 +348,9 @@
         </inbodydescription>
         <location file="astrea/trace/trace/types/typedefs.hpp" line="49" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="49" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" prot="public" static="no">
         <type>std::pair&lt; Angle, Angle &gt;</type>
-        <definition>using astrea::trace::LonRange = typedef std::pair&lt;Angle, Angle&gt;</definition>
+        <definition>using astrea::trace::LonRange =  std::pair&lt;Angle, Angle&gt;</definition>
         <argsstring></argsstring>
         <name>LonRange</name>
         <qualifiedname>astrea::trace::LonRange</qualifiedname>
@@ -357,9 +364,24 @@
         </inbodydescription>
         <location file="astrea/trace/trace/types/typedefs.hpp" line="56" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="56" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1aba5ee9c881a98fb1fdd78cce68fdc378" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1aed62770c07c91d74dfb4aacb676f13e5" prot="public" static="no">
+        <type>astro::DCM&lt; astro::frames::earth::icrf, astro::frames::earth::earth_fixed &gt;</type>
+        <definition>using astrea::trace::EciToEcefDcm =  astro::DCM&lt;astro::frames::earth::icrf, astro::frames::earth::earth_fixed&gt;</definition>
+        <argsstring></argsstring>
+        <name>EciToEcefDcm</name>
+        <qualifiedname>astrea::trace::EciToEcefDcm</qualifiedname>
+        <briefdescription>
+<para>Rotation from ECI to ECEF at a single instant. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/types/typedefs.hpp" line="71" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="typedefs_8hpp_1a62110f7fdbd007ff4fbef921bcdb62d9" prot="public" static="no">
         <type>std::vector&lt; astro::Date &gt;</type>
-        <definition>using astrea::trace::DateVector = typedef std::vector&lt;astro::Date&gt;</definition>
+        <definition>using astrea::trace::DateVector =  std::vector&lt;astro::Date&gt;</definition>
         <argsstring></argsstring>
         <name>DateVector</name>
         <qualifiedname>astrea::trace::DateVector</qualifiedname>
@@ -370,11 +392,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/types/typedefs.hpp" line="71" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="71" bodyend="-1"/>
+        <location file="astrea/trace/trace/types/typedefs.hpp" line="76" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="76" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a6e01e2965d87fedc35dcd4b9da8bf8fa" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1a84a0f648fc45f43bde0a314ee50e611c" prot="public" static="no">
         <type>std::vector&lt; std::shared_ptr&lt; <ref refid="classastrea_1_1trace_1_1Viewer" kindref="compound">Viewer</ref> &gt; &gt;</type>
-        <definition>using astrea::trace::ViewerRefVec = typedef std::vector&lt;std::shared_ptr&lt;Viewer&gt; &gt;</definition>
+        <definition>using astrea::trace::ViewerRefVec =  std::vector&lt;std::shared_ptr&lt;Viewer&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>ViewerRefVec</name>
         <qualifiedname>astrea::trace::ViewerRefVec</qualifiedname>
@@ -385,11 +407,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/types/typedefs.hpp" line="81" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="81" bodyend="-1"/>
+        <location file="astrea/trace/trace/types/typedefs.hpp" line="86" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="86" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a58a4b43ed97587828db93eab81e2fafb" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1af828bef9a4f12123fdd170d18d233248" prot="public" static="no">
         <type>std::vector&lt; std::shared_ptr&lt; <ref refid="classastrea_1_1trace_1_1GroundStation" kindref="compound">GroundStation</ref>&lt; astro::planets::Earth &gt; &gt; &gt;</type>
-        <definition>using astrea::trace::GroundStationRefVec = typedef std::vector&lt;std::shared_ptr&lt;GroundStation&lt;astro::planets::Earth&gt; &gt;&gt;</definition>
+        <definition>using astrea::trace::GroundStationRefVec =  std::vector&lt;std::shared_ptr&lt;GroundStation&lt;astro::planets::Earth&gt;&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>GroundStationRefVec</name>
         <qualifiedname>astrea::trace::GroundStationRefVec</qualifiedname>
@@ -400,11 +422,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/types/typedefs.hpp" line="86" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="86" bodyend="-1"/>
+        <location file="astrea/trace/trace/types/typedefs.hpp" line="91" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="91" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1a343001e7eb8323eb6ee3ff0f3c3a35a4" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1aaf80ea565ac17149e0085f9112168d4c" prot="public" static="no">
         <type>std::vector&lt; std::shared_ptr&lt; <ref refid="classastrea_1_1trace_1_1GroundPoint" kindref="compound">GroundPoint</ref>&lt; astro::planets::Earth &gt; &gt; &gt;</type>
-        <definition>using astrea::trace::GroundPointRefVec = typedef std::vector&lt;std::shared_ptr&lt;GroundPoint&lt;astro::planets::Earth&gt; &gt;&gt;</definition>
+        <definition>using astrea::trace::GroundPointRefVec =  std::vector&lt;std::shared_ptr&lt;GroundPoint&lt;astro::planets::Earth&gt;&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>GroundPointRefVec</name>
         <qualifiedname>astrea::trace::GroundPointRefVec</qualifiedname>
@@ -416,11 +438,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/types/typedefs.hpp" line="93" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="93" bodyend="-1"/>
+        <location file="astrea/trace/trace/types/typedefs.hpp" line="98" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="98" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1ad15872bf64dbeccb549ccad1986be66d" prot="public" static="no">
+      <memberdef kind="typedef" id="typedefs_8hpp_1ae2eb26d94f3dde5d0942192a8ea31b96" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::size_t, std::size_t &gt; &gt;</type>
-        <definition>using astrea::trace::PairVec = typedef std::vector&lt;std::pair&lt;std::size_t, std::size_t&gt; &gt;</definition>
+        <definition>using astrea::trace::PairVec =  std::vector&lt;std::pair&lt;std::size_t, std::size_t&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>PairVec</name>
         <qualifiedname>astrea::trace::PairVec</qualifiedname>
@@ -431,23 +453,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/types/typedefs.hpp" line="98" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="98" bodyend="-1"/>
+        <location file="astrea/trace/trace/types/typedefs.hpp" line="103" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="103" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="typedefs_8hpp_1adec0f497a15d2aa470499fdac84de9f7" prot="public" static="no">
-        <type>std::vector&lt; std::vector&lt; EciRadiusVec &gt; &gt;</type>
-        <definition>using astrea::trace::BoresightTable = typedef std::vector&lt;std::vector&lt;EciRadiusVec&gt; &gt;</definition>
+      <memberdef kind="typedef" id="typedefs_8hpp_1ae0a09e5caf3e469650d6c09866ab7baa" prot="public" static="no">
+        <type>std::vector&lt; std::vector&lt; <ref refid="structastrea_1_1trace_1_1SensorPointing" kindref="compound">SensorPointing</ref> &gt; &gt;</type>
+        <definition>using astrea::trace::PointingTable =  std::vector&lt;std::vector&lt;SensorPointing&gt;&gt;</definition>
         <argsstring></argsstring>
-        <name>BoresightTable</name>
-        <qualifiedname>astrea::trace::BoresightTable</qualifiedname>
+        <name>PointingTable</name>
+        <qualifiedname>astrea::trace::PointingTable</qualifiedname>
         <briefdescription>
-<para>Pre-computed ECI boresight vectors per sensor per timestep. </para>
+<para>Pre-computed Earth-fixed sensor pointing per sensor per timestep. </para>
         </briefdescription>
         <detaileddescription>
-<para>Indexed as BoresightTable[sensor_idx][time_idx]. Computed once per satellite before the ground-point loop to avoid rebuilding the RIC frame for every (viewer, ground point) pair. </para>
+<para>Indexed as <ref refid="typedefs_8hpp_1ae0a09e5caf3e469650d6c09866ab7baa" kindref="member">PointingTable</ref>[sensor_idx][time_idx]. Computed once per satellite before the ground-point loop to avoid rebuilding the RIC frame for every (viewer, ground point) pair. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/types/typedefs.hpp" line="107" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="107" bodyend="-1"/>
+        <location file="astrea/trace/trace/types/typedefs.hpp" line="124" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="124" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -601,6 +623,24 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
+      <memberdef kind="function" id="analysis_8cpp_1a9c09bf9dc2fc9b52310db4ea3a605162" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>static std::string astrea::trace::quote_shell_argument</definition>
+        <argsstring>(const std::string &amp;value)</argsstring>
+        <name>quote_shell_argument</name>
+        <qualifiedname>astrea::trace::quote_shell_argument</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/analysis.cpp" line="55" column="20" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="55" bodyend="69"/>
+      </memberdef>
       <memberdef kind="function" id="analysis_8cpp_1a1e87b5657ee989bec5220a6c223e7c19" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
@@ -645,7 +685,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/analysis.cpp" line="49" column="5" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="49" bodyend="101"/>
+        <location file="astrea/trace/trace/analysis/analysis.cpp" line="73" column="5" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="73" bodyend="149"/>
       </memberdef>
       <memberdef kind="function" id="analysis_8cpp_1a06af763838a86e16bcb5e87723f541ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structastrea_1_1trace_1_1AnalysisResult" kindref="compound">AnalysisResult</ref></type>
@@ -675,7 +715,162 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/analysis.cpp" line="103" column="16" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="103" bodyend="185" declfile="astrea/trace/trace/analysis/analysis.hpp" declline="47" declcolumn="16"/>
+        <location file="astrea/trace/trace/analysis/analysis.cpp" line="151" column="16" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="151" bodyend="252" declfile="astrea/trace/trace/analysis/analysis.hpp" declline="49" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="analysis_8cpp_1a5218a9fdda53a1c46274313395b1a81f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::trace::plot_monte_carlo_results</definition>
+        <argsstring>(const std::filesystem::path &amp;sweepDir, const bool printProgress)</argsstring>
+        <name>plot_monte_carlo_results</name>
+        <qualifiedname>astrea::trace::plot_monte_carlo_results</qualifiedname>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>sweepDir</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>printProgress</declname>
+        </param>
+        <briefdescription>
+<para>Plot summary metrics across a Monte Carlo sweep by running pytrace/monte_carlo.py on its output directory. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The directory must hold the manifest and run directories the driver writes for a sweep. Plots and a summary CSV are written to &quot;&lt;sweepDir&gt;/plots&quot;. Failures are reported to stderr rather than thrown.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sweepDir</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The base output directory of the sweep. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>printProgress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether to print the command and timing. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/analysis.cpp" line="254" column="6" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="254" bodyend="266" declfile="astrea/trace/trace/analysis/analysis.hpp" declline="60" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="MonteCarlo_8cpp_1a454a1a867baced0cd4b6b5dd67615ff0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="structastrea_1_1trace_1_1MonteCarloRun" kindref="compound">MonteCarloRun</ref> &gt;</type>
+        <definition>std::vector&lt; MonteCarloRun &gt; astrea::trace::expand_monte_carlo</definition>
+        <argsstring>(const nlohmann::json &amp;baseConfig)</argsstring>
+        <name>expand_monte_carlo</name>
+        <qualifiedname>astrea::trace::expand_monte_carlo</qualifiedname>
+        <param>
+          <type>const nlohmann::json &amp;</type>
+          <declname>baseConfig</declname>
+        </param>
+        <briefdescription>
+<para>Expand a trace config into one config per combination of the values in its &quot;monte_carlo&quot; block. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The block maps a lookup chain to an array of candidate values: <verbatim>&quot;monte_carlo&quot;: {
+    &quot;constellation-altitude_km&quot;: [550, 555, 560],
+    &quot;sensors-fov-half_cross_track_deg&quot;: [10, 11, 12]
+}
+</verbatim></para>
+<para>A uniform list can be written as a range instead of an array. The end is included when it falls on a step, and the values are integers when start, end and spacing are all integers: <verbatim>&quot;constellation-altitude_km&quot;: { &quot;start&quot;: 500, &quot;end&quot;: 600, &quot;spacing&quot;: 10 }   // [500, 510, ..., 600]
+</verbatim></para>
+<para>Every combination is run (the Cartesian product, 9 runs above). Chain segments are separated by &apos;-&apos; and walk the config the same way the keys are nested. Through an array, a numeric segment selects that element (&quot;sensors-0-name&quot;); any other segment applies to every element that contains the rest of the path, so &quot;sensors-fov-half_cross_track_deg&quot; updates every rectangular sensor and skips circular ones.</para>
+<para>Every chain must match something in the base config, so a mistyped key is an error rather than a silently ignored sweep. The block is expanded once, as written: chains cannot reach into the block itself, and a swept value that happens to contain a &quot;monte_carlo&quot; key is inserted verbatim rather than expanded again. Combinations are ordered by chain (alphabetically) with the last chain varying fastest.</para>
+<para>When the block is absent or empty, a single run holding the unmodified config is returned. Otherwise each run&apos;s &quot;output.outdir&quot; becomes &quot;&lt;outdir&gt;/run_NNNN&quot; so runs never overwrite each other.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>baseConfig</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The parsed trace config, optionally containing a &quot;monte_carlo&quot; block. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::vector&lt;MonteCarloRun&gt; The runs to execute, in order. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::runtime_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the block is malformed or a chain matches nothing. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/MonteCarlo.cpp" line="138" column="13" bodyfile="astrea/trace/trace/analysis/MonteCarlo.cpp" bodystart="138" bodyend="201" declfile="astrea/trace/trace/analysis/MonteCarlo.hpp" declline="73" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="MonteCarlo_8cpp_1a3552c389531189c2eada9eeba9b82f37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::trace::clear_previous_monte_carlo_results</definition>
+        <argsstring>(const std::filesystem::path &amp;outdir)</argsstring>
+        <name>clear_previous_monte_carlo_results</name>
+        <qualifiedname>astrea::trace::clear_previous_monte_carlo_results</qualifiedname>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>outdir</declname>
+        </param>
+        <briefdescription>
+<para>Delete the output of a previous sweep so a smaller or failed sweep cannot be mixed with stale results. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Conservative by design: it reads &quot;&lt;outdir&gt;/monte_carlo_manifest.json&quot; and removes only the &quot;run_NNNN&quot; directories that manifest lists, plus the &quot;monte_carlo_*.png&quot; and &quot;monte_carlo_summary.csv&quot; files in &quot;&lt;outdir&gt;/plots&quot;. Anything else in the directory is left alone, and nothing is removed when there is no readable manifest.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>outdir</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The base output directory of the sweep. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::size_t Number of run directories and plot files removed. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/MonteCarlo.cpp" line="203" column="13" bodyfile="astrea/trace/trace/analysis/MonteCarlo.cpp" bodystart="203" bodyend="235" declfile="astrea/trace/trace/analysis/MonteCarlo.hpp" declline="85" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="MonteCarlo_8cpp_1af5531691219d0f8e89b39f75991fb173" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json astrea::trace::monte_carlo_manifest</definition>
+        <argsstring>(const std::vector&lt; MonteCarloRun &gt; &amp;runs)</argsstring>
+        <name>monte_carlo_manifest</name>
+        <qualifiedname>astrea::trace::monte_carlo_manifest</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="structastrea_1_1trace_1_1MonteCarloRun" kindref="compound">MonteCarloRun</ref> &gt; &amp;</type>
+          <declname>runs</declname>
+        </param>
+        <briefdescription>
+<para>Summarize a sweep as JSON so each run&apos;s output directory can be traced back to its parameter values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>runs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The runs returned by expand_monte_carlo. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>nlohmann::json {&quot;runs&quot;: [{&quot;run&quot;: i, &quot;outdir&quot;: &quot;...&quot;, &quot;parameters&quot;: {chain: value, ...}}, ...]} </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/MonteCarlo.cpp" line="237" column="16" bodyfile="astrea/trace/trace/analysis/MonteCarlo.cpp" bodystart="237" bodyend="248" declfile="astrea/trace/trace/analysis/MonteCarlo.hpp" declline="93" declcolumn="16"/>
       </memberdef>
       <memberdef kind="function" id="output_8hpp_1ac3903f13ee71145329aeae88d4e04524" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -858,7 +1053,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.cpp" line="98" column="1" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="98" bodyend="104"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.cpp" line="110" column="1" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="110" bodyend="116"/>
       </memberdef>
       <memberdef kind="function" id="riseset__utils_8cpp_1a139c897cf0a8242c7db911a25cc3ed91" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1047,6 +1242,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="52" column="1"/>
+    <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="53" column="1"/>
   </compounddef>
 </doxygen>

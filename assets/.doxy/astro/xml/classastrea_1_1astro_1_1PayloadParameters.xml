@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1PayloadParameters" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::PayloadParameters</compoundname>
     <derivedcompoundref refid="classastrea_1_1astro_1_1ThrusterParameters" prot="public" virt="non-virtual">astrea::astro::ThrusterParameters</derivedcompoundref>
     <includes refid="Payload_8hpp" local="no">Payload.hpp</includes>
     <sectiondef kind="protected-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1PayloadParameters_1a01f3c5598eab8ab44095633b97e73cb7" prot="protected" static="no" mutable="no">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt;</type>
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt;</type>
         <definition>astro::RadiusVector&lt;astro::frames::dynamic::ric&gt; astrea::astro::PayloadParameters::_boresight</definition>
         <argsstring></argsstring>
         <name>_boresight</name>
@@ -21,7 +21,7 @@
         <location file="astrea/astro/astro/platforms/Payload.hpp" line="103" column="25" bodyfile="astrea/astro/astro/platforms/Payload.hpp" bodystart="103" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1PayloadParameters_1ac00a6b09f894ff2bc23a3e5c09178201" prot="protected" static="no" mutable="no">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt;</type>
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt;</type>
         <definition>astro::RadiusVector&lt;astro::frames::dynamic::ric&gt; astrea::astro::PayloadParameters::_attachmentPoint</definition>
         <argsstring></argsstring>
         <name>_attachmentPoint</name>
@@ -44,12 +44,12 @@
         <name>PayloadParameters</name>
         <qualifiedname>astrea::astro::PayloadParameters::PayloadParameters</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
           <declname>boresight</declname>
           <defval>NADIR_RIC</defval>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
           <declname>attachmentPoint</declname>
           <defval>CENTER</defval>
         </param>
@@ -98,7 +98,7 @@
     </sectiondef>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="classastrea_1_1astro_1_1PayloadParameters_1ab1f56fb13171da62e0f641de204200ba" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
+        <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
         <definition>const astro::RadiusVector&lt; astro::frames::dynamic::ric &gt; &amp; astrea::astro::PayloadParameters::get_boresight</definition>
         <argsstring>() const</argsstring>
         <name>get_boresight</name>
@@ -107,7 +107,7 @@
 <para>Get the boresight direction of the payload. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;Boresight direction of the payload. </para>
+<para><simplesect kind="return"><para><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;</ref>Boresight direction of the payload. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -116,7 +116,7 @@
         <location file="astrea/astro/astro/platforms/Payload.hpp" line="76" column="31" bodyfile="astrea/astro/astro/platforms/Payload.hpp" bodystart="76" bodyend="76"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1PayloadParameters_1aa427ab5b3a5c8c0a00d0753fdf0303ed" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
+        <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
         <definition>const astro::RadiusVector&lt; astro::frames::dynamic::ric &gt; &amp; astrea::astro::PayloadParameters::get_attachment_point</definition>
         <argsstring>() const</argsstring>
         <name>get_attachment_point</name>
@@ -125,7 +125,7 @@
 <para>Get the attachment point of the payload. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;Attachment point of the payload. </para>
+<para><simplesect kind="return"><para><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;</ref>Attachment point of the payload. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -140,7 +140,7 @@
         <name>set_boresight</name>
         <qualifiedname>astrea::astro::PayloadParameters::set_boresight</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
           <declname>boresight</declname>
         </param>
         <briefdescription>
@@ -152,7 +152,7 @@
 <parametername>boresight</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;Boresight direction of the payload. </para>
+<para><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;</ref>Boresight direction of the payload. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -169,7 +169,7 @@
         <name>set_attachment_point</name>
         <qualifiedname>astrea::astro::PayloadParameters::set_attachment_point</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector</ref>&lt; astro::frames::dynamic::ric &gt; &amp;</type>
           <declname>attachmentPoint</declname>
         </param>
         <briefdescription>
@@ -181,7 +181,7 @@
 <parametername>attachmentPoint</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;Attachment point of the payload. </para>
+<para><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">astro::RadiusVector&lt;astro::frames::dynamic::ric&gt;</ref>Attachment point of the payload. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -211,7 +211,7 @@
     </inheritancegraph>
     <collaborationgraph>
       <node id="2">
-        <label>astrea::astro::CartesianVector&lt; astro::frames::dynamic::ric &gt;</label>
+        <label>astrea::astro::CartesianVector&lt; Distance, frame &gt;&lt; astro::frames::dynamic::ric &gt;</label>
         <link refid="structastrea_1_1astro_1_1CartesianVector"/>
       </node>
       <node id="1">

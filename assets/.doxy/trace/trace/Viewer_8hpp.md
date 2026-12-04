@@ -44,7 +44,7 @@ _Viewer class for managing access and sensors on a spacecraft._ [More...](#detai
 
 | Type | Name |
 | ---: | :--- |
-| class | [**Viewer**](classastrea_1_1trace_1_1Viewer.md) <br>[_**Viewer**_](classastrea_1_1trace_1_1Viewer.md) _class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,_[_**AccessObject**_](classastrea_1_1trace_1_1AccessObject.md) _, and SensorPlatform. It provides functionality to manage sensors and access rights for the spacecraft._ |
+| class | [**Viewer**](classastrea_1_1trace_1_1Viewer.md) <br>[_**Viewer**_](classastrea_1_1trace_1_1Viewer.md) _class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,_[_**AccessObject**_](classastrea_1_1trace_1_1AccessObject.md) _, and_[_**SensorPlatform**_](namespaceastrea_1_1trace.md#typedef-sensorplatform) _. It provides functionality to manage sensors and access rights for the spacecraft._ |
 
 
 

@@ -17,6 +17,9 @@
 
 #include <nlohmann/json.hpp>
 
+#include <astro/frames/definitions.hpp>
+#include <astro/state/mean_elements/MeanMotionKeplerian.hpp>
+
 namespace astrea {
 namespace astro {
 
@@ -69,6 +72,8 @@ struct GeneralPerturbations { // TODO: Right now, units are implied, but they sh
     std::optional<std::string> TLE_LINE0;         
     std::optional<std::string> TLE_LINE1;         
     std::optional<std::string> TLE_LINE2;         
+
+    MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> get_mean_elements() const;
 };
 
 std::ostream& operator<<(std::ostream& os, const GeneralPerturbations& gp);

@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1FieldOfView" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>astrea::trace::FieldOfView</compoundname>
     <derivedcompoundref refid="classastrea_1_1trace_1_1CircularFieldOfView" prot="public" virt="non-virtual">astrea::trace::CircularFieldOfView</derivedcompoundref>
     <derivedcompoundref refid="classastrea_1_1trace_1_1PolygonalFieldOfView" prot="public" virt="non-virtual">astrea::trace::PolygonalFieldOfView</derivedcompoundref>
+    <derivedcompoundref refid="classastrea_1_1trace_1_1RectangularFieldOfView" prot="public" virt="non-virtual">astrea::trace::RectangularFieldOfView</derivedcompoundref>
     <includes refid="FieldOfView_8hpp" local="no">FieldOfView.hpp</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a81d04b924ac5862bd4b38072237bc3bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -21,9 +22,9 @@
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="54" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a7a73e0a1fcad3b8d1e6ac0cd7c13f0e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
-        <definition>astrea::trace::FieldOfView::~FieldOfView</definition>
+        <definition>virtual astrea::trace::FieldOfView::~FieldOfView</definition>
         <argsstring>()=default</argsstring>
         <name>~FieldOfView</name>
         <qualifiedname>astrea::trace::FieldOfView::~FieldOfView</qualifiedname>
@@ -35,7 +36,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="61" column="5"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="61" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -43,8 +44,9 @@
         <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target) const =0</argsstring>
         <name>contains</name>
         <qualifiedname>astrea::trace::FieldOfView::contains</qualifiedname>
-        <reimplementedby refid="classastrea_1_1trace_1_1CircularFieldOfView_1a6653ae918da14811e07ab37e4fd99cc6">contains</reimplementedby>
-        <reimplementedby refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a94e74f07885ff88b1099a5280eb65b4d">contains</reimplementedby>
+        <reimplementedby refid="classastrea_1_1trace_1_1CircularFieldOfView_1ad20ec230228ec8e48933b212f5cd1872">contains</reimplementedby>
+        <reimplementedby refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c6a2bdc54211d085e71b38dff529b9f">contains</reimplementedby>
+        <reimplementedby refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a5e279c162bad07b977469db198894afd">contains</reimplementedby>
         <param>
           <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
           <declname>boresight</declname>
@@ -84,6 +86,65 @@
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="71" column="18"/>
       </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool astrea::trace::FieldOfView::contains</definition>
+        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;alongTrack) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>astrea::trace::FieldOfView::contains</qualifiedname>
+        <reimplementedby refid="classastrea_1_1trace_1_1RectangularFieldOfView_1ad1415a7f671052ede7f44515fc7626b4">contains</reimplementedby>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <declname>boresight</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <declname>alongTrack</declname>
+        </param>
+        <briefdescription>
+<para>Checks if a target is within the field of view, given the orientation of the sensor about its boresight. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Shapes that are not rotationally symmetric about the boresight (e.g. rectangular) override this. The default ignores the orientation and defers to the two-argument overload.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>boresight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The boresight vector of the sensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The target vector to check. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alongTrack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Vector defining the sensor&apos;s along-track axis, in the same frame as the boresight. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true If the target is within the field of view. </para>
+</simplesect>
+<simplesect kind="return"><para>false If the target is outside the field of view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="88" column="18" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="88" bodyend="95"/>
+      </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1aecfc83f0135def39939cce4108753388" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>Angle</type>
         <definition>virtual Angle astrea::trace::FieldOfView::max_half_angle</definition>
@@ -92,6 +153,7 @@
         <qualifiedname>astrea::trace::FieldOfView::max_half_angle</qualifiedname>
         <reimplementedby refid="classastrea_1_1trace_1_1CircularFieldOfView_1a29ff07554d053330704102a5b50ba291">max_half_angle</reimplementedby>
         <reimplementedby refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1ac3b66a99fa67b73802346d2693cdcdc7">max_half_angle</reimplementedby>
+        <reimplementedby refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a639dd965df180737543ade6621a3fbde">max_half_angle</reimplementedby>
         <briefdescription>
 <para>Returns the maximum off-boresight half-angle for this field of view. </para>
         </briefdescription>
@@ -103,7 +165,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="84" column="19" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="84" bodyend="84"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="105" column="19" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="105" bodyend="105"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -129,13 +191,20 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
+      <node id="4">
+        <label>astrea::trace::RectangularFieldOfView</label>
+        <link refid="classastrea_1_1trace_1_1RectangularFieldOfView"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
     </inheritancegraph>
-    <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="49" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="49" bodyend="85"/>
+    <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="49" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="49" bodyend="106"/>
     <listofallmembers>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76" prot="public" virt="pure-virtual"><scope>astrea::trace::FieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7" prot="public" virt="virtual"><scope>astrea::trace::FieldOfView</scope><name>contains</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a81d04b924ac5862bd4b38072237bc3bb" prot="public" virt="non-virtual"><scope>astrea::trace::FieldOfView</scope><name>FieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1aecfc83f0135def39939cce4108753388" prot="public" virt="virtual"><scope>astrea::trace::FieldOfView</scope><name>max_half_angle</name></member>
-      <member refid="classastrea_1_1trace_1_1FieldOfView_1a7a73e0a1fcad3b8d1e6ac0cd7c13f0e1" prot="public" virt="non-virtual"><scope>astrea::trace::FieldOfView</scope><name>~FieldOfView</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" prot="public" virt="virtual"><scope>astrea::trace::FieldOfView</scope><name>~FieldOfView</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

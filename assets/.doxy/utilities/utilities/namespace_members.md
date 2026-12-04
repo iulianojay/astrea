@@ -26,6 +26,11 @@
 * **get\_type\_name** ([**astrea::utilities**](namespaceastrea_1_1utilities.md))
 
 
+## p
+
+* **parallel\_for** ([**astrea::utilities**](namespaceastrea_1_1utilities.md))
+
+
 ## r
 
 * **replace\_all** ([**astrea::utilities**](namespaceastrea_1_1utilities.md))

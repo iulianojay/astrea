@@ -13,14 +13,10 @@
 * **AccessMetric** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
-## b
-
-* **BoresightTable** ([**astrea::trace**](namespaceastrea_1_1trace.md))
-
-
 ## c
 
 * **calculate\_angle\_between\_vectors** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **clear\_previous\_monte\_carlo\_results** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## d
@@ -33,7 +29,9 @@
 
 * **EcefRadiusVec** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **EciRadiusVec** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **EciToEcefDcm** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **EnumType** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **expand\_monte\_carlo** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## g
@@ -55,6 +53,7 @@
 ## m
 
 * **make\_database\_storage** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **monte\_carlo\_manifest** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## o
@@ -66,8 +65,15 @@
 
 * **PairVec** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **PatternApproximation** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **PointingTable** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **plot\_monte\_carlo\_results** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **point\_in\_polygon** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **propagate\_and\_run\_access\_analysis** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+
+
+## q
+
+* **quote\_shell\_argument** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## r

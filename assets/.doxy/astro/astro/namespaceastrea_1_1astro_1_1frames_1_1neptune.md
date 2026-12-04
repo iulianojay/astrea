@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::neptune::icrf**](structastrea_1_1astro_1_1frames_1_1neptune_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::neptune::j2000**](structastrea_1_1astro_1_1frames_1_1neptune_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
-|  [**astrea::astro::frames::neptune::neptune\_fixed**](structastrea_1_1astro_1_1frames_1_1neptune_1_1neptune__fixed.md) | [**neptune\_fixed**](#variable-neptune_fixed)  <br> |
+|  astrea::astro::frames::neptune::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::neptune::j2000 | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::neptune::neptune\_fixed | [**neptune\_fixed**](#variable-neptune_fixed)  <br> |
 
 
 

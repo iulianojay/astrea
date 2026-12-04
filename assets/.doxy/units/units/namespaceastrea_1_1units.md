@@ -48,10 +48,10 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::units::earth\_radii**](structastrea_1_1units_1_1earth__radii.md) | [**earth\_radii**](#variable-earth_radii)  <br> |
-|  [**astrea::units::julian\_century**](structastrea_1_1units_1_1julian__century.md) | [**julian\_century**](#variable-julian_century)  <br> |
-|  [**astrea::units::revolution**](structastrea_1_1units_1_1revolution.md) | [**revolution**](#variable-revolution)  <br> |
-|  [**astrea::units::solar\_flux\_units**](structastrea_1_1units_1_1solar__flux__units.md) | [**solar\_flux\_units**](#variable-solar_flux_units)  <br> |
+|  astrea::units::earth\_radii | [**earth\_radii**](#variable-earth_radii)  <br> |
+|  astrea::units::julian\_century | [**julian\_century**](#variable-julian_century)  <br> |
+|  astrea::units::revolution | [**revolution**](#variable-revolution)  <br> |
+|  astrea::units::solar\_flux\_units | [**solar\_flux\_units**](#variable-solar_flux_units)  <br> |
 
 
 

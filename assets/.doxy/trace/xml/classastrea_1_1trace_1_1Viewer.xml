@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1Viewer" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::Viewer</compoundname>
     <basecompoundref prot="public" virt="non-virtual">astro::Spacecraft</basecompoundref>
@@ -66,10 +66,10 @@
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/vehicles/Viewer.hpp" line="62" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1Viewer_1a8808274d1fa9589e17d57475a8e20eae" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1Viewer_1ad59b275f3533a7d0f52c6b807506e4e4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>std::size_t</type>
         <definition>std::size_t astrea::trace::Viewer::get_id</definition>
-        <argsstring>() const</argsstring>
+        <argsstring>() const override</argsstring>
         <name>get_id</name>
         <qualifiedname>astrea::trace::Viewer::get_id</qualifiedname>
         <reimplements refid="classastrea_1_1trace_1_1AccessObject_1a067983557aa2ab8506d0d863729fde3f">get_id</reimplements>
@@ -125,10 +125,10 @@
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/vehicles/Viewer.hpp" line="83" column="10" bodyfile="astrea/trace/trace/platforms/vehicles/Viewer.hpp" bodystart="83" bodyend="83"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1Viewer_1a4917ec9cf49138d4958db447dc018a9e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1Viewer_1ab76182b2e0603def67308dd9775617aa" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>astro::RadiusVector&lt; astro::frames::earth::icrf &gt;</type>
         <definition>astro::RadiusVector&lt; astro::frames::earth::icrf &gt; astrea::trace::Viewer::get_position</definition>
-        <argsstring>(const astro::Date &amp;date) const</argsstring>
+        <argsstring>(const astro::Date &amp;date) const override</argsstring>
         <name>get_position</name>
         <qualifiedname>astrea::trace::Viewer::get_position</qualifiedname>
         <param>
@@ -156,10 +156,10 @@
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/vehicles/Viewer.hpp" line="91" column="25" bodyfile="astrea/trace/trace/platforms/vehicles/Viewer.hpp" bodystart="91" bodyend="94"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1Viewer_1aecc380685935a6b2839558c4f820c655" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1Viewer_1a01193aa2eb4808dd12e3939b8003c78b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>astro::VelocityVector&lt; astro::frames::earth::icrf &gt;</type>
         <definition>astro::VelocityVector&lt; astro::frames::earth::icrf &gt; astrea::trace::Viewer::get_velocity</definition>
-        <argsstring>(const astro::Date &amp;date) const</argsstring>
+        <argsstring>(const astro::Date &amp;date) const override</argsstring>
         <name>get_velocity</name>
         <qualifiedname>astrea::trace::Viewer::get_velocity</qualifiedname>
         <param>
@@ -189,7 +189,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para><ref refid="classastrea_1_1trace_1_1Viewer" kindref="compound">Viewer</ref> class for managing access and sensors on a spacecraft. This class inherits from Spacecraft, <ref refid="classastrea_1_1trace_1_1AccessObject" kindref="compound">AccessObject</ref>, and SensorPlatform. It provides functionality to manage sensors and access rights for the spacecraft. </para>
+<para><ref refid="classastrea_1_1trace_1_1Viewer" kindref="compound">Viewer</ref> class for managing access and sensors on a spacecraft. This class inherits from Spacecraft, <ref refid="classastrea_1_1trace_1_1AccessObject" kindref="compound">AccessObject</ref>, and <ref refid="Sensor_8hpp_1a4d70b3c8b277c94caa10a369c220cb45" kindref="member">SensorPlatform</ref>. It provides functionality to manage sensors and access rights for the spacecraft. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -244,11 +244,11 @@
       <member refid="classastrea_1_1trace_1_1AccessObject_1a2a38e7745542fa7d681c8dbfff7a2332" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>drop_access</name></member>
       <member refid="classastrea_1_1trace_1_1AccessObject_1a74001e50f522dfb7452c96433698e670" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>get_accesses</name></member>
       <member refid="classastrea_1_1trace_1_1AccessObject_1a315695c2948714a7af494d92c4a9f598" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>get_accesses</name></member>
-      <member refid="classastrea_1_1trace_1_1Viewer_1a8808274d1fa9589e17d57475a8e20eae" prot="public" virt="virtual"><scope>astrea::trace::Viewer</scope><name>get_id</name></member>
+      <member refid="classastrea_1_1trace_1_1Viewer_1ad59b275f3533a7d0f52c6b807506e4e4" prot="public" virt="virtual"><scope>astrea::trace::Viewer</scope><name>get_id</name></member>
       <member refid="classastrea_1_1trace_1_1Viewer_1a4039f09099ebc6ad94b6e5abd82411be" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>get_mass</name></member>
       <member refid="classastrea_1_1trace_1_1Viewer_1a513a18cb9ce42ff994d98a34adea411b" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>get_name</name></member>
-      <member refid="classastrea_1_1trace_1_1Viewer_1a4917ec9cf49138d4958db447dc018a9e" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>get_position</name></member>
-      <member refid="classastrea_1_1trace_1_1Viewer_1aecc380685935a6b2839558c4f820c655" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>get_velocity</name></member>
+      <member refid="classastrea_1_1trace_1_1Viewer_1ab76182b2e0603def67308dd9775617aa" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1trace_1_1Viewer_1a01193aa2eb4808dd12e3939b8003c78b" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>get_velocity</name></member>
       <member refid="classastrea_1_1trace_1_1Viewer_1a3820234d00fc9bb42c33f9d84339f63e" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>Viewer</name></member>
       <member refid="classastrea_1_1trace_1_1Viewer_1a6ea664e16ce300a280f02f1b01c6294d" prot="public" virt="non-virtual"><scope>astrea::trace::Viewer</scope><name>Viewer</name></member>
       <member refid="classastrea_1_1trace_1_1AccessObject_1aa7afccafee2c3bcb2b766cf9bf395799" prot="protected" virt="virtual"><scope>astrea::trace::Viewer</scope><name>~AccessObject</name></member>

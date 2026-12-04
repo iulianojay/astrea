@@ -54,11 +54,11 @@ _The_ [_**AccessStats**_](structastrea_1_1trace_1_1AccessStats.md) _struct repre
 | ---: | :--- |
 |   | [**AccessStats**](#function-accessstats-12) () = default<br>_Default constructor for_ [_**AccessStats**_](structastrea_1_1trace_1_1AccessStats.md) _._ |
 |   | [**AccessStats**](#function-accessstats-22) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & accesses) <br>_Constructs an_ [_**AccessStats**_](structastrea_1_1trace_1_1AccessStats.md) _object from an_[_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
-|  const auto & | [**get\_access\_metric**](#function-get_access_metric) (std::size\_t receiverId, const [**AccessMetric**](namespaceastrea_1_1trace.md#enum-accessmetric) & metric) const<br>_Accesses the access statistics for a given receiver ID and AccessMetric._  |
+|  const auto & | [**get\_access\_metric**](#function-get_access_metric) (std::size\_t receiverId, const [**AccessMetric**](namespaceastrea_1_1trace.md#enum-accessmetric) & metric) const<br>_Accesses the access statistics for a given receiver ID and_ [_**AccessMetric**_](namespaceastrea_1_1trace.md#enum-accessmetric) _._ |
 |  const auto & | [**get\_access\_metrics**](#function-get_access_metrics) () const<br>_Accesses the access statistics for all receiver IDs and AccessMetrics._  |
 |  const auto & | [**get\_access\_statistics**](#function-get_access_statistics) (const [**AccessMetric**](namespaceastrea_1_1trace.md#enum-accessmetric) & metric) const<br>_Accesses the rise/set statistics for a given receiver ID._  |
-|  const auto & | [**get\_hyper\_statistics**](#function-get_hyper_statistics-12) (const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) const<br>_Accesses the statistics for a given RiseSetMetric._  |
-|  auto & | [**get\_hyper\_statistics**](#function-get_hyper_statistics-22) (const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) <br>_Accesses the statistics for a given RiseSetMetric._  |
+|  const auto & | [**get\_hyper\_statistics**](#function-get_hyper_statistics-12) (const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) const<br>_Accesses the statistics for a given_ [_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._ |
+|  auto & | [**get\_hyper\_statistics**](#function-get_hyper_statistics-22) (const [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) & metric) <br>_Accesses the statistics for a given_ [_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._ |
 |  const auto & | [**get\_riseset\_statistics**](#function-get_riseset_statistics-12) () const<br>_Accesses the rise/set statistics for all receivers._  |
 |  const auto & | [**get\_riseset\_statistics**](#function-get_riseset_statistics-22) (std::size\_t receiverId) const<br>_Accesses the rise/set statistics for a given receiver ID._  |
 |  std::vector&lt; std::string &gt; | [**to\_string\_vector**](#function-to_string_vector) () const<br>_Converts the statistics to a vector of strings for output._  |
@@ -145,7 +145,7 @@ astrea::trace::AccessStats::AccessStats (
 
 ### function get\_access\_metric 
 
-_Accesses the access statistics for a given receiver ID and AccessMetric._ 
+_Accesses the access statistics for a given receiver ID and_ [_**AccessMetric**_](namespaceastrea_1_1trace.md#enum-accessmetric) _._
 ```C++
 inline const auto & astrea::trace::AccessStats::get_access_metric (
     std::size_t receiverId,
@@ -161,7 +161,7 @@ inline const auto & astrea::trace::AccessStats::get_access_metric (
 
 
 * `receiverId` The ID of the receiver to access statistics for. 
-* `metric` The AccessMetric to access statistics for. 
+* `metric` The [**AccessMetric**](namespaceastrea_1_1trace.md#enum-accessmetric) to access statistics for. 
 
 
 
@@ -240,7 +240,7 @@ const [**RiseSetStats**](structastrea_1_1trace_1_1RiseSetStats.md)& A reference 
 
 ### function get\_hyper\_statistics [1/2]
 
-_Accesses the statistics for a given RiseSetMetric._ 
+_Accesses the statistics for a given_ [_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._
 ```C++
 inline const auto & astrea::trace::AccessStats::get_hyper_statistics (
     const RiseSetMetric & metric
@@ -254,7 +254,7 @@ inline const auto & astrea::trace::AccessStats::get_hyper_statistics (
 **Parameters:**
 
 
-* `metric` The RiseSetMetric to access statistics for. 
+* `metric` The [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) to access statistics for. 
 
 
 
@@ -274,7 +274,7 @@ const [**Stats&lt;Time&gt;**](structastrea_1_1trace_1_1Stats.md)& A reference to
 
 ### function get\_hyper\_statistics [2/2]
 
-_Accesses the statistics for a given RiseSetMetric._ 
+_Accesses the statistics for a given_ [_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._
 ```C++
 inline auto & astrea::trace::AccessStats::get_hyper_statistics (
     const RiseSetMetric & metric
@@ -288,7 +288,7 @@ inline auto & astrea::trace::AccessStats::get_hyper_statistics (
 **Parameters:**
 
 
-* `metric` The RiseSetMetric to access statistics for. 
+* `metric` The [**RiseSetMetric**](namespaceastrea_1_1trace.md#enum-risesetmetric) to access statistics for. 
 
 
 

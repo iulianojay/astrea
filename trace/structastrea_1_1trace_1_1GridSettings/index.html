@@ -6249,20 +6249,28 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"><a href="../namespaceastrea_1_1trace/#typedef-latrange"><strong>LatRange</strong></a></td>
-<td style="text-align: left;"><a href="#variable-latrange"><strong>latRange</strong></a>  <br><em>Latitude range of the grid.</em></td>
+<td style="text-align: right;">std::optional&lt; <a href="../namespaceastrea_1_1trace/#typedef-latrange"><strong>LatRange</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#variable-latrange"><strong>latRange</strong></a>  <br><em>Latitude range of the grid; optional when a region is given.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../namespaceastrea_1_1trace/#typedef-lonrange"><strong>LonRange</strong></a></td>
-<td style="text-align: left;"><a href="#variable-lonrange"><strong>lonRange</strong></a>  <br><em>Longitude range of the grid.</em></td>
+<td style="text-align: right;">std::optional&lt; <a href="../namespaceastrea_1_1trace/#typedef-lonrange"><strong>LonRange</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#variable-lonrange"><strong>lonRange</strong></a>  <br><em>Longitude range of the grid; optional when a region is given.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1trace_1_1GeoRegion/"><strong>GeoRegion</strong></a></td>
+<td style="text-align: left;"><a href="#variable-region"><strong>region</strong></a>  <br><em>Countries and oceans to cover; empty for a rectangular grid.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">Angle</td>
 <td style="text-align: left;"><a href="#variable-spacing"><strong>spacing</strong></a>  <br><em>Spacing of the grid points.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">std::string</td>
-<td style="text-align: left;"><a href="#variable-type"><strong>type</strong></a>  <br><em>Type of grid (e.g., "uniform")</em></td>
+<td style="text-align: right;"><a href="../namespaceastrea_1_1trace/#enum-gridtype"><strong>GridType</strong></a></td>
+<td style="text-align: left;"><a href="#variable-type"><strong>type</strong></a>   = <code>GridType::UNIFORM</code><br><a href="../classastrea_1_1trace_1_1Grid/"><em><strong>Grid</strong></em></a> <em>generation algorithm.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Unitless</td>
+<td style="text-align: left;"><a href="#variable-weight"><strong>weight</strong></a>   = <code>0.0 \* mp\_units::one</code><br><em>Weighting factor for weighted grid types.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6287,39 +6295,52 @@ You're not viewing the latest version.
 </table>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-latrange">variable latRange<a class="headerlink" href="#variable-latrange" title="Permanent link">&para;</a></h3>
-<p><em>Latitude range of the grid.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LatRange</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">latRange</span><span class="p">;</span>
+<p><em>Latitude range of the grid; optional when a region is given.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">LatRange</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">latRange</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-lonrange">variable lonRange<a class="headerlink" href="#variable-lonrange" title="Permanent link">&para;</a></h3>
-<p><em>Longitude range of the grid.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">LonRange</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">lonRange</span><span class="p">;</span>
+<p><em>Longitude range of the grid; optional when a region is given.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">LonRange</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">lonRange</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
+
+<h3 id="variable-region">variable region<a class="headerlink" href="#variable-region" title="Permanent link">&para;</a></h3>
+<p><em>Countries and oceans to cover; empty for a rectangular grid.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">GeoRegion</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">region</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-spacing">variable spacing<a class="headerlink" href="#variable-spacing" title="Permanent link">&para;</a></h3>
 <p><em>Spacing of the grid points.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">spacing</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">spacing</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-type">variable type<a class="headerlink" href="#variable-type" title="Permanent link">&para;</a></h3>
-<p><em>Type of grid (e.g., "uniform")</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">type</span><span class="p">;</span>
+<p><a href="../classastrea_1_1trace_1_1Grid/"><em><strong>Grid</strong></em></a> <em>generation algorithm.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">GridType</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">type</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
+
+<h3 id="variable-weight">variable weight<a class="headerlink" href="#variable-weight" title="Permanent link">&para;</a></h3>
+<p><em>Weighting factor for weighted grid types.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">weight</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-gridsettings-12">function GridSettings [1/2]<a class="headerlink" href="#function-gridsettings-12" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">GridSettings</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">GridSettings</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="function-gridsettings-22">function GridSettings [2/2]<a class="headerlink" href="#function-gridsettings-22" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">GridSettings</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">json</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GridSettings</span><span class="o">::</span><span class="n">GridSettings</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">json</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
+<p>A grid is either a latitude/longitude box ("lat_range_deg" and "lon_range_deg"), or a region given by "country" and/or "ocean", each a name or a list of names, e.g. "country": ["Brazil", "Argentina"]. With a region, the ranges are optional and limit the grid to part of it. "type" is any grid type ("uniform", "equal_area", "weighted_ns", "weighted_ew"); "weight" applies to the weighted types. </p>
 <hr>
 
 <hr />

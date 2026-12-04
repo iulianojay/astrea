@@ -40,8 +40,8 @@ _Class representing the partial derivative of a quaternion with respect to time,
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**in\_frame**](#variable-in_frame)   = `\_in\_frame\_`<br> |
-|  constexpr auto | [**out\_frame**](#variable-out_frame)   = `\_out\_frame\_`<br> |
+|  auto | [**in\_frame**](#variable-in_frame)   = `\_in\_frame\_`<br> |
+|  auto | [**out\_frame**](#variable-out_frame)   = `\_out\_frame\_`<br> |
 
 
 
@@ -62,7 +62,8 @@ _Class representing the partial derivative of a quaternion with respect to time,
 | ---: | :--- |
 |   | [**QuaternionPartial**](#function-quaternionpartial-12) () = default<br>_Default constructor for the_ [_**QuaternionPartial**_](classastrea_1_1astro_1_1QuaternionPartial.md) _class. Initializes to zero rates of change._ |
 |   | [**QuaternionPartial**](#function-quaternionpartial-22) (const UnitlessPerTime & sDot, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; UnitlessPerTime, in\_frame &gt; & uDot) <br>_Constructor for the_ [_**QuaternionPartial**_](classastrea_1_1astro_1_1QuaternionPartial.md) _class from a scalar and a_[_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the quaternion derivative to a vector form for use in numerical integration._  |
+|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the quaternion derivative to a std::vector of double values for use in numerical integration._  |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md)&lt; 4, 1, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime &gt; | [**force\_to\_element\_array**](#function-force_to_element_array) () const<br>_Converts the quaternion derivative to an element array form for use in numerical integration._  |
 |  const UnitlessPerTime & | [**get\_scalar\_part**](#function-get_scalar_part) () const<br>_Gets the scalar part of the quaternion._  |
 |  const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; UnitlessPerTime, in\_frame &gt; & | [**get\_vector\_part**](#function-get_vector_part) () const<br>_Gets the vector part of the quaternion as a_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
 |  [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; | [**operator\***](#function-operator) (const Time & dt) const<br>_Multiplies the quaternion derivative by a time quantity to get a quaternion representing the change in attitude over that time interval._  |
@@ -117,7 +118,7 @@ _Class representing the partial derivative of a quaternion with respect to time,
 ### variable in\_frame 
 
 ```C++
-constexpr auto astrea::astro::QuaternionPartial< _in_frame_, _out_frame_ >::in_frame;
+auto astrea::astro::QuaternionPartial< _in_frame_, _out_frame_ >::in_frame;
 ```
 
 
@@ -130,7 +131,7 @@ constexpr auto astrea::astro::QuaternionPartial< _in_frame_, _out_frame_ >::in_f
 ### variable out\_frame 
 
 ```C++
-constexpr auto astrea::astro::QuaternionPartial< _in_frame_, _out_frame_ >::out_frame;
+auto astrea::astro::QuaternionPartial< _in_frame_, _out_frame_ >::out_frame;
 ```
 
 
@@ -187,7 +188,7 @@ inline astrea::astro::QuaternionPartial::QuaternionPartial (
 
 ### function force\_to\_double\_vector 
 
-_Converts the quaternion derivative to a vector form for use in numerical integration._ 
+_Converts the quaternion derivative to a std::vector of double values for use in numerical integration._ 
 ```C++
 inline std::vector< double > astrea::astro::QuaternionPartial::force_to_double_vector () const
 ```
@@ -198,7 +199,32 @@ inline std::vector< double > astrea::astro::QuaternionPartial::force_to_double_v
 
 **Returns:**
 
-A std::vector of Unitless quantities representing the components of the quaternion derivative, in the order [sDot, uDot\_x, uDot\_y, uDot\_z]. 
+std::vector&lt;double&gt; A vector containing the components of the quaternion derivative as double values, in the order [sDot, uDot\_x, uDot\_y, uDot\_z]. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function force\_to\_element\_array 
+
+_Converts the quaternion derivative to an element array form for use in numerical integration._ 
+```C++
+inline ElementMatrix < 4, 1, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime > astrea::astro::QuaternionPartial::force_to_element_array () const
+```
+
+
+
+
+
+**Returns:**
+
+An [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md) of UnitlessPerTime quantities representing the components of the quaternion derivative, in the order [sDot, uDot\_x, uDot\_y, uDot\_z]. 
 
 
 

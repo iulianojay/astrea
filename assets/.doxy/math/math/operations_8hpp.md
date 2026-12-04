@@ -12,6 +12,7 @@ _Mathematical operations for quantities.._ [More...](#detailed-description)
 
 * `#include <algorithm>`
 * `#include <cmath>`
+* `#include <gcem.hpp>`
 * `#include <mp-units/math.h>`
 * `#include <mp-units/systems/si.h>`
 

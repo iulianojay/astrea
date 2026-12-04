@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1TopocentricFrame" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::TopocentricFrame</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1FixedOffsetFrame" prot="public" virt="non-virtual">astrea::astro::FixedOffsetFrame&lt; _name_, _parent_, get_x_offset_from_lla&lt; _parent_, _lat_, _lon_, _alt_ &gt;(), get_y_offset_from_lla&lt; _parent_, _lat_, _lon_, _alt_ &gt;(), get_z_offset_from_lla&lt; _parent_, _lat_, _lon_, _alt_ &gt;(), Angle(90.0 *mp_units::si::degree), _lat_, _lon_, RotationSequence::ZYX &gt;</basecompoundref>
@@ -33,8 +33,8 @@
     </templateparamlist>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="structastrea_1_1astro_1_1TopocentricFrame_1acf376a7ce3af0d41e6236bf4550ea048" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::TopocentricFrame&lt; _name_, _parent_, _lat_, _lon_, _alt_ &gt;::lat</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::TopocentricFrame&lt; _name_, _parent_, _lat_, _lon_, _alt_ &gt;::lat</definition>
         <argsstring></argsstring>
         <name>lat</name>
         <qualifiedname>astrea::astro::TopocentricFrame::lat</qualifiedname>
@@ -49,8 +49,8 @@
         <location file="astrea/astro/astro/frames/framework/TopocentricFrame.hpp" line="107" column="27" bodyfile="astrea/astro/astro/frames/framework/TopocentricFrame.hpp" bodystart="107" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1TopocentricFrame_1ad43fea10a958320654473a600b756fc5" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::TopocentricFrame&lt; _name_, _parent_, _lat_, _lon_, _alt_ &gt;::lon</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::TopocentricFrame&lt; _name_, _parent_, _lat_, _lon_, _alt_ &gt;::lon</definition>
         <argsstring></argsstring>
         <name>lon</name>
         <qualifiedname>astrea::astro::TopocentricFrame::lon</qualifiedname>
@@ -65,8 +65,8 @@
         <location file="astrea/astro/astro/frames/framework/TopocentricFrame.hpp" line="108" column="27" bodyfile="astrea/astro/astro/frames/framework/TopocentricFrame.hpp" bodystart="108" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1TopocentricFrame_1ab82dfd9be8d7f184f3e1c54926a41ddd" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::TopocentricFrame&lt; _name_, _parent_, _lat_, _lon_, _alt_ &gt;::alt</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::TopocentricFrame&lt; _name_, _parent_, _lat_, _lon_, _alt_ &gt;::alt</definition>
         <argsstring></argsstring>
         <name>alt</name>
         <qualifiedname>astrea::astro::TopocentricFrame::alt</qualifiedname>
@@ -81,8 +81,8 @@
         <location file="astrea/astro/astro/frames/framework/TopocentricFrame.hpp" line="109" column="27" bodyfile="astrea/astro/astro/frames/framework/TopocentricFrame.hpp" bodystart="109" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1TopocentricFrame_1a2f2b824a1666852a22e0b38be06218df" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::TopocentricFrame&lt; _name_, _parent_, _lat_, _lon_, _alt_ &gt;::body</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::TopocentricFrame&lt; _name_, _parent_, _lat_, _lon_, _alt_ &gt;::body</definition>
         <argsstring></argsstring>
         <name>body</name>
         <qualifiedname>astrea::astro::TopocentricFrame::body</qualifiedname>
@@ -114,7 +114,7 @@
 <parametername>_parent_</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The parent body-fixed frame from which this topocentric frame is derived. Must satisfy the IsBodyFixedFrame concept. </para>
+<para>The parent body-fixed frame from which this topocentric frame is derived. Must satisfy the <ref refid="conceptastrea_1_1astro_1_1IsBodyFixedFrame" kindref="compound">IsBodyFixedFrame</ref> concept. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>

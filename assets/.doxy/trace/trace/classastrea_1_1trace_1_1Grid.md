@@ -60,9 +60,10 @@ _Class representing a grid of ground points on the surface of a celestial body._
 
 | Type | Name |
 | ---: | :--- |
-|   | [**Grid**](#function-grid-13) () = default<br>_Default constructor for the_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _class._ |
-|   | [**Grid**](#function-grid-23) (const std::vector&lt; Point &gt; & groundPoints) <br>_Construct a_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _from an explicit vector of ground points._ |
-|   | [**Grid**](#function-grid-33) (const [**LatRange**](namespaceastrea_1_1trace.md#typedef-latrange) & latRange, const [**LonRange**](namespaceastrea_1_1trace.md#typedef-lonrange) & lonRange, const [**GridType**](namespaceastrea_1_1trace.md#enum-gridtype) & gridType, const Angle & spacing=5.0 \*mp\_units::si::unit\_symbols::deg, const Unitless & weight=0.0 \*mp\_units::one) <br>_Construct a_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _from corner points and a grid type._ |
+|   | [**Grid**](#function-grid-14) () = default<br>_Default constructor for the_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _class._ |
+|   | [**Grid**](#function-grid-24) (const std::vector&lt; Point &gt; & groundPoints) <br>_Construct a_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _from an explicit vector of ground points._ |
+|   | [**Grid**](#function-grid-34) (const [**LatRange**](namespaceastrea_1_1trace.md#typedef-latrange) & latRange, const [**LonRange**](namespaceastrea_1_1trace.md#typedef-lonrange) & lonRange, const [**GridType**](namespaceastrea_1_1trace.md#enum-gridtype) & gridType, const Angle & spacing=5.0 \*mp\_units::si::unit\_symbols::deg, const Unitless & weight=0.0 \*mp\_units::one) <br>_Construct a_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _from corner points and a grid type._ |
+|   | [**Grid**](#function-grid-44) (const [**GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md) & region, const [**GridType**](namespaceastrea_1_1trace.md#enum-gridtype) & gridType, const Angle & spacing=5.0 \*mp\_units::si::unit\_symbols::deg, const Unitless & weight=0.0 \*mp\_units::one, const std::optional&lt; [**LatRange**](namespaceastrea_1_1trace.md#typedef-latrange) &gt; & latRange=std::nullopt, const std::optional&lt; [**LonRange**](namespaceastrea_1_1trace.md#typedef-lonrange) &gt; & lonRange=std::nullopt) <br>_Construct a_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _covering a geographic region, such as a country or ocean._ |
 |  [**iterator**](classastrea_1_1trace_1_1Grid.md#typedef-iterator) | [**begin**](#function-begin-12) () <br>_Returns an iterator to the beginning of the ground points in the grid._  |
 |  [**const\_iterator**](classastrea_1_1trace_1_1Grid.md#typedef-const_iterator) | [**begin**](#function-begin-22) () const<br>_Returns a constant iterator to the beginning of the ground points in the grid._  |
 |  [**const\_iterator**](classastrea_1_1trace_1_1Grid.md#typedef-const_iterator) | [**cbegin**](#function-cbegin) () const<br>_Returns a constant iterator to the beginning of the ground points in the grid._  |
@@ -161,7 +162,7 @@ using astrea::trace::Grid< _body_ >::iterator =  typename std::vector<Point>::it
 
 
 
-### function Grid [1/3]
+### function Grid [1/4]
 
 _Default constructor for the_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _class._
 ```C++
@@ -179,7 +180,7 @@ Initializes an empty grid with no ground points.
 
 
 
-### function Grid [2/3]
+### function Grid [2/4]
 
 _Construct a_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _from an explicit vector of ground points._
 ```C++
@@ -206,7 +207,7 @@ inline astrea::trace::Grid::Grid (
 
 
 
-### function Grid [3/3]
+### function Grid [3/4]
 
 _Construct a_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _from corner points and a grid type._
 ```C++
@@ -231,6 +232,53 @@ inline astrea::trace::Grid::Grid (
 * `gridType` [**Grid**](classastrea_1_1trace_1_1Grid.md) generation algorithm. 
 * `spacing` Angular spacing between points (default 5 deg). 
 * `weight` Weighting factor (default 0). 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function Grid [4/4]
+
+_Construct a_ [_**Grid**_](classastrea_1_1trace_1_1Grid.md) _covering a geographic region, such as a country or ocean._
+```C++
+inline astrea::trace::Grid::Grid (
+    const GeoRegion & region,
+    const GridType & gridType,
+    const Angle & spacing=5.0 *mp_units::si::unit_symbols::deg,
+    const Unitless & weight=0.0 *mp_units::one,
+    const std::optional< LatRange > & latRange=std::nullopt,
+    const std::optional< LonRange > & lonRange=std::nullopt
+) 
+```
+
+
+
+Points are laid out with the chosen grid type over the region's bounding box, or over the given ranges when they are provided (to cover part of a region), and only the points inside the region are kept.
+
+
+
+
+**Parameters:**
+
+
+* `region` Region to cover, e.g. [**GeoRegion::country**](classastrea_1_1trace_1_1GeoRegion.md#function-country)("Brazil"). 
+* `gridType` [**Grid**](classastrea_1_1trace_1_1Grid.md) generation algorithm. 
+* `spacing` Angular spacing between points (default 5 deg). 
+* `weight` Weighting factor (default 0). 
+* `latRange` Optional latitude range limiting the grid; defaults to the region's extent. 
+* `lonRange` Optional longitude range limiting the grid; defaults to the region's extent. 
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` If the region is empty. 
 
 
 
@@ -472,7 +520,7 @@ inline GridType astrea::trace::Grid::get_grid_type () const
 
 **Returns:**
 
-GridType The type of grid (uniform, equal area, etc.). 
+[**GridType**](namespaceastrea_1_1trace.md#enum-gridtype) The type of grid (uniform, equal area, etc.). 
 
 
 

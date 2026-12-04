@@ -25,7 +25,13 @@
 
 ## p
 
+* **Polygon** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
 * **Point** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md))
+
+
+## r
+
+* **Ring** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
 
 
 ## s

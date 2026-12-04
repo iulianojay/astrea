@@ -15,10 +15,11 @@
 #include <optional>
 
 #include <astro/frames/definitions/dynamic_frames/tags.hpp>
+#include <astro/state/UserDefinedState.hpp>
 #include <astro/state/attitude/Attitude.hpp>
 #include <astro/state/attitude/Quaternion.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
-#include <astro/systems/property_getters.hpp>
+#include <astro/systems/celestial_body_utilities.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <astro/time/Date.hpp>
 #include <astro/types/typedefs.hpp>
@@ -35,18 +36,30 @@ class State {
   public:
     State() = default;
 
-    State(const OrbitalElements& elements, const Date& epoch, const std::optional<Attitude>& attitude = std::nullopt) :
+    State(
+        const OrbitalElements& elements,
+        const Date& epoch,
+        const std::optional<Attitude>& attitude                 = std::nullopt,
+        const std::optional<UserDefinedState>& userDefinedState = std::nullopt
+    ) :
         _elements(elements),
         _epoch(epoch),
-        _attitude(attitude)
+        _attitude(attitude),
+        _userDefinedState(userDefinedState)
     {
     }
 
     template <IsOrbitalElements T>
-    State(const T& elements, const Date& epoch, const std::optional<Attitude>& attitude = std::nullopt) :
+    State(
+        const T& elements,
+        const Date& epoch,
+        const std::optional<Attitude>& attitude                 = std::nullopt,
+        const std::optional<UserDefinedState>& userDefinedState = std::nullopt
+    ) :
         _elements(elements.template in_frame<frames::primary>(epoch, astrea::astro::get_mu<T::frame.origin>())),
         _epoch(epoch),
-        _attitude(attitude)
+        _attitude(attitude),
+        _userDefinedState(userDefinedState)
     {
     }
 
@@ -59,6 +72,8 @@ class State {
     const std::optional<Attitude>& get_attitude() const { return _attitude; }
 
     const Date& get_epoch() const { return _epoch; }
+
+    const std::optional<UserDefinedState>& get_user_defined_state() const { return _userDefinedState; }
 
     GravParam get_mu() const
     {
@@ -73,19 +88,19 @@ class State {
     template <IsOrbitalElements T>
     void convert_to_set()
     {
-        _elements.convert_to_set<T>(get_mu());
+        _elements.convert_to_set<T>(_epoch, get_mu());
     }
 
     State& convert_to_set(const std::size_t idx)
     {
-        _elements.convert_to_set(idx, get_mu());
+        _elements.convert_to_set(idx, _epoch, get_mu());
         return *this;
     }
 
     State convert_to_set(const std::size_t idx) const
     {
         State newState = *this;
-        newState._elements.convert_to_set(idx, get_mu());
+        newState._elements.convert_to_set(idx, _epoch, get_mu());
         return newState;
     }
 
@@ -98,9 +113,14 @@ class State {
     template <IsOrbitalElements T>
     T in_element_set() const
     {
-        using BaseInPrimary = typename T::template BaseType<frames::primary>;
-        const auto mu       = this->get_mu();
-        return _elements.in_element_set<BaseInPrimary>(mu).template in_frame<T::frame>(_epoch, mu);
+        if constexpr (equivalent(T::frame, frames::primary) || equivalent(T::frame, frames::primary_fixed)) {
+            return _elements.template in_element_set<T>(_epoch, get_mu());
+        }
+        else {
+            const auto cartesianPrimary = _elements.template in_element_set<Cartesian<frames::primary>>(_epoch, get_mu());
+            const auto cartesianTarget = cartesianPrimary.template in_frame<T::frame>(_epoch);
+            return T(cartesianTarget, get_mu());
+        }
     }
 
     RadiusVector<frames::primary> get_position() const
@@ -109,16 +129,9 @@ class State {
     }
 
     template <IsFrame auto _frame_>
-    State& in_frame()
-    {
-        _elements = _elements.in_frame<_frame_>(get_epoch(), get_mu());
-        return *this;
-    }
-
-    template <IsFrame auto _frame_>
     RadiusVector<_frame_> get_position_in_frame() const
     {
-        return get_position().template in_frame<_frame_>(get_epoch());
+        return get_position().template in_frame<_frame_>(_epoch);
     }
 
     VelocityVector<frames::primary> get_velocity() const
@@ -137,17 +150,26 @@ class State {
     {
         std::size_t originalIndex = _elements.index();
         _elements                 = elements;
-        if (convertToOriginal) { _elements.convert_to_set(originalIndex, get_mu()); }
+        if (convertToOriginal) { _elements.convert_to_set(originalIndex, _epoch, get_mu()); }
     }
 
     void set_attitude(const Attitude& attitude) { _attitude = attitude; }
 
     void set_epoch(const Date& epoch) { _epoch = epoch; }
 
+    void set_user_defined_state(const UserDefinedState& userDefinedState) { _userDefinedState = userDefinedState; }
+
+    bool has_attitude() const { return _attitude.has_value(); }
+
+    bool has_user_defined_state() const { return _userDefinedState.has_value(); }
+
+    State interpolate(const Time& thisTime, const Time& otherTime, const State& other, const Time& targetTime) const;
+
   private:
     OrbitalElements _elements; 
     Date _epoch; 
-    std::optional<Attitude> _attitude; 
+    std::optional<Attitude> _attitude;                 
+    std::optional<UserDefinedState> _userDefinedState; 
 
     std::vector<double> force_to_double_vector() const
     {
@@ -156,10 +178,14 @@ class State {
             const auto& attitudeVector = _attitude->force_to_double_vector();
             retval.insert(retval.end(), attitudeVector.begin(), attitudeVector.end());
         }
+        if (_userDefinedState.has_value()) {
+            const auto& userDefinedVector = _userDefinedState->force_to_double_vector();
+            retval.insert(retval.end(), userDefinedVector.begin(), userDefinedVector.end());
+        }
         return retval;
     }
 
-    static State from_double_vector(const std::vector<double>& vec, const std::size_t idx);
+    State from_double_vector(const std::vector<double>& vec, const std::size_t idx) const;
 
     State operator+(const State& other) const;
 
@@ -185,16 +211,22 @@ class StatePartial {
   public:
     StatePartial() = default;
 
-    StatePartial(const Date& epoch, const OrbitalElementPartials& elementPartials, const std::optional<AttitudePartials>& attitudePartial = std::nullopt) :
+    StatePartial(
+        const Date& epoch,
+        const OrbitalElementPartials& elementPartials,
+        const std::optional<AttitudePartials>& attitudePartial                = std::nullopt,
+        const std::optional<UserDefinedStatePartial>& userDefinedStatePartial = std::nullopt
+    ) :
         _epoch(epoch),
         _elementPartials(elementPartials),
-        _attitudePartial(attitudePartial)
+        _attitudePartial(attitudePartial),
+        _userDefinedStatePartial(userDefinedStatePartial)
     {
     }
 
     State operator*(const Time& time) const;
 
-    const Date& get_epoch() const;
+    const Date& get_epoch() const { return _epoch; }
 
     std::vector<double> force_to_double_vector() const
     {
@@ -203,6 +235,10 @@ class StatePartial {
             const auto& attitudeVector = _attitudePartial->force_to_double_vector();
             retval.insert(retval.end(), attitudeVector.begin(), attitudeVector.end());
         }
+        if (_userDefinedStatePartial.has_value()) {
+            const auto& userDefinedVector = _userDefinedStatePartial->force_to_double_vector();
+            retval.insert(retval.end(), userDefinedVector.begin(), userDefinedVector.end());
+        }
         return retval;
     }
 
@@ -210,6 +246,7 @@ class StatePartial {
     Date _epoch; 
     OrbitalElementPartials _elementPartials; 
     std::optional<AttitudePartials> _attitudePartial; 
+    std::optional<UserDefinedStatePartial> _userDefinedStatePartial; 
 };
 
 } // namespace astro

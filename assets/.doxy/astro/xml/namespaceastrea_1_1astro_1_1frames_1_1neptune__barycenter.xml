@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1frames_1_1neptune__barycenter" kind="namespace" language="C++">
     <compoundname>astrea::astro::frames::neptune_barycenter</compoundname>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1neptune__barycenter_1_1icrf" prot="public">astrea::astro::frames::neptune_barycenter::icrf</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1neptune__barycenter_1_1j2000" prot="public">astrea::astro::frames::neptune_barycenter::j2000</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1a9d0333bde59b152e8b6ba91e7c707411" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1neptune__barycenter_1_1icrf" kindref="compound">astrea::astro::frames::neptune_barycenter::icrf</ref></type>
+        <type>astrea::astro::frames::neptune_barycenter::icrf</type>
         <definition>astrea::astro::frames::neptune_barycenter::icrf astrea::astro::frames::neptune_barycenter::icrf</definition>
         <argsstring></argsstring>
         <name>icrf</name>
@@ -17,10 +17,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="241" column="6"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="244" column="6"/>
       </memberdef>
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1a5c708a305a7324e11897e8023128a465" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1neptune__barycenter_1_1j2000" kindref="compound">astrea::astro::frames::neptune_barycenter::j2000</ref></type>
+        <type>astrea::astro::frames::neptune_barycenter::j2000</type>
         <definition>astrea::astro::frames::neptune_barycenter::j2000 astrea::astro::frames::neptune_barycenter::j2000</definition>
         <argsstring></argsstring>
         <name>j2000</name>
@@ -31,13 +31,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="243" column="7"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="246" column="7"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="239" column="1"/>
+    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="242" column="1"/>
   </compounddef>
 </doxygen>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1detail_1_1EventInnerBase" kind="struct" language="C++" prot="public" abstract="yes">
     <compoundname>astrea::astro::detail::EventInnerBase</compoundname>
     <derivedcompoundref refid="structastrea_1_1astro_1_1detail_1_1EventInner" prot="public" virt="non-virtual">astrea::astro::detail::EventInner&lt; T &gt;</derivedcompoundref>
@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="88" column="13" bodyfile="astrea/astro/astro/propagation/event_detection/Event.hpp" bodystart="88" bodyend="88"/>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="104" column="13" bodyfile="astrea/astro/astro/propagation/event_detection/Event.hpp" bodystart="104" bodyend="104"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a11d819b696b5a04c18f07d56f4c9fab3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="95" column="25"/>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="111" column="25"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1ae917d85ee77be2d41702075e7aa24eda" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>Unitless</type>
@@ -95,7 +95,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="106" column="22"/>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="122" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a512dc96d03b31ef0e13e720b73f97b12" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="Event_8hpp_1aa663d0c31f664d7998b65511196df6e7" kindref="member">EventDirection</ref></type>
+        <definition>virtual EventDirection astrea::astro::detail::EventInnerBase::get_event_direction</definition>
+        <argsstring>() const =0</argsstring>
+        <name>get_event_direction</name>
+        <qualifiedname>astrea::astro::detail::EventInnerBase::get_event_direction</qualifiedname>
+        <reimplementedby refid="structastrea_1_1astro_1_1detail_1_1EventInner_1ab9f408df703a7334849cf16b14fa4686">get_event_direction</reimplementedby>
+        <briefdescription>
+<para>Gets the direction of the <ref refid="classastrea_1_1astro_1_1Event" kindref="compound">Event</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="Event_8hpp_1aa663d0c31f664d7998b65511196df6e7" kindref="member">EventDirection</ref> The direction of the <ref refid="classastrea_1_1astro_1_1Event" kindref="compound">Event</ref>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="129" column="28"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a55faf23ad11862a521690ed0d5b6be23" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -116,7 +135,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="114" column="18"/>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="137" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a067c4b36b7b8b89298ba49514c163a21" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -172,7 +191,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="124" column="18"/>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="147" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a9dcc4c25882bb8e41529c8e0bfb21954" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool astrea::astro::detail::EventInnerBase::has_trigger_action</definition>
+        <argsstring>() const =0</argsstring>
+        <name>has_trigger_action</name>
+        <qualifiedname>astrea::astro::detail::EventInnerBase::has_trigger_action</qualifiedname>
+        <reimplementedby refid="structastrea_1_1astro_1_1detail_1_1EventInner_1a61bacc47656d87ee2864c3ad5a1d5fc7">has_trigger_action</reimplementedby>
+        <briefdescription>
+<para>Checks if the <ref refid="classastrea_1_1astro_1_1Event" kindref="compound">Event</ref> has a trigger action. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true If the <ref refid="classastrea_1_1astro_1_1Event" kindref="compound">Event</ref> has a trigger action. </para>
+</simplesect>
+<simplesect kind="return"><para>false If the <ref refid="classastrea_1_1astro_1_1Event" kindref="compound">Event</ref> does not have a trigger action. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="155" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a5c254c74f4d2e78faef761e71e51b301" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase" kindref="compound">EventInnerBase</ref> &gt;</type>
@@ -191,7 +231,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="131" column="29"/>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="162" column="29"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1af7a151a79bfdbaf5537fb9fbfce698c9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>const void *</type>
@@ -210,7 +250,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="138" column="24"/>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="169" column="24"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a80949139a9947bdb9cc1a61d412398b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void *</type>
@@ -229,7 +269,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="145" column="18"/>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="176" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a2228400e93ef15846e3960cf00ec6e1a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>const std::type_info &amp;</type>
@@ -248,7 +288,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="152" column="34"/>
+        <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="183" column="34"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -268,12 +308,14 @@
         <link refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase"/>
       </node>
     </inheritancegraph>
-    <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="83" column="1" bodyfile="astrea/astro/astro/propagation/event_detection/Event.hpp" bodystart="83" bodyend="153"/>
+    <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="99" column="1" bodyfile="astrea/astro/astro/propagation/event_detection/Event.hpp" bodystart="99" bodyend="184"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a5c254c74f4d2e78faef761e71e51b301" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::EventInnerBase</scope><name>clone</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a512dc96d03b31ef0e13e720b73f97b12" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::EventInnerBase</scope><name>get_event_direction</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a11d819b696b5a04c18f07d56f4c9fab3" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::EventInnerBase</scope><name>get_name</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1af7a151a79bfdbaf5537fb9fbfce698c9" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::EventInnerBase</scope><name>get_ptr</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a80949139a9947bdb9cc1a61d412398b2" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::EventInnerBase</scope><name>get_ptr</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a9dcc4c25882bb8e41529c8e0bfb21954" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::EventInnerBase</scope><name>has_trigger_action</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a55faf23ad11862a521690ed0d5b6be23" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::EventInnerBase</scope><name>is_terminal</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1ae917d85ee77be2d41702075e7aa24eda" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::EventInnerBase</scope><name>measure_event</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase_1a067c4b36b7b8b89298ba49514c163a21" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::EventInnerBase</scope><name>trigger_action</name></member>

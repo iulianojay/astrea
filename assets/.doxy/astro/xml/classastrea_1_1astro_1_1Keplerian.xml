@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Keplerian" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Keplerian</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1OrbitalElementsInterface" prot="public" virt="non-virtual">astrea::astro::OrbitalElementsInterface&lt; Keplerian&lt; _frame_ &gt;, Distance, Unitless, Angle, Angle, Angle, Angle &gt;</basecompoundref>
     <includes refid="Keplerian_8hpp" local="no">Keplerian.hpp</includes>
     <templateparamlist>
       <param>
@@ -10,17 +11,10 @@
         <defname>_frame_</defname>
       </param>
     </templateparamlist>
-    <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Keplerian_1a41b5ec6de7bc73453a3f35772f6db363" prot="public" static="no">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>F</declname>
-            <defname>F</defname>
-          </param>
-        </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; F &gt;</type>
-        <definition>using astrea::astro::Keplerian&lt; _frame_ &gt;::BaseType =  Keplerian&lt;F&gt;</definition>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Keplerian_1ad901683407a5ca49782ec5f80b92effb" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" kindref="member">OrbitalElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; _frame_ &gt;, Distance, Unitless, Angle, Angle, Angle, Angle &gt;</type>
+        <definition>using astrea::astro::Keplerian&lt; _frame_ &gt;::BaseType =  OrbitalElementsInterface&lt;Keplerian&lt;_frame_&gt;, Distance, Unitless, Angle, Angle, Angle, Angle&gt;</definition>
         <argsstring></argsstring>
         <name>BaseType</name>
         <qualifiedname>astrea::astro::Keplerian::BaseType</qualifiedname>
@@ -30,27 +24,51 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="51" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="51" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="46" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="46" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="friend">
-      <memberdef kind="friend" id="classastrea_1_1astro_1_1Keplerian_1ac71ddc6f2d42864c6ea75240b1086ffc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>class</type>
-        <definition>friend class OrbitalElements</definition>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Keplerian_1a02ee90d62c5e63659ce37f8e2d7e01a8" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>F</declname>
+            <defname>F</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; F &gt;</type>
+        <definition>using astrea::astro::Keplerian&lt; _frame_ &gt;::Self =  Keplerian&lt;F&gt;</definition>
         <argsstring></argsstring>
-        <name>OrbitalElements</name>
-        <qualifiedname>astrea::astro::Keplerian::OrbitalElements</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
-        </param>
+        <name>Self</name>
+        <qualifiedname>astrea::astro::Keplerian::Self</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="46" column="18" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="46" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="55" bodyend="-1"/>
       </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1Keplerian_1aabca3ae36ec7a6224aeaa676b6ffefd9" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::Keplerian&lt; _frame_ &gt;::frame</definition>
+        <argsstring></argsstring>
+        <name>frame</name>
+        <qualifiedname>astrea::astro::Keplerian::frame</qualifiedname>
+        <initializer>= _frame_</initializer>
+        <briefdescription>
+<para>The reference frame of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="52" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
       <memberdef kind="friend" id="classastrea_1_1astro_1_1Keplerian_1a6ffc563e71a8b165880e168a9e075fdb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
@@ -68,7 +86,7 @@
           <type>std::ostream &amp;</type>
         </param>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian_1aabca3ae36ec7a6224aeaa676b6ffefd9" kindref="member">frame</ref> &gt; const &amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian_1aabca3ae36ec7a6224aeaa676b6ffefd9" kindref="member">frame</ref> &gt; const &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -76,248 +94,34 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="45" column="12"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Keplerian_1aabca3ae36ec7a6224aeaa676b6ffefd9" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Keplerian&lt; _frame_ &gt;::frame</definition>
-        <argsstring></argsstring>
-        <name>frame</name>
-        <qualifiedname>astrea::astro::Keplerian::frame</qualifiedname>
-        <initializer>= _frame_</initializer>
-        <briefdescription>
-<para>The reference frame of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="49" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="49" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Keplerian_1a76bc6667d3b1cd274148ca73cb4a23dc" prot="private" static="no" mutable="no">
-        <type>Distance</type>
-        <definition>Distance astrea::astro::Keplerian&lt; _frame_ &gt;::_semimajor</definition>
-        <argsstring></argsstring>
-        <name>_semimajor</name>
-        <qualifiedname>astrea::astro::Keplerian::_semimajor</qualifiedname>
-        <briefdescription>
-<para>Semimajor axis of the orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="430" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="430" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Keplerian_1a27f0d4c9b7e8bac4c495866f4d40d132" prot="private" static="no" mutable="no">
-        <type>Unitless</type>
-        <definition>Unitless astrea::astro::Keplerian&lt; _frame_ &gt;::_eccentricity</definition>
-        <argsstring></argsstring>
-        <name>_eccentricity</name>
-        <qualifiedname>astrea::astro::Keplerian::_eccentricity</qualifiedname>
-        <briefdescription>
-<para>Eccentricity of the orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="431" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="431" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Keplerian_1a24b924bb2daa4ea48196157cf663a2b2" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Keplerian&lt; _frame_ &gt;::_inclination</definition>
-        <argsstring></argsstring>
-        <name>_inclination</name>
-        <qualifiedname>astrea::astro::Keplerian::_inclination</qualifiedname>
-        <briefdescription>
-<para>Inclination of the orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="432" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="432" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Keplerian_1ad4f87af16b61d36a2a2af436ee1a199f" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Keplerian&lt; _frame_ &gt;::_rightAscension</definition>
-        <argsstring></argsstring>
-        <name>_rightAscension</name>
-        <qualifiedname>astrea::astro::Keplerian::_rightAscension</qualifiedname>
-        <briefdescription>
-<para>Right ascension of the ascending node. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="433" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="433" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Keplerian_1abbc92b733fb9ba97c2a60871480be6ee" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Keplerian&lt; _frame_ &gt;::_argPerigee</definition>
-        <argsstring></argsstring>
-        <name>_argPerigee</name>
-        <qualifiedname>astrea::astro::Keplerian::_argPerigee</qualifiedname>
-        <briefdescription>
-<para>Argument of perigee of the orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="434" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="434" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Keplerian_1af4a212fb89ad9be0ad234c53ebe98b85" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Keplerian&lt; _frame_ &gt;::_trueAnomaly</definition>
-        <argsstring></argsstring>
-        <name>_trueAnomaly</name>
-        <qualifiedname>astrea::astro::Keplerian::_trueAnomaly</qualifiedname>
-        <briefdescription>
-<para>True anomaly of the orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="435" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="435" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="49" column="12"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1ad98ac7cf8c264e1d3437748d670638b5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>astrea::astro::Keplerian&lt; _frame_ &gt;::Keplerian</definition>
-        <argsstring>(Unitless scale=0.0 *astrea::detail::unitless)</argsstring>
+        <argsstring>()=default</argsstring>
         <name>Keplerian</name>
         <qualifiedname>astrea::astro::Keplerian::Keplerian</qualifiedname>
-        <param>
-          <type>Unitless</type>
-          <declname>scale</declname>
-          <defval>0.0 *astrea::detail::unitless</defval>
-        </param>
         <briefdescription>
-<para>Constructs a <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object with default values. </para>
+<para>Default constructor for <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>scale</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>A scaling factor to initialize the elements, typically used for unit conversion. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="58" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="58" bodyend="66"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="62" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a3cc5d4a5d0d3e30e208a658e5f0bf77b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1aa8072912c7fd501c3e4b4662c606501d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>astrea::astro::Keplerian&lt; _frame_ &gt;::Keplerian</definition>
-        <argsstring>(const Distance &amp;semimajor, const Unitless &amp;eccentricity, const Angle &amp;inclination, const Angle &amp;rightAscension, const Angle &amp;argPerigee, const Angle &amp;trueAnomaly)</argsstring>
+        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;other, const GravParam &amp;mu)</argsstring>
         <name>Keplerian</name>
         <qualifiedname>astrea::astro::Keplerian::Keplerian</qualifiedname>
         <param>
-          <type>const Distance &amp;</type>
-          <declname>semimajor</declname>
-        </param>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>eccentricity</declname>
-        </param>
-        <param>
-          <type>const Angle &amp;</type>
-          <declname>inclination</declname>
-        </param>
-        <param>
-          <type>const Angle &amp;</type>
-          <declname>rightAscension</declname>
-        </param>
-        <param>
-          <type>const Angle &amp;</type>
-          <declname>argPerigee</declname>
-        </param>
-        <param>
-          <type>const Angle &amp;</type>
-          <declname>trueAnomaly</declname>
-        </param>
-        <briefdescription>
-<para>Constructs a <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object with specified values. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>semimajor</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The semimajor axis of the orbit. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>eccentricity</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The eccentricity of the orbit. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>inclination</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The inclination of the orbit. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>rightAscension</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The right ascension of the ascending node. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>argPerigee</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The argument of perigee. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>trueAnomaly</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The true anomaly of the orbit. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="78" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="78" bodyend="86"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a48312f17509f8cf38d41848f780ee8fe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Keplerian&lt; _frame_ &gt;::Keplerian</definition>
-        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;elements, const GravParam &amp;mu)</argsstring>
-        <name>Keplerian</name>
-        <qualifiedname>astrea::astro::Keplerian::Keplerian</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>elements</declname>
+          <type>const Keplerian&lt; _frame_ &gt; &amp;</type>
+          <declname>other</declname>
         </param>
         <param>
           <type>const GravParam &amp;</type>
@@ -348,7 +152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="94" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="94" bodyend="97"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="70" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="70" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1abc2d41e2a807fc9e0e1a44c93fde83e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -389,7 +193,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="105" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="71" bodyend="203"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="81" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="30" bodyend="162"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a4ba8fad0ce16aaf8b3977512d65e1e59" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -430,57 +234,58 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="113" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="207" bodyend="240"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="89" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="166" bodyend="199"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1aadc7cf0b428b6eb321bb08b80733c114" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1aea42fe0a2c17dd87bb2f5cccc76511ed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+            <declname>theory</declname>
+            <defname>theory</defname>
+          </param>
+        </templateparamlist>
         <type></type>
         <definition>astrea::astro::Keplerian&lt; _frame_ &gt;::Keplerian</definition>
-        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;)</argsstring>
+        <argsstring>(const MeanKeplerian&lt; _frame_, theory &gt; &amp;mean, const GravParam &amp;mu)</argsstring>
         <name>Keplerian</name>
         <qualifiedname>astrea::astro::Keplerian::Keplerian</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
-          <defname>other</defname>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref>&lt; _frame_, theory &gt; &amp;</type>
+          <declname>mean</declname>
         </param>
-        <briefdescription>
-<para>Copy constructor for <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="170" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="244" bodyend="252"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a0eb840c54a423a04c7ca7cbcddfb1ba5" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Keplerian&lt; _frame_ &gt;::Keplerian</definition>
-        <argsstring>(Keplerian&lt; _frame_ &gt; &amp;&amp;) noexcept</argsstring>
-        <name>Keplerian</name>
-        <qualifiedname>astrea::astro::Keplerian::Keplerian</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;&amp;</type>
-          <defname>other</defname>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
         </param>
+    <requiresclause>(<ref refid="mean__element__utilities_8hpp_1a6eaee836493883ea58bbb1368f3c52a3" kindref="member">has_osculating_conversion</ref>(theory))    </requiresclause>
         <briefdescription>
-<para>Move constructor for <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>. </para>
+<para>Constructs osculating <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements from mean <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
+<para>Available for mean element theories with an osculating conversion. Include <ref refid="MeanKeplerian_8hpp" kindref="compound">MeanKeplerian.hpp</ref> to use.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>other</parametername>
+<parametername>theory</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
+<para>The mean element theory of the mean elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mean</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements to convert. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unused by the current theories. Present for uniformity with the other element set conversions. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -488,69 +293,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="177" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="256" bodyend="264"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1ab722d47dcf0255f3364af9668833eb48" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> &amp;</type>
-        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::operator=</definition>
-        <argsstring>(Keplerian&lt; _frame_ &gt; &amp;&amp;) noexcept</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Keplerian::operator=</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;&amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Move assignment operator for <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&amp; Reference to the current object </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="185" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="268" bodyend="279"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a72b221aa0aefbbd8922a6c43da2edcd3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> &amp;</type>
-        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::operator=</definition>
-        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;)</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Keplerian::operator=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy assignment operator for <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&amp; Reference to the current object </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="193" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="310" bodyend="313"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="102" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.ipp" bodystart="44" bodyend="54"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a7a861357a279509a9c1cb6e41bc98f28" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -566,348 +309,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="200" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1aa4d5db6fb1a6d101b33501ae73082435" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Keplerian&lt; _frame_ &gt;::operator==</definition>
-        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator==</name>
-        <qualifiedname>astrea::astro::Keplerian::operator==</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Checks if two <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> objects are equal. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> objects are equal, false otherwise. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="208" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="317" bodyend="323"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a97aaa2b2d08dca911c8ad0b4df353b03" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Keplerian&lt; _frame_ &gt;::operator!=</definition>
-        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator!=</name>
-        <qualifiedname>astrea::astro::Keplerian::operator!=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Checks if two <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> objects are not equal. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> objects are not equal, false otherwise. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="216" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="326" bodyend="329"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a1075506927599faef30f69c7e58f9116" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::operator+</definition>
-        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator+</name>
-        <qualifiedname>astrea::astro::Keplerian::operator+</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Adds two <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> objects. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> sum. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="224" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="334" bodyend="344"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a1cae10ed80e40d8b2116d0a3ca6fb33d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> &amp;</type>
-        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::operator+=</definition>
-        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;other)</argsstring>
-        <name>operator+=</name>
-        <qualifiedname>astrea::astro::Keplerian::operator+=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Adds another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object to the current one. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object after addition. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="232" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="346" bodyend="355"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a12171864a83ec8f450dcde4acd1ff0ea" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::operator-</definition>
-        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator-</name>
-        <qualifiedname>astrea::astro::Keplerian::operator-</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object from the current one. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> after subtraction. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="240" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="358" bodyend="368"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1aa923524b14c04ea4319dbdb9a0759a64" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> &amp;</type>
-        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::operator-=</definition>
-        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;other)</argsstring>
-        <name>operator-=</name>
-        <qualifiedname>astrea::astro::Keplerian::operator-=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object from the current one. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object after subtraction. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="248" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="370" bodyend="379"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a55d4a213b831d3e0aba35c912f45b1e9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::operator*</definition>
-        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
-        <name>operator*</name>
-        <qualifiedname>astrea::astro::Keplerian::operator*</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>multiplier</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to multiply with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> after multiplication. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="256" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="382" bodyend="387"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a93c05cf88b06d1f49d450808a7f634c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> &amp;</type>
-        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::operator*=</definition>
-        <argsstring>(const Unitless &amp;multiplier)</argsstring>
-        <name>operator*=</name>
-        <qualifiedname>astrea::astro::Keplerian::operator*=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>multiplier</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to multiply with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object after multiplication. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="264" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="389" bodyend="398"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a78fa98ac6b7e25c92801cb145fea7de8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1KeplerianPartial" kindref="compound">KeplerianPartial</ref>&lt; _frame_ &gt;</type>
-        <definition>KeplerianPartial&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::operator/</definition>
-        <argsstring>(const Time &amp;time) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Keplerian::operator/</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>time</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector by a time. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>time</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time value to divide by </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1KeplerianPartial" kindref="compound">KeplerianPartial</ref> after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="272" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="401" bodyend="406"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a7b5345ad63d833993d379543762e5fef" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::operator/</definition>
-        <argsstring>(const Unitless &amp;divisor) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Keplerian::operator/</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector by another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant vector of unitless values after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="280" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="409" bodyend="412"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1aeebfc848837b68a4b8274f9c25880b1d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> &amp;</type>
-        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::operator/=</definition>
-        <argsstring>(const Unitless &amp;divisor)</argsstring>
-        <name>operator/=</name>
-        <qualifiedname>astrea::astro::Keplerian::operator/=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>divisor</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to divide with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="288" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="414" bodyend="423"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="109" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a77423b463feaba05163b7bca3010353e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -926,7 +328,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="293" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="293" bodyend="293"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="114" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="114" bodyend="114"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a3ab0d5d03fb0a7fbbe227e9b956ef4c7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -945,7 +347,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="298" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="298" bodyend="298"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="119" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="119" bodyend="119"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a171943d79d925051d79b94a9c4050748" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -964,7 +366,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="303" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="303" bodyend="303"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="124" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="124" bodyend="124"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a915098af9e12c26d5f9d3e41ad93f87c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -983,7 +385,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="308" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="308" bodyend="308"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="129" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="129" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a5307b1a415f09ef5eb978746ef199a1a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1002,7 +404,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="313" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="313" bodyend="313"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="134" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="134" bodyend="134"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a47b0373f13a9b057acb6f5edff91a364" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1021,7 +423,115 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="318" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="318" bodyend="318"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="139" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="139" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1ab1a232254499d0975cd435125900f09d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::get_semimajor</definition>
+        <argsstring>()</argsstring>
+        <name>get_semimajor</name>
+        <qualifiedname>astrea::astro::Keplerian::get_semimajor</qualifiedname>
+        <briefdescription>
+<para>Get the semimajor axis of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Distance&amp; Reference to the semimajor axis component of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="146" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="146" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a5921e621cc400334295993faad624645" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::get_eccentricity</definition>
+        <argsstring>()</argsstring>
+        <name>get_eccentricity</name>
+        <qualifiedname>astrea::astro::Keplerian::get_eccentricity</qualifiedname>
+        <briefdescription>
+<para>Get the eccentricity of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Unitless&amp; Reference to the eccentricity component of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="153" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="153" bodyend="153"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a7c99c2defdb3b19c8fae123b5ebbeeed" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::get_inclination</definition>
+        <argsstring>()</argsstring>
+        <name>get_inclination</name>
+        <qualifiedname>astrea::astro::Keplerian::get_inclination</qualifiedname>
+        <briefdescription>
+<para>Get the inclination of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Angle&amp; Reference to the inclination component of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="160" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="160" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a5cf6f11dbd9a480261b517ae62c00fdd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::get_right_ascension</definition>
+        <argsstring>()</argsstring>
+        <name>get_right_ascension</name>
+        <qualifiedname>astrea::astro::Keplerian::get_right_ascension</qualifiedname>
+        <briefdescription>
+<para>Get the right ascension of the ascending node of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Angle&amp; Reference to the right ascension component of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="167" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="167" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a6456c64d2343ebbfdc2bf24fa4ca212e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::get_argument_of_perigee</definition>
+        <argsstring>()</argsstring>
+        <name>get_argument_of_perigee</name>
+        <qualifiedname>astrea::astro::Keplerian::get_argument_of_perigee</qualifiedname>
+        <briefdescription>
+<para>Get the argument of perigee of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Angle&amp; Reference to the argument of perigee component of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="174" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="174" bodyend="174"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a85829cfa5ac09778893d068be17c9b9c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Keplerian&lt; _frame_ &gt;::get_true_anomaly</definition>
+        <argsstring>()</argsstring>
+        <name>get_true_anomaly</name>
+        <qualifiedname>astrea::astro::Keplerian::get_true_anomaly</qualifiedname>
+        <briefdescription>
+<para>Get the true anomaly of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Angle&amp; Reference to the true anomaly component of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="181" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="181" bodyend="181"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1abb6124f124eaccf37212efcf209a44cb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Distance &amp;</type>
@@ -1039,7 +549,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="325" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="325" bodyend="325"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="188" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="188" bodyend="188"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a6978daceaa5abb3b6eeb9d41f60b10a7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Unitless &amp;</type>
@@ -1057,7 +567,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="332" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="332" bodyend="332"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="195" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="195" bodyend="195"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a201e28484e9783564c6083ca13ef7848" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Angle &amp;</type>
@@ -1075,7 +585,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="339" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="339" bodyend="339"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="202" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="202" bodyend="202"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a0eaf4377eec4971856a245008fdd60d4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Angle &amp;</type>
@@ -1093,7 +603,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="346" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="346" bodyend="346"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="209" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="209" bodyend="209"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1ad9a3583967c742f613327992aa67bae9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Angle &amp;</type>
@@ -1111,7 +621,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="353" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="353" bodyend="353"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="216" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="216" bodyend="216"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a78dd728f930883242f8c78f8548093e0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Angle &amp;</type>
@@ -1129,7 +639,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="360" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="360" bodyend="360"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="223" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="223" bodyend="223"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a92d87968984c0a9fc753832136208f54" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Angle</type>
@@ -1147,7 +657,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="367" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="282" bodyend="285"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="230" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="202" bodyend="205"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a4de2c145b2699e338df31f58f20edb64" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>MeanMotion</type>
@@ -1178,7 +688,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="375" column="16" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="288" bodyend="292"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="238" column="16" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="208" bodyend="212"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a0cd357630ae7b4af8b5fda229e54e236" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Time</type>
@@ -1209,7 +719,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="383" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="295" bodyend="299"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="246" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="215" bodyend="219"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a25c06fa84f09c393dbe93f71bb7701bb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>SpecificAngularMomentum</type>
@@ -1240,12 +750,72 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="391" column="29" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="302" bodyend="306"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="254" column="29" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="222" bodyend="226"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a127a23cb51731322f6966959d88c8037" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a51c158e92795fef97e64e4735852e645" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>target_frame</declname>
+            <defname>target_frame</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; target_frame &gt;</type>
+        <definition>Keplerian&lt; target_frame &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::in_frame</definition>
+        <argsstring>(const Date &amp;epoch, const GravParam &amp;mu) const</argsstring>
+        <name>in_frame</name>
+        <qualifiedname>astrea::astro::Keplerian::in_frame</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para>Converts this <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state to an equivalent <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state in a different frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Translates first to <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> elements in the current frame, then transforms to <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> elements in the target frame, and finally converts to <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements in the target frame.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>target_frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The target frame. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch at which to evaluate the frame transformation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Keplerian&lt;target_frame&gt; This state expressed in the target frame. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="268" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="268" bodyend="275"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1ab3443a1658ff39177d0822bcf428ecb8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref></type>
         <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::interpolate</definition>
-        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Keplerian&lt; _frame_ &gt; &amp;other, const GravParam &amp;mu, const Time &amp;targetTime) const</argsstring>
+        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Keplerian &amp;other, const Time &amp;targetTime) const</argsstring>
         <name>interpolate</name>
         <qualifiedname>astrea::astro::Keplerian::interpolate</qualifiedname>
         <param>
@@ -1257,12 +827,8 @@
           <declname>otherTime</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref> &amp;</type>
           <declname>other</declname>
-        </param>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
         </param>
         <param>
           <type>const Time &amp;</type>
@@ -1299,14 +865,6 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The gravitational parameter of the central body. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
 <parametername>targetTime</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -1320,227 +878,149 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="405" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="427" bodyend="440"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="288" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="230" bodyend="243"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a4ac31295bb57f512cfc8c563a77880e4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; double &gt;</type>
-        <definition>std::vector&lt; double &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::force_to_double_vector</definition>
-        <argsstring>() const</argsstring>
-        <name>force_to_double_vector</name>
-        <qualifiedname>astrea::astro::Keplerian::force_to_double_vector</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a0b45b91b818e2844615cfd25c11f2ab1" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Keplerian&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Keplerian&lt; _frame_ &gt; &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Keplerian::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
         <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector to a vector of unitless values. </para>
+<para>Copy assignment operator for the Derived_T. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>std::vector&lt;Unitless&gt; Vector containing the semimajor axis, eccentricity, inclination, right ascension, argument of perigee, and true anomaly components of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="413" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="458" bodyend="465"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="57" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="98" bodyend="102"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a51c158e92795fef97e64e4735852e645" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>target_frame</declname>
-            <defname>target_frame</defname>
-          </param>
-        </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; target_frame &gt;</type>
-        <definition>Keplerian&lt; target_frame &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::in_frame</definition>
-        <argsstring>(const Date &amp;epoch, const GravParam &amp;mu) const</argsstring>
-        <name>in_frame</name>
-        <qualifiedname>astrea::astro::Keplerian::in_frame</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1ae544bc98a053ca15966af1d74f251ace" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Keplerian&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(Keplerian&lt; _frame_ &gt; &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Keplerian::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>epoch</declname>
-        </param>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
+          <type><ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; _frame_ &gt; &amp;&amp;</type>
+          <declname>other</declname>
         </param>
         <briefdescription>
-<para>Converts this <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state to <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements expressed in a different frame. </para>
+<para>Move assignment operator for the Derived_T. </para>
         </briefdescription>
         <detaileddescription>
-<para>First converts to <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> in the native frame, applies the physical frame transformation, then converts the result back to <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements.</para>
-<para><parameterlist kind="templateparam"><parameteritem>
+<para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>target_frame</parametername>
+<parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The target frame. </para>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="57" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="110" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a1a5c61c51abe41d9727fe8a56ad989ed" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Keplerian&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Keplerian::operator=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>epoch</parametername>
+<parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The epoch at which to evaluate the frame transformation. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The gravitational parameter of the central body. </para>
+<para>The Derived_T to copy from. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Keplerian&lt;target_frame&gt; This state expressed in the target frame. </para>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="427" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="541" bodyend="545"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="57" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="125" bodyend="129"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a3b311c64479be591b5e9f817a7454332" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::LEO</definition>
-        <argsstring>()</argsstring>
-        <name>LEO</name>
-        <qualifiedname>astrea::astro::Keplerian::LEO</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a6537592192c523fa3f40cb33915c74e8" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" kindref="member">Keplerian</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Keplerian&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Keplerian&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(Derived_U &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Keplerian::operator=</qualifiedname>
+        <param>
+          <type>Derived_U &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
         <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for a LEO orbit. </para>
+<para>Move assignment operator for compatible Derived_Ts. </para>
         </briefdescription>
         <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
+<para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>mu</parametername>
+<parametername>elements_u</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Gravitational parameter of the central body </para>
+<para>The types of the elements in the other Derived_T. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector for a LEO orbit. </para>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="123" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="30" bodyend="36"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a647afdfe73bbb6283af5bbfad255d6ed" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::LMEO</definition>
-        <argsstring>()</argsstring>
-        <name>LMEO</name>
-        <qualifiedname>astrea::astro::Keplerian::LMEO</qualifiedname>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for a LMEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector for a LMEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="133" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="38" bodyend="44"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1aa48aa265362d95cae3223d852dd8c37d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::GPS</definition>
-        <argsstring>()</argsstring>
-        <name>GPS</name>
-        <qualifiedname>astrea::astro::Keplerian::GPS</qualifiedname>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for a GPS orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector for a GPS orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="143" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="46" bodyend="52"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a424a6da8bc5228a9843365b61989729d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::HMEO</definition>
-        <argsstring>()</argsstring>
-        <name>HMEO</name>
-        <qualifiedname>astrea::astro::Keplerian::HMEO</qualifiedname>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for a HMEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector for a HMEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="153" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="54" bodyend="60"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a0e4211691db05ea80d131cf09524e419" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::GEO</definition>
-        <argsstring>()</argsstring>
-        <name>GEO</name>
-        <qualifiedname>astrea::astro::Keplerian::GEO</qualifiedname>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for a GEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> Predefined <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector for a GEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="163" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="62" bodyend="68"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="57" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="140" bodyend="144"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1558,7 +1038,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="442" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="468" bodyend="474"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="296" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="261" bodyend="267"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1a4248c0f90fd444c57a36d108cb842b45" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Angle</type>
@@ -1613,40 +1093,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="452" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="443" bodyend="455"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Keplerian_1aea313f717933db2edd2bf0a28a4ecf8f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref></type>
-        <definition>Keplerian&lt; _frame_ &gt; astrea::astro::Keplerian&lt; _frame_ &gt;::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::Keplerian::from_double_vector</qualifiedname>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-<para>Creates a <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object from a vector of unitless values. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>vec</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Vector containing the components of the <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state vector. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> Constructed <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> object. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="461" column="22" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="477" bodyend="485"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="306" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="246" bodyend="258"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1655,66 +1102,99 @@
     <detaileddescription>
 <para>The <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements are a set of six parameters that describe the orbit of a celestial body. They include the semimajor axis, eccentricity, inclination, right ascension of the ascending node, argument of perigee, and true anomaly. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="42" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="42" bodyend="462"/>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::Keplerian&lt; _frame_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Keplerian"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::OrbitalElementsInterface&lt; Keplerian&lt; _frame_ &gt;, Distance, Unitless, Angle, Angle, Angle, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::Keplerian&lt; _frame_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Keplerian"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::OrbitalElementsInterface&lt; Keplerian&lt; _frame_ &gt;, Distance, Unitless, Angle, Angle, Angle, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="44" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="44" bodyend="307"/>
     <listofallmembers>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1abbc92b733fb9ba97c2a60871480be6ee" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>_argPerigee</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a27f0d4c9b7e8bac4c495866f4d40d132" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>_eccentricity</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a24b924bb2daa4ea48196157cf663a2b2" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>_inclination</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1ad4f87af16b61d36a2a2af436ee1a199f" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>_rightAscension</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a76bc6667d3b1cd274148ca73cb4a23dc" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>_semimajor</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1af4a212fb89ad9be0ad234c53ebe98b85" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>_trueAnomaly</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a41b5ec6de7bc73453a3f35772f6db363" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>BaseType</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a4ac31295bb57f512cfc8c563a77880e4" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ab3ef3325507b334245c21810322c4900" prot="protected" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ade07ac140f0423628115f9dd239f10a3" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1ad901683407a5ca49782ec5f80b92effb" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a03b0868b00b6c556234109a55491d902" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>dot</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a599d3ba3c64173bb0d10e8176a83a137" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1add3164a042276e0c7ae0247e6503eaec" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0dd56910a8fb22554df3c550fc4e133f" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1aabca3ae36ec7a6224aeaa676b6ffefd9" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1aea313f717933db2edd2bf0a28a4ecf8f" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>from_double_vector</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a0e4211691db05ea80d131cf09524e419" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>GEO</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af3a2d7595b06cd3ce474cb45b075deab" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a6456c64d2343ebbfdc2bf24fa4ca212e" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_argument_of_perigee</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1ad9a3583967c742f613327992aa67bae9" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_argument_of_perigee</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a5921e621cc400334295993faad624645" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_eccentricity</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a6978daceaa5abb3b6eeb9d41f60b10a7" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_eccentricity</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a7c99c2defdb3b19c8fae123b5ebbeeed" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_inclination</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a201e28484e9783564c6083ca13ef7848" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_inclination</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a92d87968984c0a9fc753832136208f54" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_mean_anomaly</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a4de2c145b2699e338df31f58f20edb64" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_mean_motion</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a0cd357630ae7b4af8b5fda229e54e236" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_orbital_period</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a5cf6f11dbd9a480261b517ae62c00fdd" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_right_ascension</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a0eaf4377eec4971856a245008fdd60d4" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_right_ascension</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1ab1a232254499d0975cd435125900f09d" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_semimajor</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1abb6124f124eaccf37212efcf209a44cb" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_semimajor</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a25c06fa84f09c393dbe93f71bb7701bb" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_specific_angular_momentum</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a85829cfa5ac09778893d068be17c9b9c" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_true_anomaly</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a78dd728f930883242f8c78f8548093e0" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_true_anomaly</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1aa48aa265362d95cae3223d852dd8c37d" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>GPS</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a424a6da8bc5228a9843365b61989729d" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>HMEO</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a51c158e92795fef97e64e4735852e645" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>in_frame</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a127a23cb51731322f6966959d88c8037" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>interpolate</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1ab3443a1658ff39177d0822bcf428ecb8" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>interpolate</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a4248c0f90fd444c57a36d108cb842b45" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>interpolate_angle</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1ad98ac7cf8c264e1d3437748d670638b5" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a3cc5d4a5d0d3e30e208a658e5f0bf77b" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a48312f17509f8cf38d41848f780ee8fe" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a245a1420d858c129b658dc06e967d05e" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1aa8072912c7fd501c3e4b4662c606501d" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1abc2d41e2a807fc9e0e1a44c93fde83e5" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a4ba8fad0ce16aaf8b3977512d65e1e59" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1aadc7cf0b428b6eb321bb08b80733c114" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a0eb840c54a423a04c7ca7cbcddfb1ba5" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a3b311c64479be591b5e9f817a7454332" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>LEO</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a647afdfe73bbb6283af5bbfad255d6ed" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>LMEO</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a97aaa2b2d08dca911c8ad0b4df353b03" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator!=</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a55d4a213b831d3e0aba35c912f45b1e9" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator*</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a93c05cf88b06d1f49d450808a7f634c2" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator*=</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a1075506927599faef30f69c7e58f9116" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator+</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a1cae10ed80e40d8b2116d0a3ca6fb33d" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator+=</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a12171864a83ec8f450dcde4acd1ff0ea" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator-</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1aa923524b14c04ea4319dbdb9a0759a64" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator-=</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a78fa98ac6b7e25c92801cb145fea7de8" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a7b5345ad63d833993d379543762e5fef" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1aeebfc848837b68a4b8274f9c25880b1d" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1aea42fe0a2c17dd87bb2f5cccc76511ed" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Keplerian</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1afe97e3e4143064d32813894c35c4abb3" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2349d7a211a72ecdff582b9383dcc0e6" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af51382d8d1505591c7b64a48b98af375" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a5580badc02626325b3a943702285e5c7" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3297eb8aea8de9fb0607a92d6be9410f" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1aa711a5195088e02f062509280cd4ef00" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a72f14b3fd8c6dbdaab927b46c4b6d924" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a6e503a6323c018ec0f9de09004ad5d20" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a96f4fdab9465c9cad3e498874805b13a" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a42c24b6337c6becdf2342fff8daa419c" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a6d88b727236db2bbd6cb1d286efa4d21" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator/=</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a6ffc563e71a8b165880e168a9e075fdb" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator&lt;&lt;</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1ab722d47dcf0255f3364af9668833eb48" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1a72b221aa0aefbbd8922a6c43da2edcd3" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1aa4d5db6fb1a6d101b33501ae73082435" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator==</name></member>
-      <member refid="classastrea_1_1astro_1_1Keplerian_1ac71ddc6f2d42864c6ea75240b1086ffc" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>OrbitalElements</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a0b45b91b818e2844615cfd25c11f2ab1" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1ae544bc98a053ca15966af1d74f251ace" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a1a5c61c51abe41d9727fe8a56ad989ed" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a6537592192c523fa3f40cb33915c74e8" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af5fd5211a01061a088dd447225825b1f" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a970aad37822555171c4c25cf61fe3bda" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a522df17386962ec4a93801cc0bff7668" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ad2a90b244bf3d13bc40b969648100f62" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>OrbitalElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1Keplerian_1a02ee90d62c5e63659ce37f8e2d7e01a8" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>Self</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a5307b1a415f09ef5eb978746ef199a1a" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>set_argument_of_perigee</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a3ab0d5d03fb0a7fbbe227e9b956ef4c7" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>set_eccentricity</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a171943d79d925051d79b94a9c4050748" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>set_inclination</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a915098af9e12c26d5f9d3e41ad93f87c" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>set_right_ascension</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a77423b463feaba05163b7bca3010353e" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>set_semimajor</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a47b0373f13a9b057acb6f5edff91a364" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>set_true_anomaly</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af8d202cdc4fd314ba2899997c7369b73" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>transpose</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a0ab0afdf24dee8177beab37628aa0882" prot="private" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>wrap_angles</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a7a861357a279509a9c1cb6e41bc98f28" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>~Keplerian</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1aa5775efe29dab5e705fe6f6c3ccebc5a" prot="public" virt="virtual"><scope>astrea::astro::Keplerian</scope><name>~OrbitalElementsInterface</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

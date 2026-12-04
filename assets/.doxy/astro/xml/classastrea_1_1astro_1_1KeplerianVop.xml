@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1KeplerianVop" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::KeplerianVop</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1EquationsOfMotion" prot="public" virt="non-virtual">astrea::astro::EquationsOfMotion</basecompoundref>
@@ -21,21 +21,6 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="87" column="20" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" bodystart="87" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1KeplerianVop_1af2c8395f3d1a1b23c6e1320df3032a33" prot="private" static="no" mutable="no">
-        <type>GravParam</type>
-        <definition>GravParam astrea::astro::KeplerianVop::mu</definition>
-        <argsstring></argsstring>
-        <name>mu</name>
-        <qualifiedname>astrea::astro::KeplerianVop::mu</qualifiedname>
-        <briefdescription>
-<para>Gravitational parameter of the central body. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="88" column="15" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" bodystart="88" bodyend="-1"/>
-      </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1KeplerianVop_1af88bb2697097f99d2f4bd1502a361bc5" prot="private" static="no" mutable="no">
         <type>bool</type>
         <definition>bool astrea::astro::KeplerianVop::doWarn</definition>
@@ -49,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="89" column="10" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" bodystart="89" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="88" column="10" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" bodystart="88" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -126,11 +111,11 @@
           <declname>vehicle</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a5aa05e5cfe7a19c3304a534401cf2fc1" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a5c30f20c30b19a4bc1f9b5be60baa9cf" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
           <declname>perts</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a5aa05e5cfe7a19c3304a534401cf2fc1" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a5c30f20c30b19a4bc1f9b5be60baa9cf" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
           <declname>control</declname>
         </param>
         <briefdescription>
@@ -179,8 +164,8 @@ Dr. Kira Abercromby, Orbits 351: Advanced Orbital Mechanics, Lecture 2: Variatio
         <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="62" column="28" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.cpp" bodystart="44" bodyend="107"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1KeplerianVop_1a35f1fc62fb95a00ca036bc29b519a714" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>constexpr std::size_t</type>
-        <definition>constexpr std::size_t astrea::astro::KeplerianVop::get_expected_set_id</definition>
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::KeplerianVop::get_expected_set_id</definition>
         <argsstring>() const override</argsstring>
         <name>get_expected_set_id</name>
         <qualifiedname>astrea::astro::KeplerianVop::get_expected_set_id</qualifiedname>
@@ -198,7 +183,7 @@ Dr. Kira Abercromby, Orbits 351: Advanced Orbital Mechanics, Lecture 2: Variatio
         <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="74" column="27" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" bodystart="74" bodyend="77"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1KeplerianVop_1a5fa51d501f27a4b9831182d7cc7186fa" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion" kindref="compound">EquationsOfMotion</ref> &gt;</type>
+        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" kindref="member">EquationsOfMotion</ref> &gt;</type>
         <definition>std::unique_ptr&lt; EquationsOfMotion &gt; astrea::astro::KeplerianVop::clone</definition>
         <argsstring>() const override</argsstring>
         <name>clone</name>
@@ -257,7 +242,7 @@ Dr. Kira Abercromby, Orbits 351: Advanced Orbital Mechanics, Lecture 2: Variatio
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="97" column="10" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.cpp" bodystart="109" bodyend="124"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="96" column="10" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.cpp" bodystart="109" bodyend="124"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -296,7 +281,7 @@ Dr. Kira Abercromby, Orbits 351: Advanced Orbital Mechanics, Lecture 2: Variatio
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="34" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" bodystart="34" bodyend="98"/>
+    <location file="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" line="34" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp" bodystart="34" bodyend="97"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1KeplerianVop_1a29727d9a90739a8dd41717de4c3ef617" prot="private" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>check_degenerate</name></member>
       <member refid="classastrea_1_1astro_1_1KeplerianVop_1a247118b792b293482d3b1950fd357353" prot="private" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>checkTol</name></member>
@@ -304,14 +289,16 @@ Dr. Kira Abercromby, Orbits 351: Advanced Orbital Mechanics, Lecture 2: Variatio
       <member refid="classastrea_1_1astro_1_1KeplerianVop_1a49e1955be313e89794276b528633bd34" prot="public" virt="virtual"><scope>astrea::astro::KeplerianVop</scope><name>compute_dynamics</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1afe9c17968d211df71622538a6773198b" prot="public" virt="virtual"><scope>astrea::astro::KeplerianVop</scope><name>compute_kinematics</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a6ce5bf0e6d75ba1061654281151ad604" prot="public" virt="virtual"><scope>astrea::astro::KeplerianVop</scope><name>compute_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" virt="virtual"><scope>astrea::astro::KeplerianVop</scope><name>compute_user_defined_state_partials</name></member>
       <member refid="classastrea_1_1astro_1_1KeplerianVop_1af88bb2697097f99d2f4bd1502a361bc5" prot="private" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>doWarn</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a4eec33fb06db4d14c79cdfb0926cf3f4" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a7a83d5daad504e281d7edf9bb56c6b7b" prot="protected" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>forces</name></member>
       <member refid="classastrea_1_1astro_1_1KeplerianVop_1a35f1fc62fb95a00ca036bc29b519a714" prot="public" virt="virtual"><scope>astrea::astro::KeplerianVop</scope><name>get_expected_set_id</name></member>
       <member refid="classastrea_1_1astro_1_1KeplerianVop_1a0cfd7b7924a6f08d1eda5f93b638a264" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>KeplerianVop</name></member>
-      <member refid="classastrea_1_1astro_1_1KeplerianVop_1af2c8395f3d1a1b23c6e1320df3032a33" prot="private" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>mu</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ac1569de5b87e21bb5812c3f28e695396" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>operator()</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a45301935dda9567580f784a696a68202" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>set_user_defined_state_partial_function</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1aaea4322ced8fa258eba1fdad56c95594" prot="protected" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>udsPartialFunc</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ad66256a4c474903ebdb258eb9c2b94dc" prot="public" virt="virtual"><scope>astrea::astro::KeplerianVop</scope><name>~EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1KeplerianVop_1afbfadf10ec06652fe20b4a372052d69e" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianVop</scope><name>~KeplerianVop</name></member>
     </listofallmembers>

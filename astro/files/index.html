@@ -6279,6 +6279,7 @@ You're not viewing the latest version.
 <li><strong>file</strong> <a href="../tags_8hpp/"><strong>tags.hpp</strong></a> <em>Header file for dynamic body frame tags.</em>     </li>
 </ul>
 </li>
+<li><strong>file</strong> <a href="../axes_8hpp/"><strong>axes.hpp</strong></a> <em>Definition for axes in astrea.</em>     </li>
 <li><strong>file</strong> <a href="../body__centered__inertial__frames_8hpp/"><strong>body_centered_inertial_frames.hpp</strong></a> <em>Header file for all (most? common?) body-centered inertial frames.</em>     </li>
 <li><strong>file</strong> <a href="../body__fixed__frames_8hpp/"><strong>body_fixed_frames.hpp</strong></a> <em>Header file for body-fixed frames. Just ECEF right now.</em>     </li>
 <li><strong>file</strong> <a href="../defined__rotations_8hpp/"><strong>defined_rotations.hpp</strong></a> <em>Header file for defined rotations between common frames.</em>     </li>
@@ -6441,16 +6442,14 @@ You're not viewing the latest version.
 <li><strong>file</strong> <a href="../State_8hpp/"><strong>State.hpp</strong></a> <em>Class representing the state of an astronomical object.</em>     </li>
 <li><strong>file</strong> <a href="../StateHistory_8cpp/"><strong>StateHistory.cpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../StateHistory_8hpp/"><strong>StateHistory.hpp</strong></a> <em>Header file for StateHistory class.</em>     </li>
+<li><strong>file</strong> <a href="../UserDefinedState_8hpp/"><strong>UserDefinedState.hpp</strong></a> <em>Type-erased wrapper for user-defined state extensions.</em>     </li>
+<li><strong>file</strong> <a href="../UserDefinedStatePartial_8hpp/"><strong>UserDefinedStatePartial.hpp</strong></a> <em>Type-erased wrapper for user-defined state partial extensions.</em>     </li>
 <li><strong>file</strong> <a href="../angular__elements_8hpp/"><strong>angular_elements.hpp</strong></a> <em>Utility header to include all angular element headers.</em> </li>
 <li><strong>dir</strong> <a href="../dir_8f2f7499654791f4fc4240f01fb9baf6/"><strong>angular_elements</strong></a>     <ul>
 <li><strong>file</strong> <a href="../Cylindrical_8hpp/"><strong>Cylindrical.hpp</strong></a> <em>This file defines the Cylindrical class and its associated methods.</em>     </li>
-<li><strong>file</strong> <a href="../Cylindrical_8ipp/"><strong>Cylindrical.ipp</strong></a>     </li>
 <li><strong>file</strong> <a href="../Geocentric_8hpp/"><strong>Geocentric.hpp</strong></a> <em>This file defines the Geocentric class and its associated methods.</em>     </li>
-<li><strong>file</strong> <a href="../Geocentric_8ipp/"><strong>Geocentric.ipp</strong></a>     </li>
 <li><strong>file</strong> <a href="../Geodetic_8hpp/"><strong>Geodetic.hpp</strong></a> <em>This file defines the Geodetic class and its associated methods.</em>     </li>
-<li><strong>file</strong> <a href="../Geodetic_8ipp/"><strong>Geodetic.ipp</strong></a>     </li>
 <li><strong>file</strong> <a href="../Spherical_8hpp/"><strong>Spherical.hpp</strong></a> <em>This file defines the Spherical class and its associated methods.</em>     </li>
-<li><strong>file</strong> <a href="../Spherical_8ipp/"><strong>Spherical.ipp</strong></a>     </li>
 </ul>
 </li>
 <li><strong>dir</strong> <a href="../dir_d187d1a6cf435d7a067093cc1f3d7926/"><strong>attitude</strong></a>     <ul>
@@ -6460,6 +6459,34 @@ You're not viewing the latest version.
 <li><strong>file</strong> <a href="../EulerAngles_8hpp/"><strong>EulerAngles.hpp</strong></a> <em>Class representing a sequence of angles (either Euler or Tait-Bryan) for attitude transformations between state/frames.</em>     </li>
 <li><strong>file</strong> <a href="../EulerAngles_8ipp/"><strong>EulerAngles.ipp</strong></a> <em>Class representing a sequence of angles (either Euler or Tait-Bryan) for attitude transformations between state/frames.</em>     </li>
 <li><strong>file</strong> <a href="../Quaternion_8hpp/"><strong>Quaternion.hpp</strong></a> <em>Class representing a quaternion for attitude transformations between state/frames.</em>     </li>
+</ul>
+</li>
+<li><strong>dir</strong> <a href="../dir_ea9aed3cba2b3a23cdf23ac27b695596/"><strong>framework</strong></a>     <ul>
+<li><strong>file</strong> <a href="../AngularElementsInterface_8hpp/"><strong>AngularElementsInterface.hpp</strong></a> <em>This file defines the AngularElementsInterface class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../ElementMatrix_8hpp/"><strong>ElementMatrix.hpp</strong></a> <em>Header file for the ElementMatrix module.</em>     </li>
+<li><strong>file</strong> <a href="../MeanElementsInterface_8hpp/"><strong>MeanElementsInterface.hpp</strong></a> <em>This file defines the MeanElementsInterface class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../OrbitalElementsInterface_8hpp/"><strong>OrbitalElementsInterface.hpp</strong></a> <em>This file defines the OrbitalElementsInterface class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../StateSpec_8hpp/"><strong>StateSpec.hpp</strong></a> <em>This file defines the StateSpec class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../element__matrix__concepts_8hpp/"><strong>element_matrix_concepts.hpp</strong></a> <em>Header file for the ElementMatrix concepts.</em>     </li>
+</ul>
+</li>
+<li><strong>dir</strong> <a href="../dir_5d9152e416ade7e7963a7f26c70cbc13/"><strong>mean_elements</strong></a>     <ul>
+<li><strong>file</strong> <a href="../MeanDelaunay_8hpp/"><strong>MeanDelaunay.hpp</strong></a> <em>This file defines the MeanDelaunay class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../MeanDelaunay_8ipp/"><strong>MeanDelaunay.ipp</strong></a>     </li>
+<li><strong>file</strong> <a href="../MeanDsstEquinoctial_8hpp/"><strong>MeanDsstEquinoctial.hpp</strong></a> <em>This file defines the MeanDsstEquinoctial class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../MeanDsstEquinoctial_8ipp/"><strong>MeanDsstEquinoctial.ipp</strong></a>     </li>
+<li><strong>file</strong> <a href="../MeanEquinoctial_8hpp/"><strong>MeanEquinoctial.hpp</strong></a> <em>This file defines the MeanEquinoctial class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../MeanEquinoctial_8ipp/"><strong>MeanEquinoctial.ipp</strong></a>     </li>
+<li><strong>file</strong> <a href="../MeanKeplerian_8hpp/"><strong>MeanKeplerian.hpp</strong></a> <em>This file defines the MeanKeplerian class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../MeanKeplerian_8ipp/"><strong>MeanKeplerian.ipp</strong></a>     </li>
+<li><strong>file</strong> <a href="../MeanMotionKeplerian_8hpp/"><strong>MeanMotionKeplerian.hpp</strong></a> <em>This file defines the MeanMotionKeplerian class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../MeanMotionKeplerian_8ipp/"><strong>MeanMotionKeplerian.ipp</strong></a>     </li>
+<li><strong>file</strong> <a href="../MeanNonsingular_8hpp/"><strong>MeanNonsingular.hpp</strong></a> <em>This file defines the MeanNonsingular class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../MeanNonsingular_8ipp/"><strong>MeanNonsingular.ipp</strong></a>     </li>
+<li><strong>file</strong> <a href="../MeanPoincare_8hpp/"><strong>MeanPoincare.hpp</strong></a> <em>This file defines the MeanPoincare class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../MeanPoincare_8ipp/"><strong>MeanPoincare.ipp</strong></a>     </li>
+<li><strong>file</strong> <a href="../mean__element__conversions_8hpp/"><strong>mean_element_conversions.hpp</strong></a> <em>Conversions between osculating and mean Keplerian elements.</em>     </li>
+<li><strong>file</strong> <a href="../mean__element__utilities_8hpp/"><strong>mean_element_utilities.hpp</strong></a> <em>Utilities for working with mean element theories.</em>     </li>
 </ul>
 </li>
 <li><strong>dir</strong> <a href="../dir_dce17fbadb9e43f0864b0608daddb5e0/"><strong>orbital_data_formats</strong></a>     <ul>
@@ -6481,6 +6508,7 @@ You're not viewing the latest version.
 </ul>
 </li>
 <li><strong>file</strong> <a href="../attitude_8hpp/"><strong>attitude.hpp</strong></a> <em>Header file for the attitude module.</em> </li>
+<li><strong>file</strong> <a href="../mean__elements_8hpp/"><strong>mean_elements.hpp</strong></a> <em>Utility header to include all mean element headers.</em> </li>
 <li><strong>file</strong> <a href="../orbital__data__formats_8hpp/"><strong>orbital_data_formats.hpp</strong></a> <em>Utility header to include all orbital data format headers.</em> </li>
 <li><strong>file</strong> <a href="../orbital__elements_8hpp/"><strong>orbital_elements.hpp</strong></a> <em>Utility header to include all orbital element headers.</em> </li>
 </ul>
@@ -6545,8 +6573,10 @@ You're not viewing the latest version.
 </li>
 <li><strong>file</strong> <a href="../barycenters_8hpp/"><strong>barycenters.hpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../celestial__bodies_8hpp/"><strong>celestial_bodies.hpp</strong></a> <em>Header file that includes all planetary bodies.</em> </li>
-<li><strong>file</strong> <a href="../default__property__getters_8hpp/"><strong>default_property_getters.hpp</strong></a> <em>Keplerian-approximation fallback implementations for get_position_at / get_velocity_at.</em>     </li>
-<li><strong>file</strong> <a href="../property__getters_8hpp/"><strong>property_getters.hpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../celestial__bodies__impl_8hpp/"><strong>celestial_bodies_impl.hpp</strong></a> <em>Header file that includes all planetary body declarations and definitions.</em> </li>
+<li><strong>file</strong> <a href="../celestial__body__utilities_8hpp/"><strong>celestial_body_utilities.hpp</strong></a> <em>Template function definitions for celestial body property accessors and orbital computations.</em>     </li>
+<li><strong>file</strong> <a href="../default__celestial__body__orbits_8hpp/"><strong>default_celestial_body_orbits.hpp</strong></a> <em>Keplerian-approximation fallback implementations for get_position_at / get_velocity_at.</em>     </li>
+<li><strong>file</strong> <a href="../eop__interpolation_8hpp/"><strong>eop_interpolation.hpp</strong></a> <em>Linear interpolation of the tabulated Earth Orientation Parameters.</em>     </li>
 <li><strong>file</strong> <a href="../system__concepts_8hpp/"><strong>system_concepts.hpp</strong></a> <em>Definitions for system concepts and other compile-time utilities.</em>     </li>
 <li><strong>file</strong> <a href="../system__utilities_8hpp/"><strong>system_utilities.hpp</strong></a>     </li>
 </ul>
@@ -6561,6 +6591,8 @@ You're not viewing the latest version.
 <li><strong>file</strong> <a href="../GeocentricCoordinateTimeClock_8hpp/"><strong>GeocentricCoordinateTimeClock.hpp</strong></a> <em>A clock implementation for Geocentric Coordinate Time (TCG).</em>     </li>
 <li><strong>file</strong> <a href="../JulianDateClock_8hpp/"><strong>JulianDateClock.hpp</strong></a> <em>A clock implementation for Julian Dates. Adapted from</em> <a href="https://stackoverflow.com/questions/33964461/handling-julian-days-in-c11-14">https://stackoverflow.com/questions/33964461/handling-julian-days-in-c11-14</a> <em>.</em>    </li>
 <li><strong>file</strong> <a href="../TerrestrialTimeClock_8hpp/"><strong>TerrestrialTimeClock.hpp</strong></a> <em>A clock implementation for Terrestrial Time (TT).</em>     </li>
+<li><strong>file</strong> <a href="../UT1Clock_8cpp/"><strong>UT1Clock.cpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../UT1Clock_8hpp/"><strong>UT1Clock.hpp</strong></a> <em>Clock implementation for Universal Time (UT1).</em>     </li>
 </ul>
 </li>
 <li><strong>file</strong> <a href="../clocks_8hpp/"><strong>clocks.hpp</strong></a> <em>A collection of clock implementations for various time scales.</em> </li>

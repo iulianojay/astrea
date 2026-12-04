@@ -24,6 +24,7 @@
 #include <astro/frames/framework/DirectionCosineMatrix.hpp>
 #include <astro/frames/framework/frame_concepts.hpp>
 #include <astro/state/attitude/EulerAngles.hpp>
+#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/enums.hpp>
 
 namespace astrea {
@@ -241,8 +242,8 @@ class Quaternion {
 
     Quaternion<in_frame, out_frame>& operator/=(const Unitless& scalar) { return *this; }
 
-    template <IsFrame auto out_frameu_>
-    Quaternion<in_frame, out_frameu_> operator*(const Quaternion<out_frame, out_frameu_>& other) const
+    template <IsFrame auto in_frame_u>
+    Quaternion<in_frame_u, out_frame> operator*(const Quaternion<in_frame_u, in_frame>& other) const
     {
         const auto& x1 = _u.get_x();
         const auto& y1 = _u.get_y();
@@ -311,6 +312,8 @@ class Quaternion {
 
     const CartesianVector<Unitless, in_frame>& get_vector_part() const { return _u; }
 
+    UniformElementArray<4, Unitless> force_to_element_array() const { return { _s, _u[0], _u[1], _u[2] }; }
+
     std::vector<double> force_to_double_vector() const
     {
         return { _s.numerical_value_in(_s.unit),
@@ -373,14 +376,6 @@ class Quaternion {
         _u[1] *= scale;
         _u[2] *= scale;
     }
-
-    static Quaternion<in_frame, out_frame> from_double_vector(const std::vector<double>& vec)
-    {
-        if (vec.size() != 4) {
-            throw std::invalid_argument("Input vector must have exactly 4 components to convert to a Quaternion.");
-        }
-        return { vec[0], vec[1], vec[2], vec[3] };
-    }
 };
 
 template <IsFrame auto _in_frame_, IsFrame auto _out_frame_>
@@ -407,6 +402,11 @@ class QuaternionPartial {
     Quaternion<in_frame, out_frame> operator*(const Time& dt) const
     {
         return Quaternion<in_frame, out_frame>{ _sDot * dt, _uDot * dt };
+    }
+
+    ElementMatrix<4, 1, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime> force_to_element_array() const
+    {
+        return { _sDot, _uDot[0], _uDot[1], _uDot[2] };
     }
 
     std::vector<double> force_to_double_vector() const

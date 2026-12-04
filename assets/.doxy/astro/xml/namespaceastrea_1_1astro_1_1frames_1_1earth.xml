@@ -1,14 +1,15 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1frames_1_1earth" kind="namespace" language="C++">
     <compoundname>astrea::astro::frames::earth</compoundname>
-    <innerclass refid="structastrea_1_1astro_1_1frames_1_1earth_1_1cep" prot="public">astrea::astro::frames::earth::cep</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed" prot="public">astrea::astro::frames::earth::earth_fixed</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1earth_1_1icrf" prot="public">astrea::astro::frames::earth::icrf</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1earth_1_1j2000" prot="public">astrea::astro::frames::earth::j2000</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1frames_1_1earth_1_1teme" prot="public">astrea::astro::frames::earth::teme</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed" prot="public">astrea::astro::frames::earth::earth_fixed</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1frames_1_1earth_1_1cep" prot="public">astrea::astro::frames::earth::cep</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1a6d036f71b7b0ee2381c74c03ce83f23f" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1earth_1_1icrf" kindref="compound">astrea::astro::frames::earth::icrf</ref></type>
+        <type>astrea::astro::frames::earth::icrf</type>
         <definition>astrea::astro::frames::earth::icrf astrea::astro::frames::earth::icrf</definition>
         <argsstring></argsstring>
         <name>icrf</name>
@@ -19,10 +20,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="51" column="6"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="52" column="6"/>
       </memberdef>
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1a6e78d032f9754669472ae7f92ab476c1" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1earth_1_1j2000" kindref="compound">astrea::astro::frames::earth::j2000</ref></type>
+        <type>astrea::astro::frames::earth::j2000</type>
         <definition>astrea::astro::frames::earth::j2000 astrea::astro::frames::earth::j2000</definition>
         <argsstring></argsstring>
         <name>j2000</name>
@@ -33,11 +34,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="53" column="7"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="54" column="7"/>
       </memberdef>
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1acef5bff2345a2f3a1ffa71f0cba74cf5" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::frames::earth::eme2000</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::frames::earth::eme2000</definition>
         <argsstring></argsstring>
         <name>eme2000</name>
         <qualifiedname>astrea::astro::frames::earth::eme2000</qualifiedname>
@@ -48,10 +49,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="54" column="23" bodyfile="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" bodystart="54" bodyend="-1"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="55" column="23" bodyfile="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1afc26579d8104fa87c70de49999fa3bf0" prot="public" static="no" mutable="no">
+        <type>astrea::astro::frames::earth::teme</type>
+        <definition>astrea::astro::frames::earth::teme astrea::astro::frames::earth::teme</definition>
+        <argsstring></argsstring>
+        <name>teme</name>
+        <qualifiedname>astrea::astro::frames::earth::teme</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="57" column="6"/>
       </memberdef>
       <memberdef kind="variable" id="body__fixed__frames_8hpp_1a93289c9f09609d1f0c482f72722d81b9" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed" kindref="compound">astrea::astro::frames::earth::earth_fixed</ref></type>
+        <type>astrea::astro::frames::earth::earth_fixed</type>
         <definition>astrea::astro::frames::earth::earth_fixed astrea::astro::frames::earth::earth_fixed</definition>
         <argsstring></argsstring>
         <name>earth_fixed</name>
@@ -65,8 +80,8 @@
         <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="41" column="13"/>
       </memberdef>
       <memberdef kind="variable" id="body__fixed__frames_8hpp_1a573d7d36ebe8845d136ca455e82ee826" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::frames::earth::ecef</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::frames::earth::ecef</definition>
         <argsstring></argsstring>
         <name>ecef</name>
         <qualifiedname>astrea::astro::frames::earth::ecef</qualifiedname>
@@ -80,8 +95,8 @@
         <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="42" column="23" bodyfile="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="body__fixed__frames_8hpp_1a63fd2cbc987c392efb7b7ebe4b3007a5" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::frames::earth::itrf</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::frames::earth::itrf</definition>
         <argsstring></argsstring>
         <name>itrf</name>
         <qualifiedname>astrea::astro::frames::earth::itrf</qualifiedname>
@@ -95,7 +110,7 @@
         <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="43" column="23" bodyfile="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" bodystart="43" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="body__fixed__frames_8hpp_1a43690a472113f8ded0b647308f8edf50" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1earth_1_1cep" kindref="compound">astrea::astro::frames::earth::cep</ref></type>
+        <type>astrea::astro::frames::earth::cep</type>
         <definition>astrea::astro::frames::earth::cep astrea::astro::frames::earth::cep</definition>
         <argsstring></argsstring>
         <name>cep</name>
@@ -108,11 +123,26 @@
         </inbodydescription>
         <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="49" column="5"/>
       </memberdef>
+      <memberdef kind="variable" id="body__fixed__frames_8hpp_1ad8ae0dbfce8bff096fc2c158501a4009" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::frames::earth::tod</definition>
+        <argsstring></argsstring>
+        <name>tod</name>
+        <qualifiedname>astrea::astro::frames::earth::tod</qualifiedname>
+        <initializer>= <ref refid="structastrea_1_1astro_1_1frames_1_1earth_1_1cep" kindref="compound">cep</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="50" column="23" bodyfile="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="49" column="1"/>
+    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="50" column="1"/>
   </compounddef>
 </doxygen>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Constellation::sat_iterator</compoundname>
     <includes refid="Constellation_8hpp" local="no">Constellation.hpp</includes>
@@ -148,7 +148,7 @@
         <location file="astrea/astro/astro/platforms/space/Constellation.hpp" line="334" column="9" bodyfile="astrea/astro/astro/platforms/space/Constellation.hpp" bodystart="334" bodyend="338"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1ab75fc4452eaf76323fffa387536c3d58" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref> &amp;</type>
         <definition>sat_iterator &amp; astrea::astro::Constellation&lt; Spacecraft_T &gt;::sat_iterator::operator++</definition>
         <argsstring>()</argsstring>
         <name>operator++</name>
@@ -166,7 +166,7 @@
         <location file="astrea/astro/astro/platforms/space/Constellation.hpp" line="345" column="22" bodyfile="astrea/astro/astro/platforms/space/Constellation.hpp" bodystart="345" bodyend="353"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a693062df2fa44255333c7df767af03b2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref></type>
         <definition>sat_iterator astrea::astro::Constellation&lt; Spacecraft_T &gt;::sat_iterator::operator++</definition>
         <argsstring>(int)</argsstring>
         <name>operator++</name>
@@ -187,7 +187,7 @@
         <location file="astrea/astro/astro/platforms/space/Constellation.hpp" line="360" column="22" bodyfile="astrea/astro/astro/platforms/space/Constellation.hpp" bodystart="360" bodyend="365"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a60cecdd0cc0e6634f63cd60149371d44" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref> &amp;</type>
         <definition>sat_iterator &amp; astrea::astro::Constellation&lt; Spacecraft_T &gt;::sat_iterator::operator--</definition>
         <argsstring>()</argsstring>
         <name>operator--</name>
@@ -205,7 +205,7 @@
         <location file="astrea/astro/astro/platforms/space/Constellation.hpp" line="372" column="22" bodyfile="astrea/astro/astro/platforms/space/Constellation.hpp" bodystart="372" bodyend="380"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1aba2110a34f9dd6430de55826dda57b5b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref></type>
         <definition>sat_iterator astrea::astro::Constellation&lt; Spacecraft_T &gt;::sat_iterator::operator--</definition>
         <argsstring>(int)</argsstring>
         <name>operator--</name>
@@ -232,7 +232,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::astro::Constellation::sat_iterator::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -263,7 +263,7 @@
         <name>operator!=</name>
         <qualifiedname>astrea::astro::Constellation::sat_iterator::operator!=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -294,7 +294,7 @@
         <name>operator&lt;</name>
         <qualifiedname>astrea::astro::Constellation::sat_iterator::operator&lt;</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -327,7 +327,7 @@
         <name>operator&gt;</name>
         <qualifiedname>astrea::astro::Constellation::sat_iterator::operator&gt;</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -360,7 +360,7 @@
         <name>operator&lt;=</name>
         <qualifiedname>astrea::astro::Constellation::sat_iterator::operator&lt;=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -393,7 +393,7 @@
         <name>operator&gt;=</name>
         <qualifiedname>astrea::astro::Constellation::sat_iterator::operator&gt;=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kindref="compound">sat_iterator</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a1fae483275f85495ab7e5ad65da54918" kindref="member">sat_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>

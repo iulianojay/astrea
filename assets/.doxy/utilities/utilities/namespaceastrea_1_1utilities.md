@@ -44,7 +44,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr [**f\_to\_string\_t**](classastrea_1_1utilities_1_1f__to__string__t.md)&lt; N, char\_type &gt; | [**f\_to\_string**](#variable-f_to_string)  <br> |
+|  [**f\_to\_string\_t**](classastrea_1_1utilities_1_1f__to__string__t.md)&lt; N, char\_type &gt; | [**f\_to\_string**](#variable-f_to_string)  <br> |
 
 
 
@@ -71,6 +71,7 @@
 |  std::optional&lt; std::string &gt; | [**extract\_optional\_string\_from\_json**](#function-extract_optional_string_from_json) (const nlohmann::json & json, const std::string & key) <br>_Extracts an optional string value from a JSON object using the specified key._  |
 |  std::string | [**extract\_string\_from\_json**](#function-extract_string_from_json) (const nlohmann::json & json, const std::string & key) <br>_Extracts a string value from a JSON object using the specified key._  |
 |  std::string | [**get\_type\_name**](#function-get_type_name) () <br>_Gets the demangled(ish) type name of a given type._  |
+|  void | [**parallel\_for**](#function-parallel_for) (const std::size\_t count, Fn && fn, const std::size\_t maxThreads=0) <br>_Run fn(i) for every i in [0, count) across all hardware threads._  |
 |  std::string | [**replace\_all**](#function-replace_all) (std::string const & original, std::string const & before, std::string const & after) <br>_Replaces all occurrences of a substring with another substring in a string._  |
 |  std::vector&lt; std::string &gt; | [**split**](#function-split) (std::string s, const std::string & delimiter) <br>_Splits a string into a vector of substrings based on a delimiter._  |
 |  std::string | [**trim**](#function-trim) (const std::string & str, const std::string & whitespace=" \t") <br>_Trims whitespace from both ends of a string._  |
@@ -110,12 +111,12 @@
 ### variable f\_to\_string 
 
 ```C++
-constexpr f_to_string_t<N, char_type> astrea::utilities::f_to_string;
+f_to_string_t<N, char_type> astrea::utilities::f_to_string;
 ```
 
 
 
-Simplifies use of `f_to_string_t` from `f_to_string_t <N>()` to `f_to_string<N>`. 
+Simplifies use of `f_to_string_t` from `f_to_string_t <N>()` to `f_to_string <N>`. 
 
 
         
@@ -371,6 +372,51 @@ std::string astrea::utilities::get_type_name ()
 
 The demangled type name as a string. 
 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function parallel\_for 
+
+_Run fn(i) for every i in [0, count) across all hardware threads._ 
+```C++
+template<typename Fn>
+void astrea::utilities::parallel_for (
+    const std::size_t count,
+    Fn && fn,
+    const std::size_t maxThreads=0
+) 
+```
+
+
+
+Indices are handed out dynamically in small chunks, so uneven per-index cost balances itself. Unlike std::execution::par, this is always parallel: libstdc++ silently runs the parallel policies serially unless TBB is linked.
+
+
+fn must be safe to call concurrently for distinct indices. The first exception thrown by fn is rethrown on the calling thread after all workers have stopped.
+
+
+
+
+**Template parameters:**
+
+
+* `Fn` Callable taking a std::size\_t index. 
+
+
+
+**Parameters:**
+
+
+* `count` Number of indices to process. 
+* `fn` The work to run for each index. 
+* `maxThreads` Upper bound on worker threads (0 = hardware concurrency). 
 
 
 

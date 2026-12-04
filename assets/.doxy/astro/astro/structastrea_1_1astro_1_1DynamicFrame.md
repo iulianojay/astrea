@@ -40,7 +40,7 @@ _Base class for all dynamic state/frames._
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**parent**](#variable-parent)   = `\_parent\_`<br>_The reference frame of the dynamic frame._  |
+|  auto | [**parent**](#variable-parent)   = `\_parent\_`<br>_The reference frame of the dynamic frame._  |
 
 
 
@@ -113,7 +113,7 @@ _Base class for all dynamic state/frames._
 
 _The reference frame of the dynamic frame._ 
 ```C++
-constexpr auto astrea::astro::DynamicFrame< Self, _parent_, _self_ >::parent;
+auto astrea::astro::DynamicFrame< Self, _parent_, _self_ >::parent;
 ```
 
 
@@ -201,7 +201,7 @@ inline CartesianVector < Value_T, parent > astrea::astro::DynamicFrame::rotate_o
 
 **Returns:**
 
-CartesianVector&lt;Value\_T, parent&gt; The rotated [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in parent coordinates. 
+[**CartesianVector&lt;Value\_T, parent&gt;**](structastrea_1_1astro_1_1CartesianVector.md) The rotated [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in parent coordinates. 
 
 
 
@@ -244,7 +244,7 @@ inline RadiusVector < parent > astrea::astro::DynamicFrame::transform_from_this_
 
 **Returns:**
 
-RadiusVector&lt;parent&gt; The converted [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in parent coordinates. 
+[**RadiusVector&lt;parent&gt;**](namespaceastrea_1_1astro.md#typedef-radiusvector) The converted [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in parent coordinates. 
 
 
 
@@ -287,7 +287,7 @@ inline RadiusVector < _self_ > astrea::astro::DynamicFrame::transform_to_this_fr
 
 **Returns:**
 
-RadiusVector&lt;_self_&gt; The converted [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in this frame's coordinates. 
+[**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt;_self_&gt; The converted [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in this frame's coordinates. 
 
 
 
@@ -383,7 +383,7 @@ inline RadiusVector < parent > astrea::astro::DynamicFrame::get_position (
 
 **Returns:**
 
-RadiusVector&lt;parent&gt; The inertial position vector. 
+[**RadiusVector&lt;parent&gt;**](namespaceastrea_1_1astro.md#typedef-radiusvector) The inertial position vector. 
 
 
 
@@ -417,7 +417,7 @@ inline VelocityVector < parent > astrea::astro::DynamicFrame::get_velocity (
 
 **Returns:**
 
-VelocityVector&lt;parent&gt; The inertial velocity vector. 
+[**VelocityVector&lt;parent&gt;**](namespaceastrea_1_1astro.md#typedef-velocityvector) The inertial velocity vector. 
 
 
 

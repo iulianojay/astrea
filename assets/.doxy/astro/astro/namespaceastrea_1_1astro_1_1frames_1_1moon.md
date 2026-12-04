@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::moon::icrf**](structastrea_1_1astro_1_1frames_1_1moon_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::moon::j2000**](structastrea_1_1astro_1_1frames_1_1moon_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
-|  [**astrea::astro::frames::moon::moon\_fixed**](structastrea_1_1astro_1_1frames_1_1moon_1_1moon__fixed.md) | [**moon\_fixed**](#variable-moon_fixed)  <br> |
+|  astrea::astro::frames::moon::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::moon::j2000 | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::moon::moon\_fixed | [**moon\_fixed**](#variable-moon_fixed)  <br> |
 
 
 

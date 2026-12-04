@@ -60,8 +60,8 @@ _Represents a pair of IDs for sender and receiver._
 | ---: | :--- |
 |   | [**IdPair**](#function-idpair-13) () = default<br>_Default constructor for_ [_**IdPair**_](structastrea_1_1trace_1_1IdPair.md) _._ |
 |   | [**IdPair**](#function-idpair-23) (std::size\_t sender, std::size\_t receiver) <br>_Constructs an_ [_**IdPair**_](structastrea_1_1trace_1_1IdPair.md) _with specified sender and receiver IDs._ |
-|   | [**IdPair**](#function-idpair-33) (const [**IdPair**](structastrea_1_1trace_1_1IdPair.md) & other) <br>_Copy constructor for_ [_**IdPair**_](structastrea_1_1trace_1_1IdPair.md) _._ |
-|  bool | [**operator==**](#function-operator) (const [**IdPair**](structastrea_1_1trace_1_1IdPair.md) & other) const<br>_Equality operator for_ [_**IdPair**_](structastrea_1_1trace_1_1IdPair.md) _._ |
+|   | [**IdPair**](#function-idpair-33) (const IdPair & other) <br>_Copy constructor for_ [_**IdPair**_](structastrea_1_1trace_1_1IdPair.md) _._ |
+|  bool | [**operator==**](#function-operator) (const [**IdPair**](structastrea_1_1trace_1_1IdPair.md#function-idpair-13) & other) const<br>_Equality operator for_ [_**IdPair**_](structastrea_1_1trace_1_1IdPair.md) _._ |
 |   | [**~IdPair**](#function-idpair) () = default<br>_Default destructor for_ [_**IdPair**_](structastrea_1_1trace_1_1IdPair.md) _._ |
 
 

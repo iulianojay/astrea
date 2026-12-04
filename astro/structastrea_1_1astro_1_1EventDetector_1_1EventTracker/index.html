@@ -6262,6 +6262,14 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#variable-firstmeasurement"><strong>firstMeasurement</strong></a>  <br><em>Whether this is the first measurement for the</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">uint8_t</td>
+<td style="text-align: left;"><a href="#variable-id"><strong>id</strong></a>  <br><em>The unique identifier for the</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a></td>
+<td style="text-align: left;"><a href="#variable-previousstate"><strong>previousState</strong></a>  <br><em>The previous state of the</em> <a href="../classastrea_1_1astro_1_1Vehicle/"><em><strong>Vehicle</strong></em></a> <em>when the</em><a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>was measured.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">Time</td>
 <td style="text-align: left;"><a href="#variable-previoustime"><strong>previousTime</strong></a>  <br><em>The previous time the</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>was measured.</em></td>
 </tr>
@@ -6290,15 +6298,27 @@ You're not viewing the latest version.
 </span></code></pre></div></p>
 <hr>
 
+<h3 id="variable-id">variable id<a class="headerlink" href="#variable-id" title="Permanent link">&para;</a></h3>
+<p><em>The unique identifier for the</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">uint8_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EventDetector</span><span class="o">::</span><span class="n">EventTracker</span><span class="o">::</span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
+
+<h3 id="variable-previousstate">variable previousState<a class="headerlink" href="#variable-previousstate" title="Permanent link">&para;</a></h3>
+<p><em>The previous state of the</em> <a href="../classastrea_1_1astro_1_1Vehicle/"><em><strong>Vehicle</strong></em></a> <em>when the</em><a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>was measured.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">State</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EventDetector</span><span class="o">::</span><span class="n">EventTracker</span><span class="o">::</span><span class="n">previousState</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
+
 <h3 id="variable-previoustime">variable previousTime<a class="headerlink" href="#variable-previoustime" title="Permanent link">&para;</a></h3>
 <p><em>The previous time the</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>was measured.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Time</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EventDetector</span><span class="o">::</span><span class="n">EventTracker</span><span class="o">::</span><span class="n">previousTime</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Time</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EventDetector</span><span class="o">::</span><span class="n">EventTracker</span><span class="o">::</span><span class="n">previousTime</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-previousvalue">variable previousValue<a class="headerlink" href="#variable-previousvalue" title="Permanent link">&para;</a></h3>
 <p><em>The previous value the</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>was measured at.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EventDetector</span><span class="o">::</span><span class="n">EventTracker</span><span class="o">::</span><span class="n">previousValue</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">EventDetector</span><span class="o">::</span><span class="n">EventTracker</span><span class="o">::</span><span class="n">previousValue</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 

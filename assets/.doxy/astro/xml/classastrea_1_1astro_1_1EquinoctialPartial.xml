@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1EquinoctialPartial" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::EquinoctialPartial</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1OrbitalElementsInterface" prot="public" virt="non-virtual">astrea::astro::OrbitalElementsInterface&lt; EquinoctialPartial&lt; _frame_ &gt;, Velocity, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, AngularVelocity &gt;</basecompoundref>
     <includes refid="Equinoctial_8hpp" local="no">Equinoctial.hpp</includes>
     <templateparamlist>
       <param>
@@ -10,114 +11,39 @@
         <defname>_frame_</defname>
       </param>
     </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1EquinoctialPartial_1af87be60d1a29714efde6ee976d4071c9" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" kindref="member">OrbitalElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1EquinoctialPartial_1a27a81a3975bcdb2e9a7a1c08831f1c80" kindref="member">EquinoctialPartial</ref>&lt; _frame_ &gt;, Velocity, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, AngularVelocity &gt;</type>
+        <definition>using astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::BaseType = 
+        OrbitalElementsInterface&lt;EquinoctialPartial&lt;_frame_&gt;, Velocity, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, AngularVelocity&gt;</definition>
+        <argsstring></argsstring>
+        <name>BaseType</name>
+        <qualifiedname>astrea::astro::EquinoctialPartial::BaseType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="223" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="223" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1EquinoctialPartial_1a9825b2f059dc13688f18779c06122346" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::frame</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::frame</definition>
         <argsstring></argsstring>
         <name>frame</name>
         <qualifiedname>astrea::astro::EquinoctialPartial::frame</qualifiedname>
         <initializer>= _frame_</initializer>
         <briefdescription>
-<para>The reference frame of the <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state vector. </para>
+<para>The reference frame of the <ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref> state vector. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="391" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="391" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1EquinoctialPartial_1a02de93592aa22791432b98e70ae40a7c" prot="private" static="no" mutable="no">
-        <type>Velocity</type>
-        <definition>Velocity astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::_semilatusPartial</definition>
-        <argsstring></argsstring>
-        <name>_semilatusPartial</name>
-        <qualifiedname>astrea::astro::EquinoctialPartial::_semilatusPartial</qualifiedname>
-        <briefdescription>
-<para>Semilatus rectum partial derivative. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="443" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="443" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1EquinoctialPartial_1a72bff4d686ba7447588fa1c33776f38e" prot="private" static="no" mutable="no">
-        <type>UnitlessPerTime</type>
-        <definition>UnitlessPerTime astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::_fPartial</definition>
-        <argsstring></argsstring>
-        <name>_fPartial</name>
-        <qualifiedname>astrea::astro::EquinoctialPartial::_fPartial</qualifiedname>
-        <briefdescription>
-<para>First component of the eccentricity vector partial derivative. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="444" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="444" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1EquinoctialPartial_1a3803241b10dfe1f23bc0c3b415950222" prot="private" static="no" mutable="no">
-        <type>UnitlessPerTime</type>
-        <definition>UnitlessPerTime astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::_gPartial</definition>
-        <argsstring></argsstring>
-        <name>_gPartial</name>
-        <qualifiedname>astrea::astro::EquinoctialPartial::_gPartial</qualifiedname>
-        <briefdescription>
-<para>Second component of the eccentricity vector partial derivative. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="445" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="445" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1EquinoctialPartial_1a55ac5814d9a2959d519ec936c70295bd" prot="private" static="no" mutable="no">
-        <type>UnitlessPerTime</type>
-        <definition>UnitlessPerTime astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::_hPartial</definition>
-        <argsstring></argsstring>
-        <name>_hPartial</name>
-        <qualifiedname>astrea::astro::EquinoctialPartial::_hPartial</qualifiedname>
-        <briefdescription>
-<para>First component of the planar vector partial derivative. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="446" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="446" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1EquinoctialPartial_1abbf2a1db2ac136d11c971ea3f968fc16" prot="private" static="no" mutable="no">
-        <type>UnitlessPerTime</type>
-        <definition>UnitlessPerTime astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::_kPartial</definition>
-        <argsstring></argsstring>
-        <name>_kPartial</name>
-        <qualifiedname>astrea::astro::EquinoctialPartial::_kPartial</qualifiedname>
-        <briefdescription>
-<para>Second component of the planar vector partial derivative. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="447" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="447" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1EquinoctialPartial_1a0b03ebf6ffe69fdace0ce55fde3e09b6" prot="private" static="no" mutable="no">
-        <type>AngularVelocity</type>
-        <definition>AngularVelocity astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::_trueLongitudePartial</definition>
-        <argsstring></argsstring>
-        <name>_trueLongitudePartial</name>
-        <qualifiedname>astrea::astro::EquinoctialPartial::_trueLongitudePartial</qualifiedname>
-        <briefdescription>
-<para>True longitude partial derivative. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="448" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="448" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="230" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="230" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -138,7 +64,7 @@
           <type>std::ostream &amp;</type>
         </param>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref>&lt; <ref refid="classastrea_1_1astro_1_1EquinoctialPartial_1a9825b2f059dc13688f18779c06122346" kindref="member">frame</ref> &gt; const &amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1EquinoctialPartial_1a27a81a3975bcdb2e9a7a1c08831f1c80" kindref="member">EquinoctialPartial</ref>&lt; <ref refid="classastrea_1_1astro_1_1EquinoctialPartial_1a9825b2f059dc13688f18779c06122346" kindref="member">frame</ref> &gt; const &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -146,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="388" column="12"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="227" column="12"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -164,145 +90,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="398" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1EquinoctialPartial_1afa88c1d2caaede194f628658b99baf9b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::EquinoctialPartial</definition>
-        <argsstring>(const Velocity &amp;semilatusPartial, const UnitlessPerTime &amp;fPartial, const UnitlessPerTime &amp;gPartial, const UnitlessPerTime &amp;hPartial, const UnitlessPerTime &amp;kPartial, const AngularVelocity &amp;trueLongitudePartial)</argsstring>
-        <name>EquinoctialPartial</name>
-        <qualifiedname>astrea::astro::EquinoctialPartial::EquinoctialPartial</qualifiedname>
-        <param>
-          <type>const Velocity &amp;</type>
-          <declname>semilatusPartial</declname>
-        </param>
-        <param>
-          <type>const UnitlessPerTime &amp;</type>
-          <declname>fPartial</declname>
-        </param>
-        <param>
-          <type>const UnitlessPerTime &amp;</type>
-          <declname>gPartial</declname>
-        </param>
-        <param>
-          <type>const UnitlessPerTime &amp;</type>
-          <declname>hPartial</declname>
-        </param>
-        <param>
-          <type>const UnitlessPerTime &amp;</type>
-          <declname>kPartial</declname>
-        </param>
-        <param>
-          <type>const AngularVelocity &amp;</type>
-          <declname>trueLongitudePartial</declname>
-        </param>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref> with velocity and acceleration components. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>semilatusPartial</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Semilatus rectum partial derivative </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>fPartial</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>First component of the eccentricity vector partial derivative </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>gPartial</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Second component of the eccentricity vector partial derivative </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>hPartial</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>First component of the planar vector partial derivative </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>kPartial</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Second component of the planar vector partial derivative </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>trueLongitudePartial</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>True longitude partial derivative </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="410" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="410" bodyend="425"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1EquinoctialPartial_1ae0e39e6bc9afe7fcc8e55a633cfa163c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt;</type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::operator*</definition>
-        <argsstring>(const Time &amp;time) const</argsstring>
-        <name>operator*</name>
-        <qualifiedname>astrea::astro::EquinoctialPartial::operator*</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>time</declname>
-        </param>
-        <briefdescription>
-<para>Multiplication operator for <ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>time</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time to multiply the <ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref> by </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> Resulting <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector after multiplication. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="433" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="279" bodyend="282"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1EquinoctialPartial_1a6e2806d67679fcfd548ceecef28eddcb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; double &gt;</type>
-        <definition>std::vector&lt; double &gt; astrea::astro::EquinoctialPartial&lt; _frame_ &gt;::force_to_double_vector</definition>
-        <argsstring>() const</argsstring>
-        <name>force_to_double_vector</name>
-        <qualifiedname>astrea::astro::EquinoctialPartial::force_to_double_vector</qualifiedname>
-        <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref> state vector to a vector of unitless values. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>std::vector&lt;Unitless&gt; Vector containing the components of the <ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref> state vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="440" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="285" bodyend="293"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="238" column="5"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -310,20 +98,68 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="385" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="385" bodyend="449"/>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::EquinoctialPartial&lt; _frame_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1EquinoctialPartial"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::OrbitalElementsInterface&lt; EquinoctialPartial&lt; _frame_ &gt;, Velocity, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, AngularVelocity &gt;</label>
+        <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::EquinoctialPartial&lt; _frame_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1EquinoctialPartial"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::OrbitalElementsInterface&lt; EquinoctialPartial&lt; _frame_ &gt;, Velocity, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, AngularVelocity &gt;</label>
+        <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="220" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="221" bodyend="239"/>
     <listofallmembers>
-      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1a72bff4d686ba7447588fa1c33776f38e" prot="private" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>_fPartial</name></member>
-      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1a3803241b10dfe1f23bc0c3b415950222" prot="private" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>_gPartial</name></member>
-      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1a55ac5814d9a2959d519ec936c70295bd" prot="private" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>_hPartial</name></member>
-      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1abbf2a1db2ac136d11c971ea3f968fc16" prot="private" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>_kPartial</name></member>
-      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1a02de93592aa22791432b98e70ae40a7c" prot="private" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>_semilatusPartial</name></member>
-      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1a0b03ebf6ffe69fdace0ce55fde3e09b6" prot="private" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>_trueLongitudePartial</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ab3ef3325507b334245c21810322c4900" prot="protected" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ade07ac140f0423628115f9dd239f10a3" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1af87be60d1a29714efde6ee976d4071c9" prot="private" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a03b0868b00b6c556234109a55491d902" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>dot</name></member>
       <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1a27a81a3975bcdb2e9a7a1c08831f1c80" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>EquinoctialPartial</name></member>
-      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1afa88c1d2caaede194f628658b99baf9b" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>EquinoctialPartial</name></member>
-      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1a6e2806d67679fcfd548ceecef28eddcb" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a599d3ba3c64173bb0d10e8176a83a137" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1add3164a042276e0c7ae0247e6503eaec" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0dd56910a8fb22554df3c550fc4e133f" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1a9825b2f059dc13688f18779c06122346" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1ae0e39e6bc9afe7fcc8e55a633cfa163c" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af3a2d7595b06cd3ce474cb45b075deab" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3834ac20ea1b672132e8f47a82bda2c3" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>interpolate</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1afe97e3e4143064d32813894c35c4abb3" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2349d7a211a72ecdff582b9383dcc0e6" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af51382d8d1505591c7b64a48b98af375" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a5580badc02626325b3a943702285e5c7" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3297eb8aea8de9fb0607a92d6be9410f" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1aa711a5195088e02f062509280cd4ef00" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a72f14b3fd8c6dbdaab927b46c4b6d924" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a6e503a6323c018ec0f9de09004ad5d20" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a96f4fdab9465c9cad3e498874805b13a" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a42c24b6337c6becdf2342fff8daa419c" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a6d88b727236db2bbd6cb1d286efa4d21" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator/=</name></member>
       <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1ae190828264c1f8515630043de9b729df" prot="private" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3571e49a244b03792fca3f913e4e303a" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a135c8fa3c247b3f750577ffb29c1f78e" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a8a2566f5e62207b0e91227020bcd0bec" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0c3952e2c8013869c714563a78d16a9d" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af5fd5211a01061a088dd447225825b1f" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a970aad37822555171c4c25cf61fe3bda" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a522df17386962ec4a93801cc0bff7668" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ad2a90b244bf3d13bc40b969648100f62" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>OrbitalElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af8d202cdc4fd314ba2899997c7369b73" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>transpose</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1aa5775efe29dab5e705fe6f6c3ccebc5a" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialPartial</scope><name>~OrbitalElementsInterface</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

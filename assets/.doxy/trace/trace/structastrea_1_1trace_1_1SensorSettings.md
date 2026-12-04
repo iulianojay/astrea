@@ -35,10 +35,12 @@
 
 | Type | Name |
 | ---: | :--- |
-|  astro::Direction&lt; astro::frames::dynamic::ric &gt; | [**boresight**](#variable-boresight)  <br>_Boresight direction of the sensor in RIC._  |
-|  Angle | [**halfConeAngle**](#variable-halfconeangle)  <br>_Half-angle of the sensor's field of view._  |
+|  astro::RadiusVector&lt; astro::frames::dynamic::ric &gt; | [**boresight**](#variable-boresight)   = `astro::NADIR\_RIC`<br>_Boresight direction of the sensor in RIC._  |
+|  Angle | [**halfAlongTrack**](#variable-halfalongtrack)  <br>_Along-track half-angle of a rectangular field of view._  |
+|  Angle | [**halfConeAngle**](#variable-halfconeangle)  <br>_Half-angle of a circular field of view._  |
+|  Angle | [**halfCrossTrack**](#variable-halfcrosstrack)  <br>_Cross-track half-angle of a rectangular field of view._  |
 |  std::string | [**name**](#variable-name)  <br>_Name of the sensor._  |
-|  std::string | [**type**](#variable-type)  <br>_Type of sensor (e.g., "circular")_  |
+|  std::string | [**type**](#variable-type)  <br>_Type of field of view ("circular" or "rectangular")._  |
 
 
 
@@ -98,7 +100,21 @@
 
 _Boresight direction of the sensor in RIC._ 
 ```C++
-astro::Direction<astro::frames::dynamic::ric> astrea::trace::SensorSettings::boresight;
+astro::RadiusVector<astro::frames::dynamic::ric> astrea::trace::SensorSettings::boresight;
+```
+
+
+
+
+<hr>
+
+
+
+### variable halfAlongTrack 
+
+_Along-track half-angle of a rectangular field of view._ 
+```C++
+Angle astrea::trace::SensorSettings::halfAlongTrack;
 ```
 
 
@@ -110,9 +126,23 @@ astro::Direction<astro::frames::dynamic::ric> astrea::trace::SensorSettings::bor
 
 ### variable halfConeAngle 
 
-_Half-angle of the sensor's field of view._ 
+_Half-angle of a circular field of view._ 
 ```C++
 Angle astrea::trace::SensorSettings::halfConeAngle;
+```
+
+
+
+
+<hr>
+
+
+
+### variable halfCrossTrack 
+
+_Cross-track half-angle of a rectangular field of view._ 
+```C++
+Angle astrea::trace::SensorSettings::halfCrossTrack;
 ```
 
 
@@ -138,7 +168,7 @@ std::string astrea::trace::SensorSettings::name;
 
 ### variable type 
 
-_Type of sensor (e.g., "circular")_ 
+_Type of field of view ("circular" or "rectangular")._ 
 ```C++
 std::string astrea::trace::SensorSettings::type;
 ```
@@ -175,6 +205,10 @@ inline astrea::trace::SensorSettings::SensorSettings (
 
 
 
+The boresight is either "boresight": [r, i, c] in RIC, or "off\_nadir\_cross\_track\_deg": the angle from nadir toward +cross-track (negative toward -cross-track). It defaults to nadir. 
+
+
+        
 
 <hr>
 

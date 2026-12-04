@@ -40,7 +40,7 @@ _Configuration for a trace analysis run._ [More...](#detailed-description)
 |  [**ConstellationSettings**](structastrea_1_1trace_1_1ConstellationSettings.md) | [**constellationSettings**](#variable-constellationsettings)  <br> |
 |  [**GroundSettings**](structastrea_1_1trace_1_1GroundSettings.md) | [**groundSettings**](#variable-groundsettings)  <br> |
 |  [**OutputSettings**](structastrea_1_1trace_1_1OutputSettings.md) | [**outputSettings**](#variable-outputsettings)  <br> |
-|  [**SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md) | [**sensorSettings**](#variable-sensorsettings)  <br> |
+|  std::vector&lt; [**SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md) &gt; | [**sensorSettings**](#variable-sensorsettings)  <br> |
 
 
 
@@ -158,7 +158,7 @@ OutputSettings astrea::trace::TraceConfig::outputSettings;
 ### variable sensorSettings 
 
 ```C++
-SensorSettings astrea::trace::TraceConfig::sensorSettings;
+std::vector<SensorSettings> astrea::trace::TraceConfig::sensorSettings;
 ```
 
 

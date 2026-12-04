@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1ImpulsiveBurn" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::ImpulsiveBurn</compoundname>
     <includes refid="ImpulsiveBurn_8hpp" local="no">ImpulsiveBurn.hpp</includes>
@@ -42,7 +42,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="39" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="39" bodyend="44"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="40" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="40" bodyend="45"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="207" column="20" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="207" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="215" column="20" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="215" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a812e2118494cbeb54f13a0b848c2f11c" prot="private" static="no" mutable="no">
         <type>const BurnTrigger</type>
@@ -72,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="208" column="23" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="208" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="216" column="23" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="216" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1ImpulsiveBurn_1ac5e4ff558b7388c5aace99d4c952a584" prot="private" static="no" mutable="no">
         <type>const Angle</type>
@@ -86,7 +86,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="209" column="17" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="209" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="217" column="17" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="217" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a560eb7d0bf823e5931313a39da4a4f9a" prot="private" static="no" mutable="no">
         <type>const Distance</type>
@@ -100,7 +100,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="210" column="20" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="210" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="218" column="20" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="218" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1ImpulsiveBurn_1af0af710144f168fb8c6881b409e93a37" prot="private" static="no" mutable="no">
         <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref></type>
@@ -114,10 +114,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="211" column="16" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="211" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="219" column="16" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="219" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a086dc4ef59e619db9cf610b363d1c89c" prot="private" static="no" mutable="no">
-        <type>const <ref refid="typedefs_8hpp_1a8fa3c7e51c589d90fee8a94914a859c1" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+        <type>const <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
         <definition>const Direction&lt;frames::dynamic::ric&gt; astrea::astro::ImpulsiveBurn::_burnDirection</definition>
         <argsstring></argsstring>
         <name>_burnDirection</name>
@@ -128,7 +128,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="212" column="21" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="212" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="220" column="21" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="220" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -144,7 +144,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="47" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="47" bodyend="55"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="48" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="48" bodyend="56"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a6d33fb8c2e0b2868bdfa1d1a70c7407a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -162,7 +162,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="178" column="17" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="31" bodyend="31"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="179" column="17" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="31" bodyend="31"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a6a56835141d67c671f0aaab79a178dfb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Unitless</type>
@@ -203,7 +203,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="187" column="14" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="33" bodyend="42"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="188" column="14" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="33" bodyend="42"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1abde7c172225a3fb6457fae9377baaf50" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -256,7 +256,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="196" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="80" bodyend="108"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="197" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="73" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a99126982363994d3cfa361a9bcc2963b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="Event_8hpp_1aa663d0c31f664d7998b65511196df6e7" kindref="member">EventDirection</ref></type>
+        <definition>EventDirection astrea::astro::ImpulsiveBurn::get_event_direction</definition>
+        <argsstring>() const</argsstring>
+        <name>get_event_direction</name>
+        <qualifiedname>astrea::astro::ImpulsiveBurn::get_event_direction</qualifiedname>
+        <briefdescription>
+<para>Gets the direction of the <ref refid="classastrea_1_1astro_1_1Event" kindref="compound">Event</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="Event_8hpp_1aa663d0c31f664d7998b65511196df6e7" kindref="member">EventDirection</ref> The direction of the <ref refid="classastrea_1_1astro_1_1Event" kindref="compound">Event</ref>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="204" column="20" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="204" bodyend="204"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a3ca63a88814bcf6b2cd495946c20c229" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -276,12 +294,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="204" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="110" bodyend="110"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="212" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="103" bodyend="103"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1ad3b474e0fb4f638601432437486c91cf" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1ImpulsiveBurn" kindref="compound">ImpulsiveBurn</ref></type>
+        <type>ImpulsiveBurn</type>
         <definition>static ImpulsiveBurn astrea::astro::ImpulsiveBurn::trigger_at_true_anomaly</definition>
         <argsstring>(const Angle &amp;triggerAnomaly, const Direction&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0)</argsstring>
         <name>trigger_at_true_anomaly</name>
@@ -291,7 +309,7 @@
           <declname>triggerAnomaly</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a8fa3c7e51c589d90fee8a94914a859c1" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+          <type>const <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
           <declname>burnDirection</declname>
         </param>
         <param>
@@ -334,10 +352,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="66" column="9" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="66" bodyend="69"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="67" column="9" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="67" bodyend="70"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a7b9ba2dd62000aec3013677745996bf9" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1ImpulsiveBurn" kindref="compound">ImpulsiveBurn</ref></type>
+        <type>ImpulsiveBurn</type>
         <definition>static ImpulsiveBurn astrea::astro::ImpulsiveBurn::trigger_at_mean_anomaly</definition>
         <argsstring>(const Angle &amp;triggerAnomaly, const Direction&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0)</argsstring>
         <name>trigger_at_mean_anomaly</name>
@@ -347,7 +365,7 @@
           <declname>triggerAnomaly</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a8fa3c7e51c589d90fee8a94914a859c1" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+          <type>const <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
           <declname>burnDirection</declname>
         </param>
         <param>
@@ -390,10 +408,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="80" column="9" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="80" bodyend="83"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="81" column="9" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="81" bodyend="84"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1abf520e8462517b7404d4eec4355aa78c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1ImpulsiveBurn" kindref="compound">ImpulsiveBurn</ref></type>
+        <type>ImpulsiveBurn</type>
         <definition>static ImpulsiveBurn astrea::astro::ImpulsiveBurn::trigger_at_altitude</definition>
         <argsstring>(const Distance &amp;triggerAltitude, const Direction&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0)</argsstring>
         <name>trigger_at_altitude</name>
@@ -403,7 +421,7 @@
           <declname>triggerAltitude</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a8fa3c7e51c589d90fee8a94914a859c1" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+          <type>const <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
           <declname>burnDirection</declname>
         </param>
         <param>
@@ -446,10 +464,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="94" column="9" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="94" bodyend="98"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="95" column="9" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="95" bodyend="99"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1ac64fa7cbb89e7b316839084f1c98dea3" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1ImpulsiveBurn" kindref="compound">ImpulsiveBurn</ref></type>
+        <type>ImpulsiveBurn</type>
         <definition>static ImpulsiveBurn astrea::astro::ImpulsiveBurn::trigger_at_epoch</definition>
         <argsstring>(const Date &amp;triggerEpoch, const Direction&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0)</argsstring>
         <name>trigger_at_epoch</name>
@@ -459,7 +477,7 @@
           <declname>triggerEpoch</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a8fa3c7e51c589d90fee8a94914a859c1" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+          <type>const <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
           <declname>burnDirection</declname>
         </param>
         <param>
@@ -502,7 +520,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="109" column="9" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="109" bodyend="113"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="110" column="9" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="110" bodyend="114"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -521,7 +539,7 @@
           <declname>trigger</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a8fa3c7e51c589d90fee8a94914a859c1" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+          <type>const <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
           <declname>burnDirection</declname>
         </param>
         <param>
@@ -562,7 +580,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="123" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="123" bodyend="136"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="124" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="124" bodyend="137"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a4a4f20487f8ca1315e129a82e585ede0" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -579,7 +597,7 @@
           <declname>trigger</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a8fa3c7e51c589d90fee8a94914a859c1" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+          <type>const <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
           <declname>burnDirection</declname>
         </param>
         <param>
@@ -619,7 +637,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="145" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="145" bodyend="153"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="146" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="146" bodyend="154"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a6ed269075028698031941583fd909b64" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -636,7 +654,7 @@
           <declname>trigger</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a8fa3c7e51c589d90fee8a94914a859c1" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+          <type>const <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
           <declname>burnDirection</declname>
         </param>
         <param>
@@ -676,7 +694,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="162" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="162" bodyend="170"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="163" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="163" bodyend="171"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a98808c19446de0bc304c569b9164f0a4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Unitless</type>
@@ -717,7 +735,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="221" column="14" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="45" bodyend="61"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="229" column="14" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="45" bodyend="54"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a9902bdfc89a6393dca655eee7feef244" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Unitless</type>
@@ -758,7 +776,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="230" column="14" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="64" bodyend="71"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="238" column="14" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="57" bodyend="64"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1ImpulsiveBurn_1a3d720f1faa69d08d0813f4297ad5a646" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Unitless</type>
@@ -799,7 +817,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="239" column="14" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="74" bodyend="77"/>
+        <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="247" column="14" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.cpp" bodystart="67" bodyend="70"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -807,7 +825,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="37" column="1" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="37" bodyend="240"/>
+    <location file="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" line="38" column="1" bodyfile="astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp" bodystart="38" bodyend="248"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1ImpulsiveBurn_1a086dc4ef59e619db9cf610b363d1c89c" prot="private" virt="non-virtual"><scope>astrea::astro::ImpulsiveBurn</scope><name>_burnDirection</name></member>
       <member refid="classastrea_1_1astro_1_1ImpulsiveBurn_1a55e48d513ecf89b8faae68e6c5860170" prot="private" virt="non-virtual"><scope>astrea::astro::ImpulsiveBurn</scope><name>_nMaxTriggers</name></member>
@@ -816,6 +834,7 @@
       <member refid="classastrea_1_1astro_1_1ImpulsiveBurn_1ac5e4ff558b7388c5aace99d4c952a584" prot="private" virt="non-virtual"><scope>astrea::astro::ImpulsiveBurn</scope><name>_triggerAnomaly</name></member>
       <member refid="classastrea_1_1astro_1_1ImpulsiveBurn_1af0af710144f168fb8c6881b409e93a37" prot="private" virt="non-virtual"><scope>astrea::astro::ImpulsiveBurn</scope><name>_triggerEpoch</name></member>
       <member refid="classastrea_1_1astro_1_1ImpulsiveBurn_1aeaccf87b2ef0313405be7dbd13bbe049" prot="private" virt="non-virtual"><scope>astrea::astro::ImpulsiveBurn</scope><name>BurnTrigger</name></member>
+      <member refid="classastrea_1_1astro_1_1ImpulsiveBurn_1a99126982363994d3cfa361a9bcc2963b" prot="public" virt="non-virtual"><scope>astrea::astro::ImpulsiveBurn</scope><name>get_event_direction</name></member>
       <member refid="classastrea_1_1astro_1_1ImpulsiveBurn_1a6d33fb8c2e0b2868bdfa1d1a70c7407a" prot="public" virt="non-virtual"><scope>astrea::astro::ImpulsiveBurn</scope><name>get_name</name></member>
       <member refid="classastrea_1_1astro_1_1ImpulsiveBurn_1ad506514d6d0f64d6cdf6a30d85fe5d70" prot="public" virt="non-virtual"><scope>astrea::astro::ImpulsiveBurn</scope><name>ImpulsiveBurn</name></member>
       <member refid="classastrea_1_1astro_1_1ImpulsiveBurn_1a28f60840e416606d1766ed405b103ef3" prot="private" virt="non-virtual"><scope>astrea::astro::ImpulsiveBurn</scope><name>ImpulsiveBurn</name></member>

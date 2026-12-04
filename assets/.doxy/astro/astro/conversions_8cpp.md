@@ -11,8 +11,11 @@
 
 
 * `#include <astro/utilities/conversions.hpp>`
+* `#include <algorithm>`
+* `#include <stdexcept>`
 * `#include <mp-units/systems/si.h>`
 * `#include <mp-units/systems/si/math.h>`
+* `#include <math/trig.hpp>`
 * `#include <units/units.hpp>`
 
 

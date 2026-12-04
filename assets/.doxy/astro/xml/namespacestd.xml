@@ -1,12 +1,14 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespacestd" kind="namespace" language="C++">
     <compoundname>std</compoundname>
+    <innerclass refid="structstd_1_1tuple__size_3_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n__col___00_01Elements__T_8_8_8_01_4_01_4" prot="public">std::tuple_size&lt; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</innerclass>
+    <innerclass refid="structstd_1_1tuple__element_3_01I_00_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n_a0e4bc43031f973e60f75e0c17e99c2f" prot="public">std::tuple_element&lt; I, astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</innerclass>
     <innerclass refid="structstd_1_1hash_3_01std_1_1tuple_3_01TT_8_8_8_01_4_01_4" prot="public">std::hash&lt; std::tuple&lt; TT... &gt; &gt;</innerclass>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/types/tuple_hash.hpp" line="25" column="1"/>
+    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="717" column="1"/>
   </compounddef>
 </doxygen>

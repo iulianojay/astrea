@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1detail_1_1FrameBase" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::detail::FrameBase</compoundname>
     <derivedcompoundref refid="structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4" prot="public" virt="non-virtual">astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;</derivedcompoundref>
     <derivedcompoundref refid="structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___00_01__parent___01_4" prot="public" virt="non-virtual">astrea::astro::Frame&lt; _name_, _origin_, _axis_, _parent_ &gt;</derivedcompoundref>
     <includes refid="Frame_8hpp" local="no">Frame.hpp</includes>
     <sectiondef kind="friend">
-      <memberdef kind="friend" id="structastrea_1_1astro_1_1detail_1_1FrameBase_1a23e813faee2357ee58bcaad4329c2d02" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="friend" id="structastrea_1_1astro_1_1detail_1_1FrameBase_1a23e813faee2357ee58bcaad4329c2d02" prot="public" static="no" nodiscard="yes" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>IsFrame</type>
@@ -19,8 +19,8 @@
             <defname>Rhs</defname>
           </param>
         </templateparamlist>
-        <type>consteval bool</type>
-        <definition>consteval bool operator==</definition>
+        <type>bool</type>
+        <definition>bool operator==</definition>
         <argsstring>(Lhs, Rhs)</argsstring>
         <name>operator==</name>
         <qualifiedname>astrea::astro::detail::FrameBase::operator==</qualifiedname>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1EventDetector" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::EventDetector</compoundname>
     <includes refid="EventDetector_8hpp" local="no">EventDetector.hpp</includes>
@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="113" column="17" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" bodystart="113" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="119" column="17" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" bodystart="119" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="53" column="5"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="60" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a730316a85eba0d52425df684ad8404d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -64,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="60" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="21" bodyend="21"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="67" column="5" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="24" bodyend="24"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a71a99da9a91cd4baef63c758093e1682" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -79,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="65" column="5"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="72" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a3a1533577e27d356828fc3487601e9c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -108,7 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="72" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="23" bodyend="26"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="79" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="26" bodyend="29"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a2e7566b791ae6c09c4e035527e57f32c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -137,7 +137,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="79" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="28" bodyend="35"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="86" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="31" bodyend="39"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1adc14e903797450bd4cdabcb869292d06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -152,7 +152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="84" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="37" bodyend="37"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="91" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="41" bodyend="41"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a918ffc3222ad498f997ba0036deca4de" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classastrea_1_1astro_1_1Event" kindref="compound">Event</ref> &gt;</type>
@@ -170,16 +170,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="91" column="17" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="39" bodyend="46"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="98" column="17" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="43" bodyend="50"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a59ce64b65e6b4cfd0c6c028263a6f153" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::EventDetector::detect_events</definition>
-        <argsstring>(const Time &amp;time, State &amp;state, Vehicle &amp;vehicle)</argsstring>
-        <name>detect_events</name>
-        <qualifiedname>astrea::astro::EventDetector::detect_events</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a92b9dcf8e20b28936bb5e7715c715a77" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1EventDetectionResult" kindref="compound">EventDetectionResult</ref></type>
+        <definition>EventDetectionResult astrea::astro::EventDetector::detect_and_trigger_events</definition>
+        <argsstring>(Time &amp;time, State &amp;state, Vehicle &amp;vehicle)</argsstring>
+        <name>detect_and_trigger_events</name>
+        <qualifiedname>astrea::astro::EventDetector::detect_and_trigger_events</qualifiedname>
         <param>
-          <type>const Time &amp;</type>
+          <type>Time &amp;</type>
           <declname>time</declname>
         </param>
         <param>
@@ -219,15 +219,20 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>true If a terminal event was detected. </para>
-</simplesect>
-<simplesect kind="return"><para>false If no terminal event was detected. </para>
+<simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1EventDetectionResult" kindref="compound">EventDetectionResult</ref> An object indicating whether a terminal event was detected and whether any event was triggered. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
+<para><orderedlist>
+<listitem><para>Detect all events</para>
+</listitem><listitem><para>For each event, find exact time</para>
+</listitem><listitem><para>Find first event and trigger it 3a. If no trigger, just continue until an event has a trigger 3b. If event is terminal, just exit</para>
+</listitem><listitem><para>Update trackers with new time and state</para>
+</listitem></orderedlist>
+</para>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="102" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="48" bodyend="78"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="108" column="26" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="65" bodyend="134"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a7ea3a9e486b5ea3c7cd9f42fa11b875b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>gtl::btree_map&lt; std::string, std::vector&lt; <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &gt; &gt;</type>
@@ -258,16 +263,71 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="110" column="20" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="105" bodyend="116"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="116" column="20" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="52" bodyend="63"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a293a6de3952095e955f4efdfcff73def" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a19c36ecb5a17463d3254befcf70d0004" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; uint8_t &gt;</type>
+        <definition>std::vector&lt; uint8_t &gt; astrea::astro::EventDetector::detect_events</definition>
+        <argsstring>(const Time &amp;time, const State &amp;state, const Vehicle &amp;vehicle)</argsstring>
+        <name>detect_events</name>
+        <qualifiedname>astrea::astro::EventDetector::detect_events</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Detects events for a given time and vehicle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current time. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> to check for events. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::vector&lt;EventTracker&gt; A vector of EventTrackers that have detected events. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="129" column="17" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="136" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1aee956134ea8b15b531b000ff348fd58c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
-        <definition>bool astrea::astro::EventDetector::detect_event</definition>
+        <definition>bool astrea::astro::EventDetector::detect_zero_crossing</definition>
         <argsstring>(const Time &amp;time, const Unitless &amp;value, EventTracker &amp;tracker) const</argsstring>
-        <name>detect_event</name>
-        <qualifiedname>astrea::astro::EventDetector::detect_event</qualifiedname>
+        <name>detect_zero_crossing</name>
+        <qualifiedname>astrea::astro::EventDetector::detect_zero_crossing</qualifiedname>
         <param>
           <type>const Time &amp;</type>
           <declname>time</declname>
@@ -281,7 +341,7 @@
           <declname>tracker</declname>
         </param>
         <briefdescription>
-<para>Detects an event for a given time and value. </para>
+<para>Detects an event zero-crossing for a given time and value. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -317,7 +377,76 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="124" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="80" bodyend="103"/>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="140" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="169" bodyend="197"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1EventDetector_1a22bc2e3a54d0e626b7629c43ccd4d4c4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::tuple&lt; Time, <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &gt;</type>
+        <definition>std::tuple&lt; Time, State &gt; astrea::astro::EventDetector::find_zero_crossing_time</definition>
+        <argsstring>(const Time &amp;time, const EventTracker &amp;tracker, const State &amp;state, const Vehicle &amp;vehicle) const</argsstring>
+        <name>find_zero_crossing_time</name>
+        <qualifiedname>astrea::astro::EventDetector::find_zero_crossing_time</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type>const EventTracker &amp;</type>
+          <declname>tracker</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Finds the zero-crossing time for an event using the bisection method. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current time. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>tracker</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1Event" kindref="compound">Event</ref> tracker containing the previous state and time. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> to check for events. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::tuple&lt;Time, State&gt; The estimated zero-crossing time and the corresponding state. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+<para>&lt; The tolerance for detecting zero crossings.</para>
+<para>&lt; The maximum number of iterations for the bisection method.</para>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="152" column="9" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.cpp" bodystart="200" bodyend="250"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -325,16 +454,18 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="36" column="1" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" bodystart="36" bodyend="125"/>
+    <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="41" column="1" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" bodystart="41" bodyend="153"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1EventDetector_1a9fb55c6500ec175932862c1298281c43" prot="private" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>_eventTrackers</name></member>
       <member refid="classastrea_1_1astro_1_1EventDetector_1a3a1533577e27d356828fc3487601e9c4" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>add_event</name></member>
       <member refid="classastrea_1_1astro_1_1EventDetector_1a2e7566b791ae6c09c4e035527e57f32c" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>add_events</name></member>
       <member refid="classastrea_1_1astro_1_1EventDetector_1adc14e903797450bd4cdabcb869292d06" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>clear_events</name></member>
-      <member refid="classastrea_1_1astro_1_1EventDetector_1a293a6de3952095e955f4efdfcff73def" prot="private" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>detect_event</name></member>
-      <member refid="classastrea_1_1astro_1_1EventDetector_1a59ce64b65e6b4cfd0c6c028263a6f153" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>detect_events</name></member>
+      <member refid="classastrea_1_1astro_1_1EventDetector_1a92b9dcf8e20b28936bb5e7715c715a77" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>detect_and_trigger_events</name></member>
+      <member refid="classastrea_1_1astro_1_1EventDetector_1a19c36ecb5a17463d3254befcf70d0004" prot="private" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>detect_events</name></member>
+      <member refid="classastrea_1_1astro_1_1EventDetector_1aee956134ea8b15b531b000ff348fd58c" prot="private" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>detect_zero_crossing</name></member>
       <member refid="classastrea_1_1astro_1_1EventDetector_1ae1e1a4f179418a061d9d13db0316c906" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>EventDetector</name></member>
       <member refid="classastrea_1_1astro_1_1EventDetector_1a730316a85eba0d52425df684ad8404d6" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>EventDetector</name></member>
+      <member refid="classastrea_1_1astro_1_1EventDetector_1a22bc2e3a54d0e626b7629c43ccd4d4c4" prot="private" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>find_zero_crossing_time</name></member>
       <member refid="classastrea_1_1astro_1_1EventDetector_1a7ea3a9e486b5ea3c7cd9f42fa11b875b" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>get_event_times</name></member>
       <member refid="classastrea_1_1astro_1_1EventDetector_1a918ffc3222ad498f997ba0036deca4de" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>get_events</name></member>
       <member refid="classastrea_1_1astro_1_1EventDetector_1a71a99da9a91cd4baef63c758093e1682" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetector</scope><name>~EventDetector</name></member>

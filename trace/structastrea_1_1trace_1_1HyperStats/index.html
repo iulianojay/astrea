@@ -6240,7 +6240,7 @@ You're not viewing the latest version.
 <h1 id="struct-astreatracehyperstats">Struct astrea::trace::HyperStats<a class="headerlink" href="#struct-astreatracehyperstats" title="Permanent link">&para;</a></h1>
 <p><strong>template &lt;class T&gt;</strong></p>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceastrea/"><strong>astrea</strong></a> <strong>&gt;</strong> <a href="../namespaceastrea_1_1trace/"><strong>trace</strong></a> <strong>&gt;</strong> <a href="./"><strong>HyperStats</strong></a></p>
-<p><em>The</em> <a href="./"><em><strong>HyperStats</strong></em></a> <em>struct represents statistics of statistics, allowing for the calculation of statistics on a vector of Stats&lt;T&gt;.</em><a href="#detailed-description">More...</a></p>
+<p><em>The</em> <a href="./"><em><strong>HyperStats</strong></em></a> <em>struct represents statistics of statistics, allowing for the calculation of statistics on a vector of</em><a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>.</em><a href="#detailed-description">More...</a></p>
 <ul>
 <li><code>#include &lt;HyperStats.hpp&gt;</code></li>
 </ul>
@@ -6255,19 +6255,19 @@ You're not viewing the latest version.
 <tbody>
 <tr>
 <td style="text-align: right;"><a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats</strong></a>&lt; T &gt;</td>
-<td style="text-align: left;"><a href="#variable-avg"><strong>avg</strong></a>  <br><em>Statistics for the average values across the input Stats&lt;T&gt; vector.</em></td>
+<td style="text-align: left;"><a href="#variable-avg"><strong>avg</strong></a>  <br><em>Statistics for the average values across the input</em> <a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>vector.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats</strong></a>&lt; T &gt;</td>
-<td style="text-align: left;"><a href="#variable-max"><strong>max</strong></a>  <br><em>Statistics for the maximum values across the input Stats&lt;T&gt; vector.</em></td>
+<td style="text-align: left;"><a href="#variable-max"><strong>max</strong></a>  <br><em>Statistics for the maximum values across the input</em> <a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>vector.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats</strong></a>&lt; T &gt;</td>
-<td style="text-align: left;"><a href="#variable-min"><strong>min</strong></a>  <br><em>Statistics for the minimum values across the input Stats&lt;T&gt; vector.</em></td>
+<td style="text-align: left;"><a href="#variable-min"><strong>min</strong></a>  <br><em>Statistics for the minimum values across the input</em> <a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>vector.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats</strong></a>&lt; T &gt; &gt;</td>
-<td style="text-align: left;"><a href="#variable-percentiles"><strong>percentiles</strong></a>  <br><em>Statistics for each percentile across the input Stats&lt;T&gt; vector.</em></td>
+<td style="text-align: left;"><a href="#variable-percentiles"><strong>percentiles</strong></a>  <br><em>Statistics for each percentile across the input</em> <a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>vector.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6286,7 +6286,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-hyperstats-22"><strong>HyperStats</strong></a> (const std::vector&lt; <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats</strong></a>&lt; T &gt; &gt; &amp; statsVec) <br><em>Constructs a</em> <a href="./"><em><strong>HyperStats</strong></em></a> <em>object from a vector of Stats&lt;T&gt;.</em></td>
+<td style="text-align: left;"><a href="#function-hyperstats-22"><strong>HyperStats</strong></a> (const std::vector&lt; <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats</strong></a>&lt; T &gt; &gt; &amp; statsVec) <br><em>Constructs a</em> <a href="./"><em><strong>HyperStats</strong></em></a> <em>object from a vector of</em><a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; std::string &gt;</td>
@@ -6304,34 +6304,34 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr std::size_t</td>
+<td style="text-align: right;">std::size_t</td>
 <td style="text-align: left;"><a href="#function-size"><strong>size</strong></a> () <br></td>
 </tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>It contains Stats&lt;T&gt; for the minimum, maximum, and average values across the input Stats&lt;T&gt; vector, as well as a vector of Stats&lt;T&gt; for each percentile. </p>
+<p>It contains <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats&lt;T&gt;</strong></a> for the minimum, maximum, and average values across the input <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats&lt;T&gt;</strong></a> vector, as well as a vector of <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats&lt;T&gt;</strong></a> for each percentile. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-avg">variable avg<a class="headerlink" href="#variable-avg" title="Permanent link">&para;</a></h3>
-<p><em>Statistics for the average values across the input Stats&lt;T&gt; vector.</em> 
+<p><em>Statistics for the average values across the input</em> <a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>vector.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Stats</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">HyperStats</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">avg</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-max">variable max<a class="headerlink" href="#variable-max" title="Permanent link">&para;</a></h3>
-<p><em>Statistics for the maximum values across the input Stats&lt;T&gt; vector.</em> 
+<p><em>Statistics for the maximum values across the input</em> <a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>vector.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Stats</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">HyperStats</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">max</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-min">variable min<a class="headerlink" href="#variable-min" title="Permanent link">&para;</a></h3>
-<p><em>Statistics for the minimum values across the input Stats&lt;T&gt; vector.</em> 
+<p><em>Statistics for the minimum values across the input</em> <a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>vector.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Stats</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">HyperStats</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">min</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-percentiles">variable percentiles<a class="headerlink" href="#variable-percentiles" title="Permanent link">&para;</a></h3>
-<p><em>Statistics for each percentile across the input Stats&lt;T&gt; vector.</em> 
+<p><em>Statistics for each percentile across the input</em> <a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>vector.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Stats</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">HyperStats</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">percentiles</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
@@ -6343,14 +6343,14 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-hyperstats-22">function HyperStats [2/2]<a class="headerlink" href="#function-hyperstats-22" title="Permanent link">&para;</a></h3>
-<p><em>Constructs a</em> <a href="./"><em><strong>HyperStats</strong></em></a> <em>object from a vector of Stats&lt;T&gt;.</em>
+<p><em>Constructs a</em> <a href="./"><em><strong>HyperStats</strong></em></a> <em>object from a vector of</em><a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">HyperStats</span><span class="o">::</span><span class="n">HyperStats</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Stats</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">statsVec</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>statsVec</code> A vector of Stats&lt;T&gt; to calculate the statistics of. </li>
+<li><code>statsVec</code> A vector of <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats&lt;T&gt;</strong></a> to calculate the statistics of. </li>
 </ul>
 <p><strong>Exception:</strong></p>
 <ul>
@@ -6367,7 +6367,7 @@ You're not viewing the latest version.
 <hr>
 <h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-size">function size<a class="headerlink" href="#function-size" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">HyperStats</span><span class="o">::</span><span class="n">size</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">HyperStats</span><span class="o">::</span><span class="n">size</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 

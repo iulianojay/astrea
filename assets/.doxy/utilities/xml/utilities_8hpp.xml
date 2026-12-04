@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="utilities_8hpp" kind="file" language="C++">
     <compoundname>utilities.hpp</compoundname>
     <includes refid="IdProvider_8hpp" local="no">utilities/IdProvider.hpp</includes>
     <includes refid="ProgressBar_8hpp" local="no">utilities/ProgressBar.hpp</includes>
+    <includes refid="parallel_8hpp" local="no">utilities/parallel.hpp</includes>
     <includes refid="StopWatch_8hpp" local="no">utilities/StopWatch.hpp</includes>
     <includes refid="json__util_8hpp" local="no">utilities/json_util.hpp</includes>
     <includes refid="string__util_8hpp" local="no">utilities/string_util.hpp</includes>
@@ -26,10 +27,10 @@
         <childnode refid="8" relation="include">
         </childnode>
       </node>
-      <node id="9">
+      <node id="16">
         <label>utilities/StopWatch.hpp</label>
         <link refid="StopWatch_8hpp"/>
-        <childnode refid="10" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -37,43 +38,63 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
-      <node id="12">
+      <node id="19">
         <label>utilities/json_util.hpp</label>
         <link refid="json__util_8hpp"/>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-      </node>
-      <node id="15">
-        <label>utilities/string_util.hpp</label>
-        <link refid="string__util_8hpp"/>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
         <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="21" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
         <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>utilities/parallel.hpp</label>
+        <link refid="parallel_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>utilities/string_util.hpp</label>
+        <link refid="string__util_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -85,57 +106,74 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
       </node>
-      <node id="16">
+      <node id="10">
         <label>algorithm</label>
       </node>
       <node id="3">
         <label>atomic</label>
       </node>
-      <node id="10">
+      <node id="17">
         <label>chrono</label>
       </node>
       <node id="6">
         <label>cmath</label>
       </node>
-      <node id="17">
+      <node id="11">
+        <label>cstddef</label>
+      </node>
+      <node id="24">
         <label>cstdlib</label>
       </node>
-      <node id="18">
+      <node id="25">
         <label>cstring</label>
       </node>
-      <node id="19">
+      <node id="26">
         <label>cxxabi.h</label>
+      </node>
+      <node id="12">
+        <label>exception</label>
       </node>
       <node id="7">
         <label>iostream</label>
       </node>
-      <node id="20">
+      <node id="27">
         <label>memory</label>
       </node>
       <node id="4">
         <label>mp-units/framework/symbol_text.h</label>
       </node>
-      <node id="14">
+      <node id="13">
+        <label>mutex</label>
+      </node>
+      <node id="22">
         <label>nlohmann/json.hpp</label>
       </node>
-      <node id="13">
+      <node id="20">
         <label>optional</label>
+      </node>
+      <node id="21">
+        <label>sstream</label>
       </node>
       <node id="8">
         <label>string</label>
       </node>
-      <node id="21">
+      <node id="14">
+        <label>thread</label>
+      </node>
+      <node id="28">
         <label>type_traits</label>
       </node>
-      <node id="11">
+      <node id="18">
         <label>units/units.hpp</label>
       </node>
-      <node id="22">
+      <node id="15">
         <label>vector</label>
       </node>
     </incdepgraph>
@@ -154,13 +192,15 @@ The GNU Lesser General Public License (LGPL)</para>
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
 <codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="21"><highlight class="normal"></highlight></codeline>
 <codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="IdProvider_8hpp" kindref="compound">utilities/IdProvider.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="ProgressBar_8hpp" kindref="compound">utilities/ProgressBar.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="StopWatch_8hpp" kindref="compound">utilities/StopWatch.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="json__util_8hpp" kindref="compound">utilities/json_util.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="string__util_8hpp" kindref="compound">utilities/string_util.hpp</ref>&gt;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="parallel_8hpp" kindref="compound">utilities/parallel.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="StopWatch_8hpp" kindref="compound">utilities/StopWatch.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="json__util_8hpp" kindref="compound">utilities/json_util.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="string__util_8hpp" kindref="compound">utilities/string_util.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/utilities/utilities/utilities.hpp"/>
   </compounddef>

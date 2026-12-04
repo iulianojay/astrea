@@ -54,8 +54,8 @@ _A class representing a vehicle in the astrea astro platform. This class serves 
 | ---: | :--- |
 |   | [**Vehicle**](#function-vehicle-14) () <br>_Default constructor for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
 |   | [**Vehicle**](#function-vehicle-24) (T && x) <br>_Constructs a_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _with a user-defined type._ |
-|   | [**Vehicle**](#function-vehicle-34) (const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & other) <br>_Copy constructor for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
-|   | [**Vehicle**](#function-vehicle-44) ([**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) && other) noexcept<br>_Move constructor for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
+|   | [**Vehicle**](#function-vehicle-34) (const Vehicle & other) <br>_Copy constructor for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
+|   | [**Vehicle**](#function-vehicle-44) (Vehicle && other) noexcept<br>_Move constructor for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
 |  const T \* | [**extract**](#function-extract) () noexcept const<br>_Extracts the user-defined vehicle from the_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _instance._ |
 |  T \* | [**extract\_mutable\_reference**](#function-extract_mutable_reference) () noexcept<br>_Extracts the user-defined vehicle from the_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _instance._ |
 |  Unitless | [**get\_coefficient\_of\_drag**](#function-get_coefficient_of_drag) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the coefficient of drag._  |
@@ -70,9 +70,9 @@ _A class representing a vehicle in the astrea astro platform. This class serves 
 |  void \* | [**get\_ptr**](#function-get_ptr-22) () <br>_Gets a pointer to the internal vehicle instance._  |
 |  SurfaceArea | [**get\_ram\_area**](#function-get_ram_area) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Get the ram area of the vehicle._  |
 |  SurfaceArea | [**get\_solar\_area**](#function-get_solar_area) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Get the solar area of the vehicle._  |
-|  [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & | [**operator=**](#function-operator) ([**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) && other) noexcept<br>_Copy assignment operator for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
-|  [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & | [**operator=**](#function-operator_1) (const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & other) <br>_Move assignment operator for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
-|  [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & | [**operator=**](#function-operator_2) (T && x) <br>_Generic assignment operator for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
+|  [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md#function-vehicle-14) & | [**operator=**](#function-operator) ([**Vehicle**](classastrea_1_1astro_1_1Vehicle.md#function-vehicle-14) && other) noexcept<br>_Copy assignment operator for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
+|  [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md#function-vehicle-14) & | [**operator=**](#function-operator_1) (const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md#function-vehicle-14) & other) <br>_Move assignment operator for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
+|  [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md#function-vehicle-14) & | [**operator=**](#function-operator_2) (T && x) <br>_Generic assignment operator for_ [_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
 
 
 
@@ -433,7 +433,7 @@ inline InertiaTensor < frames::dynamic::body > astrea::astro::Vehicle::get_inert
 
 **Returns:**
 
-InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the vehicle. 
+[**InertiaTensor&lt;frames::dynamic::body&gt;**](classastrea_1_1astro_1_1InertiaTensor.md) The inertia tensor of the vehicle. 
 
 
 

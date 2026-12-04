@@ -7,10 +7,17 @@
 
 * **all\_have\_valid\_transformation** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **all\_have\_valid\_transformation\_impl** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **assign\_id** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+
+
+## b
+
+* **brouwer\_map** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
 
 
 ## c
 
+* **cep\_to\_itrf** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
 * **calculate\_local\_solar\_time** ([**astrea::astro::planets**](namespaceastrea_1_1astro_1_1planets.md), [**astrea::astro**](namespaceastrea_1_1astro.md))
 * **compare\_attitudes** ([**astrea::astro::plotting**](namespaceastrea_1_1astro_1_1plotting.md))
 * **compare\_orbital\_elements** ([**astrea::astro::plotting**](namespaceastrea_1_1astro_1_1plotting.md))
@@ -18,17 +25,9 @@
 * **calculate\_geocentric\_radius** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **check\_all\_bodies\_share\_a\_parent** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **compose\_name** ([**astrea::astro**](namespaceastrea_1_1astro.md))
-* **convert\_body\_fixed\_to\_cylindrical** ([**astrea::astro**](namespaceastrea_1_1astro.md))
-* **convert\_body\_fixed\_to\_geocentric** ([**astrea::astro**](namespaceastrea_1_1astro.md))
-* **convert\_body\_fixed\_to\_geodetic** ([**astrea::astro**](namespaceastrea_1_1astro.md))
-* **convert\_body\_fixed\_to\_spherical** ([**astrea::astro**](namespaceastrea_1_1astro.md))
-* **convert\_cylindrical\_to\_body\_fixed** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_eccentric\_anomaly\_to\_mean\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
-* **convert\_geocentric\_to\_body\_fixed** ([**astrea::astro**](namespaceastrea_1_1astro.md))
-* **convert\_geodetic\_to\_body\_fixed** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_mean\_anomaly\_to\_eccentric\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_mean\_anomaly\_to\_true\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
-* **convert\_spherical\_to\_body\_fixed** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_true\_anomaly\_to\_mean\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
@@ -54,6 +53,7 @@
 
 ## g
 
+* **get\_eop\_interpolant** ([**astrea::astro::eop**](namespaceastrea_1_1astro_1_1eop.md))
 * **get\_acceleration\_at** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_acceleration\_at\_impl** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_acceleration\_relative\_to\_ancestor** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -87,7 +87,6 @@
 * **get\_crash\_radius** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_dcm** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_dcm&lt; frames::earth::cep, frames::earth::itrf &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
-* **get\_dcm&lt; frames::earth::icrf, frames::earth::cep &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_dcm\_accel** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_dcm\_from\_root\_frame** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_dcm\_rate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -150,17 +149,21 @@
 ## h
 
 * **has\_axis** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **has\_mean\_motion\_convention** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **has\_origin** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **has\_osculating\_conversion** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **has\_parent** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **has\_same\_axis** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **has\_same\_origin** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **has\_same\_parent** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **has\_secular\_rates** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **have\_same\_misalignment** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **have\_same\_offsets** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 ## i
 
+* **icrf\_to\_cep** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
 * **is\_aligned\_with\_parent** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **is\_ancestor\_of** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **is\_proper\_euler\_sequence** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -177,7 +180,9 @@
 ## m
 
 * **MJD0** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **mean\_motion\_from\_semimajor** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
 * **make\_frame** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **mean\_theory\_to\_string** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **misalignment\_is\_zero** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
@@ -212,6 +217,13 @@
 * **read\_space\_weather\_file** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
+## s
+
+* **select\_primary\_fixed\_frame** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
+* **select\_primary\_inertial\_frame** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
+* **semimajor\_from\_mean\_motion** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
+
+
 ## t
 
 * **transform\_vector\_into\_frame** ([**astrea::astro::frames**](namespaceastrea_1_1astro_1_1frames.md))
@@ -228,6 +240,7 @@
 
 * **wrap\_angle** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **wrap\_angle\_to\_pi** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **wrap\_to\_pm\_pi** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 

@@ -94,13 +94,13 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr [**EastNorthUpTag**](structastrea_1_1astro_1_1frames_1_1EastNorthUpTag.md)&lt; \_parent\_ &gt; | [**enu\_tag**](#variable-enu_tag)   = `{}`<br> |
-|  constexpr [**LvlhTag**](structastrea_1_1astro_1_1frames_1_1LvlhTag.md)&lt; \_parent\_ &gt; | [**lvlh\_tag**](#variable-lvlh_tag)   = `{}`<br> |
-|  constexpr [**PerifocalTag**](structastrea_1_1astro_1_1frames_1_1PerifocalTag.md)&lt; \_parent\_ &gt; | [**perifocal\_tag**](#variable-perifocal_tag)   = `{}`<br> |
-|  constexpr auto | [**primary**](#variable-primary)   = `[**frames::earth::icrf**](structastrea_1_1astro_1_1frames_1_1earth_1_1icrf.md)`<br> |
-|  constexpr auto | [**primary\_fixed**](#variable-primary_fixed)   = `[**frames::earth::earth\_fixed**](structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed.md)`<br> |
-|  constexpr [**RicTag**](structastrea_1_1astro_1_1frames_1_1RicTag.md)&lt; \_parent\_ &gt; | [**ric\_tag**](#variable-ric_tag)   = `{}`<br> |
-|  constexpr [**VnbTag**](structastrea_1_1astro_1_1frames_1_1VnbTag.md)&lt; \_parent\_ &gt; | [**vnb\_tag**](#variable-vnb_tag)   = `{}`<br> |
+|  [**EastNorthUpTag**](structastrea_1_1astro_1_1frames_1_1EastNorthUpTag.md)&lt; \_parent\_ &gt; | [**enu\_tag**](#variable-enu_tag)   = `{}`<br> |
+|  [**LvlhTag**](structastrea_1_1astro_1_1frames_1_1LvlhTag.md)&lt; \_parent\_ &gt; | [**lvlh\_tag**](#variable-lvlh_tag)   = `{}`<br> |
+|  [**PerifocalTag**](structastrea_1_1astro_1_1frames_1_1PerifocalTag.md)&lt; \_parent\_ &gt; | [**perifocal\_tag**](#variable-perifocal_tag)   = `{}`<br> |
+|  auto | [**primary**](#variable-primary)   = `[**detail::select\_primary\_inertial\_frame**](namespaceastrea_1_1astro_1_1detail.md#function-select_primary_inertial_frame)(primary\_body, primary\_axes)`<br> |
+|  auto | [**primary\_fixed**](#variable-primary_fixed)   = `[**detail::select\_primary\_fixed\_frame**](namespaceastrea_1_1astro_1_1detail.md#function-select_primary_fixed_frame)(primary\_body)`<br> |
+|  [**RicTag**](structastrea_1_1astro_1_1frames_1_1RicTag.md)&lt; \_parent\_ &gt; | [**ric\_tag**](#variable-ric_tag)   = `{}`<br> |
+|  [**VnbTag**](structastrea_1_1astro_1_1frames_1_1VnbTag.md)&lt; \_parent\_ &gt; | [**vnb\_tag**](#variable-vnb_tag)   = `{}`<br> |
 
 
 
@@ -121,11 +121,11 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame\_u &gt; | [**rotate\_vector\_into\_frame**](#function-rotate_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Rotate a vector from one frame to another at a given date using the Direction Cosine Matrix (DCM)._  |
-|  constexpr [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame\_u &gt; | [**transform\_vector\_into\_frame**](#function-transform_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Transform a vector from one frame to another at a given date, accounting for both rotation and translation._  |
-|  constexpr [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Velocity, frame\_u &gt; | [**transform\_vector\_into\_frame**](#function-transform_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Velocity, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Distance, frame &gt; & position) <br>_Transform a velocity vector from one frame to another at a given date, accounting for both rotation and translation._  |
-|  constexpr [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Acceleration, frame\_u &gt; | [**transform\_vector\_into\_frame**](#function-transform_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Acceleration, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Distance, frame &gt; & position, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Velocity, frame &gt; & velocity) <br>_Transform an acceleration vector from one frame to another at a given date, accounting for both rotation and translation._  |
-|  constexpr [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame\_u &gt; | [**translate\_vector\_into\_frame**](#function-translate_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Translate a vector from one frame to another at a given date by accounting for the center offset between the frames._  |
+|  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame\_u &gt; | [**rotate\_vector\_into\_frame**](#function-rotate_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Rotate a vector from one frame to another at a given date using the_ [_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _)._ |
+|  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame\_u &gt; | [**transform\_vector\_into\_frame**](#function-transform_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Transform a vector from one frame to another at a given date, accounting for both rotation and translation._  |
+|  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Velocity, frame\_u &gt; | [**transform\_vector\_into\_frame**](#function-transform_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Velocity, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Distance, frame &gt; & position) <br>_Transform a velocity vector from one frame to another at a given date, accounting for both rotation and translation._  |
+|  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Acceleration, frame\_u &gt; | [**transform\_vector\_into\_frame**](#function-transform_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Acceleration, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Distance, frame &gt; & position, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Velocity, frame &gt; & velocity) <br>_Transform an acceleration vector from one frame to another at a given date, accounting for both rotation and translation._  |
+|  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame\_u &gt; | [**translate\_vector\_into\_frame**](#function-translate_vector_into_frame) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & vec, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Translate a vector from one frame to another at a given date by accounting for the center offset between the frames._  |
 
 
 
@@ -162,7 +162,7 @@
 ### variable enu\_tag 
 
 ```C++
-constexpr EastNorthUpTag<_parent_> astrea::astro::frames::enu_tag;
+EastNorthUpTag<_parent_> astrea::astro::frames::enu_tag;
 ```
 
 
@@ -175,7 +175,7 @@ constexpr EastNorthUpTag<_parent_> astrea::astro::frames::enu_tag;
 ### variable lvlh\_tag 
 
 ```C++
-constexpr LvlhTag<_parent_> astrea::astro::frames::lvlh_tag;
+LvlhTag<_parent_> astrea::astro::frames::lvlh_tag;
 ```
 
 
@@ -188,7 +188,7 @@ constexpr LvlhTag<_parent_> astrea::astro::frames::lvlh_tag;
 ### variable perifocal\_tag 
 
 ```C++
-constexpr PerifocalTag<_parent_> astrea::astro::frames::perifocal_tag;
+PerifocalTag<_parent_> astrea::astro::frames::perifocal_tag;
 ```
 
 
@@ -201,7 +201,7 @@ constexpr PerifocalTag<_parent_> astrea::astro::frames::perifocal_tag;
 ### variable primary 
 
 ```C++
-constexpr auto astrea::astro::frames::primary;
+auto astrea::astro::frames::primary;
 ```
 
 
@@ -214,7 +214,7 @@ constexpr auto astrea::astro::frames::primary;
 ### variable primary\_fixed 
 
 ```C++
-constexpr auto astrea::astro::frames::primary_fixed;
+auto astrea::astro::frames::primary_fixed;
 ```
 
 
@@ -227,7 +227,7 @@ constexpr auto astrea::astro::frames::primary_fixed;
 ### variable ric\_tag 
 
 ```C++
-constexpr RicTag<_parent_> astrea::astro::frames::ric_tag;
+RicTag<_parent_> astrea::astro::frames::ric_tag;
 ```
 
 
@@ -240,7 +240,7 @@ constexpr RicTag<_parent_> astrea::astro::frames::ric_tag;
 ### variable vnb\_tag 
 
 ```C++
-constexpr VnbTag<_parent_> astrea::astro::frames::vnb_tag;
+VnbTag<_parent_> astrea::astro::frames::vnb_tag;
 ```
 
 
@@ -254,10 +254,10 @@ constexpr VnbTag<_parent_> astrea::astro::frames::vnb_tag;
 
 ### function rotate\_vector\_into\_frame 
 
-_Rotate a vector from one frame to another at a given date using the Direction Cosine Matrix (DCM)._ 
+_Rotate a vector from one frame to another at a given date using the_ [_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _)._
 ```C++
 template<IsFrame auto frame_u, typename Value_T, IsFrame auto frame>
-inline constexpr CartesianVector < Value_T, frame_u > astrea::astro::frames::rotate_vector_into_frame (
+inline CartesianVector < Value_T, frame_u > astrea::astro::frames::rotate_vector_into_frame (
     const CartesianVector < Value_T, frame > & vec,
     const Date & date
 ) 
@@ -286,7 +286,7 @@ inline constexpr CartesianVector < Value_T, frame_u > astrea::astro::frames::rot
 
 **Returns:**
 
-CartesianVector&lt;Value\_T, frame\_u&gt; A new [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in the target frame. 
+[**CartesianVector&lt;Value\_T, frame\_u&gt;**](structastrea_1_1astro_1_1CartesianVector.md) A new [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in the target frame. 
 
 
 
@@ -303,7 +303,7 @@ CartesianVector&lt;Value\_T, frame\_u&gt; A new [**CartesianVector**](structastr
 _Transform a vector from one frame to another at a given date, accounting for both rotation and translation._ 
 ```C++
 template<IsFrame auto frame_u, typename Value_T, IsFrame auto frame>
-inline constexpr CartesianVector < Value_T, frame_u > astrea::astro::frames::transform_vector_into_frame (
+inline CartesianVector < Value_T, frame_u > astrea::astro::frames::transform_vector_into_frame (
     const CartesianVector < Value_T, frame > & vec,
     const Date & date
 ) 
@@ -311,7 +311,7 @@ inline constexpr CartesianVector < Value_T, frame_u > astrea::astro::frames::tra
 
 
 
-This function first translates the vector by the center offset between the two frames, then rotates it using the Direction Cosine Matrix (DCM).
+This function rotates the vector into the target axes and adds the source origin minus the target origin in those axes.
 
 
 
@@ -334,7 +334,7 @@ This function first translates the vector by the center offset between the two f
 
 **Returns:**
 
-CartesianVector&lt;Value\_T, frame\_u&gt; A new [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in the target frame. 
+[**CartesianVector&lt;Value\_T, frame\_u&gt;**](structastrea_1_1astro_1_1CartesianVector.md) A new [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in the target frame. 
 
 
 
@@ -351,7 +351,7 @@ CartesianVector&lt;Value\_T, frame\_u&gt; A new [**CartesianVector**](structastr
 _Transform a velocity vector from one frame to another at a given date, accounting for both rotation and translation._ 
 ```C++
 template<IsFrame auto frame_u, IsFrame auto frame>
-inline constexpr CartesianVector < Velocity, frame_u > astrea::astro::frames::transform_vector_into_frame (
+inline CartesianVector < Velocity, frame_u > astrea::astro::frames::transform_vector_into_frame (
     const CartesianVector < Velocity, frame > & vec,
     const Date & date,
     const CartesianVector < Distance, frame > & position
@@ -381,7 +381,7 @@ inline constexpr CartesianVector < Velocity, frame_u > astrea::astro::frames::tr
 
 **Returns:**
 
-CartesianVector&lt;Velocity, frame\_u&gt; A new velocity vector in the target frame. 
+[**CartesianVector&lt;Velocity, frame\_u&gt;**](structastrea_1_1astro_1_1CartesianVector.md) A new velocity vector in the target frame. 
 
 
 
@@ -398,7 +398,7 @@ CartesianVector&lt;Velocity, frame\_u&gt; A new velocity vector in the target fr
 _Transform an acceleration vector from one frame to another at a given date, accounting for both rotation and translation._ 
 ```C++
 template<IsFrame auto frame_u, IsFrame auto frame>
-inline constexpr CartesianVector < Acceleration, frame_u > astrea::astro::frames::transform_vector_into_frame (
+inline CartesianVector < Acceleration, frame_u > astrea::astro::frames::transform_vector_into_frame (
     const CartesianVector < Acceleration, frame > & vec,
     const Date & date,
     const CartesianVector < Distance, frame > & position,
@@ -430,7 +430,7 @@ inline constexpr CartesianVector < Acceleration, frame_u > astrea::astro::frames
 
 **Returns:**
 
-CartesianVector&lt;Acceleration, frame\_u&gt; A new acceleration vector in the target frame. 
+[**CartesianVector&lt;Acceleration, frame\_u&gt;**](structastrea_1_1astro_1_1CartesianVector.md) A new acceleration vector in the target frame. 
 
 
 
@@ -447,7 +447,7 @@ CartesianVector&lt;Acceleration, frame\_u&gt; A new acceleration vector in the t
 _Translate a vector from one frame to another at a given date by accounting for the center offset between the frames._ 
 ```C++
 template<IsFrame auto frame_u, typename Value_T, IsFrame auto frame>
-inline constexpr CartesianVector < Value_T, frame_u > astrea::astro::frames::translate_vector_into_frame (
+inline CartesianVector < Value_T, frame_u > astrea::astro::frames::translate_vector_into_frame (
     const CartesianVector < Value_T, frame > & vec,
     const Date & date
 ) 
@@ -479,7 +479,7 @@ This function calculates the center offset between frame and frame\_u at the spe
 
 **Returns:**
 
-CartesianVector&lt;Value\_T, frame\_u&gt; A new [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in the target frame. 
+[**CartesianVector&lt;Value\_T, frame\_u&gt;**](structastrea_1_1astro_1_1CartesianVector.md) A new [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md) in the target frame. 
 
 
 

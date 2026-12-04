@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::venus::icrf**](structastrea_1_1astro_1_1frames_1_1venus_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::venus::j2000**](structastrea_1_1astro_1_1frames_1_1venus_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
-|  [**astrea::astro::frames::venus::venus\_fixed**](structastrea_1_1astro_1_1frames_1_1venus_1_1venus__fixed.md) | [**venus\_fixed**](#variable-venus_fixed)  <br> |
+|  astrea::astro::frames::venus::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::venus::j2000 | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::venus::venus\_fixed | [**venus\_fixed**](#variable-venus_fixed)  <br> |
 
 
 

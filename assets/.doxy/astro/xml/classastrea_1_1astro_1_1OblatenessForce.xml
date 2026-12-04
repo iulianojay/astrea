@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1OblatenessForce" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::OblatenessForce</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1PerturbingForce" prot="public" virt="non-virtual">astrea::astro::PerturbingForce</basecompoundref>
@@ -96,7 +96,7 @@
 <parametername>state</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Cartesian&lt;frames::primary&gt; state vector of the vehicle </para>
+<para><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;frames::primary&gt;</ref> state vector of the vehicle </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -114,10 +114,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/force_models/OblatenessForce.hpp" line="66" column="18" bodyfile="astrea/astro/astro/propagation/force_models/OblatenessForce.ipp" bodystart="164" bodyend="280"/>
+        <location file="astrea/astro/astro/propagation/force_models/OblatenessForce.hpp" line="66" column="18" bodyfile="astrea/astro/astro/propagation/force_models/OblatenessForce.ipp" bodystart="165" bodyend="289"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OblatenessForce_1adef72f921fe183b10e5148c5b7462801" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1PerturbingForce" kindref="compound">PerturbingForce</ref> &gt;</type>
+        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1PerturbingForce_1a31d3645e85270aa1c1936252bb9a34a3" kindref="member">PerturbingForce</ref> &gt;</type>
         <definition>std::unique_ptr&lt; PerturbingForce &gt; astrea::astro::OblatenessForce&lt; _body_, _degree_, _order_ &gt;::clone</definition>
         <argsstring>() const override</argsstring>
         <name>clone</name>

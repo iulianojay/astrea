@@ -55,8 +55,8 @@ _Class representing the two-line element (TLE) format for orbital data._
 |   | [**TwoLineElements**](#function-twolineelements-15) () = default<br>_Default constructor._  |
 |   | [**TwoLineElements**](#function-twolineelements-25) (const std::array&lt; std::string, 3 &gt; rawTle) <br>_Construct a new Two Line Elements object from modern TLEs._  |
 |   | [**TwoLineElements**](#function-twolineelements-35) (const std::array&lt; std::string, 2 &gt; rawTle) <br>_Construct a new Two Line Elements object from classic TLEs._  |
-|   | [**TwoLineElements**](#function-twolineelements-45) (const [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) & other) <br>_Copy constructor._  |
-|   | [**TwoLineElements**](#function-twolineelements-55) ([**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) && other) noexcept<br>_Move constructor._  |
+|   | [**TwoLineElements**](#function-twolineelements-45) (const TwoLineElements & other) <br>_Copy constructor._  |
+|   | [**TwoLineElements**](#function-twolineelements-55) (TwoLineElements && other) noexcept<br>_Move constructor._  |
 |  std::string | [**get\_1st\_line**](#function-get_1st_line) () const<br>_Get the 1st line of the TLE._  |
 |  std::string | [**get\_2nd\_line**](#function-get_2nd_line) () const<br>_Get the 2nd line of the TLE._  |
 |  Angle | [**get\_argument\_of\_perigee**](#function-get_argument_of_perigee) () const<br>_Get the argument of perigee of the satellite._  |
@@ -73,6 +73,8 @@ _Class representing the two-line element (TLE) format for orbital data._
 |  std::string | [**get\_launch\_number**](#function-get_launch_number) () const<br>_Get the launch number of the satellite._  |
 |  std::string | [**get\_launch\_piece**](#function-get_launch_piece) () const<br>_Get the launch piece of the satellite._  |
 |  std::string | [**get\_launch\_year**](#function-get_launch_year) () const<br>_Get the launch year of the satellite._  |
+|  Angle | [**get\_mean\_anomaly**](#function-get_mean_anomaly) () const<br>_Get the mean anomaly of the satellite, as published in the TLE._  |
+|  [**MeanMotionKeplerian**](classastrea_1_1astro_1_1MeanMotionKeplerian.md)&lt; [**frames::earth::teme**](structastrea_1_1astro_1_1frames_1_1earth_1_1teme.md), MeanElementTheory::SGP4 &gt; | [**get\_mean\_elements**](#function-get_mean_elements) () const<br>_Get the SGP4 mean elements of the satellite._  |
 |  MeanMotion | [**get\_mean\_motion**](#function-get_mean_motion) () const<br>_Get the mean motion of the satellite._  |
 |  MeanMotion1stDer | [**get\_mean\_motion\_1st\_derivative**](#function-get_mean_motion_1st_derivative) () const<br>_Get the 1st derivative of the mean motion._  |
 |  MeanMotion2ndDer | [**get\_mean\_motion\_2nd\_derivative**](#function-get_mean_motion_2nd_derivative) () const<br>_Get the 2nd derivative of the mean motion._  |
@@ -82,10 +84,10 @@ _Class representing the two-line element (TLE) format for orbital data._
 |  Angle | [**get\_right\_ascension**](#function-get_right_ascension) () const<br>_Get the right ascension of the satellite._  |
 |  Distance | [**get\_semimajor**](#function-get_semimajor) () const<br>_Get the semimajor axis of the satellite._  |
 |  Angle | [**get\_true\_anomaly**](#function-get_true_anomaly) () const<br>_Get the true anomaly of the satellite._  |
-|  bool | [**operator!=**](#function-operator) (const [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) & other) const<br>_Inequality operator._  |
-|  [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) & | [**operator=**](#function-operator_1) ([**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) && other) noexcept<br>_Move assignment operator._  |
-|  [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) & | [**operator=**](#function-operator_2) (const [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) & other) <br>_Copy assignment operator._  |
-|  bool | [**operator==**](#function-operator_3) (const [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) & other) const<br>_Equality operator._  |
+|  bool | [**operator!=**](#function-operator) (const [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md#function-twolineelements-15) & other) const<br>_Inequality operator._  |
+|  [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md#function-twolineelements-15) & | [**operator=**](#function-operator_1) ([**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md#function-twolineelements-15) && other) noexcept<br>_Move assignment operator._  |
+|  [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md#function-twolineelements-15) & | [**operator=**](#function-operator_2) (const [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md#function-twolineelements-15) & other) <br>_Copy assignment operator._  |
+|  bool | [**operator==**](#function-operator_3) (const [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md#function-twolineelements-15) & other) const<br>_Equality operator._  |
 |   | [**~TwoLineElements**](#function-twolineelements) () = default<br>_Default destructor._  |
 
 
@@ -644,6 +646,59 @@ std::string The launch year of the satellite.
 
 
 
+### function get\_mean\_anomaly 
+
+_Get the mean anomaly of the satellite, as published in the TLE._ 
+```C++
+inline Angle astrea::astro::TwoLineElements::get_mean_anomaly () const
+```
+
+
+
+
+
+**Returns:**
+
+Angle The mean anomaly of the satellite. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_mean\_elements 
+
+_Get the SGP4 mean elements of the satellite._ 
+```C++
+MeanMotionKeplerian < frames::earth::teme , MeanElementTheory::SGP4 > astrea::astro::TwoLineElements::get_mean_elements () const
+```
+
+
+
+The mean motion is converted from the published revolutions per day to an angular rate. The elements are expressed in the TEME frame, in which TLEs are published.
+
+
+
+
+**Returns:**
+
+The SGP4 mean elements of the satellite. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function get\_mean\_motion 
 
 _Get the mean motion of the satellite._ 
@@ -826,6 +881,9 @@ _Get the semimajor axis of the satellite._
 inline Distance astrea::astro::TwoLineElements::get_semimajor () const
 ```
 
+
+
+Derived from the mean motion with the unperturbed two-body relation, so it differs from the J2-corrected mean semimajor axis of [**get\_mean\_elements()**](classastrea_1_1astro_1_1TwoLineElements.md#function-get_mean_elements) by a few kilometers.
 
 
 

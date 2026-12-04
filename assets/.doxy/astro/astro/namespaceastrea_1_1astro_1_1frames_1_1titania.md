@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::titania::icrf**](structastrea_1_1astro_1_1frames_1_1titania_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::titania::j2000**](structastrea_1_1astro_1_1frames_1_1titania_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
-|  [**astrea::astro::frames::titania::titania\_fixed**](structastrea_1_1astro_1_1frames_1_1titania_1_1titania__fixed.md) | [**titania\_fixed**](#variable-titania_fixed)  <br> |
+|  astrea::astro::frames::titania::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::titania::j2000 | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::titania::titania\_fixed | [**titania\_fixed**](#variable-titania_fixed)  <br> |
 
 
 

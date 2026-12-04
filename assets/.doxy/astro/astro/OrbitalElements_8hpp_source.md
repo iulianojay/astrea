@@ -92,44 +92,45 @@ class OrbitalElements {
     {
     }
 
-    OrbitalElements& convert_to_set(const std::size_t idx, const GravParam& mu);
+    OrbitalElements& convert_to_set(const std::size_t idx, const Date& epoch, const GravParam& mu);
 
-    OrbitalElements convert_to_set(const std::size_t idx, const GravParam& mu) const;
+    OrbitalElements convert_to_set(const std::size_t idx, const Date& epoch, const GravParam& mu) const;
 
     template <IsOrbitalElements T>
-    OrbitalElements& convert_to_set(const GravParam& mu)
+    OrbitalElements& convert_to_set(const Date& epoch, const GravParam& mu)
     {
         if constexpr (!equivalent(T::frame, frames::primary)) {
             static_assert(always_false<BadConversionRequest<T::frame.name.portable(), frames::primary.name.portable()>>, "In-place set conversion requires the target set be in the primary frame.");
         }
-        _elements = in_element_set<T>(mu);
+        _elements = in_element_set<T>(epoch, mu);
         return *this;
     }
 
     template <IsOrbitalElements T>
-    OrbitalElements convert_to_set(const GravParam& mu) const
+    OrbitalElements convert_to_set(const Date& epoch, const GravParam& mu) const
     {
         if constexpr (!equivalent(T::frame, frames::primary)) {
             static_assert(always_false<BadConversionRequest<T::frame.name.portable(), frames::primary.name.portable()>>, "In-place set conversion requires the target set be in the primary frame.");
         }
-        return in_element_set<T>(mu);
+        return in_element_set<T>(epoch, mu);
     }
 
     template <IsOrbitalElements T>
-    T in_element_set(const GravParam& mu) const
+    T in_element_set(const Date& epoch, const GravParam& mu) const
     {
-        return std::visit([&](const auto& x) -> T { return T(x, mu); }, _elements);
-    }
+        static constexpr auto target_frame = T::frame;
+        const auto frame                   = std::visit([](const auto& x) { return x.frame; }, _elements);
 
-    template <IsFrame auto target_frame>
-    auto in_frame(const Date& epoch, const GravParam& mu) const
-    {
-        return std::visit(
-            [&](const auto& x) -> decltype(x.template in_frame<target_frame>(epoch, mu)) {
-                return x.template in_frame<target_frame>(epoch, mu);
-            },
-            _elements
-        );
+        // Avoid unnecessary conversions if the current frame is equivalent to the target frame
+        if (equivalent(frame, target_frame)) {
+            return std::visit([&](const auto& x) -> T { return T(x, mu); }, _elements);
+        }
+
+        // Convert to Cartesian in the current frame, then to Cartesian in the target frame, and finally to the target type
+        const auto cartInPrimary =
+            std::visit([&](const auto& x) -> Cartesian<frames::primary> { return Cartesian<frames::primary>(x, mu); }, _elements);
+        const auto cartInTarget = cartInPrimary.template in_frame<target_frame>(epoch);
+        return T(cartInTarget, mu);
     }
 
     bool operator==(const OrbitalElements& other) const;
@@ -154,8 +155,7 @@ class OrbitalElements {
 
     OrbitalElements& operator/=(const Unitless& divisor);
 
-    OrbitalElements
-        interpolate(const Time& thisTime, const Time& otherTime, const OrbitalElements& other, const GravParam& mu, const Time& targetTime) const;
+    OrbitalElements interpolate(const Time& thisTime, const Time& otherTime, const OrbitalElements& other, const Time& targetTime) const;
 
     const ElementVariant& extract() const;
 
@@ -172,7 +172,7 @@ class OrbitalElements {
   private:
     ElementVariant _elements; 
 
-    OrbitalElements convert_to_set_impl(const std::size_t idx, const GravParam& mu) const;
+    OrbitalElements convert_to_set_impl(const std::size_t idx, const Date& epoch, const GravParam& mu) const;
 
     static OrbitalElements from_double_vector(const std::vector<double>& vec, const std::size_t idx);
 };

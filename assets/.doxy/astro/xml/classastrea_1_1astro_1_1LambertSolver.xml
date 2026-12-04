@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1LambertSolver" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::LambertSolver</compoundname>
     <includes refid="LambertSolver_8hpp" local="no">LambertSolver.hpp</includes>
     <innerclass refid="structastrea_1_1astro_1_1LambertSolver_1_1Solution" prot="public">astrea::astro::LambertSolver::Solution</innerclass>
     <sectiondef kind="public-type">
       <memberdef kind="enum" id="classastrea_1_1astro_1_1LambertSolver_1a0ec4a8a6decc6d151d417815d23089b2" prot="public" static="no" strong="yes">
-        <type><ref refid="enums_8hpp_1a0293ecef8f8bc51bb729b396dc98f61d" kindref="member">EnumType</ref></type>
+        <type><ref refid="enums_8hpp_1a0ab134ca491089870ca7e29c7952e0f2" kindref="member">EnumType</ref></type>
         <name>OrbitDirection</name>
         <qualifiedname>astrea::astro::LambertSolver::OrbitDirection</qualifiedname>
         <enumvalue id="classastrea_1_1astro_1_1LambertSolver_1a0ec4a8a6decc6d151d417815d23089b2a1ee0f30979e2366505675979781ffc7e" prot="public">
@@ -35,7 +35,7 @@
         <location file="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" line="58" column="5" bodyfile="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" bodystart="58" bodyend="61"/>
       </memberdef>
       <memberdef kind="enum" id="classastrea_1_1astro_1_1LambertSolver_1a1ff472c95857d65827b5180e7cda6297" prot="public" static="no" strong="yes">
-        <type><ref refid="enums_8hpp_1a0293ecef8f8bc51bb729b396dc98f61d" kindref="member">EnumType</ref></type>
+        <type><ref refid="enums_8hpp_1a0ab134ca491089870ca7e29c7952e0f2" kindref="member">EnumType</ref></type>
         <name>SolutionType</name>
         <qualifiedname>astrea::astro::LambertSolver::SolutionType</qualifiedname>
         <enumvalue id="classastrea_1_1astro_1_1LambertSolver_1a1ff472c95857d65827b5180e7cda6297ae04d65cb432286d380c1ce3bc0fc4a85" prot="public">
@@ -64,13 +64,13 @@
         <location file="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" line="66" column="5" bodyfile="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" bodystart="66" bodyend="69"/>
       </memberdef>
       <memberdef kind="enum" id="classastrea_1_1astro_1_1LambertSolver_1a41f9661af8e27e00ad4a653cfc8d217f" prot="public" static="no" strong="yes">
-        <type><ref refid="enums_8hpp_1a0293ecef8f8bc51bb729b396dc98f61d" kindref="member">EnumType</ref></type>
+        <type><ref refid="enums_8hpp_1a0ab134ca491089870ca7e29c7952e0f2" kindref="member">EnumType</ref></type>
         <name>MultiRevBranch</name>
         <qualifiedname>astrea::astro::LambertSolver::MultiRevBranch</qualifiedname>
         <enumvalue id="classastrea_1_1astro_1_1LambertSolver_1a41f9661af8e27e00ad4a653cfc8d217fa684d325a7303f52e64011467ff5c5758" prot="public">
           <name>LEFT</name>
           <briefdescription>
-<para>Low-energy branch (longer TOF) </para>
+<para>Low-energy branch (longer TOF). </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -78,7 +78,7 @@
         <enumvalue id="classastrea_1_1astro_1_1LambertSolver_1a41f9661af8e27e00ad4a653cfc8d217fa21507b40c80068eda19865706fdc2403" prot="public">
           <name>RIGHT</name>
           <briefdescription>
-<para>High-energy branch (shorter TOF) </para>
+<para>High-energy branch (shorter TOF). </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -96,8 +96,8 @@
     </sectiondef>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1LambertSolver_1a60ab768e95219097a1d8e20875edfc6c" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr unsigned</type>
-        <definition>constexpr unsigned astrea::astro::LambertSolver::ITER_MAX</definition>
+        <type>unsigned</type>
+        <definition>unsigned astrea::astro::LambertSolver::ITER_MAX</definition>
         <argsstring></argsstring>
         <name>ITER_MAX</name>
         <qualifiedname>astrea::astro::LambertSolver::ITER_MAX</qualifiedname>
@@ -112,8 +112,8 @@
         <location file="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" line="492" column="31" bodyfile="astrea/astro/astro/propagation/analytic/LambertSolver.hpp" bodystart="492" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1LambertSolver_1af1ade25f3c7902709aa8c4b274a23f39" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr Unitless</type>
-        <definition>constexpr Unitless astrea::astro::LambertSolver::TOL</definition>
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::LambertSolver::TOL</definition>
         <argsstring></argsstring>
         <name>TOL</name>
         <qualifiedname>astrea::astro::LambertSolver::TOL</qualifiedname>
@@ -233,17 +233,17 @@
             <defname>_frame_</defname>
           </param>
         </templateparamlist>
-        <type>std::pair&lt; <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;, <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &gt;</type>
+        <type>std::pair&lt; <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;, <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &gt;</type>
         <definition>static std::pair&lt; VelocityVector&lt; _frame_ &gt;, VelocityVector&lt; _frame_ &gt; &gt; astrea::astro::LambertSolver::solve</definition>
         <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r0, const RadiusVector&lt; _frame_ &gt; &amp;rf, const Time &amp;dt, const GravParam &amp;mu, const OrbitDirection &amp;direction)</argsstring>
         <name>solve</name>
         <qualifiedname>astrea::astro::LambertSolver::solve</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>r0</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>rf</declname>
         </param>
         <param>
@@ -325,11 +325,11 @@
         <name>solve</name>
         <qualifiedname>astrea::astro::LambertSolver::solve</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>r0</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>rf</declname>
         </param>
         <param>
@@ -405,17 +405,17 @@
             <defname>_frame_</defname>
           </param>
         </templateparamlist>
-        <type>std::pair&lt; <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;, <ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &gt;</type>
+        <type>std::pair&lt; <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;, <ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt; &gt;</type>
         <definition>static std::pair&lt; VelocityVector&lt; _frame_ &gt;, VelocityVector&lt; _frame_ &gt; &gt; astrea::astro::LambertSolver::solve</definition>
         <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r0, const RadiusVector&lt; _frame_ &gt; &amp;rf, const Time &amp;dt, const GravParam &amp;mu, const OrbitDirection &amp;direction, unsigned nRevolutions, const MultiRevBranch &amp;branch)</argsstring>
         <name>solve</name>
         <qualifiedname>astrea::astro::LambertSolver::solve</qualifiedname>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>r0</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>rf</declname>
         </param>
         <param>

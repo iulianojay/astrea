@@ -33,6 +33,7 @@
 | struct | [**earth\_fixed**](structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed.md) <br> |
 | struct | [**icrf**](structastrea_1_1astro_1_1frames_1_1earth_1_1icrf.md) <br> |
 | struct | [**j2000**](structastrea_1_1astro_1_1frames_1_1earth_1_1j2000.md) <br> |
+| struct | [**teme**](structastrea_1_1astro_1_1frames_1_1earth_1_1teme.md) <br> |
 
 
 
@@ -43,13 +44,15 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::earth::cep**](structastrea_1_1astro_1_1frames_1_1earth_1_1cep.md) | [**cep**](#variable-cep)  <br> |
-|  [**astrea::astro::frames::earth::earth\_fixed**](structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed.md) | [**earth\_fixed**](#variable-earth_fixed)  <br> |
-|  constexpr auto | [**ecef**](#variable-ecef)   = `[**earth\_fixed**](structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed.md)`<br> |
-|  constexpr auto | [**eme2000**](#variable-eme2000)   = `[**j2000**](structastrea_1_1astro_1_1frames_1_1earth_1_1j2000.md)`<br> |
-|  [**astrea::astro::frames::earth::icrf**](structastrea_1_1astro_1_1frames_1_1earth_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  constexpr auto | [**itrf**](#variable-itrf)   = `[**earth\_fixed**](structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed.md)`<br> |
-|  [**astrea::astro::frames::earth::j2000**](structastrea_1_1astro_1_1frames_1_1earth_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::earth::cep | [**cep**](#variable-cep)  <br> |
+|  astrea::astro::frames::earth::earth\_fixed | [**earth\_fixed**](#variable-earth_fixed)  <br> |
+|  auto | [**ecef**](#variable-ecef)   = `[**earth\_fixed**](structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed.md)`<br> |
+|  auto | [**eme2000**](#variable-eme2000)   = `[**j2000**](structastrea_1_1astro_1_1frames_1_1earth_1_1j2000.md)`<br> |
+|  astrea::astro::frames::earth::icrf | [**icrf**](#variable-icrf)  <br> |
+|  auto | [**itrf**](#variable-itrf)   = `[**earth\_fixed**](structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed.md)`<br> |
+|  astrea::astro::frames::earth::j2000 | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::earth::teme | [**teme**](#variable-teme)  <br> |
+|  auto | [**tod**](#variable-tod)   = `[**cep**](structastrea_1_1astro_1_1frames_1_1earth_1_1cep.md)`<br> |
 
 
 
@@ -128,7 +131,7 @@ astrea::astro::frames::earth::earth_fixed astrea::astro::frames::earth::earth_fi
 ### variable ecef 
 
 ```C++
-constexpr auto astrea::astro::frames::earth::ecef;
+auto astrea::astro::frames::earth::ecef;
 ```
 
 
@@ -141,7 +144,7 @@ constexpr auto astrea::astro::frames::earth::ecef;
 ### variable eme2000 
 
 ```C++
-constexpr auto astrea::astro::frames::earth::eme2000;
+auto astrea::astro::frames::earth::eme2000;
 ```
 
 
@@ -167,7 +170,7 @@ astrea::astro::frames::earth::icrf astrea::astro::frames::earth::icrf;
 ### variable itrf 
 
 ```C++
-constexpr auto astrea::astro::frames::earth::itrf;
+auto astrea::astro::frames::earth::itrf;
 ```
 
 
@@ -181,6 +184,32 @@ constexpr auto astrea::astro::frames::earth::itrf;
 
 ```C++
 astrea::astro::frames::earth::j2000 astrea::astro::frames::earth::j2000;
+```
+
+
+
+
+<hr>
+
+
+
+### variable teme 
+
+```C++
+astrea::astro::frames::earth::teme astrea::astro::frames::earth::teme;
+```
+
+
+
+
+<hr>
+
+
+
+### variable tod 
+
+```C++
+auto astrea::astro::frames::earth::tod;
 ```
 
 

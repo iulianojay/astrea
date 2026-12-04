@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1OrbitalElements" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::OrbitalElements</compoundname>
     <includes refid="OrbitalElements_8hpp" local="no">OrbitalElements.hpp</includes>
     <sectiondef kind="private-type">
       <memberdef kind="typedef" id="classastrea_1_1astro_1_1OrbitalElements_1a8ec3edd31e70e18ca577d61b5815500f" prot="private" static="no">
-        <type><ref refid="OrbitalElements_8hpp_1ac5c59f66e529020e4e36f30cd26cb5dd" kindref="member">OrbitalElementVariant</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>, <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> &gt;</type>
+        <type><ref refid="OrbitalElements_8hpp_1aaef64c7aa2c38a30e2a21c320539099a" kindref="member">OrbitalElementVariant</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>, <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> &gt;</type>
         <definition>using astrea::astro::OrbitalElements::ElementVariant =  OrbitalElementVariant&lt;Keplerian, Equinoctial&gt;</definition>
         <argsstring></argsstring>
         <name>ElementVariant</name>
@@ -14,7 +14,7 @@
 <para>Variant type to hold different orbital element types. </para>
         </briefdescription>
         <detaileddescription>
-<para>Extended at compile time via ExtraRegisteredFrames&lt;&gt; specialization. See cartesianframeregistry.hpp for details. </para>
+<para>Extended at compile time via <ref refid="structastrea_1_1astro_1_1ExtraRegisteredFrames" kindref="compound">ExtraRegisteredFrames&lt;&gt;</ref> specialization. See cartesianframeregistry.hpp for details. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -29,7 +29,7 @@
         <name>StateTransitionMatrix</name>
         <qualifiedname>astrea::astro::OrbitalElements::StateTransitionMatrix</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref></type>
+          <type>StateTransitionMatrix</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -46,7 +46,7 @@
         <name>State</name>
         <qualifiedname>astrea::astro::OrbitalElements::State</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref></type>
+          <type>State</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -67,7 +67,7 @@
           <declname>os</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
           <declname>state</declname>
         </param>
         <briefdescription>
@@ -87,13 +87,13 @@
         <name>_elements</name>
         <qualifiedname>astrea::astro::OrbitalElements::_elements</qualifiedname>
         <briefdescription>
-<para>Variant holding the orbital elements (<ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>, <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>, <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>) </para>
+<para>Variant holding the orbital elements (<ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>, <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>, <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="378" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="378" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="373" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="373" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -104,7 +104,7 @@
         <name>OrbitalElements</name>
         <qualifiedname>astrea::astro::OrbitalElements::OrbitalElements</qualifiedname>
         <briefdescription>
-<para>Default constructor initializing to Cartesian&lt;frames::primary&gt; elements. </para>
+<para>Default constructor initializing to <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;frames::primary&gt;</ref> elements. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -131,7 +131,7 @@
         </param>
     <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
         <briefdescription>
-<para>Constructor initializing with Cartesian&lt;frame&gt; elements. </para>
+<para>Constructor initializing with <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;frame&gt;</ref> elements. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -168,7 +168,7 @@
         </param>
     <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
         <briefdescription>
-<para>Constructor initializing with Keplerian&lt;frame&gt; elements. </para>
+<para>Constructor initializing with <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian&lt;frame&gt;</ref> elements. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -205,7 +205,7 @@
         </param>
     <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
         <briefdescription>
-<para>Constructor initializing with Equinoctial&lt;frame&gt; elements. </para>
+<para>Constructor initializing with <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial&lt;frame&gt;</ref> elements. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -223,15 +223,19 @@
         </inbodydescription>
         <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="153" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="153" bodyend="156"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a86ec13e55281b231ffbe514a683aa446" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1aec89a3e297e44851397f6bbef15ebf02" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
         <definition>OrbitalElements &amp; astrea::astro::OrbitalElements::convert_to_set</definition>
-        <argsstring>(const std::size_t idx, const GravParam &amp;mu)</argsstring>
+        <argsstring>(const std::size_t idx, const Date &amp;epoch, const GravParam &amp;mu)</argsstring>
         <name>convert_to_set</name>
         <qualifiedname>astrea::astro::OrbitalElements::convert_to_set</qualifiedname>
         <param>
           <type>const std::size_t</type>
           <declname>idx</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
         </param>
         <param>
           <type>const GravParam &amp;</type>
@@ -251,6 +255,14 @@
 </parameteritem>
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch to use for the conversion. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
 <parameternamelist>
 <parametername>mu</parametername>
 </parameternamelist>
@@ -265,17 +277,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="165" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="152" bodyend="156"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="166" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="164" bodyend="168"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a777db043893255dd540677f9eee4ee12" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a778ccb5a30572f0045715c64cb05001a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref></type>
         <definition>OrbitalElements astrea::astro::OrbitalElements::convert_to_set</definition>
-        <argsstring>(const std::size_t idx, const GravParam &amp;mu) const</argsstring>
+        <argsstring>(const std::size_t idx, const Date &amp;epoch, const GravParam &amp;mu) const</argsstring>
         <name>convert_to_set</name>
         <qualifiedname>astrea::astro::OrbitalElements::convert_to_set</qualifiedname>
         <param>
           <type>const std::size_t</type>
           <declname>idx</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
         </param>
         <param>
           <type>const GravParam &amp;</type>
@@ -296,6 +312,14 @@
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
 <parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch to use for the conversion. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>mu</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -309,9 +333,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="174" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="158" bodyend="161"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="176" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="170" bodyend="173"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a8a8626c0023955abdc7492e60a557a76" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1aae6cd4f2bd0b317ba8767242ebee6204" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>IsOrbitalElements</type>
@@ -319,11 +343,15 @@
             <defname>T</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
         <definition>OrbitalElements &amp; astrea::astro::OrbitalElements::convert_to_set</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
+        <argsstring>(const Date &amp;epoch, const GravParam &amp;mu)</argsstring>
         <name>convert_to_set</name>
         <qualifiedname>astrea::astro::OrbitalElements::convert_to_set</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
+        </param>
         <param>
           <type>const GravParam &amp;</type>
           <declname>mu</declname>
@@ -342,6 +370,14 @@
 </parameteritem>
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch to use for the conversion. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
 <parameternamelist>
 <parametername>mu</parametername>
 </parameternamelist>
@@ -356,9 +392,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="184" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="184" bodyend="191"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="187" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="187" bodyend="194"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a1f87ad86accc0ca641802a2d2de68b43" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1aba6b5794b5c429ddcb421e6a94225322" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>IsOrbitalElements</type>
@@ -366,11 +402,15 @@
             <defname>T</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref></type>
         <definition>OrbitalElements astrea::astro::OrbitalElements::convert_to_set</definition>
-        <argsstring>(const GravParam &amp;mu) const</argsstring>
+        <argsstring>(const Date &amp;epoch, const GravParam &amp;mu) const</argsstring>
         <name>convert_to_set</name>
         <qualifiedname>astrea::astro::OrbitalElements::convert_to_set</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
+        </param>
         <param>
           <type>const GravParam &amp;</type>
           <declname>mu</declname>
@@ -390,6 +430,14 @@
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
 <parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch to use for the conversion. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>mu</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -403,9 +451,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="201" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="201" bodyend="207"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="205" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="205" bodyend="211"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1afd5fabef62ad4862b2ff7c76c0166ae9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a8f345d663bd41f5afadaa3b8b98a1e70" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>IsOrbitalElements</type>
@@ -415,47 +463,9 @@
         </templateparamlist>
         <type>T</type>
         <definition>T astrea::astro::OrbitalElements::in_element_set</definition>
-        <argsstring>(const GravParam &amp;mu) const</argsstring>
+        <argsstring>(const Date &amp;epoch, const GravParam &amp;mu) const</argsstring>
         <name>in_element_set</name>
         <qualifiedname>astrea::astro::OrbitalElements::in_element_set</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>Converts the current orbital elements to a specified type. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The gravitational parameter to use for the conversion. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The converted orbital elements. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="216" column="7" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="216" bodyend="219"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1abec8333e9b77e92ce1a7080b6e6ed1a0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>target_frame</declname>
-            <defname>target_frame</defname>
-          </param>
-        </templateparamlist>
-        <type>auto</type>
-        <definition>auto astrea::astro::OrbitalElements::in_frame</definition>
-        <argsstring>(const Date &amp;epoch, const GravParam &amp;mu) const</argsstring>
-        <name>in_frame</name>
-        <qualifiedname>astrea::astro::OrbitalElements::in_frame</qualifiedname>
         <param>
           <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
           <declname>epoch</declname>
@@ -465,43 +475,34 @@
           <declname>mu</declname>
         </param>
         <briefdescription>
-<para>Converts all held orbital elements to the specified frame. </para>
+<para>Converts the current orbital elements to a specified orbital elements type. </para>
         </briefdescription>
         <detaileddescription>
-<para>Visits the current element type and calls its in_frame&lt;target_frame&gt;(epoch, mu), returning a new <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> holding the converted elements.</para>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>target_frame</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The frame to convert into. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>epoch</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The epoch at which to evaluate the frame transformation. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
+<para>Will convert frames if the target type is in a different frame than the current type.</para>
+<para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>mu</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The gravitational parameter of the central body. </para>
+<para>The gravitational parameter to use for the conversion. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch to use for the conversion. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The orbital elements expressed in the target frame. </para>
+<simplesect kind="return"><para>The converted orbital elements. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="233" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="233" bodyend="241"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="223" column="7" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="223" bodyend="238"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a59d9745c85da7f6520af68fddefb2167" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -510,7 +511,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::astro::OrbitalElements::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -534,16 +535,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="250" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="37" bodyend="47"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="247" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="37" bodyend="48"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1ad873d24461aa51819eb33d7d336600bc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref></type>
         <definition>OrbitalElements astrea::astro::OrbitalElements::operator+</definition>
         <argsstring>(const OrbitalElements &amp;other) const</argsstring>
         <name>operator+</name>
         <qualifiedname>astrea::astro::OrbitalElements::operator+</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -565,16 +566,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="258" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="49" bodyend="61"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="255" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="50" bodyend="61"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1ab286dff7bd6d2a693e5827e907d7093e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
         <definition>OrbitalElements &amp; astrea::astro::OrbitalElements::operator+=</definition>
         <argsstring>(const OrbitalElements &amp;other)</argsstring>
         <name>operator+=</name>
         <qualifiedname>astrea::astro::OrbitalElements::operator+=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -596,16 +597,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="266" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="62" bodyend="75"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="263" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="62" bodyend="74"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1ab7cd92c11ed8737921d65e1b6a26cba4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref></type>
         <definition>OrbitalElements astrea::astro::OrbitalElements::operator-</definition>
         <argsstring>(const OrbitalElements &amp;other) const</argsstring>
         <name>operator-</name>
         <qualifiedname>astrea::astro::OrbitalElements::operator-</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -627,16 +628,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="274" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="77" bodyend="89"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="271" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="76" bodyend="87"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1afb1a3f065e3fbc0300e52085a3c08faf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
         <definition>OrbitalElements &amp; astrea::astro::OrbitalElements::operator-=</definition>
         <argsstring>(const OrbitalElements &amp;other)</argsstring>
         <name>operator-=</name>
         <qualifiedname>astrea::astro::OrbitalElements::operator-=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -658,10 +659,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="282" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="90" bodyend="103"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="279" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="88" bodyend="100"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1abccad90e80e1ebaca53887b486bc343c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref></type>
         <definition>OrbitalElements astrea::astro::OrbitalElements::operator*</definition>
         <argsstring>(const Unitless &amp;multiplier) const</argsstring>
         <name>operator*</name>
@@ -689,10 +690,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="290" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="105" bodyend="108"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="287" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="102" bodyend="105"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a14967a99f3d4c1cb0b7830a2928ec9ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
         <definition>OrbitalElements &amp; astrea::astro::OrbitalElements::operator*=</definition>
         <argsstring>(const Unitless &amp;multiplier)</argsstring>
         <name>operator*=</name>
@@ -720,7 +721,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="298" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="109" bodyend="113"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="295" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="106" bodyend="110"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1ac1aad36a01b81597d4b7809e9b8d98b7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1OrbitalElementPartials" kindref="compound">OrbitalElementPartials</ref></type>
@@ -751,7 +752,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="306" column="28" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="115" bodyend="118"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="303" column="28" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="112" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a5b61d5ce5697bbe2a91f18ee7bd520f0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -769,10 +770,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="313" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="129" bodyend="132"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="310" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="140" bodyend="143"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a9f6a1352f548372d6b8995fff17ad4ff" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref></type>
         <definition>OrbitalElements astrea::astro::OrbitalElements::operator/</definition>
         <argsstring>(const Unitless &amp;divisor) const</argsstring>
         <name>operator/</name>
@@ -800,10 +801,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="321" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="119" bodyend="122"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="318" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="130" bodyend="133"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a035e6c452ae9d8b5cd67c7f7b52fb37c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
         <definition>OrbitalElements &amp; astrea::astro::OrbitalElements::operator/=</definition>
         <argsstring>(const Unitless &amp;divisor)</argsstring>
         <name>operator/=</name>
@@ -831,12 +832,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="329" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="123" bodyend="127"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="326" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="134" bodyend="138"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1aa6f861319c8876a8c46423aebc76bd9a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a3524015aaa9684705e37029f1547f0e8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref></type>
         <definition>OrbitalElements astrea::astro::OrbitalElements::interpolate</definition>
-        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const OrbitalElements &amp;other, const GravParam &amp;mu, const Time &amp;targetTime) const</argsstring>
+        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const OrbitalElements &amp;other, const Time &amp;targetTime) const</argsstring>
         <name>interpolate</name>
         <qualifiedname>astrea::astro::OrbitalElements::interpolate</qualifiedname>
         <param>
@@ -848,12 +849,8 @@
           <declname>otherTime</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref> &amp;</type>
           <declname>other</declname>
-        </param>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
         </param>
         <param>
           <type>const Time &amp;</type>
@@ -889,14 +886,6 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The gravitational parameter to use for the interpolation </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
 <parametername>targetTime</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -910,7 +899,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="342" column="9" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="135" bodyend="147"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="337" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="146" bodyend="159"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a1964362f60e826ab7e7621c71969d559" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const ElementVariant &amp;</type>
@@ -928,7 +917,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="349" column="26" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="149" bodyend="149"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="344" column="26" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="161" bodyend="161"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a0e5e68d3905e2dccccd1149d330c26b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>ElementVariant &amp;</type>
@@ -946,11 +935,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="356" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="150" bodyend="150"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="351" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="162" bodyend="162"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a32a48f9f832fa6d820b43924bb0d5272" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr std::size_t</type>
-        <definition>constexpr std::size_t astrea::astro::OrbitalElements::index</definition>
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::OrbitalElements::index</definition>
         <argsstring>() const</argsstring>
         <name>index</name>
         <qualifiedname>astrea::astro::OrbitalElements::index</qualifiedname>
@@ -964,7 +953,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="363" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="363" bodyend="363"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="358" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="358" bodyend="358"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -974,7 +963,7 @@
             <type>typename T</type>
           </param>
         </templateparamlist>
-        <type>constexpr std::size_t</type>
+        <type>std::size_t</type>
         <definition>static constexpr std::size_t astrea::astro::OrbitalElements::get_set_id</definition>
         <argsstring>()</argsstring>
         <name>get_set_id</name>
@@ -998,19 +987,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="372" column="34" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="372" bodyend="375"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="367" column="34" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="367" bodyend="370"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a9e65460d6fce698b62435aad706f495f" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1a3e2fe598006413bf87948d13f3fdcb51" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref></type>
         <definition>OrbitalElements astrea::astro::OrbitalElements::convert_to_set_impl</definition>
-        <argsstring>(const std::size_t idx, const GravParam &amp;mu) const</argsstring>
+        <argsstring>(const std::size_t idx, const Date &amp;epoch, const GravParam &amp;mu) const</argsstring>
         <name>convert_to_set_impl</name>
         <qualifiedname>astrea::astro::OrbitalElements::convert_to_set_impl</qualifiedname>
         <param>
           <type>const std::size_t</type>
           <declname>idx</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
         </param>
         <param>
           <type>const GravParam &amp;</type>
@@ -1030,6 +1023,14 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch to use for the conversion. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>mu</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -1043,12 +1044,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="387" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="163" bodyend="172"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="383" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="175" bodyend="184"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
       <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElements_1aab8e8bc03acad897c32e219304da6c1c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements_1ad6e216f13bbe018cc3ae68e3a0716641" kindref="member">OrbitalElements</ref></type>
         <definition>OrbitalElements astrea::astro::OrbitalElements::from_double_vector</definition>
         <argsstring>(const std::vector&lt; double &gt; &amp;vec, const std::size_t idx)</argsstring>
         <name>from_double_vector</name>
@@ -1088,7 +1089,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="396" column="28" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="174" bodyend="184"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="392" column="28" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="186" bodyend="196"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1097,24 +1098,23 @@
     <detaileddescription>
 <para>This class encapsulates different types of orbital elements (<ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>, <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>, <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>) and provides methods for conversion, interpolation, and mathematical operations. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="99" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="99" bodyend="397"/>
+    <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="99" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="99" bodyend="393"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1ad21b1bade65545900e4f1e5ac06b67b4" prot="private" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>_elements</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElements_1a86ec13e55281b231ffbe514a683aa446" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElements_1a777db043893255dd540677f9eee4ee12" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElements_1a8a8626c0023955abdc7492e60a557a76" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElements_1a1f87ad86accc0ca641802a2d2de68b43" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElements_1a9e65460d6fce698b62435aad706f495f" prot="private" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set_impl</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElements_1aec89a3e297e44851397f6bbef15ebf02" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElements_1a778ccb5a30572f0045715c64cb05001a" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElements_1aae6cd4f2bd0b317ba8767242ebee6204" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElements_1aba6b5794b5c429ddcb421e6a94225322" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElements_1a3e2fe598006413bf87948d13f3fdcb51" prot="private" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>convert_to_set_impl</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1a8ec3edd31e70e18ca577d61b5815500f" prot="private" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>ElementVariant</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1a1964362f60e826ab7e7621c71969d559" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>extract</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1a0e5e68d3905e2dccccd1149d330c26b0" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>extract</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1a5b61d5ce5697bbe2a91f18ee7bd520f0" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>force_to_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1aab8e8bc03acad897c32e219304da6c1c" prot="private" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1a2cdb1edc459bb6412476b774db3942bc" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>get_set_id</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElements_1afd5fabef62ad4862b2ff7c76c0166ae9" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>in_element_set</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElements_1abec8333e9b77e92ce1a7080b6e6ed1a0" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>in_frame</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElements_1a8f345d663bd41f5afadaa3b8b98a1e70" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>in_element_set</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1a32a48f9f832fa6d820b43924bb0d5272" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>index</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElements_1aa6f861319c8876a8c46423aebc76bd9a" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>interpolate</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElements_1a3524015aaa9684705e37029f1547f0e8" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>interpolate</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1abccad90e80e1ebaca53887b486bc343c" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>operator*</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1a14967a99f3d4c1cb0b7830a2928ec9ae" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>operator*=</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElements_1ad873d24461aa51819eb33d7d336600bc" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElements</scope><name>operator+</name></member>

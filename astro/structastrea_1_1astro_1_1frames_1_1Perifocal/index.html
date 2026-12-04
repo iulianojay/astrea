@@ -6270,12 +6270,12 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-parent"><strong>parent</strong></a>   = <code>\_parent\_</code><br><em>The reference frame of the</em> <a href="./"><em><strong>Perifocal</strong></em></a> <em>frame.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="./#typedef-tag_type"><strong>tag_type</strong></a></td>
-<td style="text-align: left;"><a href="#variable-tag"><strong>tag</strong></a>   = <code>{}</code><br><em>Empty frame tag satisfying IsFrame.</em></td>
+<td style="text-align: right;"><a href="./#typedef-tag_type"><strong>tag_type</strong></a></td>
+<td style="text-align: left;"><a href="#variable-tag"><strong>tag</strong></a>   = <code>{}</code><br><em>Empty frame tag satisfying</em> IsFrame <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6290,7 +6290,7 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="../structastrea_1_1astro_1_1DynamicFrame/#variable-parent"><strong>parent</strong></a>   = <code>\_parent\_</code><br><em>The reference frame of the dynamic frame.</em></td>
 </tr>
 </tbody>
@@ -6313,8 +6313,8 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-perifocal-22"><strong>Perifocal</strong></a> () = delete<br><em>Default constructor is deleted to prevent instantiation without a parent frame.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a>&lt; <a href="./#variable-parent"><strong>parent</strong></a>, <a href="./#variable-tag"><strong>tag</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-get_dcm"><strong>get_dcm</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; date) const<br><em>Gets the Direction Cosine Matrix (DCM) for the</em> <a href="./"><em><strong>Perifocal</strong></em></a> <em>frame at a given date.</em></td>
+<td style="text-align: right;"><a href="../structastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a>&lt; <a href="./#variable-parent"><strong>parent</strong></a>, <a href="./#variable-tag"><strong>tag</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-get_dcm"><strong>get_dcm</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; date) const<br><em>Gets the</em> <a href="../namespaceastrea_1_1astro/#typedef-direction"><em><strong>Direction</strong></em></a> <em>Cosine Matrix (</em><a href="../namespaceastrea_1_1astro/#typedef-dcm"><em><strong>DCM</strong></em></a> <em>) for the</em><a href="./"><em><strong>Perifocal</strong></em></a> <em>frame at a given date.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6401,13 +6401,13 @@ You're not viewing the latest version.
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-parent">variable parent<a class="headerlink" href="#variable-parent" title="Permanent link">&para;</a></h3>
 <p><em>The reference frame of the</em> <a href="./"><em><strong>Perifocal</strong></em></a> <em>frame.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">Perifocal</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_parent_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">parent</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">Perifocal</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_parent_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">parent</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-tag">variable tag<a class="headerlink" href="#variable-tag" title="Permanent link">&para;</a></h3>
-<p><em>Empty frame tag satisfying IsFrame.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">tag_type</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">Perifocal</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_parent_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">tag</span><span class="p">;</span>
+<p><em>Empty frame tag satisfying</em> IsFrame <em>.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tag_type</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">Perifocal</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_parent_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">tag</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
@@ -6432,7 +6432,7 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-get_dcm">function get_dcm<a class="headerlink" href="#function-get_dcm" title="Permanent link">&para;</a></h3>
-<p><em>Gets the Direction Cosine Matrix (DCM) for the</em> <a href="./"><em><strong>Perifocal</strong></em></a> <em>frame at a given date.</em>
+<p><em>Gets the</em> <a href="../namespaceastrea_1_1astro/#typedef-direction"><em><strong>Direction</strong></em></a> <em>Cosine Matrix (</em><a href="../namespaceastrea_1_1astro/#typedef-dcm"><em><strong>DCM</strong></em></a> <em>) for the</em><a href="./"><em><strong>Perifocal</strong></em></a> <em>frame at a given date.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">DirectionCosineMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">Perifocal</span><span class="o">::</span><span class="n">get_dcm</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">date</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
@@ -6440,10 +6440,10 @@ You're not viewing the latest version.
 <p>Computes the specific angular momentum vector (h = r x v, giving the W axis) and the eccentricity vector (e = (v x h) / mu - r_hat, giving the P axis, i.e. the direction to periapsis), then completes the right-handed triad with Q = W x P.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>date</code> The date for which the DCM is requested. Unused: the perifocal frame's orientation only depends on the (unperturbed) orbital plane and periapsis location, not on the current date. </li>
+<li><code>date</code> The date for which the <a href="../namespaceastrea_1_1astro/#typedef-dcm"><strong>DCM</strong></a> is requested. Unused: the perifocal frame's orientation only depends on the (unperturbed) orbital plane and periapsis location, not on the current date. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>DirectionCosineMatrix&lt;parent, Perifocal&gt; The DCM from parent to <a href="./"><strong>Perifocal</strong></a>. </p>
+<p><a href="../structastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix&lt;parent, Perifocal&gt;</strong></a> The <a href="../namespaceastrea_1_1astro/#typedef-dcm"><strong>DCM</strong></a> from parent to <a href="./"><strong>Perifocal</strong></a>. </p>
 <hr>
 
 <hr />

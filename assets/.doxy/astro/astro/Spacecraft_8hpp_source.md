@@ -38,9 +38,9 @@ class Spacecraft : public ThrusterPlatform {
 
     bool operator==(const Spacecraft& other) const;
 
-    RadiusVector<frames::primary> get_position(const Date& date) const;
+    RadiusVector<frames::primary> get_position(const Date& date) const override;
 
-    VelocityVector<frames::primary> get_velocity(const Date& date) const;
+    VelocityVector<frames::primary> get_velocity(const Date& date) const override;
 
     void set_state_history(const StateHistory& history);
 
@@ -72,7 +72,7 @@ class Spacecraft : public ThrusterPlatform {
 
     Perturbation get_control_authority(const State& state) const;
 
-    std::size_t get_id() const { return _id; }
+    std::size_t get_id() const override { return _id; }
 
     std::string get_name() const { return _name; }
 

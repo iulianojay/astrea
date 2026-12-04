@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1EventDetectionResult" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::EventDetectionResult</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1EventDetectionResult_1ae131eb510fb3696f4204e476c163b0d8" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::EventDetectionResult::isTerminal</definition>
+        <argsstring></argsstring>
+        <name>isTerminal</name>
+        <qualifiedname>astrea::astro::EventDetectionResult::isTerminal</qualifiedname>
+        <briefdescription>
+<para>Indicates if a terminal event was detected. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="34" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1EventDetectionResult_1af342997c0b6c2720100be7837f34f660" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::EventDetectionResult::eventTriggered</definition>
+        <argsstring></argsstring>
+        <name>eventTriggered</name>
+        <qualifiedname>astrea::astro::EventDetectionResult::eventTriggered</qualifiedname>
+        <briefdescription>
+<para>Indicates if any event was triggered. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="35" column="10" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" line="33" column="1" bodyfile="astrea/astro/astro/propagation/event_detection/EventDetector.hpp" bodystart="33" bodyend="36"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1EventDetectionResult_1af342997c0b6c2720100be7837f34f660" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetectionResult</scope><name>eventTriggered</name></member>
+      <member refid="structastrea_1_1astro_1_1EventDetectionResult_1ae131eb510fb3696f4204e476c163b0d8" prot="public" virt="non-virtual"><scope>astrea::astro::EventDetectionResult</scope><name>isTerminal</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

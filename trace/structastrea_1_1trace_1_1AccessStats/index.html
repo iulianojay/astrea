@@ -6262,7 +6262,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">const auto &amp;</td>
-<td style="text-align: left;"><a href="#function-get_access_metric"><strong>get_access_metric</strong></a> (std::size_t receiverId, const <a href="../namespaceastrea_1_1trace/#enum-accessmetric"><strong>AccessMetric</strong></a> &amp; metric) const<br><em>Accesses the access statistics for a given receiver ID and AccessMetric.</em></td>
+<td style="text-align: left;"><a href="#function-get_access_metric"><strong>get_access_metric</strong></a> (std::size_t receiverId, const <a href="../namespaceastrea_1_1trace/#enum-accessmetric"><strong>AccessMetric</strong></a> &amp; metric) const<br><em>Accesses the access statistics for a given receiver ID and</em> <a href="../namespaceastrea_1_1trace/#enum-accessmetric"><em><strong>AccessMetric</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const auto &amp;</td>
@@ -6274,11 +6274,11 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">const auto &amp;</td>
-<td style="text-align: left;"><a href="#function-get_hyper_statistics-12"><strong>get_hyper_statistics</strong></a> (const <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> &amp; metric) const<br><em>Accesses the statistics for a given RiseSetMetric.</em></td>
+<td style="text-align: left;"><a href="#function-get_hyper_statistics-12"><strong>get_hyper_statistics</strong></a> (const <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> &amp; metric) const<br><em>Accesses the statistics for a given</em> <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><em><strong>RiseSetMetric</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">auto &amp;</td>
-<td style="text-align: left;"><a href="#function-get_hyper_statistics-22"><strong>get_hyper_statistics</strong></a> (const <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> &amp; metric) <br><em>Accesses the statistics for a given RiseSetMetric.</em></td>
+<td style="text-align: left;"><a href="#function-get_hyper_statistics-22"><strong>get_hyper_statistics</strong></a> (const <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> &amp; metric) <br><em>Accesses the statistics for a given</em> <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><em><strong>RiseSetMetric</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const auto &amp;</td>
@@ -6316,7 +6316,7 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-get_access_metric">function get_access_metric<a class="headerlink" href="#function-get_access_metric" title="Permanent link">&para;</a></h3>
-<p><em>Accesses the access statistics for a given receiver ID and AccessMetric.</em> 
+<p><em>Accesses the access statistics for a given receiver ID and</em> <a href="../namespaceastrea_1_1trace/#enum-accessmetric"><em><strong>AccessMetric</strong></em></a> <em>.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessStats</span><span class="o">::</span><span class="n">get_access_metric</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">receiverId</span><span class="p">,</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessMetric</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">metric</span>
@@ -6325,7 +6325,7 @@ You're not viewing the latest version.
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>receiverId</code> The ID of the receiver to access statistics for. </li>
-<li><code>metric</code> The AccessMetric to access statistics for. </li>
+<li><code>metric</code> The <a href="../namespaceastrea_1_1trace/#enum-accessmetric"><strong>AccessMetric</strong></a> to access statistics for. </li>
 </ul>
 <p><strong>Returns:</strong></p>
 <p>const Time&amp; A reference to the Time object containing the statistic for the given receiver ID and metric. </p>
@@ -6354,28 +6354,28 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-get_hyper_statistics-12">function get_hyper_statistics [1/2]<a class="headerlink" href="#function-get_hyper_statistics-12" title="Permanent link">&para;</a></h3>
-<p><em>Accesses the statistics for a given RiseSetMetric.</em> 
+<p><em>Accesses the statistics for a given</em> <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><em><strong>RiseSetMetric</strong></em></a> <em>.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessStats</span><span class="o">::</span><span class="n">get_hyper_statistics</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetMetric</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">metric</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>metric</code> The RiseSetMetric to access statistics for. </li>
+<li><code>metric</code> The <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> to access statistics for. </li>
 </ul>
 <p><strong>Returns:</strong></p>
 <p>const <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats&lt;Time&gt;</strong></a>&amp; A reference to the <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats&lt;Time&gt;</strong></a> object containing the statistics for the given metric. </p>
 <hr>
 
 <h3 id="function-get_hyper_statistics-22">function get_hyper_statistics [2/2]<a class="headerlink" href="#function-get_hyper_statistics-22" title="Permanent link">&para;</a></h3>
-<p><em>Accesses the statistics for a given RiseSetMetric.</em> 
+<p><em>Accesses the statistics for a given</em> <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><em><strong>RiseSetMetric</strong></em></a> <em>.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessStats</span><span class="o">::</span><span class="n">get_hyper_statistics</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetMetric</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">metric</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>metric</code> The RiseSetMetric to access statistics for. </li>
+<li><code>metric</code> The <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> to access statistics for. </li>
 </ul>
 <p><strong>Returns:</strong></p>
 <p><a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats&lt;Time&gt;</strong></a>&amp; A reference to the <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats&lt;Time&gt;</strong></a> object containing the statistics for the given metric. </p>

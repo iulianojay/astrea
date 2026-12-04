@@ -406,7 +406,7 @@ inline const_iterator astrea::astro::Shell::begin () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to the first [**Plane**](classastrea_1_1astro_1_1Plane.md) in the [**Shell**](classastrea_1_1astro_1_1Shell.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Shell.md#typedef-const_iterator) A const iterator pointing to the first [**Plane**](classastrea_1_1astro_1_1Plane.md) in the [**Shell**](classastrea_1_1astro_1_1Shell.md). 
 
 
 
@@ -431,7 +431,7 @@ inline const_iterator astrea::astro::Shell::cbegin () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to the first [**Plane**](classastrea_1_1astro_1_1Plane.md) in the [**Shell**](classastrea_1_1astro_1_1Shell.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Shell.md#typedef-const_iterator) A const iterator pointing to the first [**Plane**](classastrea_1_1astro_1_1Plane.md) in the [**Shell**](classastrea_1_1astro_1_1Shell.md). 
 
 
 
@@ -456,7 +456,7 @@ inline const_iterator astrea::astro::Shell::cend () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to one past the last [**Plane**](classastrea_1_1astro_1_1Plane.md) in the [**Shell**](classastrea_1_1astro_1_1Shell.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Shell.md#typedef-const_iterator) A const iterator pointing to one past the last [**Plane**](classastrea_1_1astro_1_1Plane.md) in the [**Shell**](classastrea_1_1astro_1_1Shell.md). 
 
 
 
@@ -506,7 +506,7 @@ inline const_iterator astrea::astro::Shell::end () const
 
 **Returns:**
 
-const\_iterator A const iterator pointing to one past the last [**Plane**](classastrea_1_1astro_1_1Plane.md) in the [**Shell**](classastrea_1_1astro_1_1Shell.md). 
+[**const\_iterator**](classastrea_1_1astro_1_1Shell.md#typedef-const_iterator) A const iterator pointing to one past the last [**Plane**](classastrea_1_1astro_1_1Plane.md) in the [**Shell**](classastrea_1_1astro_1_1Shell.md). 
 
 
 

@@ -11,7 +11,7 @@
 _Header file for synodic frames._ [More...](#detailed-description)
 
 * `#include <astro/frames/framework/SynodicFrame.hpp>`
-* `#include <astro/systems/celestial_bodies.hpp>`
+* `#include <astro/systems/celestial_bodies_impl.hpp>`
 
 
 

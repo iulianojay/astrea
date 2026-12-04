@@ -6328,6 +6328,10 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="../structastrea_1_1trace_1_1FoldsRecord/"><strong>FoldsRecord</strong></a> <br></td>
 </tr>
 <tr>
+<td style="text-align: right;">class</td>
+<td style="text-align: left;"><a href="../classastrea_1_1trace_1_1GeoRegion/"><strong>GeoRegion</strong></a> <br><em>A region of the Earth's surface bounded by one or more polygons in geodetic latitude/longitude.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">struct</td>
 <td style="text-align: left;"><a href="../structastrea_1_1trace_1_1GeographicBin/"><strong>GeographicBin</strong></a> <br><em>Geographic bin for spatial partitioning.</em></td>
 </tr>
@@ -6365,11 +6369,15 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structastrea_1_1trace_1_1HyperStats/"><strong>HyperStats</strong></a> &lt;class T&gt;<br><em>The</em> <a href="../structastrea_1_1trace_1_1HyperStats/"><em><strong>HyperStats</strong></em></a> <em>struct represents statistics of statistics, allowing for the calculation of statistics on a vector of Stats&lt;T&gt;.</em></td>
+<td style="text-align: left;"><a href="../structastrea_1_1trace_1_1HyperStats/"><strong>HyperStats</strong></a> &lt;class T&gt;<br><em>The</em> <a href="../structastrea_1_1trace_1_1HyperStats/"><em><strong>HyperStats</strong></em></a> <em>struct represents statistics of statistics, allowing for the calculation of statistics on a vector of</em><a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
 <td style="text-align: left;"><a href="../structastrea_1_1trace_1_1IdPair/"><strong>IdPair</strong></a> <br><em>Represents a pair of IDs for sender and receiver.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="../structastrea_1_1trace_1_1MonteCarloRun/"><strong>MonteCarloRun</strong></a> <br><em>One fully resolved configuration produced by expand_monte_carlo.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
@@ -6393,6 +6401,10 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">class</td>
+<td style="text-align: left;"><a href="../classastrea_1_1trace_1_1RectangularFieldOfView/"><strong>RectangularFieldOfView</strong></a> <br><em>Rectangular field of view defined by half-angles about the boresight.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">class</td>
 <td style="text-align: left;"><a href="../classastrea_1_1trace_1_1RiseSetArray/"><strong>RiseSetArray</strong></a> <br><em>Represents an array of rise and set times.</em></td>
 </tr>
 <tr>
@@ -6405,7 +6417,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structastrea_1_1trace_1_1RiseSetStats/"><strong>RiseSetStats</strong></a> <br><em>The</em> <a href="../structastrea_1_1trace_1_1RiseSetStats/"><em><strong>RiseSetStats</strong></em></a> <em>struct represents statistics for rise and set times based on a</em><a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>and a RiseSetMetric.</em></td>
+<td style="text-align: left;"><a href="../structastrea_1_1trace_1_1RiseSetStats/"><strong>RiseSetStats</strong></a> <br><em>The</em> <a href="../structastrea_1_1trace_1_1RiseSetStats/"><em><strong>RiseSetStats</strong></em></a> <em>struct represents statistics for rise and set times based on a</em><a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>and a</em><a href="./#enum-risesetmetric"><em><strong>RiseSetMetric</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">class</td>
@@ -6414,6 +6426,10 @@ You're not viewing the latest version.
 <tr>
 <td style="text-align: right;">class</td>
 <td style="text-align: left;"><a href="../classastrea_1_1trace_1_1SensorParameters/"><strong>SensorParameters</strong></a> <br><em>Class for storing and managing sensor parameters.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="../structastrea_1_1trace_1_1SensorPointing/"><strong>SensorPointing</strong></a> <br><em>Earth-fixed pointing of a sensor at a single timestep.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
@@ -6433,7 +6449,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">class</td>
-<td style="text-align: left;"><a href="../classastrea_1_1trace_1_1Viewer/"><strong>Viewer</strong></a> <br><a href="../classastrea_1_1trace_1_1Viewer/"><em><strong>Viewer</strong></em></a> <em>class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,</em><a href="../classastrea_1_1trace_1_1AccessObject/"><em><strong>AccessObject</strong></em></a> <em>, and SensorPlatform. It provides functionality to manage sensors and access rights for the spacecraft.</em></td>
+<td style="text-align: left;"><a href="../classastrea_1_1trace_1_1Viewer/"><strong>Viewer</strong></a> <br><a href="../classastrea_1_1trace_1_1Viewer/"><em><strong>Viewer</strong></em></a> <em>class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,</em><a href="../classastrea_1_1trace_1_1AccessObject/"><em><strong>AccessObject</strong></em></a> <em>, and</em><a href="./#typedef-sensorplatform"><em><strong>SensorPlatform</strong></em></a> <em>. It provides functionality to manage sensors and access rights for the spacecraft.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6451,10 +6467,6 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#enum-accessmetric"><strong>AccessMetric</strong></a>  <br><em>Enumeration for different access metrics.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">typedef std::vector&lt; std::vector&lt; EciRadiusVec &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-boresighttable"><strong>BoresightTable</strong></a>  <br><em>Pre-computed ECI boresight vectors per sensor per timestep.</em></td>
-</tr>
-<tr>
 <td style="text-align: right;">typedef std::vector&lt; astro::Date &gt;</td>
 <td style="text-align: left;"><a href="#typedef-datevector"><strong>DateVector</strong></a>  <br><em>Type alias for a vector of time values.</em></td>
 </tr>
@@ -6465,6 +6477,10 @@ You're not viewing the latest version.
 <tr>
 <td style="text-align: right;">typedef astro::RadiusVector&lt; astro::frames::earth::icrf &gt;</td>
 <td style="text-align: left;"><a href="#typedef-eciradiusvec"><strong>EciRadiusVec</strong></a>  <br><em>Type definition for ECI radius vectors.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef astro::DCM&lt; astro::frames::earth::icrf, astro::frames::earth::earth_fixed &gt;</td>
+<td style="text-align: left;"><a href="#typedef-ecitoecefdcm"><strong>EciToEcefDcm</strong></a>  <br><em>Rotation from ECI to ECEF at a single instant.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef uint32_t</td>
@@ -6501,6 +6517,10 @@ You're not viewing the latest version.
 <tr>
 <td style="text-align: right;">enum</td>
 <td style="text-align: left;"><a href="#enum-patternapproximation"><strong>PatternApproximation</strong></a>  <br><em>Enum class for different antenna pattern approximations.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef std::vector&lt; std::vector&lt; <a href="../structastrea_1_1trace_1_1SensorPointing/"><strong>SensorPointing</strong></a> &gt; &gt;</td>
+<td style="text-align: left;"><a href="#typedef-pointingtable"><strong>PointingTable</strong></a>  <br><em>Pre-computed Earth-fixed sensor pointing per sensor per timestep.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">enum <a href="./#typedef-enumtype"><strong>EnumType</strong></a></td>
@@ -6589,6 +6609,14 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-calculate_angle_between_vectors"><strong>calculate_angle_between_vectors</strong></a> (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; vector1, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; vector2) <br><em>Computes the angle between two radius vectors.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">std::size_t</td>
+<td style="text-align: left;"><a href="#function-clear_previous_monte_carlo_results"><strong>clear_previous_monte_carlo_results</strong></a> (const std::filesystem::path &amp; outdir) <br><em>Delete the output of a previous sweep so a smaller or failed sweep cannot be mixed with stale results.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::vector&lt; <a href="../structastrea_1_1trace_1_1MonteCarloRun/"><strong>MonteCarloRun</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-expand_monte_carlo"><strong>expand_monte_carlo</strong></a> (const nlohmann::json &amp; baseConfig) <br><em>Expand a trace config into one config per combination of the values in its "monte_carlo" block.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">std::string</td>
 <td style="text-align: left;"><a href="#function-get_object_name_from_id"><strong>get_object_name_from_id</strong></a> (std::size_t id, const astro::Constellation&lt; T &gt; &amp; satellites, const U &amp; grounds=U()) <br></td>
 </tr>
@@ -6597,12 +6625,20 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-make_database_storage"><strong>make_database_storage</strong></a> (const std::filesystem::path &amp; dbPath) <br></td>
 </tr>
 <tr>
+<td style="text-align: right;">nlohmann::json</td>
+<td style="text-align: left;"><a href="#function-monte_carlo_manifest"><strong>monte_carlo_manifest</strong></a> (const std::vector&lt; <a href="../structastrea_1_1trace_1_1MonteCarloRun/"><strong>MonteCarloRun</strong></a> &gt; &amp; runs) <br><em>Summarize a sweep as JSON so each run's output directory can be traced back to its parameter values.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">std::ostream &amp;</td>
 <td style="text-align: left;"><a href="#function-operator"><strong>operator&lt;&lt;</strong></a> (std::ostream &amp; os, const <a href="../classastrea_1_1trace_1_1AccessArray/"><strong>AccessArray</strong></a> &amp; accessarray) <br><em>Overloads the output stream operator for the</em> <a href="../classastrea_1_1trace_1_1AccessArray/"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::ostream &amp;</td>
 <td style="text-align: left;"><a href="#function-operator_1"><strong>operator&lt;&lt;</strong></a> (std::ostream &amp; os, const <a href="../classastrea_1_1trace_1_1RiseSetArray/"><strong>RiseSetArray</strong></a> &amp; risesets) <br></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-plot_monte_carlo_results"><strong>plot_monte_carlo_results</strong></a> (const std::filesystem::path &amp; sweepDir, const bool printProgress) <br><em>Plot summary metrics across a Monte Carlo sweep by running pytrace/monte_carlo.py on its output directory.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -6643,6 +6679,10 @@ You're not viewing the latest version.
 <td style="text-align: right;"><a href="../classastrea_1_1trace_1_1AccessArray/"><strong>AccessArray</strong></a></td>
 <td style="text-align: left;"><a href="#function-propagate_and_run_access_analysis"><strong>propagate_and_run_access_analysis</strong></a> (astro::Constellation&lt; T &gt; &amp; constellation, U &amp; grounds, const Date &amp; epoch, const Time propTime, const Time accessResolution, const bool printProgress) <br></td>
 </tr>
+<tr>
+<td style="text-align: right;">std::string</td>
+<td style="text-align: left;"><a href="#function-quote_shell_argument"><strong>quote_shell_argument</strong></a> (const std::string &amp; value) <br></td>
+</tr>
 </tbody>
 </table>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
@@ -6655,34 +6695,33 @@ You're not viewing the latest version.
 </span></code></pre></div></p>
 <hr>
 
-<h3 id="typedef-boresighttable">typedef BoresightTable<a class="headerlink" href="#typedef-boresighttable" title="Permanent link">&para;</a></h3>
-<p><em>Pre-computed ECI boresight vectors per sensor per timestep.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">BoresightTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">EciRadiusVec</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="p">;</span>
-</span></code></pre></div></p>
-<p>Indexed as BoresightTable[sensor_idx][time_idx]. Computed once per satellite before the ground-point loop to avoid rebuilding the RIC frame for every (viewer, ground point) pair. </p>
-<hr>
-
 <h3 id="typedef-datevector">typedef DateVector<a class="headerlink" href="#typedef-datevector" title="Permanent link">&para;</a></h3>
 <p><em>Type alias for a vector of time values.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">DateVector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">astro</span><span class="o">::</span><span class="n">Date</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">DateVector</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">astro</span><span class="o">::</span><span class="n">Date</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="typedef-ecefradiusvec">typedef EcefRadiusVec<a class="headerlink" href="#typedef-ecefradiusvec" title="Permanent link">&para;</a></h3>
 <p><em>Type definition for ECEF radius vectors.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">typedef</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">earth_fixed</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">EcefRadiusVec</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">typedef</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">earth_fixed</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">EcefRadiusVec</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">astro</span><span class="o">::</span><span class="n">RadiusVector</span><span class="o">&lt;</span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">earth_fixed</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="typedef-eciradiusvec">typedef EciRadiusVec<a class="headerlink" href="#typedef-eciradiusvec" title="Permanent link">&para;</a></h3>
 <p><em>Type definition for ECI radius vectors.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">typedef</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">EciRadiusVec</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">typedef</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">EciRadiusVec</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">astro</span><span class="o">::</span><span class="n">RadiusVector</span><span class="o">&lt;</span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="o">&gt;</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
+
+<h3 id="typedef-ecitoecefdcm">typedef EciToEcefDcm<a class="headerlink" href="#typedef-ecitoecefdcm" title="Permanent link">&para;</a></h3>
+<p><em>Rotation from ECI to ECEF at a single instant.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">EciToEcefDcm</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">astro</span><span class="o">::</span><span class="n">DCM</span><span class="o">&lt;</span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">earth_fixed</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="typedef-enumtype">typedef EnumType<a class="headerlink" href="#typedef-enumtype" title="Permanent link">&para;</a></h3>
 <p><em>Type definition for enumeration types.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">EnumType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="kt">uint32_t</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">EnumType</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="kt">uint32_t</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
@@ -6700,41 +6739,41 @@ You're not viewing the latest version.
 
 <h3 id="typedef-groundpointrefvec">typedef GroundPointRefVec<a class="headerlink" href="#typedef-groundpointrefvec" title="Permanent link">&para;</a></h3>
 <p><em>Type definition for a vector of ground point references.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GroundPointRefVec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">GroundPoint</span><span class="o">&lt;</span><span class="n">astro</span><span class="o">::</span><span class="n">planets</span><span class="o">::</span><span class="n">Earth</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GroundPointRefVec</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">GroundPoint</span><span class="o">&lt;</span><span class="n">astro</span><span class="o">::</span><span class="n">planets</span><span class="o">::</span><span class="n">Earth</span><span class="o">&gt;&gt;&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <p>This type is used to store references to ground points in the access analysis. </p>
 <hr>
 
 <h3 id="typedef-groundstationrefvec">typedef GroundStationRefVec<a class="headerlink" href="#typedef-groundstationrefvec" title="Permanent link">&para;</a></h3>
 <p><em>Type alias for a vector of</em> <a href="../classastrea_1_1trace_1_1GroundStation/"><em><strong>GroundStation</strong></em></a> <em>references.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GroundStationRefVec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">GroundStation</span><span class="o">&lt;</span><span class="n">astro</span><span class="o">::</span><span class="n">planets</span><span class="o">::</span><span class="n">Earth</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GroundStationRefVec</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">GroundStation</span><span class="o">&lt;</span><span class="n">astro</span><span class="o">::</span><span class="n">planets</span><span class="o">::</span><span class="n">Earth</span><span class="o">&gt;&gt;&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="typedef-latlon">typedef LatLon<a class="headerlink" href="#typedef-latlon" title="Permanent link">&para;</a></h3>
 <p><em>Latitude/Longitude coordinate pair.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">LatLon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">Angle</span><span class="p">,</span><span class="w"> </span><span class="n">Angle</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">LatLon</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">Angle</span><span class="p">,</span><span class="w"> </span><span class="n">Angle</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <p>This type is used to represent a geographic location on the Earth's surface. </p>
 <hr>
 
 <h3 id="typedef-latrange">typedef LatRange<a class="headerlink" href="#typedef-latrange" title="Permanent link">&para;</a></h3>
 <p><em>Latitude range pair.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">LatRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">Angle</span><span class="p">,</span><span class="w"> </span><span class="n">Angle</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">LatRange</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">Angle</span><span class="p">,</span><span class="w"> </span><span class="n">Angle</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <p>This type is used to represent a range of latitudes for ground coverage analysis. </p>
 <hr>
 
 <h3 id="typedef-lonrange">typedef LonRange<a class="headerlink" href="#typedef-lonrange" title="Permanent link">&para;</a></h3>
 <p><em>Longitude range pair.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">LonRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">Angle</span><span class="p">,</span><span class="w"> </span><span class="n">Angle</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">LonRange</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">Angle</span><span class="p">,</span><span class="w"> </span><span class="n">Angle</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <p>This type is used to represent a range of longitudes for ground coverage analysis. </p>
 <hr>
 
 <h3 id="typedef-pairvec">typedef PairVec<a class="headerlink" href="#typedef-pairvec" title="Permanent link">&para;</a></h3>
 <p><em>Type alias for a vector of pairs of size_t values.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">PairVec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">PairVec</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
@@ -6747,103 +6786,110 @@ You're not viewing the latest version.
 </span></code></pre></div></p>
 <hr>
 
+<h3 id="typedef-pointingtable">typedef PointingTable<a class="headerlink" href="#typedef-pointingtable" title="Permanent link">&para;</a></h3>
+<p><em>Pre-computed Earth-fixed sensor pointing per sensor per timestep.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">PointingTable</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">SensorPointing</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+</span></code></pre></div></p>
+<p>Indexed as <a href="./#typedef-pointingtable"><strong>PointingTable</strong></a>[sensor_idx][time_idx]. Computed once per satellite before the ground-point loop to avoid rebuilding the RIC frame for every (viewer, ground point) pair. </p>
+<hr>
+
 <h3 id="enum-risesetmetric">enum RiseSetMetric<a class="headerlink" href="#enum-risesetmetric" title="Permanent link">&para;</a></h3>
 <p><em>Enumeration for different rise/set metrics.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">enum</span><span class="w"> </span><span class="nc">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">RiseSetMetric</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="n">GAP</span><span class="p">,</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="n">ACCESS_TIME</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">};</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">enum</span><span class="w"> </span><span class="nc">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">RiseSetMetric</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">GAP</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="n">ACCESS_TIME</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">};</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="typedef-sensorplatform">typedef SensorPlatform<a class="headerlink" href="#typedef-sensorplatform" title="Permanent link">&para;</a></h3>
 <p><em>Type definition for sensor platforms.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">SensorPlatform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">PayloadPlatform</span><span class="o">&lt;</span><span class="n">Sensor</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">SensorPlatform</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">astro</span><span class="o">::</span><span class="n">PayloadPlatform</span><span class="o">&lt;</span><span class="n">Sensor</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="enum-stattype">enum StatType<a class="headerlink" href="#enum-stattype" title="Permanent link">&para;</a></h3>
 <p><em>Enumeration of statistical measures for</em> <a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">enum</span><span class="w"> </span><span class="nc">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">StatType</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">MIN</span><span class="p">,</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="n">AVG</span><span class="p">,</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="n">MAX</span><span class="p">,</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span><span class="n">PCT</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="p">};</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">enum</span><span class="w"> </span><span class="nc">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">StatType</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="n">MIN</span><span class="p">,</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="n">AVG</span><span class="p">,</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="n">MAX</span><span class="p">,</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">    </span><span class="n">PCT</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="p">};</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="typedef-viewerconstellation">typedef ViewerConstellation<a class="headerlink" href="#typedef-viewerconstellation" title="Permanent link">&para;</a></h3>
 <p><em>Type alias for a constellation of</em> <a href="../classastrea_1_1trace_1_1Viewer/"><em><strong>Viewer</strong></em></a> <em>objects.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">typedef</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">Constellation</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Viewer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ViewerConstellation</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">typedef</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">Constellation</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Viewer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ViewerConstellation</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">astro</span><span class="o">::</span><span class="n">Constellation</span><span class="o">&lt;</span><span class="n">Viewer</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="typedef-viewerrefvec">typedef ViewerRefVec<a class="headerlink" href="#typedef-viewerrefvec" title="Permanent link">&para;</a></h3>
 <p><em>Type alias for a vector of</em> <a href="../classastrea_1_1trace_1_1Viewer/"><em><strong>Viewer</strong></em></a> <em>references.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ViewerRefVec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Viewer</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ViewerRefVec</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Viewer</span><span class="o">&gt;&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-access_metric_strings">variable ACCESS_METRIC_STRINGS<a class="headerlink" href="#variable-access_metric_strings" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">const</span><span class="w"> </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">AccessMetric</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ACCESS_METRIC_STRINGS</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">const</span><span class="w"> </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">AccessMetric</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ACCESS_METRIC_STRINGS</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-all_access_metrics">variable ALL_ACCESS_METRICS<a class="headerlink" href="#variable-all_access_metrics" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">AccessMetric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ALL_ACCESS_METRICS</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">AccessMetric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ALL_ACCESS_METRICS</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-all_grid_types">variable ALL_GRID_TYPES<a class="headerlink" href="#variable-all_grid_types" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">GridType</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ALL_GRID_TYPES</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">GridType</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ALL_GRID_TYPES</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-all_rise_set_metrics">variable ALL_RISE_SET_METRICS<a class="headerlink" href="#variable-all_rise_set_metrics" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">RiseSetMetric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ALL_RISE_SET_METRICS</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">RiseSetMetric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ALL_RISE_SET_METRICS</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-all_stat_types">variable ALL_STAT_TYPES<a class="headerlink" href="#variable-all_stat_types" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">StatType</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ALL_STAT_TYPES</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">StatType</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">ALL_STAT_TYPES</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-default_percentiles">variable DEFAULT_PERCENTILES<a class="headerlink" href="#variable-default_percentiles" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Unitless</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">DEFAULT_PERCENTILES</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Unitless</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">DEFAULT_PERCENTILES</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-grid_type_strings">variable GRID_TYPE_STRINGS<a class="headerlink" href="#variable-grid_type_strings" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">const</span><span class="w"> </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">GridType</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GRID_TYPE_STRINGS</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">const</span><span class="w"> </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">GridType</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">GRID_TYPE_STRINGS</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-rise_set_metric_strings">variable RISE_SET_METRIC_STRINGS<a class="headerlink" href="#variable-rise_set_metric_strings" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">const</span><span class="w"> </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">RiseSetMetric</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">RISE_SET_METRIC_STRINGS</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">const</span><span class="w"> </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">RiseSetMetric</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">RISE_SET_METRIC_STRINGS</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-stat_type_strings">variable STAT_TYPE_STRINGS<a class="headerlink" href="#variable-stat_type_strings" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">const</span><span class="w"> </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">StatType</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">STAT_TYPE_STRINGS</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">const</span><span class="w"> </span><span class="n">gtl</span><span class="o">::</span><span class="n">flat_hash_map</span><span class="o">&lt;</span><span class="n">StatType</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">STAT_TYPE_STRINGS</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-calculate_angle_between_vectors">function calculate_angle_between_vectors<a class="headerlink" href="#function-calculate_angle_between_vectors" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">calculate_angle_between_vectors</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EciRadiusVec</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vector1</span><span class="p">,</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EciRadiusVec</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vector2</span>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">calculate_angle_between_vectors</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EciRadiusVec</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vector1</span><span class="p">,</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EciRadiusVec</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vector2</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="function-calculate_angle_between_vectors_1">function calculate_angle_between_vectors<a class="headerlink" href="#function-calculate_angle_between_vectors_1" title="Permanent link">&para;</a></h3>
 <p><em>Computes the angle between two radius vectors.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">calculate_angle_between_vectors</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vector1</span><span class="p">,</span>
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vector2</span>
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">calculate_angle_between_vectors</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vector1</span><span class="p">,</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vector2</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6854,29 +6900,81 @@ You're not viewing the latest version.
 <p>Angle The angle between the two vectors. </p>
 <hr>
 
+<h3 id="function-clear_previous_monte_carlo_results">function clear_previous_monte_carlo_results<a class="headerlink" href="#function-clear_previous_monte_carlo_results" title="Permanent link">&para;</a></h3>
+<p><em>Delete the output of a previous sweep so a smaller or failed sweep cannot be mixed with stale results.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">clear_previous_monte_carlo_results</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">outdir</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Conservative by design: it reads "&lt;outdir&gt;/monte_carlo_manifest.json" and removes only the "run_NNNN" directories that manifest lists, plus the "monte_carlo_*.png" and "monte_carlo_summary.csv" files in "&lt;outdir&gt;/plots". Anything else in the directory is left alone, and nothing is removed when there is no readable manifest.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>outdir</code> The base output directory of the sweep. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>std::size_t Number of run directories and plot files removed. </p>
+<hr>
+
+<h3 id="function-expand_monte_carlo">function expand_monte_carlo<a class="headerlink" href="#function-expand_monte_carlo" title="Permanent link">&para;</a></h3>
+<p><em>Expand a trace config into one config per combination of the values in its "monte_carlo" block.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">MonteCarloRun</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">expand_monte_carlo</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">baseConfig</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>The block maps a lookup chain to an array of candidate values: </p>
+<p>A uniform list can be written as a range instead of an array. The end is included when it falls on a step, and the values are integers when start, end and spacing are all integers: </p>
+<p>Every combination is run (the Cartesian product, 9 runs above). Chain segments are separated by '-' and walk the config the same way the keys are nested. Through an array, a numeric segment selects that element ("sensors-0-name"); any other segment applies to every element that contains the rest of the path, so "sensors-fov-half_cross_track_deg" updates every rectangular sensor and skips circular ones.</p>
+<p>Every chain must match something in the base config, so a mistyped key is an error rather than a silently ignored sweep. The block is expanded once, as written: chains cannot reach into the block itself, and a swept value that happens to contain a "monte_carlo" key is inserted verbatim rather than expanded again. Combinations are ordered by chain (alphabetically) with the last chain varying fastest.</p>
+<p>When the block is absent or empty, a single run holding the unmodified config is returned. Otherwise each run's "output.outdir" becomes "&lt;outdir&gt;/run_NNNN" so runs never overwrite each other.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>baseConfig</code> The parsed trace config, optionally containing a "monte_carlo" block. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>std::vector&lt;MonteCarloRun&gt; The runs to execute, in order. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::runtime_error</code> If the block is malformed or a chain matches nothing. </li>
+</ul>
+<hr>
+
 <h3 id="function-get_object_name_from_id">function get_object_name_from_id<a class="headerlink" href="#function-get_object_name_from_id" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">get_object_name_from_id</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">Constellation</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">satellites</span><span class="p">,</span>
-</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">U</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">grounds</span><span class="o">=</span><span class="n">U</span><span class="p">()</span>
-</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">get_object_name_from_id</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">Constellation</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">satellites</span><span class="p">,</span>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">U</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">grounds</span><span class="o">=</span><span class="n">U</span><span class="p">()</span>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="function-make_database_storage">function make_database_storage<a class="headerlink" href="#function-make_database_storage" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">make_database_storage</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dbPath</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">make_database_storage</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dbPath</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
+<hr>
+
+<h3 id="function-monte_carlo_manifest">function monte_carlo_manifest<a class="headerlink" href="#function-monte_carlo_manifest" title="Permanent link">&para;</a></h3>
+<p><em>Summarize a sweep as JSON so each run's output directory can be traced back to its parameter values.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">monte_carlo_manifest</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">MonteCarloRun</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">runs</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>runs</code> The runs returned by expand_monte_carlo. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>nlohmann::json {"runs": [{"run": i, "outdir": "...", "parameters": {chain: value, ...}}, ...]} </p>
 <hr>
 
 <h3 id="function-operator">function operator&lt;&lt;<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
 <p><em>Overloads the output stream operator for the</em> <a href="../classastrea_1_1trace_1_1AccessArray/"><em><strong>AccessArray</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="p">,</span>
-</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">accessarray</span>
-</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="p">,</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">accessarray</span>
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6888,27 +6986,42 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-operator_1">function operator&lt;&lt;<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="p">,</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">risesets</span>
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="p">,</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">risesets</span>
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 
+<h3 id="function-plot_monte_carlo_results">function plot_monte_carlo_results<a class="headerlink" href="#function-plot_monte_carlo_results" title="Permanent link">&para;</a></h3>
+<p><em>Plot summary metrics across a Monte Carlo sweep by running pytrace/monte_carlo.py on its output directory.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">plot_monte_carlo_results</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">sweepDir</span><span class="p">,</span>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">printProgress</span>
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>The directory must hold the manifest and run directories the driver writes for a sweep. Plots and a summary CSV are written to "&lt;sweepDir&gt;/plots". Failures are reported to stderr rather than thrown.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>sweepDir</code> The base output directory of the sweep. </li>
+<li><code>printProgress</code> Whether to print the command and timing. </li>
+</ul>
+<hr>
+
 <h3 id="function-point_in_polygon">function point_in_polygon<a class="headerlink" href="#function-point_in_polygon" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">point_in_polygon</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Unitless</span><span class="p">,</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">point</span><span class="p">,</span>
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Unitless</span><span class="p">,</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">polygon</span>
-</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">point_in_polygon</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Unitless</span><span class="p">,</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">point</span><span class="p">,</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Unitless</span><span class="p">,</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">polygon</span>
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="function-riseset_difference">function riseset_difference<a class="headerlink" href="#function-riseset_difference" title="Permanent link">&para;</a></h3>
 <p><em>Difference of two</em> <a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>objects.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">RiseSetArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">riseset_difference</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span>
-</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span>
-</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">RiseSetArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">riseset_difference</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6921,10 +7034,10 @@ You're not viewing the latest version.
 
 <h3 id="function-riseset_intersection">function riseset_intersection<a class="headerlink" href="#function-riseset_intersection" title="Permanent link">&para;</a></h3>
 <p><em>Intersection of two</em> <a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>objects.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">RiseSetArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">riseset_intersection</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span>
-</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span>
-</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">RiseSetArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">riseset_intersection</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6937,10 +7050,10 @@ You're not viewing the latest version.
 
 <h3 id="function-riseset_union">function riseset_union<a class="headerlink" href="#function-riseset_union" title="Permanent link">&para;</a></h3>
 <p><em>Union of two</em> <a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>objects.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="n">RiseSetArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">riseset_union</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span>
-</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span>
-</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="n">RiseSetArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">riseset_union</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span>
+</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6953,9 +7066,9 @@ You're not viewing the latest version.
 
 <h3 id="function-run_trace_analysis">function run_trace_analysis<a class="headerlink" href="#function-run_trace_analysis" title="Permanent link">&para;</a></h3>
 <p><em>Run a full trace analysis (propagation + access + statistics) from a</em> <a href="../structastrea_1_1trace_1_1TraceConfig/"><em><strong>TraceConfig</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">AnalysisResult</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">run_trace_analysis</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TraceConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span>
-</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">AnalysisResult</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">run_trace_analysis</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TraceConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p>Builds the constellation, attaches sensors, builds the coverage grid, propagates with J2 mean-element dynamics, runs the access analyzer, and returns the aggregated statistics. Output (DB write, Python plotting) is the responsibility of the caller.</p>
 <p><strong>Parameters:</strong></p>
@@ -6966,9 +7079,9 @@ You're not viewing the latest version.
 
 <h3 id="function-to_formatted_string">function to_formatted_string<a class="headerlink" href="#function-to_formatted_string" title="Permanent link">&para;</a></h3>
 <p><em>Converts a Time object to a formatted string.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">to_formatted_string</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="n">Time</span><span class="w"> </span><span class="n">t</span>
-</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">to_formatted_string</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">    </span><span class="n">Time</span><span class="w"> </span><span class="n">t</span>
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6979,15 +7092,22 @@ You're not viewing the latest version.
 <hr>
 <h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-propagate_and_run_access_analysis">function propagate_and_run_access_analysis<a class="headerlink" href="#function-propagate_and_run_access_analysis" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
-</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="k">static</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">propagate_and_run_access_analysis</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">    </span><span class="n">astro</span><span class="o">::</span><span class="n">Constellation</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">constellation</span><span class="p">,</span>
-</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="w">    </span><span class="n">U</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">grounds</span><span class="p">,</span>
-</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">epoch</span><span class="p">,</span>
-</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="n">propTime</span><span class="p">,</span>
-</span><span id="__span-40-7"><a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="n">accessResolution</span><span class="p">,</span>
-</span><span id="__span-40-8"><a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">printProgress</span>
-</span><span id="__span-40-9"><a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="k">static</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">propagate_and_run_access_analysis</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="w">    </span><span class="n">astro</span><span class="o">::</span><span class="n">Constellation</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">constellation</span><span class="p">,</span>
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a><span class="w">    </span><span class="n">U</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">grounds</span><span class="p">,</span>
+</span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5" href="#__codelineno-45-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">epoch</span><span class="p">,</span>
+</span><span id="__span-45-6"><a id="__codelineno-45-6" name="__codelineno-45-6" href="#__codelineno-45-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="n">propTime</span><span class="p">,</span>
+</span><span id="__span-45-7"><a id="__codelineno-45-7" name="__codelineno-45-7" href="#__codelineno-45-7"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="n">accessResolution</span><span class="p">,</span>
+</span><span id="__span-45-8"><a id="__codelineno-45-8" name="__codelineno-45-8" href="#__codelineno-45-8"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">printProgress</span>
+</span><span id="__span-45-9"><a id="__codelineno-45-9" name="__codelineno-45-9" href="#__codelineno-45-9"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-quote_shell_argument">function quote_shell_argument<a class="headerlink" href="#function-quote_shell_argument" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">quote_shell_argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">value</span>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 

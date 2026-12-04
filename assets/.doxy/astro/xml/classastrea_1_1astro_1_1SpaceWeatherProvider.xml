@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1SpaceWeatherProvider" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::SpaceWeatherProvider</compoundname>
     <includes refid="SpaceWeatherProvider_8hpp" local="no">SpaceWeatherProvider.hpp</includes>
@@ -148,7 +148,7 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherProvider.hpp" line="68" column="14" bodyfile="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherProvider.hpp" bodystart="68" bodyend="71"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1SpaceWeatherProvider_1aa9226c14ac7a450f9e55b77d98aa741e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1SpaceWeatherProvider_1aa9226c14ac7a450f9e55b77d98aa741e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::size_t</type>
         <definition>std::size_t astrea::astro::SpaceWeatherProvider::size</definition>
         <argsstring>() const</argsstring>
@@ -166,7 +166,7 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherProvider.hpp" line="78" column="18" bodyfile="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherProvider.hpp" bodystart="78" bodyend="78"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1SpaceWeatherProvider_1a2cefbf67aee622009b4e5b3069aa5b24" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1SpaceWeatherProvider_1a2cefbf67aee622009b4e5b3069aa5b24" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool astrea::astro::SpaceWeatherProvider::empty</definition>
         <argsstring>() const noexcept</argsstring>
@@ -186,7 +186,7 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherProvider.hpp" line="86" column="11" bodyfile="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherProvider.hpp" bodystart="86" bodyend="86"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1SpaceWeatherProvider_1ac62e1a80bc72c9ecce5a5dc278d36e2c" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1SpaceWeatherProvider_1ac62e1a80bc72c9ecce5a5dc278d36e2c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const DataPtr &amp;</type>
         <definition>const DataPtr &amp; astrea::astro::SpaceWeatherProvider::data</definition>
         <argsstring>() const noexcept</argsstring>

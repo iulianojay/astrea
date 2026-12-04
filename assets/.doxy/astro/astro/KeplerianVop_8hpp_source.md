@@ -44,7 +44,6 @@ class KeplerianVop : public EquationsOfMotion {
 
   private:
     const Unitless checkTol = 1e-10 * mp_units::one; 
-    GravParam mu;                                    
     bool doWarn;                                     
 
     void check_degenerate(const Unitless& ecc, const Angle& inc) const;

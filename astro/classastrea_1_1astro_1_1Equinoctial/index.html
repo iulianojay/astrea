@@ -6244,6 +6244,7 @@ You're not viewing the latest version.
 <ul>
 <li><code>#include &lt;Equinoctial.hpp&gt;</code></li>
 </ul>
+<p>Inherits the following classes: <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
 <h2 id="public-types">Public Types<a class="headerlink" href="#public-types" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -6254,8 +6255,28 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">typedef <a href="./"><strong>Equinoctial</strong></a>&lt; F &gt;</td>
-<td style="text-align: left;"><a href="#typedef-basetype"><strong>BaseType</strong></a>  <br></td>
+<td style="text-align: right;">typedef <a href="./#function-equinoctial-15"><strong>Equinoctial</strong></a>&lt; F &gt;</td>
+<td style="text-align: left;"><a href="#typedef-self"><strong>Self</strong></a>  <br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-types-inherited-from-astreaastroorbitalelementsinterface">Public Types inherited from astrea::astro::OrbitalElementsInterface<a class="headerlink" href="#public-types-inherited-from-astreaastroorbitalelementsinterface" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">typedef <a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>ElementMatrix</strong></a>&lt; sizeof...(Elements_T), 1, Elements_T... &gt;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-arraytype"><strong>ArrayType</strong></a>  <br><em>The underlying array type representing the orbital elements.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-orbitalelementstag"><strong>OrbitalElementsTag</strong></a>  <br><em>Tag type used by</em> IsOrbitalElementsImpl <em>concept detection.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6269,7 +6290,7 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-frame"><strong>frame</strong></a>   = <code>\_frame\_</code><br><em>The reference frame of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
 </tr>
 </tbody>
@@ -6285,119 +6306,91 @@ You're not viewing the latest version.
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-equinoctial-17"><strong>Equinoctial</strong></a> (Unitless scale=0.0 *astrea::detail::unitless) <br><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object with default values.</em></td>
+<td style="text-align: left;"><a href="#function-equinoctial-15"><strong>Equinoctial</strong></a> () = default<br><em>Default constructor for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-equinoctial-27"><strong>Equinoctial</strong></a> (const Distance &amp; semilatus, const Unitless &amp; f, const Unitless &amp; g, const Unitless &amp; h, const Unitless &amp; k, const Angle &amp; trueLongitude) <br><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object with specified values.</em></td>
+<td style="text-align: left;"><a href="#function-equinoctial-25"><strong>Equinoctial</strong></a> (const Equinoctial&lt; _frame_ &gt; &amp; elements, const GravParam &amp; mu) <br><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from another</em><a href="./"><em><strong>Equinoctial</strong></em></a> <em>object.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-equinoctial-37"><strong>Equinoctial</strong></a> (const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; elements, const GravParam &amp; mu) <br><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from another</em><a href="./"><em><strong>Equinoctial</strong></em></a> <em>object.</em></td>
+<td style="text-align: left;"><a href="#function-equinoctial-35"><strong>Equinoctial</strong></a> (const <a href="../classastrea_1_1astro_1_1Keplerian/"><strong>Keplerian</strong></a>&lt; _frame_ &gt; &amp; elements, const GravParam &amp; mu) <br><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from</em><a href="../classastrea_1_1astro_1_1Keplerian/"><em><strong>Keplerian</strong></em></a> <em>elements.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-equinoctial-47"><strong>Equinoctial</strong></a> (const <a href="../classastrea_1_1astro_1_1Keplerian/"><strong>Keplerian</strong></a>&lt; _frame_ &gt; &amp; elements, const GravParam &amp; mu) <br><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from</em><a href="../classastrea_1_1astro_1_1Keplerian/"><em><strong>Keplerian</strong></em></a> <em>elements.</em></td>
+<td style="text-align: left;"><a href="#function-equinoctial-45"><strong>Equinoctial</strong></a> (const <a href="../classastrea_1_1astro_1_1MeanEquinoctial/"><strong>MeanEquinoctial</strong></a>&lt; _frame_, theory &gt; &amp; elements, const GravParam &amp; mu) <br><em>Constructs osculating</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>elements from mean equinoctial elements.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-equinoctial-57"><strong>Equinoctial</strong></a> (const <a href="../classastrea_1_1astro_1_1Cartesian/"><strong>Cartesian</strong></a>&lt; _frame_ &gt; &amp; elements, const GravParam &amp; mu) <br><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from</em><a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>elements.</em></td>
+<td style="text-align: left;"><a href="#function-equinoctial-55"><strong>Equinoctial</strong></a> (const <a href="../classastrea_1_1astro_1_1Cartesian/"><strong>Cartesian</strong></a>&lt; _frame_ &gt; &amp; elements, const GravParam &amp; mu) <br><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from</em><a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>elements.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-equinoctial-67"><strong>Equinoctial</strong></a> (const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other) <br><em>Copy constructor for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-equinoctial-77"><strong>Equinoctial</strong></a> (<a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp;&amp; other) noexcept<br><em>Move constructor for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">std::vector&lt; double &gt;</td>
-<td style="text-align: left;"><a href="#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Converts the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector to a vector of unitless values.</em></td>
+<td style="text-align: right;">Unitless &amp;</td>
+<td style="text-align: left;"><a href="#function-get_f-12"><strong>get_f</strong></a> () <br><em>Get the f value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const Unitless &amp;</td>
-<td style="text-align: left;"><a href="#function-get_f"><strong>get_f</strong></a> () const<br><em>Get the f value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+<td style="text-align: left;"><a href="#function-get_f-22"><strong>get_f</strong></a> () const<br><em>Get the f value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Unitless &amp;</td>
+<td style="text-align: left;"><a href="#function-get_g-12"><strong>get_g</strong></a> () <br><em>Get the g value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const Unitless &amp;</td>
-<td style="text-align: left;"><a href="#function-get_g"><strong>get_g</strong></a> () const<br><em>Get the g value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+<td style="text-align: left;"><a href="#function-get_g-22"><strong>get_g</strong></a> () const<br><em>Get the g value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Unitless &amp;</td>
+<td style="text-align: left;"><a href="#function-get_h-12"><strong>get_h</strong></a> () <br><em>Get the h value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const Unitless &amp;</td>
-<td style="text-align: left;"><a href="#function-get_h"><strong>get_h</strong></a> () const<br><em>Get the h value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+<td style="text-align: left;"><a href="#function-get_h-22"><strong>get_h</strong></a> () const<br><em>Get the h value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Unitless &amp;</td>
+<td style="text-align: left;"><a href="#function-get_k-12"><strong>get_k</strong></a> () <br><em>Get the k value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const Unitless &amp;</td>
-<td style="text-align: left;"><a href="#function-get_k"><strong>get_k</strong></a> () const<br><em>Get the k value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+<td style="text-align: left;"><a href="#function-get_k-22"><strong>get_k</strong></a> () const<br><em>Get the k value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Distance &amp;</td>
+<td style="text-align: left;"><a href="#function-get_semilatus-12"><strong>get_semilatus</strong></a> () <br><em>Get the semilatus value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const Distance &amp;</td>
-<td style="text-align: left;"><a href="#function-get_semilatus"><strong>get_semilatus</strong></a> () const<br><em>Get the semilatus value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+<td style="text-align: left;"><a href="#function-get_semilatus-22"><strong>get_semilatus</strong></a> () const<br><em>Get the semilatus value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Angle &amp;</td>
+<td style="text-align: left;"><a href="#function-get_true_longitude-12"><strong>get_true_longitude</strong></a> () <br><em>Get the true longitude value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const Angle &amp;</td>
-<td style="text-align: left;"><a href="#function-get_true_longitude"><strong>get_true_longitude</strong></a> () const<br><em>Get the true longitude value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
+<td style="text-align: left;"><a href="#function-get_true_longitude-22"><strong>get_true_longitude</strong></a> () const<br><em>Get the true longitude value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a>&lt; target_frame &gt;</td>
-<td style="text-align: left;"><a href="#function-in_frame"><strong>in_frame</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; epoch, const GravParam &amp; mu) const<br><em>Converts this</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state to</em><a href="./"><em><strong>Equinoctial</strong></em></a> <em>elements expressed in a different frame.</em></td>
+<td style="text-align: right;"><a href="./#function-equinoctial-15"><strong>Equinoctial</strong></a>&lt; target_frame &gt;</td>
+<td style="text-align: left;"><a href="#function-in_frame"><strong>in_frame</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; epoch, const GravParam &amp; mu) const<br><em>Converts this</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state to an equivalent</em><a href="./"><em><strong>Equinoctial</strong></em></a> <em>state in a different frame.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-interpolate"><strong>interpolate</strong></a> (const Time &amp; thisTime, const Time &amp; otherTime, const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other, const GravParam &amp; mu, const Time &amp; targetTime) const<br><em>Interpolates the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector between two time instances.</em></td>
+<td style="text-align: right;"><a href="./#function-equinoctial-15"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-operator"><strong>operator=</strong></a> (const <a href="./#function-equinoctial-15"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other) <br><em>Copy assignment operator for the Derived_T.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-operator"><strong>operator!=</strong></a> (const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other) const<br><em>Checks if two</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>objects are not equal.</em></td>
+<td style="text-align: right;"><a href="./#function-equinoctial-15"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator=</strong></a> (<a href="./#function-equinoctial-15"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp;&amp; other) noexcept<br><em>Move assignment operator for the Derived_T.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator_1"><strong>operator*</strong></a> (const Unitless &amp; multiplier) const<br><em>Multiplies the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a scalar.</em></td>
+<td style="text-align: right;"><a href="./#function-equinoctial-15"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_2"><strong>operator=</strong></a> (const Derived_U &amp; other) <br><em>Copy assignment operator for compatible Derived_Ts.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_2"><strong>operator*=</strong></a> (const Unitless &amp; multiplier) <br><em>Multiplies the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a scalar.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator_3"><strong>operator+</strong></a> (const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other) const<br><em>Adds two</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>objects.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_4"><strong>operator+=</strong></a> (const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other) <br><em>Adds another</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object to the current one.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator-"><strong>operator-</strong></a> (const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other) const<br><em>Subtracts another</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from the current one.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator-_1"><strong>operator-=</strong></a> (const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other) <br><em>Subtracts another</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from the current one.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>EquinoctialPartial</strong></a>&lt; _frame_ &gt;</td>
-<td style="text-align: left;"><a href="#function-operator_5"><strong>operator/</strong></a> (const Time &amp; time) const<br><em>Divides the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a time.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator_6"><strong>operator/</strong></a> (const Unitless &amp; divisor) const<br><em>Divides the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a scalar.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_7"><strong>operator/=</strong></a> (const Unitless &amp; divisor) <br><em>Divides the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a scalar.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_8"><strong>operator=</strong></a> (<a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp;&amp; other) noexcept<br><em>Move assignment operator for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_9"><strong>operator=</strong></a> (const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other) <br><em>Copy assignment operator for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-operator_10"><strong>operator==</strong></a> (const <a href="./"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp; other) const<br><em>Checks if two</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>objects are equal.</em></td>
+<td style="text-align: right;"><a href="./#function-equinoctial-15"><strong>Equinoctial</strong></a>&lt; _frame_ &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_3"><strong>operator=</strong></a> (Derived_U &amp;&amp; other) noexcept<br><em>Move assignment operator for compatible Derived_Ts.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -6405,7 +6398,8 @@ You're not viewing the latest version.
 </tr>
 </tbody>
 </table>
-<h2 id="public-static-functions">Public Static Functions<a class="headerlink" href="#public-static-functions" title="Permanent link">&para;</a></h2>
+<h2 id="public-functions-inherited-from-astreaastroorbitalelementsinterface">Public Functions inherited from astrea::astro::OrbitalElementsInterface<a class="headerlink" href="#public-functions-inherited-from-astreaastroorbitalelementsinterface" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
 <table>
 <thead>
 <tr>
@@ -6415,81 +6409,177 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-geo"><strong>GEO</strong></a> (const GravParam &amp; mu) <br><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a GEO orbit.</em></td>
+<td style="text-align: right;">constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface-14"><strong>OrbitalElementsInterface</strong></a> () = default<br><em>Default constructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-gps"><strong>GPS</strong></a> (const GravParam &amp; mu) <br><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a GPS orbit.</em></td>
+<td style="text-align: right;">constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface-24"><strong>OrbitalElementsInterface</strong></a> (const Elements_T &amp;... elements) <br><em>Constructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>with specified elements.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-hmeo"><strong>HMEO</strong></a> (const GravParam &amp; mu) <br><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a HMEO orbit.</em></td>
+<td style="text-align: right;">constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface-34"><strong>OrbitalElementsInterface</strong></a> (const <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-arraytype"><strong>ArrayType</strong></a> &amp; elements) <br><em>Constructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>with an existing array of elements.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-leo"><strong>LEO</strong></a> (const GravParam &amp; mu) <br><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a LEO orbit.</em></td>
+<td style="text-align: right;">constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface-44"><strong>OrbitalElementsInterface</strong></a> (<a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-arraytype"><strong>ArrayType</strong></a> &amp;&amp; elements) <br><em>Constructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>by moving an existing array of elements.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Equinoctial</strong></a></td>
-<td style="text-align: left;"><a href="#function-lmeo"><strong>LMEO</strong></a> (const GravParam &amp; mu) <br><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a LMEO orbit.</em></td>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-dot"><strong>dot</strong></a> (const Derived_U &amp; other) const<br><em>Dot product between compatible Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Flatten the Derived_T to a 1D vector of doubles.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-force_to_element_array"><strong>force_to_element_array</strong></a> () const<br><em>Convert the Derived_T to a raw</em> <a href="../structastrea_1_1astro_1_1ElementMatrix/"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../structastrea_1_1astro_1_1ElementMatrix/#typedef-tupletype"><strong>ArrayType::TupleType</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-force_to_tuple"><strong>force_to_tuple</strong></a> () const<br><em>Convert the Derived_T to a raw tuple.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-get-12"><strong>get</strong></a> () <br><em>Access an element of the array by its flat index.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const auto &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-get-22"><strong>get</strong></a> () const<br><em>Access an element of the array by its flat index (const version).</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-interpolate"><strong>interpolate</strong></a> (const Time &amp; thisTime, const Time &amp; otherTime, const Derived_T &amp; other, const Time &amp; targetTime) const<br><em>Interpolates between two</em> <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/"><em><strong>OrbitalElementsInterface</strong></em></a> <em>states at a given time.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator"><strong>operator*</strong></a> (const T &amp; scalar) const<br><em>Inequality comparison between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_1"><strong>operator*</strong></a> (const T &amp; scalar) const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_2"><strong>operator*=</strong></a> (const T &amp; scalar) <br><em>Multiplication assignment by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_3"><strong>operator+</strong></a> (const Derived_U &amp; other) const<br><em>Addition between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_4"><strong>operator+=</strong></a> (const Derived_U &amp; other) <br><em>Addition assignment between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator-"><strong>operator-</strong></a> () const<br><em>Unary negation of the Derived_T.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator-_1"><strong>operator-</strong></a> (const Derived_U &amp; other) const<br><em>Subtraction between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator-_2"><strong>operator-=</strong></a> (const Derived_U &amp; other) <br><em>Subtraction assignment between equivalent Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_5"><strong>operator/</strong></a> (const T &amp; scalar) const<br><em>Division by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_6"><strong>operator/</strong></a> (const T &amp; scalar) const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_7"><strong>operator/=</strong></a> (const T &amp; scalar) <br><em>Division assignment by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_8"><strong>operator=</strong></a> (const Derived_T &amp; other) <br><em>Copy assignment operator for the Derived_T.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_9"><strong>operator=</strong></a> (Derived_T &amp;&amp; other) noexcept<br><em>Move assignment operator for the Derived_T.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_10"><strong>operator=</strong></a> (const Derived_U &amp; other) <br><em>Copy assignment operator for compatible Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Derived_T &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-operator_11"><strong>operator=</strong></a> (Derived_U &amp;&amp; other) noexcept<br><em>Move assignment operator for compatible Derived_Ts.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-transpose"><strong>transpose</strong></a> () const<br><em>Transpose of the Derived_T.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual constexpr</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-orbitalelementsinterface"><strong>~OrbitalElementsInterface</strong></a> () = default<br><em>Virtual destructor for</em> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><em><strong>OrbitalElements</strong></em></a> <em>.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-static-functions-inherited-from-astreaastroorbitalelementsinterface">Public Static Functions inherited from astrea::astro::OrbitalElementsInterface<a class="headerlink" href="#public-static-functions-inherited-from-astreaastroorbitalelementsinterface" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Derived_T</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#function-from_double_vector"><strong>from_double_vector</strong></a> (const std::vector&lt; double &gt; &amp; vec) <br><em>Create a Derived_T from a std::vector of doubles.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="protected-attributes-inherited-from-astreaastroorbitalelementsinterface">Protected Attributes inherited from astrea::astro::OrbitalElementsInterface<a class="headerlink" href="#protected-attributes-inherited-from-astreaastroorbitalelementsinterface" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/">astrea::astro::OrbitalElementsInterface</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#typedef-arraytype"><strong>ArrayType</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/#variable-_elements"><strong>_elements</strong></a>  <br><em>The underlying Derived_T representing the orbital elements.</em></td>
 </tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <p>The equinoctial elements are a set of orbital elements that are particularly useful for describing orbits in a way that avoids singularities, especially for near-circular orbits. They are defined in terms of the semilatus rectum and the components of the eccentricity vector. </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="typedef-basetype">typedef BaseType<a class="headerlink" href="#typedef-basetype" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">BaseType</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">Equinoctial</span><span class="o">&lt;</span><span class="n">F</span><span class="o">&gt;</span><span class="p">;</span>
+<h3 id="typedef-self">typedef Self<a class="headerlink" href="#typedef-self" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">Self</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">Equinoctial</span><span class="o">&lt;</span><span class="n">F</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-frame">variable frame<a class="headerlink" href="#variable-frame" title="Permanent link">&para;</a></h3>
 <p><em>The reference frame of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">frame</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">frame</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-equinoctial-17">function Equinoctial [1/7]<a class="headerlink" href="#function-equinoctial-17" title="Permanent link">&para;</a></h3>
-<p><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object with default values.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">Unitless</span><span class="w"> </span><span class="n">scale</span><span class="o">=</span><span class="mf">0.0</span><span class="w"> </span><span class="o">*</span><span class="n">astrea</span><span class="o">::</span><span class="n">detail</span><span class="o">::</span><span class="n">unitless</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span>
+<h3 id="function-equinoctial-15">function Equinoctial [1/5]<a class="headerlink" href="#function-equinoctial-15" title="Permanent link">&para;</a></h3>
+<p><em>Default constructor for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>scale</code> A scaling factor to initialize the elements, typically used for unit conversion. </li>
-</ul>
 <hr>
 
-<h3 id="function-equinoctial-27">function Equinoctial [2/7]<a class="headerlink" href="#function-equinoctial-27" title="Permanent link">&para;</a></h3>
-<p><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object with specified values.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">semilatus</span><span class="p">,</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">,</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">g</span><span class="p">,</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">h</span><span class="p">,</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">k</span><span class="p">,</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">trueLongitude</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>semilatus</code> The semilatus rectum of the orbit. </li>
-<li><code>f</code> The first component of the eccentricity vector. </li>
-<li><code>g</code> The second component of the eccentricity vector. </li>
-<li><code>h</code> The the first component of the planar vector. </li>
-<li><code>k</code> The the second component of the planar vector. </li>
-<li><code>trueLongitude</code> The true longitude of the orbit. </li>
-</ul>
-<hr>
-
-<h3 id="function-equinoctial-37">function Equinoctial [3/7]<a class="headerlink" href="#function-equinoctial-37" title="Permanent link">&para;</a></h3>
+<h3 id="function-equinoctial-25">function Equinoctial [2/5]<a class="headerlink" href="#function-equinoctial-25" title="Permanent link">&para;</a></h3>
 <p><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from another</em><a href="./"><em><strong>Equinoctial</strong></em></a> <em>object.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">elements</span><span class="p">,</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">elements</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6498,12 +6588,12 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
-<h3 id="function-equinoctial-47">function Equinoctial [4/7]<a class="headerlink" href="#function-equinoctial-47" title="Permanent link">&para;</a></h3>
+<h3 id="function-equinoctial-35">function Equinoctial [3/5]<a class="headerlink" href="#function-equinoctial-35" title="Permanent link">&para;</a></h3>
 <p><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from</em><a href="../classastrea_1_1astro_1_1Keplerian/"><em><strong>Keplerian</strong></em></a> <em>elements.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Keplerian</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">elements</span><span class="p">,</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Keplerian</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">elements</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6512,7 +6602,27 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
-<h3 id="function-equinoctial-57">function Equinoctial [5/7]<a class="headerlink" href="#function-equinoctial-57" title="Permanent link">&para;</a></h3>
+<h3 id="function-equinoctial-45">function Equinoctial [4/5]<a class="headerlink" href="#function-equinoctial-45" title="Permanent link">&para;</a></h3>
+<p><em>Constructs osculating</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>elements from mean equinoctial elements.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">MeanElementTheory</span><span class="w"> </span><span class="n">theory</span><span class="o">&gt;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">MeanEquinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">theory</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">elements</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Available for mean element theories with an osculating conversion. Include <a href="../MeanEquinoctial_8hpp/"><strong>MeanEquinoctial.hpp</strong></a> to use.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>theory</code> The mean element theory of the mean elements. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>elements</code> The mean elements to convert. </li>
+<li><code>mu</code> The gravitational parameter of the central body. </li>
+</ul>
+<hr>
+
+<h3 id="function-equinoctial-55">function Equinoctial [5/5]<a class="headerlink" href="#function-equinoctial-55" title="Permanent link">&para;</a></h3>
 <p><em>Constructs an</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from</em><a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>elements.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Cartesian</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">elements</span><span class="p">,</span>
@@ -6526,51 +6636,47 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
-<h3 id="function-equinoctial-67">function Equinoctial [6/7]<a class="headerlink" href="#function-equinoctial-67" title="Permanent link">&para;</a></h3>
-<p><em>Copy constructor for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<hr>
-
-<h3 id="function-equinoctial-77">function Equinoctial [7/7]<a class="headerlink" href="#function-equinoctial-77" title="Permanent link">&para;</a></h3>
-<p><em>Move constructor for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object </li>
-</ul>
-<hr>
-
-<h3 id="function-force_to_double_vector">function force_to_double_vector<a class="headerlink" href="#function-force_to_double_vector" title="Permanent link">&para;</a></h3>
-<p><em>Converts the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector to a vector of unitless values.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">force_to_double_vector</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Returns:</strong></p>
-<p>std::vector&lt;Unitless&gt; Vector containing the semilatus, f, g, h, k, and true longitude components of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
-<hr>
-
-<h3 id="function-get_f">function get_f<a class="headerlink" href="#function-get_f" title="Permanent link">&para;</a></h3>
+<h3 id="function-get_f-12">function get_f [1/2]<a class="headerlink" href="#function-get_f-12" title="Permanent link">&para;</a></h3>
 <p><em>Get the f value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_f</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_f</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const Unitless&amp; Reference to the f component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
 <hr>
 
-<h3 id="function-get_g">function get_g<a class="headerlink" href="#function-get_g" title="Permanent link">&para;</a></h3>
+<h3 id="function-get_f-22">function get_f [2/2]<a class="headerlink" href="#function-get_f-22" title="Permanent link">&para;</a></h3>
+<p><em>Get the f value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_f</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const Unitless&amp; Reference to the f component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
+<hr>
+
+<h3 id="function-get_g-12">function get_g [1/2]<a class="headerlink" href="#function-get_g-12" title="Permanent link">&para;</a></h3>
 <p><em>Get the g value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_g</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_g</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const Unitless&amp; Reference to the g component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
 <hr>
 
-<h3 id="function-get_h">function get_h<a class="headerlink" href="#function-get_h" title="Permanent link">&para;</a></h3>
+<h3 id="function-get_g-22">function get_g [2/2]<a class="headerlink" href="#function-get_g-22" title="Permanent link">&para;</a></h3>
+<p><em>Get the g value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_g</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const Unitless&amp; Reference to the g component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
+<hr>
+
+<h3 id="function-get_h-12">function get_h [1/2]<a class="headerlink" href="#function-get_h-12" title="Permanent link">&para;</a></h3>
+<p><em>Get the h value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_h</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const Unitless&amp; Reference to the h component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
+<hr>
+
+<h3 id="function-get_h-22">function get_h [2/2]<a class="headerlink" href="#function-get_h-22" title="Permanent link">&para;</a></h3>
 <p><em>Get the h value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_h</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
@@ -6578,39 +6684,63 @@ You're not viewing the latest version.
 <p>const Unitless&amp; Reference to the h component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
 <hr>
 
-<h3 id="function-get_k">function get_k<a class="headerlink" href="#function-get_k" title="Permanent link">&para;</a></h3>
+<h3 id="function-get_k-12">function get_k [1/2]<a class="headerlink" href="#function-get_k-12" title="Permanent link">&para;</a></h3>
 <p><em>Get the k value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_k</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_k</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const Unitless&amp; Reference to the k component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
 <hr>
 
-<h3 id="function-get_semilatus">function get_semilatus<a class="headerlink" href="#function-get_semilatus" title="Permanent link">&para;</a></h3>
+<h3 id="function-get_k-22">function get_k [2/2]<a class="headerlink" href="#function-get_k-22" title="Permanent link">&para;</a></h3>
+<p><em>Get the k value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_k</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const Unitless&amp; Reference to the k component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
+<hr>
+
+<h3 id="function-get_semilatus-12">function get_semilatus [1/2]<a class="headerlink" href="#function-get_semilatus-12" title="Permanent link">&para;</a></h3>
 <p><em>Get the semilatus value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_semilatus</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_semilatus</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const Distance&amp; Reference to the semilatus component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
 <hr>
 
-<h3 id="function-get_true_longitude">function get_true_longitude<a class="headerlink" href="#function-get_true_longitude" title="Permanent link">&para;</a></h3>
+<h3 id="function-get_semilatus-22">function get_semilatus [2/2]<a class="headerlink" href="#function-get_semilatus-22" title="Permanent link">&para;</a></h3>
+<p><em>Get the semilatus value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_semilatus</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const Distance&amp; Reference to the semilatus component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
+<hr>
+
+<h3 id="function-get_true_longitude-12">function get_true_longitude [1/2]<a class="headerlink" href="#function-get_true_longitude-12" title="Permanent link">&para;</a></h3>
 <p><em>Get the true longitude value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_true_longitude</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_true_longitude</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const Angle&amp; Reference to the true longitude component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
+<hr>
+
+<h3 id="function-get_true_longitude-22">function get_true_longitude [2/2]<a class="headerlink" href="#function-get_true_longitude-22" title="Permanent link">&para;</a></h3>
+<p><em>Get the true longitude value of the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">get_true_longitude</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const Angle&amp; Reference to the true longitude component of the <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
 <hr>
 
 <h3 id="function-in_frame">function in_frame<a class="headerlink" href="#function-in_frame" title="Permanent link">&para;</a></h3>
-<p><em>Converts this</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state to</em><a href="./"><em><strong>Equinoctial</strong></em></a> <em>elements expressed in a different frame.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">target_frame</span><span class="o">&gt;</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">target_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">in_frame</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">epoch</span><span class="p">,</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<p><em>Converts this</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state to an equivalent</em><a href="./"><em><strong>Equinoctial</strong></em></a> <em>state in a different frame.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">target_frame</span><span class="o">&gt;</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">target_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">in_frame</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">epoch</span><span class="p">,</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
-<p>First converts to <a href="../classastrea_1_1astro_1_1Cartesian/"><strong>Cartesian</strong></a> in the native frame, applies the physical frame transformation, then converts the result back to <a href="./"><strong>Equinoctial</strong></a> elements.</p>
+<p>Translates first to <a href="../classastrea_1_1astro_1_1Cartesian/"><strong>Cartesian</strong></a> elements in the current frame, then transforms to <a href="../classastrea_1_1astro_1_1Cartesian/"><strong>Cartesian</strong></a> elements in the target frame, and finally converts to <a href="./"><strong>Equinoctial</strong></a> elements in the target frame.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>target_frame</code> The target frame. </li>
@@ -6624,289 +6754,74 @@ You're not viewing the latest version.
 <p>Equinoctial&lt;target_frame&gt; This state expressed in the target frame. </p>
 <hr>
 
-<h3 id="function-interpolate">function interpolate<a class="headerlink" href="#function-interpolate" title="Permanent link">&para;</a></h3>
-<p><em>Interpolates the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector between two time instances.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">interpolate</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">thisTime</span><span class="p">,</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">otherTime</span><span class="p">,</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">,</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span><span class="p">,</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">targetTime</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>thisTime</code> Time of the current state </li>
-<li><code>otherTime</code> Time of the other state </li>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object to interpolate with </li>
-<li><code>mu</code> The gravitational parameter to use for the interpolation </li>
-<li><code>targetTime</code> Time of the target state </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p><a href="./"><strong>Equinoctial</strong></a> Interpolated <a href="./"><strong>Equinoctial</strong></a> state vector. </p>
-<hr>
-
-<h3 id="function-operator">function operator!=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
-<p><em>Checks if two</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>objects are not equal.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">!=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>true if the two <a href="./"><strong>Equinoctial</strong></a> objects are not equal, false otherwise. </p>
-<hr>
-
-<h3 id="function-operator_1">function operator*<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
-<p><em>Multiplies the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a scalar.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">multiplier</span>
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>multiplier</code> Scalar value to multiply with </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>Resultant <a href="./"><strong>Equinoctial</strong></a> after multiplication. </p>
-<hr>
-
-<h3 id="function-operator_2">function operator*=<a class="headerlink" href="#function-operator_2" title="Permanent link">&para;</a></h3>
-<p><em>Multiplies the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a scalar.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">*=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">multiplier</span>
+<h3 id="function-operator">function operator=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
+<p><em>Copy assignment operator for the Derived_T.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
 </span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>multiplier</code> Scalar value to multiply with </li>
+<li><code>other</code> The Derived_T to copy from. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>Reference to the current <a href="./"><strong>Equinoctial</strong></a> object after multiplication. </p>
+<p>A reference to the assigned Derived_T. </p>
 <hr>
 
-<h3 id="function-operator_3">function operator+<a class="headerlink" href="#function-operator_3" title="Permanent link">&para;</a></h3>
-<p><em>Adds two</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>objects.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">+</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-operator_1">function operator=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
+<p><em>Move assignment operator for the Derived_T.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object </li>
+<li><code>other</code> The Derived_T to move from. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>Resultant <a href="./"><strong>Equinoctial</strong></a> sum. </p>
+<p>A reference to the assigned Derived_T. </p>
 <hr>
 
-<h3 id="function-operator_4">function operator+=<a class="headerlink" href="#function-operator_4" title="Permanent link">&para;</a></h3>
-<p><em>Adds another</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object to the current one.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">+=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+<h3 id="function-operator_2">function operator=<a class="headerlink" href="#function-operator_2" title="Permanent link">&para;</a></h3>
+<p><em>Copy assignment operator for compatible Derived_Ts.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Derived_U</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
 </span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>elements_u</code> The types of the elements in the other Derived_T. </li>
+</ul>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object </li>
+<li><code>other</code> The Derived_T to copy from. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>Reference to the current <a href="./"><strong>Equinoctial</strong></a> object after addition. </p>
+<p>A reference to the assigned Derived_T. </p>
 <hr>
 
-<h3 id="function-operator-">function operator-<a class="headerlink" href="#function-operator-" title="Permanent link">&para;</a></h3>
-<p><em>Subtracts another</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from the current one.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-operator_3">function operator=<a class="headerlink" href="#function-operator_3" title="Permanent link">&para;</a></h3>
+<p><em>Move assignment operator for compatible Derived_Ts.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="n">Derived_U</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>elements_u</code> The types of the elements in the other Derived_T. </li>
+</ul>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object </li>
+<li><code>other</code> The Derived_T to move from. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>Resultant <a href="./"><strong>Equinoctial</strong></a> after subtraction. </p>
-<hr>
-
-<h3 id="function-operator-_1">function operator-=<a class="headerlink" href="#function-operator-_1" title="Permanent link">&para;</a></h3>
-<p><em>Subtracts another</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>object from the current one.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">-=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>Reference to the current <a href="./"><strong>Equinoctial</strong></a> object after subtraction. </p>
-<hr>
-
-<h3 id="function-operator_5">function operator/<a class="headerlink" href="#function-operator_5" title="Permanent link">&para;</a></h3>
-<p><em>Divides the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a time.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">EquinoctialPartial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">/</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">time</span>
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>time</code> Time value to divide by </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>Resultant <a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>EquinoctialPartial</strong></a> after division. </p>
-<hr>
-
-<h3 id="function-operator_6">function operator/<a class="headerlink" href="#function-operator_6" title="Permanent link">&para;</a></h3>
-<p><em>Divides the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a scalar.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">/</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">divisor</span>
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>divisor</code> Scalar value to divide with </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>Resultant <a href="./"><strong>Equinoctial</strong></a> after division. </p>
-<hr>
-
-<h3 id="function-operator_7">function operator/=<a class="headerlink" href="#function-operator_7" title="Permanent link">&para;</a></h3>
-<p><em>Divides the</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vector by a scalar.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">/=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">divisor</span>
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>divisor</code> Scalar value to divide with </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>Reference to the current <a href="./"><strong>Equinoctial</strong></a> object after division. </p>
-<hr>
-
-<h3 id="function-operator_8">function operator=<a class="headerlink" href="#function-operator_8" title="Permanent link">&para;</a></h3>
-<p><em>Move assignment operator for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p><a href="./"><strong>Equinoctial</strong></a>&lt;<em>frame</em>&gt;&amp; Reference to the current object </p>
-<hr>
-
-<h3 id="function-operator_9">function operator=<a class="headerlink" href="#function-operator_9" title="Permanent link">&para;</a></h3>
-<p><em>Copy assignment operator for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p><a href="./"><strong>Equinoctial</strong></a>&amp; Reference to the current object </p>
-<hr>
-
-<h3 id="function-operator_10">function operator==<a class="headerlink" href="#function-operator_10" title="Permanent link">&para;</a></h3>
-<p><em>Checks if two</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>objects are equal.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_frame_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>other</code> Another <a href="./"><strong>Equinoctial</strong></a> object </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>true if the two <a href="./"><strong>Equinoctial</strong></a> objects are equal, false otherwise. </p>
+<p>A reference to the assigned Derived_T. </p>
 <hr>
 
 <h3 id="function-equinoctial">function ~Equinoctial<a class="headerlink" href="#function-equinoctial" title="Permanent link">&para;</a></h3>
 <p><em>Default destructor for</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::~</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::~</span><span class="n">Equinoctial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
-<hr>
-<h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-geo">function GEO<a class="headerlink" href="#function-geo" title="Permanent link">&para;</a></h3>
-<p><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a GEO orbit.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">GEO</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
-</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p>This method return predefined <a href="./"><strong>Equinoctial</strong></a> state vectors for various types of orbits.</p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>mu</code> Gravitational parameter of the central body </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p><a href="./"><strong>Equinoctial</strong></a> Predefined <a href="./"><strong>Equinoctial</strong></a> state vector for a GEO orbit. </p>
-<hr>
-
-<h3 id="function-gps">function GPS<a class="headerlink" href="#function-gps" title="Permanent link">&para;</a></h3>
-<p><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a GPS orbit.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">GPS</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p>This method return predefined <a href="./"><strong>Equinoctial</strong></a> state vectors for various types of orbits.</p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>mu</code> Gravitational parameter of the central body </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p><a href="./"><strong>Equinoctial</strong></a> Predefined <a href="./"><strong>Equinoctial</strong></a> state vector for a GPS orbit. </p>
-<hr>
-
-<h3 id="function-hmeo">function HMEO<a class="headerlink" href="#function-hmeo" title="Permanent link">&para;</a></h3>
-<p><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a HMEO orbit.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">HMEO</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p>This method return predefined <a href="./"><strong>Equinoctial</strong></a> state vectors for various types of orbits.</p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>mu</code> Gravitational parameter of the central body </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p><a href="./"><strong>Equinoctial</strong></a> Predefined <a href="./"><strong>Equinoctial</strong></a> state vector for a HMEO orbit. </p>
-<hr>
-
-<h3 id="function-leo">function LEO<a class="headerlink" href="#function-leo" title="Permanent link">&para;</a></h3>
-<p><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a LEO orbit.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">LEO</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
-</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p>This method return predefined <a href="./"><strong>Equinoctial</strong></a> state vectors for various types of orbits.</p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>mu</code> Gravitational parameter of the central body </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p><a href="./"><strong>Equinoctial</strong></a> Predefined <a href="./"><strong>Equinoctial</strong></a> state vector for a LEO orbit. </p>
-<hr>
-
-<h3 id="function-lmeo">function LMEO<a class="headerlink" href="#function-lmeo" title="Permanent link">&para;</a></h3>
-<p><em>A static method to create</em> <a href="./"><em><strong>Equinoctial</strong></em></a> <em>state vectors for a LMEO orbit.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Equinoctial</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Equinoctial</span><span class="o">::</span><span class="n">LMEO</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GravParam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mu</span>
-</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p>This method return predefined <a href="./"><strong>Equinoctial</strong></a> state vectors for various types of orbits.</p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>mu</code> Gravitational parameter of the central body </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p><a href="./"><strong>Equinoctial</strong></a> Predefined <a href="./"><strong>Equinoctial</strong></a> state vector for a LMEO orbit. </p>
 <hr>
 
 <hr />

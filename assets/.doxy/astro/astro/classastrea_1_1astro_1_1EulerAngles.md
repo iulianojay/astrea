@@ -40,8 +40,8 @@ _Class representing a sequence of angles (either Euler or Tait-Bryan) for attitu
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**in\_frame**](#variable-in_frame)   = `\_in\_frame\_`<br> |
-|  constexpr auto | [**out\_frame**](#variable-out_frame)   = `\_out\_frame\_`<br> |
+|  auto | [**in\_frame**](#variable-in_frame)   = `\_in\_frame\_`<br> |
+|  auto | [**out\_frame**](#variable-out_frame)   = `\_out\_frame\_`<br> |
 
 
 
@@ -63,47 +63,48 @@ _Class representing a sequence of angles (either Euler or Tait-Bryan) for attitu
 |   | [**EulerAngles**](#function-eulerangles-110) () = default<br>_Default constructor for the_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _class. Initializes all angles to zero._ |
 |   | [**EulerAngles**](#function-eulerangles-210) (const Angle & angle1, const Angle & angle2, const Angle & angle3) <br>_Constructor for the_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _class from three angles._ |
 |   | [**EulerAngles**](#function-eulerangles-310) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Angle, \_in\_frame\_ &gt; & angles) <br>_Constructor for the_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _class from a_[_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _of angles._ |
-|   | [**EulerAngles**](#function-eulerangles-410) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) & other) = default<br> |
-|   | [**EulerAngles**](#function-eulerangles-510) ([**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) && other) = default<br> |
-|   | [**EulerAngles**](#function-eulerangles-610) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) <br> |
-|   | [**EulerAngles**](#function-eulerangles-710) ([**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; && other) <br> |
-|   | [**EulerAngles**](#function-eulerangles-810) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_, \_out\_frame\_ &gt; & other) <br>_Explicit copy constructor for incompatible sequences (different specific sequence, different rotation type, or different frames). Converts through the DCM to ensure correct transformations between frames and proper handling of singularities._  |
-|   | [**EulerAngles**](#function-eulerangles-910) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) = delete<br> |
-|   | [**EulerAngles**](#function-eulerangles-1010) ([**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; && other) = delete<br> |
-|  auto | [**cross**](#function-cross-12) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Cross product of this angle vector with another_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|   | [**EulerAngles**](#function-eulerangles-410) (const EulerAngles & other) = default<br> |
+|   | [**EulerAngles**](#function-eulerangles-510) (EulerAngles && other) = default<br> |
+|   | [**EulerAngles**](#function-eulerangles-610) (const EulerAngles&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) <br> |
+|   | [**EulerAngles**](#function-eulerangles-710) (EulerAngles&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; && other) <br> |
+|   | [**EulerAngles**](#function-eulerangles-810) (const EulerAngles&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_, \_out\_frame\_ &gt; & other) <br>_Explicit copy constructor for incompatible sequences (different specific sequence, different rotation type, or different frames). Converts through the_ [_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _to ensure correct transformations between frames and proper handling of singularities._ |
+|   | [**EulerAngles**](#function-eulerangles-910) (const EulerAngles&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) = delete<br> |
+|   | [**EulerAngles**](#function-eulerangles-1010) (EulerAngles&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; && other) = delete<br> |
+|  auto | [**cross**](#function-cross-12) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Cross product of this angle vector with another_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
 |  auto | [**cross**](#function-cross-22) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_U, \_in\_frame\_ &gt; & other) const<br>_Cross product of this angle vector with a generic_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  auto | [**dot**](#function-dot-12) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Dot product of this angle vector with another_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  auto | [**dot**](#function-dot-12) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Dot product of this angle vector with another_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
 |  auto | [**dot**](#function-dot-22) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_U, \_in\_frame\_ &gt; & other) const<br>_Dot product of this angle vector with a generic_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the angle sequence to a vector form for use in numerical integration._  |
+|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the angle sequence to a std::vector of double values for use in numerical integration._  |
+|  [**UniformElementArray**](namespaceastrea_1_1astro.md#typedef-uniformelementarray)&lt; 3, Angle &gt; | [**force\_to\_element\_array**](#function-force_to_element_array) () const<br>_Converts the angle sequence to an element array form for use in numerical integration._  |
 |  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Angle, \_in\_frame\_ &gt; & | [**get\_angles**](#function-get_angles-12) () <br>_Get access to the underlying_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
 |  const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Angle, \_in\_frame\_ &gt; & | [**get\_angles**](#function-get_angles-22) () const<br>_Get const access to the underlying_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; [**get\_reverse\_sequence**](namespaceastrea_1_1astro.md#function-get_reverse_sequence)(sequence), rotation\_type, \_out\_frame\_, \_in\_frame\_ &gt; | [**get\_inverse\_sequence**](#function-get_inverse_sequence) () const<br>_Constructs the inverse sequence with the same rotation type._  |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other, const Time & targetTime) const<br>_Interpolates between this angle sequence and another angle sequence at a target time._  |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; [**get\_reverse\_sequence**](namespaceastrea_1_1astro.md#function-get_reverse_sequence)(sequence), rotation\_type, \_out\_frame\_, \_in\_frame\_ &gt; | [**get\_inverse\_sequence**](#function-get_inverse_sequence) () const<br>_Constructs the inverse sequence with the same rotation type._  |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other, const Time & targetTime) const<br>_Interpolates between this angle sequence and another angle sequence at a target time._  |
 |  Angle | [**norm**](#function-norm) () const<br>_Norm of the angle vector._  |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator\***](#function-operator) (const Unitless & scalar) const<br>_Scalar multiplication operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator\*=**](#function-operator_1) (const Unitless & scalar) <br>_Scalar multiplication assignment operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator+**](#function-operator_2) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Addition operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator+=**](#function-operator_3) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) <br>_Addition assignment operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator-**](#function-operator-) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Subtraction operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator-**](#function-operator-_1) () const<br>_Negation operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator-=**](#function-operator-_2) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) <br>_Subtraction assignment operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator\***](#function-operator) (const Unitless & scalar) const<br>_Scalar multiplication operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator\*=**](#function-operator_1) (const Unitless & scalar) <br>_Scalar multiplication assignment operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator+**](#function-operator_2) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Addition operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator+=**](#function-operator_3) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) <br>_Addition assignment operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator-**](#function-operator-) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Subtraction operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator-**](#function-operator-_1) () const<br>_Negation operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator-=**](#function-operator-_2) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) <br>_Subtraction assignment operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
 |  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md)&lt; \_in\_frame\_, \_out\_frame\_ &gt; | [**operator/**](#function-operator_4) (const Time & time) const<br>_Scalar division operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _by a Time quantity, resulting in an EulerAnglesRate._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator/**](#function-operator_5) (const Unitless & scalar) const<br>_Scalar division operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator/=**](#function-operator_6) (const Unitless & scalar) <br>_Scalar division assignment operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) & | [**operator=**](#function-operator_7) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) & other) = default<br> |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) & | [**operator=**](#function-operator_8) ([**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) && other) = default<br> |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) & | [**operator=**](#function-operator_9) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) <br> |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) & | [**operator=**](#function-operator_10) ([**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; && other) <br> |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator=**](#function-operator_11) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) = delete<br> |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator=**](#function-operator_12) ([**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; && other) = delete<br> |
-|  bool | [**operator==**](#function-operator_13) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Equality operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  bool | [**operator==**](#function-operator_14) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) const<br> |
-|  bool | [**operator==**](#function-operator_15) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) const<br>_Inequality operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _in a different frame. Always false._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator/**](#function-operator_5) (const Unitless & scalar) const<br>_Scalar division operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator/=**](#function-operator_6) (const Unitless & scalar) <br>_Scalar division assignment operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110) & | [**operator=**](#function-operator_7) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110) & other) = default<br> |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110) & | [**operator=**](#function-operator_8) ([**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110) && other) = default<br> |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110) & | [**operator=**](#function-operator_9) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) <br> |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110) & | [**operator=**](#function-operator_10) ([**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; && other) <br> |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator=**](#function-operator_11) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) = delete<br> |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & | [**operator=**](#function-operator_12) ([**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; && other) = delete<br> |
+|  bool | [**operator==**](#function-operator_13) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & other) const<br>_Equality operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
+|  bool | [**operator==**](#function-operator_14) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) const<br> |
+|  bool | [**operator==**](#function-operator_15) (const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence\_u, rotation\_type\_u, \_in\_frame\_u\_, \_out\_frame\_u\_ &gt; & other) const<br>_Inequality operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _in a different frame. Always false._ |
 |  Angle & | [**operator[]**](#function-operator_16) (std::size\_t index) <br>_Array access operator for accessing individual angle components._  |
 |  const Angle & | [**operator[]**](#function-operator_17) (std::size\_t index) const<br>_Const array access operator for accessing individual angle components._  |
-|  [**DirectionCosineMatrix**](classastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; \_in\_frame\_, \_out\_frame\_ &gt; | [**to\_dcm**](#function-to_dcm) () const<br>_Converts the angle sequence to a direction cosine matrix (DCM) for transforming vectors between frames._  |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; [**get\_reverse\_sequence**](namespaceastrea_1_1astro.md#function-get_reverse_sequence)(sequence), rotation\_u, \_in\_frame\_, \_out\_frame\_ &gt; | [**to\_rotation\_type**](#function-to_rotation_type-12) () const<br>_Converts the angle sequence to the opposite rotation type (intrinsic to extrinsic or vice versa) by reversing the order of the angles._  |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**to\_rotation\_type**](#function-to_rotation_type-22) () const<br>_Converts the angle sequence to the same rotation type (intrinsic to intrinsic or extrinsic to extrinsic). This is a no-op but allows for explicit conversions between different sequences of the same rotation type._  |
+|  [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; \_in\_frame\_, \_out\_frame\_ &gt; | [**to\_dcm**](#function-to_dcm) () const<br>_Converts the angle sequence to a direction cosine matrix (_ [_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _) for transforming vectors between frames._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; [**get\_reverse\_sequence**](namespaceastrea_1_1astro.md#function-get_reverse_sequence)(sequence), rotation\_u, \_in\_frame\_, \_out\_frame\_ &gt; | [**to\_rotation\_type**](#function-to_rotation_type-12) () const<br>_Converts the angle sequence to the opposite rotation type (intrinsic to extrinsic or vice versa) by reversing the order of the angles._  |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md#function-eulerangles-110)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**to\_rotation\_type**](#function-to_rotation_type-22) () const<br>_Converts the angle sequence to the same rotation type (intrinsic to intrinsic or extrinsic to extrinsic). This is a no-op but allows for explicit conversions between different sequences of the same rotation type._  |
 
 
 
@@ -164,7 +165,7 @@ _Class representing a sequence of angles (either Euler or Tait-Bryan) for attitu
 ### variable in\_frame 
 
 ```C++
-constexpr auto astrea::astro::EulerAngles< sequence, rotation_type, _in_frame_, _out_frame_ >::in_frame;
+auto astrea::astro::EulerAngles< sequence, rotation_type, _in_frame_, _out_frame_ >::in_frame;
 ```
 
 
@@ -177,7 +178,7 @@ constexpr auto astrea::astro::EulerAngles< sequence, rotation_type, _in_frame_, 
 ### variable out\_frame 
 
 ```C++
-constexpr auto astrea::astro::EulerAngles< sequence, rotation_type, _in_frame_, _out_frame_ >::out_frame;
+auto astrea::astro::EulerAngles< sequence, rotation_type, _in_frame_, _out_frame_ >::out_frame;
 ```
 
 
@@ -300,7 +301,7 @@ explicit astrea::astro::EulerAngles::EulerAngles (
 ```C++
 template<RotationSequence sequence_u, RotationType rotation_type_u, auto _in_frame_u_, auto _out_frame_u_>
 inline astrea::astro::EulerAngles::EulerAngles (
-    const EulerAngles < sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ > & other
+    const EulerAngles< sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ > & other
 ) 
 ```
 
@@ -320,7 +321,7 @@ Copy and move constructors and assignment operators for equivalent sequences (re
 ```C++
 template<RotationSequence sequence_u, RotationType rotation_type_u, auto _in_frame_u_, auto _out_frame_u_>
 inline astrea::astro::EulerAngles::EulerAngles (
-    EulerAngles < sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ > && other
+    EulerAngles< sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ > && other
 ) 
 ```
 
@@ -333,11 +334,11 @@ inline astrea::astro::EulerAngles::EulerAngles (
 
 ### function EulerAngles [8/10]
 
-_Explicit copy constructor for incompatible sequences (different specific sequence, different rotation type, or different frames). Converts through the DCM to ensure correct transformations between frames and proper handling of singularities._ 
+_Explicit copy constructor for incompatible sequences (different specific sequence, different rotation type, or different frames). Converts through the_ [_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _to ensure correct transformations between frames and proper handling of singularities._
 ```C++
 template<RotationSequence sequence_u, RotationType rotation_type_u>
 astrea::astro::EulerAngles::EulerAngles (
-    const EulerAngles < sequence_u, rotation_type_u, _in_frame_, _out_frame_ > & other
+    const EulerAngles< sequence_u, rotation_type_u, _in_frame_, _out_frame_ > & other
 ) 
 ```
 
@@ -371,7 +372,7 @@ astrea::astro::EulerAngles::EulerAngles (
 ```C++
 template<RotationSequence sequence_u, RotationType rotation_type_u, auto _in_frame_u_, auto _out_frame_u_>
 astrea::astro::EulerAngles::EulerAngles (
-    const EulerAngles < sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ > & other
+    const EulerAngles< sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ > & other
 ) = delete
 ```
 
@@ -387,7 +388,7 @@ astrea::astro::EulerAngles::EulerAngles (
 ```C++
 template<RotationSequence sequence_u, RotationType rotation_type_u, auto _in_frame_u_, auto _out_frame_u_>
 astrea::astro::EulerAngles::EulerAngles (
-    EulerAngles < sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ > && other
+    EulerAngles< sequence_u, rotation_type_u, _in_frame_u_, _out_frame_u_ > && other
 ) = delete
 ```
 
@@ -552,7 +553,7 @@ auto The resulting scalar from the dot product.
 
 ### function force\_to\_double\_vector 
 
-_Converts the angle sequence to a vector form for use in numerical integration._ 
+_Converts the angle sequence to a std::vector of double values for use in numerical integration._ 
 ```C++
 inline std::vector< double > astrea::astro::EulerAngles::force_to_double_vector () const
 ```
@@ -563,7 +564,32 @@ inline std::vector< double > astrea::astro::EulerAngles::force_to_double_vector 
 
 **Returns:**
 
-A std::vector of Unitless quantities representing the components of the angle sequence, in the order [first, second, third]. 
+std::vector&lt;double&gt; A vector containing the components of the angle sequence as double values, in the order [first, second, third]. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function force\_to\_element\_array 
+
+_Converts the angle sequence to an element array form for use in numerical integration._ 
+```C++
+inline UniformElementArray < 3, Angle > astrea::astro::EulerAngles::force_to_element_array () const
+```
+
+
+
+
+
+**Returns:**
+
+An [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md) of Angle quantities representing the components of the angle sequence, in the order [first, second, third]. 
 
 
 
@@ -1309,7 +1335,7 @@ const Angle& Const reference to the angle component.
 
 ### function to\_dcm 
 
-_Converts the angle sequence to a direction cosine matrix (DCM) for transforming vectors between frames._ 
+_Converts the angle sequence to a direction cosine matrix (_ [_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _) for transforming vectors between frames._
 ```C++
 inline DirectionCosineMatrix < _in_frame_, _out_frame_ > astrea::astro::EulerAngles::to_dcm () const
 ```
@@ -1320,7 +1346,7 @@ inline DirectionCosineMatrix < _in_frame_, _out_frame_ > astrea::astro::EulerAng
 
 **Returns:**
 
-[**DirectionCosineMatrix**](classastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt;_in\_frame_, _out\_frame_&gt; The resulting direction cosine matrix. 
+[**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt;_in\_frame_, _out\_frame_&gt; The resulting direction cosine matrix. 
 
 
 

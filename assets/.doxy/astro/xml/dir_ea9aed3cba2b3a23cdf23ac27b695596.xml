@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_ea9aed3cba2b3a23cdf23ac27b695596" kind="dir">
+    <compoundname>astrea/astro/astro/state/framework</compoundname>
+    <innerfile refid="AngularElementsInterface_8hpp">AngularElementsInterface.hpp</innerfile>
+    <innerfile refid="element__matrix__concepts_8hpp">element_matrix_concepts.hpp</innerfile>
+    <innerfile refid="ElementMatrix_8hpp">ElementMatrix.hpp</innerfile>
+    <innerfile refid="MeanElementsInterface_8hpp">MeanElementsInterface.hpp</innerfile>
+    <innerfile refid="OrbitalElementsInterface_8hpp">OrbitalElementsInterface.hpp</innerfile>
+    <innerfile refid="StateSpec_8hpp">StateSpec.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/"/>
+  </compounddef>
+</doxygen>

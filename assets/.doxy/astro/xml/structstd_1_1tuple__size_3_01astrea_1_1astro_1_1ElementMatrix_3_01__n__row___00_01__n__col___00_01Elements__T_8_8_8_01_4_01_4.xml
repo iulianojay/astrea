@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structstd_1_1tuple__size_3_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n__col___00_01Elements__T_8_8_8_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>std::tuple_size&lt; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::integral_constant&lt; std::size_t, sizeof...(Elements_T)&gt;</basecompoundref>
+    <includes refid="ElementMatrix_8hpp" local="no">ElementMatrix.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>std::size_t</type>
+        <declname>_n_row_</declname>
+        <defname>_n_row_</defname>
+      </param>
+      <param>
+        <type>std::size_t</type>
+        <declname>_n_col_</declname>
+        <defname>_n_col_</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Elements_T</declname>
+        <defname>Elements_T</defname>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+<para>Specialization of std::tuple_size for ElementMatrix. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_n_row_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the ElementMatrix. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_n_col_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the ElementMatrix. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Elements_T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the ElementMatrix. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>std::integral_constant&lt; std::size_t, sizeof...(Elements_T)&gt;</label>
+      </node>
+      <node id="1">
+        <label>std::tuple_size&lt; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</label>
+        <link refid="structstd_1_1tuple__size_3_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n__col___00_01Elements__T_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>std::integral_constant&lt; std::size_t, sizeof...(Elements_T)&gt;</label>
+      </node>
+      <node id="1">
+        <label>std::tuple_size&lt; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</label>
+        <link refid="structstd_1_1tuple__size_3_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n__col___00_01Elements__T_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="727" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="728" bodyend="728"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -36,6 +36,11 @@ _Contains type definitions for the astrea access library._ [More...](#detailed-d
 | namespace | [**trace**](namespaceastrea_1_1trace.md) <br> |
 
 
+## Classes
+
+| Type | Name |
+| ---: | :--- |
+| struct | [**SensorPointing**](structastrea_1_1trace_1_1SensorPointing.md) <br>_Earth-fixed pointing of a sensor at a single timestep._  |
 
 
 

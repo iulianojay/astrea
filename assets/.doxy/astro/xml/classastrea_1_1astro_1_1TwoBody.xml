@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1TwoBody" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::TwoBody</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1EquationsOfMotion" prot="public" virt="non-virtual">astrea::astro::EquationsOfMotion</basecompoundref>
@@ -51,11 +51,11 @@
           <declname>vehicle</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a5aa05e5cfe7a19c3304a534401cf2fc1" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a5c30f20c30b19a4bc1f9b5be60baa9cf" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
           <declname>perts</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a5aa05e5cfe7a19c3304a534401cf2fc1" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a5c30f20c30b19a4bc1f9b5be60baa9cf" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
           <declname>control</declname>
         </param>
         <briefdescription>
@@ -148,8 +148,8 @@
         <location file="astrea/astro/astro/propagation/equations_of_motion/TwoBody.hpp" line="70" column="27" bodyfile="astrea/astro/astro/propagation/equations_of_motion/TwoBody.cpp" bodystart="57" bodyend="107"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1TwoBody_1ad5b6180227cb8634258c95fbf5714171" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>constexpr std::size_t</type>
-        <definition>constexpr std::size_t astrea::astro::TwoBody::get_expected_set_id</definition>
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::TwoBody::get_expected_set_id</definition>
         <argsstring>() const override</argsstring>
         <name>get_expected_set_id</name>
         <qualifiedname>astrea::astro::TwoBody::get_expected_set_id</qualifiedname>
@@ -167,7 +167,7 @@
         <location file="astrea/astro/astro/propagation/equations_of_motion/TwoBody.hpp" line="77" column="27" bodyfile="astrea/astro/astro/propagation/equations_of_motion/TwoBody.hpp" bodystart="77" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1TwoBody_1af8959a83f340cb65d9597632af7c2c76" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion" kindref="compound">EquationsOfMotion</ref> &gt;</type>
+        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" kindref="member">EquationsOfMotion</ref> &gt;</type>
         <definition>std::unique_ptr&lt; EquationsOfMotion &gt; astrea::astro::TwoBody::clone</definition>
         <argsstring>() const override</argsstring>
         <name>clone</name>
@@ -228,12 +228,15 @@
       <member refid="classastrea_1_1astro_1_1TwoBody_1a4e7aaeaf0dbfea4298dc1965386bae2e" prot="public" virt="virtual"><scope>astrea::astro::TwoBody</scope><name>compute_dynamics</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1afe9c17968d211df71622538a6773198b" prot="public" virt="virtual"><scope>astrea::astro::TwoBody</scope><name>compute_kinematics</name></member>
       <member refid="classastrea_1_1astro_1_1TwoBody_1adcd62d0f924b24b8b110fd603480600a" prot="public" virt="virtual"><scope>astrea::astro::TwoBody</scope><name>compute_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" virt="virtual"><scope>astrea::astro::TwoBody</scope><name>compute_user_defined_state_partials</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" prot="public" virt="non-virtual"><scope>astrea::astro::TwoBody</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a4eec33fb06db4d14c79cdfb0926cf3f4" prot="public" virt="non-virtual"><scope>astrea::astro::TwoBody</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a7a83d5daad504e281d7edf9bb56c6b7b" prot="protected" virt="non-virtual"><scope>astrea::astro::TwoBody</scope><name>forces</name></member>
       <member refid="classastrea_1_1astro_1_1TwoBody_1ad5b6180227cb8634258c95fbf5714171" prot="public" virt="virtual"><scope>astrea::astro::TwoBody</scope><name>get_expected_set_id</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ac1569de5b87e21bb5812c3f28e695396" prot="public" virt="non-virtual"><scope>astrea::astro::TwoBody</scope><name>operator()</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a45301935dda9567580f784a696a68202" prot="public" virt="non-virtual"><scope>astrea::astro::TwoBody</scope><name>set_user_defined_state_partial_function</name></member>
       <member refid="classastrea_1_1astro_1_1TwoBody_1a0be69c63313862a85b0e7da48867b128" prot="public" virt="non-virtual"><scope>astrea::astro::TwoBody</scope><name>TwoBody</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1aaea4322ced8fa258eba1fdad56c95594" prot="protected" virt="non-virtual"><scope>astrea::astro::TwoBody</scope><name>udsPartialFunc</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ad66256a4c474903ebdb258eb9c2b94dc" prot="public" virt="virtual"><scope>astrea::astro::TwoBody</scope><name>~EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1TwoBody_1ae60e0ab0c6ad887eb9d8ef509911d941" prot="public" virt="non-virtual"><scope>astrea::astro::TwoBody</scope><name>~TwoBody</name></member>
     </listofallmembers>

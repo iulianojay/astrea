@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="conceptastrea_1_1astro_1_1HasDirectEquinoctialConversion" kind="concept">
     <compoundname>astrea::astro::HasDirectEquinoctialConversion</compoundname>
     <includes refid="concepts_8hpp" local="no">concepts.hpp</includes>
@@ -8,14 +8,14 @@
         <type>typename T</type>
       </param>
       <param>
-        <type>IsFrame auto</type>
+        <type>auto</type>
         <declname>frame</declname>
         <defname>frame</defname>
       </param>
     </templateparamlist>
-    <initializer>template&lt;typename T, IsFrame auto frame&gt;
+    <initializer>template&lt;typename T, auto frame&gt;
 concept <ref refid="conceptastrea_1_1astro_1_1HasDirectEquinoctialConversion" kindref="compound">astrea::astro::HasDirectEquinoctialConversion</ref> =  requires(const T elements, const GravParam&amp; mu) {
-    { elements.to_equinoctial(mu) } -&gt; std::same_as&lt;Equinoctial&lt;frame&gt;&gt;;
+    { elements.to_equinoctial(mu) } -&gt; std::same_as&lt;<ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt;frame&gt;&gt;;
 }    </initializer>
     <briefdescription>
 <para>Concept to check if a type can be converted to Equinoctial elements. </para>

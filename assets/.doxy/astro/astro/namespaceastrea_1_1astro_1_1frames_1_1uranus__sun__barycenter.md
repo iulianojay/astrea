@@ -40,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::uranus\_sun\_barycenter::uss**](structastrea_1_1astro_1_1frames_1_1uranus__sun__barycenter_1_1uss.md) | [**uss**](#variable-uss)  <br> |
+|  astrea::astro::frames::uranus\_sun\_barycenter::uss | [**uss**](#variable-uss)  <br> |
 
 
 

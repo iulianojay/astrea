@@ -53,6 +53,7 @@ _A class representing an impulsive burn_ [_**Event**_](classastrea_1_1astro_1_1E
 | Type | Name |
 | ---: | :--- |
 |   | [**ImpulsiveBurn**](#function-impulsiveburn-14) () <br> |
+|  [**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) | [**get\_event\_direction**](#function-get_event_direction) () const<br>_Gets the direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 |  std::string | [**get\_name**](#function-get_name) () const<br>_Gets the name of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 |  bool | [**is\_terminal**](#function-is_terminal) () const<br>_Checks if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _is a terminal_[_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 |  Unitless | [**measure\_event**](#function-measure_event) (const Time & time, const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Measures the anomaly as a trigger._  |
@@ -63,10 +64,10 @@ _A class representing an impulsive burn_ [_**Event**_](classastrea_1_1astro_1_1E
 
 | Type | Name |
 | ---: | :--- |
-|  [**ImpulsiveBurn**](classastrea_1_1astro_1_1ImpulsiveBurn.md) | [**trigger\_at\_altitude**](#function-trigger_at_altitude) (const Distance & triggerAltitude, const [**Direction**](namespaceastrea_1_1astro.md#typedef-direction)&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0) <br>_Constructs an_ [_**ImpulsiveBurn**_](classastrea_1_1astro_1_1ImpulsiveBurn.md) __[_**Event**_](classastrea_1_1astro_1_1Event.md) _that triggers at a specific altitude._ |
-|  [**ImpulsiveBurn**](classastrea_1_1astro_1_1ImpulsiveBurn.md) | [**trigger\_at\_epoch**](#function-trigger_at_epoch) (const [**Date**](classastrea_1_1astro_1_1Date.md) & triggerEpoch, const [**Direction**](namespaceastrea_1_1astro.md#typedef-direction)&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0) <br>_Constructs an_ [_**ImpulsiveBurn**_](classastrea_1_1astro_1_1ImpulsiveBurn.md) __[_**Event**_](classastrea_1_1astro_1_1Event.md) _that triggers at a specific epoch._ |
-|  [**ImpulsiveBurn**](classastrea_1_1astro_1_1ImpulsiveBurn.md) | [**trigger\_at\_mean\_anomaly**](#function-trigger_at_mean_anomaly) (const Angle & triggerAnomaly, const [**Direction**](namespaceastrea_1_1astro.md#typedef-direction)&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0) <br>_Constructs an_ [_**ImpulsiveBurn**_](classastrea_1_1astro_1_1ImpulsiveBurn.md) __[_**Event**_](classastrea_1_1astro_1_1Event.md) _that triggers at a specific mean anomaly._ |
-|  [**ImpulsiveBurn**](classastrea_1_1astro_1_1ImpulsiveBurn.md) | [**trigger\_at\_true\_anomaly**](#function-trigger_at_true_anomaly) (const Angle & triggerAnomaly, const [**Direction**](namespaceastrea_1_1astro.md#typedef-direction)&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0) <br>_Constructs an_ [_**ImpulsiveBurn**_](classastrea_1_1astro_1_1ImpulsiveBurn.md) __[_**Event**_](classastrea_1_1astro_1_1Event.md) _that triggers at a specific true anomaly._ |
+|  ImpulsiveBurn | [**trigger\_at\_altitude**](#function-trigger_at_altitude) (const Distance & triggerAltitude, const [**Direction**](namespaceastrea_1_1astro.md#typedef-direction)&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0) <br>_Constructs an_ [_**ImpulsiveBurn**_](classastrea_1_1astro_1_1ImpulsiveBurn.md) __[_**Event**_](classastrea_1_1astro_1_1Event.md) _that triggers at a specific altitude._ |
+|  ImpulsiveBurn | [**trigger\_at\_epoch**](#function-trigger_at_epoch) (const [**Date**](classastrea_1_1astro_1_1Date.md) & triggerEpoch, const [**Direction**](namespaceastrea_1_1astro.md#typedef-direction)&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0) <br>_Constructs an_ [_**ImpulsiveBurn**_](classastrea_1_1astro_1_1ImpulsiveBurn.md) __[_**Event**_](classastrea_1_1astro_1_1Event.md) _that triggers at a specific epoch._ |
+|  ImpulsiveBurn | [**trigger\_at\_mean\_anomaly**](#function-trigger_at_mean_anomaly) (const Angle & triggerAnomaly, const [**Direction**](namespaceastrea_1_1astro.md#typedef-direction)&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0) <br>_Constructs an_ [_**ImpulsiveBurn**_](classastrea_1_1astro_1_1ImpulsiveBurn.md) __[_**Event**_](classastrea_1_1astro_1_1Event.md) _that triggers at a specific mean anomaly._ |
+|  ImpulsiveBurn | [**trigger\_at\_true\_anomaly**](#function-trigger_at_true_anomaly) (const Angle & triggerAnomaly, const [**Direction**](namespaceastrea_1_1astro.md#typedef-direction)&lt; frames::dynamic::ric &gt; burnDirection, const unsigned nMaxTriggers=0) <br>_Constructs an_ [_**ImpulsiveBurn**_](classastrea_1_1astro_1_1ImpulsiveBurn.md) __[_**Event**_](classastrea_1_1astro_1_1Event.md) _that triggers at a specific true anomaly._ |
 
 
 
@@ -106,6 +107,31 @@ inline astrea::astro::ImpulsiveBurn::ImpulsiveBurn ()
 
 
 
+
+<hr>
+
+
+
+### function get\_event\_direction 
+
+_Gets the direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._
+```C++
+inline EventDirection astrea::astro::ImpulsiveBurn::get_event_direction () const
+```
+
+
+
+
+
+**Returns:**
+
+[**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) The direction of the [**Event**](classastrea_1_1astro_1_1Event.md). 
+
+
+
+
+
+        
 
 <hr>
 

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1HasGetEventDirection" kind="concept">
+    <compoundname>astrea::astro::HasGetEventDirection</compoundname>
+    <includes refid="Event_8hpp" local="no">Event.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1HasGetEventDirection" kindref="compound">astrea::astro::HasGetEventDirection</ref> =  requires(const T event) {
+    { event.get_event_direction() } -&gt; std::same_as&lt;<ref refid="Event_8hpp_1aa663d0c31f664d7998b65511196df6e7" kindref="member">EventDirection</ref>&gt;;
+}    </initializer>
+    <briefdescription>
+<para>Concept to check the direction of an event. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/propagation/event_detection/Event.hpp" line="62" column="1"/>
+  </compounddef>
+</doxygen>

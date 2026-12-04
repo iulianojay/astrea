@@ -155,9 +155,7 @@ class Integrator {
     Time _timeStepInitial = 60.0 * astrea::detail::time_unit; 
 
     // Run options
-    bool _printOn = false; 
-    bool _store   = true;  
-
+    bool _store = true; 
     StepMethod _stepMethod = StepMethod::DOP45; 
     std::unique_ptr<EquationsOfMotion> _eom; 
 
@@ -192,7 +190,7 @@ class Integrator {
 
     void store_final_func_eval(const Time& timeStep);
 
-    bool check_event(const Time& time, State& state, Vehicle& vehicle);
+    EventDetectionResult check_event(Time& time, State& state, Vehicle& vehicle);
 
     bool validate_state_and_time(const Time& time, const State& state) const;
 

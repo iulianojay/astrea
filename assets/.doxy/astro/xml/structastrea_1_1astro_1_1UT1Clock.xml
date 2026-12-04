@@ -1,0 +1,253 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1UT1Clock" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::UT1Clock</compoundname>
+    <includes refid="UT1Clock_8hpp" local="no">UT1Clock.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1UT1Clock_1a371620a64198e60df41ea321ff6bbe18" prot="public" static="no">
+        <type>double</type>
+        <definition>using astrea::astro::UT1Clock::rep =  double</definition>
+        <argsstring></argsstring>
+        <name>rep</name>
+        <qualifiedname>astrea::astro::UT1Clock::rep</qualifiedname>
+        <briefdescription>
+<para>The representation type, a double for sub-second precision. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="47" column="5" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1UT1Clock_1a6df21197ff7f9262a357336c4ead6a7d" prot="public" static="no">
+        <type>std::ratio&lt; 1 &gt;</type>
+        <definition>using astrea::astro::UT1Clock::period =  std::ratio&lt;1&gt;</definition>
+        <argsstring></argsstring>
+        <name>period</name>
+        <qualifiedname>astrea::astro::UT1Clock::period</qualifiedname>
+        <briefdescription>
+<para>The period type, seconds. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="48" column="5" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1UT1Clock_1a4b50e1fd28d8f5f1f4b6b08d82b96fd4" prot="public" static="no">
+        <type>std::chrono::duration&lt; <ref refid="structastrea_1_1astro_1_1UT1Clock_1a371620a64198e60df41ea321ff6bbe18" kindref="member">rep</ref>, <ref refid="structastrea_1_1astro_1_1UT1Clock_1a6df21197ff7f9262a357336c4ead6a7d" kindref="member">period</ref> &gt;</type>
+        <definition>using astrea::astro::UT1Clock::duration =  std::chrono::duration&lt;rep, period&gt;</definition>
+        <argsstring></argsstring>
+        <name>duration</name>
+        <qualifiedname>astrea::astro::UT1Clock::duration</qualifiedname>
+        <briefdescription>
+<para>The duration type, representing time in seconds. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="49" column="5" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1UT1Clock_1abd7b8ae1b4d449e7e2cf8ee2516fbac4" prot="public" static="no">
+        <type>std::chrono::time_point&lt; <ref refid="structastrea_1_1astro_1_1UT1Clock" kindref="compound">UT1Clock</ref> &gt;</type>
+        <definition>using astrea::astro::UT1Clock::time_point =  std::chrono::time_point&lt;UT1Clock&gt;</definition>
+        <argsstring></argsstring>
+        <name>time_point</name>
+        <qualifiedname>astrea::astro::UT1Clock::time_point</qualifiedname>
+        <briefdescription>
+<para>The time point type for UT1, using <ref refid="structastrea_1_1astro_1_1UT1Clock" kindref="compound">UT1Clock</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="50" column="5" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1UT1Clock_1a984e661cbb88fe8ae2ad1b2b72d8d47c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::UT1Clock::is_steady</definition>
+        <argsstring></argsstring>
+        <name>is_steady</name>
+        <qualifiedname>astrea::astro::UT1Clock::is_steady</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>UT1 follows Earth&apos;s irregular rotation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="52" column="27" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1UT1Clock_1ad085e6aadc226b6b0853c6eeecb1f877" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1UT1Clock_1a4b50e1fd28d8f5f1f4b6b08d82b96fd4" kindref="member">duration</ref></type>
+        <definition>UT1Clock::duration astrea::astro::UT1Clock::ut1_minus_utc</definition>
+        <argsstring>(const std::chrono::sys_time&lt; duration &gt; &amp;utc)</argsstring>
+        <name>ut1_minus_utc</name>
+        <qualifiedname>astrea::astro::UT1Clock::ut1_minus_utc</qualifiedname>
+        <param>
+          <type>const std::chrono::sys_time&lt; <ref refid="structastrea_1_1astro_1_1UT1Clock_1a4b50e1fd28d8f5f1f4b6b08d82b96fd4" kindref="member">duration</ref> &gt; &amp;</type>
+          <declname>utc</declname>
+        </param>
+        <briefdescription>
+<para>Get UT1 - UTC at a given UTC instant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>TAI - UT1 is interpolated from the Earth Orientation Parameters rather than UT1 - UTC since it is continuous across leap seconds. TAI - UTC comes from the leap-second table.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>utc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The UTC instant. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>duration UT1 - UTC at the given instant.</para>
+</simplesect>
+<simplesect kind="note"><para>Instants outside the range of available Earth Orientation Parameters data use the nearest tabulated TAI - UT1. </para>
+</simplesect>
+<simplesect kind="note"><para>TAI - UTC is only exact from 1972 onward, when UTC adopted integer leap seconds. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="66" column="21" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.cpp" bodystart="23" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1UT1Clock_1a932ad104327a4573d65b827bb16a68f8" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Duration</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>static auto astrea::astro::UT1Clock::from_sys</definition>
+        <argsstring>(std::chrono::sys_time&lt; Duration &gt; const &amp;timePoint) noexcept</argsstring>
+        <name>from_sys</name>
+        <qualifiedname>astrea::astro::UT1Clock::from_sys</qualifiedname>
+        <param>
+          <type>std::chrono::sys_time&lt; Duration &gt; const &amp;</type>
+          <declname>timePoint</declname>
+        </param>
+        <briefdescription>
+<para>Converts a system time point to a UT1 time point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Duration</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The duration type of the system time point. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timePoint</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The system time point to convert. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="UT1Clock_8hpp_1a558e26b591ba32feffbe4f224f5fe2b2" kindref="member">UniversalDateTime&lt;UT1Clock::duration&gt;</ref> The converted UT1 time point. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="76" column="17" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.hpp" bodystart="76" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1UT1Clock_1a26d33ca11a913e57a98aa9f13165d7c6" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Duration</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>static auto astrea::astro::UT1Clock::to_sys</definition>
+        <argsstring>(UniversalDateTime&lt; Duration &gt; const &amp;timePoint) noexcept</argsstring>
+        <name>to_sys</name>
+        <qualifiedname>astrea::astro::UT1Clock::to_sys</qualifiedname>
+        <param>
+          <type><ref refid="UT1Clock_8hpp_1a558e26b591ba32feffbe4f224f5fe2b2" kindref="member">UniversalDateTime</ref>&lt; Duration &gt; const &amp;</type>
+          <declname>timePoint</declname>
+        </param>
+        <briefdescription>
+<para>Converts a UT1 time point to a system time point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>UT1 - UTC is a function of UTC, so it is evaluated at an estimate of UTC and refined once. UT1 - UTC changes by a few milliseconds per day, so a single refinement is exact to well below a nanosecond.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Duration</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The duration type of the UT1 time point. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timePoint</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The UT1 time point to convert. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::chrono::sys_time&lt;UT1Clock::duration&gt; The converted system time point. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="94" column="17" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.hpp" bodystart="94" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1UT1Clock_1a37fa6f918b533973a4f8d1d0e8670ab4" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1UT1Clock_1abd7b8ae1b4d449e7e2cf8ee2516fbac4" kindref="member">time_point</ref></type>
+        <definition>static time_point astrea::astro::UT1Clock::now</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>now</name>
+        <qualifiedname>astrea::astro::UT1Clock::now</qualifiedname>
+        <briefdescription>
+<para>Gets the current time point in UT1 format. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1UT1Clock_1abd7b8ae1b4d449e7e2cf8ee2516fbac4" kindref="member">UT1Clock::time_point</ref> The current time point in UT1 format. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="107" column="23" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.hpp" bodystart="107" bodyend="111"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A clock implementation for Universal Time (UT1). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>UT1 is the time scale defined by Earth&apos;s rotation angle, and is the argument of sidereal time. It departs from UTC by the measured UT1 - UTC (kept within +/-0.9 s by leap seconds), taken from the Earth Orientation Parameters.</para>
+<para>Time points count seconds since 1970-01-01 00:00:00 on the UT1 scale, sharing the system clock epoch so that a UT1 time point read on the system clock epoch gives the Julian date on the UT1 scale. </para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/time/clocks/UT1Clock.hpp" line="46" column="1" bodyfile="astrea/astro/astro/time/clocks/UT1Clock.hpp" bodystart="46" bodyend="112"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1UT1Clock_1a4b50e1fd28d8f5f1f4b6b08d82b96fd4" prot="public" virt="non-virtual"><scope>astrea::astro::UT1Clock</scope><name>duration</name></member>
+      <member refid="structastrea_1_1astro_1_1UT1Clock_1a932ad104327a4573d65b827bb16a68f8" prot="public" virt="non-virtual"><scope>astrea::astro::UT1Clock</scope><name>from_sys</name></member>
+      <member refid="structastrea_1_1astro_1_1UT1Clock_1a984e661cbb88fe8ae2ad1b2b72d8d47c" prot="public" virt="non-virtual"><scope>astrea::astro::UT1Clock</scope><name>is_steady</name></member>
+      <member refid="structastrea_1_1astro_1_1UT1Clock_1a37fa6f918b533973a4f8d1d0e8670ab4" prot="public" virt="non-virtual"><scope>astrea::astro::UT1Clock</scope><name>now</name></member>
+      <member refid="structastrea_1_1astro_1_1UT1Clock_1a6df21197ff7f9262a357336c4ead6a7d" prot="public" virt="non-virtual"><scope>astrea::astro::UT1Clock</scope><name>period</name></member>
+      <member refid="structastrea_1_1astro_1_1UT1Clock_1a371620a64198e60df41ea321ff6bbe18" prot="public" virt="non-virtual"><scope>astrea::astro::UT1Clock</scope><name>rep</name></member>
+      <member refid="structastrea_1_1astro_1_1UT1Clock_1abd7b8ae1b4d449e7e2cf8ee2516fbac4" prot="public" virt="non-virtual"><scope>astrea::astro::UT1Clock</scope><name>time_point</name></member>
+      <member refid="structastrea_1_1astro_1_1UT1Clock_1a26d33ca11a913e57a98aa9f13165d7c6" prot="public" virt="non-virtual"><scope>astrea::astro::UT1Clock</scope><name>to_sys</name></member>
+      <member refid="structastrea_1_1astro_1_1UT1Clock_1ad085e6aadc226b6b0853c6eeecb1f877" prot="public" virt="non-virtual"><scope>astrea::astro::UT1Clock</scope><name>ut1_minus_utc</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

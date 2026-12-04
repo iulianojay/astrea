@@ -6406,15 +6406,15 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">std::optional&lt; std::string &gt;</td>
-<td style="text-align: left;"><a href="#variable-tle_line0"><strong>TLE_LINE0</strong></a>  <br><em>TLE line 0 (usually the satellite name)</em></td>
+<td style="text-align: left;"><a href="#variable-tle_line0"><strong>TLE_LINE0</strong></a>  <br><em>TLE line 0 (usually the satellite name).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::optional&lt; std::string &gt;</td>
-<td style="text-align: left;"><a href="#variable-tle_line1"><strong>TLE_LINE1</strong></a>  <br><em>TLE line 1 (first line of TLE data)</em></td>
+<td style="text-align: left;"><a href="#variable-tle_line1"><strong>TLE_LINE1</strong></a>  <br><em>TLE line 1 (first line of TLE data).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::optional&lt; std::string &gt;</td>
-<td style="text-align: left;"><a href="#variable-tle_line2"><strong>TLE_LINE2</strong></a>  <br><em>TLE line 2 (second line of TLE data)</em></td>
+<td style="text-align: left;"><a href="#variable-tle_line2"><strong>TLE_LINE2</strong></a>  <br><em>TLE line 2 (second line of TLE data).</em></td>
 </tr>
 </tbody>
 </table>
@@ -6434,6 +6434,10 @@ You're not viewing the latest version.
 <tr>
 <td style="text-align: right;"></td>
 <td style="text-align: left;"><a href="#function-generalperturbations-22"><strong>GeneralPerturbations</strong></a> (const nlohmann::json &amp; data) <br><em>Constructor that initializes</em> <a href="./"><em><strong>GeneralPerturbations</strong></em></a> <em>from a JSON object.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1MeanMotionKeplerian/"><strong>MeanMotionKeplerian</strong></a>&lt; <a href="../structastrea_1_1astro_1_1frames_1_1earth_1_1teme/"><strong>frames::earth::teme</strong></a>, MeanElementTheory::SGP4 &gt;</td>
+<td style="text-align: left;"><a href="#function-get_mean_elements"><strong>get_mean_elements</strong></a> () const<br><em>Get the SGP4 mean elements of the GP object.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -6680,19 +6684,19 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="variable-tle_line0">variable TLE_LINE0<a class="headerlink" href="#variable-tle_line0" title="Permanent link">&para;</a></h3>
-<p><em>TLE line 0 (usually the satellite name)</em> 
+<p><em>TLE line 0 (usually the satellite name).</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeneralPerturbations</span><span class="o">::</span><span class="n">TLE_LINE0</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-tle_line1">variable TLE_LINE1<a class="headerlink" href="#variable-tle_line1" title="Permanent link">&para;</a></h3>
-<p><em>TLE line 1 (first line of TLE data)</em> 
+<p><em>TLE line 1 (first line of TLE data).</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeneralPerturbations</span><span class="o">::</span><span class="n">TLE_LINE1</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-tle_line2">variable TLE_LINE2<a class="headerlink" href="#variable-tle_line2" title="Permanent link">&para;</a></h3>
-<p><em>TLE line 2 (second line of TLE data)</em> 
+<p><em>TLE line 2 (second line of TLE data).</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeneralPerturbations</span><span class="o">::</span><span class="n">TLE_LINE2</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
@@ -6715,9 +6719,22 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
+<h3 id="function-get_mean_elements">function get_mean_elements<a class="headerlink" href="#function-get_mean_elements" title="Permanent link">&para;</a></h3>
+<p><em>Get the SGP4 mean elements of the GP object.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">MeanMotionKeplerian</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">teme</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">MeanElementTheory</span><span class="o">::</span><span class="n">SGP4</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeneralPerturbations</span><span class="o">::</span><span class="n">get_mean_elements</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p>The mean motion is converted from the published revolutions per day to an angular rate. The elements are expressed in the TEME frame, in which GP data are published.</p>
+<p><strong>Returns:</strong></p>
+<p>The SGP4 mean elements of the GP object. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::invalid_argument</code> If the mean element theory is not SGP4, or a mean element is missing. </li>
+</ul>
+<hr>
+
 <h3 id="function-generalperturbations">function ~GeneralPerturbations<a class="headerlink" href="#function-generalperturbations" title="Permanent link">&para;</a></h3>
 <p><em>Default destructor for</em> <a href="./"><em><strong>GeneralPerturbations</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeneralPerturbations</span><span class="o">::~</span><span class="n">GeneralPerturbations</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">GeneralPerturbations</span><span class="o">::~</span><span class="n">GeneralPerturbations</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 

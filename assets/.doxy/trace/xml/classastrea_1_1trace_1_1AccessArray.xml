@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1AccessArray" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::AccessArray</compoundname>
     <includes refid="AccessArray_8hpp" local="no">AccessArray.hpp</includes>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="148" column="5" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="148" bodyend="-1"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="162" column="5" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="162" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classastrea_1_1trace_1_1AccessArray_1a8e1e0459926f42c9d02b2cb18d41afce" prot="public" static="no">
         <type>gtl::flat_hash_map&lt; <ref refid="structastrea_1_1trace_1_1IdPair" kindref="compound">IdPair</ref>, <ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> &gt;::const_iterator</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="153" column="5" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="153" bodyend="-1"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="167" column="5" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="167" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="198" column="24" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="198" bodyend="-1"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="212" column="24" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="212" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -64,7 +64,7 @@
           <declname>os</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref> &amp;</type>
           <declname>accessarray</declname>
         </param>
         <briefdescription>
@@ -94,7 +94,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="36" column="12" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="98" bodyend="104"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="36" column="12" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="110" bodyend="116"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -286,6 +286,64 @@
         </inbodydescription>
         <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="82" column="10" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="31" bodyend="34"/>
       </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a87ab6acb60195e8e5f92ce787db8887c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::trace::AccessArray::merge</definition>
+        <argsstring>(AccessArray &amp;&amp;other)</argsstring>
+        <name>merge</name>
+        <qualifiedname>astrea::trace::AccessArray::merge</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Moves every entry of another <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> into this one, unioning entries that exist in both. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> to drain; it is left empty. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="89" column="10" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="36" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a46fd13bc4bd860db2762b62b8b9d665f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::trace::AccessArray::reserve</definition>
+        <argsstring>(const std::size_t &amp;nPairs)</argsstring>
+        <name>reserve</name>
+        <qualifiedname>astrea::trace::AccessArray::reserve</qualifiedname>
+        <param>
+          <type>const std::size_t &amp;</type>
+          <declname>nPairs</declname>
+        </param>
+        <briefdescription>
+<para>Reserve storage for at least the given number of sender/receiver pairs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>nPairs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Expected number of RiseSetArrays. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="96" column="10" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="46" bodyend="46"/>
+      </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a5144597232ad2ac6b7a4231ad1b51638" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
         <definition>std::size_t astrea::trace::AccessArray::size</definition>
@@ -302,7 +360,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="89" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="36" bodyend="36"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="103" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="48" bodyend="48"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a2cbf08887dd6b6bbc303cf4d38bac2a6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
@@ -333,7 +391,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="97" column="18" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="38" bodyend="45"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="111" column="18" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="50" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a5e689020f09f91d688a5d0dc3503ff8a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
@@ -364,7 +422,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="105" column="18" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="47" bodyend="54"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="119" column="18" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="59" bodyend="66"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a739848f758f634ef106651ba4c8ee314" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -373,7 +431,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::trace::AccessArray::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -395,16 +453,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="113" column="10" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="56" bodyend="56"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="127" column="10" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="68" bodyend="68"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a0acd9f59dc5fdc6ebfd123779be2f278" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref> &amp;</type>
         <definition>AccessArray &amp; astrea::trace::AccessArray::operator|=</definition>
         <argsstring>(const AccessArray &amp;other)</argsstring>
         <name>operator|=</name>
         <qualifiedname>astrea::trace::AccessArray::operator|=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -424,16 +482,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="120" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="58" bodyend="67"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="134" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="70" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a560826c1b2235c3b13b1a4cdcf9df77e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref></type>
         <definition>AccessArray astrea::trace::AccessArray::operator|</definition>
         <argsstring>(const AccessArray &amp;other) const</argsstring>
         <name>operator|</name>
         <qualifiedname>astrea::trace::AccessArray::operator|</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -455,16 +513,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="128" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="69" bodyend="74"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="142" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="81" bodyend="86"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a5af8cba08c471f4ae0e44515f54dae54" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref> &amp;</type>
         <definition>AccessArray &amp; astrea::trace::AccessArray::operator&amp;=</definition>
         <argsstring>(const AccessArray &amp;other)</argsstring>
         <name>operator&amp;=</name>
         <qualifiedname>astrea::trace::AccessArray::operator&amp;=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -484,16 +542,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="135" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="76" bodyend="82"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="149" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="88" bodyend="94"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1aab67a321173f25d29c6f44217e421ac9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref></type>
+        <type><ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref></type>
         <definition>AccessArray astrea::trace::AccessArray::operator&amp;</definition>
         <argsstring>(const AccessArray &amp;other) const</argsstring>
         <name>operator&amp;</name>
         <qualifiedname>astrea::trace::AccessArray::operator&amp;</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" kindref="member">AccessArray</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -515,7 +573,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="143" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="84" bodyend="89"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="157" column="17" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="96" bodyend="101"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a50c2e60dee56b8245144e5aecaee750b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray_1a1ab2e729bec95a5d07ca0b34a0dfe6da" kindref="member">iterator</ref></type>
@@ -533,7 +591,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="160" column="14" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="160" bodyend="160"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="174" column="14" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="174" bodyend="174"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a3452993c5c07824caff18fc48b89a557" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray_1a1ab2e729bec95a5d07ca0b34a0dfe6da" kindref="member">iterator</ref></type>
@@ -551,7 +609,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="167" column="14" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="167" bodyend="167"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="181" column="14" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="181" bodyend="181"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1ad83fdfbd2e1387e178d13851acd26761" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray_1a8e1e0459926f42c9d02b2cb18d41afce" kindref="member">const_iterator</ref></type>
@@ -563,13 +621,13 @@
 <para>Returns a const iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator to the beginning. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1AccessArray_1a8e1e0459926f42c9d02b2cb18d41afce" kindref="member">const_iterator</ref> A const iterator to the beginning. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="174" column="20" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="174" bodyend="174"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="188" column="20" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="188" bodyend="188"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a450716e1f9e23c00acf27b680a39b561" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray_1a8e1e0459926f42c9d02b2cb18d41afce" kindref="member">const_iterator</ref></type>
@@ -581,13 +639,13 @@
 <para>Returns a const iterator to the end of the <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator to the end. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1AccessArray_1a8e1e0459926f42c9d02b2cb18d41afce" kindref="member">const_iterator</ref> A const iterator to the end. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="181" column="20" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="181" bodyend="181"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="195" column="20" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="195" bodyend="195"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1aa879481be685f507b4dad223db92ff72" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray_1a8e1e0459926f42c9d02b2cb18d41afce" kindref="member">const_iterator</ref></type>
@@ -599,13 +657,13 @@
 <para>Returns a const iterator to the beginning of the <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator to the beginning. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1AccessArray_1a8e1e0459926f42c9d02b2cb18d41afce" kindref="member">const_iterator</ref> A const iterator to the beginning. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="188" column="20" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="188" bodyend="188"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="202" column="20" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="202" bodyend="202"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessArray_1a5289b6eaf1b33bb1beb633c1c40650b7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray_1a8e1e0459926f42c9d02b2cb18d41afce" kindref="member">const_iterator</ref></type>
@@ -617,13 +675,13 @@
 <para>Returns a const iterator to the end of the <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator to the end. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1AccessArray_1a8e1e0459926f42c9d02b2cb18d41afce" kindref="member">const_iterator</ref> A const iterator to the end. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="195" column="20" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="195" bodyend="195"/>
+        <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="209" column="20" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="209" bodyend="209"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -631,7 +689,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="34" column="1" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="34" bodyend="199"/>
+    <location file="astrea/trace/trace/risesets/AccessArray.hpp" line="34" column="1" bodyfile="astrea/trace/trace/risesets/AccessArray.hpp" bodystart="34" bodyend="213"/>
     <listofallmembers>
       <member refid="classastrea_1_1trace_1_1AccessArray_1a9bfce6ef1ce01246dc776bef51a2c673" prot="private" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>_accesses</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1af10266a6eea092b3b619f694908d20ff" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>AccessArray</name></member>
@@ -648,6 +706,7 @@
       <member refid="classastrea_1_1trace_1_1AccessArray_1a5e689020f09f91d688a5d0dc3503ff8a" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>get_all_accesses_from_sender</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1a2cbf08887dd6b6bbc303cf4d38bac2a6" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>get_all_accesses_to_receiver</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1a1ab2e729bec95a5d07ca0b34a0dfe6da" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>iterator</name></member>
+      <member refid="classastrea_1_1trace_1_1AccessArray_1a87ab6acb60195e8e5f92ce787db8887c" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>merge</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1aab67a321173f25d29c6f44217e421ac9" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>operator&amp;</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1a5af8cba08c471f4ae0e44515f54dae54" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>operator&amp;=</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1a653318121cd098e12081935f4f22da49" prot="private" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>operator&lt;&lt;</name></member>
@@ -655,6 +714,7 @@
       <member refid="classastrea_1_1trace_1_1AccessArray_1a33fe39e20bb86f80deeb30920eb72073" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>operator[]</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1a560826c1b2235c3b13b1a4cdcf9df77e" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>operator|</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1a0acd9f59dc5fdc6ebfd123779be2f278" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>operator|=</name></member>
+      <member refid="classastrea_1_1trace_1_1AccessArray_1a46fd13bc4bd860db2762b62b8b9d665f" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>reserve</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1a5144597232ad2ac6b7a4231ad1b51638" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>size</name></member>
       <member refid="classastrea_1_1trace_1_1AccessArray_1a0b0210e730026f9371b7bcc674866b34" prot="public" virt="non-virtual"><scope>astrea::trace::AccessArray</scope><name>~AccessArray</name></member>
     </listofallmembers>

@@ -6,6 +6,12 @@
 ## c
 
 * **calculate\_angle\_between\_vectors** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **clear\_previous\_monte\_carlo\_results** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+
+
+## e
+
+* **expand\_monte\_carlo** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## g
@@ -16,6 +22,7 @@
 ## m
 
 * **make\_database\_storage** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **monte\_carlo\_manifest** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## o
@@ -25,8 +32,14 @@
 
 ## p
 
+* **plot\_monte\_carlo\_results** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **point\_in\_polygon** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **propagate\_and\_run\_access\_analysis** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+
+
+## q
+
+* **quote\_shell\_argument** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## r

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1GroundPoint" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::GroundPoint</compoundname>
     <basecompoundref refid="classastrea_1_1trace_1_1AccessObject" prot="public" virt="virtual">astrea::trace::AccessObject</basecompoundref>
@@ -14,8 +14,8 @@
     </templateparamlist>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1trace_1_1GroundPoint_1ae42d6c51eb5f9e4ff4b83c53ce1b5334" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::trace::GroundPoint&lt; _body_ &gt;::body</definition>
+        <type>auto</type>
+        <definition>auto astrea::trace::GroundPoint&lt; _body_ &gt;::body</definition>
         <argsstring></argsstring>
         <name>body</name>
         <qualifiedname>astrea::trace::GroundPoint::body</qualifiedname>
@@ -140,7 +140,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::trace::GroundPoint::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1GroundPoint" kindref="compound">GroundPoint</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1trace_1_1GroundPoint_1a88a6cd34026bf2c4dbf71b0d3b9bb47f" kindref="member">GroundPoint</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>

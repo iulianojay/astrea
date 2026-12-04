@@ -1,16 +1,16 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper" kind="class" language="C++" prot="public">
     <compoundname>astrea::snapshot::DatabaseUtilityWrapper</compoundname>
     <includes refid="Database_8hpp" local="no">Database.hpp</includes>
     <templateparamlist>
       <param>
-        <type><ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">class</ref> <ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">T</ref></type>
+        <type>class T</type>
       </param>
     </templateparamlist>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1ac0986f667088af6520c69455c6065a40" prot="private" static="no" mutable="no">
-        <type><ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">T</ref></type>
+        <type>T</type>
         <definition>T astrea::snapshot::DatabaseUtilityWrapper&lt; T &gt;::_database</definition>
         <argsstring></argsstring>
         <name>_database</name>
@@ -33,7 +33,7 @@
         <name>DatabaseUtilityWrapper</name>
         <qualifiedname>astrea::snapshot::DatabaseUtilityWrapper::DatabaseUtilityWrapper</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">T</ref> &amp;&amp;</type>
+          <type>T &amp;&amp;</type>
           <declname>db</declname>
         </param>
         <briefdescription>
@@ -72,7 +72,7 @@
         <location file="astrea/snapshot/snapshot/database/Database.hpp" line="66" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1a95a63422f211ef38a14970a315c68294" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">const</ref> <ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">T</ref> &amp;</type>
+        <type>const T &amp;</type>
         <definition>const T &amp; astrea::snapshot::DatabaseUtilityWrapper&lt; T &gt;::get_database</definition>
         <argsstring>() const</argsstring>
         <name>get_database</name>
@@ -143,7 +143,7 @@
         <name>get_sat_from_norad_id</name>
         <qualifiedname>astrea::snapshot::DatabaseUtilityWrapper::get_sat_from_norad_id</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">const</ref> <ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">unsigned</ref> &amp;</type>
+          <type>const unsigned &amp;</type>
           <declname>id</declname>
         </param>
         <briefdescription>
@@ -174,7 +174,7 @@
         <name>get_sats_by_name</name>
         <qualifiedname>astrea::snapshot::DatabaseUtilityWrapper::get_sats_by_name</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">const</ref> std::string &amp;</type>
+          <type>const std::string &amp;</type>
           <declname>name</declname>
         </param>
         <briefdescription>
@@ -205,11 +205,11 @@
         <name>get_sats_in_range</name>
         <qualifiedname>astrea::snapshot::DatabaseUtilityWrapper::get_sats_in_range</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">const</ref> <ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">Distance</ref> &amp;</type>
+          <type>const Distance &amp;</type>
           <declname>minPeriapsis</declname>
         </param>
         <param>
-          <type><ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">const</ref> <ref refid="classastrea_1_1snapshot_1_1DatabaseUtilityWrapper_1aa34d2fffb5fc8e1720d40807ac67acfa" kindref="member">Distance</ref> &amp;</type>
+          <type>const Distance &amp;</type>
           <declname>maxApoapsis</declname>
         </param>
         <briefdescription>

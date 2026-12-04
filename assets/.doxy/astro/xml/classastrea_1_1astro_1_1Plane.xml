@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Plane" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Plane</compoundname>
     <includes refid="Plane_8hpp" local="no">Plane.hpp</includes>
@@ -178,7 +178,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="57" column="5" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="37" bodyend="56"/>
+        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="57" column="5" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="36" bodyend="53"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Plane_1ae0c34dbf247a4a503a7c4661710c5539" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -222,7 +222,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="69" column="10" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="66" bodyend="69"/>
+        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="69" column="10" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="63" bodyend="66"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Plane_1acbea31f6ed6908173209f73d78f93bad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; Spacecraft_T &gt; &amp;</type>
@@ -240,7 +240,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="76" column="17" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="79" bodyend="82"/>
+        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="76" column="17" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="76" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Plane_1adbbf7d2e158dcf6c5f26f1a9db853db4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; Spacecraft_T &gt; &amp;</type>
@@ -258,7 +258,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="83" column="23" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="73" bodyend="76"/>
+        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="83" column="23" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="70" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Plane_1ab441d490db7d655fc617f772748dfb27" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const Spacecraft_T &amp;</type>
@@ -289,7 +289,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="91" column="24" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="86" bodyend="92"/>
+        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="91" column="24" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="83" bodyend="89"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Plane_1a700c2e59c772409c6e4c66be7784bb04" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
@@ -325,7 +325,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="105" column="23" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="59" bodyend="62"/>
+        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="105" column="23" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="56" bodyend="59"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Plane_1a6d477e8c0efa744dc282cffe30d06b79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -366,7 +366,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="113" column="10" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="96" bodyend="111"/>
+        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="113" column="10" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="93" bodyend="108"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Plane_1af076b857fc6542dc2a4df31d394a8907" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -407,7 +407,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="121" column="10" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="115" bodyend="130"/>
+        <location file="astrea/astro/astro/platforms/space/Plane.hpp" line="121" column="10" bodyfile="astrea/astro/astro/platforms/space/Plane.ipp" bodystart="112" bodyend="127"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Plane_1a5b550a54d24373606dd1367814b48d48" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Plane_1aef044340b99f2e557d1daac0a697cfb0" kindref="member">iterator</ref></type>
@@ -455,7 +455,7 @@
 <para>Get a const iterator to the beginning of the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Plane_1a203d36f291a4f3950527168e422eff4c" kindref="member">const_iterator</ref> A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -473,7 +473,7 @@
 <para>Get a const iterator to the end of the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Plane_1a203d36f291a4f3950527168e422eff4c" kindref="member">const_iterator</ref> A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -491,7 +491,7 @@
 <para>Get a const iterator to the beginning of the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Plane_1a203d36f291a4f3950527168e422eff4c" kindref="member">const_iterator</ref> A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -509,7 +509,7 @@
 <para>Get a const iterator to the end of the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Plane_1a203d36f291a4f3950527168e422eff4c" kindref="member">const_iterator</ref> A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>

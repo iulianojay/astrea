@@ -40,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::venus\_sun\_barycenter::vss**](structastrea_1_1astro_1_1frames_1_1venus__sun__barycenter_1_1vss.md) | [**vss**](#variable-vss)  <br> |
+|  astrea::astro::frames::venus\_sun\_barycenter::vss | [**vss**](#variable-vss)  <br> |
 
 
 

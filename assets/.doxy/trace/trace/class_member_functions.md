@@ -15,6 +15,7 @@
 * **Antenna** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
 * **atmospheric\_loss** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
 * **AntennaParameters** ([**astrea::trace::AntennaParameters**](classastrea_1_1trace_1_1AntennaParameters.md))
+* **add\_polygon** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
 * **add\_platform** ([**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
 * **access\_time** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **append** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
@@ -25,6 +26,7 @@
 ## b
 
 * **build\_access\_info** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
+* **build\_frame\_rotations** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **build\_ground\_access\_info** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **begin** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md), [**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md), [**astrea::trace::GroundArchitecture**](classastrea_1_1trace_1_1GroundArchitecture.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **bessel\_loss\_approximation** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
@@ -42,16 +44,17 @@
 * **cache\_viewers** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **can\_objects\_ever\_access\_each\_other** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **compute\_candidate\_ground\_points** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
-* **compute\_sensor\_boresights** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
+* **compute\_sensor\_pointings** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **create\_date\_vector** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **cbegin** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md), [**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md), [**astrea::trace::GroundArchitecture**](classastrea_1_1trace_1_1GroundArchitecture.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **cend** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md), [**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md), [**astrea::trace::GroundArchitecture**](classastrea_1_1trace_1_1GroundArchitecture.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
-* **contains** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::CircularFieldOfView**](classastrea_1_1trace_1_1CircularFieldOfView.md), [**astrea::trace::FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md), [**astrea::trace::GeographicBin**](structastrea_1_1trace_1_1GeographicBin.md), [**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md), [**astrea::trace::Sensor**](classastrea_1_1trace_1_1Sensor.md))
+* **contains** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::CircularFieldOfView**](classastrea_1_1trace_1_1CircularFieldOfView.md), [**astrea::trace::FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md), [**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md), [**astrea::trace::GeographicBin**](structastrea_1_1trace_1_1GeographicBin.md), [**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md), [**astrea::trace::RectangularFieldOfView**](classastrea_1_1trace_1_1RectangularFieldOfView.md), [**astrea::trace::Sensor**](classastrea_1_1trace_1_1Sensor.md))
 * **carrier\_to\_noise\_density** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
 * **carrier\_to\_noise\_ratio** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
 * **CircularFieldOfView** ([**astrea::trace::CircularFieldOfView**](classastrea_1_1trace_1_1CircularFieldOfView.md))
 * **ConstellationSettings** ([**astrea::trace::ConstellationSettings**](structastrea_1_1trace_1_1ConstellationSettings.md))
 * **clear\_all\_tables** ([**astrea::trace::DatabaseOutputManager**](classastrea_1_1trace_1_1DatabaseOutputManager.md))
+* **country** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
 * **clear** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md), [**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md), [**astrea::trace::SpatialIndex**](classastrea_1_1trace_1_1SpatialIndex.md))
 * **create\_uniformly\_spaced\_vector** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md))
 * **calculate\_statistic** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
@@ -67,21 +70,19 @@
 
 * **end** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md), [**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md), [**astrea::trace::GroundArchitecture**](classastrea_1_1trace_1_1GroundArchitecture.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **erase** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md))
+* **empty** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **emplace\_back** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md))
-* **empty** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 
 
 ## f
 
 * **find\_accesses** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **find\_internal\_accesses** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
-* **find\_platform\_to\_ground\_point\_accesses** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
-* **find\_platform\_to\_platform\_accesses** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
-* **find\_sensor\_accesses** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **find\_sensor\_accesses\_precomputed** ([**astrea::trace::AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md))
 * **free\_space\_loss** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
 * **FieldOfView** ([**astrea::trace::FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md))
 * **FoldsOfCoverage** ([**astrea::trace::FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md))
+* **from\_geojson** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
 * **find\_min\_and\_max\_angles** ([**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md))
 
 
@@ -111,6 +112,8 @@
 * **get\_wavelength** ([**astrea::trace::AntennaParameters**](classastrea_1_1trace_1_1AntennaParameters.md))
 * **get\_storage** ([**astrea::trace::DatabaseOutputManager**](classastrea_1_1trace_1_1DatabaseOutputManager.md))
 * **get\_stats** ([**astrea::trace::FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md))
+* **GeoRegion** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
+* **get\_name** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md), [**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md), [**astrea::trace::GroundStation**](classastrea_1_1trace_1_1GroundStation.md), [**astrea::trace::Viewer**](classastrea_1_1trace_1_1Viewer.md))
 * **Grid** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md))
 * **get\_grid\_type** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md))
 * **GridSettings** ([**astrea::trace::GridSettings**](structastrea_1_1trace_1_1GridSettings.md))
@@ -120,7 +123,6 @@
 * **get\_latitude** ([**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md))
 * **get\_lla** ([**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md))
 * **get\_longitude** ([**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md))
-* **get\_name** ([**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md), [**astrea::trace::GroundStation**](classastrea_1_1trace_1_1GroundStation.md), [**astrea::trace::Viewer**](classastrea_1_1trace_1_1Viewer.md))
 * **get\_position** ([**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md), [**astrea::trace::GroundStation**](classastrea_1_1trace_1_1GroundStation.md), [**astrea::trace::Viewer**](classastrea_1_1trace_1_1Viewer.md))
 * **get\_velocity** ([**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md), [**astrea::trace::GroundStation**](classastrea_1_1trace_1_1GroundStation.md), [**astrea::trace::Viewer**](classastrea_1_1trace_1_1Viewer.md))
 * **GroundSettings** ([**astrea::trace::GroundSettings**](structastrea_1_1trace_1_1GroundSettings.md))
@@ -154,16 +156,24 @@
 * **insert** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 
 
+## l
+
+* **lat\_bounds** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
+* **lon\_bounds** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
+
+
 ## m
 
+* **merge** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md))
 * **mispointing\_loss** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
 * **mispointing\_loss\_approximation\_argument** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
-* **max\_half\_angle** ([**astrea::trace::CircularFieldOfView**](classastrea_1_1trace_1_1CircularFieldOfView.md), [**astrea::trace::FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md), [**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md))
+* **max\_half\_angle** ([**astrea::trace::CircularFieldOfView**](classastrea_1_1trace_1_1CircularFieldOfView.md), [**astrea::trace::FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md), [**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md), [**astrea::trace::RectangularFieldOfView**](classastrea_1_1trace_1_1RectangularFieldOfView.md))
 * **mean\_time\_to\_access** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 
 
 ## n
 
+* **names** ([**astrea::trace::GridSettings**](structastrea_1_1trace_1_1GridSettings.md))
 * **n\_platforms** ([**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
 * **n\_timesteps** ([**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
 
@@ -175,8 +185,9 @@
 * **operator==** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::GroundPoint**](classastrea_1_1trace_1_1GroundPoint.md), [**astrea::trace::IdPair**](structastrea_1_1trace_1_1IdPair.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **operator[]** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md), [**astrea::trace::GroundArchitecture**](classastrea_1_1trace_1_1GroundArchitecture.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md), [**astrea::trace::RiseSetStats**](structastrea_1_1trace_1_1RiseSetStats.md))
 * **operator\|** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
-* **operator\|=** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
+* **operator\|=** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md), [**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **optimize\_database\_performance** ([**astrea::trace::DatabaseOutputManager**](classastrea_1_1trace_1_1DatabaseOutputManager.md))
+* **ocean** ([**astrea::trace::GeoRegion**](classastrea_1_1trace_1_1GeoRegion.md))
 * **OutputSettings** ([**astrea::trace::OutputSettings**](structastrea_1_1trace_1_1OutputSettings.md))
 * **operator-** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **operator-=** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
@@ -188,6 +199,7 @@
 
 * **polarization\_loss** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
 * **push\_back** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md))
+* **parse\_type** ([**astrea::trace::GridSettings**](structastrea_1_1trace_1_1GridSettings.md))
 * **PolygonalFieldOfView** ([**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md))
 * **PositionCache** ([**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
 * **prepend** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
@@ -198,10 +210,11 @@
 
 ## r
 
+* **reserve** ([**astrea::trace::AccessArray**](classastrea_1_1trace_1_1AccessArray.md), [**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md), [**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
 * **receiver\_loss** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
 * **recieved\_power** ([**astrea::trace::Antenna**](classastrea_1_1trace_1_1Antenna.md))
-* **reserve** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md), [**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
 * **resize** ([**astrea::trace::Grid**](classastrea_1_1trace_1_1Grid.md))
+* **RectangularFieldOfView** ([**astrea::trace::RectangularFieldOfView**](classastrea_1_1trace_1_1RectangularFieldOfView.md))
 * **RiseSetArray** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **RiseSetStats** ([**astrea::trace::RiseSetStats**](structastrea_1_1trace_1_1RiseSetStats.md))
 
@@ -268,6 +281,7 @@
 * **~IdPair** ([**astrea::trace::IdPair**](structastrea_1_1trace_1_1IdPair.md))
 * **~PolygonalFieldOfView** ([**astrea::trace::PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md))
 * **~PositionCache** ([**astrea::trace::PositionCache**](classastrea_1_1trace_1_1PositionCache.md))
+* **~RectangularFieldOfView** ([**astrea::trace::RectangularFieldOfView**](classastrea_1_1trace_1_1RectangularFieldOfView.md))
 * **~RiseSetArray** ([**astrea::trace::RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md))
 * **~Sensor** ([**astrea::trace::Sensor**](classastrea_1_1trace_1_1Sensor.md))
 * **~SensorParameters** ([**astrea::trace::SensorParameters**](classastrea_1_1trace_1_1SensorParameters.md))

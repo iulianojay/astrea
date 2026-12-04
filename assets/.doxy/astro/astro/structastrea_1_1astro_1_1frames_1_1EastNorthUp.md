@@ -52,8 +52,8 @@ Inherits the following classes: [astrea::astro::DynamicFrame](structastrea_1_1as
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**frame**](#variable-frame)   = `\_frame\_`<br>_The reference frame of the ENU frame._  |
-|  constexpr [**tag\_type**](structastrea_1_1astro_1_1frames_1_1EastNorthUp.md#typedef-tag_type) | [**tag**](#variable-tag)   = `{}`<br>_Empty frame tag satisfying IsFrame._  |
+|  auto | [**frame**](#variable-frame)   = `\_frame\_`<br>_The reference frame of the ENU frame._  |
+|  [**tag\_type**](structastrea_1_1astro_1_1frames_1_1EastNorthUp.md#typedef-tag_type) | [**tag**](#variable-tag)   = `{}`<br>_Empty frame tag satisfying_ IsFrame _._ |
 
 
 ## Public Static Attributes inherited from astrea::astro::DynamicFrame
@@ -62,7 +62,7 @@ See [astrea::astro::DynamicFrame](structastrea_1_1astro_1_1DynamicFrame.md)
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**parent**](structastrea_1_1astro_1_1DynamicFrame.md#variable-parent)   = `\_parent\_`<br>_The reference frame of the dynamic frame._  |
+|  auto | [**parent**](structastrea_1_1astro_1_1DynamicFrame.md#variable-parent)   = `\_parent\_`<br>_The reference frame of the dynamic frame._  |
 
 
 
@@ -95,7 +95,7 @@ See [astrea::astro::DynamicFrame](structastrea_1_1astro_1_1DynamicFrame.md)
 | ---: | :--- |
 |   | [**EastNorthUp**](#function-eastnorthup-12) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; [**frame**](structastrea_1_1astro_1_1frames_1_1EastNorthUp.md#variable-frame) &gt; & position, const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; [**frame**](structastrea_1_1astro_1_1frames_1_1EastNorthUp.md#variable-frame) &gt; & velocity) <br>_Constructor for instantaneous dynamic state/frames._  |
 |   | [**EastNorthUp**](#function-eastnorthup-22) () = delete<br>_Default constructor is deleted to prevent instantiation without a parent._  |
-|  [**DirectionCosineMatrix**](classastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; [**frame**](structastrea_1_1astro_1_1frames_1_1EastNorthUp.md#variable-frame), [**tag**](structastrea_1_1astro_1_1frames_1_1EastNorthUp.md#variable-tag) &gt; | [**get\_dcm**](#function-get_dcm) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) const<br>_Gets the Direction Cosine Matrix (DCM) for the ENU frame at a given date._  |
+|  [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; [**frame**](structastrea_1_1astro_1_1frames_1_1EastNorthUp.md#variable-frame), [**tag**](structastrea_1_1astro_1_1frames_1_1EastNorthUp.md#variable-tag) &gt; | [**get\_dcm**](#function-get_dcm) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) const<br>_Gets the_ [_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _) for the ENU frame at a given date._ |
 
 
 ## Public Functions inherited from astrea::astro::DynamicFrame
@@ -204,7 +204,7 @@ using astrea::astro::frames::EastNorthUp< _frame_ >::tag_type =  EastNorthUpTag<
 
 _The reference frame of the ENU frame._ 
 ```C++
-constexpr auto astrea::astro::frames::EastNorthUp< _frame_ >::frame;
+auto astrea::astro::frames::EastNorthUp< _frame_ >::frame;
 ```
 
 
@@ -216,9 +216,9 @@ constexpr auto astrea::astro::frames::EastNorthUp< _frame_ >::frame;
 
 ### variable tag 
 
-_Empty frame tag satisfying IsFrame._ 
+_Empty frame tag satisfying_ IsFrame _._
 ```C++
-constexpr tag_type astrea::astro::frames::EastNorthUp< _frame_ >::tag;
+tag_type astrea::astro::frames::EastNorthUp< _frame_ >::tag;
 ```
 
 
@@ -275,7 +275,7 @@ astrea::astro::frames::EastNorthUp::EastNorthUp () = delete
 
 ### function get\_dcm 
 
-_Gets the Direction Cosine Matrix (DCM) for the ENU frame at a given date._ 
+_Gets the_ [_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _) for the ENU frame at a given date._
 ```C++
 inline DirectionCosineMatrix < frame , tag > astrea::astro::frames::EastNorthUp::get_dcm (
     const Date & date
@@ -289,13 +289,13 @@ inline DirectionCosineMatrix < frame , tag > astrea::astro::frames::EastNorthUp:
 **Parameters:**
 
 
-* `date` The date for which the DCM is requested. 
+* `date` The date for which the [**DCM**](namespaceastrea_1_1astro.md#typedef-dcm) is requested. 
 
 
 
 **Returns:**
 
-DirectionCosineMatrix&lt;frame, EastNorthUp&gt; The DCM from parent to ENU. 
+[**DirectionCosineMatrix&lt;frame, EastNorthUp&gt;**](structastrea_1_1astro_1_1DirectionCosineMatrix.md) The [**DCM**](namespaceastrea_1_1astro.md#typedef-dcm) from parent to ENU. 
 
 
 

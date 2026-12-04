@@ -36,11 +36,13 @@ class SpatialIndex {
   public:
     SpatialIndex(const Angle& binSize = 10.0 * mp_units::si::unit_symbols::deg);
 
-    SpatialIndex(const GroundPointRefVec& groundPoints);
+    SpatialIndex(const GroundPointRefVec& groundPoints, const Angle& binSize = 10.0 * mp_units::si::unit_symbols::deg);
 
     void add_ground_point(std::size_t groundPointIdx, const Angle& lat, const Angle& lon);
 
     std::unordered_set<std::size_t> get_nearby_ground_points(const Angle& lat, const Angle& lon, const Angle& radius) const;
+
+    void get_nearby_ground_points(const Angle& lat, const Angle& lon, const Angle& radius, std::vector<std::size_t>& out) const;
 
     std::vector<std::size_t> get_all_ground_points() const;
 

@@ -1,0 +1,484 @@
+
+
+# Class astrea::astro::MeanDelaunay
+
+**template &lt;IsFrame auto \_frame\_, [**MeanElementTheory**](namespaceastrea_1_1astro.md#enum-meanelementtheory) \_theory\_&gt;**
+
+
+
+[**ClassList**](annotated.md) **>** [**astrea**](namespaceastrea.md) **>** [**astro**](namespaceastrea_1_1astro.md) **>** [**MeanDelaunay**](classastrea_1_1astro_1_1MeanDelaunay.md)
+
+
+
+_The_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _class represents mean Delaunay canonical elements._[More...](#detailed-description)
+
+* `#include <MeanDelaunay.hpp>`
+
+
+
+Inherits the following classes: [astrea::astro::MeanElementsInterface](classastrea_1_1astro_1_1MeanElementsInterface.md)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Public Types inherited from astrea::astro::MeanElementsInterface
+
+See [astrea::astro::MeanElementsInterface](classastrea_1_1astro_1_1MeanElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+| typedef [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md)&lt; sizeof...(Elements\_T), 1, Elements\_T... &gt; | [**ArrayType**](classastrea_1_1astro_1_1MeanElementsInterface.md#typedef-arraytype)  <br>_The underlying array type representing the elements._  |
+| typedef void | [**MeanElementsTag**](classastrea_1_1astro_1_1MeanElementsInterface.md#typedef-meanelementstag)  <br>_Tag type used to detect mean element sets._  |
+
+
+
+
+
+
+
+
+
+
+
+
+## Public Static Attributes inherited from astrea::astro::MeanElementsInterface
+
+See [astrea::astro::MeanElementsInterface](classastrea_1_1astro_1_1MeanElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  auto | [**frame**](classastrea_1_1astro_1_1MeanElementsInterface.md#variable-frame)   = `\_frame\_`<br>_The reference frame of the mean elements._  |
+|  [**MeanElementTheory**](namespaceastrea_1_1astro.md#enum-meanelementtheory) | [**theory**](classastrea_1_1astro_1_1MeanElementsInterface.md#variable-theory)   = `\_theory\_`<br>_The mean element theory the elements were created with._  |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Public Functions
+
+| Type | Name |
+| ---: | :--- |
+|   | [**MeanDelaunay**](#function-meandelaunay-13) () = default<br>_Default constructor for_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _._ |
+|   | [**MeanDelaunay**](#function-meandelaunay-23) (const MeanDelaunay & other, const GravParam & mu) <br>_Constructs a_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _object from another_[_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _object._ |
+|   | [**MeanDelaunay**](#function-meandelaunay-33) (const [**MeanKeplerian**](classastrea_1_1astro_1_1MeanKeplerian.md)&lt; \_frame\_, \_theory\_ &gt; & elements, const GravParam & mu) <br>_Constructs_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _elements from_[_**MeanKeplerian**_](classastrea_1_1astro_1_1MeanKeplerian.md) _elements of the same theory._ |
+|  SpecificAngularMomentum & | [**get\_G**](#function-get_g-12) () <br>_Get G (L sqrt(1 - e^2)), the specific angular momentum._  |
+|  const SpecificAngularMomentum & | [**get\_G**](#function-get_g-22) () const<br>_Get G (L sqrt(1 - e^2)), the specific angular momentum._  |
+|  SpecificAngularMomentum & | [**get\_H**](#function-get_h-12) () <br>_Get H (G cos(i)), the polar component of the specific angular momentum._  |
+|  const SpecificAngularMomentum & | [**get\_H**](#function-get_h-22) () const<br>_Get H (G cos(i)), the polar component of the specific angular momentum._  |
+|  SpecificAngularMomentum & | [**get\_L**](#function-get_l-12) () <br>_Get L (sqrt(mu a))._  |
+|  const SpecificAngularMomentum & | [**get\_L**](#function-get_l-22) () const<br>_Get L (sqrt(mu a))._  |
+|  Angle & | [**get\_argument\_of\_perigee**](#function-get_argument_of_perigee-12) () <br>_Get g, the argument of perigee._  |
+|  const Angle & | [**get\_argument\_of\_perigee**](#function-get_argument_of_perigee-22) () const<br>_Get g, the argument of perigee._  |
+|  Angle & | [**get\_mean\_anomaly**](#function-get_mean_anomaly-12) () <br>_Get l, the mean anomaly._  |
+|  const Angle & | [**get\_mean\_anomaly**](#function-get_mean_anomaly-22) () const<br>_Get l, the mean anomaly._  |
+|  Angle & | [**get\_right\_ascension**](#function-get_right_ascension-12) () <br>_Get h, the right ascension of the ascending node._  |
+|  const Angle & | [**get\_right\_ascension**](#function-get_right_ascension-22) () const<br>_Get h, the right ascension of the ascending node._  |
+|   | [**~MeanDelaunay**](#function-meandelaunay) () = default<br>_Default destructor for_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _._ |
+
+
+## Public Functions inherited from astrea::astro::MeanElementsInterface
+
+See [astrea::astro::MeanElementsInterface](classastrea_1_1astro_1_1MeanElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  constexpr | [**MeanElementsInterface**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-meanelementsinterface-14) () = default<br>_Default constructor for MeanElements._  |
+|  constexpr | [**MeanElementsInterface**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-meanelementsinterface-24) (const Elements\_T &... elements) <br>_Constructor for MeanElements with specified elements._  |
+|  constexpr | [**MeanElementsInterface**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-meanelementsinterface-34) (const [**ArrayType**](classastrea_1_1astro_1_1MeanElementsInterface.md#typedef-arraytype) & elements) <br>_Constructor for MeanElements with an existing array of elements._  |
+|  constexpr | [**MeanElementsInterface**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-meanelementsinterface-44) ([**ArrayType**](classastrea_1_1astro_1_1MeanElementsInterface.md#typedef-arraytype) && elements) <br>_Constructor for MeanElements by moving an existing array of elements._  |
+|  auto | [**force\_to\_double\_vector**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-force_to_double_vector) () const<br>_Flatten to a 1D vector of doubles._  |
+|  auto | [**force\_to\_element\_array**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-force_to_element_array) () const<br>_Convert to a raw_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|  [**ArrayType::TupleType**](structastrea_1_1astro_1_1ElementMatrix.md#typedef-tupletype) | [**force\_to\_tuple**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-force_to_tuple) () const<br>_Convert to a raw tuple._  |
+|  auto & | [**get**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-get-12) () <br>_Access an element of the array by its flat index._  |
+|  const auto & | [**get**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-get-22) () const<br>_Access an element of the array by its flat index (const version)._  |
+|  Derived\_T | [**operator\***](classastrea_1_1astro_1_1MeanElementsInterface.md#function-operator) (const T & scalar) const<br>_Multiplication by a scalar._  |
+|  Derived\_T & | [**operator\*=**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-operator_1) (const T & scalar) <br>_Multiplication assignment by a scalar._  |
+|  Derived\_T | [**operator+**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-operator_2) (const Derived\_T & other) const<br>_Element-wise addition._  |
+|  Derived\_T & | [**operator+=**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-operator_3) (const Derived\_T & other) <br>_Element-wise addition assignment._  |
+|  Derived\_T | [**operator-**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-operator-) () const<br>_Unary negation._  |
+|  Derived\_T | [**operator-**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-operator-_1) (const Derived\_T & other) const<br>_Element-wise subtraction._  |
+|  Derived\_T & | [**operator-=**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-operator-_2) (const Derived\_T & other) <br>_Element-wise subtraction assignment._  |
+|  Derived\_T | [**operator/**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-operator_4) (const T & scalar) const<br>_Division by a scalar._  |
+|  Derived\_T & | [**operator/=**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-operator_5) (const T & scalar) <br>_Division assignment by a scalar._  |
+
+
+
+
+## Public Static Functions inherited from astrea::astro::MeanElementsInterface
+
+See [astrea::astro::MeanElementsInterface](classastrea_1_1astro_1_1MeanElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  Derived\_T | [**from\_double\_vector**](classastrea_1_1astro_1_1MeanElementsInterface.md#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create mean elements from a std::vector of doubles._  |
+
+
+
+
+
+
+
+
+
+
+
+
+## Protected Attributes inherited from astrea::astro::MeanElementsInterface
+
+See [astrea::astro::MeanElementsInterface](classastrea_1_1astro_1_1MeanElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  [**ArrayType**](classastrea_1_1astro_1_1MeanElementsInterface.md#typedef-arraytype) | [**\_elements**](classastrea_1_1astro_1_1MeanElementsInterface.md#variable-_elements)  <br>_The underlying array of mean elements._  |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Detailed Description
+
+
+The set (L, G, H, l, g, h), where L = sqrt(mu a), G = L sqrt(1 - e^2), H = G cos(i) are the action variables (specific angular momenta), and l = M, g = ω, h = Ω are their conjugate angles. Zonal-harmonic mean element theories, including Brouwer's, are derived in these variables. The set is singular for circular and equatorial orbits.
+
+
+Conversion to and from [**MeanKeplerian**](classastrea_1_1astro_1_1MeanKeplerian.md) of the same theory is purely algebraic, but needs the gravitational parameter.
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The reference frame of the mean elements. 
+* `_theory_` The mean element theory the elements were created with. 
+
+
+
+
+    
+## Public Functions Documentation
+
+
+
+
+### function MeanDelaunay [1/3]
+
+_Default constructor for_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _._
+```C++
+astrea::astro::MeanDelaunay::MeanDelaunay () = default
+```
+
+
+
+
+<hr>
+
+
+
+### function MeanDelaunay [2/3]
+
+_Constructs a_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _object from another_[_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _object._
+```C++
+inline astrea::astro::MeanDelaunay::MeanDelaunay (
+    const MeanDelaunay & other,
+    const GravParam & mu
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `other` The mean elements to copy. 
+* `mu` Unused. Present for uniformity with the other element set conversions. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function MeanDelaunay [3/3]
+
+_Constructs_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _elements from_[_**MeanKeplerian**_](classastrea_1_1astro_1_1MeanKeplerian.md) _elements of the same theory._
+```C++
+astrea::astro::MeanDelaunay::MeanDelaunay (
+    const MeanKeplerian < _frame_, _theory_ > & elements,
+    const GravParam & mu
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `elements` The mean [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) elements to convert. 
+* `mu` The gravitational parameter of the central body. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_G [1/2]
+
+_Get G (L sqrt(1 - e^2)), the specific angular momentum._ 
+```C++
+inline SpecificAngularMomentum & astrea::astro::MeanDelaunay::get_G () 
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_G [2/2]
+
+_Get G (L sqrt(1 - e^2)), the specific angular momentum._ 
+```C++
+inline const SpecificAngularMomentum & astrea::astro::MeanDelaunay::get_G () const
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_H [1/2]
+
+_Get H (G cos(i)), the polar component of the specific angular momentum._ 
+```C++
+inline SpecificAngularMomentum & astrea::astro::MeanDelaunay::get_H () 
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_H [2/2]
+
+_Get H (G cos(i)), the polar component of the specific angular momentum._ 
+```C++
+inline const SpecificAngularMomentum & astrea::astro::MeanDelaunay::get_H () const
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_L [1/2]
+
+_Get L (sqrt(mu a))._ 
+```C++
+inline SpecificAngularMomentum & astrea::astro::MeanDelaunay::get_L () 
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_L [2/2]
+
+_Get L (sqrt(mu a))._ 
+```C++
+inline const SpecificAngularMomentum & astrea::astro::MeanDelaunay::get_L () const
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_argument\_of\_perigee [1/2]
+
+_Get g, the argument of perigee._ 
+```C++
+inline Angle & astrea::astro::MeanDelaunay::get_argument_of_perigee () 
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_argument\_of\_perigee [2/2]
+
+_Get g, the argument of perigee._ 
+```C++
+inline const Angle & astrea::astro::MeanDelaunay::get_argument_of_perigee () const
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_mean\_anomaly [1/2]
+
+_Get l, the mean anomaly._ 
+```C++
+inline Angle & astrea::astro::MeanDelaunay::get_mean_anomaly () 
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_mean\_anomaly [2/2]
+
+_Get l, the mean anomaly._ 
+```C++
+inline const Angle & astrea::astro::MeanDelaunay::get_mean_anomaly () const
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_right\_ascension [1/2]
+
+_Get h, the right ascension of the ascending node._ 
+```C++
+inline Angle & astrea::astro::MeanDelaunay::get_right_ascension () 
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_right\_ascension [2/2]
+
+_Get h, the right ascension of the ascending node._ 
+```C++
+inline const Angle & astrea::astro::MeanDelaunay::get_right_ascension () const
+```
+
+
+
+
+<hr>
+
+
+
+### function ~MeanDelaunay 
+
+_Default destructor for_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _._
+```C++
+astrea::astro::MeanDelaunay::~MeanDelaunay () = default
+```
+
+
+
+
+<hr>
+
+------------------------------
+The documentation for this class was generated from the following file `astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp`
+

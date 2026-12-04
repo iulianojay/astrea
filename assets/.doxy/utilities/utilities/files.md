@@ -12,6 +12,7 @@ Here is a list of all files with brief descriptions:
             * **file** [**StopWatch.hpp**](StopWatch_8hpp.md) _A simple stopwatch utility for measuring elapsed time._     
             * **file** [**json\_util.cpp**](json__util_8cpp.md)     
             * **file** [**json\_util.hpp**](json__util_8hpp.md) _JSON utility functions for extracting and manipulating JSON data._     
+            * **file** [**parallel.hpp**](parallel_8hpp.md) _Minimal dependency-free parallel\_for built on std::jthread._     
             * **file** [**string\_util.cpp**](string__util_8cpp.md)     
             * **file** [**string\_util.hpp**](string__util_8hpp.md) _String utility functions for the snapshot module._     
             * **file** [**utilities.hpp**](utilities_8hpp.md) _Utility functions and classes for the Astrea project._ 

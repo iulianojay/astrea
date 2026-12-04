@@ -12,7 +12,6 @@ _A clock implementation for Geocentric Coordinate Time (TCG)._ [More...](#detail
 
 * `#include <chrono>`
 * `#include <ratio>`
-* `#include <astro/time/clocks/JulianDateClock.hpp>`
 * `#include <astro/time/clocks/TerrestrialTimeClock.hpp>`
 
 

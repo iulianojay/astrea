@@ -18,6 +18,7 @@
 #include <astro/astro.fwd.hpp>
 #include <astro/frames/definitions.hpp>
 #include <astro/frames/definitions/dynamic_frames/tags.hpp>
+#include <astro/propagation/event_detection/Event.hpp>
 #include <astro/utilities/conversions.hpp>
 
 namespace astrea {
@@ -111,6 +112,8 @@ class ImpulsiveBurn {
     Unitless measure_event(const Time& time, const State& state, const Vehicle& vehicle) const;
 
     void trigger_action(const Time& time, State& state, Vehicle& vehicle) const;
+
+    EventDirection get_event_direction() const { return EventDirection::RISING; }
 
     bool is_terminal() const;
 

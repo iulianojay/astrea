@@ -12,6 +12,8 @@ _Registration point for the primary frame used across astrea._ [More...](#detail
 
 * `#include <astro/frames/definitions/body_centered_inertial_frames.hpp>`
 * `#include <astro/frames/definitions/body_fixed_frames.hpp>`
+* `#include <astro/frames/definitions/frame_registry.fwd.hpp>`
+* `#include <type_traits>`
 
 
 
@@ -31,6 +33,7 @@ _Registration point for the primary frame used across astrea._ [More...](#detail
 | ---: | :--- |
 | namespace | [**astrea**](namespaceastrea.md) <br> |
 | namespace | [**astro**](namespaceastrea_1_1astro.md) <br> |
+| namespace | [**detail**](namespaceastrea_1_1astro_1_1detail.md) <br> |
 | namespace | [**frames**](namespaceastrea_1_1astro_1_1frames.md) <br> |
 
 

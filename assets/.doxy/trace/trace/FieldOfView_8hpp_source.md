@@ -31,12 +31,21 @@ class FieldOfView {
   public:
     FieldOfView() = default;
 
-    ~FieldOfView() = default;
+    virtual ~FieldOfView() = default;
 
     virtual bool contains(
         const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
         const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target
     ) const = 0;
+
+    virtual bool contains(
+        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
+        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target,
+        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& alongTrack
+    ) const
+    {
+        return contains(boresight, target);
+    }
 
     virtual Angle max_half_angle() const { return std::numbers::pi / 2.0 * mp_units::si::unit_symbols::rad; }
 };

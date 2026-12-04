@@ -39,18 +39,18 @@ class Viewer : public astro::Spacecraft, public AccessObject, public SensorPlatf
 
     ~Viewer() = default;
 
-    std::size_t get_id() const { return Spacecraft::get_id(); }
+    std::size_t get_id() const override { return Spacecraft::get_id(); }
 
     std::string get_name() const { return Spacecraft::get_name(); }
 
     Mass get_mass(const astro::State& state) const override { return Spacecraft::get_mass(state); }
 
-    astro::RadiusVector<astro::frames::earth::icrf> get_position(const astro::Date& date) const
+    astro::RadiusVector<astro::frames::earth::icrf> get_position(const astro::Date& date) const override
     {
         return Spacecraft::get_position(date);
     }
 
-    astro::VelocityVector<astro::frames::earth::icrf> get_velocity(const astro::Date& date) const
+    astro::VelocityVector<astro::frames::earth::icrf> get_velocity(const astro::Date& date) const override
     {
         return Spacecraft::get_velocity(date);
     }

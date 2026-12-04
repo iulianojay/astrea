@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1NullVehicle" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::NullVehicle</compoundname>
     <includes refid="NullVehicle_8hpp" local="no">NullVehicle.hpp</includes>
@@ -51,7 +51,7 @@
         <location file="astrea/astro/astro/platforms/vehicles/NullVehicle.hpp" line="40" column="5" bodyfile="astrea/astro/astro/platforms/vehicles/NullVehicle.cpp" bodystart="26" bodyend="29"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1NullVehicle_1a7f50be42920e8bd34d5db18bb3215557" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1NullVehicle" kindref="compound">NullVehicle</ref> *</type>
+        <type><ref refid="classastrea_1_1astro_1_1NullVehicle_1a617536f6a068a8af6eee05d5b1f90107" kindref="member">NullVehicle</ref> *</type>
         <definition>NullVehicle * astrea::astro::NullVehicle::clone</definition>
         <argsstring>() const</argsstring>
         <name>clone</name>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1frames_1_1triton" kind="namespace" language="C++">
     <compoundname>astrea::astro::frames::triton</compoundname>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1triton_1_1icrf" prot="public">astrea::astro::frames::triton::icrf</innerclass>
@@ -7,7 +7,7 @@
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1triton_1_1triton__fixed" prot="public">astrea::astro::frames::triton::triton_fixed</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1a71b9d894e67d2f972850028d672c5e8b" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1triton_1_1icrf" kindref="compound">astrea::astro::frames::triton::icrf</ref></type>
+        <type>astrea::astro::frames::triton::icrf</type>
         <definition>astrea::astro::frames::triton::icrf astrea::astro::frames::triton::icrf</definition>
         <argsstring></argsstring>
         <name>icrf</name>
@@ -18,10 +18,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="178" column="6"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="181" column="6"/>
       </memberdef>
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1a5a7d5cade4bdbf9832ed50bd31108fd6" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1triton_1_1j2000" kindref="compound">astrea::astro::frames::triton::j2000</ref></type>
+        <type>astrea::astro::frames::triton::j2000</type>
         <definition>astrea::astro::frames::triton::j2000 astrea::astro::frames::triton::j2000</definition>
         <argsstring></argsstring>
         <name>j2000</name>
@@ -32,10 +32,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="180" column="7"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="183" column="7"/>
       </memberdef>
       <memberdef kind="variable" id="body__fixed__frames_8hpp_1a0fd35e9fc12f675c802cf3119e6c752e" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1triton_1_1triton__fixed" kindref="compound">astrea::astro::frames::triton::triton_fixed</ref></type>
+        <type>astrea::astro::frames::triton::triton_fixed</type>
         <definition>astrea::astro::frames::triton::triton_fixed astrea::astro::frames::triton::triton_fixed</definition>
         <argsstring></argsstring>
         <name>triton_fixed</name>
@@ -46,13 +46,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="140" column="14"/>
+        <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="141" column="14"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="176" column="1"/>
+    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="179" column="1"/>
   </compounddef>
 </doxygen>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="NRLMSISE00_8hpp" kind="file" language="C++">
     <compoundname>NRLMSISE00.hpp</compoundname>
     <includes local="no">units/units.hpp</includes>
@@ -13,6 +13,8 @@
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
         </childnode>
       </node>
       <node id="5">
@@ -30,15 +32,21 @@
         </childnode>
       </node>
       <node id="6">
+        <label>astro/systems/system_concepts.hpp</label>
+        <link refid="system__concepts_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
         <label>astro/types/enums.hpp</label>
         <link refid="enums_8hpp"/>
-        <childnode refid="7" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
       <node id="4">
         <label>concepts</label>
       </node>
-      <node id="7">
+      <node id="8">
         <label>stdint.h</label>
       </node>
       <node id="2">
@@ -66,7 +74,7 @@
 <codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astro<sp/>{</highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">planets<sp/>{</highlight></codeline>
 <codeline lineno="29"><highlight class="normal"></highlight></codeline>
-<codeline lineno="58" refid="classastrea_1_1astro_1_1planets_1_1Nrlmsise00Atmosphere" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1astro_1_1planets_1_1Nrlmsise00Atmosphere" kindref="compound">Nrlmsise00Atmosphere</ref><sp/>{</highlight></codeline>
+<codeline lineno="58" refid="classastrea_1_1astro_1_1planets_1_1Nrlmsise00Atmosphere" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1astro_1_1planets_1_1Nrlmsise00Atmosphere_1ad4fe55e47b0292465249b65f5b36244c" kindref="member">Nrlmsise00Atmosphere</ref><sp/>{</highlight></codeline>
 <codeline lineno="59"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="63" refid="classastrea_1_1astro_1_1planets_1_1Nrlmsise00Atmosphere_1ad4fe55e47b0292465249b65f5b36244c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1planets_1_1Nrlmsise00Atmosphere_1ad4fe55e47b0292465249b65f5b36244c" kindref="member">Nrlmsise00Atmosphere</ref>()<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="64"><highlight class="normal"></highlight></codeline>

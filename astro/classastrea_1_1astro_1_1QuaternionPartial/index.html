@@ -6254,11 +6254,11 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-in_frame"><strong>in_frame</strong></a>   = <code>\_in\_frame\_</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-out_frame"><strong>out_frame</strong></a>   = <code>\_out\_frame\_</code><br></td>
 </tr>
 </tbody>
@@ -6282,7 +6282,11 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; double &gt;</td>
-<td style="text-align: left;"><a href="#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Converts the quaternion derivative to a vector form for use in numerical integration.</em></td>
+<td style="text-align: left;"><a href="#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Converts the quaternion derivative to a std::vector of double values for use in numerical integration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>ElementMatrix</strong></a>&lt; 4, 1, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime &gt;</td>
+<td style="text-align: left;"><a href="#function-force_to_element_array"><strong>force_to_element_array</strong></a> () const<br><em>Converts the quaternion derivative to an element array form for use in numerical integration.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const UnitlessPerTime &amp;</td>
@@ -6306,12 +6310,12 @@ You're not viewing the latest version.
 </ul>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-in_frame">variable in_frame<a class="headerlink" href="#variable-in_frame" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">in_frame</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">in_frame</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-out_frame">variable out_frame<a class="headerlink" href="#variable-out_frame" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">out_frame</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_in_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_out_frame_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">out_frame</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
@@ -6336,16 +6340,24 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-force_to_double_vector">function force_to_double_vector<a class="headerlink" href="#function-force_to_double_vector" title="Permanent link">&para;</a></h3>
-<p><em>Converts the quaternion derivative to a vector form for use in numerical integration.</em> 
+<p><em>Converts the quaternion derivative to a std::vector of double values for use in numerical integration.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">::</span><span class="n">force_to_double_vector</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>A std::vector of Unitless quantities representing the components of the quaternion derivative, in the order [sDot, uDot_x, uDot_y, uDot_z]. </p>
+<p>std::vector&lt;double&gt; A vector containing the components of the quaternion derivative as double values, in the order [sDot, uDot_x, uDot_y, uDot_z]. </p>
+<hr>
+
+<h3 id="function-force_to_element_array">function force_to_element_array<a class="headerlink" href="#function-force_to_element_array" title="Permanent link">&para;</a></h3>
+<p><em>Converts the quaternion derivative to an element array form for use in numerical integration.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="p">,</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="p">,</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="p">,</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">::</span><span class="n">force_to_element_array</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>An <a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>ElementMatrix</strong></a> of UnitlessPerTime quantities representing the components of the quaternion derivative, in the order [sDot, uDot_x, uDot_y, uDot_z]. </p>
 <hr>
 
 <h3 id="function-get_scalar_part">function get_scalar_part<a class="headerlink" href="#function-get_scalar_part" title="Permanent link">&para;</a></h3>
 <p><em>Gets the scalar part of the quaternion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">::</span><span class="n">get_scalar_part</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">::</span><span class="n">get_scalar_part</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const UnitlessPerTime&amp; The scalar part of the quaternion. </p>
@@ -6353,7 +6365,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_vector_part">function get_vector_part<a class="headerlink" href="#function-get_vector_part" title="Permanent link">&para;</a></h3>
 <p><em>Gets the vector part of the quaternion as a</em> <a href="../structastrea_1_1astro_1_1CartesianVector/"><em><strong>CartesianVector</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">::</span><span class="n">get_vector_part</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">CartesianVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">UnitlessPerTime</span><span class="p">,</span><span class="w"> </span><span class="n">in_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">::</span><span class="n">get_vector_part</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const <a href="../structastrea_1_1astro_1_1CartesianVector/"><strong>CartesianVector&lt;UnitlessPerTime, in_frame&gt;</strong></a>&amp; The vector part of the quaternion. </p>
@@ -6361,9 +6373,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator">function operator*<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
 <p><em>Multiplies the quaternion derivative by a time quantity to get a quaternion representing the change in attitude over that time interval.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dt</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">in_frame</span><span class="p">,</span><span class="w"> </span><span class="n">out_frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">QuaternionPartial</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dt</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>

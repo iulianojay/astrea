@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1PerturbingForce" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>astrea::astro::PerturbingForce</compoundname>
     <derivedcompoundref refid="classastrea_1_1astro_1_1AtmosphericForce" prot="public" virt="non-virtual">astrea::astro::AtmosphericForce&lt; _body_, _model_ &gt;</derivedcompoundref>
@@ -60,9 +60,9 @@
         <argsstring>(const State &amp;state, const Vehicle &amp;vehicle) const =0</argsstring>
         <name>compute_perturbation</name>
         <qualifiedname>astrea::astro::PerturbingForce::compute_perturbation</qualifiedname>
-        <reimplementedby refid="classastrea_1_1astro_1_1OblatenessForce_1ada76327aaf44ae302337a0eba8cbdf02">compute_perturbation</reimplementedby>
         <reimplementedby refid="classastrea_1_1astro_1_1AtmosphericForce_1a495368c6415f59e536d7206262b24cb8">compute_perturbation</reimplementedby>
         <reimplementedby refid="classastrea_1_1astro_1_1NBodyForce_1a79ab51b4ea14792017f7c2c447e4e1d7">compute_perturbation</reimplementedby>
+        <reimplementedby refid="classastrea_1_1astro_1_1OblatenessForce_1ada76327aaf44ae302337a0eba8cbdf02">compute_perturbation</reimplementedby>
         <reimplementedby refid="classastrea_1_1astro_1_1SolarRadiationPressure_1adea465cb291d0319bb85ae49a8854060">compute_perturbation</reimplementedby>
         <param>
           <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
@@ -102,7 +102,7 @@
         <location file="astrea/astro/astro/propagation/force_models/PerturbingForce.hpp" line="54" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1PerturbingForce_1ab0f9c0b0cb7af63cfb7af2693822027f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1PerturbingForce" kindref="compound">PerturbingForce</ref> &gt;</type>
+        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1PerturbingForce_1a31d3645e85270aa1c1936252bb9a34a3" kindref="member">PerturbingForce</ref> &gt;</type>
         <definition>virtual std::unique_ptr&lt; PerturbingForce &gt; astrea::astro::PerturbingForce::clone</definition>
         <argsstring>() const =0</argsstring>
         <name>clone</name>
@@ -142,7 +142,7 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/force_models/PerturbingForce.hpp" line="66" column="10" bodyfile="astrea/astro/astro/propagation/force_models/PerturbingForce.hpp" bodystart="66" bodyend="69"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1PerturbingForce_1aea0bbee60bfa80950710c27746c63d0f" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1PerturbingForce_1aea0bbee60bfa80950710c27746c63d0f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const std::shared_ptr&lt; const <ref refid="classastrea_1_1astro_1_1SpaceWeatherProvider" kindref="compound">SpaceWeatherProvider</ref> &gt; &amp;</type>
         <definition>const std::shared_ptr&lt; const SpaceWeatherProvider &gt; &amp; astrea::astro::PerturbingForce::get_space_weather_provider</definition>
         <argsstring>() const noexcept</argsstring>
@@ -156,7 +156,7 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/force_models/PerturbingForce.hpp" line="71" column="28" bodyfile="astrea/astro/astro/propagation/force_models/PerturbingForce.hpp" bodystart="71" bodyend="74"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1PerturbingForce_1a49e3859d67794b695ac783d8096213c0" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1PerturbingForce_1a49e3859d67794b695ac783d8096213c0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>std::shared_ptr&lt; const <ref refid="classastrea_1_1astro_1_1SpaceWeatherData" kindref="compound">SpaceWeatherData</ref> &gt;</type>
         <definition>std::shared_ptr&lt; const SpaceWeatherData &gt; astrea::astro::PerturbingForce::get_space_weather_data</definition>
         <argsstring>() const noexcept</argsstring>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1planets_1_1Output" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::planets::Output</compoundname>
     <sectiondef kind="private-attrib">
@@ -726,31 +726,31 @@
 <parameterdescription>
 <para>one of the nine elements : <itemizedlist>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06aac07ae552b320b931b0dfce4d5c95a3a" kindref="member">HELIUM</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">HELIUM</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06aaedfcbb8016071374aa0db3af0204282" kindref="member">ATOMIC_OXYGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">ATOMIC_OXYGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06ad6c05dcb7202f6e7745495adae2cc58d" kindref="member">MOLECULAR_NITROGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">MOLECULAR_NITROGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06aec4743ca2dedbd5c53baeb5074927c78" kindref="member">MOLECULAR_OXYGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">MOLECULAR_OXYGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06ac09b64c221f7b11e9efb4cf39cfcb4e9" kindref="member">ARGON</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">ARGON</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06a614b53648d8bc0ce6f071912825a472e" kindref="member">TOTAL_MASS</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">TOTAL_MASS</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06a8bb608dae9ded0bddd01c6e6d2dc8860" kindref="member">HYDROGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">HYDROGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06a45419197b384f2961ab7129a31231142" kindref="member">ATOMIC_NITROGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">ATOMIC_NITROGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06a45419197b384f2961ab7129a31231142" kindref="member">ATOMIC_NITROGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">ATOMIC_NITROGEN</ref></computeroutput> </para>
 </listitem>
 </itemizedlist>
 </para>
@@ -795,10 +795,10 @@
 <parameterdescription>
 <para>one of the two elements : <itemizedlist>
 <listitem>
-<para><computeroutput><ref refid="_1ae7b836427cda584e680a465d1f92fc0ea7ca4b61298d49fd0c97cb5463c9bb3b6" kindref="member">EXOSPHERIC</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">EXOSPHERIC</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1ae7b836427cda584e680a465d1f92fc0ea2ac9cd79b34d0ffc0f9111d3e40da917" kindref="member">ALTITUDE</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">ALTITUDE</ref></computeroutput> </para>
 </listitem>
 </itemizedlist>
 </para>
@@ -839,31 +839,31 @@
 <parameterdescription>
 <para>one of the nine elements : <itemizedlist>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06aac07ae552b320b931b0dfce4d5c95a3a" kindref="member">HELIUM</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">HELIUM</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06aaedfcbb8016071374aa0db3af0204282" kindref="member">ATOMIC_OXYGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">ATOMIC_OXYGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06ad6c05dcb7202f6e7745495adae2cc58d" kindref="member">MOLECULAR_NITROGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">MOLECULAR_NITROGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06aec4743ca2dedbd5c53baeb5074927c78" kindref="member">MOLECULAR_OXYGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">MOLECULAR_OXYGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06ac09b64c221f7b11e9efb4cf39cfcb4e9" kindref="member">ARGON</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">ARGON</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06a614b53648d8bc0ce6f071912825a472e" kindref="member">TOTAL_MASS</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">TOTAL_MASS</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06a8bb608dae9ded0bddd01c6e6d2dc8860" kindref="member">HYDROGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">HYDROGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06a45419197b384f2961ab7129a31231142" kindref="member">ATOMIC_NITROGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">ATOMIC_NITROGEN</ref></computeroutput> </para>
 </listitem>
 <listitem>
-<para><computeroutput><ref refid="_1a56e052e31d6dccffbaecf34f040c6b06a45419197b384f2961ab7129a31231142" kindref="member">ATOMIC_NITROGEN</ref></computeroutput> </para>
+<para><computeroutput><ref refid="" kindref="compound">ATOMIC_NITROGEN</ref></computeroutput> </para>
 </listitem>
 </itemizedlist>
 </para>

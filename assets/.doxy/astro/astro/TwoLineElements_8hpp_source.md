@@ -18,6 +18,7 @@
 
 #include <astro/astro.fwd.hpp>
 #include <astro/frames/definitions.hpp>
+#include <astro/state/mean_elements/MeanMotionKeplerian.hpp>
 #include <astro/state/orbital_elements/Keplerian.hpp>
 #include <astro/time/Date.hpp>
 
@@ -97,6 +98,10 @@ class TwoLineElements {
 
     MeanMotion get_mean_motion() const { return _meanMotion; }
 
+    Angle get_mean_anomaly() const { return _meanAnomaly; }
+
+    MeanMotionKeplerian<frames::earth::teme, MeanElementTheory::SGP4> get_mean_elements() const;
+
     unsigned get_rev_number() const { return _revNumber; }
 
     std::size_t get_check_sum2() const { return _checkSum2; }
@@ -128,7 +133,8 @@ class TwoLineElements {
     size_t _checkSum2;     
 
     // Bundle elements into Keplerian set
-    Keplerian<frames::earth::icrf> _elements; 
+    Keplerian<frames::earth::teme> _elements; 
+    Angle _meanAnomaly;                       
 
     void ctor_impl(const std::array<std::string, 2> rawTle);
 };

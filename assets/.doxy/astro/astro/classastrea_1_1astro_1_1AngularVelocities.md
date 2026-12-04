@@ -40,8 +40,8 @@ _Class representing a sequence of angular velocities (either Euler or Tait-Bryan
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**in\_frame**](#variable-in_frame)   = `\_in\_frame\_`<br> |
-|  constexpr auto | [**ref\_frame**](#variable-ref_frame)   = `\_ref\_frame\_`<br> |
+|  auto | [**in\_frame**](#variable-in_frame)   = `\_in\_frame\_`<br> |
+|  auto | [**ref\_frame**](#variable-ref_frame)   = `\_ref\_frame\_`<br> |
 
 
 
@@ -63,35 +63,36 @@ _Class representing a sequence of angular velocities (either Euler or Tait-Bryan
 |   | [**AngularVelocities**](#function-angularvelocities-15) () = default<br>_Default constructor for the_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _class. Initializes all angles to zero._ |
 |   | [**AngularVelocities**](#function-angularvelocities-25) (const AngularVelocity & angle1, const AngularVelocity & angle2, const AngularVelocity & angle3) <br>_Constructor for the_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _class from three angles._ |
 |   | [**AngularVelocities**](#function-angularvelocities-35) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; AngularVelocity, in\_frame &gt; & angles) <br>_Constructor for the_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _class from a_[_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _of angles._ |
-|   | [**AngularVelocities**](#function-angularvelocities-45) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other) = default<br> |
-|   | [**AngularVelocities**](#function-angularvelocities-55) ([**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) && other) = default<br> |
+|   | [**AngularVelocities**](#function-angularvelocities-45) (const AngularVelocities & other) = default<br> |
+|   | [**AngularVelocities**](#function-angularvelocities-55) (AngularVelocities && other) = default<br> |
 |  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; decltype(AngularVelocity{} \*Value\_U{}), in\_frame &gt; | [**cross**](#function-cross-12) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_U, in\_frame &gt; & other) const<br>_Cross product of this angular velocity vector with a_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; decltype(AngularVelocity{} \*AngularVelocity{}), in\_frame &gt; | [**cross**](#function-cross-22) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other) const<br>_Cross product of this angle vector with another_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
+|  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; decltype(AngularVelocity{} \*AngularVelocity{}), in\_frame &gt; | [**cross**](#function-cross-22) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & other) const<br>_Cross product of this angle vector with another_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
 |  auto | [**dot**](#function-dot-12) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_U, in\_frame &gt; & other) const<br>_Dot product of this angular velocity vector with a_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  auto | [**dot**](#function-dot-22) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other) const<br>_Dot product of this angle vector with another_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
-|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the angle sequence velocity to a vector form for use in numerical integration._  |
+|  auto | [**dot**](#function-dot-22) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & other) const<br>_Dot product of this angle vector with another_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
+|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the angle sequence velocity to a std::vector of doubles for use in numerical integration._  |
+|  [**UniformElementArray**](namespaceastrea_1_1astro.md#typedef-uniformelementarray)&lt; 3, AngularVelocity &gt; | [**force\_to\_element\_array**](#function-force_to_element_array) () const<br>_Converts the angle sequence velocity to a vector form for use in numerical integration._  |
 |  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; AngularVelocity, in\_frame &gt; & | [**get\_angular\_velocities**](#function-get_angular_velocities-12) () <br>_Get access to the underlying_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
 |  const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; AngularVelocity, in\_frame &gt; & | [**get\_angular\_velocities**](#function-get_angular_velocities-22) () const<br>_Get const access to the underlying_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other, const Time & targetTime) const<br>_Interpolates between this angle sequence and another angle sequence at a target time._  |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & other, const Time & targetTime) const<br>_Interpolates between this angle sequence and another angle sequence at a target time._  |
 |  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; decltype(AngularVelocity{} \*Value\_U{}), in\_frame &gt; | [**operator\***](#function-operator) (const Value\_U & scalar) const<br>_Scalar multiplication operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity, resulting in an_[_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
 |  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, in\_frame, ref\_frame &gt; | [**operator\***](#function-operator_1) (const Time & time) const<br>_Scalar multiplication operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a Time quantity, resulting in an_[_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) | [**operator\***](#function-operator_2) (const Unitless & scale) const<br>_Scalar multiplication operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity, resulting in an_[_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & | [**operator\*=**](#function-operator_3) (const Unitless & scale) <br>_Scalar multiplication assignment operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity._ |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) | [**operator\***](#function-operator_2) (const Unitless & scale) const<br>_Scalar multiplication operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity, resulting in an_[_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & | [**operator\*=**](#function-operator_3) (const Unitless & scale) <br>_Scalar multiplication assignment operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity._ |
 |  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; AngularVelocity, in\_frame &gt; | [**operator+**](#function-operator_4) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; AngularVelocity, in\_frame &gt; & other) const<br>_Addition operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) | [**operator+**](#function-operator_5) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other) const<br>_Addition operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & | [**operator+=**](#function-operator_6) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other) <br>_Addition assignment operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) | [**operator-**](#function-operator-) () const<br>_Unary negation operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) | [**operator+**](#function-operator_5) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & other) const<br>_Addition operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & | [**operator+=**](#function-operator_6) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & other) <br>_Addition assignment operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) | [**operator-**](#function-operator-) () const<br>_Unary negation operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
 |  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; AngularVelocity, in\_frame &gt; | [**operator-**](#function-operator-_1) (const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; AngularVelocity, in\_frame &gt; & other) const<br>_Subtraction operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) | [**operator-**](#function-operator-_2) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other) const<br>_Subtraction operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & | [**operator-=**](#function-operator-_3) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other) <br>_Subtraction assignment operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) | [**operator-**](#function-operator-_2) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & other) const<br>_Subtraction operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & | [**operator-=**](#function-operator-_3) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & other) <br>_Subtraction assignment operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
 |  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; decltype(AngularVelocity{}/Value\_U{}), in\_frame &gt; | [**operator/**](#function-operator_7) (const Value\_U & scalar) const<br>_Scalar division operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity, resulting in a_[_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
 |  [**AngularAccelerations**](classastrea_1_1astro_1_1AngularAccelerations.md)&lt; in\_frame, ref\_frame &gt; | [**operator/**](#function-operator_8) (const Time & time) const<br>_Scalar division operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a Time quantity, resulting in an_[_**AngularAccelerations**_](classastrea_1_1astro_1_1AngularAccelerations.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) | [**operator/**](#function-operator_9) (const Unitless & scale) const<br>_Scalar division operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity, resulting in an_[_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & | [**operator/=**](#function-operator_10) (const Unitless & scale) <br>_Scalar division assignment operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity._ |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & | [**operator=**](#function-operator_11) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other) = default<br> |
-|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & | [**operator=**](#function-operator_12) ([**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) && other) = default<br> |
-|  bool | [**operator==**](#function-operator_13) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) & other) const<br> |
-|  bool | [**operator==**](#function-operator_14) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md)&lt; in\_frame\_u, ref\_frame\_u &gt; &) const<br> |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) | [**operator/**](#function-operator_9) (const Unitless & scale) const<br>_Scalar division operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity, resulting in an_[_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & | [**operator/=**](#function-operator_10) (const Unitless & scale) <br>_Scalar division assignment operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _by a quantity._ |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & | [**operator=**](#function-operator_11) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & other) = default<br> |
+|  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & | [**operator=**](#function-operator_12) ([**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) && other) = default<br> |
+|  bool | [**operator==**](#function-operator_13) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15) & other) const<br> |
+|  bool | [**operator==**](#function-operator_14) (const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md#function-angularvelocities-15)&lt; in\_frame\_u, ref\_frame\_u &gt; &) const<br> |
 |  AngularVelocity & | [**operator[]**](#function-operator_15) (std::size\_t index) <br>_Array access operator for accessing individual angular velocity components._  |
 |  const AngularVelocity & | [**operator[]**](#function-operator_16) (std::size\_t index) const<br>_Const array access operator for accessing individual angular velocity components._  |
 
@@ -145,7 +146,7 @@ _Class representing a sequence of angular velocities (either Euler or Tait-Bryan
 ### variable in\_frame 
 
 ```C++
-constexpr auto astrea::astro::AngularVelocities< _in_frame_, _ref_frame_ >::in_frame;
+auto astrea::astro::AngularVelocities< _in_frame_, _ref_frame_ >::in_frame;
 ```
 
 
@@ -158,7 +159,7 @@ constexpr auto astrea::astro::AngularVelocities< _in_frame_, _ref_frame_ >::in_f
 ### variable ref\_frame 
 
 ```C++
-constexpr auto astrea::astro::AngularVelocities< _in_frame_, _ref_frame_ >::ref_frame;
+auto astrea::astro::AngularVelocities< _in_frame_, _ref_frame_ >::ref_frame;
 ```
 
 
@@ -426,9 +427,34 @@ auto The resulting scalar from the dot product.
 
 ### function force\_to\_double\_vector 
 
-_Converts the angle sequence velocity to a vector form for use in numerical integration._ 
+_Converts the angle sequence velocity to a std::vector of doubles for use in numerical integration._ 
 ```C++
 inline std::vector< double > astrea::astro::AngularVelocities::force_to_double_vector () const
+```
+
+
+
+
+
+**Returns:**
+
+A std::vector of doubles representing the components of the angle sequence velocity, in the order [first, second, third]. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function force\_to\_element\_array 
+
+_Converts the angle sequence velocity to a vector form for use in numerical integration._ 
+```C++
+inline UniformElementArray < 3, AngularVelocity > astrea::astro::AngularVelocities::force_to_element_array () const
 ```
 
 
@@ -597,7 +623,7 @@ inline EulerAngles < sequence, rotation_type, in_frame, ref_frame > astrea::astr
 
 **Returns:**
 
-EulerAngles&lt;sequence, rotation\_type, in\_frame, ref\_frame&gt; A new [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) that is the product of this sequence and the time. 
+[**EulerAngles&lt;sequence, rotation\_type, in\_frame, ref\_frame&gt;**](classastrea_1_1astro_1_1EulerAngles.md) A new [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md) that is the product of this sequence and the time. 
 
 
 
@@ -963,7 +989,7 @@ inline AngularAccelerations < in_frame, ref_frame > astrea::astro::AngularVeloci
 
 **Returns:**
 
-AngularAccelerations&lt;in\_frame, ref\_frame&gt; A new [**AngularAccelerations**](classastrea_1_1astro_1_1AngularAccelerations.md) that is the quotient of this sequence and the time. 
+[**AngularAccelerations&lt;in\_frame, ref\_frame&gt;**](classastrea_1_1astro_1_1AngularAccelerations.md) A new [**AngularAccelerations**](classastrea_1_1astro_1_1AngularAccelerations.md) that is the quotient of this sequence and the time. 
 
 
 

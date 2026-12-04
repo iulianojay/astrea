@@ -11,6 +11,7 @@
 _Header file for the access module._ [More...](#detailed-description)
 
 * `#include <trace/analysis/AccessAnalyzer.hpp>`
+* `#include <trace/analysis/MonteCarlo.hpp>`
 * `#include <trace/analysis/PositionCache.hpp>`
 * `#include <trace/analysis/SpatialIndex.hpp>`
 * `#include <trace/analysis/TraceConfig.hpp>`
@@ -22,6 +23,7 @@ _Header file for the access module._ [More...](#detailed-description)
 * `#include <trace/analysis/stats/RiseSetStats.hpp>`
 * `#include <trace/analysis/stats/Stats.hpp>`
 * `#include <trace/io/output.hpp>`
+* `#include <trace/platforms/ground/GeoRegion.hpp>`
 * `#include <trace/platforms/ground/Grid.hpp>`
 * `#include <trace/platforms/ground/GroundArchitecture.hpp>`
 * `#include <trace/platforms/ground/GroundPoint.hpp>`
@@ -31,6 +33,7 @@ _Header file for the access module._ [More...](#detailed-description)
 * `#include <trace/platforms/sensors/fov/CircularFieldOfView.hpp>`
 * `#include <trace/platforms/sensors/fov/FieldOfView.hpp>`
 * `#include <trace/platforms/sensors/fov/PolygonalFieldOfView.hpp>`
+* `#include <trace/platforms/sensors/fov/RectangularFieldOfView.hpp>`
 * `#include <trace/platforms/vehicles/Viewer.hpp>`
 * `#include <trace/risesets/AccessArray.hpp>`
 * `#include <trace/risesets/RiseSetArray.hpp>`

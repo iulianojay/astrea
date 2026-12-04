@@ -1,22 +1,23 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1trace_1_1GridSettings" kind="struct" language="C++" prot="public">
     <compoundname>astrea::trace::GridSettings</compoundname>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="structastrea_1_1trace_1_1GridSettings_1a0f5f217e1a4fbaea014044dd7796ab95" prot="public" static="no" mutable="no">
-        <type>std::string</type>
-        <definition>std::string astrea::trace::GridSettings::type</definition>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GridSettings_1a9cc3c312cd7cba78eb4264d9ca334f91" prot="public" static="no" mutable="no">
+        <type><ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4a" kindref="member">GridType</ref></type>
+        <definition>GridType astrea::trace::GridSettings::type</definition>
         <argsstring></argsstring>
         <name>type</name>
         <qualifiedname>astrea::trace::GridSettings::type</qualifiedname>
+        <initializer>= <ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4aa891f35a29c3d51d02ffd42dd6dcc69b2" kindref="member">GridType::UNIFORM</ref></initializer>
         <briefdescription>
-<para>Type of grid (e.g., &quot;uniform&quot;) </para>
+<para><ref refid="classastrea_1_1trace_1_1Grid" kindref="compound">Grid</ref> generation algorithm. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="110" column="17" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="110" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="140" column="14" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="140" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1GridSettings_1ab7ccac92988018b84724760f533a4de5" prot="public" static="no" mutable="no">
         <type>Angle</type>
@@ -31,37 +32,68 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="111" column="11" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="111" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="141" column="11" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="141" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structastrea_1_1trace_1_1GridSettings_1a94911ea80bd8835fa758db85d5daa957" prot="public" static="no" mutable="no">
-        <type><ref refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kindref="member">LatRange</ref></type>
-        <definition>LatRange astrea::trace::GridSettings::latRange</definition>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GridSettings_1a237ef9b25ce57741e850e9de878df463" prot="public" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::trace::GridSettings::weight</definition>
+        <argsstring></argsstring>
+        <name>weight</name>
+        <qualifiedname>astrea::trace::GridSettings::weight</qualifiedname>
+        <initializer>= 0.0 * mp_units::one</initializer>
+        <briefdescription>
+<para>Weighting factor for weighted grid types. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="142" column="14" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GridSettings_1a5b59ce81862640185007183f22e25a7b" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref> &gt;</type>
+        <definition>std::optional&lt;LatRange&gt; astrea::trace::GridSettings::latRange</definition>
         <argsstring></argsstring>
         <name>latRange</name>
         <qualifiedname>astrea::trace::GridSettings::latRange</qualifiedname>
         <briefdescription>
-<para>Latitude range of the grid. </para>
+<para>Latitude range of the grid; optional when a region is given. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="112" column="14" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="112" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="143" column="19" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="143" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structastrea_1_1trace_1_1GridSettings_1ad8efddf5f6e0fee3f6e64f994d814001" prot="public" static="no" mutable="no">
-        <type><ref refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kindref="member">LonRange</ref></type>
-        <definition>LonRange astrea::trace::GridSettings::lonRange</definition>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GridSettings_1a8e8d8addb908169ba87222c71c25a167" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref> &gt;</type>
+        <definition>std::optional&lt;LonRange&gt; astrea::trace::GridSettings::lonRange</definition>
         <argsstring></argsstring>
         <name>lonRange</name>
         <qualifiedname>astrea::trace::GridSettings::lonRange</qualifiedname>
         <briefdescription>
-<para>Longitude range of the grid. </para>
+<para>Longitude range of the grid; optional when a region is given. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="113" column="14" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="113" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="144" column="19" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GridSettings_1a12ecabd121a677df848a2209e6dfc3ce" prot="public" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1trace_1_1GeoRegion" kindref="compound">GeoRegion</ref></type>
+        <definition>GeoRegion astrea::trace::GridSettings::region</definition>
+        <argsstring></argsstring>
+        <name>region</name>
+        <qualifiedname>astrea::trace::GridSettings::region</qualifiedname>
+        <briefdescription>
+<para>Countries and oceans to cover; empty for a rectangular grid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="145" column="15" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="145" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -77,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="115" column="5"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="147" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1trace_1_1GridSettings_1a38fec2af578c41b5b790fd7fa594adb1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -92,24 +124,84 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
+<para>A grid is either a latitude/longitude box (&quot;lat_range_deg&quot; and &quot;lon_range_deg&quot;), or a region given by &quot;country&quot; and/or &quot;ocean&quot;, each a name or a list of names, e.g. &quot;country&quot;: [&quot;Brazil&quot;, &quot;Argentina&quot;]. With a region, the ranges are optional and limit the grid to part of it. &quot;type&quot; is any grid type (&quot;uniform&quot;, &quot;equal_area&quot;, &quot;weighted_ns&quot;, &quot;weighted_ew&quot;); &quot;weight&quot; applies to the weighted types. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="117" column="5" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="117" bodyend="130"/>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="155" column="5" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="155" bodyend="177"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="structastrea_1_1trace_1_1GridSettings_1a22d9df361aa1085d40a1ef81022779c3" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="enums_8hpp_1a1e1be345d5d6782a8568d0550e205a4a" kindref="member">GridType</ref></type>
+        <definition>static GridType astrea::trace::GridSettings::parse_type</definition>
+        <argsstring>(const std::string &amp;name)</argsstring>
+        <name>parse_type</name>
+        <qualifiedname>astrea::trace::GridSettings::parse_type</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="180" column="21" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="180" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1trace_1_1GridSettings_1a961eaea5528053dbd06efb463a0c1aff" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>static std::vector&lt; std::string &gt; astrea::trace::GridSettings::names</definition>
+        <argsstring>(const nlohmann::json &amp;json, const char *key)</argsstring>
+        <name>names</name>
+        <qualifiedname>astrea::trace::GridSettings::names</qualifiedname>
+        <param>
+          <type>const nlohmann::json &amp;</type>
+          <declname>json</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="190" column="24" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="190" bodyend="199"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="109" column="1" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="109" bodyend="131"/>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::trace::GeoRegion</label>
+        <link refid="classastrea_1_1trace_1_1GeoRegion"/>
+      </node>
+      <node id="1">
+        <label>astrea::trace::GridSettings</label>
+        <link refid="structastrea_1_1trace_1_1GridSettings"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>region</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/trace/trace/analysis/TraceConfig.hpp" line="139" column="1" bodyfile="astrea/trace/trace/analysis/TraceConfig.hpp" bodystart="139" bodyend="200"/>
     <listofallmembers>
       <member refid="structastrea_1_1trace_1_1GridSettings_1adbc2d04551bf94cd343c909c090c70b9" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>GridSettings</name></member>
       <member refid="structastrea_1_1trace_1_1GridSettings_1a38fec2af578c41b5b790fd7fa594adb1" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>GridSettings</name></member>
-      <member refid="structastrea_1_1trace_1_1GridSettings_1a94911ea80bd8835fa758db85d5daa957" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>latRange</name></member>
-      <member refid="structastrea_1_1trace_1_1GridSettings_1ad8efddf5f6e0fee3f6e64f994d814001" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>lonRange</name></member>
+      <member refid="structastrea_1_1trace_1_1GridSettings_1a5b59ce81862640185007183f22e25a7b" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>latRange</name></member>
+      <member refid="structastrea_1_1trace_1_1GridSettings_1a8e8d8addb908169ba87222c71c25a167" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>lonRange</name></member>
+      <member refid="structastrea_1_1trace_1_1GridSettings_1a961eaea5528053dbd06efb463a0c1aff" prot="private" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>names</name></member>
+      <member refid="structastrea_1_1trace_1_1GridSettings_1a22d9df361aa1085d40a1ef81022779c3" prot="private" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>parse_type</name></member>
+      <member refid="structastrea_1_1trace_1_1GridSettings_1a12ecabd121a677df848a2209e6dfc3ce" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>region</name></member>
       <member refid="structastrea_1_1trace_1_1GridSettings_1ab7ccac92988018b84724760f533a4de5" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>spacing</name></member>
-      <member refid="structastrea_1_1trace_1_1GridSettings_1a0f5f217e1a4fbaea014044dd7796ab95" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>type</name></member>
+      <member refid="structastrea_1_1trace_1_1GridSettings_1a9cc3c312cd7cba78eb4264d9ca334f91" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>type</name></member>
+      <member refid="structastrea_1_1trace_1_1GridSettings_1a237ef9b25ce57741e850e9de878df463" prot="public" virt="non-virtual"><scope>astrea::trace::GridSettings</scope><name>weight</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

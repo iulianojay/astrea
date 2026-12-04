@@ -40,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::neptune\_sun\_barycenter::nss**](structastrea_1_1astro_1_1frames_1_1neptune__sun__barycenter_1_1nss.md) | [**nss**](#variable-nss)  <br> |
+|  astrea::astro::frames::neptune\_sun\_barycenter::nss | [**nss**](#variable-nss)  <br> |
 
 
 

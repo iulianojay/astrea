@@ -7,11 +7,13 @@
 
 * **CelestialBodyType** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **Coordinate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **ConicType** ([**astrea::astro**](namespaceastrea_1_1astro_1_1_0d154042270235375240064334147011165106351126136315.md))
 
 
 ## e
 
 * **EarthAtmosphereModel** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **EventDirection** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 ## f
@@ -21,7 +23,9 @@
 
 ## m
 
+* **MeanElementTheory** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **MeasurementType** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **MeanOsculatingDirection** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
 
 
 ## o

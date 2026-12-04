@@ -46,8 +46,7 @@ _A clock implementation for Barycentric Dynamical Time (TDB)._ [More...](#detail
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr bool | [**is\_steady**](#variable-is_steady)   = `false`<br>_TDB is not a steady clock; it is anchored to TAI._  |
-|  constexpr auto | [**jdRef**](#variable-jdref)   = `[**JulianDateClock::duration**](structastrea_1_1astro_1_1JulianDateClock.md#typedef-duration){ 2451545.0 }`<br> |
+|  bool | [**is\_steady**](#variable-is_steady)   = `false`<br>_TDB is not a steady clock; it is anchored to TAI._  |
 
 
 
@@ -100,7 +99,7 @@ _A clock implementation for Barycentric Dynamical Time (TDB)._ [More...](#detail
 ## Detailed Description
 
 
-[**Geocentric**](classastrea_1_1astro_1_1Geocentric.md) Coordinate Time is a continuous time scale defined by the IAU. It is related to Terrestrial Time (TT) by a linear transformation that accounts for the relativistic effects of Earth's gravitational potential. TCG is commonly used in astrodynamics for high-precision timekeeping in the vicinity of Earth. 
+Barycentric Dynamical Time is the independent time argument of barycentric ephemerides. It differs from Terrestrial Time (TT) only by periodic terms caused by the eccentricity of Earth's orbit, the largest of which is ~1.66 ms. This clock uses the two leading periodic terms, which agree with the full series to ~30 us. 
 
 
     
@@ -171,20 +170,7 @@ using astrea::astro::BarycentricDynamicalTimeClock::time_point =  std::chrono::t
 
 _TDB is not a steady clock; it is anchored to TAI._ 
 ```C++
-constexpr bool astrea::astro::BarycentricDynamicalTimeClock::is_steady;
-```
-
-
-
-
-<hr>
-
-
-
-### variable jdRef 
-
-```C++
-constexpr auto astrea::astro::BarycentricDynamicalTimeClock::jdRef;
+bool astrea::astro::BarycentricDynamicalTimeClock::is_steady;
 ```
 
 
@@ -229,7 +215,7 @@ The conversion route is: UTC → TT → TDB
 
 **Returns:**
 
-BarycentricDynamicalTimePoint The converted TDB time point.
+[**BarycentricDynamicalTimePoint**](namespaceastrea_1_1astro.md#typedef-barycentricdynamicaltimepoint) The converted TDB time point.
 
 
 [https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA](https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA)%20TP%2020220014814%20final.pdf 
@@ -278,7 +264,7 @@ static inline auto astrea::astro::BarycentricDynamicalTimeClock::to_sys (
 
 
 
-The conversion route is: TDB → TAI (- 32.184 s) → UTC (via clock\_cast, handling leap seconds).
+The conversion route is: TDB → TT → UTC. The periodic terms are evaluated at TDB rather than TT, which changes them by less than a nanosecond.
 
 
 

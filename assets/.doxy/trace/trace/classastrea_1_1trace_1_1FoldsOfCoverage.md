@@ -98,7 +98,7 @@ _The_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _class
 ## Detailed Description
 
 
-It calculates the number of accesses (folds) for each receiver ID at each time point based on the provided [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) and time parameters. It also computes statistics for the folds of coverage for each receiver ID. 
+It calculates the number of accesses (folds) for each receiver ID in each time step, sampled at the step's midpoint, based on the provided [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) and time parameters. It also computes statistics for the folds of coverage for each receiver ID. 
 
 
     
@@ -111,7 +111,7 @@ It calculates the number of accesses (folds) for each receiver ID at each time p
 
 _Constant iterator type for the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._
 ```C++
-using astrea::trace::FoldsOfCoverage::const_iterator =  gtl::flat_hash_map<std::size_t, std::vector<double> >::const_iterator;
+using astrea::trace::FoldsOfCoverage::const_iterator =  gtl::flat_hash_map<std::size_t, std::vector<double>>::const_iterator;
 ```
 
 
@@ -125,7 +125,7 @@ using astrea::trace::FoldsOfCoverage::const_iterator =  gtl::flat_hash_map<std::
 
 _Iterator type for the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._
 ```C++
-using astrea::trace::FoldsOfCoverage::iterator =  gtl::flat_hash_map<std::size_t, std::vector<double> >::iterator;
+using astrea::trace::FoldsOfCoverage::iterator =  gtl::flat_hash_map<std::size_t, std::vector<double>>::iterator;
 ```
 
 
@@ -170,7 +170,7 @@ astrea::trace::FoldsOfCoverage::FoldsOfCoverage (
 
 
 * `access` The [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) containing the rise sets for each sender-receiver pair. 
-* `resolution` The time resolution for calculating folds of coverage. 
+* `resolution` The time step; folds are sampled at the midpoint of each step from 0 to end. 
 * `end` The end time for calculating folds of coverage. 
 
 
@@ -220,7 +220,7 @@ inline const_iterator astrea::trace::FoldsOfCoverage::begin () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the beginning of the [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md). 
+[**const\_iterator**](classastrea_1_1trace_1_1FoldsOfCoverage.md#typedef-const_iterator) A constant iterator to the beginning of the [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md). 
 
 
 
@@ -245,7 +245,7 @@ inline const_iterator astrea::trace::FoldsOfCoverage::cbegin () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the beginning of the [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md). 
+[**const\_iterator**](classastrea_1_1trace_1_1FoldsOfCoverage.md#typedef-const_iterator) A constant iterator to the beginning of the [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md). 
 
 
 
@@ -270,7 +270,7 @@ inline const_iterator astrea::trace::FoldsOfCoverage::cend () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the end of the [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md). 
+[**const\_iterator**](classastrea_1_1trace_1_1FoldsOfCoverage.md#typedef-const_iterator) A constant iterator to the end of the [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md). 
 
 
 
@@ -320,7 +320,7 @@ inline const_iterator astrea::trace::FoldsOfCoverage::end () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the end of the [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md). 
+[**const\_iterator**](classastrea_1_1trace_1_1FoldsOfCoverage.md#typedef-const_iterator) A constant iterator to the end of the [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md). 
 
 
 
@@ -354,7 +354,7 @@ inline const Stats < double > & astrea::trace::FoldsOfCoverage::get_stats (
 
 **Returns:**
 
-Stats&lt;std::size\_t&gt; The statistics for the given ID. 
+[**Stats&lt;std::size\_t&gt;**](structastrea_1_1trace_1_1Stats.md) The statistics for the given ID. 
 
 
 

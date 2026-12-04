@@ -80,9 +80,10 @@ _Class to manage the history of states for an object over date._ [More...](#deta
 |  std::size\_t | [**get\_object\_id**](#function-get_object_id) () const<br>_Gets the object ID for this state history._  |
 |  [**State**](classastrea_1_1astro_1_1State.md) | [**get\_state\_at**](#function-get_state_at) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date, const bool allowApproximation=true) const<br>_Retrieves the state at a specific date._  |
 |  void | [**insert**](#function-insert-12) (const [**State**](classastrea_1_1astro_1_1State.md) & state) <br>_Inserts a state at a specific date into the history._  |
-|  void | [**insert**](#function-insert-22) (const [**StateHistory**](classastrea_1_1astro_1_1StateHistory.md) & stateHistory) <br>_Inserts multiple states from another_ [_**StateHistory**_](classastrea_1_1astro_1_1StateHistory.md) _into this history._ |
+|  void | [**insert**](#function-insert-22) (const [**StateHistory**](classastrea_1_1astro_1_1StateHistory.md#function-statehistory-12) & stateHistory) <br>_Inserts multiple states from another_ [_**StateHistory**_](classastrea_1_1astro_1_1StateHistory.md) _into this history._ |
 |  [**State**](classastrea_1_1astro_1_1State.md) & | [**last**](#function-last-12) () <br>_Retrieves the last state in the history._  |
 |  const [**State**](classastrea_1_1astro_1_1State.md) & | [**last**](#function-last-22) () const<br>_Retrieves the last state in the history._  |
+|  void | [**pop\_back**](#function-pop_back) () <br>_Removes the last state from the history._  |
 |  void | [**set\_event\_times**](#function-set_event_times) (const EventTimesMap & eventTimes) <br>_Sets the event times recorded during propagation._  |
 |  void | [**set\_object\_id**](#function-set_object_id) (const std::size\_t & objectId) <br>_Sets the object ID for this state history._  |
 |  std::size\_t | [**size**](#function-size) () const<br>_Get the number of states in the history._  |
@@ -237,7 +238,7 @@ inline const_iterator astrea::astro::StateHistory::begin () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the first state in the history. 
+[**const\_iterator**](classastrea_1_1astro_1_1StateHistory.md#typedef-const_iterator) A constant iterator to the first state in the history. 
 
 
 
@@ -262,7 +263,7 @@ inline const_iterator astrea::astro::StateHistory::cbegin () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the first state in the history. 
+[**const\_iterator**](classastrea_1_1astro_1_1StateHistory.md#typedef-const_iterator) A constant iterator to the first state in the history. 
 
 
 
@@ -287,7 +288,7 @@ inline const_iterator astrea::astro::StateHistory::cend () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the position after the last state in the history. 
+[**const\_iterator**](classastrea_1_1astro_1_1StateHistory.md#typedef-const_iterator) A constant iterator to the position after the last state in the history. 
 
 
 
@@ -402,7 +403,7 @@ inline const_iterator astrea::astro::StateHistory::end () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the position after the last state in the history. 
+[**const\_iterator**](classastrea_1_1astro_1_1StateHistory.md#typedef-const_iterator) A constant iterator to the position after the last state in the history. 
 
 
 
@@ -806,6 +807,20 @@ const [**State**](classastrea_1_1astro_1_1State.md)& Reference to the last state
 
 
         
+
+<hr>
+
+
+
+### function pop\_back 
+
+_Removes the last state from the history._ 
+```C++
+inline void astrea::astro::StateHistory::pop_back () 
+```
+
+
+
 
 <hr>
 

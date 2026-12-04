@@ -6294,7 +6294,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-stats-44"><strong>Stats</strong></a> (const <a href="../classastrea_1_1trace_1_1RiseSetArray/"><strong>RiseSetArray</strong></a> &amp; risesets, const <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> &amp; metric) <br><em>Specialization of the</em> <a href="./"><em><strong>Stats</strong></em></a> <em>struct for Time type, which can be constructed from a</em><a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>and a RiseSetMetric.</em></td>
+<td style="text-align: left;"><a href="#function-stats-44"><strong>Stats</strong></a> (const <a href="../classastrea_1_1trace_1_1RiseSetArray/"><strong>RiseSetArray</strong></a> &amp; risesets, const <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> &amp; metric) <br><em>Specialization of the</em> <a href="./"><em><strong>Stats</strong></em></a> <em>struct for Time type, which can be constructed from a</em><a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>and a</em><a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><em><strong>RiseSetMetric</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; std::string &gt;</td>
@@ -6316,7 +6316,7 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr std::size_t</td>
+<td style="text-align: right;">std::size_t</td>
 <td style="text-align: left;"><a href="#function-size"><strong>size</strong></a> () <br></td>
 </tr>
 </tbody>
@@ -6386,7 +6386,7 @@ You're not viewing the latest version.
 <hr>
 
 <h3 id="function-stats-44">function Stats [4/4]<a class="headerlink" href="#function-stats-44" title="Permanent link">&para;</a></h3>
-<p><em>Specialization of the</em> <a href="./"><em><strong>Stats</strong></em></a> <em>struct for Time type, which can be constructed from a</em><a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>and a RiseSetMetric.</em>
+<p><em>Specialization of the</em> <a href="./"><em><strong>Stats</strong></em></a> <em>struct for Time type, which can be constructed from a</em><a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>and a</em><a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><em><strong>RiseSetMetric</strong></em></a> <em>.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">Stats</span><span class="o">::</span><span class="n">Stats</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">risesets</span><span class="p">,</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RiseSetMetric</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">metric</span>
@@ -6399,11 +6399,11 @@ You're not viewing the latest version.
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>risesets</code> The <a href="../classastrea_1_1trace_1_1RiseSetArray/"><strong>RiseSetArray</strong></a> containing the rise and set times to calculate statistics for. </li>
-<li><code>metric</code> The RiseSetMetric indicating which metric to calculate statistics for (ACCESS_TIME or GAP). </li>
+<li><code>metric</code> The <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> indicating which metric to calculate statistics for (ACCESS_TIME or GAP). </li>
 </ul>
 <p><strong>Exception:</strong></p>
 <ul>
-<li><code>std::runtime_error</code> If the RiseSetMetric is unrecognized. </li>
+<li><code>std::runtime_error</code> If the <a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><strong>RiseSetMetric</strong></a> is unrecognized. </li>
 </ul>
 <hr>
 
@@ -6424,7 +6424,7 @@ You're not viewing the latest version.
 <hr>
 <h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-size">function size<a class="headerlink" href="#function-size" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">Stats</span><span class="o">::</span><span class="n">size</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">Stats</span><span class="o">::</span><span class="n">size</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 

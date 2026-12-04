@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="PolygonalFieldOfView_8cpp" kind="file" language="C++">
     <compoundname>PolygonalFieldOfView.cpp</compoundname>
     <includes refid="PolygonalFieldOfView_8hpp" local="no">trace/platforms/sensors/fov/PolygonalFieldOfView.hpp</includes>
@@ -163,7 +163,7 @@
 <codeline lineno="66"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="67"><highlight class="normal"></highlight></codeline>
 <codeline lineno="68"><highlight class="normal"></highlight></codeline>
-<codeline lineno="69"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a94e74f07885ff88b1099a5280eb65b4d" kindref="member">PolygonalFieldOfView::contains</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>EciRadiusVec&amp;<sp/>boresight,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>EciRadiusVec&amp;<sp/>target)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c6a2bdc54211d085e71b38dff529b9f" kindref="member">PolygonalFieldOfView::contains</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>EciRadiusVec&amp;<sp/>boresight,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>EciRadiusVec&amp;<sp/>target)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="70"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
 <codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>First<sp/>we<sp/>check<sp/>if<sp/>it&apos;s<sp/>within<sp/>the<sp/>smallest<sp/>enclosing<sp/>cone<sp/>or<sp/>outside<sp/>the<sp/>largest</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>I&apos;m<sp/>hoping<sp/>this<sp/>covers<sp/>most<sp/>cases</highlight><highlight class="normal"></highlight></codeline>
@@ -222,7 +222,7 @@
 <codeline lineno="125"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="126"><highlight class="normal"></highlight></codeline>
 <codeline lineno="127"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="128"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="128"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp"/>
   </compounddef>

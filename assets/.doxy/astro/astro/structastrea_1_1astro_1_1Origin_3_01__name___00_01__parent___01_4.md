@@ -47,8 +47,8 @@ Inherited by the following classes: [astrea::astro::CelestialBody](structastrea_
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**name**](#variable-name)   = `\_name\_`<br>_The name of the origin._  |
-|  constexpr auto | [**parent**](#variable-parent)   = `\_parent\_`<br>_The parent origin of this origin, if any._  |
+|  auto | [**name**](#variable-name)   = `\_name\_`<br>_The name of the origin._  |
+|  auto | [**parent**](#variable-parent)   = `\_parent\_`<br>_The parent origin of this origin, if any._  |
 
 
 
@@ -142,7 +142,7 @@ Inherited by the following classes: [astrea::astro::CelestialBody](structastrea_
 
 _The name of the origin._ 
 ```C++
-constexpr auto astrea::astro::Origin< _name_, _parent_ >::name;
+auto astrea::astro::Origin< _name_, _parent_ >::name;
 ```
 
 
@@ -156,7 +156,7 @@ constexpr auto astrea::astro::Origin< _name_, _parent_ >::name;
 
 _The parent origin of this origin, if any._ 
 ```C++
-constexpr auto astrea::astro::Origin< _name_, _parent_ >::parent;
+auto astrea::astro::Origin< _name_, _parent_ >::parent;
 ```
 
 

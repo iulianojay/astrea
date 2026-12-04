@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Equinoctial" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Equinoctial</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1OrbitalElementsInterface" prot="public" virt="non-virtual">astrea::astro::OrbitalElementsInterface&lt; Equinoctial&lt; _frame_ &gt;, Distance, Unitless, Unitless, Unitless, Unitless, Angle &gt;</basecompoundref>
     <includes refid="Equinoctial_8hpp" local="no">Equinoctial.hpp</includes>
     <templateparamlist>
       <param>
@@ -10,17 +11,10 @@
         <defname>_frame_</defname>
       </param>
     </templateparamlist>
-    <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Equinoctial_1a74c49483c4ae5c887b1e37231f38e1a5" prot="public" static="no">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>F</declname>
-            <defname>F</defname>
-          </param>
-        </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; F &gt;</type>
-        <definition>using astrea::astro::Equinoctial&lt; _frame_ &gt;::BaseType =  Equinoctial&lt;F&gt;</definition>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Equinoctial_1a77b06624ecbc334892e5ab94499be766" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" kindref="member">OrbitalElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt;, Distance, Unitless, Unitless, Unitless, Unitless, Angle &gt;</type>
+        <definition>using astrea::astro::Equinoctial&lt; _frame_ &gt;::BaseType =  OrbitalElementsInterface&lt;Equinoctial&lt;_frame_&gt;, Distance, Unitless, Unitless, Unitless, Unitless, Angle&gt;</definition>
         <argsstring></argsstring>
         <name>BaseType</name>
         <qualifiedname>astrea::astro::Equinoctial::BaseType</qualifiedname>
@@ -30,27 +24,51 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="48" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="48" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="44" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="friend">
-      <memberdef kind="friend" id="classastrea_1_1astro_1_1Equinoctial_1ac71ddc6f2d42864c6ea75240b1086ffc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>class</type>
-        <definition>friend class OrbitalElements</definition>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Equinoctial_1ac9fea04c3ac48eb1459a1e4510d2f019" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>F</declname>
+            <defname>F</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; F &gt;</type>
+        <definition>using astrea::astro::Equinoctial&lt; _frame_ &gt;::Self =  Equinoctial&lt;F&gt;</definition>
         <argsstring></argsstring>
-        <name>OrbitalElements</name>
-        <qualifiedname>astrea::astro::Equinoctial::OrbitalElements</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
-        </param>
+        <name>Self</name>
+        <qualifiedname>astrea::astro::Equinoctial::Self</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="43" column="18" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="43" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="52" bodyend="-1"/>
       </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::Equinoctial&lt; _frame_ &gt;::frame</definition>
+        <argsstring></argsstring>
+        <name>frame</name>
+        <qualifiedname>astrea::astro::Equinoctial::frame</qualifiedname>
+        <initializer>= _frame_</initializer>
+        <briefdescription>
+<para>The reference frame of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="50" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
       <memberdef kind="friend" id="classastrea_1_1astro_1_1Equinoctial_1aec6a2805ba15d073359cb90a6bb97a2a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
@@ -68,7 +86,7 @@
           <type>std::ostream &amp;</type>
         </param>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; <ref refid="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" kindref="member">frame</ref> &gt; const &amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; <ref refid="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" kindref="member">frame</ref> &gt; const &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -76,238 +94,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="42" column="12"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Equinoctial&lt; _frame_ &gt;::frame</definition>
-        <argsstring></argsstring>
-        <name>frame</name>
-        <qualifiedname>astrea::astro::Equinoctial::frame</qualifiedname>
-        <initializer>= _frame_</initializer>
-        <briefdescription>
-<para>The reference frame of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="46" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="46" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Equinoctial_1ab136abf00f393d938db03034c9b13bda" prot="private" static="no" mutable="no">
-        <type>Distance</type>
-        <definition>Distance astrea::astro::Equinoctial&lt; _frame_ &gt;::_semilatus</definition>
-        <argsstring></argsstring>
-        <name>_semilatus</name>
-        <qualifiedname>astrea::astro::Equinoctial::_semilatus</qualifiedname>
-        <briefdescription>
-<para>Semilatus rectum of the orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="364" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="364" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Equinoctial_1adb3a86afe5f010b1a311e5883edf93de" prot="private" static="no" mutable="no">
-        <type>Unitless</type>
-        <definition>Unitless astrea::astro::Equinoctial&lt; _frame_ &gt;::_f</definition>
-        <argsstring></argsstring>
-        <name>_f</name>
-        <qualifiedname>astrea::astro::Equinoctial::_f</qualifiedname>
-        <briefdescription>
-<para>First component of the eccentricity vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="365" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="365" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Equinoctial_1a1bce45384d035384357b5b46887c3b24" prot="private" static="no" mutable="no">
-        <type>Unitless</type>
-        <definition>Unitless astrea::astro::Equinoctial&lt; _frame_ &gt;::_g</definition>
-        <argsstring></argsstring>
-        <name>_g</name>
-        <qualifiedname>astrea::astro::Equinoctial::_g</qualifiedname>
-        <briefdescription>
-<para>Second component of the eccentricity vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="366" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="366" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Equinoctial_1a877b1e4d09de88fc7d1cf60b0d108a1d" prot="private" static="no" mutable="no">
-        <type>Unitless</type>
-        <definition>Unitless astrea::astro::Equinoctial&lt; _frame_ &gt;::_h</definition>
-        <argsstring></argsstring>
-        <name>_h</name>
-        <qualifiedname>astrea::astro::Equinoctial::_h</qualifiedname>
-        <briefdescription>
-<para>The first component of the planar vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="367" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="367" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Equinoctial_1a2cff6e64a00be8d0db27daf4dd061c78" prot="private" static="no" mutable="no">
-        <type>Unitless</type>
-        <definition>Unitless astrea::astro::Equinoctial&lt; _frame_ &gt;::_k</definition>
-        <argsstring></argsstring>
-        <name>_k</name>
-        <qualifiedname>astrea::astro::Equinoctial::_k</qualifiedname>
-        <briefdescription>
-<para>The second component of the planar vector. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="368" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="368" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Equinoctial_1a23472f536f374e2dc6fa5e4c75f208f1" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Equinoctial&lt; _frame_ &gt;::_trueLongitude</definition>
-        <argsstring></argsstring>
-        <name>_trueLongitude</name>
-        <qualifiedname>astrea::astro::Equinoctial::_trueLongitude</qualifiedname>
-        <briefdescription>
-<para>True longitude of the orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="369" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="369" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="47" column="12"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a1165c83076e14c100d523280f0a92d72" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>astrea::astro::Equinoctial&lt; _frame_ &gt;::Equinoctial</definition>
-        <argsstring>(Unitless scale=0.0 *astrea::detail::unitless)</argsstring>
+        <argsstring>()=default</argsstring>
         <name>Equinoctial</name>
         <qualifiedname>astrea::astro::Equinoctial::Equinoctial</qualifiedname>
-        <param>
-          <type>Unitless</type>
-          <declname>scale</declname>
-          <defval>0.0 *astrea::detail::unitless</defval>
-        </param>
         <briefdescription>
-<para>Constructs an <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object with default values. </para>
+<para>Default constructor for <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>scale</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>A scaling factor to initialize the elements, typically used for unit conversion. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="55" bodyend="63"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ab6dd634b3e409cc9875e26154eb052d2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Equinoctial&lt; _frame_ &gt;::Equinoctial</definition>
-        <argsstring>(const Distance &amp;semilatus, const Unitless &amp;f, const Unitless &amp;g, const Unitless &amp;h, const Unitless &amp;k, const Angle &amp;trueLongitude)</argsstring>
-        <name>Equinoctial</name>
-        <qualifiedname>astrea::astro::Equinoctial::Equinoctial</qualifiedname>
-        <param>
-          <type>const Distance &amp;</type>
-          <declname>semilatus</declname>
-        </param>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>f</declname>
-        </param>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>g</declname>
-        </param>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>h</declname>
-        </param>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>k</declname>
-        </param>
-        <param>
-          <type>const Angle &amp;</type>
-          <declname>trueLongitude</declname>
-        </param>
-        <briefdescription>
-<para>Constructs an <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object with specified values. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>semilatus</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The semilatus rectum of the orbit. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>f</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The first component of the eccentricity vector. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>g</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The second component of the eccentricity vector. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>h</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The the first component of the planar vector. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>k</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The the second component of the planar vector. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>trueLongitude</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The true longitude of the orbit. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="75" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="75" bodyend="83"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="59" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ad910849957b7f38b6785be3e4f88e1ca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -316,7 +120,7 @@
         <name>Equinoctial</name>
         <qualifiedname>astrea::astro::Equinoctial::Equinoctial</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const Equinoctial&lt; _frame_ &gt; &amp;</type>
           <declname>elements</declname>
         </param>
         <param>
@@ -348,7 +152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="91" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="91" bodyend="94"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="67" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="67" bodyend="70"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1aef381290e5826071f16bbe595aec4889" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -389,7 +193,66 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="102" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="59" bodyend="84"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="78" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="33" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a545ad3df72e6acd628234ea5bc80aaa8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+            <declname>theory</declname>
+            <defname>theory</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::Equinoctial&lt; _frame_ &gt;::Equinoctial</definition>
+        <argsstring>(const MeanEquinoctial&lt; _frame_, theory &gt; &amp;elements, const GravParam &amp;mu)</argsstring>
+        <name>Equinoctial</name>
+        <qualifiedname>astrea::astro::Equinoctial::Equinoctial</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanEquinoctial" kindref="compound">MeanEquinoctial</ref>&lt; _frame_, theory &gt; &amp;</type>
+          <declname>elements</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+    <requiresclause>(<ref refid="mean__element__utilities_8hpp_1a6eaee836493883ea58bbb1368f3c52a3" kindref="member">has_osculating_conversion</ref>(theory))    </requiresclause>
+        <briefdescription>
+<para>Constructs osculating <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> elements from mean equinoctial elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Available for mean element theories with an osculating conversion. Include <ref refid="MeanEquinoctial_8hpp" kindref="compound">MeanEquinoctial.hpp</ref> to use.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>theory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean element theory of the mean elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements to convert. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="91" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp" bodystart="83" bodyend="86"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ab70b754f0a23f6c97951d8cd4bf5d2f7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -430,117 +293,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="110" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="110" bodyend="113"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1af390d2029e61eadd217801b4a22bb3e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Equinoctial&lt; _frame_ &gt;::Equinoctial</definition>
-        <argsstring>(const Equinoctial&lt; _frame_ &gt; &amp;)</argsstring>
-        <name>Equinoctial</name>
-        <qualifiedname>astrea::astro::Equinoctial::Equinoctial</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy constructor for <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="169" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="88" bodyend="96"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1aacf330dc7b409f67726651b8e85d4e07" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Equinoctial&lt; _frame_ &gt;::Equinoctial</definition>
-        <argsstring>(Equinoctial&lt; _frame_ &gt; &amp;&amp;other) noexcept</argsstring>
-        <name>Equinoctial</name>
-        <qualifiedname>astrea::astro::Equinoctial::Equinoctial</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;&amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Move constructor for <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="176" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="100" bodyend="108"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a28097b5a6e6e447052554a5fd0c7f875" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> &amp;</type>
-        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator=</definition>
-        <argsstring>(Equinoctial&lt; _frame_ &gt; &amp;&amp;other) noexcept</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator=</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;&amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Move assignment operator for <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt;<emphasis>frame</emphasis>&gt;&amp; Reference to the current object </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="184" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="112" bodyend="123"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a9aa45155c756e3cf0af1686338095e8a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> &amp;</type>
-        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator=</definition>
-        <argsstring>(const Equinoctial&lt; _frame_ &gt; &amp;other)</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Copy assignment operator for <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&amp; Reference to the current object </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="192" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="127" bodyend="130"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="99" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="99" bodyend="102"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a0a4b0ed573b7e2c081654f813a79cf05" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -555,9 +308,225 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="197" column="5"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="107" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a8da8eccd5c185bedc497a7327545b8ef" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_semilatus</definition>
+        <argsstring>()</argsstring>
+        <name>get_semilatus</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_semilatus</qualifiedname>
+        <briefdescription>
+<para>Get the semilatus value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Distance&amp; Reference to the semilatus component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="114" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="114" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a7014ae77ebc41f15dc70c73757098d77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_f</definition>
+        <argsstring>()</argsstring>
+        <name>get_f</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_f</qualifiedname>
+        <briefdescription>
+<para>Get the f value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; Reference to the f component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="121" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="121" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a4364ab96087f4de81f5d6127d2656b5c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_g</definition>
+        <argsstring>()</argsstring>
+        <name>get_g</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_g</qualifiedname>
+        <briefdescription>
+<para>Get the g value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; Reference to the g component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="128" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="128" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a0c75ff2879ed963a05065251aa4ef098" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_h</definition>
+        <argsstring>()</argsstring>
+        <name>get_h</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_h</qualifiedname>
+        <briefdescription>
+<para>Get the h value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; Reference to the h component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="135" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="135" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1add7540190685ba28c921cf61e975cf28" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_k</definition>
+        <argsstring>()</argsstring>
+        <name>get_k</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_k</qualifiedname>
+        <briefdescription>
+<para>Get the k value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; Reference to the k component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="142" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="142" bodyend="142"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1abf0984d999880ab922008d51db96fd08" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_true_longitude</definition>
+        <argsstring>()</argsstring>
+        <name>get_true_longitude</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_true_longitude</qualifiedname>
+        <briefdescription>
+<para>Get the true longitude value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Angle&amp; Reference to the true longitude component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="149" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="149" bodyend="149"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a6c15c19826648a7106994a8cd18a7eee" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Distance &amp;</type>
+        <definition>const Distance &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_semilatus</definition>
+        <argsstring>() const</argsstring>
+        <name>get_semilatus</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_semilatus</qualifiedname>
+        <briefdescription>
+<para>Get the semilatus value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Distance&amp; Reference to the semilatus component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="156" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="156" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a1643ddd1131d1eafde089b52e2b83086" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_f</definition>
+        <argsstring>() const</argsstring>
+        <name>get_f</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_f</qualifiedname>
+        <briefdescription>
+<para>Get the f value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; Reference to the f component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="163" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="163" bodyend="163"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1aae1e1dba56ca7577c13a1534af89b35b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_g</definition>
+        <argsstring>() const</argsstring>
+        <name>get_g</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_g</qualifiedname>
+        <briefdescription>
+<para>Get the g value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; Reference to the g component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="170" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="170" bodyend="170"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a709ae07d33621b013c7a6ec78dc7176e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_h</definition>
+        <argsstring>() const</argsstring>
+        <name>get_h</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_h</qualifiedname>
+        <briefdescription>
+<para>Get the h value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; Reference to the h component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="177" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="177" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1add8ce41d82f1d99718c8f886253dd15b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_k</definition>
+        <argsstring>() const</argsstring>
+        <name>get_k</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_k</qualifiedname>
+        <briefdescription>
+<para>Get the k value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; Reference to the k component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="184" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="184" bodyend="184"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a1362d84675e2f69c22313134c603b230" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_true_longitude</definition>
+        <argsstring>() const</argsstring>
+        <name>get_true_longitude</name>
+        <qualifiedname>astrea::astro::Equinoctial::get_true_longitude</qualifiedname>
+        <briefdescription>
+<para>Get the true longitude value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Angle&amp; Reference to the true longitude component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="191" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="191" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>IsFrame auto</type>
@@ -565,7 +534,7 @@
             <defname>target_frame</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; target_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; target_frame &gt;</type>
         <definition>Equinoctial&lt; target_frame &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::in_frame</definition>
         <argsstring>(const Date &amp;epoch, const GravParam &amp;mu) const</argsstring>
         <name>in_frame</name>
@@ -579,10 +548,10 @@
           <declname>mu</declname>
         </param>
         <briefdescription>
-<para>Converts this <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state to <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> elements expressed in a different frame. </para>
+<para>Converts this <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state to an equivalent <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state in a different frame. </para>
         </briefdescription>
         <detaileddescription>
-<para>First converts to <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> in the native frame, applies the physical frame transformation, then converts the result back to <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> elements.</para>
+<para>Translates first to <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> elements in the current frame, then transforms to <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> elements in the target frame, and finally converts to <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> elements in the target frame.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>target_frame</parametername>
@@ -615,113 +584,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="211" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="325" bodyend="329"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="205" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="205" bodyend="212"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a60ab7f31289907e0460cd5762022d850" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Equinoctial&lt; _frame_ &gt;::operator==</definition>
-        <argsstring>(const Equinoctial&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator==</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator==</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Checks if two <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> objects are equal. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> objects are equal, false otherwise. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="219" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="134" bodyend="140"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1add52713c4c3324175ab1be2ba39a9880" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Equinoctial&lt; _frame_ &gt;::operator!=</definition>
-        <argsstring>(const Equinoctial&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator!=</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator!=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Checks if two <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> objects are not equal. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> objects are not equal, false otherwise. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="227" column="10" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="143" bodyend="146"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ac500d538a43b085653e89af2f05798e2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator+</definition>
-        <argsstring>(const Equinoctial&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator+</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator+</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Adds two <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> objects. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> sum. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="235" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="151" bodyend="161"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a593d8eaf156e2f4574c2e20c89daed2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> &amp;</type>
-        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator+=</definition>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a2ba8be190e77f5ac6c4d9176cdabdc58" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Equinoctial&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
         <argsstring>(const Equinoctial&lt; _frame_ &gt; &amp;other)</argsstring>
-        <name>operator+=</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator+=</qualifiedname>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Equinoctial::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
-<para>Adds another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object to the current one. </para>
+<para>Copy assignment operator for the Derived_T. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -729,30 +605,30 @@
 <parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object </para>
+<para>The Derived_T to copy from. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object after addition. </para>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="243" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="163" bodyend="172"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="98" bodyend="102"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1aa4c8daeae46ca9a3043eb9275e2f399e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator-</definition>
-        <argsstring>(const Equinoctial&lt; _frame_ &gt; &amp;other) const</argsstring>
-        <name>operator-</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator-</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a0c6a701309c536cd7dcddcb6390cbfdc" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Equinoctial&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(Equinoctial&lt; _frame_ &gt; &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Equinoctial::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
-<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object from the current one. </para>
+<para>Move assignment operator for the Derived_T. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -760,603 +636,97 @@
 <parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object </para>
+<para>The Derived_T to move from. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> after subtraction. </para>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="251" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="175" bodyend="185"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="110" bodyend="114"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1afa3ad543111631c6a0970cfed24db59b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> &amp;</type>
-        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator-=</definition>
-        <argsstring>(const Equinoctial&lt; _frame_ &gt; &amp;other)</argsstring>
-        <name>operator-=</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator-=</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a83af669b824e9fc885b00a04ae9b1487" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Equinoctial&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Equinoctial::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>const Derived_U &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
-<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object from the current one. </para>
+<para>Copy assignment operator for compatible Derived_Ts. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object </para>
+<para>The Derived_T to copy from. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object after subtraction. </para>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="259" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="187" bodyend="196"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="125" bodyend="129"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ac4d663f04fc6030a06807e1b8bbc7b0c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator*</definition>
-        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
-        <name>operator*</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator*</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a83c5adbd8a374555b4c833208eb40b4d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::OrbitalElementsInterface&lt; Equinoctial&lt; _frame_ &gt;, Elements_T &gt;::operator=</definition>
+        <argsstring>(Derived_U &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Equinoctial::operator=</qualifiedname>
         <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>multiplier</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to multiply with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> after multiplication. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="267" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="199" bodyend="202"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a27e051f78bb1919a7ebc0af8e564d320" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> &amp;</type>
-        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator*=</definition>
-        <argsstring>(const Unitless &amp;multiplier)</argsstring>
-        <name>operator*=</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator*=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>multiplier</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to multiply with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object after multiplication. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="275" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="204" bodyend="213"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1aa70aef4efac7a5265da02dc201c00ef6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref>&lt; _frame_ &gt;</type>
-        <definition>EquinoctialPartial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator/</definition>
-        <argsstring>(const Time &amp;time) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator/</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>time</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector by a time. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>time</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time value to divide by </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref> after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="283" column="24" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="216" bodyend="219"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a4b893ceba6c25ceb0770ccf86f78f1cd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator/</definition>
-        <argsstring>(const Unitless &amp;divisor) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator/</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>divisor</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to divide with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="291" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="222" bodyend="225"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a5ef26ed4b24b627b9844e030c8bbdf81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> &amp;</type>
-        <definition>Equinoctial&lt; _frame_ &gt; &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::operator/=</definition>
-        <argsstring>(const Unitless &amp;divisor)</argsstring>
-        <name>operator/=</name>
-        <qualifiedname>astrea::astro::Equinoctial::operator/=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>divisor</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to divide with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="299" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="228" bodyend="237"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a6c15c19826648a7106994a8cd18a7eee" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Distance &amp;</type>
-        <definition>const Distance &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_semilatus</definition>
-        <argsstring>() const</argsstring>
-        <name>get_semilatus</name>
-        <qualifiedname>astrea::astro::Equinoctial::get_semilatus</qualifiedname>
-        <briefdescription>
-<para>Get the semilatus value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>const Distance&amp; Reference to the semilatus component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="306" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="306" bodyend="306"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a1643ddd1131d1eafde089b52e2b83086" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Unitless &amp;</type>
-        <definition>const Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_f</definition>
-        <argsstring>() const</argsstring>
-        <name>get_f</name>
-        <qualifiedname>astrea::astro::Equinoctial::get_f</qualifiedname>
-        <briefdescription>
-<para>Get the f value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>const Unitless&amp; Reference to the f component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="313" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="313" bodyend="313"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1aae1e1dba56ca7577c13a1534af89b35b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Unitless &amp;</type>
-        <definition>const Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_g</definition>
-        <argsstring>() const</argsstring>
-        <name>get_g</name>
-        <qualifiedname>astrea::astro::Equinoctial::get_g</qualifiedname>
-        <briefdescription>
-<para>Get the g value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>const Unitless&amp; Reference to the g component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="320" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="320" bodyend="320"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a709ae07d33621b013c7a6ec78dc7176e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Unitless &amp;</type>
-        <definition>const Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_h</definition>
-        <argsstring>() const</argsstring>
-        <name>get_h</name>
-        <qualifiedname>astrea::astro::Equinoctial::get_h</qualifiedname>
-        <briefdescription>
-<para>Get the h value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>const Unitless&amp; Reference to the h component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="327" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="327" bodyend="327"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1add8ce41d82f1d99718c8f886253dd15b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Unitless &amp;</type>
-        <definition>const Unitless &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_k</definition>
-        <argsstring>() const</argsstring>
-        <name>get_k</name>
-        <qualifiedname>astrea::astro::Equinoctial::get_k</qualifiedname>
-        <briefdescription>
-<para>Get the k value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>const Unitless&amp; Reference to the k component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="334" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="334" bodyend="334"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a1362d84675e2f69c22313134c603b230" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Angle &amp;</type>
-        <definition>const Angle &amp; astrea::astro::Equinoctial&lt; _frame_ &gt;::get_true_longitude</definition>
-        <argsstring>() const</argsstring>
-        <name>get_true_longitude</name>
-        <qualifiedname>astrea::astro::Equinoctial::get_true_longitude</qualifiedname>
-        <briefdescription>
-<para>Get the true longitude value of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>const Angle&amp; Reference to the true longitude component of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="341" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="341" bodyend="341"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1aad44cf5750c25373f971fe47102f3c74" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; double &gt;</type>
-        <definition>std::vector&lt; double &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::force_to_double_vector</definition>
-        <argsstring>() const</argsstring>
-        <name>force_to_double_vector</name>
-        <qualifiedname>astrea::astro::Equinoctial::force_to_double_vector</qualifiedname>
-        <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector to a vector of unitless values. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>std::vector&lt;Unitless&gt; Vector containing the semilatus, f, g, h, k, and true longitude components of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="348" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="257" bodyend="265"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ad9ff3618f3f31425bda6c4996a528b30" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::interpolate</definition>
-        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Equinoctial&lt; _frame_ &gt; &amp;other, const GravParam &amp;mu, const Time &amp;targetTime) const</argsstring>
-        <name>interpolate</name>
-        <qualifiedname>astrea::astro::Equinoctial::interpolate</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>thisTime</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>otherTime</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
+          <type>Derived_U &amp;&amp;</type>
           <declname>other</declname>
         </param>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>targetTime</declname>
-        </param>
         <briefdescription>
-<para>Interpolates the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector between two time instances. </para>
+<para>Move assignment operator for compatible Derived_Ts. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
+<para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>thisTime</parametername>
+<parametername>elements_u</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Time of the current state </para>
+<para>The types of the elements in the other Derived_T. </para>
 </parameterdescription>
 </parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>otherTime</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time of the other state </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object to interpolate with </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The gravitational parameter to use for the interpolation </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>targetTime</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time of the target state </para>
+<para>The Derived_T to move from. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> Interpolated <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="361" column="9" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="242" bodyend="254"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1acd9c806ed2f7439b797e58b6698f0164" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::LEO</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>LEO</name>
-        <qualifiedname>astrea::astro::Equinoctial::LEO</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for a LEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> Predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector for a LEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="123" column="24" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="33" bodyend="36"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1afb3b47d8d45587d044474ae7dd7dffe9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::LMEO</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>LMEO</name>
-        <qualifiedname>astrea::astro::Equinoctial::LMEO</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for a LMEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> Predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector for a LMEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="133" column="24" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="38" bodyend="41"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ae5b95427d45789d7223429225c77af70" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::GPS</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>GPS</name>
-        <qualifiedname>astrea::astro::Equinoctial::GPS</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for a GPS orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> Predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector for a GPS orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="143" column="24" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="43" bodyend="46"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a2c2e463490642fb2cd1374a0f28ca136" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::HMEO</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>HMEO</name>
-        <qualifiedname>astrea::astro::Equinoctial::HMEO</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for a HMEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> Predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector for a HMEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="153" column="24" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="48" bodyend="51"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a0fb8fba7741da4eea3333137aabd4980" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::GEO</definition>
-        <argsstring>(const GravParam &amp;mu)</argsstring>
-        <name>GEO</name>
-        <qualifiedname>astrea::astro::Equinoctial::GEO</qualifiedname>
-        <param>
-          <type>const GravParam &amp;</type>
-          <declname>mu</declname>
-        </param>
-        <briefdescription>
-<para>A static method to create <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for a GEO orbit. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>This method return predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vectors for various types of orbits.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>mu</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Gravitational parameter of the central body </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> Predefined <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector for a GEO orbit. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="163" column="24" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="53" bodyend="56"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a1907570e53d0be1df873168367f70486" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref></type>
-        <definition>Equinoctial&lt; _frame_ &gt; astrea::astro::Equinoctial&lt; _frame_ &gt;::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::Equinoctial::from_double_vector</qualifiedname>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-<para>Creates a <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object from a vector of unitless values. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>vec</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Vector containing the components of the <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state vector. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> Constructed <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> object. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="377" column="24" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="268" bodyend="276"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="140" bodyend="144"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1365,54 +735,87 @@
     <detaileddescription>
 <para>The equinoctial elements are a set of orbital elements that are particularly useful for describing orbits in a way that avoids singularities, especially for near-circular orbits. They are defined in terms of the semilatus rectum and the components of the eccentricity vector. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="39" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="39" bodyend="378"/>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::Equinoctial&lt; _frame_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Equinoctial"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::OrbitalElementsInterface&lt; Equinoctial&lt; _frame_ &gt;, Distance, Unitless, Unitless, Unitless, Unitless, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::Equinoctial&lt; _frame_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Equinoctial"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::OrbitalElementsInterface&lt; Equinoctial&lt; _frame_ &gt;, Distance, Unitless, Unitless, Unitless, Unitless, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="41" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="42" bodyend="213"/>
     <listofallmembers>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1adb3a86afe5f010b1a311e5883edf93de" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>_f</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a1bce45384d035384357b5b46887c3b24" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>_g</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a877b1e4d09de88fc7d1cf60b0d108a1d" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>_h</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a2cff6e64a00be8d0db27daf4dd061c78" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>_k</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1ab136abf00f393d938db03034c9b13bda" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>_semilatus</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a23472f536f374e2dc6fa5e4c75f208f1" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>_trueLongitude</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a74c49483c4ae5c887b1e37231f38e1a5" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>BaseType</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a1165c83076e14c100d523280f0a92d72" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Equinoctial</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1ab6dd634b3e409cc9875e26154eb052d2" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Equinoctial</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ab3ef3325507b334245c21810322c4900" prot="protected" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ade07ac140f0423628115f9dd239f10a3" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a77b06624ecbc334892e5ab94499be766" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a03b0868b00b6c556234109a55491d902" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>dot</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Equinoctial</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1ad910849957b7f38b6785be3e4f88e1ca" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Equinoctial</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1aef381290e5826071f16bbe595aec4889" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Equinoctial</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a545ad3df72e6acd628234ea5bc80aaa8" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Equinoctial</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1ab70b754f0a23f6c97951d8cd4bf5d2f7" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Equinoctial</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1af390d2029e61eadd217801b4a22bb3e9" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Equinoctial</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1aacf330dc7b409f67726651b8e85d4e07" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Equinoctial</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1aad44cf5750c25373f971fe47102f3c74" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a599d3ba3c64173bb0d10e8176a83a137" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1add3164a042276e0c7ae0247e6503eaec" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0dd56910a8fb22554df3c550fc4e133f" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a1907570e53d0be1df873168367f70486" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>from_double_vector</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a0fb8fba7741da4eea3333137aabd4980" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>GEO</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af3a2d7595b06cd3ce474cb45b075deab" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a7014ae77ebc41f15dc70c73757098d77" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_f</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1a1643ddd1131d1eafde089b52e2b83086" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_f</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a4364ab96087f4de81f5d6127d2656b5c" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_g</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1aae1e1dba56ca7577c13a1534af89b35b" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_g</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a0c75ff2879ed963a05065251aa4ef098" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_h</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1a709ae07d33621b013c7a6ec78dc7176e" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_h</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1add7540190685ba28c921cf61e975cf28" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_k</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1add8ce41d82f1d99718c8f886253dd15b" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_k</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a8da8eccd5c185bedc497a7327545b8ef" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_semilatus</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1a6c15c19826648a7106994a8cd18a7eee" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_semilatus</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1abf0984d999880ab922008d51db96fd08" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_true_longitude</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1a1362d84675e2f69c22313134c603b230" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_true_longitude</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1ae5b95427d45789d7223429225c77af70" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>GPS</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a2c2e463490642fb2cd1374a0f28ca136" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>HMEO</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>in_frame</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1ad9ff3618f3f31425bda6c4996a528b30" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>interpolate</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1acd9c806ed2f7439b797e58b6698f0164" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>LEO</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1afb3b47d8d45587d044474ae7dd7dffe9" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>LMEO</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1add52713c4c3324175ab1be2ba39a9880" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator!=</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1ac4d663f04fc6030a06807e1b8bbc7b0c" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator*</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a27e051f78bb1919a7ebc0af8e564d320" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator*=</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1ac500d538a43b085653e89af2f05798e2" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator+</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a593d8eaf156e2f4574c2e20c89daed2a" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator+=</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1aa4c8daeae46ca9a3043eb9275e2f399e" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator-</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1afa3ad543111631c6a0970cfed24db59b" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator-=</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1aa70aef4efac7a5265da02dc201c00ef6" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a4b893ceba6c25ceb0770ccf86f78f1cd" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a5ef26ed4b24b627b9844e030c8bbdf81" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3834ac20ea1b672132e8f47a82bda2c3" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>interpolate</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1afe97e3e4143064d32813894c35c4abb3" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2349d7a211a72ecdff582b9383dcc0e6" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af51382d8d1505591c7b64a48b98af375" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a5580badc02626325b3a943702285e5c7" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3297eb8aea8de9fb0607a92d6be9410f" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1aa711a5195088e02f062509280cd4ef00" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a72f14b3fd8c6dbdaab927b46c4b6d924" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a6e503a6323c018ec0f9de09004ad5d20" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a96f4fdab9465c9cad3e498874805b13a" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a42c24b6337c6becdf2342fff8daa419c" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a6d88b727236db2bbd6cb1d286efa4d21" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator/=</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1aec6a2805ba15d073359cb90a6bb97a2a" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator&lt;&lt;</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a28097b5a6e6e447052554a5fd0c7f875" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a9aa45155c756e3cf0af1686338095e8a" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1a60ab7f31289907e0460cd5762022d850" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator==</name></member>
-      <member refid="classastrea_1_1astro_1_1Equinoctial_1ac71ddc6f2d42864c6ea75240b1086ffc" prot="private" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>OrbitalElements</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a2ba8be190e77f5ac6c4d9176cdabdc58" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a0c6a701309c536cd7dcddcb6390cbfdc" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a83af669b824e9fc885b00a04ae9b1487" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1a83c5adbd8a374555b4c833208eb40b4d" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af5fd5211a01061a088dd447225825b1f" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a970aad37822555171c4c25cf61fe3bda" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a522df17386962ec4a93801cc0bff7668" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>OrbitalElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ad2a90b244bf3d13bc40b969648100f62" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>OrbitalElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1Equinoctial_1ac9fea04c3ac48eb1459a1e4510d2f019" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>Self</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af8d202cdc4fd314ba2899997c7369b73" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>transpose</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1a0a4b0ed573b7e2c081654f813a79cf05" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>~Equinoctial</name></member>
+      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1aa5775efe29dab5e705fe6f6c3ccebc5a" prot="public" virt="virtual"><scope>astrea::astro::Equinoctial</scope><name>~OrbitalElementsInterface</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

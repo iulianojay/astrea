@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="conceptastrea_1_1astro_1_1IsAttitude" kind="concept">
     <compoundname>astrea::astro::IsAttitude</compoundname>
     <includes refid="Attitude_8hpp" local="no">Attitude.hpp</includes>
@@ -15,7 +15,7 @@ concept <ref refid="conceptastrea_1_1astro_1_1IsAttitude" kindref="compound">ast
     std::is_copy_constructible&lt;T&gt;::value;
     std::is_move_constructible&lt;T&gt;::value;
     std::is_destructible&lt;T&gt;::value;
-    requires !std::is_same&lt;T, Attitude&gt;::value;
+    requires !std::is_same&lt;T, <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref>&gt;::value;
 }    </initializer>
     <briefdescription>
 <para>Concept to check if a type is an attitude type. </para>

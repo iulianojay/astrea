@@ -8,7 +8,7 @@
 
 
 
-[_**Viewer**_](classastrea_1_1trace_1_1Viewer.md) _class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,_[_**AccessObject**_](classastrea_1_1trace_1_1AccessObject.md) _, and SensorPlatform. It provides functionality to manage sensors and access rights for the spacecraft._
+[_**Viewer**_](classastrea_1_1trace_1_1Viewer.md) _class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,_[_**AccessObject**_](classastrea_1_1trace_1_1AccessObject.md) _, and_[_**SensorPlatform**_](namespaceastrea_1_1trace.md#typedef-sensorplatform) _. It provides functionality to manage sensors and access rights for the spacecraft._
 
 * `#include <Viewer.hpp>`
 
@@ -75,11 +75,11 @@ Inherits the following classes: astro::Spacecraft,  [astrea::trace::AccessObject
 | ---: | :--- |
 |   | [**Viewer**](#function-viewer-12) () = default<br>_Default constructor for_ [_**Viewer**_](classastrea_1_1trace_1_1Viewer.md) _._ |
 |   | [**Viewer**](#function-viewer-22) (const astro::GeneralPerturbations & gp) <br>_Constructor for_ [_**Viewer**_](classastrea_1_1trace_1_1Viewer.md) _with GeneralPerturbations._ |
-| virtual std::size\_t | [**get\_id**](#function-get_id) () const<br>_Get the viewer ID._  |
+| virtual std::size\_t | [**get\_id**](#function-get_id) () override const<br>_Get the viewer ID._  |
 |  Mass | [**get\_mass**](#function-get_mass) (const astro::State & state) override const<br>_Get the mass of the viewer._  |
 |  std::string | [**get\_name**](#function-get_name) () const<br>_Get the name of the viewer._  |
-|  astro::RadiusVector&lt; astro::frames::earth::icrf &gt; | [**get\_position**](#function-get_position) (const astro::Date & date) const<br>_Get the inertial position of the viewer._  |
-|  astro::VelocityVector&lt; astro::frames::earth::icrf &gt; | [**get\_velocity**](#function-get_velocity) (const astro::Date & date) const<br>_Get the inertial velocity of the viewer._  |
+|  astro::RadiusVector&lt; astro::frames::earth::icrf &gt; | [**get\_position**](#function-get_position) (const astro::Date & date) override const<br>_Get the inertial position of the viewer._  |
+|  astro::VelocityVector&lt; astro::frames::earth::icrf &gt; | [**get\_velocity**](#function-get_velocity) (const astro::Date & date) override const<br>_Get the inertial velocity of the viewer._  |
 |   | [**~Viewer**](#function-viewer) () = default<br>_Default destructor for_ [_**Viewer**_](classastrea_1_1trace_1_1Viewer.md) _._ |
 
 
@@ -206,7 +206,7 @@ inline astrea::trace::Viewer::Viewer (
 
 _Get the viewer ID._ 
 ```C++
-inline virtual std::size_t astrea::trace::Viewer::get_id () const
+inline virtual std::size_t astrea::trace::Viewer::get_id () override const
 ```
 
 
@@ -287,7 +287,7 @@ _Get the inertial position of the viewer._
 ```C++
 inline astro::RadiusVector< astro::frames::earth::icrf > astrea::trace::Viewer::get_position (
     const astro::Date & date
-) const
+) override const
 ```
 
 
@@ -321,7 +321,7 @@ _Get the inertial velocity of the viewer._
 ```C++
 inline astro::VelocityVector< astro::frames::earth::icrf > astrea::trace::Viewer::get_velocity (
     const astro::Date & date
-) const
+) override const
 ```
 
 

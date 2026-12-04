@@ -96,10 +96,10 @@ _The_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _class
 | Type | Name |
 | ---: | :--- |
 |   | [**PayloadPlatform**](#function-payloadplatform-13) () = default<br>_Default constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
-|   | [**PayloadPlatform**](#function-payloadplatform-23) (const [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) & other) <br>_Copy constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
-|   | [**PayloadPlatform**](#function-payloadplatform-33) ([**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) && other) noexcept<br>_Move constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
-|  [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) & | [**operator=**](#function-operator) (const [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) & other) <br>_Copy assignment operator for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
-|  [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) & | [**operator=**](#function-operator_1) ([**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) && other) noexcept<br>_Move assignment operator for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
+|   | [**PayloadPlatform**](#function-payloadplatform-23) (const PayloadPlatform & other) <br>_Copy constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
+|   | [**PayloadPlatform**](#function-payloadplatform-33) (PayloadPlatform && other) noexcept<br>_Move constructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
+|  [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-13) & | [**operator=**](#function-operator) (const [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-13) & other) <br>_Copy assignment operator for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
+|  [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-13) & | [**operator=**](#function-operator_1) ([**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md#function-payloadplatform-13) && other) noexcept<br>_Move assignment operator for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
 |  void | [**reset\_payload\_parentage**](#function-reset_payload_parentage) () <br>_Resets the parentage of all payloads attached to the platform to this._  |
 | virtual  | [**~PayloadPlatform**](#function-payloadplatform) () = default<br>_Default destructor for_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _._ |
 
@@ -289,7 +289,7 @@ virtual RadiusVector < frames::primary > astrea::astro::PayloadPlatform::get_pos
 
 **Returns:**
 
-RadiusVector&lt;frames::primary&gt; Position of the platform. 
+[**RadiusVector&lt;frames::primary&gt;**](namespaceastrea_1_1astro.md#typedef-radiusvector) Position of the platform. 
 
 
 
@@ -323,7 +323,7 @@ virtual VelocityVector < frames::primary > astrea::astro::PayloadPlatform::get_v
 
 **Returns:**
 
-VelocityVector&lt;frames::primary&gt; Velocity of the platform. 
+[**VelocityVector&lt;frames::primary&gt;**](namespaceastrea_1_1astro.md#typedef-velocityvector) Velocity of the platform. 
 
 
 

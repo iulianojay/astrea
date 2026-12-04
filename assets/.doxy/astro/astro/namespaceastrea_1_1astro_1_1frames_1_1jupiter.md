@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::jupiter::icrf**](structastrea_1_1astro_1_1frames_1_1jupiter_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::jupiter::j2000**](structastrea_1_1astro_1_1frames_1_1jupiter_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
-|  [**astrea::astro::frames::jupiter::jupiter\_fixed**](structastrea_1_1astro_1_1frames_1_1jupiter_1_1jupiter__fixed.md) | [**jupiter\_fixed**](#variable-jupiter_fixed)  <br> |
+|  astrea::astro::frames::jupiter::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::jupiter::j2000 | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::jupiter::jupiter\_fixed | [**jupiter\_fixed**](#variable-jupiter_fixed)  <br> |
 
 
 

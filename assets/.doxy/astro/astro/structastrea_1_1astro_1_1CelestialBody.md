@@ -59,8 +59,8 @@ Inherits the following classes: [astrea::astro::Origin&lt; \_name\_, \_parent\_ 
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr [**GeocentricAxes**](structastrea_1_1astro_1_1GeocentricAxes.md)&lt; \_name\_ &gt; | [**geocentric\_axes**](#variable-geocentric_axes)   = `{}`<br> |
-|  constexpr [**ReferenceAxes**](structastrea_1_1astro_1_1ReferenceAxes.md)&lt; \_name\_ &gt; | [**reference\_axes**](#variable-reference_axes)   = `{}`<br> |
+|  [**GeocentricAxes**](structastrea_1_1astro_1_1GeocentricAxes.md)&lt; \_name\_ &gt; | [**geocentric\_axes**](#variable-geocentric_axes)   = `{}`<br> |
+|  [**ReferenceAxes**](structastrea_1_1astro_1_1ReferenceAxes.md)&lt; \_name\_ &gt; | [**reference\_axes**](#variable-reference_axes)   = `{}`<br> |
 
 
 ## Public Static Attributes inherited from astrea::astro::Origin< _name_, _parent_ >
@@ -69,8 +69,8 @@ See [astrea::astro::Origin&lt; \_name\_, \_parent\_ &gt;](structastrea_1_1astro_
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**name**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md#variable-name)   = `\_name\_`<br>_The name of the origin._  |
-|  constexpr auto | [**parent**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md#variable-parent)   = `\_parent\_`<br>_The parent origin of this origin, if any._  |
+|  auto | [**name**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md#variable-name)   = `\_name\_`<br>_The name of the origin._  |
+|  auto | [**parent**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md#variable-parent)   = `\_parent\_`<br>_The parent origin of this origin, if any._  |
 
 
 
@@ -245,7 +245,7 @@ See [astrea::astro::Origin&lt; \_name\_, \_parent\_ &gt;](structastrea_1_1astro_
 ### variable geocentric\_axes 
 
 ```C++
-constexpr GeocentricAxes<_name_> astrea::astro::CelestialBody< _name_, _parent_ >::geocentric_axes;
+GeocentricAxes<_name_> astrea::astro::CelestialBody< _name_, _parent_ >::geocentric_axes;
 ```
 
 
@@ -258,7 +258,7 @@ constexpr GeocentricAxes<_name_> astrea::astro::CelestialBody< _name_, _parent_ 
 ### variable reference\_axes 
 
 ```C++
-constexpr ReferenceAxes<_name_> astrea::astro::CelestialBody< _name_, _parent_ >::reference_axes;
+ReferenceAxes<_name_> astrea::astro::CelestialBody< _name_, _parent_ >::reference_axes;
 ```
 
 

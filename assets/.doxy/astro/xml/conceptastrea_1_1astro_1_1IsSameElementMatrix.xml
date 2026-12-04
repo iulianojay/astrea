@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsSameElementMatrix" kind="concept">
+    <compoundname>astrea::astro::IsSameElementMatrix</compoundname>
+    <includes refid="element__matrix__concepts_8hpp" local="no">element_matrix_concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T1</type>
+      </param>
+      <param>
+        <type>typename T2</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T1, typename T2&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsSameElementMatrix" kindref="compound">astrea::astro::IsSameElementMatrix</ref> = 
+    <ref refid="structastrea_1_1astro_1_1ElementMatrixElementTypes" kindref="compound">ElementMatrixElementTypes</ref>&lt;T1&gt;::is_element_matrix &amp;&amp; <ref refid="structastrea_1_1astro_1_1ElementMatrixElementTypes" kindref="compound">ElementMatrixElementTypes</ref>&lt;T2&gt;::is_element_matrix &amp;&amp;
+    std::is_same_v&lt;typename <ref refid="structastrea_1_1astro_1_1ElementMatrixElementTypes" kindref="compound">ElementMatrixElementTypes</ref>&lt;T1&gt;::type, typename <ref refid="structastrea_1_1astro_1_1ElementMatrixElementTypes" kindref="compound">ElementMatrixElementTypes</ref>&lt;T2&gt;::type&gt;    </initializer>
+    <briefdescription>
+<para>Concept to check if two ElementMatrix types have the same element types in order. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="55" column="1"/>
+  </compounddef>
+</doxygen>

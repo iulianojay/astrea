@@ -11,6 +11,8 @@
 
 
 * `#include <trace/analysis/stats/FoldsOfCoverage.hpp>`
+* `#include <algorithm>`
+* `#include <cmath>`
 * `#include <trace/risesets/AccessArray.hpp>`
 
 

@@ -40,6 +40,7 @@ _A class for detecting events in the astrea astro platform._ [More...](#detailed
 
 | Type | Name |
 | ---: | :--- |
+| struct | [**EventDetectionResult**](structastrea_1_1astro_1_1EventDetectionResult.md) <br> |
 | class | [**EventDetector**](classastrea_1_1astro_1_1EventDetector.md) <br>_A class for detecting events in the astrea astro platform._  |
 
 

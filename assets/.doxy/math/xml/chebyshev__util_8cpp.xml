@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="chebyshev__util_8cpp" kind="file" language="C++">
     <compoundname>chebyshev_util.cpp</compoundname>
     <includes refid="chebyshev__util_8hpp" local="no">math/chebyshev_util.hpp</includes>
@@ -17,11 +17,16 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
       </node>
       <node id="3">
         <label>array</label>
       </node>
       <node id="4">
+        <label>cmath</label>
+      </node>
+      <node id="5">
         <label>stdexcept</label>
       </node>
     </incdepgraph>

@@ -11,10 +11,8 @@
 _A clock implementation for Barycentric Coordinate Time (TCB)._ [More...](#detailed-description)
 
 * `#include <chrono>`
-* `#include <numbers>`
 * `#include <ratio>`
 * `#include <astro/time/clocks/BarycentricDynamicalTimeClock.hpp>`
-* `#include <astro/time/clocks/JulianDateClock.hpp>`
 
 
 

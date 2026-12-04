@@ -86,7 +86,7 @@ Inherited by the following classes: [astrea::astro::Origin&lt; \_name\_ &gt;](st
 _Checks if two frames are equivalent, considering their parent frames and any fixed offsets (spatial or angular)._ 
 ```C++
 template<IsOrigin Lhs, IsOrigin Rhs>
-inline consteval bool astrea::astro::detail::OriginBase::equivalent (
+inline bool astrea::astro::detail::OriginBase::equivalent (
     Lhs lhs,
     Rhs rhs
 ) 
@@ -130,7 +130,7 @@ true if both frames are equivalent, false otherwise.
 
 ```C++
 template<IsOrigin Lhs, IsOrigin Rhs>
-inline consteval bool astrea::astro::detail::OriginBase::operator== (
+inline bool astrea::astro::detail::OriginBase::operator== (
     Lhs,
     Rhs
 ) 

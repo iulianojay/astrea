@@ -52,38 +52,37 @@ _Class representing a set of orbital elements._ [More...](#detailed-description)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**OrbitalElements**](#function-orbitalelements-14) () <br>_Default constructor initializing to Cartesian&lt;frames::primary&gt; elements._  |
-|   | [**OrbitalElements**](#function-orbitalelements-24) ([**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; frame &gt; elements) <br>_Constructor initializing with Cartesian&lt;frame&gt; elements._  |
-|   | [**OrbitalElements**](#function-orbitalelements-34) ([**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; frame &gt; elements) <br>_Constructor initializing with Keplerian&lt;frame&gt; elements._  |
-|   | [**OrbitalElements**](#function-orbitalelements-44) ([**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; frame &gt; elements) <br>_Constructor initializing with Equinoctial&lt;frame&gt; elements._  |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & | [**convert\_to\_set**](#function-convert_to_set-14) (const std::size\_t idx, const GravParam & mu) <br>_Converts the current orbital elements to a specific type._  |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) | [**convert\_to\_set**](#function-convert_to_set-24) (const std::size\_t idx, const GravParam & mu) const<br>_Converts the current orbital elements to a specific type._  |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & | [**convert\_to\_set**](#function-convert_to_set-34) (const GravParam & mu) <br>_Converts the current orbital elements to a specific type._  |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) | [**convert\_to\_set**](#function-convert_to_set-44) (const GravParam & mu) const<br>_Converts the current orbital elements to a specific type._  |
+|   | [**OrbitalElements**](#function-orbitalelements-14) () <br>_Default constructor initializing to_ [_**Cartesian&lt;frames::primary&gt;**_](classastrea_1_1astro_1_1Cartesian.md) _elements._ |
+|   | [**OrbitalElements**](#function-orbitalelements-24) ([**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; frame &gt; elements) <br>_Constructor initializing with_ [_**Cartesian&lt;frame&gt;**_](classastrea_1_1astro_1_1Cartesian.md) _elements._ |
+|   | [**OrbitalElements**](#function-orbitalelements-34) ([**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; frame &gt; elements) <br>_Constructor initializing with_ [_**Keplerian&lt;frame&gt;**_](classastrea_1_1astro_1_1Keplerian.md) _elements._ |
+|   | [**OrbitalElements**](#function-orbitalelements-44) ([**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; frame &gt; elements) <br>_Constructor initializing with_ [_**Equinoctial&lt;frame&gt;**_](classastrea_1_1astro_1_1Equinoctial.md) _elements._ |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & | [**convert\_to\_set**](#function-convert_to_set-14) (const std::size\_t idx, const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam & mu) <br>_Converts the current orbital elements to a specific type._  |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) | [**convert\_to\_set**](#function-convert_to_set-24) (const std::size\_t idx, const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam & mu) const<br>_Converts the current orbital elements to a specific type._  |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & | [**convert\_to\_set**](#function-convert_to_set-34) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam & mu) <br>_Converts the current orbital elements to a specific type._  |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) | [**convert\_to\_set**](#function-convert_to_set-44) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam & mu) const<br>_Converts the current orbital elements to a specific type._  |
 |  const ElementVariant & | [**extract**](#function-extract-12) () const<br>_Extracts the underlying orbital elements as a variant._  |
 |  ElementVariant & | [**extract**](#function-extract-22) () <br>_Extracts the underlying orbital elements as a variant._  |
 |  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _to a vector of Unitless values._ |
-|  T | [**in\_element\_set**](#function-in_element_set) (const GravParam & mu) const<br>_Converts the current orbital elements to a specified type._  |
-|  auto | [**in\_frame**](#function-in_frame) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam & mu) const<br>_Converts all held orbital elements to the specified frame._  |
-|  constexpr std::size\_t | [**index**](#function-index) () const<br>_Returns the index of the current orbital elements in the variant._  |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & other, const GravParam & mu, const Time & targetTime) const<br>_Interpolates between two_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _at a given time._ |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) | [**operator\***](#function-operator) (const Unitless & multiplier) const<br>_Multiplies the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by a scalar._ |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & | [**operator\*=**](#function-operator_1) (const Unitless & multiplier) <br>_Multiplies the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by a scalar._ |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) | [**operator+**](#function-operator_2) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & other) const<br>_Adds two_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _objects._ |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & | [**operator+=**](#function-operator_3) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & other) <br>_Adds another_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _object to the current one._ |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) | [**operator-**](#function-operator-) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & other) const<br>_Subtracts another_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _object from the current one._ |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & | [**operator-=**](#function-operator-_1) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & other) <br>_Subtracts another_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _object from the current one._ |
+|  T | [**in\_element\_set**](#function-in_element_set) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam & mu) const<br>_Converts the current orbital elements to a specified orbital elements type._  |
+|  std::size\_t | [**index**](#function-index) () const<br>_Returns the index of the current orbital elements in the variant._  |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & other, const Time & targetTime) const<br>_Interpolates between two_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _at a given time._ |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) | [**operator\***](#function-operator) (const Unitless & multiplier) const<br>_Multiplies the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by a scalar._ |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & | [**operator\*=**](#function-operator_1) (const Unitless & multiplier) <br>_Multiplies the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by a scalar._ |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) | [**operator+**](#function-operator_2) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & other) const<br>_Adds two_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _objects._ |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & | [**operator+=**](#function-operator_3) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & other) <br>_Adds another_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _object to the current one._ |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) | [**operator-**](#function-operator-) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & other) const<br>_Subtracts another_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _object from the current one._ |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & | [**operator-=**](#function-operator-_1) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & other) <br>_Subtracts another_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _object from the current one._ |
 |  [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) | [**operator/**](#function-operator_4) (const Time & divisor) const<br>_Divides the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by a time._ |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) | [**operator/**](#function-operator_5) (const Unitless & divisor) const<br>_Divides the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by a scalar._ |
-|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & | [**operator/=**](#function-operator_6) (const Unitless & divisor) <br>_Divides the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by a scalar._ |
-|  bool | [**operator==**](#function-operator_7) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & other) const<br>_Compares two_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _objects for equality._ |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) | [**operator/**](#function-operator_5) (const Unitless & divisor) const<br>_Divides the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by a scalar._ |
+|  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & | [**operator/=**](#function-operator_6) (const Unitless & divisor) <br>_Divides the_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by a scalar._ |
+|  bool | [**operator==**](#function-operator_7) (const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md#function-orbitalelements-14) & other) const<br>_Compares two_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _objects for equality._ |
 
 
 ## Public Static Functions
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr std::size\_t | [**get\_set\_id**](#function-get_set_id) () <br>_Returns the set ID for a specific type of orbital elements._  |
+|  std::size\_t | [**get\_set\_id**](#function-get_set_id) () <br>_Returns the set ID for a specific type of orbital elements._  |
 
 
 
@@ -124,7 +123,7 @@ This class encapsulates different types of orbital elements ([**Cartesian**](cla
 
 ### function OrbitalElements [1/4]
 
-_Default constructor initializing to Cartesian&lt;frames::primary&gt; elements._ 
+_Default constructor initializing to_ [_**Cartesian&lt;frames::primary&gt;**_](classastrea_1_1astro_1_1Cartesian.md) _elements._
 ```C++
 inline astrea::astro::OrbitalElements::OrbitalElements () 
 ```
@@ -138,7 +137,7 @@ inline astrea::astro::OrbitalElements::OrbitalElements ()
 
 ### function OrbitalElements [2/4]
 
-_Constructor initializing with Cartesian&lt;frame&gt; elements._ 
+_Constructor initializing with_ [_**Cartesian&lt;frame&gt;**_](classastrea_1_1astro_1_1Cartesian.md) _elements._
 ```C++
 template<IsFrame auto frame>
 inline astrea::astro::OrbitalElements::OrbitalElements (
@@ -166,7 +165,7 @@ inline astrea::astro::OrbitalElements::OrbitalElements (
 
 ### function OrbitalElements [3/4]
 
-_Constructor initializing with Keplerian&lt;frame&gt; elements._ 
+_Constructor initializing with_ [_**Keplerian&lt;frame&gt;**_](classastrea_1_1astro_1_1Keplerian.md) _elements._
 ```C++
 template<IsFrame auto frame>
 inline astrea::astro::OrbitalElements::OrbitalElements (
@@ -194,7 +193,7 @@ inline astrea::astro::OrbitalElements::OrbitalElements (
 
 ### function OrbitalElements [4/4]
 
-_Constructor initializing with Equinoctial&lt;frame&gt; elements._ 
+_Constructor initializing with_ [_**Equinoctial&lt;frame&gt;**_](classastrea_1_1astro_1_1Equinoctial.md) _elements._
 ```C++
 template<IsFrame auto frame>
 inline astrea::astro::OrbitalElements::OrbitalElements (
@@ -226,6 +225,7 @@ _Converts the current orbital elements to a specific type._
 ```C++
 OrbitalElements & astrea::astro::OrbitalElements::convert_to_set (
     const std::size_t idx,
+    const Date & epoch,
     const GravParam & mu
 ) 
 ```
@@ -244,6 +244,7 @@ OrbitalElements & astrea::astro::OrbitalElements::convert_to_set (
 **Parameters:**
 
 
+* `epoch` The epoch to use for the conversion. 
 * `mu` The gravitational parameter to use for the conversion. 
 
 
@@ -268,6 +269,7 @@ _Converts the current orbital elements to a specific type._
 ```C++
 OrbitalElements astrea::astro::OrbitalElements::convert_to_set (
     const std::size_t idx,
+    const Date & epoch,
     const GravParam & mu
 ) const
 ```
@@ -286,6 +288,7 @@ OrbitalElements astrea::astro::OrbitalElements::convert_to_set (
 **Parameters:**
 
 
+* `epoch` The epoch to use for the conversion. 
 * `mu` The gravitational parameter to use for the conversion. 
 
 
@@ -310,6 +313,7 @@ _Converts the current orbital elements to a specific type._
 ```C++
 template<IsOrbitalElements T>
 inline OrbitalElements & astrea::astro::OrbitalElements::convert_to_set (
+    const Date & epoch,
     const GravParam & mu
 ) 
 ```
@@ -328,6 +332,7 @@ inline OrbitalElements & astrea::astro::OrbitalElements::convert_to_set (
 **Parameters:**
 
 
+* `epoch` The epoch to use for the conversion. 
 * `mu` The gravitational parameter to use for the conversion. 
 
 
@@ -352,6 +357,7 @@ _Converts the current orbital elements to a specific type._
 ```C++
 template<IsOrbitalElements T>
 inline OrbitalElements astrea::astro::OrbitalElements::convert_to_set (
+    const Date & epoch,
     const GravParam & mu
 ) const
 ```
@@ -370,6 +376,7 @@ inline OrbitalElements astrea::astro::OrbitalElements::convert_to_set (
 **Parameters:**
 
 
+* `epoch` The epoch to use for the conversion. 
 * `mu` The gravitational parameter to use for the conversion. 
 
 
@@ -465,14 +472,18 @@ std::vector&lt;Unitless&gt; Vector containing the orbital elements as unitless v
 
 ### function in\_element\_set 
 
-_Converts the current orbital elements to a specified type._ 
+_Converts the current orbital elements to a specified orbital elements type._ 
 ```C++
 template<IsOrbitalElements T>
 inline T astrea::astro::OrbitalElements::in_element_set (
+    const Date & epoch,
     const GravParam & mu
 ) const
 ```
 
+
+
+Will convert frames if the target type is in a different frame than the current type.
 
 
 
@@ -481,6 +492,7 @@ inline T astrea::astro::OrbitalElements::in_element_set (
 
 
 * `mu` The gravitational parameter to use for the conversion. 
+* `epoch` The epoch to use for the conversion. 
 
 
 
@@ -498,58 +510,11 @@ The converted orbital elements.
 
 
 
-### function in\_frame 
-
-_Converts all held orbital elements to the specified frame._ 
-```C++
-template<IsFrame auto target_frame>
-inline auto astrea::astro::OrbitalElements::in_frame (
-    const Date & epoch,
-    const GravParam & mu
-) const
-```
-
-
-
-Visits the current element type and calls its in\_frame&lt;target\_frame&gt;(epoch, mu), returning a new [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) holding the converted elements.
-
-
-
-
-**Template parameters:**
-
-
-* `target_frame` The frame to convert into. 
-
-
-
-**Parameters:**
-
-
-* `epoch` The epoch at which to evaluate the frame transformation. 
-* `mu` The gravitational parameter of the central body. 
-
-
-
-**Returns:**
-
-The orbital elements expressed in the target frame. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
 ### function index 
 
 _Returns the index of the current orbital elements in the variant._ 
 ```C++
-inline constexpr std::size_t astrea::astro::OrbitalElements::index () const
+inline std::size_t astrea::astro::OrbitalElements::index () const
 ```
 
 
@@ -578,7 +543,6 @@ OrbitalElements astrea::astro::OrbitalElements::interpolate (
     const Time & thisTime,
     const Time & otherTime,
     const OrbitalElements & other,
-    const GravParam & mu,
     const Time & targetTime
 ) const
 ```
@@ -593,7 +557,6 @@ OrbitalElements astrea::astro::OrbitalElements::interpolate (
 * `thisTime` Time of the current state 
 * `otherTime` Time of the other state 
 * `other` Another [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) object to interpolate with 
-* `mu` The gravitational parameter to use for the interpolation 
 * `targetTime` The target time for interpolation 
 
 
@@ -966,7 +929,7 @@ false if the two [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.m
 _Returns the set ID for a specific type of orbital elements._ 
 ```C++
 template<typename T>
-static inline constexpr std::size_t astrea::astro::OrbitalElements::get_set_id () 
+static inline std::size_t astrea::astro::OrbitalElements::get_set_id () 
 ```
 
 

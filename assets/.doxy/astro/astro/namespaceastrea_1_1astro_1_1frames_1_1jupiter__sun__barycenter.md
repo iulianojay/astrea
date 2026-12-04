@@ -40,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::jupiter\_sun\_barycenter::jss**](structastrea_1_1astro_1_1frames_1_1jupiter__sun__barycenter_1_1jss.md) | [**jss**](#variable-jss)  <br> |
+|  astrea::astro::frames::jupiter\_sun\_barycenter::jss | [**jss**](#variable-jss)  <br> |
 
 
 

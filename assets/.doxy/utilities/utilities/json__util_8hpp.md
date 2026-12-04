@@ -12,6 +12,7 @@ _JSON utility functions for extracting and manipulating JSON data._ [More...](#d
 
 * `#include <iostream>`
 * `#include <optional>`
+* `#include <sstream>`
 * `#include <string>`
 * `#include <nlohmann/json.hpp>`
 

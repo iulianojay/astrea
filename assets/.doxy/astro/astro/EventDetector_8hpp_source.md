@@ -23,12 +23,19 @@
 namespace astrea {
 namespace astro {
 
+struct EventDetectionResult {
+    bool isTerminal;     
+    bool eventTriggered; 
+};
+
 class EventDetector {
 
     struct EventTracker {
+        uint8_t id;                    
         Event event;                   
         bool firstMeasurement;         
         Time previousTime;             
+        State previousState;           
         Unitless previousValue;        
         std::set<Time> detectionTimes; 
     };
@@ -48,14 +55,19 @@ class EventDetector {
 
     std::vector<Event> get_events() const;
 
-    bool detect_events(const Time& time, State& state, Vehicle& vehicle);
+    EventDetectionResult detect_and_trigger_events(Time& time, State& state, Vehicle& vehicle);
 
     gtl::btree_map<std::string, std::vector<Date>> get_event_times(const Date& epoch) const;
 
   private:
     std::vector<EventTracker> _eventTrackers; 
 
-    bool detect_event(const Time& time, const Unitless& value, EventTracker& tracker) const;
+    std::vector<uint8_t> detect_events(const Time& time, const State& state, const Vehicle& vehicle);
+
+    bool detect_zero_crossing(const Time& time, const Unitless& value, EventTracker& tracker) const;
+
+    std::tuple<Time, State>
+        find_zero_crossing_time(const Time& time, const EventTracker& tracker, const State& state, const Vehicle& vehicle) const;
 };
 
 } // namespace astro

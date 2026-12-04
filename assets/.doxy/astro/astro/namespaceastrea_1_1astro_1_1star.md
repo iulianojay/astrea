@@ -40,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::star::Sun**](structastrea_1_1astro_1_1star_1_1Sun.md) | [**Sun**](#variable-sun)  <br> |
+|  astrea::astro::star::Sun | [**Sun**](#variable-sun)  <br> |
 
 
 

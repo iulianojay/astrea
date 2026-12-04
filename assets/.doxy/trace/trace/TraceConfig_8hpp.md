@@ -10,11 +10,20 @@
 
 _Header file for trace configuration in the astrea trace library._ [More...](#detailed-description)
 
+* `#include <algorithm>`
+* `#include <cctype>`
+* `#include <cmath>`
+* `#include <numbers>`
+* `#include <optional>`
+* `#include <stdexcept>`
 * `#include <string>`
+* `#include <vector>`
 * `#include <mp-units/systems/si.h>`
 * `#include <nlohmann/json.hpp>`
 * `#include <astro/astro.hpp>`
 * `#include <units/units.hpp>`
+* `#include <trace/platforms/ground/GeoRegion.hpp>`
+* `#include <trace/types/enums.hpp>`
 * `#include <trace/types/typedefs.hpp>`
 
 

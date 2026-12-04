@@ -14,6 +14,7 @@
 #include <concepts>
 
 #include <astro/frames/framework/frame_concepts.hpp>
+#include <astro/systems/system_concepts.hpp>
 #include <astro/types/enums.hpp>
 
 namespace astrea {
@@ -22,6 +23,8 @@ namespace astro {
 class State;
 class StatePartial;
 class StateHistory;
+class UserDefinedState;
+class UserDefinedStatePartial;
 
 // ELement sets
 template <IsFrame auto _frame_>
@@ -30,16 +33,36 @@ template <IsFrame auto _frame_>
 class Keplerian;
 template <IsFrame auto _frame_>
 class Equinoctial;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanKeplerian;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanEquinoctial;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanMotionKeplerian;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanNonsingular;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanDsstEquinoctial;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanDelaunay;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanPoincare;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanKeplerianPartial;
+template <IsFrame auto _frame_, MeanElementTheory _theory_>
+class MeanEquinoctialPartial;
 template <IsFrame auto _frame_>
 class CartesianPartial;
 template <IsFrame auto _frame_>
 class KeplerianPartial;
 template <IsFrame auto _frame_>
 class EquinoctialPartial;
+template <IsCelestialBody auto _body_>
+class Geodetic;
 
 class TwoLineElements;
 class TwoLineElementsPartial;
-class GeneralPerturbations;
+struct GeneralPerturbations;
 class OrbitalElements;
 class OrbitalElementPartials;
 
@@ -87,7 +110,7 @@ struct Perifocal;
 } // namespace frames
 
 template <IsFrame auto _in_frame_, IsFrame auto _out_frame_>
-class DirectionCosineMatrix;
+struct DirectionCosineMatrix;
 
 // Platforms
 template <class Spacecraft_T>
@@ -115,7 +138,7 @@ class Event;
 class EventDetector;
 class Schedule;
 
-class Perturbation;
+struct Perturbation;
 class ForceModel;
 class PerturbingForce;
 class SpaceWeatherProvider;

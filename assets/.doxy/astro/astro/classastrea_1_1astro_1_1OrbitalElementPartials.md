@@ -59,7 +59,7 @@ _Class representing partial derivatives of orbital elements._ [More...](#detaile
 |  const PartialVariant & | [**extract**](#function-extract-12) () const<br>_Extracts the underlying orbital element partials as a variant._  |
 |  PartialVariant & | [**extract**](#function-extract-22) () <br>_Extracts the underlying orbital element partials as a variant._  |
 |  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the_ [_**OrbitalElementPartials**_](classastrea_1_1astro_1_1OrbitalElementPartials.md) _to a vector of Unitless values._ |
-|  constexpr std::size\_t | [**index**](#function-index) () const<br>_Returns the index of the current orbital element partials in the variant._  |
+|  std::size\_t | [**index**](#function-index) () const<br>_Returns the index of the current orbital element partials in the variant._  |
 |  [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) | [**operator\***](#function-operator) (const Time & time) const<br>_Converts the current orbital element partials to a specific type._  |
 
 
@@ -92,7 +92,7 @@ _Class representing partial derivatives of orbital elements._ [More...](#detaile
 ## Detailed Description
 
 
-This class encapsulates the partial derivatives of orbital elements, allowing for operations such as multiplication by time to obtain Cartesian&lt;frames::primary&gt; state vectors. 
+This class encapsulates the partial derivatives of orbital elements, allowing for operations such as multiplication by time to obtain [**Cartesian&lt;frames::primary&gt;**](classastrea_1_1astro_1_1Cartesian.md) state vectors. 
 
 
     
@@ -278,7 +278,7 @@ std::vector&lt;Unitless&gt; Vector containing the orbital elements as unitless v
 
 _Returns the index of the current orbital element partials in the variant._ 
 ```C++
-inline constexpr std::size_t astrea::astro::OrbitalElementPartials::index () const
+inline std::size_t astrea::astro::OrbitalElementPartials::index () const
 ```
 
 

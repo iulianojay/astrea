@@ -6295,6 +6295,7 @@ You're not viewing the latest version.
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1FieldOfView/"><strong>FieldOfView</strong></a> <em>Base class for Field of View (FoV) representations.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1FoldsOfCoverage/"><strong>FoldsOfCoverage</strong></a> <em>The</em> <a href="../classastrea_1_1trace_1_1FoldsOfCoverage/"><em><strong>FoldsOfCoverage</strong></em></a> <em>class represents the folds of coverage (simultaneous accesses) for each receiver ID over time.</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1FoldsRecord/"><strong>FoldsRecord</strong></a>     </li>
+<li><strong>class</strong> <a href="../classastrea_1_1trace_1_1GeoRegion/"><strong>GeoRegion</strong></a> <em>A region of the Earth's surface bounded by one or more polygons in geodetic latitude/longitude.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1GeographicBin/"><strong>GeographicBin</strong></a> <em>Geographic bin for spatial partitioning.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1Grid/"><strong>Grid</strong></a> <em>Class representing a grid of ground points on the surface of a celestial body.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1GridSettings/"><strong>GridSettings</strong></a>     </li>
@@ -6304,24 +6305,27 @@ You're not viewing the latest version.
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1GroundSettings/"><strong>GroundSettings</strong></a>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1GroundStation/"><strong>GroundStation</strong></a> <em>Ground station on the surface of a celestial body, with sensors.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1GroundTrackRecord/"><strong>GroundTrackRecord</strong></a>     </li>
-<li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1HyperStats/"><strong>HyperStats</strong></a> <em>The</em> <a href="../structastrea_1_1trace_1_1HyperStats/"><em><strong>HyperStats</strong></em></a> <em>struct represents statistics of statistics, allowing for the calculation of statistics on a vector of Stats&lt;T&gt;.</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1HyperStats/"><strong>HyperStats</strong></a> <em>The</em> <a href="../structastrea_1_1trace_1_1HyperStats/"><em><strong>HyperStats</strong></em></a> <em>struct represents statistics of statistics, allowing for the calculation of statistics on a vector of</em><a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats&lt;T&gt;</strong></em></a> <em>.</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1IdPair/"><strong>IdPair</strong></a> <em>Represents a pair of IDs for sender and receiver.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1MonteCarloRun/"><strong>MonteCarloRun</strong></a> <em>One fully resolved configuration produced by expand_monte_carlo.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1OutputSettings/"><strong>OutputSettings</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1PairResult/"><strong>PairResult</strong></a> <em>Per-viewer result for one (viewer, ground-point) work item.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1PolygonalFieldOfView/"><strong>PolygonalFieldOfView</strong></a> <em>Polygonal field of view implementation.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1PositionCache/"><strong>PositionCache</strong></a> <em>Contiguous memory cache for platform positions across time.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord/"><strong>ReceiverRiseSetMetricsRecord</strong></a>     </li>
+<li><strong>class</strong> <a href="../classastrea_1_1trace_1_1RectangularFieldOfView/"><strong>RectangularFieldOfView</strong></a> <em>Rectangular field of view defined by half-angles about the boresight.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1RiseSetArray/"><strong>RiseSetArray</strong></a> <em>Represents an array of rise and set times.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1RiseSetMetricsRecord/"><strong>RiseSetMetricsRecord</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1RiseSetRecord/"><strong>RiseSetRecord</strong></a>     </li>
-<li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1RiseSetStats/"><strong>RiseSetStats</strong></a> <em>The</em> <a href="../structastrea_1_1trace_1_1RiseSetStats/"><em><strong>RiseSetStats</strong></em></a> <em>struct represents statistics for rise and set times based on a</em><a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>and a RiseSetMetric.</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1RiseSetStats/"><strong>RiseSetStats</strong></a> <em>The</em> <a href="../structastrea_1_1trace_1_1RiseSetStats/"><em><strong>RiseSetStats</strong></em></a> <em>struct represents statistics for rise and set times based on a</em><a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>and a</em><a href="../namespaceastrea_1_1trace/#enum-risesetmetric"><em><strong>RiseSetMetric</strong></em></a> <em>.</em>    </li>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1Sensor/"><strong>Sensor</strong></a> <a href="../classastrea_1_1trace_1_1Sensor/"><em><strong>Sensor</strong></em></a> <em>class representing a sensor on a platform.</em>    </li>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1SensorParameters/"><strong>SensorParameters</strong></a> <em>Class for storing and managing sensor parameters.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1SensorPointing/"><strong>SensorPointing</strong></a> <em>Earth-fixed pointing of a sensor at a single timestep.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1SensorSettings/"><strong>SensorSettings</strong></a>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1SpatialIndex/"><strong>SpatialIndex</strong></a> <em>Spatial index for efficient ground point queries.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1Stats/"><strong>Stats</strong></a> <em>The</em> <a href="../structastrea_1_1trace_1_1Stats/"><em><strong>Stats</strong></em></a> <em>struct represents basic statistics (min, max, average, and percentiles) for a vector of values of type T.</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1TraceConfig/"><strong>TraceConfig</strong></a> <em>Configuration for a trace analysis run.</em>     </li>
-<li><strong>class</strong> <a href="../classastrea_1_1trace_1_1Viewer/"><strong>Viewer</strong></a> <a href="../classastrea_1_1trace_1_1Viewer/"><em><strong>Viewer</strong></em></a> <em>class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,</em><a href="../classastrea_1_1trace_1_1AccessObject/"><em><strong>AccessObject</strong></em></a> <em>, and SensorPlatform. It provides functionality to manage sensors and access rights for the spacecraft.</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1trace_1_1Viewer/"><strong>Viewer</strong></a> <a href="../classastrea_1_1trace_1_1Viewer/"><em><strong>Viewer</strong></em></a> <em>class for managing access and sensors on a spacecraft. This class inherits from Spacecraft,</em><a href="../classastrea_1_1trace_1_1AccessObject/"><em><strong>AccessObject</strong></em></a> <em>, and</em><a href="../namespaceastrea_1_1trace/#typedef-sensorplatform"><em><strong>SensorPlatform</strong></em></a> <em>. It provides functionality to manage sensors and access rights for the spacecraft.</em>    </li>
 <li><strong>namespace</strong> <a href="../namespaceastrea_1_1trace_1_1plotting/"><strong>plotting</strong></a>     <ul>
 <li><strong>class</strong> <a href="../classastrea_1_1trace_1_1plotting_1_1Plotter/"><strong>Plotter</strong></a>     </li>
 </ul>
@@ -6330,8 +6334,11 @@ You're not viewing the latest version.
 </li>
 </ul>
 </li>
-<li><strong>namespace</strong> <a href="../namespaceastrea_1_1trace_1_1_0d0/"><strong>trace</strong></a> </li>
-<li><strong>namespace</strong> <a href="../namespaceastrea_1_1trace_1_1plotting_1_1_0d4/"><strong>plotting</strong></a> </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1trace_1_1_0d203301006110211050323166154011133017364347115305/"><strong>trace</strong></a> </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1trace_1_1_0d206310261355013021137126272200343306366373162305/"><strong>trace</strong></a> </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1trace_1_1_0d276363356267257220005072016375011350276176176037/"><strong>trace</strong></a> </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon/"><strong>BoundedPolygon</strong></a> <em>A polygon together with its bounding box, so most points are rejected without walking its edges.</em>     </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1trace_1_1plotting_1_1_0d373150206240176301043375116331142173050131212102/"><strong>plotting</strong></a> </li>
 <li><strong>namespace</strong> <a href="../namespaceastro/"><strong>astro</strong></a> </li>
 <li><strong>namespace</strong> <a href="../namespaceastro_1_1frames/"><strong>frames</strong></a> </li>
 <li><strong>namespace</strong> <a href="../namespacematplot/"><strong>matplot</strong></a> </li>

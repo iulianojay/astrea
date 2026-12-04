@@ -6267,7 +6267,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
-<td style="text-align: left;"><a href="#function-contains"><strong>contains</strong></a> (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; target) const<br><em>Checks if a target is within the polygonal field of view.</em></td>
+<td style="text-align: left;"><a href="#function-contains"><strong>contains</strong></a> (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; target) override const<br><em>Checks if a target is within the polygonal field of view.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual Angle</td>
@@ -6295,14 +6295,18 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
-<td style="text-align: left;"><a href="../classastrea_1_1trace_1_1FieldOfView/#function-contains"><strong>contains</strong></a> (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; target) const = 0<br><em>Checks if a target is within the field of view.</em></td>
+<td style="text-align: left;"><a href="../classastrea_1_1trace_1_1FieldOfView/#function-contains-12"><strong>contains</strong></a> (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; target) const = 0<br><em>Checks if a target is within the field of view.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classastrea_1_1trace_1_1FieldOfView/#function-contains-22"><strong>contains</strong></a> (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; target, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; alongTrack) const<br><em>Checks if a target is within the field of view, given the orientation of the sensor about its boresight.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual Angle</td>
 <td style="text-align: left;"><a href="../classastrea_1_1trace_1_1FieldOfView/#function-max_half_angle"><strong>max_half_angle</strong></a> () const<br><em>Returns the maximum off-boresight half-angle for this field of view.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"></td>
+<td style="text-align: right;">virtual</td>
 <td style="text-align: left;"><a href="../classastrea_1_1trace_1_1FieldOfView/#function-fieldofview"><strong>~FieldOfView</strong></a> () = default<br><em>Virtual destructor for</em> <a href="../classastrea_1_1trace_1_1FieldOfView/"><em><strong>FieldOfView</strong></em></a> <em>.</em></td>
 </tr>
 </tbody>
@@ -6357,7 +6361,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">PolygonalFieldOfView</span><span class="o">::</span><span class="n">contains</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">boresight</span><span class="p">,</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">target</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6368,7 +6372,7 @@ You're not viewing the latest version.
 <p>true If the target is within the polygonal field of view. </p>
 <p><strong>Returns:</strong></p>
 <p>false If the target is outside the polygonal field of view. </p>
-<p>Implements <a href="../classastrea_1_1trace_1_1FieldOfView/#function-contains"><em>astrea::trace::FieldOfView::contains</em></a></p>
+<p>Implements <a href="../classastrea_1_1trace_1_1FieldOfView/#function-contains-12"><em>astrea::trace::FieldOfView::contains</em></a></p>
 <hr>
 
 <h3 id="function-max_half_angle">function max_half_angle<a class="headerlink" href="#function-max_half_angle" title="Permanent link">&para;</a></h3>

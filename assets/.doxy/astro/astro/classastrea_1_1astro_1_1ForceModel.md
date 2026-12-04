@@ -57,15 +57,15 @@ _Class to manage multiple force models and compute the total force on a vehicle.
 |   | [**ForceModel**](#function-forcemodel-37) ([**SpaceWeatherProvider**](classastrea_1_1astro_1_1SpaceWeatherProvider.md) provider) <br>_Construct a force model with a pre-built space weather provider._  |
 |   | [**ForceModel**](#function-forcemodel-47) ([**SpaceWeatherData**](classastrea_1_1astro_1_1SpaceWeatherData.md) data) <br>_Construct a force model by moving a pre-built space weather snapshot._  |
 |   | [**ForceModel**](#function-forcemodel-57) (std::in\_place\_t, Args &&... args) <br>_Construct a force model by forwarding args to_ [_**SpaceWeatherData**_](classastrea_1_1astro_1_1SpaceWeatherData.md) _ctor._ |
-|   | [**ForceModel**](#function-forcemodel-67) (const [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) & other) <br>_Copy constructor for_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
-|   | [**ForceModel**](#function-forcemodel-77) ([**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) &&) noexcept<br>_Move constructor for_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
+|   | [**ForceModel**](#function-forcemodel-67) (const ForceModel & other) <br>_Copy constructor for_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
+|   | [**ForceModel**](#function-forcemodel-77) (ForceModel &&) noexcept<br>_Move constructor for_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
 |  const std::unique\_ptr&lt; [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md) &gt; & | [**add**](#function-add-12) (Args &&... args) <br>_Adds a force model of type T with the given constructor arguments._  |
 |  const std::unique\_ptr&lt; [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md) &gt; & | [**add**](#function-add-22) (Args &&... args) <br>_Adds a force model of the form Force&lt;Params...&gt; with the given constructor arguments._  |
 |  const std::unique\_ptr&lt; [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md) &gt; & | [**at**](#function-at) (const std::string & name) const<br>_Retrieves a force model by name._  |
 |  [**Perturbation**](structastrea_1_1astro_1_1Perturbation.md) | [**compute\_perturbations**](#function-compute_perturbations) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Computes the total force on a vehicle by summing the forces from all added force models._  |
 |  const std::unique\_ptr&lt; [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md) &gt; & | [**get**](#function-get) () const<br>_Retrieves a force model by type._  |
-|  [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) & | [**operator=**](#function-operator) (const [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) & other) <br>_Copy assignment operator for_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
-|  [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) & | [**operator=**](#function-operator_1) ([**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) &&) noexcept<br>_Move assignment operator for_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
+|  [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md#function-forcemodel-17) & | [**operator=**](#function-operator) (const [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md#function-forcemodel-17) & other) <br>_Copy assignment operator for_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
+|  [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md#function-forcemodel-17) & | [**operator=**](#function-operator_1) ([**ForceModel**](classastrea_1_1astro_1_1ForceModel.md#function-forcemodel-17) &&) noexcept<br>_Move assignment operator for_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
 |  void | [**set\_space\_weather\_provider**](#function-set_space_weather_provider-13) (std::shared\_ptr&lt; const [**SpaceWeatherProvider**](classastrea_1_1astro_1_1SpaceWeatherProvider.md) &gt; provider) <br>_Sets the space weather provider for this force model and binds it to all added forces._  |
 |  void | [**set\_space\_weather\_provider**](#function-set_space_weather_provider-23) ([**SpaceWeatherProvider**](classastrea_1_1astro_1_1SpaceWeatherProvider.md) provider) <br>_Sets the space weather provider for this force model and binds it to all added forces._  |
 |  void | [**set\_space\_weather\_provider**](#function-set_space_weather_provider-33) ([**SpaceWeatherData**](classastrea_1_1astro_1_1SpaceWeatherData.md) data) <br>_Sets the space weather provider for this force model and binds it to all added forces._  |
@@ -424,7 +424,7 @@ Perturbation astrea::astro::ForceModel::compute_perturbations (
 **Parameters:**
 
 
-* `state` Cartesian&lt;frames::primary&gt; state vector of the vehicle 
+* `state` [**Cartesian&lt;frames::primary&gt;**](classastrea_1_1astro_1_1Cartesian.md) state vector of the vehicle 
 * `vehicle` [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) object representing the spacecraft 
 
 

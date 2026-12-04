@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1InertiaTensor" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::InertiaTensor</compoundname>
     <includes refid="InertiaTensor_8hpp" local="no">InertiaTensor.hpp</includes>
@@ -13,8 +13,8 @@
     </templateparamlist>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1InertiaTensor_1aa327ca84ddf88b8cc6d61a80e26c7321" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr MomentOfInertia</type>
-        <definition>constexpr MomentOfInertia astrea::astro::InertiaTensor&lt; _frame_ &gt;::zero</definition>
+        <type>MomentOfInertia</type>
+        <definition>MomentOfInertia astrea::astro::InertiaTensor&lt; _frame_ &gt;::zero</definition>
         <argsstring></argsstring>
         <name>zero</name>
         <qualifiedname>astrea::astro::InertiaTensor::zero</qualifiedname>
@@ -29,8 +29,8 @@
         <location file="astrea/astro/astro/platforms/InertiaTensor.hpp" line="40" column="38" bodyfile="astrea/astro/astro/platforms/InertiaTensor.hpp" bodystart="40" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1InertiaTensor_1aff30d3d69b7d5b8955e3a3ce498a6293" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr MomentOfInertia</type>
-        <definition>constexpr MomentOfInertia astrea::astro::InertiaTensor&lt; _frame_ &gt;::one</definition>
+        <type>MomentOfInertia</type>
+        <definition>MomentOfInertia astrea::astro::InertiaTensor&lt; _frame_ &gt;::one</definition>
         <argsstring></argsstring>
         <name>one</name>
         <qualifiedname>astrea::astro::InertiaTensor::one</qualifiedname>
@@ -65,7 +65,7 @@
     <sectiondef kind="public-func">
       <memberdef kind="function" id="classastrea_1_1astro_1_1InertiaTensor_1a193da6ce9801780890e91a8d4e0361ee" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
-        <definition>constexpr astrea::astro::InertiaTensor&lt; _frame_ &gt;::InertiaTensor</definition>
+        <definition>astrea::astro::InertiaTensor&lt; _frame_ &gt;::InertiaTensor</definition>
         <argsstring>()</argsstring>
         <name>InertiaTensor</name>
         <qualifiedname>astrea::astro::InertiaTensor::InertiaTensor</qualifiedname>

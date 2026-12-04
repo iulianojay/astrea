@@ -228,7 +228,7 @@ inline const PayloadPlatform < Payload_T > *const astrea::astro::Payload::get_pa
 
 **Returns:**
 
-const PayloadPlatform&lt;Payload\_T, PayloadParameters\_T&gt;\* Pointer to the parent platform. 
+const [**PayloadPlatform&lt;Payload\_T, PayloadParameters\_T&gt;**](classastrea_1_1astro_1_1PayloadPlatform.md)\* Pointer to the parent platform. 
 
 
 
@@ -262,7 +262,7 @@ inline CartesianVector < Distance, frames::primary > astrea::astro::Payload::get
 
 **Returns:**
 
-CartesianVector&lt;Distance, frames::primary&gt; Position of the payload in the primary frame. 
+[**CartesianVector&lt;Distance, frames::primary&gt;**](structastrea_1_1astro_1_1CartesianVector.md) Position of the payload in the primary frame. 
 
 
 
@@ -296,7 +296,7 @@ inline CartesianVector < Velocity, frames::primary > astrea::astro::Payload::get
 
 **Returns:**
 
-CartesianVector&lt;Velocity, frames::primary&gt; Velocity of the payload in the primary frame. 
+[**CartesianVector&lt;Velocity, frames::primary&gt;**](structastrea_1_1astro_1_1CartesianVector.md) Velocity of the payload in the primary frame. 
 
 
 

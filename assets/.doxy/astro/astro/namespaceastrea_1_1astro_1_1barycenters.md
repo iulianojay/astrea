@@ -49,16 +49,16 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::barycenters::EarthMoonBarycenter**](structastrea_1_1astro_1_1barycenters_1_1EarthMoonBarycenter.md) | [**EarthMoonBarycenter**](#variable-earthmoonbarycenter)  <br> |
-|  [**astrea::astro::barycenters::EarthSunBarycenter**](structastrea_1_1astro_1_1barycenters_1_1EarthSunBarycenter.md) | [**EarthSunBarycenter**](#variable-earthsunbarycenter)  <br> |
-|  [**astrea::astro::barycenters::JupiterSunBarycenter**](structastrea_1_1astro_1_1barycenters_1_1JupiterSunBarycenter.md) | [**JupiterSunBarycenter**](#variable-jupitersunbarycenter)  <br> |
-|  [**astrea::astro::barycenters::MarsSunBarycenter**](structastrea_1_1astro_1_1barycenters_1_1MarsSunBarycenter.md) | [**MarsSunBarycenter**](#variable-marssunbarycenter)  <br> |
-|  [**astrea::astro::barycenters::MercurySunBarycenter**](structastrea_1_1astro_1_1barycenters_1_1MercurySunBarycenter.md) | [**MercurySunBarycenter**](#variable-mercurysunbarycenter)  <br> |
-|  [**astrea::astro::barycenters::NeptuneSunBarycenter**](structastrea_1_1astro_1_1barycenters_1_1NeptuneSunBarycenter.md) | [**NeptuneSunBarycenter**](#variable-neptunesunbarycenter)  <br> |
-|  [**astrea::astro::barycenters::SaturnSunBarycenter**](structastrea_1_1astro_1_1barycenters_1_1SaturnSunBarycenter.md) | [**SaturnSunBarycenter**](#variable-saturnsunbarycenter)  <br> |
-|  [**astrea::astro::barycenters::SolarSystemBarycenter**](structastrea_1_1astro_1_1barycenters_1_1SolarSystemBarycenter.md) | [**SolarSystemBarycenter**](#variable-solarsystembarycenter)  <br> |
-|  [**astrea::astro::barycenters::UranusSunBarycenter**](structastrea_1_1astro_1_1barycenters_1_1UranusSunBarycenter.md) | [**UranusSunBarycenter**](#variable-uranussunbarycenter)  <br> |
-|  [**astrea::astro::barycenters::VenusSunBarycenter**](structastrea_1_1astro_1_1barycenters_1_1VenusSunBarycenter.md) | [**VenusSunBarycenter**](#variable-venussunbarycenter)  <br> |
+|  astrea::astro::barycenters::EarthMoonBarycenter | [**EarthMoonBarycenter**](#variable-earthmoonbarycenter)  <br> |
+|  astrea::astro::barycenters::EarthSunBarycenter | [**EarthSunBarycenter**](#variable-earthsunbarycenter)  <br> |
+|  astrea::astro::barycenters::JupiterSunBarycenter | [**JupiterSunBarycenter**](#variable-jupitersunbarycenter)  <br> |
+|  astrea::astro::barycenters::MarsSunBarycenter | [**MarsSunBarycenter**](#variable-marssunbarycenter)  <br> |
+|  astrea::astro::barycenters::MercurySunBarycenter | [**MercurySunBarycenter**](#variable-mercurysunbarycenter)  <br> |
+|  astrea::astro::barycenters::NeptuneSunBarycenter | [**NeptuneSunBarycenter**](#variable-neptunesunbarycenter)  <br> |
+|  astrea::astro::barycenters::SaturnSunBarycenter | [**SaturnSunBarycenter**](#variable-saturnsunbarycenter)  <br> |
+|  astrea::astro::barycenters::SolarSystemBarycenter | [**SolarSystemBarycenter**](#variable-solarsystembarycenter)  <br> |
+|  astrea::astro::barycenters::UranusSunBarycenter | [**UranusSunBarycenter**](#variable-uranussunbarycenter)  <br> |
+|  astrea::astro::barycenters::VenusSunBarycenter | [**VenusSunBarycenter**](#variable-venussunbarycenter)  <br> |
 
 
 

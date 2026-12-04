@@ -6243,7 +6243,7 @@ You're not viewing the latest version.
 <ul>
 <li><code>#include &lt;FieldOfView.hpp&gt;</code></li>
 </ul>
-<p>Inherited by the following classes: <a href="../classastrea_1_1trace_1_1CircularFieldOfView/">astrea::trace::CircularFieldOfView</a>,  <a href="../classastrea_1_1trace_1_1PolygonalFieldOfView/">astrea::trace::PolygonalFieldOfView</a></p>
+<p>Inherited by the following classes: <a href="../classastrea_1_1trace_1_1CircularFieldOfView/">astrea::trace::CircularFieldOfView</a>,  <a href="../classastrea_1_1trace_1_1PolygonalFieldOfView/">astrea::trace::PolygonalFieldOfView</a>,  <a href="../classastrea_1_1trace_1_1RectangularFieldOfView/">astrea::trace::RectangularFieldOfView</a></p>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -6259,14 +6259,18 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
-<td style="text-align: left;"><a href="#function-contains"><strong>contains</strong></a> (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; target) const = 0<br><em>Checks if a target is within the field of view.</em></td>
+<td style="text-align: left;"><a href="#function-contains-12"><strong>contains</strong></a> (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; target) const = 0<br><em>Checks if a target is within the field of view.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-contains-22"><strong>contains</strong></a> (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; target, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp; alongTrack) const<br><em>Checks if a target is within the field of view, given the orientation of the sensor about its boresight.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual Angle</td>
 <td style="text-align: left;"><a href="#function-max_half_angle"><strong>max_half_angle</strong></a> () const<br><em>Returns the maximum off-boresight half-angle for this field of view.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"></td>
+<td style="text-align: right;">virtual</td>
 <td style="text-align: left;"><a href="#function-fieldofview"><strong>~FieldOfView</strong></a> () = default<br><em>Virtual destructor for</em> <a href="./"><em><strong>FieldOfView</strong></em></a> <em>.</em></td>
 </tr>
 </tbody>
@@ -6280,7 +6284,7 @@ You're not viewing the latest version.
 </span></code></pre></div></p>
 <hr>
 
-<h3 id="function-contains">function contains<a class="headerlink" href="#function-contains" title="Permanent link">&para;</a></h3>
+<h3 id="function-contains-12">function contains [1/2]<a class="headerlink" href="#function-contains-12" title="Permanent link">&para;</a></h3>
 <p><em>Checks if a target is within the field of view.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FieldOfView</span><span class="o">::</span><span class="n">contains</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">boresight</span><span class="p">,</span>
@@ -6298,9 +6302,30 @@ You're not viewing the latest version.
 <p>false If the target is outside the field of view. </p>
 <hr>
 
+<h3 id="function-contains-22">function contains [2/2]<a class="headerlink" href="#function-contains-22" title="Permanent link">&para;</a></h3>
+<p><em>Checks if a target is within the field of view, given the orientation of the sensor about its boresight.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FieldOfView</span><span class="o">::</span><span class="n">contains</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">boresight</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">alongTrack</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p>Shapes that are not rotationally symmetric about the boresight (e.g. rectangular) override this. The default ignores the orientation and defers to the two-argument overload.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>boresight</code> The boresight vector of the sensor. </li>
+<li><code>target</code> The target vector to check. </li>
+<li><code>alongTrack</code> Vector defining the sensor's along-track axis, in the same frame as the boresight. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>true If the target is within the field of view. </p>
+<p><strong>Returns:</strong></p>
+<p>false If the target is outside the field of view. </p>
+<hr>
+
 <h3 id="function-max_half_angle">function max_half_angle<a class="headerlink" href="#function-max_half_angle" title="Permanent link">&para;</a></h3>
 <p><em>Returns the maximum off-boresight half-angle for this field of view.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FieldOfView</span><span class="o">::</span><span class="n">max_half_angle</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">Angle</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FieldOfView</span><span class="o">::</span><span class="n">max_half_angle</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p>Used for spatial index culling to determine the maximum sensor footprint radius. The default returns π/2 rad, a conservative bound covering the full hemisphere.</p>
 <p><strong>Returns:</strong></p>
@@ -6309,7 +6334,7 @@ You're not viewing the latest version.
 
 <h3 id="function-fieldofview_1">function ~FieldOfView<a class="headerlink" href="#function-fieldofview_1" title="Permanent link">&para;</a></h3>
 <p><em>Virtual destructor for</em> <a href="./"><em><strong>FieldOfView</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FieldOfView</span><span class="o">::~</span><span class="n">FieldOfView</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">FieldOfView</span><span class="o">::~</span><span class="n">FieldOfView</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <p>Ensures proper cleanup of derived classes. </p>
 <hr>

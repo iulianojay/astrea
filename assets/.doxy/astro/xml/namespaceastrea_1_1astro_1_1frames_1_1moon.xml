@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1frames_1_1moon" kind="namespace" language="C++">
     <compoundname>astrea::astro::frames::moon</compoundname>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1moon_1_1icrf" prot="public">astrea::astro::frames::moon::icrf</innerclass>
@@ -7,7 +7,7 @@
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1moon_1_1moon__fixed" prot="public">astrea::astro::frames::moon::moon_fixed</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1a205aa295d14b93f239e78f8931b23f8f" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1moon_1_1icrf" kindref="compound">astrea::astro::frames::moon::icrf</ref></type>
+        <type>astrea::astro::frames::moon::icrf</type>
         <definition>astrea::astro::frames::moon::icrf astrea::astro::frames::moon::icrf</definition>
         <argsstring></argsstring>
         <name>icrf</name>
@@ -18,10 +18,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="59" column="6"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="62" column="6"/>
       </memberdef>
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1afb2414ac5a0d34a3662618b2dab67c76" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1moon_1_1j2000" kindref="compound">astrea::astro::frames::moon::j2000</ref></type>
+        <type>astrea::astro::frames::moon::j2000</type>
         <definition>astrea::astro::frames::moon::j2000 astrea::astro::frames::moon::j2000</definition>
         <argsstring></argsstring>
         <name>j2000</name>
@@ -32,10 +32,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="61" column="7"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="64" column="7"/>
       </memberdef>
       <memberdef kind="variable" id="body__fixed__frames_8hpp_1a68f3da7a1e532822892c75f9e44caa87" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1moon_1_1moon__fixed" kindref="compound">astrea::astro::frames::moon::moon_fixed</ref></type>
+        <type>astrea::astro::frames::moon::moon_fixed</type>
         <definition>astrea::astro::frames::moon::moon_fixed astrea::astro::frames::moon::moon_fixed</definition>
         <argsstring></argsstring>
         <name>moon_fixed</name>
@@ -46,13 +46,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="55" column="12"/>
+        <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="56" column="12"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="57" column="1"/>
+    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="60" column="1"/>
   </compounddef>
 </doxygen>

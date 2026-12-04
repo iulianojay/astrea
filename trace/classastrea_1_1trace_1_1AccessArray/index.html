@@ -6320,28 +6320,36 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-get_all_accesses_to_receiver"><strong>get_all_accesses_to_receiver</strong></a> (const std::size_t &amp; receiverId) const<br><em>Retrieves the</em> <a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>for all accesses to a specific receiver.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>AccessArray</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator"><strong>operator&amp;</strong></a> (const <a href="./"><strong>AccessArray</strong></a> &amp; other) const<br><em>Const intersection operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-merge"><strong>merge</strong></a> (<a href="./#function-accessarray"><strong>AccessArray</strong></a> &amp;&amp; other) <br><em>Moves every entry of another</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>into this one, unioning entries that exist in both.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>AccessArray</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_1"><strong>operator&amp;=</strong></a> (const <a href="./"><strong>AccessArray</strong></a> &amp; other) <br><em>Intersection operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
+<td style="text-align: right;"><a href="./#function-accessarray"><strong>AccessArray</strong></a></td>
+<td style="text-align: left;"><a href="#function-operator"><strong>operator&amp;</strong></a> (const <a href="./#function-accessarray"><strong>AccessArray</strong></a> &amp; other) const<br><em>Const intersection operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-accessarray"><strong>AccessArray</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator&amp;=</strong></a> (const <a href="./#function-accessarray"><strong>AccessArray</strong></a> &amp; other) <br><em>Intersection operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-operator_2"><strong>operator==</strong></a> (const <a href="./"><strong>AccessArray</strong></a> &amp; other) const<br><em>Equality operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-operator_2"><strong>operator==</strong></a> (const <a href="./#function-accessarray"><strong>AccessArray</strong></a> &amp; other) const<br><em>Equality operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classastrea_1_1trace_1_1RiseSetArray/"><strong>RiseSetArray</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="#function-operator_3"><strong>operator[]</strong></a> (const std::size_t &amp; senderId, const std::size_t &amp; receiverId) <br><em>Accesses the</em> <a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>for a given sender and receiver ID.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>AccessArray</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator_4"><strong>operator|</strong></a> (const <a href="./"><strong>AccessArray</strong></a> &amp; other) const<br><em>Const union operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
+<td style="text-align: right;"><a href="./#function-accessarray"><strong>AccessArray</strong></a></td>
+<td style="text-align: left;"><a href="#function-operator_4"><strong>operator|</strong></a> (const <a href="./#function-accessarray"><strong>AccessArray</strong></a> &amp; other) const<br><em>Const union operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>AccessArray</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_5"><strong>operator|=</strong></a> (const <a href="./"><strong>AccessArray</strong></a> &amp; other) <br><em>Union operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
+<td style="text-align: right;"><a href="./#function-accessarray"><strong>AccessArray</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_5"><strong>operator|=</strong></a> (const <a href="./#function-accessarray"><strong>AccessArray</strong></a> &amp; other) <br><em>Union operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-reserve"><strong>reserve</strong></a> (const std::size_t &amp; nPairs) <br><em>Reserve storage for at least the given number of sender/receiver pairs.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::size_t</td>
@@ -6401,7 +6409,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="n">begin</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A const iterator to the beginning. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A const iterator to the beginning. </p>
 <hr>
 
 <h3 id="function-cbegin">function cbegin<a class="headerlink" href="#function-cbegin" title="Permanent link">&para;</a></h3>
@@ -6409,7 +6417,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="n">cbegin</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A const iterator to the beginning. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A const iterator to the beginning. </p>
 <hr>
 
 <h3 id="function-cend">function cend<a class="headerlink" href="#function-cend" title="Permanent link">&para;</a></h3>
@@ -6417,7 +6425,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="n">cend</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A const iterator to the end. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A const iterator to the end. </p>
 <hr>
 
 <h3 id="function-contains">function contains<a class="headerlink" href="#function-contains" title="Permanent link">&para;</a></h3>
@@ -6447,7 +6455,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="n">end</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>const_iterator A const iterator to the end. </p>
+<p><a href="./#typedef-const_iterator"><strong>const_iterator</strong></a> A const iterator to the end. </p>
 <hr>
 
 <h3 id="function-erase">function erase<a class="headerlink" href="#function-erase" title="Permanent link">&para;</a></h3>
@@ -6492,11 +6500,23 @@ You're not viewing the latest version.
 <p><a href="../classastrea_1_1trace_1_1RiseSetArray/"><strong>RiseSetArray</strong></a> The <a href="../classastrea_1_1trace_1_1RiseSetArray/"><strong>RiseSetArray</strong></a> containing all accesses to the specified receiver. </p>
 <hr>
 
+<h3 id="function-merge">function merge<a class="headerlink" href="#function-merge" title="Permanent link">&para;</a></h3>
+<p><em>Moves every entry of another</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>into this one, unioning entries that exist in both.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="n">merge</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> The <a href="./"><strong>AccessArray</strong></a> to drain; it is left empty. </li>
+</ul>
+<hr>
+
 <h3 id="function-operator">function operator&amp;<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
 <p><em>Const intersection operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">AccessArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">AccessArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6508,9 +6528,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_1">function operator&amp;=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
 <p><em>Intersection operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">&amp;=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">&amp;=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6520,9 +6540,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_2">function operator==<a class="headerlink" href="#function-operator_2" title="Permanent link">&para;</a></h3>
 <p><em>Equality operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6534,10 +6554,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_3">function operator[]<a class="headerlink" href="#function-operator_3" title="Permanent link">&para;</a></h3>
 <p><em>Accesses the</em> <a href="../classastrea_1_1trace_1_1RiseSetArray/"><em><strong>RiseSetArray</strong></em></a> <em>for a given sender and receiver ID.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="p">[]</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">senderId</span><span class="p">,</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">receiverId</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">RiseSetArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="p">[]</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">senderId</span><span class="p">,</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">receiverId</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6550,9 +6570,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_4">function operator|<a class="headerlink" href="#function-operator_4" title="Permanent link">&para;</a></h3>
 <p><em>Const union operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">AccessArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">|</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">AccessArray</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">|</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6564,9 +6584,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_5">function operator|=<a class="headerlink" href="#function-operator_5" title="Permanent link">&para;</a></h3>
 <p><em>Union operator for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">|=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="k">operator</span><span class="o">|=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AccessArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6574,9 +6594,21 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
+<h3 id="function-reserve">function reserve<a class="headerlink" href="#function-reserve" title="Permanent link">&para;</a></h3>
+<p><em>Reserve storage for at least the given number of sender/receiver pairs.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="n">reserve</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">nPairs</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>nPairs</code> Expected number of RiseSetArrays. </li>
+</ul>
+<hr>
+
 <h3 id="function-size">function size<a class="headerlink" href="#function-size" title="Permanent link">&para;</a></h3>
 <p><em>Returns the number of RiseSetArrays in the</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="n">size</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::</span><span class="n">size</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>std::size_t The number of RiseSetArrays. </p>
@@ -6584,7 +6616,7 @@ You're not viewing the latest version.
 
 <h3 id="function-accessarray_1">function ~AccessArray<a class="headerlink" href="#function-accessarray_1" title="Permanent link">&para;</a></h3>
 <p><em>Default destructor for</em> <a href="./"><em><strong>AccessArray</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::~</span><span class="n">AccessArray</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">trace</span><span class="o">::</span><span class="n">AccessArray</span><span class="o">::~</span><span class="n">AccessArray</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 

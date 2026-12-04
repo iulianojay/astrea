@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1ThrusterParameters" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::ThrusterParameters</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1PayloadParameters" prot="public" virt="non-virtual">astrea::astro::PayloadParameters</basecompoundref>
@@ -28,7 +28,7 @@
         <qualifiedname>astrea::astro::ThrusterParameters::_isOn</qualifiedname>
         <initializer>= false</initializer>
         <briefdescription>
-<para><ref refid="classastrea_1_1astro_1_1Thruster" kindref="compound">Thruster</ref> state (on/off) </para>
+<para><ref refid="classastrea_1_1astro_1_1Thruster" kindref="compound">Thruster</ref> state (on/off). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -193,7 +193,7 @@
     </inheritancegraph>
     <collaborationgraph>
       <node id="3">
-        <label>astrea::astro::CartesianVector&lt; astro::frames::dynamic::ric &gt;</label>
+        <label>astrea::astro::CartesianVector&lt; Distance, frame &gt;&lt; astro::frames::dynamic::ric &gt;</label>
         <link refid="structastrea_1_1astro_1_1CartesianVector"/>
       </node>
       <node id="2">

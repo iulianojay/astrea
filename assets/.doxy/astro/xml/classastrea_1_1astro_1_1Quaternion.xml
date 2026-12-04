@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Quaternion" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Quaternion</compoundname>
     <includes refid="Quaternion_8hpp" local="no">Quaternion.hpp</includes>
@@ -23,7 +23,7 @@
         <name>Attitude</name>
         <qualifiedname>astrea::astro::Quaternion::Attitude</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref></type>
+          <type>Attitude</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="53" column="18" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="53" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="54" column="18" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="54" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="classastrea_1_1astro_1_1Quaternion_1aec87b66f9b66439d1001ab680f6d5c16" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::ostream &amp;</type>
@@ -44,7 +44,7 @@
           <declname>os</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref> &amp;</type>
           <declname>quaternion</declname>
         </param>
         <briefdescription>
@@ -53,13 +53,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="54" column="12" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="54" bodyend="58"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="55" column="12" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="55" bodyend="59"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Quaternion_1a3b1d5eb2f2fd637b5ad3008bf3e7c2f6" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::in_frame</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::in_frame</definition>
         <argsstring></argsstring>
         <name>in_frame</name>
         <qualifiedname>astrea::astro::Quaternion::in_frame</qualifiedname>
@@ -70,11 +70,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="61" column="27" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="61" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="62" column="27" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Quaternion_1a9fb2c8b2aa21bb94be2abc843baf9ca7" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::out_frame</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::out_frame</definition>
         <argsstring></argsstring>
         <name>out_frame</name>
         <qualifiedname>astrea::astro::Quaternion::out_frame</qualifiedname>
@@ -85,7 +85,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="62" column="27" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="62" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="63" column="27" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="63" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -102,7 +102,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="599" column="14" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="599" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="610" column="14" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="610" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Quaternion_1ad87ab9d648d884fc9002d25b6f1ed493" prot="private" static="no" mutable="no">
         <type><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; Unitless, in_frame &gt;</type>
@@ -117,7 +117,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="600" column="21" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="600" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="611" column="21" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="611" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -134,7 +134,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="67" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="67" bodyend="72"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="68" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a9d95fdf6417f2e0a42336c9c0dd954e3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -163,7 +163,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="79" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="79" bodyend="84"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="80" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="80" bodyend="85"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1aa711736a5e02d51cc02b1d0a737f76a2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -204,7 +204,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="92" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="92" bodyend="97"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="93" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="93" bodyend="98"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1aadc22acdfd9ad559dc36d49b9641c2bc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -278,7 +278,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="108" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="108" bodyend="113"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="109" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="109" bodyend="114"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a6ea371eb80f46556b2db7d226a99754c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -287,7 +287,7 @@
         <name>Quaternion</name>
         <qualifiedname>astrea::astro::Quaternion::Quaternion</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> &amp;</type>
+          <type>const Quaternion &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -297,7 +297,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="118" column="5"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="119" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a38de82a1baf21a25fb39ec2558ca80cc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -306,7 +306,7 @@
         <name>Quaternion</name>
         <qualifiedname>astrea::astro::Quaternion::Quaternion</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> &amp;&amp;</type>
+          <type>Quaternion &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -316,16 +316,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="123" column="5"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="124" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ad9c6bb5853e58b8086eff9fa6c10a9fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref> &amp;</type>
         <definition>Quaternion &amp; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator=</definition>
         <argsstring>(const Quaternion &amp;other)=default</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::Quaternion::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -335,16 +335,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="128" column="16"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="129" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a48e4afab0f97e59f0d41c0fd14135af7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref> &amp;</type>
         <definition>Quaternion &amp; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator=</definition>
         <argsstring>(Quaternion &amp;&amp;other)=default</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::Quaternion::operator=</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> &amp;&amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -354,7 +354,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="133" column="16"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="134" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1aa50bb80272b3c35cc8cef367a5d0a012" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -363,7 +363,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::astro::Quaternion::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -387,7 +387,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="142" column="10" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="142" bodyend="142"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="143" column="10" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="143" bodyend="143"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1afc7102a8c9d4843a4be3a82455959bf6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -396,11 +396,11 @@
         <name>Quaternion</name>
         <qualifiedname>astrea::astro::Quaternion::Quaternion</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+          <type>const <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt; in_frame, out_frame &gt; &amp;</type>
           <declname>dcm</declname>
         </param>
         <briefdescription>
-<para>Constructor for the <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> class from a Direction Cosine Matrix (DCM). </para>
+<para>Constructor for the <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> class from a <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref> Cosine Matrix (<ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref>). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -414,11 +414,11 @@
 </parameterlist>
 <simplesect kind="note"><para>Uses Shepperd&apos;s method for numerical stability. Algorithm branches based on which element provides the most numerically stable computation.</para>
 </simplesect>
-Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance and Control, Vol. 1, No. 3, May-June 1978, pp. 223-224. Wertz, J.R. (ed.), &quot;Spacecraft Attitude Determination and Control,&quot; Kluwer Academic Publishers, 1978, pp. 414-416. </para>
+<b>[Shepperd]</b>, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance and Control, Vol. 1, No. 3, May-June 1978, pp. 223-224. <b>[Wertz]</b>, J.R. (ed.), &quot;Spacecraft Attitude Determination and Control,&quot; Kluwer Academic Publishers, 1978, pp. 414-416. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="157" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="157" bodyend="208"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="158" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="158" bodyend="209"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ab5d7326a05d8f7eecb0489895951d069" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -472,13 +472,13 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="note"><para>This constructor converts the Euler angles to a DCM and { uses the DCM constructor to create the quaternion. </para>
+<simplesect kind="note"><para>This constructor converts the Euler angles to a <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref> and { uses the <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref> constructor to create the quaternion. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="220" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="220" bodyend="223"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="221" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="221" bodyend="224"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a014495badd65d769d80f814b3c72fb47" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -521,10 +521,10 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="234" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="234" bodyend="238"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="235" column="5" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="235" bodyend="239"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a83b7a65534096cc6e574f5dcf097449a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt; in_frame, out_frame &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>&lt; in_frame, out_frame &gt;</type>
         <definition>DirectionCosineMatrix&lt; in_frame, out_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::to_dcm</definition>
         <argsstring>() const</argsstring>
         <name>to_dcm</name>
@@ -539,7 +539,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="245" column="27" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="245" bodyend="257"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="246" column="27" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="246" bodyend="258"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a1a4f5168bb6d55d6a282acdade05755c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -580,24 +580,24 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>EulerAngles&lt;sequence, rotation_type, in_frame, out_frame&gt; The resulting Euler angle sequence.</para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles&lt;sequence, rotation_type, in_frame, out_frame&gt;</ref> The resulting Euler angle sequence.</para>
 </simplesect>
-<simplesect kind="note"><para>This method converts the quaternion to a DCM and then extracts the Euler angles based on the specified sequence and rotation type. It uses this method: <ulink url="https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/</ulink> </para>
+<simplesect kind="note"><para>This method converts the quaternion to a <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref> and then extracts the Euler angles based on the specified sequence and rotation type. It uses this method: <ulink url="https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9648712/</ulink> </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="270" column="17" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="270" bodyend="314"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="271" column="17" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="271" bodyend="315"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1afa79454c96fc5dcc2b6bf54f9fff56b9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator+</definition>
         <argsstring>(const Quaternion&lt; in_frame, out_frame &gt; &amp;other) const</argsstring>
         <name>operator+</name>
         <qualifiedname>astrea::astro::Quaternion::operator+</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -619,16 +619,16 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="322" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="322" bodyend="325"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="323" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="323" bodyend="326"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a0d1c61248c05ae8fcb0d57e9970f850c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; &amp; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator+=</definition>
         <argsstring>(const Quaternion&lt; in_frame, out_frame &gt; &amp;other)</argsstring>
         <name>operator+=</name>
         <qualifiedname>astrea::astro::Quaternion::operator+=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -650,10 +650,10 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="333" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="333" bodyend="338"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="334" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="334" bodyend="339"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ae4b63818ffadb584163c55c83e70ac2e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator-</definition>
         <argsstring>() const</argsstring>
         <name>operator-</name>
@@ -668,16 +668,16 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="345" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="345" bodyend="345"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="346" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="346" bodyend="346"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a5992f1159d3d243dd7316c87393a38d1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator-</definition>
         <argsstring>(const Quaternion&lt; in_frame, out_frame &gt; &amp;other) const</argsstring>
         <name>operator-</name>
         <qualifiedname>astrea::astro::Quaternion::operator-</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -699,16 +699,16 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="353" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="353" bodyend="356"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="354" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="354" bodyend="357"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a6994b568acc7be4b24d8aaa5a4efb306" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; &amp; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator-=</definition>
         <argsstring>(const Quaternion&lt; in_frame, out_frame &gt; &amp;other)</argsstring>
         <name>operator-=</name>
         <qualifiedname>astrea::astro::Quaternion::operator-=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -730,10 +730,10 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="364" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="364" bodyend="369"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="365" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="365" bodyend="370"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ac62bdc49a99437a2219fe1d65803ee1b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator*</definition>
         <argsstring>(const Unitless &amp;scalar) const</argsstring>
         <name>operator*</name>
@@ -761,10 +761,10 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="377" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="377" bodyend="377"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="378" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="378" bodyend="378"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a5f856fd58d8b451f7e7bd5f987b23cf2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; &amp; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator*=</definition>
         <argsstring>(const Unitless &amp;scalar)</argsstring>
         <name>operator*=</name>
@@ -792,10 +792,10 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="385" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="385" bodyend="385"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="386" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="386" bodyend="386"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1acb5ce0a579d6d41565cc8ffac0e48cc9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator/</definition>
         <argsstring>(const Unitless &amp;scalar) const</argsstring>
         <name>operator/</name>
@@ -823,10 +823,10 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="393" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="393" bodyend="393"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="394" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="394" bodyend="394"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a02431b57842be2acb7ec042d719de124" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; &amp; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator/=</definition>
         <argsstring>(const Unitless &amp;scalar)</argsstring>
         <name>operator/=</name>
@@ -854,35 +854,36 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="401" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="401" bodyend="401"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="402" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="402" bodyend="402"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a14af6a03ba0276b2e033092e7005e33e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ab5c5a54f85e35a3df8dc8ea1f1cd2bc8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>IsFrame auto</type>
-            <declname>out_frameu_</declname>
-            <defname>out_frameu_</defname>
+            <declname>in_frame_u</declname>
+            <defname>in_frame_u</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frameu_ &gt;</type>
-        <definition>Quaternion&lt; in_frame, out_frameu_ &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator*</definition>
-        <argsstring>(const Quaternion&lt; out_frame, out_frameu_ &gt; &amp;other) const</argsstring>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame_u, out_frame &gt;</type>
+        <definition>Quaternion&lt; in_frame_u, out_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::operator*</definition>
+        <argsstring>(const Quaternion&lt; in_frame_u, in_frame &gt; &amp;other) const</argsstring>
         <name>operator*</name>
         <qualifiedname>astrea::astro::Quaternion::operator*</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; out_frame, out_frameu_ &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame_u, in_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
-<para>Multiplication operator for the <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> class. </para>
+<para>Hamilton product composing two rotations. </para>
         </briefdescription>
         <detaileddescription>
+<para>Follows the same math-order convention as <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix" kindref="compound">DirectionCosineMatrix</ref>: the right-hand quaternion is applied first, so Quaternion&lt;B, C&gt; * Quaternion&lt;A, B&gt; -&gt; Quaternion&lt;A, C&gt;.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>out_frameu_</parametername>
+<parametername>in_frame_u</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The output frame type of the other quaternion. </para>
+<para>The input frame type of the other quaternion. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -891,17 +892,17 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
 <parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The quaternion to multiply with this quaternion. </para>
+<para>The quaternion applied before this one. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A new quaternion that is the product of this quaternion and the other quaternion. </para>
+<simplesect kind="return"><para>A new quaternion representing other followed by this rotation. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="411" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="411" bodyend="426"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="415" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="415" bodyend="430"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1af18996e3fede071a68ed4fd2d4b103de" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1QuaternionPartial" kindref="compound">QuaternionPartial</ref>&lt; in_frame, out_frame &gt;</type>
@@ -932,7 +933,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="434" column="23" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="434" bodyend="437"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="438" column="23" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="438" bodyend="441"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a20dd2cc38a4b293fb5df4625289fa85a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -977,10 +978,10 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="447" column="21" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="447" bodyend="455"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="451" column="21" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="451" bodyend="459"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a090cf0b582a4ae66350e183a315d3385" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; out_frame, in_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; out_frame, in_frame &gt;</type>
         <definition>Quaternion&lt; out_frame, in_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::conjugate</definition>
         <argsstring>() const</argsstring>
         <name>conjugate</name>
@@ -995,10 +996,10 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="461" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="461" bodyend="464"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="465" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="465" bodyend="468"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a6f50255b950e3d005e363a755c8f483b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; out_frame, in_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; out_frame, in_frame &gt;</type>
         <definition>Quaternion&lt; out_frame, in_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::inverse</definition>
         <argsstring>() const</argsstring>
         <name>inverse</name>
@@ -1022,7 +1023,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="472" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="472" bodyend="476"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="476" column="16" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="476" bodyend="480"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ab3feff1e9b39741873ea8cdbae15b0d2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Unitless</type>
@@ -1040,7 +1041,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="482" column="14" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="482" bodyend="482"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="486" column="14" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="486" bodyend="486"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ab1499ba76391fbe11172074957af4a36" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Unitless</type>
@@ -1058,7 +1059,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="488" column="14" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="488" bodyend="488"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="492" column="14" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="492" bodyend="492"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1af09126d7a0de535a104ff3bce56d5627" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1073,7 +1074,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="493" column="10" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="493" bodyend="508"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="497" column="10" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="497" bodyend="512"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ac0b1b8cebcecf0faf095283ab7dc6671" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Unitless &amp;</type>
@@ -1091,7 +1092,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="515" column="20" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="515" bodyend="515"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="519" column="20" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="519" bodyend="519"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1af26b7517cb89ff9097d72dc1d96e380a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; Unitless, in_frame &gt; &amp;</type>
@@ -1109,7 +1110,25 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="522" column="27" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="522" bodyend="522"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="526" column="27" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="526" bodyend="526"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a798d2f5a414c39fc693bbac88bd7b675" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="ElementMatrix_8hpp_1adf17d6c7da9e5a1c6c6959014149533b" kindref="member">UniformElementArray</ref>&lt; 4, Unitless &gt;</type>
+        <definition>UniformElementArray&lt; 4, Unitless &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::force_to_element_array</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_element_array</name>
+        <qualifiedname>astrea::astro::Quaternion::force_to_element_array</qualifiedname>
+        <briefdescription>
+<para>Converts the quaternion to an element array form for use in numerical integration. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> of Unitless quantities representing the components of the quaternion, in the order [s, u_x, u_y, u_z]. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="533" column="25" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="533" bodyend="533"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1aa85cbfbd919d1d8d33b52919e937736a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -1118,16 +1137,16 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         <name>force_to_double_vector</name>
         <qualifiedname>astrea::astro::Quaternion::force_to_double_vector</qualifiedname>
         <briefdescription>
-<para>Converts the quaternion to a vector form for use in numerical integration. </para>
+<para>Converts the quaternion to a std::vector of double values for use in numerical integration. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>A std::vector of Unitless quantities representing the components of the quaternion, in the order [s, u_x, u_y, u_z]. </para>
+<para><simplesect kind="return"><para>std::vector&lt;double&gt; A vector containing the components of the quaternion as double values, in the order [s, u_x, u_y, u_z]. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="529" column="17" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="529" bodyend="535"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="540" column="17" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="540" bodyend="546"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1a67a15d6797edb24923002e2a6b762fc6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Unitless</type>
@@ -1136,7 +1155,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         <name>dot</name>
         <qualifiedname>astrea::astro::Quaternion::dot</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -1158,10 +1177,10 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="543" column="14" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="543" bodyend="543"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="554" column="14" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="554" bodyend="554"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ac5dd1b1634c35bc7ca43bea74f704e16" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
         <definition>Quaternion&lt; in_frame, out_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::interpolate</definition>
         <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Quaternion&lt; in_frame, out_frame &gt; &amp;other, const Time &amp;targetTime) const</argsstring>
         <name>interpolate</name>
@@ -1175,7 +1194,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
           <declname>otherTime</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Quaternion_1a13947c895de64ec113a7412c7027e07d" kindref="member">Quaternion</ref>&lt; in_frame, out_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <param>
@@ -1227,7 +1246,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="558" column="9" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="558" bodyend="596"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="569" column="9" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="569" bodyend="607"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1258,49 +1277,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="607" column="10" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="607" bodyend="613"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Quaternion_1ae83567b4963b62450e8b25213da6bf97" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; in_frame, out_frame &gt;</type>
-        <definition>static Quaternion&lt; in_frame, out_frame &gt; astrea::astro::Quaternion&lt; _in_frame_, _out_frame_ &gt;::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::Quaternion::from_double_vector</qualifiedname>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-<para>Constructs a <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> from a vector of Unitless quantities representing the quaternion components. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>vec</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>A std::vector of Unitless quantities representing the components of the quaternion, in the order [s, u_x, u_y, u_z]. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>A new <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref> constructed from the given vector.</para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername>std::invalid_argument</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>if the input vector does not have exactly 4 components. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="623" column="23" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="623" bodyend="629"/>
+        <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="618" column="10" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="618" bodyend="624"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1328,7 +1305,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
 </simplesect>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="51" column="1" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="51" bodyend="630"/>
+    <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="52" column="1" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="52" bodyend="625"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1Quaternion_1a6dd2a20a73f4128da430d68ed1ecb63b" prot="private" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>_normalize</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1ac7da5b53d97b183d8a75caf5297e8fd9" prot="private" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>_s</name></member>
@@ -1337,7 +1314,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
       <member refid="classastrea_1_1astro_1_1Quaternion_1a090cf0b582a4ae66350e183a315d3385" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>conjugate</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1a67a15d6797edb24923002e2a6b762fc6" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>dot</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1aa85cbfbd919d1d8d33b52919e937736a" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>force_to_double_vector</name></member>
-      <member refid="classastrea_1_1astro_1_1Quaternion_1ae83567b4963b62450e8b25213da6bf97" prot="private" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1Quaternion_1a798d2f5a414c39fc693bbac88bd7b675" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1ac0b1b8cebcecf0faf095283ab7dc6671" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>get_scalar_part</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1af26b7517cb89ff9097d72dc1d96e380a" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>get_vector_part</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1a3b1d5eb2f2fd637b5ad3008bf3e7c2f6" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>in_frame</name></member>
@@ -1347,7 +1324,7 @@ Shepperd, S.W. &quot;Quaternion from rotation matrix.&quot; Journal of Guidance 
       <member refid="classastrea_1_1astro_1_1Quaternion_1ab1499ba76391fbe11172074957af4a36" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>norm_squared</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1af09126d7a0de535a104ff3bce56d5627" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>normalize</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1ac62bdc49a99437a2219fe1d65803ee1b" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>operator*</name></member>
-      <member refid="classastrea_1_1astro_1_1Quaternion_1a14af6a03ba0276b2e033092e7005e33e" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1Quaternion_1ab5c5a54f85e35a3df8dc8ea1f1cd2bc8" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>operator*</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1a5f856fd58d8b451f7e7bd5f987b23cf2" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>operator*=</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1afa79454c96fc5dcc2b6bf54f9fff56b9" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>operator+</name></member>
       <member refid="classastrea_1_1astro_1_1Quaternion_1a0d1c61248c05ae8fcb0d57e9970f850c" prot="public" virt="non-virtual"><scope>astrea::astro::Quaternion</scope><name>operator+=</name></member>

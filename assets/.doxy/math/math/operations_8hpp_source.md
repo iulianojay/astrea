@@ -14,11 +14,25 @@
 #include <algorithm>
 #include <cmath>
 
+#include <gcem.hpp>
 #include <mp-units/math.h>
 #include <mp-units/systems/si.h>
 
 namespace astrea {
 namespace math {
+
+template <auto R, typename Rep>
+    requires requires(Rep v) { gcem::sqrt(v); }
+[[nodiscard]] constexpr mp_units::quantity<sqrt(R), Rep> sqrt(const mp_units::quantity<R, Rep>& q) noexcept
+{
+    if consteval {
+        // The sqrt of a reference is a hidden friend, so it is only found through argument-dependent lookup
+        return { static_cast<Rep>(gcem::sqrt(q.numerical_value_ref_in(q.unit))), sqrt(R) };
+    }
+    else {
+        return mp_units::sqrt(q);
+    }
+}
 
 
 template <auto R1, auto R2, typename Rep>
@@ -34,15 +48,18 @@ template <auto R1, auto R2, typename Rep>
     const auto b = y.in(x.unit);
 
     // Check rel tol
-    if (relTol != 0.0 * mp_units::one) {
-        if (a != 0.0 * R1 && b != 0.0 * R1) {
+    if (relTol != 0.0) {
+        if (a != 0.0 && b != 0.0) {
             if (abs((a - b) / a) > relTol) { return false; }
+        }
+        else if (abs(a - b) / a.unit > relTol) {
+            return false;
         }
     }
 
     // Check abs tol
-    if (absTol != 0.0 * mp_units::one) {
-        if (abs(a - b) > absTol * R1) { return false; }
+    if (absTol != 0.0) {
+        if (abs(a - b) / a.unit > absTol) { return false; }
     }
 
     return true;

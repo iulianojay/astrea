@@ -81,18 +81,24 @@ Inherits the following classes: [astrea::astro::detail::EventInnerBase](structas
 | Type | Name |
 | ---: | :--- |
 |   | [**EventInner**](#function-eventinner-15) () = default<br>_Default constructor for_ [_**EventInner**_](structastrea_1_1astro_1_1detail_1_1EventInner.md) _._ |
-|   | [**EventInner**](#function-eventinner-25) (const [**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md) &) = delete<br>_Deleted copy assignment operator._  |
-|   | [**EventInner**](#function-eventinner-35) ([**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md) &&) = delete<br>_Deleted move assignment operator._  |
+|   | [**EventInner**](#function-eventinner-25) (const EventInner &) = delete<br>_Deleted copy assignment operator._  |
+|   | [**EventInner**](#function-eventinner-35) (EventInner &&) = delete<br>_Deleted move assignment operator._  |
 |   | [**EventInner**](#function-eventinner-45) (const T & x) <br>_Constructs a_ [_**EventInner**_](structastrea_1_1astro_1_1detail_1_1EventInner.md) _with a given value._ |
 |   | [**EventInner**](#function-eventinner-55) (T && x) <br>_Constructs a_ [_**EventInner**_](structastrea_1_1astro_1_1detail_1_1EventInner.md) _with a given value._ |
 | virtual std::unique\_ptr&lt; [**EventInnerBase**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md) &gt; | [**clone**](#function-clone) () const<br>_Clones the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _inner implementation._ |
+| virtual [**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) | [**get\_event\_direction**](#function-get_event_direction) () override const<br>_Gets the direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
+|  [**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) | [**get\_event\_direction\_impl**](#function-get_event_direction_impl-12) (const U & value) const<br>_Helper function to get the event direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _implementation._ |
+|  [**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) | [**get\_event\_direction\_impl**](#function-get_event_direction_impl-22) (const U & value) const<br>_Helper function to get the event direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _without a get\_event\_direction method._ |
 | virtual std::string | [**get\_name**](#function-get_name) () override const<br>_Gets the name of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 | virtual const void \* | [**get\_ptr**](#function-get_ptr-12) () const<br>_Gets a pointer to the internal_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _instance._ |
 | virtual void \* | [**get\_ptr**](#function-get_ptr-22) () <br>_Gets a pointer to the internal_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _instance._ |
+| virtual bool | [**has\_trigger\_action**](#function-has_trigger_action) () override const<br>_Checks if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _has a trigger action._ |
+|  bool | [**has\_trigger\_action\_impl**](#function-has_trigger_action_impl-12) (const U & value) const<br>_Implementation of the has\_trigger\_action function for an_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _with a trigger._ |
+|  bool | [**has\_trigger\_action\_impl**](#function-has_trigger_action_impl-22) (const U & value) const<br>_Implementation of the has\_trigger\_action function for an_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _without a trigger._ |
 | virtual bool | [**is\_terminal**](#function-is_terminal) () override const<br>_Checks if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _is a terminal_[_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 | virtual Unitless | [**measure\_event**](#function-measure_event) (const Time & time, const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) override const<br>_Detects if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _is triggered by a_[_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
-|  [**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md) & | [**operator=**](#function-operator) (const [**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md) &) = delete<br>_Deleted copy assignment operator._  |
-|  [**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md) & | [**operator=**](#function-operator_1) ([**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md) &&) = delete<br>_Deleted move assignment operator._  |
+|  [**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md#function-eventinner-15) & | [**operator=**](#function-operator) (const [**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md#function-eventinner-15) &) = delete<br>_Deleted copy assignment operator._  |
+|  [**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md#function-eventinner-15) & | [**operator=**](#function-operator_1) ([**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md#function-eventinner-15) &&) = delete<br>_Deleted move assignment operator._  |
 | virtual void | [**trigger\_action**](#function-trigger_action) (const Time & time, [**State**](classastrea_1_1astro_1_1State.md) & state, [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) override const<br>_Triggers the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _for a_[_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
 |  void | [**trigger\_action\_impl**](#function-trigger_action_impl-12) (const U & value, const Time & time, [**State**](classastrea_1_1astro_1_1State.md) & state, [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Implementation of the trigger\_action function for an_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _with a trigger._ |
 |  void | [**trigger\_action\_impl**](#function-trigger_action_impl-22) (const U & value, const Time & time, [**State**](classastrea_1_1astro_1_1State.md) & state, [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Implementation of the trigger\_action function for an_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _without a trigger. Does nothing._ |
@@ -106,9 +112,11 @@ See [astrea::astro::detail::EventInnerBase](structastrea_1_1astro_1_1detail_1_1E
 | Type | Name |
 | ---: | :--- |
 | virtual std::unique\_ptr&lt; [**EventInnerBase**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md) &gt; | [**clone**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-clone) () const = 0<br>_Clones the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _inner implementation._ |
+| virtual [**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) | [**get\_event\_direction**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-get_event_direction) () const = 0<br>_Gets the direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 | virtual std::string | [**get\_name**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-get_name) () const = 0<br>_Gets the name of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 | virtual const void \* | [**get\_ptr**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-get_ptr-12) () const = 0<br>_Gets a pointer to the internal_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _instance._ |
 | virtual void \* | [**get\_ptr**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-get_ptr-22) () = 0<br>_Gets a pointer to the internal_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _instance._ |
+| virtual bool | [**has\_trigger\_action**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-has_trigger_action) () const = 0<br>_Checks if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _has a trigger action._ |
 | virtual bool | [**is\_terminal**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-is_terminal) () const = 0<br>_Checks if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _is a terminal_[_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 | virtual Unitless | [**measure\_event**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-measure_event) (const Time & time, const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const = 0<br>_Detects if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _is triggered by a_[_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
 | virtual void | [**trigger\_action**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-trigger_action) (const Time & time, [**State**](classastrea_1_1astro_1_1State.md) & state, [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const = 0<br>_Triggers the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _for a_[_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
@@ -330,6 +338,117 @@ Implements [*astrea::astro::detail::EventInnerBase::clone*](structastrea_1_1astr
 
 
 
+### function get\_event\_direction 
+
+_Gets the direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._
+```C++
+inline virtual EventDirection astrea::astro::detail::EventInner::get_event_direction () override const
+```
+
+
+
+
+
+**Returns:**
+
+[**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) The direction of the [**Event**](classastrea_1_1astro_1_1Event.md). 
+
+
+
+
+
+        
+Implements [*astrea::astro::detail::EventInnerBase::get\_event\_direction*](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-get_event_direction)
+
+
+<hr>
+
+
+
+### function get\_event\_direction\_impl [1/2]
+
+_Helper function to get the event direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _implementation._
+```C++
+template<typename U>
+inline EventDirection astrea::astro::detail::EventInner::get_event_direction_impl (
+    const U & value
+) const
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `U` The type of the [**Event**](classastrea_1_1astro_1_1Event.md) implementation. 
+
+
+
+**Parameters:**
+
+
+* `value` The [**Event**](classastrea_1_1astro_1_1Event.md) implementation instance. 
+
+
+
+**Returns:**
+
+[**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) The direction of the [**Event**](classastrea_1_1astro_1_1Event.md). 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_event\_direction\_impl [2/2]
+
+_Helper function to get the event direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _without a get\_event\_direction method._
+```C++
+template<typename U>
+inline EventDirection astrea::astro::detail::EventInner::get_event_direction_impl (
+    const U & value
+) const
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `U` The type of the [**Event**](classastrea_1_1astro_1_1Event.md) implementation. 
+
+
+
+**Parameters:**
+
+
+* `value` The [**Event**](classastrea_1_1astro_1_1Event.md) implementation instance. 
+
+
+
+**Returns:**
+
+[**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) The direction of the [**Event**](classastrea_1_1astro_1_1Event.md). 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function get\_name 
 
 _Gets the name of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._
@@ -406,6 +525,138 @@ void\* A pointer to the internal [**Event**](classastrea_1_1astro_1_1Event.md) i
         
 Implements [*astrea::astro::detail::EventInnerBase::get\_ptr*](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-get_ptr-22)
 
+
+<hr>
+
+
+
+### function has\_trigger\_action 
+
+_Checks if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _has a trigger action._
+```C++
+inline virtual bool astrea::astro::detail::EventInner::has_trigger_action () override const
+```
+
+
+
+
+
+**Returns:**
+
+true If the [**Event**](classastrea_1_1astro_1_1Event.md) has a trigger action. 
+
+
+
+
+**Returns:**
+
+false If the [**Event**](classastrea_1_1astro_1_1Event.md) does not have a trigger action. 
+
+
+
+
+
+        
+Implements [*astrea::astro::detail::EventInnerBase::has\_trigger\_action*](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md#function-has_trigger_action)
+
+
+<hr>
+
+
+
+### function has\_trigger\_action\_impl [1/2]
+
+_Implementation of the has\_trigger\_action function for an_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _with a trigger._
+```C++
+template<typename U>
+inline bool astrea::astro::detail::EventInner::has_trigger_action_impl (
+    const U & value
+) const
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `U` The type of the [**Event**](classastrea_1_1astro_1_1Event.md) implementation. 
+
+
+
+**Parameters:**
+
+
+* `value` The [**Event**](classastrea_1_1astro_1_1Event.md) implementation instance. 
+
+
+
+**Returns:**
+
+true If the [**Event**](classastrea_1_1astro_1_1Event.md) has a trigger action. 
+
+
+
+
+**Returns:**
+
+false If the [**Event**](classastrea_1_1astro_1_1Event.md) does not have a trigger action. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function has\_trigger\_action\_impl [2/2]
+
+_Implementation of the has\_trigger\_action function for an_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _without a trigger._
+```C++
+template<typename U>
+inline bool astrea::astro::detail::EventInner::has_trigger_action_impl (
+    const U & value
+) const
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `U` The type of the [**Event**](classastrea_1_1astro_1_1Event.md) implementation. 
+
+
+
+**Parameters:**
+
+
+* `value` The [**Event**](classastrea_1_1astro_1_1Event.md) implementation instance. 
+
+
+
+**Returns:**
+
+true If the [**Event**](classastrea_1_1astro_1_1Event.md) has a trigger action. 
+
+
+
+
+**Returns:**
+
+false If the [**Event**](classastrea_1_1astro_1_1Event.md) does not have a trigger action. 
+
+
+
+
+
+        
 
 <hr>
 

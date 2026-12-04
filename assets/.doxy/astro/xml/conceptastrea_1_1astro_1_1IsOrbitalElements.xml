@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="conceptastrea_1_1astro_1_1IsOrbitalElements" kind="concept">
     <compoundname>astrea::astro::IsOrbitalElements</compoundname>
     <includes refid="OrbitalElements_8hpp" local="no">OrbitalElements.hpp</includes>
@@ -15,9 +15,9 @@ concept <ref refid="conceptastrea_1_1astro_1_1IsOrbitalElements" kindref="compou
     std::is_copy_constructible&lt;T&gt;::value;
     std::is_move_constructible&lt;T&gt;::value;
     std::is_destructible&lt;T&gt;::value;
-    requires !std::is_same&lt;T, OrbitalElements&gt;::value;
+    requires !std::is_same&lt;T, <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref>&gt;::value;
     requires IsFrameAware&lt;T&gt;;
-    requires std::is_same&lt;T, Cartesian&lt;T::frame&gt;&gt;::value || IsConstructableTo&lt;T, Cartesian&lt;T::frame&gt;&gt; ||
+    requires std::is_same&lt;T, <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt;T::frame&gt;&gt;::value || IsConstructableTo&lt;T, <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt;T::frame&gt;&gt; ||
                  HasDirectCartesianConversion&lt;T, T::frame&gt;;
     requires HasForceToDoubleVector&lt;T&gt;;
     requires HasMathOperators&lt;T&gt;;

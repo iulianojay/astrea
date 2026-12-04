@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1J2MeanVop" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::J2MeanVop</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1EquationsOfMotion" prot="public" virt="non-virtual">astrea::astro::EquationsOfMotion</basecompoundref>
@@ -85,11 +85,11 @@
           <declname>vehicle</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a5aa05e5cfe7a19c3304a534401cf2fc1" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a5c30f20c30b19a4bc1f9b5be60baa9cf" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
           <declname>perts</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a5aa05e5cfe7a19c3304a534401cf2fc1" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a5c30f20c30b19a4bc1f9b5be60baa9cf" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
           <declname>control</declname>
         </param>
         <briefdescription>
@@ -138,8 +138,8 @@
         <location file="astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.hpp" line="56" column="28" bodyfile="astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.cpp" bodystart="43" bodyend="108"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1J2MeanVop_1af825a1594252210705167c2c0490817c" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>constexpr std::size_t</type>
-        <definition>constexpr std::size_t astrea::astro::J2MeanVop::get_expected_set_id</definition>
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::J2MeanVop::get_expected_set_id</definition>
         <argsstring>() const override</argsstring>
         <name>get_expected_set_id</name>
         <qualifiedname>astrea::astro::J2MeanVop::get_expected_set_id</qualifiedname>
@@ -157,7 +157,7 @@
         <location file="astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.hpp" line="68" column="27" bodyfile="astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.hpp" bodystart="68" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1J2MeanVop_1aba9933bbfc53dc726f84812502c38b8d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion" kindref="compound">EquationsOfMotion</ref> &gt;</type>
+        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" kindref="member">EquationsOfMotion</ref> &gt;</type>
         <definition>std::unique_ptr&lt; EquationsOfMotion &gt; astrea::astro::J2MeanVop::clone</definition>
         <argsstring>() const override</argsstring>
         <name>clone</name>
@@ -218,6 +218,7 @@
       <member refid="classastrea_1_1astro_1_1J2MeanVop_1a0b532006b9e6ffc3ba715574b0fe40cd" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_dynamics</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1afe9c17968d211df71622538a6773198b" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_kinematics</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a6ce5bf0e6d75ba1061654281151ad604" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_user_defined_state_partials</name></member>
       <member refid="classastrea_1_1astro_1_1J2MeanVop_1a6452f9a436a0a6d220722461569419af" prot="private" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>eccTol</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" prot="public" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a4eec33fb06db4d14c79cdfb0926cf3f4" prot="public" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>EquationsOfMotion</name></member>
@@ -226,6 +227,8 @@
       <member refid="classastrea_1_1astro_1_1J2MeanVop_1a8bb55ab1fe08ea95e0e95d12b3a50f3b" prot="private" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>incTol</name></member>
       <member refid="classastrea_1_1astro_1_1J2MeanVop_1af5931a6500d72620a540ec922e8daef1" prot="public" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>J2MeanVop</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ac1569de5b87e21bb5812c3f28e695396" prot="public" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>operator()</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a45301935dda9567580f784a696a68202" prot="public" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>set_user_defined_state_partial_function</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1aaea4322ced8fa258eba1fdad56c95594" prot="protected" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>udsPartialFunc</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ad66256a4c474903ebdb258eb9c2b94dc" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>~EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1J2MeanVop_1a9edf3413d69886d43534cab58f93c127" prot="public" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>~J2MeanVop</name></member>
     </listofallmembers>

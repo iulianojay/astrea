@@ -35,10 +35,10 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**jc**](#variable-jc)   = `[**julian\_century**](structastrea_1_1units_1_1julian__century.md)`<br> |
-|  constexpr auto | [**re**](#variable-re)   = `[**earth\_radii**](structastrea_1_1units_1_1earth__radii.md)`<br> |
-|  constexpr auto | [**rev**](#variable-rev)   = `[**revolution**](structastrea_1_1units_1_1revolution.md)`<br> |
-|  constexpr auto | [**sfu**](#variable-sfu)   = `[**solar\_flux\_units**](structastrea_1_1units_1_1solar__flux__units.md)`<br> |
+|  auto | [**jc**](#variable-jc)   = `[**julian\_century**](structastrea_1_1units_1_1julian__century.md)`<br> |
+|  auto | [**re**](#variable-re)   = `[**earth\_radii**](structastrea_1_1units_1_1earth__radii.md)`<br> |
+|  auto | [**rev**](#variable-rev)   = `[**revolution**](structastrea_1_1units_1_1revolution.md)`<br> |
+|  auto | [**sfu**](#variable-sfu)   = `[**solar\_flux\_units**](structastrea_1_1units_1_1solar__flux__units.md)`<br> |
 
 
 
@@ -91,7 +91,7 @@
 ### variable jc 
 
 ```C++
-constexpr auto astrea::units::unit_symbols::jc;
+auto astrea::units::unit_symbols::jc;
 ```
 
 
@@ -104,7 +104,7 @@ constexpr auto astrea::units::unit_symbols::jc;
 ### variable re 
 
 ```C++
-constexpr auto astrea::units::unit_symbols::re;
+auto astrea::units::unit_symbols::re;
 ```
 
 
@@ -117,7 +117,7 @@ constexpr auto astrea::units::unit_symbols::re;
 ### variable rev 
 
 ```C++
-constexpr auto astrea::units::unit_symbols::rev;
+auto astrea::units::unit_symbols::rev;
 ```
 
 
@@ -130,7 +130,7 @@ constexpr auto astrea::units::unit_symbols::rev;
 ### variable sfu 
 
 ```C++
-constexpr auto astrea::units::unit_symbols::sfu;
+auto astrea::units::unit_symbols::sfu;
 ```
 
 

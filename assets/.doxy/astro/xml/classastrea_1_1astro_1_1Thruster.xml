@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Thruster" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Thruster</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1Payload" prot="public" virt="non-virtual">astrea::astro::Payload&lt; Thruster, ThrusterParameters &gt;</basecompoundref>
@@ -215,7 +215,7 @@
     </inheritancegraph>
     <collaborationgraph>
       <node id="6">
-        <label>astrea::astro::CartesianVector&lt; astro::frames::dynamic::ric &gt;</label>
+        <label>astrea::astro::CartesianVector&lt; Distance, frame &gt;&lt; astro::frames::dynamic::ric &gt;</label>
         <link refid="structastrea_1_1astro_1_1CartesianVector"/>
       </node>
       <node id="2">
@@ -228,10 +228,6 @@
           <edgelabel>_parameters</edgelabel>
         </childnode>
       </node>
-      <node id="3">
-        <label>astrea::astro::PayloadPlatform&lt; Thruster &gt;</label>
-        <link refid="classastrea_1_1astro_1_1PayloadPlatform"/>
-      </node>
       <node id="5">
         <label>astrea::astro::PayloadParameters</label>
         <link refid="classastrea_1_1astro_1_1PayloadParameters"/>
@@ -239,6 +235,10 @@
           <edgelabel>_attachmentPoint</edgelabel>
           <edgelabel>_boresight</edgelabel>
         </childnode>
+      </node>
+      <node id="3">
+        <label>astrea::astro::PayloadPlatform&lt; Thruster &gt;</label>
+        <link refid="classastrea_1_1astro_1_1PayloadPlatform"/>
       </node>
       <node id="1">
         <label>astrea::astro::Thruster</label>
@@ -262,7 +262,6 @@
       <member refid="classastrea_1_1astro_1_1Thruster_1a91310d9dc97049cae2d10ee55400ef81" prot="public" virt="non-virtual"><scope>astrea::astro::Thruster</scope><name>get_impulsive_delta_v</name></member>
       <member refid="classastrea_1_1astro_1_1Payload_1a492a35925c2cd80a5719fafa1c306034" prot="public" virt="non-virtual"><scope>astrea::astro::Thruster</scope><name>get_name</name></member>
       <member refid="classastrea_1_1astro_1_1Payload_1a581af5242cdbd9298e6a49fd8dffb2d1" prot="public" virt="non-virtual"><scope>astrea::astro::Thruster</scope><name>get_parameters</name></member>
-      <member refid="classastrea_1_1astro_1_1Payload_1a31566bc0a4b683eec33d68137c0729bd" prot="public" virt="non-virtual"><scope>astrea::astro::Thruster</scope><name>get_parameters</name></member>
       <member refid="classastrea_1_1astro_1_1Payload_1a87585ddc75db2373262ed16eecba591e" prot="public" virt="non-virtual"><scope>astrea::astro::Thruster</scope><name>get_parent</name></member>
       <member refid="classastrea_1_1astro_1_1Payload_1aa5b3aa98893c3df3a2b32e66c93f55d1" prot="public" virt="non-virtual"><scope>astrea::astro::Thruster</scope><name>get_position</name></member>
       <member refid="classastrea_1_1astro_1_1Thruster_1a07dfabba126970b22d0bc42010c0990d" prot="public" virt="non-virtual"><scope>astrea::astro::Thruster</scope><name>get_thrust</name></member>

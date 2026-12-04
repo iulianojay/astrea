@@ -11,9 +11,9 @@
 _A clock implementation for Barycentric Dynamical Time (TDB)._ [More...](#detailed-description)
 
 * `#include <chrono>`
+* `#include <cmath>`
 * `#include <numbers>`
 * `#include <ratio>`
-* `#include <astro/time/clocks/JulianDateClock.hpp>`
 * `#include <astro/time/clocks/TerrestrialTimeClock.hpp>`
 
 

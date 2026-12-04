@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1trace_1_1MonteCarloRun" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::trace::MonteCarloRun</compoundname>
+    <includes refid="MonteCarlo_8hpp" local="no">MonteCarlo.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1MonteCarloRun_1a1f610f563a05ab739b9f46f2cbd69853" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::trace::MonteCarloRun::index</definition>
+        <argsstring></argsstring>
+        <name>index</name>
+        <qualifiedname>astrea::trace::MonteCarloRun::index</qualifiedname>
+        <briefdescription>
+<para>Position of this run in the sweep. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/MonteCarlo.hpp" line="36" column="17" bodyfile="astrea/trace/trace/analysis/MonteCarlo.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1MonteCarloRun_1ad13415ee1f2a4406dd10b8aeb65c22b3" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json astrea::trace::MonteCarloRun::config</definition>
+        <argsstring></argsstring>
+        <name>config</name>
+        <qualifiedname>astrea::trace::MonteCarloRun::config</qualifiedname>
+        <briefdescription>
+<para>Complete trace config with the &quot;monte_carlo&quot; block removed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/MonteCarlo.hpp" line="37" column="20" bodyfile="astrea/trace/trace/analysis/MonteCarlo.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1MonteCarloRun_1a9fe20773ea6ce143df14994ec45fc04f" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, nlohmann::json &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, nlohmann::json&gt; &gt; astrea::trace::MonteCarloRun::parameters</definition>
+        <argsstring></argsstring>
+        <name>parameters</name>
+        <qualifiedname>astrea::trace::MonteCarloRun::parameters</qualifiedname>
+        <briefdescription>
+<para>Swept (lookup chain, value) pairs for this run. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/MonteCarlo.hpp" line="38" column="17" bodyfile="astrea/trace/trace/analysis/MonteCarlo.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One fully resolved configuration produced by expand_monte_carlo. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/trace/trace/analysis/MonteCarlo.hpp" line="35" column="1" bodyfile="astrea/trace/trace/analysis/MonteCarlo.hpp" bodystart="35" bodyend="39"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1trace_1_1MonteCarloRun_1ad13415ee1f2a4406dd10b8aeb65c22b3" prot="public" virt="non-virtual"><scope>astrea::trace::MonteCarloRun</scope><name>config</name></member>
+      <member refid="structastrea_1_1trace_1_1MonteCarloRun_1a1f610f563a05ab739b9f46f2cbd69853" prot="public" virt="non-virtual"><scope>astrea::trace::MonteCarloRun</scope><name>index</name></member>
+      <member refid="structastrea_1_1trace_1_1MonteCarloRun_1a9fe20773ea6ce143df14994ec45fc04f" prot="public" virt="non-virtual"><scope>astrea::trace::MonteCarloRun</scope><name>parameters</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

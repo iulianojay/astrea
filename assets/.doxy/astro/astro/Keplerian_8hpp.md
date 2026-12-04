@@ -15,6 +15,8 @@ _This file defines the Keplerian class and its associated methods._ [More...](#d
 * `#include <mp-units/systems/si.h>`
 * `#include <units/units.hpp>`
 * `#include <astro/astro.fwd.hpp>`
+* `#include <astro/state/framework/OrbitalElementsInterface.hpp>`
+* `#include <astro/state/mean_elements/mean_element_utilities.hpp>`
 * `#include <astro/types/typedefs.hpp>`
 * `#include <astro/state/orbital_elements/Keplerian.ipp>`
 

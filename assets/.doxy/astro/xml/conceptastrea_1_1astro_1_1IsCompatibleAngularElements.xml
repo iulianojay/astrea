@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsCompatibleAngularElements" kind="concept">
+    <compoundname>astrea::astro::IsCompatibleAngularElements</compoundname>
+    <templateparamlist>
+      <param>
+        <type>typename Derived_T</type>
+      </param>
+      <param>
+        <type>typename Derived_U</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename Derived_T, typename Derived_U&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsCompatibleAngularElements" kindref="compound">astrea::astro::IsCompatibleAngularElements</ref> =  IsAngularElementsImpl&lt;Derived_U&gt; &amp;&amp; IsAngularElementsImpl&lt;Derived_T&gt; &amp;&amp;
+                                      IsCompatibleElementMatrix&lt;typename Derived_T::ArrayType, typename Derived_U::ArrayType&gt; &amp;&amp;
+                                      equivalent(Derived_T::body, Derived_U::body)    </initializer>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="42" column="1"/>
+  </compounddef>
+</doxygen>

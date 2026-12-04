@@ -11,6 +11,9 @@
 
 #pragma once
 
+#include <astro/frames/definitions/axes.hpp>
+#include <astro/systems/celestial_bodies_impl.hpp>
+
 #include <tuple>
 
 namespace astrea {
@@ -19,6 +22,12 @@ namespace astro {
 template <typename = void>
 struct ExtraRegisteredFrames {
     using type = std::tuple<>;
+};
+
+template <typename = void>
+struct PrimaryFrameSelection {
+    static constexpr auto body = planets::Earth;
+    static constexpr auto axis = axes::icrf;
 };
 
 } // namespace astro

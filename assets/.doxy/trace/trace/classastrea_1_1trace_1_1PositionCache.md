@@ -58,7 +58,7 @@ _Contiguous memory cache for platform positions across time._ [More...](#detaile
 |  std::size\_t | [**get\_index**](#function-get_index) (std::size\_t platformId) const<br>_Convert platform ID to internal index._  |
 |  std::size\_t | [**get\_platform\_id**](#function-get_platform_id) (std::size\_t platformIdx) const<br>_Get platform ID from internal index._  |
 |  const [**EcefRadiusVec**](namespaceastrea_1_1trace.md#typedef-ecefradiusvec) & | [**get\_position\_by\_id**](#function-get_position_by_id) (std::size\_t platformId, std::size\_t timeIdx) const<br>_Get position by platform ID and time index._  |
-|  const [**EcefRadiusVec**](namespaceastrea_1_1trace.md#typedef-ecefradiusvec) & | [**get\_position\_by\_index**](#function-get_position_by_index) (std::size\_t platformIdx, std::size\_t timeIdx) const<br>_Get position by platform index and time index (faster)_  |
+|  const [**EcefRadiusVec**](namespaceastrea_1_1trace.md#typedef-ecefradiusvec) & | [**get\_position\_by\_index**](#function-get_position_by_index) (std::size\_t platformIdx, std::size\_t timeIdx) const<br>_Get position by platform index and time index (faster)._  |
 |  std::size\_t | [**n\_platforms**](#function-n_platforms) () const<br>_Get number of platforms._  |
 |  std::size\_t | [**n\_timesteps**](#function-n_timesteps) () const<br>_Get number of timesteps._  |
 |  void | [**reserve**](#function-reserve) (std::size\_t nPlatforms) <br>_Reserve space for platforms and timesteps._  |
@@ -259,7 +259,7 @@ const EcefRadiusVec & astrea::trace::PositionCache::get_position_by_id (
 
 **Returns:**
 
-const EcefRadiusVec& Cached ECI position vector 
+const [**EcefRadiusVec**](namespaceastrea_1_1trace.md#typedef-ecefradiusvec)& Cached ECI position vector 
 
 
 
@@ -273,7 +273,7 @@ const EcefRadiusVec& Cached ECI position vector
 
 ### function get\_position\_by\_index 
 
-_Get position by platform index and time index (faster)_ 
+_Get position by platform index and time index (faster)._ 
 ```C++
 const EcefRadiusVec & astrea::trace::PositionCache::get_position_by_index (
     std::size_t platformIdx,
@@ -295,7 +295,7 @@ const EcefRadiusVec & astrea::trace::PositionCache::get_position_by_index (
 
 **Returns:**
 
-const EcefRadiusVec& Cached ECI position vector 
+const [**EcefRadiusVec**](namespaceastrea_1_1trace.md#typedef-ecefradiusvec)& Cached ECI position vector 
 
 
 

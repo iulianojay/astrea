@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1StateHistory" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::StateHistory</compoundname>
     <includes refid="StateHistory_8hpp" local="no">StateHistory.hpp</includes>
     <sectiondef kind="private-type">
-      <memberdef kind="typedef" id="classastrea_1_1astro_1_1StateHistory_1aeba22b937823b50e11556bd47b5bc8d6" prot="private" static="no">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1StateHistory_1a483a05d2d6705f1ea70da810ae1e750c" prot="private" static="no">
         <type>gtl::btree_map&lt; std::string, std::vector&lt; <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &gt; &gt;</type>
-        <definition>using astrea::astro::StateHistory::EventTimesMap =  gtl::btree_map&lt;std::string, std::vector&lt;Date&gt; &gt;</definition>
+        <definition>using astrea::astro::StateHistory::EventTimesMap =  gtl::btree_map&lt;std::string, std::vector&lt;Date&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>EventTimesMap</name>
         <qualifiedname>astrea::astro::StateHistory::EventTimesMap</qualifiedname>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="212" column="5" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="212" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="217" column="5" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="217" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classastrea_1_1astro_1_1StateHistory_1a913d2401c7503b7ab912d9bf9eed2fde" prot="public" static="no">
         <type>std::vector&lt; <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &gt;::const_iterator</type>
@@ -48,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="217" column="5" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="217" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="222" column="5" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="222" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -65,7 +65,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="283" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="283" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="288" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="288" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1StateHistory_1a01d34c9af6f3364f36f03ad182cfb4d5" prot="private" static="no" mutable="no">
         <type>EventTimesMap</type>
@@ -80,7 +80,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="284" column="19" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="284" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="289" column="19" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="289" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1StateHistory_1a4b1622c44ea2d2115a0f4149dd99c055" prot="private" static="no" mutable="no">
         <type>std::size_t</type>
@@ -96,7 +96,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="285" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="285" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="290" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="290" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -195,7 +195,7 @@
         <name>insert</name>
         <qualifiedname>astrea::astro::StateHistory::insert</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1StateHistory" kindref="compound">StateHistory</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateHistory_1a436e41bd785adecdb7790ed66f42f82d" kindref="member">StateHistory</ref> &amp;</type>
           <declname>stateHistory</declname>
         </param>
         <briefdescription>
@@ -216,6 +216,21 @@
         <inbodydescription>
         </inbodydescription>
         <location file="astrea/astro/astro/state/StateHistory.hpp" line="73" column="10" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="45" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a67a0986954ef056cb17274a9714978e7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::StateHistory::pop_back</definition>
+        <argsstring>()</argsstring>
+        <name>pop_back</name>
+        <qualifiedname>astrea::astro::StateHistory::pop_back</qualifiedname>
+        <briefdescription>
+<para>Removes the last state from the history. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="78" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="78" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a0567ca29cdc734954f05a8fe06f63e16" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -245,7 +260,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="83" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="83" bodyend="83"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="88" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="88" bodyend="88"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1aa7014cb4c2ea45a04c5832b03dd66468" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -275,7 +290,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="93" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="93" bodyend="93"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="98" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="98" bodyend="98"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a574956e672df69c440396947bbd6cd17" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -293,7 +308,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="100" column="17" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="52" bodyend="52"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="105" column="17" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="52" bodyend="52"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a9fa6ea754df81dec56de3863a8310c59" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -311,7 +326,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="107" column="10" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="53" bodyend="53"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="112" column="10" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="53" bodyend="53"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a098268c45fa4c22afba375da65521635" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -326,7 +341,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="112" column="10" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="54" bodyend="54"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="117" column="10" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="54" bodyend="54"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1adb6f8d071b513d4b58b9fae5d310220d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
@@ -344,7 +359,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="119" column="16" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="119" bodyend="119"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="124" column="16" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="124" bodyend="124"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a630068de7d87c079bf4f1acfbc5a21c2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
@@ -362,7 +377,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="126" column="11" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="126" bodyend="126"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="131" column="11" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="131" bodyend="131"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1aa2b6081a8750c26ecdd95d7a59a1cbc9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
@@ -380,7 +395,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="133" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="133" bodyend="133"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="138" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="138" bodyend="138"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a7c911bce4065204a9f768f4eb437cf96" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
@@ -398,7 +413,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="140" column="11" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="140" bodyend="140"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="145" column="11" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="145" bodyend="145"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1ad4c4be3d3281dc3cbb44ba26feba933a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
@@ -416,7 +431,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="147" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="147" bodyend="147"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="152" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="152" bodyend="152"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a3b2baeec166baf2ece3f3c351565c773" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -445,7 +460,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="154" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="154" bodyend="154"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="159" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="159" bodyend="159"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a025214307c6a9f460251a17103e3b8e7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::size_t</type>
@@ -463,7 +478,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="161" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="161" bodyend="161"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="166" column="17" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="166" bodyend="166"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a3eb207ecc4b7c94a68da783520a5b5bd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
@@ -495,7 +510,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="172" column="17" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="56" bodyend="83"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="177" column="17" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="56" bodyend="83"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a772d02b7cdb8657577d632229cd1d270" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref></type>
@@ -542,7 +557,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="186" column="11" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="85" bodyend="137"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="191" column="11" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="85" bodyend="133"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a002192e98398c08264df0aceb4374603" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -571,7 +586,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="193" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="193" bodyend="193"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="198" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="198" bodyend="198"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1aa473c462385246e149c67c2523edb764" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const EventTimesMap &amp;</type>
@@ -589,7 +604,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="200" column="25" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="200" bodyend="200"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="205" column="25" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="205" bodyend="205"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1aa6514cf35f46cbf3d9662abb3927d818" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>EventTimesMap &amp;</type>
@@ -607,7 +622,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="207" column="19" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="207" bodyend="207"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="212" column="19" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="212" bodyend="212"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a8977b808b5887af38f70e90a3ba83f13" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StateHistory_1ab31a56930c1b6893166601b4cc6f1b7b" kindref="member">iterator</ref></type>
@@ -625,7 +640,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="224" column="14" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="224" bodyend="224"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="229" column="14" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="229" bodyend="229"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a25c5c5dd54cc9056e4c7159add4900ce" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StateHistory_1ab31a56930c1b6893166601b4cc6f1b7b" kindref="member">iterator</ref></type>
@@ -643,7 +658,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="231" column="14" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="231" bodyend="231"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="236" column="14" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="236" bodyend="236"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1aa73ef390d269e1e9f396ce32ee6d1f10" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StateHistory_1a913d2401c7503b7ab912d9bf9eed2fde" kindref="member">const_iterator</ref></type>
@@ -655,13 +670,13 @@
 <para>Returns a constant iterator to the beginning of the state history. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the first state in the history. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StateHistory_1a913d2401c7503b7ab912d9bf9eed2fde" kindref="member">const_iterator</ref> A constant iterator to the first state in the history. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="238" column="20" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="238" bodyend="238"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="243" column="20" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="243" bodyend="243"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a4978e36c550a6f8520798e24be05bd15" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StateHistory_1a913d2401c7503b7ab912d9bf9eed2fde" kindref="member">const_iterator</ref></type>
@@ -673,13 +688,13 @@
 <para>Returns a constant iterator to the end of the state history. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the position after the last state in the history. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StateHistory_1a913d2401c7503b7ab912d9bf9eed2fde" kindref="member">const_iterator</ref> A constant iterator to the position after the last state in the history. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="245" column="20" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="245" bodyend="245"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="250" column="20" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="250" bodyend="250"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1ae7529bb95bf63f52dbcebbba3aa82964" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StateHistory_1a913d2401c7503b7ab912d9bf9eed2fde" kindref="member">const_iterator</ref></type>
@@ -691,13 +706,13 @@
 <para>Returns a constant iterator to the beginning of the state history. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the first state in the history. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StateHistory_1a913d2401c7503b7ab912d9bf9eed2fde" kindref="member">const_iterator</ref> A constant iterator to the first state in the history. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="252" column="20" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="252" bodyend="252"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="257" column="20" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="257" bodyend="257"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a43ef8d8056b9f7a7b656ba4421bcf4c6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StateHistory_1a913d2401c7503b7ab912d9bf9eed2fde" kindref="member">const_iterator</ref></type>
@@ -709,13 +724,13 @@
 <para>Returns a constant iterator to the end of the state history. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A constant iterator to the position after the last state in the history. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StateHistory_1a913d2401c7503b7ab912d9bf9eed2fde" kindref="member">const_iterator</ref> A constant iterator to the position after the last state in the history. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="259" column="20" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="259" bodyend="259"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="264" column="20" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="264" bodyend="264"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a67bd90ca8cb1a8189d1bb6d09a8b4a29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -731,7 +746,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="267" column="10" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="139" bodyend="144"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="272" column="10" bodyfile="astrea/astro/astro/state/StateHistory.cpp" bodystart="135" bodyend="140"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateHistory_1a26ad7d3785be43762c378e978c67af7b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -763,7 +778,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/StateHistory.hpp" line="275" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="275" bodyend="280"/>
+        <location file="astrea/astro/astro/state/StateHistory.hpp" line="280" column="10" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="280" bodyend="285"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -772,7 +787,7 @@
     <detaileddescription>
 <para>This class allows storing, retrieving, and managing the states of an object at different dates, providing functionality to access the closest state to a given date and to convert between different orbital elements. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/StateHistory.hpp" line="36" column="1" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="36" bodyend="286"/>
+    <location file="astrea/astro/astro/state/StateHistory.hpp" line="36" column="1" bodyfile="astrea/astro/astro/state/StateHistory.hpp" bodystart="36" bodyend="291"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1StateHistory_1a01d34c9af6f3364f36f03ad182cfb4d5" prot="private" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>_eventTimes</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1a4b1622c44ea2d2115a0f4149dd99c055" prot="private" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>_objectId</name></member>
@@ -788,7 +803,7 @@
       <member refid="classastrea_1_1astro_1_1StateHistory_1a25c5c5dd54cc9056e4c7159add4900ce" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>end</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1a4978e36c550a6f8520798e24be05bd15" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>end</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1adb6f8d071b513d4b58b9fae5d310220d" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>epoch</name></member>
-      <member refid="classastrea_1_1astro_1_1StateHistory_1aeba22b937823b50e11556bd47b5bc8d6" prot="private" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>EventTimesMap</name></member>
+      <member refid="classastrea_1_1astro_1_1StateHistory_1a483a05d2d6705f1ea70da810ae1e750c" prot="private" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>EventTimesMap</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1a0567ca29cdc734954f05a8fe06f63e16" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>fast_append</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1aa7014cb4c2ea45a04c5832b03dd66468" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>fast_prepend</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1a630068de7d87c079bf4f1acfbc5a21c2" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>first</name></member>
@@ -803,6 +818,7 @@
       <member refid="classastrea_1_1astro_1_1StateHistory_1ab31a56930c1b6893166601b4cc6f1b7b" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>iterator</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1a7c911bce4065204a9f768f4eb437cf96" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>last</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1ad4c4be3d3281dc3cbb44ba26feba933a" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>last</name></member>
+      <member refid="classastrea_1_1astro_1_1StateHistory_1a67a0986954ef056cb17274a9714978e7" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>pop_back</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1a002192e98398c08264df0aceb4374603" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>set_event_times</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1a3b2baeec166baf2ece3f3c351565c773" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>set_object_id</name></member>
       <member refid="classastrea_1_1astro_1_1StateHistory_1a574956e672df69c440396947bbd6cd17" prot="public" virt="non-virtual"><scope>astrea::astro::StateHistory</scope><name>size</name></member>

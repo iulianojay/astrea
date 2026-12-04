@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::BarycentricDynamicalTimeClock</compoundname>
     <includes refid="BarycentricDynamicalTimeClock_8hpp" local="no">BarycentricDynamicalTimeClock.hpp</includes>
@@ -67,8 +67,8 @@
     </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1a91f3a313bba3fc362b245857aca397f0" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr bool</type>
-        <definition>constexpr bool astrea::astro::BarycentricDynamicalTimeClock::is_steady</definition>
+        <type>bool</type>
+        <definition>bool astrea::astro::BarycentricDynamicalTimeClock::is_steady</definition>
         <argsstring></argsstring>
         <name>is_steady</name>
         <qualifiedname>astrea::astro::BarycentricDynamicalTimeClock::is_steady</qualifiedname>
@@ -81,21 +81,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="54" column="27" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="54" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1aa2cebed4c0553f02cfb40c7825552736" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::BarycentricDynamicalTimeClock::jdRef</definition>
-        <argsstring></argsstring>
-        <name>jdRef</name>
-        <qualifiedname>astrea::astro::BarycentricDynamicalTimeClock::jdRef</qualifiedname>
-        <initializer>= <ref refid="structastrea_1_1astro_1_1JulianDateClock_1aa78273e9b2b9f756f34e6ebf46809877" kindref="member">JulianDateClock::duration</ref>{ 2451545.0 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="55" column="27" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="55" bodyend="55"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -137,13 +122,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>BarycentricDynamicalTimePoint The converted TDB time point.</para>
+<simplesect kind="return"><para><ref refid="BarycentricDynamicalTimeClock_8hpp_1a8ad9215582257d530476218e3b94b158" kindref="member">BarycentricDynamicalTimePoint</ref> The converted TDB time point.</para>
 </simplesect>
 <ulink url="https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA">https://ntrs.nasa.gov/api/citations/20220014814/downloads/NASA</ulink>%20TP%2020220014814%20final.pdf </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="69" column="17" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="69" bodyend="77"/>
+        <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="68" column="17" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="68" bodyend="72"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1a85cabd3909daf433bdb10ed60d8eb221" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -157,14 +142,14 @@
         <name>to_sys</name>
         <qualifiedname>astrea::astro::BarycentricDynamicalTimeClock::to_sys</qualifiedname>
         <param>
-          <type><ref refid="BarycentricDynamicalTimeClock_8hpp_1a22cdd8a19054041dc12e0770509db910" kindref="member">BarycentricDynamicalTimePoint</ref>&lt; Duration &gt; const &amp;</type>
+          <type><ref refid="BarycentricDynamicalTimeClock_8hpp_1a8ad9215582257d530476218e3b94b158" kindref="member">BarycentricDynamicalTimePoint</ref>&lt; Duration &gt; const &amp;</type>
           <declname>timePoint</declname>
         </param>
         <briefdescription>
 <para>Converts a Barycentric Dynamical Time time point to a system time point. </para>
         </briefdescription>
         <detaileddescription>
-<para>The conversion route is: TDB → TAI (- 32.184 s) → UTC (via clock_cast, handling leap seconds).</para>
+<para>The conversion route is: TDB → TT → UTC. The periodic terms are evaluated at TDB rather than TT, which changes them by less than a nanosecond.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>Duration</parametername>
@@ -189,7 +174,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="91" column="17" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="91" bodyend="99"/>
+        <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="87" column="17" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="87" bodyend="91"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1a452bcbdb5400d51fd25ed198e54525a0" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1aa2ba440368c7565f51b904c77d374306" kindref="member">time_point</ref></type>
@@ -207,24 +192,57 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="106" column="23" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="106" bodyend="110"/>
+        <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="98" column="23" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="98" bodyend="102"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1ab514211572cb3e7f48feeb2030a509f0" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1af819706bae17ad2e84f94ed8e1b2a9f2" kindref="member">duration</ref></type>
+        <definition>static duration astrea::astro::BarycentricDynamicalTimeClock::tdb_minus_tt</definition>
+        <argsstring>(const TerrestrialTimeClock::duration &amp;time) noexcept</argsstring>
+        <name>tdb_minus_tt</name>
+        <qualifiedname>astrea::astro::BarycentricDynamicalTimeClock::tdb_minus_tt</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1TerrestrialTimeClock_1a996c07a9dbb7cc81b01d1de5b59a2baf" kindref="member">TerrestrialTimeClock::duration</ref> &amp;</type>
+          <declname>time</declname>
+        </param>
+        <briefdescription>
+<para>Computes TDB - TT from the mean anomaly of the Earth. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Time on the TT (or TDB) scale, measured from the <ref refid="structastrea_1_1astro_1_1TerrestrialTimeClock" kindref="compound">TerrestrialTimeClock</ref> epoch. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>duration TDB - TT. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="111" column="21" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="111" bodyend="117"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>A clock implementation for Barycentric Dynamical Time (TDB). </para>
     </briefdescription>
     <detaileddescription>
-<para><ref refid="classastrea_1_1astro_1_1Geocentric" kindref="compound">Geocentric</ref> Coordinate Time is a continuous time scale defined by the IAU. It is related to Terrestrial Time (TT) by a linear transformation that accounts for the relativistic effects of Earth&apos;s gravitational potential. TCG is commonly used in astrodynamics for high-precision timekeeping in the vicinity of Earth. </para>
+<para>Barycentric Dynamical Time is the independent time argument of barycentric ephemerides. It differs from Terrestrial Time (TT) only by periodic terms caused by the eccentricity of Earth&apos;s orbit, the largest of which is ~1.66 ms. This clock uses the two leading periodic terms, which agree with the full series to ~30 us. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="48" column="1" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="48" bodyend="111"/>
+    <location file="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" line="48" column="1" bodyfile="astrea/astro/astro/time/clocks/BarycentricDynamicalTimeClock.hpp" bodystart="48" bodyend="118"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1af819706bae17ad2e84f94ed8e1b2a9f2" prot="public" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>duration</name></member>
       <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1a53447b49118b2928ed81d95bd8733fca" prot="public" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>from_sys</name></member>
       <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1a91f3a313bba3fc362b245857aca397f0" prot="public" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>is_steady</name></member>
-      <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1aa2cebed4c0553f02cfb40c7825552736" prot="public" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>jdRef</name></member>
       <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1a452bcbdb5400d51fd25ed198e54525a0" prot="public" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>now</name></member>
       <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1af3a09e203872d024396f719098a0f053" prot="public" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>period</name></member>
       <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1a45a66d234135228bc5adfb8bdc598284" prot="public" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>rep</name></member>
+      <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1ab514211572cb3e7f48feeb2030a509f0" prot="private" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>tdb_minus_tt</name></member>
       <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1aa2ba440368c7565f51b904c77d374306" prot="public" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>time_point</name></member>
       <member refid="structastrea_1_1astro_1_1BarycentricDynamicalTimeClock_1a85cabd3909daf433bdb10ed60d8eb221" prot="public" virt="non-virtual"><scope>astrea::astro::BarycentricDynamicalTimeClock</scope><name>to_sys</name></member>
     </listofallmembers>

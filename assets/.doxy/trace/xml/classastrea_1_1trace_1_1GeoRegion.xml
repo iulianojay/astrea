@@ -1,0 +1,485 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1trace_1_1GeoRegion" kind="class" language="C++" prot="public">
+    <compoundname>astrea::trace::GeoRegion</compoundname>
+    <includes refid="GeoRegion_8hpp" local="no">GeoRegion.hpp</includes>
+    <innerclass refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon" prot="private">astrea::trace::GeoRegion::BoundedPolygon</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1trace_1_1GeoRegion_1adf059c68835d4ac29d620b349243d478" prot="public" static="no">
+        <type>std::vector&lt; std::pair&lt; double, double &gt; &gt;</type>
+        <definition>using astrea::trace::GeoRegion::Ring =  std::vector&lt;std::pair&lt;double, double&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Ring</name>
+        <qualifiedname>astrea::trace::GeoRegion::Ring</qualifiedname>
+        <briefdescription>
+<para>A closed ring of (longitude, latitude) vertices in degrees. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="47" column="5" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classastrea_1_1trace_1_1GeoRegion_1a2e3f863a9f1d0424429bbfe09e0e0fc2" prot="public" static="no">
+        <type>std::vector&lt; <ref refid="classastrea_1_1trace_1_1GeoRegion_1adf059c68835d4ac29d620b349243d478" kindref="member">Ring</ref> &gt;</type>
+        <definition>using astrea::trace::GeoRegion::Polygon =  std::vector&lt;Ring&gt;</definition>
+        <argsstring></argsstring>
+        <name>Polygon</name>
+        <qualifiedname>astrea::trace::GeoRegion::Polygon</qualifiedname>
+        <briefdescription>
+<para>An outer ring followed by any holes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="50" column="5" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1GeoRegion_1abc2f8702b3610761c3c4704a05620eef" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; BoundedPolygon &gt;</type>
+        <definition>std::vector&lt;BoundedPolygon&gt; astrea::trace::GeoRegion::_polygons</definition>
+        <argsstring></argsstring>
+        <name>_polygons</name>
+        <qualifiedname>astrea::trace::GeoRegion::_polygons</qualifiedname>
+        <briefdescription>
+<para>Polygons making up the region. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="153" column="17" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1GeoRegion_1a9129993f6855b03d7a873bbe846f3237" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string astrea::trace::GeoRegion::_name</definition>
+        <argsstring></argsstring>
+        <name>_name</name>
+        <qualifiedname>astrea::trace::GeoRegion::_name</qualifiedname>
+        <briefdescription>
+<para>Human-readable name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="154" column="17" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="154" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1a2f1fbbb8931bd77cce5bf47d5961cae7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::trace::GeoRegion::GeoRegion</definition>
+        <argsstring>()=default</argsstring>
+        <name>GeoRegion</name>
+        <qualifiedname>astrea::trace::GeoRegion::GeoRegion</qualifiedname>
+        <briefdescription>
+<para>Construct an empty region, which contains no points. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="55" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1a477d4413ea55a5c3b9af9c3015c849c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::trace::GeoRegion::GeoRegion</definition>
+        <argsstring>(std::vector&lt; Polygon &gt; polygons, std::string name)</argsstring>
+        <name>GeoRegion</name>
+        <qualifiedname>astrea::trace::GeoRegion::GeoRegion</qualifiedname>
+        <param>
+          <type>std::vector&lt; <ref refid="classastrea_1_1trace_1_1GeoRegion_1a2e3f863a9f1d0424429bbfe09e0e0fc2" kindref="member">Polygon</ref> &gt;</type>
+          <declname>polygons</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>Construct a region from polygons. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>polygons</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Polygons in (longitude, latitude) degrees; each is an outer ring followed by any holes. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Human-readable name of the region. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If any ring has fewer than three vertices or a coordinate is out of range. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="64" column="5" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.cpp" bodystart="129" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1a6494ca2422f0219b0977ae969e3ef8fb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1trace_1_1GeoRegion_1a2f1fbbb8931bd77cce5bf47d5961cae7" kindref="member">GeoRegion</ref> &amp;</type>
+        <definition>GeoRegion &amp; astrea::trace::GeoRegion::operator|=</definition>
+        <argsstring>(const GeoRegion &amp;other)</argsstring>
+        <name>operator|=</name>
+        <qualifiedname>astrea::trace::GeoRegion::operator|=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1trace_1_1GeoRegion_1a2f1fbbb8931bd77cce5bf47d5961cae7" kindref="member">GeoRegion</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Add another region to this one, so that this region contains the points of both. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The region to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1GeoRegion" kindref="compound">GeoRegion</ref>&amp; This region. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="105" column="15" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.cpp" bodystart="153" bodyend="161"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1aec4a0c242353fc78174e2780573df23a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::trace::GeoRegion::contains</definition>
+        <argsstring>(const Angle &amp;latitude, const Angle &amp;longitude) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>astrea::trace::GeoRegion::contains</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>latitude</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>longitude</declname>
+        </param>
+        <briefdescription>
+<para>Check whether a point lies inside the region. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>latitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Geodetic latitude of the point. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>longitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Longitude of the point; any value is wrapped into [-180, 180). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true If the point is inside the region. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="114" column="10" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.cpp" bodystart="185" bodyend="206"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1ac9d3a9a5abd0e0ce3e0a5d6845013dae" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref></type>
+        <definition>LatRange astrea::trace::GeoRegion::lat_bounds</definition>
+        <argsstring>() const</argsstring>
+        <name>lat_bounds</name>
+        <qualifiedname>astrea::trace::GeoRegion::lat_bounds</qualifiedname>
+        <briefdescription>
+<para>Latitude extent of the region. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref> (minimum, maximum) latitude. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the region is empty. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="122" column="14" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.cpp" bodystart="208" bodyend="217"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1a3b58c10547873c33186259f69da28d0e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref></type>
+        <definition>LonRange astrea::trace::GeoRegion::lon_bounds</definition>
+        <argsstring>() const</argsstring>
+        <name>lon_bounds</name>
+        <qualifiedname>astrea::trace::GeoRegion::lon_bounds</qualifiedname>
+        <briefdescription>
+<para>Longitude extent of the region. Regions crossing the antimeridian span the full [-180, 180] range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref> (minimum, maximum) longitude. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the region is empty. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="130" column="14" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.cpp" bodystart="219" bodyend="228"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1a10815c28759c1dcf42340239f16cea2f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; astrea::trace::GeoRegion::get_name</definition>
+        <argsstring>() const</argsstring>
+        <name>get_name</name>
+        <qualifiedname>astrea::trace::GeoRegion::get_name</qualifiedname>
+        <briefdescription>
+<para>Name of the region. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const std::string&amp; The name. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="137" column="23" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="137" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1a4d4f8aaac3e86caa447f55e955f648c6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::trace::GeoRegion::empty</definition>
+        <argsstring>() const</argsstring>
+        <name>empty</name>
+        <qualifiedname>astrea::trace::GeoRegion::empty</qualifiedname>
+        <briefdescription>
+<para>Whether the region has no polygons. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true If the region is empty. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="144" column="10" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="144" bodyend="144"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1aadd515b6f601f51da3dad126361c5db5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1trace_1_1GeoRegion_1a2f1fbbb8931bd77cce5bf47d5961cae7" kindref="member">GeoRegion</ref></type>
+        <definition>GeoRegion astrea::trace::GeoRegion::country</definition>
+        <argsstring>(const std::string &amp;name)</argsstring>
+        <name>country</name>
+        <qualifiedname>astrea::trace::GeoRegion::country</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>Look up a country by name in the bundled Natural Earth data. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Matches the country&apos;s short name, long name, administrative name, or ISO 3166-1 alpha-3 code, ignoring case, e.g. &quot;Brazil&quot;, &quot;united states of america&quot; or &quot;BRA&quot;.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The country to find. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1GeoRegion" kindref="compound">GeoRegion</ref> The country&apos;s boundary. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If no country matches, listing near matches. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="76" column="22" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.cpp" bodystart="135" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1a60008946b2227bfb0e2f051a74845000" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1trace_1_1GeoRegion_1a2f1fbbb8931bd77cce5bf47d5961cae7" kindref="member">GeoRegion</ref></type>
+        <definition>GeoRegion astrea::trace::GeoRegion::ocean</definition>
+        <argsstring>(const std::string &amp;name)</argsstring>
+        <name>ocean</name>
+        <qualifiedname>astrea::trace::GeoRegion::ocean</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>Look up an ocean or sea by name in the bundled Natural Earth data, ignoring case. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Examples: &quot;North Atlantic Ocean&quot;, &quot;Indian Ocean&quot;, &quot;Mediterranean Sea&quot;, &quot;Gulf of Mexico&quot;.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The ocean or sea to find. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1GeoRegion" kindref="compound">GeoRegion</ref> The ocean&apos;s boundary. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If no ocean or sea matches, listing near matches. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="87" column="22" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.cpp" bodystart="137" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1a50383f47d1ddc78ad98bb345e1f5a1b6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1trace_1_1GeoRegion_1a2f1fbbb8931bd77cce5bf47d5961cae7" kindref="member">GeoRegion</ref></type>
+        <definition>GeoRegion astrea::trace::GeoRegion::from_geojson</definition>
+        <argsstring>(const nlohmann::json &amp;geometry, std::string name)</argsstring>
+        <name>from_geojson</name>
+        <qualifiedname>astrea::trace::GeoRegion::from_geojson</qualifiedname>
+        <param>
+          <type>const nlohmann::json &amp;</type>
+          <declname>geometry</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>Build a region from a GeoJSON <ref refid="classastrea_1_1trace_1_1GeoRegion_1a2e3f863a9f1d0424429bbfe09e0e0fc2" kindref="member">Polygon</ref> or MultiPolygon geometry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>geometry</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A GeoJSON geometry object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Human-readable name of the region. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1GeoRegion" kindref="compound">GeoRegion</ref> The region. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the geometry is not a <ref refid="classastrea_1_1trace_1_1GeoRegion_1a2e3f863a9f1d0424429bbfe09e0e0fc2" kindref="member">Polygon</ref> or MultiPolygon. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="97" column="22" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.cpp" bodystart="139" bodyend="151"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1GeoRegion_1ac04104115591028f3ce3b3c63ab863e2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::trace::GeoRegion::add_polygon</definition>
+        <argsstring>(Polygon polygon)</argsstring>
+        <name>add_polygon</name>
+        <qualifiedname>astrea::trace::GeoRegion::add_polygon</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1trace_1_1GeoRegion_1a2e3f863a9f1d0424429bbfe09e0e0fc2" kindref="member">Polygon</ref></type>
+          <declname>polygon</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="156" column="10" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.cpp" bodystart="163" bodyend="183"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A region of the Earth&apos;s surface bounded by one or more polygons in geodetic latitude/longitude. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Polygons are treated as planar in longitude/latitude, which matches how Natural Earth and GeoJSON data are drawn: features crossing the antimeridian are split into parts on either side of it, and polar caps close along +/-90 deg. Each polygon holds an outer ring followed by any holes, combined with the even-odd rule, and a point is in the region if it lies in any of its polygons.</para>
+<para>Named countries and oceans are looked up in the bundled Natural Earth 1:110m data (see data/natural_earth). </para>
+    </detaileddescription>
+    <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="44" column="1" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="44" bodyend="157"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a9129993f6855b03d7a873bbe846f3237" prot="private" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>_name</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1abc2f8702b3610761c3c4704a05620eef" prot="private" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>_polygons</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1ac04104115591028f3ce3b3c63ab863e2" prot="private" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>add_polygon</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1aec4a0c242353fc78174e2780573df23a" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1aadd515b6f601f51da3dad126361c5db5" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>country</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a4d4f8aaac3e86caa447f55e955f648c6" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>empty</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a50383f47d1ddc78ad98bb345e1f5a1b6" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>from_geojson</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a2f1fbbb8931bd77cce5bf47d5961cae7" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>GeoRegion</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a477d4413ea55a5c3b9af9c3015c849c2" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>GeoRegion</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a10815c28759c1dcf42340239f16cea2f" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>get_name</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1ac9d3a9a5abd0e0ce3e0a5d6845013dae" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>lat_bounds</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a3b58c10547873c33186259f69da28d0e" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>lon_bounds</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a60008946b2227bfb0e2f051a74845000" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>ocean</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a6494ca2422f0219b0977ae969e3ef8fb" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>operator|=</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1a2e3f863a9f1d0424429bbfe09e0e0fc2" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>Polygon</name></member>
+      <member refid="classastrea_1_1trace_1_1GeoRegion_1adf059c68835d4ac29d620b349243d478" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion</scope><name>Ring</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

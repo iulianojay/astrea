@@ -383,7 +383,7 @@ inline PatternApproximation astrea::trace::AntennaParameters::get_pattern () con
 
 **Returns:**
 
-PatternApproximation Pattern approximation method of the antenna. 
+[**PatternApproximation**](namespaceastrea_1_1trace.md#enum-patternapproximation) Pattern approximation method of the antenna. 
 
 
 
@@ -644,7 +644,7 @@ inline void astrea::trace::AntennaParameters::set_pattern (
 **Parameters:**
 
 
-* `pattern` PatternApproximation Pattern approximation method of the antenna. 
+* `pattern` [**PatternApproximation**](namespaceastrea_1_1trace.md#enum-patternapproximation) Pattern approximation method of the antenna. 
 
 
 

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Shell" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Shell</compoundname>
     <includes refid="Shell_8hpp" local="no">Shell.hpp</includes>
@@ -688,7 +688,7 @@
 <para>Get a const iterator to the beginning of the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref> in the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Shell_1acac0721bdd5553025a8af2fc10ad7346" kindref="member">const_iterator</ref> A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref> in the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -706,7 +706,7 @@
 <para>Get a const iterator to the end of the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref> in the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Shell_1acac0721bdd5553025a8af2fc10ad7346" kindref="member">const_iterator</ref> A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref> in the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -724,7 +724,7 @@
 <para>Get a const iterator to the beginning of the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref> in the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Shell_1acac0721bdd5553025a8af2fc10ad7346" kindref="member">const_iterator</ref> A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref> in the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -742,7 +742,7 @@
 <para>Get a const iterator to the end of the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref> in the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Shell_1acac0721bdd5553025a8af2fc10ad7346" kindref="member">const_iterator</ref> A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Plane" kindref="compound">Plane</ref> in the <ref refid="classastrea_1_1astro_1_1Shell" kindref="compound">Shell</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>

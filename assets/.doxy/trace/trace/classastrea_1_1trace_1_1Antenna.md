@@ -95,16 +95,16 @@ Inherits the following classes: [astrea::trace::Sensor](classastrea_1_1trace_1_1
 | ---: | :--- |
 |   | [**Antenna**](#function-antenna) (const T & parent, const [**AntennaParameters**](classastrea_1_1trace_1_1AntennaParameters.md) & antennaParameters) <br>_Construct a new_ [_**Antenna**_](classastrea_1_1trace_1_1Antenna.md) _object._ |
 |  Gain | [**atmospheric\_loss**](#function-atmospheric_loss) () const<br>_Calculate the atmospheric loss for the antenna._  |
-|  CNR | [**carrier\_to\_noise\_density**](#function-carrier_to_noise_density) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md) & receiver, const Distance & range, const Angle & offsetAngle) const<br>_Calculate the carrier-to-noise density (CND) for the antenna._  |
-|  CNR | [**carrier\_to\_noise\_ratio**](#function-carrier_to_noise_ratio) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md) & receiver, const Distance & range, const Angle & offsetAngle) const<br>_Calculate the carrier-to-noise ratio (CNR) for the antenna._  |
+|  CNR | [**carrier\_to\_noise\_density**](#function-carrier_to_noise_density) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md#function-antenna) & receiver, const Distance & range, const Angle & offsetAngle) const<br>_Calculate the carrier-to-noise density (CND) for the antenna._  |
+|  CNR | [**carrier\_to\_noise\_ratio**](#function-carrier_to_noise_ratio) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md#function-antenna) & receiver, const Distance & range, const Angle & offsetAngle) const<br>_Calculate the carrier-to-noise ratio (CNR) for the antenna._  |
 |  Gain | [**free\_space\_loss**](#function-free_space_loss) (const Distance & range) const<br>_Calculate the free space loss for the antenna._  |
 |  Gain | [**gain**](#function-gain) () const<br>_Get antenna gain._  |
-|  Gain | [**mispointing\_loss**](#function-mispointing_loss) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md) & receiver, const Angle & offsetAngle) const<br>_Calculate the mispointing loss for the antenna._  |
-|  Gain | [**polarization\_loss**](#function-polarization_loss) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md) & receiver) const<br>_Calculate the polarization loss for the antenna._  |
+|  Gain | [**mispointing\_loss**](#function-mispointing_loss) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md#function-antenna) & receiver, const Angle & offsetAngle) const<br>_Calculate the mispointing loss for the antenna._  |
+|  Gain | [**polarization\_loss**](#function-polarization_loss) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md#function-antenna) & receiver) const<br>_Calculate the polarization loss for the antenna._  |
 |  Gain | [**receiver\_loss**](#function-receiver_loss) () const<br>_Get the receiver loss._  |
-|  Power | [**recieved\_power**](#function-recieved_power) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md) & receiver, const Distance & range, const Angle & offsetAngle) const<br>_Calculate the received power at the receiver._  |
+|  Power | [**recieved\_power**](#function-recieved_power) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md#function-antenna) & receiver, const Distance & range, const Angle & offsetAngle) const<br>_Calculate the received power at the receiver._  |
 |  void | [**set\_pattern\_approximation**](#function-set_pattern_approximation) (const [**PatternApproximation**](namespaceastrea_1_1trace.md#enum-patternapproximation) & pattern) <br>_Set the pattern approximation method._  |
-|  Gain | [**system\_loss**](#function-system_loss) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md) & receiver, const Angle & offsetAngle) const<br>_Calculate the system loss for the antenna._  |
+|  Gain | [**system\_loss**](#function-system_loss) (const [**Antenna**](classastrea_1_1trace_1_1Antenna.md#function-antenna) & receiver, const Angle & offsetAngle) const<br>_Calculate the system loss for the antenna._  |
 |  Temperature | [**system\_noise\_temperature**](#function-system_noise_temperature) () const<br>_Get the system noise temperature._  |
 |  Gain | [**transmit\_loss**](#function-transmit_loss) () const<br>_Get the transmit loss._  |
 

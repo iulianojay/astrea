@@ -6240,7 +6240,7 @@ You're not viewing the latest version.
 <h1 id="struct-astreaastroframe-_name_-_origin_-_axis_">Struct astrea::astro::Frame&lt; _name_, _origin_, _axis_ &gt;<a class="headerlink" href="#struct-astreaastroframe-_name_-_origin_-_axis_" title="Permanent link">&para;</a></h1>
 <p><strong>template &lt;mp_units::symbol_text _name_, IsOrigin auto _origin_, IsAxis auto _axis_&gt;</strong></p>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceastrea/"><strong>astrea</strong></a> <strong>&gt;</strong> <a href="../namespaceastrea_1_1astro/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="./"><strong>Frame&lt; _name_, _origin_, _axis_ &gt;</strong></a></p>
-<p><a href="../structastrea_1_1astro_1_1Frame/"><em><strong>Frame</strong></em></a> <em>with name, origin, and axis (no parent).</em></p>
+<p><a href="../structastrea_1_1astro_1_1Frame/"><em><strong>Frame</strong></em></a> <em>with origin and axis only (no name, no parent).</em><a href="#detailed-description">More...</a></p>
 <ul>
 <li><code>#include &lt;Frame.hpp&gt;</code></li>
 </ul>
@@ -6255,35 +6255,37 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-axis"><strong>axis</strong></a>   = <code>\_axis\_</code><br><em>The axis type of the frame.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-name"><strong>name</strong></a>   = <code>\_name\_</code><br><em>The name of the frame.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr auto</td>
+<td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#variable-origin"><strong>origin</strong></a>   = <code>\_origin\_</code><br><em>The central body associated with the frame.</em></td>
 </tr>
 </tbody>
 </table>
+<h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
+<p><a href="../structastrea_1_1astro_1_1Frame/"><strong>Frame</strong></a> with name, origin, and axis (no parent). </p>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-axis">variable axis<a class="headerlink" href="#variable-axis" title="Permanent link">&para;</a></h3>
 <p><em>The axis type of the frame.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Frame</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_name_</span><span class="p">,</span><span class="w"> </span><span class="n">_origin_</span><span class="p">,</span><span class="w"> </span><span class="n">_axis_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">axis</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Frame</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_name_</span><span class="p">,</span><span class="w"> </span><span class="n">_origin_</span><span class="p">,</span><span class="w"> </span><span class="n">_axis_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">axis</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-name">variable name<a class="headerlink" href="#variable-name" title="Permanent link">&para;</a></h3>
 <p><em>The name of the frame.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Frame</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_name_</span><span class="p">,</span><span class="w"> </span><span class="n">_origin_</span><span class="p">,</span><span class="w"> </span><span class="n">_axis_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">name</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Frame</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_name_</span><span class="p">,</span><span class="w"> </span><span class="n">_origin_</span><span class="p">,</span><span class="w"> </span><span class="n">_axis_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">name</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-origin">variable origin<a class="headerlink" href="#variable-origin" title="Permanent link">&para;</a></h3>
 <p><em>The central body associated with the frame.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Frame</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_name_</span><span class="p">,</span><span class="w"> </span><span class="n">_origin_</span><span class="p">,</span><span class="w"> </span><span class="n">_axis_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">origin</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Frame</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_name_</span><span class="p">,</span><span class="w"> </span><span class="n">_origin_</span><span class="p">,</span><span class="w"> </span><span class="n">_axis_</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">origin</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 

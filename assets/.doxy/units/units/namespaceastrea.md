@@ -92,8 +92,8 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**boltzmann\_constant**](#variable-boltzmann_constant)   = `1.0 \* mp\_units::si::si2019::boltzmann\_constant`<br> |
-|  constexpr [**Velocity**](namespaceastrea.md#typedef-velocity) | [**speed\_of\_light\_in\_vacuum**](#variable-speed_of_light_in_vacuum)   = `1.0 \* mp\_units::si::si2019::speed\_of\_light\_in\_vacuum`<br> |
+|  auto | [**boltzmann\_constant**](#variable-boltzmann_constant)   = `1.0 \* mp\_units::si::si2019::boltzmann\_constant`<br> |
+|  [**Velocity**](namespaceastrea.md#typedef-velocity) | [**speed\_of\_light\_in\_vacuum**](#variable-speed_of_light_in_vacuum)   = `1.0 \* mp\_units::si::si2019::speed\_of\_light\_in\_vacuum`<br> |
 
 
 
@@ -147,7 +147,7 @@
 
 _Definition for an acceleration quantity._ 
 ```C++
-using astrea::Acceleration = typedef mp_units::quantity<detail::distance_unit / (detail::time_unit * detail::time_unit)>;
+using astrea::Acceleration =  mp_units::quantity<detail::distance_unit / (detail::time_unit * detail::time_unit)>;
 ```
 
 
@@ -161,7 +161,7 @@ using astrea::Acceleration = typedef mp_units::quantity<detail::distance_unit / 
 
 _Definition for an altitude quantity._ 
 ```C++
-using astrea::Altitude = typedef mp_units::quantity<detail::distance_unit>;
+using astrea::Altitude =  mp_units::quantity<detail::distance_unit>;
 ```
 
 
@@ -175,7 +175,7 @@ using astrea::Altitude = typedef mp_units::quantity<detail::distance_unit>;
 
 _Definition for an angle quantity._ 
 ```C++
-using astrea::Angle = typedef mp_units::quantity<detail::angle_unit>;
+using astrea::Angle =  mp_units::quantity<detail::angle_unit>;
 ```
 
 
@@ -189,7 +189,7 @@ using astrea::Angle = typedef mp_units::quantity<detail::angle_unit>;
 
 _Definition for an angular acceleration quantity._ 
 ```C++
-using astrea::AngularAcceleration = typedef mp_units::quantity<detail::angle_unit / (detail::time_unit * detail::time_unit)>;
+using astrea::AngularAcceleration =  mp_units::quantity<detail::angle_unit / (detail::time_unit * detail::time_unit)>;
 ```
 
 
@@ -203,7 +203,7 @@ using astrea::AngularAcceleration = typedef mp_units::quantity<detail::angle_uni
 
 _Definition for an angular rate quantity._ 
 ```C++
-using astrea::AngularVelocity = typedef mp_units::quantity<detail::angle_unit / detail::time_unit>;
+using astrea::AngularVelocity =  mp_units::quantity<detail::angle_unit / detail::time_unit>;
 ```
 
 
@@ -217,7 +217,7 @@ using astrea::AngularVelocity = typedef mp_units::quantity<detail::angle_unit / 
 
 _Definition for a ballistic coefficient quantity._ 
 ```C++
-using astrea::BallisticCoefficient = typedef mp_units::quantity<mp_units::one / astrea::units::unit_symbols::re>;
+using astrea::BallisticCoefficient =  mp_units::quantity<mp_units::one / astrea::units::unit_symbols::re>;
 ```
 
 
@@ -231,7 +231,7 @@ using astrea::BallisticCoefficient = typedef mp_units::quantity<mp_units::one / 
 
 _Definition for a body-related angular rate._ 
 ```C++
-using astrea::BodyAngularVelocity = typedef mp_units::quantity<detail::angle_unit / astrea::units::unit_symbols::jc>;
+using astrea::BodyAngularVelocity =  mp_units::quantity<detail::angle_unit / astrea::units::unit_symbols::jc>;
 ```
 
 
@@ -245,7 +245,7 @@ using astrea::BodyAngularVelocity = typedef mp_units::quantity<detail::angle_uni
 
 _Definition for a body-related unitless per time._ 
 ```C++
-using astrea::BodyUnitlessPerTime = typedef mp_units::quantity<detail::unitless / astrea::units::unit_symbols::jc>;
+using astrea::BodyUnitlessPerTime =  mp_units::quantity<detail::unitless / astrea::units::unit_symbols::jc>;
 ```
 
 
@@ -259,7 +259,7 @@ using astrea::BodyUnitlessPerTime = typedef mp_units::quantity<detail::unitless 
 
 _Definition for a carrier-to-noise ratio quantity._ 
 ```C++
-using astrea::CNR = typedef mp_units::quantity<detail::unitless>;
+using astrea::CNR =  mp_units::quantity<detail::unitless>;
 ```
 
 
@@ -273,7 +273,7 @@ using astrea::CNR = typedef mp_units::quantity<detail::unitless>;
 
 _Definition for a chirp quantity, representing the rate of change of frequency._ 
 ```C++
-using astrea::Chirp = typedef mp_units::quantity<mp_units::one / (detail::time_unit * detail::time_unit)>;
+using astrea::Chirp =  mp_units::quantity<mp_units::one / (detail::time_unit * detail::time_unit)>;
 ```
 
 
@@ -287,7 +287,7 @@ using astrea::Chirp = typedef mp_units::quantity<mp_units::one / (detail::time_u
 
 _Definition for a density quantity._ 
 ```C++
-using astrea::Density = typedef mp_units::quantity<detail::mass_unit / (detail::distance_unit * detail::distance_unit * detail::distance_unit)>;
+using astrea::Density =  mp_units::quantity<detail::mass_unit / (detail::distance_unit * detail::distance_unit * detail::distance_unit)>;
 ```
 
 
@@ -301,7 +301,7 @@ using astrea::Density = typedef mp_units::quantity<detail::mass_unit / (detail::
 
 _Definition for a distance quantity._ 
 ```C++
-using astrea::Distance = typedef mp_units::quantity<detail::distance_unit>;
+using astrea::Distance =  mp_units::quantity<detail::distance_unit>;
 ```
 
 
@@ -315,7 +315,7 @@ using astrea::Distance = typedef mp_units::quantity<detail::distance_unit>;
 
 _Definition for a force quantity._ 
 ```C++
-using astrea::Force = typedef mp_units::quantity<detail::force_unit>;
+using astrea::Force =  mp_units::quantity<detail::force_unit>;
 ```
 
 
@@ -329,7 +329,7 @@ using astrea::Force = typedef mp_units::quantity<detail::force_unit>;
 
 _Definition for a frequency quantity._ 
 ```C++
-using astrea::Frequency = typedef mp_units::quantity<mp_units::one / detail::time_unit>;
+using astrea::Frequency =  mp_units::quantity<mp_units::one / detail::time_unit>;
 ```
 
 
@@ -343,7 +343,7 @@ using astrea::Frequency = typedef mp_units::quantity<mp_units::one / detail::tim
 
 _Definition for a gain quantity._ 
 ```C++
-using astrea::Gain = typedef mp_units::quantity<detail::unitless>;
+using astrea::Gain =  mp_units::quantity<detail::unitless>;
 ```
 
 
@@ -357,7 +357,8 @@ using astrea::Gain = typedef mp_units::quantity<detail::unitless>;
 
 _Definition for a gravitational parameter quantity._ 
 ```C++
-using astrea::GravParam = typedef mp_units::quantity<(detail::distance_unit * detail::distance_unit * detail::distance_unit) / (detail::time_unit * detail::time_unit)>;
+using astrea::GravParam = 
+    mp_units::quantity<(detail::distance_unit * detail::distance_unit * detail::distance_unit) / (detail::time_unit * detail::time_unit)>;
 ```
 
 
@@ -371,7 +372,7 @@ using astrea::GravParam = typedef mp_units::quantity<(detail::distance_unit * de
 
 _Definition for a interplanetary distance quantity._ 
 ```C++
-using astrea::InterplanetaryDistance = typedef mp_units::quantity<mp_units::iau::unit_symbols::au>;
+using astrea::InterplanetaryDistance =  mp_units::quantity<mp_units::iau::unit_symbols::au>;
 ```
 
 
@@ -385,7 +386,7 @@ using astrea::InterplanetaryDistance = typedef mp_units::quantity<mp_units::iau:
 
 _Definition for a body-related velocity._ 
 ```C++
-using astrea::InterplanetaryVelocity = typedef mp_units::quantity<mp_units::iau::unit_symbols::au / astrea::units::unit_symbols::jc>;
+using astrea::InterplanetaryVelocity =  mp_units::quantity<mp_units::iau::unit_symbols::au / astrea::units::unit_symbols::jc>;
 ```
 
 
@@ -399,7 +400,7 @@ using astrea::InterplanetaryVelocity = typedef mp_units::quantity<mp_units::iau:
 
 _Definition for a length quantity._ 
 ```C++
-using astrea::Length = typedef mp_units::quantity<detail::distance_unit>;
+using astrea::Length =  mp_units::quantity<detail::distance_unit>;
 ```
 
 
@@ -413,7 +414,7 @@ using astrea::Length = typedef mp_units::quantity<detail::distance_unit>;
 
 _Definition for a mass quantity._ 
 ```C++
-using astrea::Mass = typedef mp_units::quantity<detail::mass_unit>;
+using astrea::Mass =  mp_units::quantity<detail::mass_unit>;
 ```
 
 
@@ -427,7 +428,7 @@ using astrea::Mass = typedef mp_units::quantity<detail::mass_unit>;
 
 _Definition for a mean motion quantity._ 
 ```C++
-using astrea::MeanMotion = typedef mp_units::quantity<mp_units::one / mp_units::non_si::day>;
+using astrea::MeanMotion =  mp_units::quantity<mp_units::one / mp_units::non_si::day>;
 ```
 
 
@@ -441,7 +442,7 @@ using astrea::MeanMotion = typedef mp_units::quantity<mp_units::one / mp_units::
 
 _Definition for a mean motion 1st derivative quantity._ 
 ```C++
-using astrea::MeanMotion1stDer = typedef mp_units::quantity<mp_units::one / (mp_units::non_si::day * mp_units::non_si::day)>;
+using astrea::MeanMotion1stDer =  mp_units::quantity<mp_units::one / (mp_units::non_si::day * mp_units::non_si::day)>;
 ```
 
 
@@ -455,7 +456,8 @@ using astrea::MeanMotion1stDer = typedef mp_units::quantity<mp_units::one / (mp_
 
 _Definition for a mean motion 2nd derivative quantity._ 
 ```C++
-using astrea::MeanMotion2ndDer = typedef mp_units::quantity<mp_units::one / (mp_units::non_si::day * mp_units::non_si::day * mp_units::non_si::day)>;
+using astrea::MeanMotion2ndDer = 
+    mp_units::quantity<mp_units::one / (mp_units::non_si::day * mp_units::non_si::day * mp_units::non_si::day)>;
 ```
 
 
@@ -469,7 +471,7 @@ using astrea::MeanMotion2ndDer = typedef mp_units::quantity<mp_units::one / (mp_
 
 _Definition for a moment quantity._ 
 ```C++
-using astrea::Moment = typedef mp_units::quantity<detail::force_unit * detail::distance_unit>;
+using astrea::Moment =  mp_units::quantity<detail::force_unit * detail::distance_unit>;
 ```
 
 
@@ -483,7 +485,7 @@ using astrea::Moment = typedef mp_units::quantity<detail::force_unit * detail::d
 
 _Definition for a moment of inertia quantity._ 
 ```C++
-using astrea::MomentOfInertia = typedef mp_units::quantity<detail::mass_unit * detail::distance_unit * detail::distance_unit>;
+using astrea::MomentOfInertia =  mp_units::quantity<detail::mass_unit * detail::distance_unit * detail::distance_unit>;
 ```
 
 
@@ -497,7 +499,7 @@ using astrea::MomentOfInertia = typedef mp_units::quantity<detail::mass_unit * d
 
 _Definition for a power quantity._ 
 ```C++
-using astrea::Power = typedef mp_units::quantity<detail::power_unit>;
+using astrea::Power =  mp_units::quantity<detail::power_unit>;
 ```
 
 
@@ -511,7 +513,7 @@ using astrea::Power = typedef mp_units::quantity<detail::power_unit>;
 
 _Definition for a power flux density quantity._ 
 ```C++
-using astrea::PowerFluxDensity = typedef mp_units::quantity<detail::power_unit / (detail::distance_unit * detail::distance_unit)>;
+using astrea::PowerFluxDensity =  mp_units::quantity<detail::power_unit / (detail::distance_unit * detail::distance_unit)>;
 ```
 
 
@@ -525,7 +527,7 @@ using astrea::PowerFluxDensity = typedef mp_units::quantity<detail::power_unit /
 
 _Definition for a pressure quantity._ 
 ```C++
-using astrea::Pressure = typedef mp_units::quantity<detail::pressure_unit>;
+using astrea::Pressure =  mp_units::quantity<detail::pressure_unit>;
 ```
 
 
@@ -539,7 +541,7 @@ using astrea::Pressure = typedef mp_units::quantity<detail::pressure_unit>;
 
 _Definition for a signal-to-noise ratio quantity._ 
 ```C++
-using astrea::SNR = typedef mp_units::quantity<detail::unitless>;
+using astrea::SNR =  mp_units::quantity<detail::unitless>;
 ```
 
 
@@ -553,7 +555,7 @@ using astrea::SNR = typedef mp_units::quantity<detail::unitless>;
 
 _Definition for a solar flux quantity._ 
 ```C++
-using astrea::SolarFlux = typedef mp_units::quantity<astrea::units::unit_symbols::sfu>;
+using astrea::SolarFlux =  mp_units::quantity<astrea::units::unit_symbols::sfu>;
 ```
 
 
@@ -567,7 +569,7 @@ using astrea::SolarFlux = typedef mp_units::quantity<astrea::units::unit_symbols
 
 _Definition for a specific angular momentum quantity._ 
 ```C++
-using astrea::SpecificAngularMomentum = typedef mp_units::quantity<detail::distance_unit * detail::distance_unit / detail::time_unit>;
+using astrea::SpecificAngularMomentum =  mp_units::quantity<detail::distance_unit * detail::distance_unit / detail::time_unit>;
 ```
 
 
@@ -581,7 +583,7 @@ using astrea::SpecificAngularMomentum = typedef mp_units::quantity<detail::dista
 
 _Definition for a surface area quantity._ 
 ```C++
-using astrea::SurfaceArea = typedef mp_units::quantity<detail::distance_unit * detail::distance_unit>;
+using astrea::SurfaceArea =  mp_units::quantity<detail::distance_unit * detail::distance_unit>;
 ```
 
 
@@ -595,7 +597,7 @@ using astrea::SurfaceArea = typedef mp_units::quantity<detail::distance_unit * d
 
 _Definition for a temperature quantity._ 
 ```C++
-using astrea::Temperature = typedef mp_units::quantity_point<detail::temperature_unit>;
+using astrea::Temperature =  mp_units::quantity_point<detail::temperature_unit>;
 ```
 
 
@@ -609,7 +611,7 @@ using astrea::Temperature = typedef mp_units::quantity_point<detail::temperature
 
 _Definition for a time quantity._ 
 ```C++
-using astrea::Time = typedef mp_units::quantity<detail::time_unit>;
+using astrea::Time =  mp_units::quantity<detail::time_unit>;
 ```
 
 
@@ -623,7 +625,7 @@ using astrea::Time = typedef mp_units::quantity<detail::time_unit>;
 
 _Definition for a unitless quantity._ 
 ```C++
-using astrea::Unitless = typedef mp_units::quantity<detail::unitless>;
+using astrea::Unitless =  mp_units::quantity<detail::unitless>;
 ```
 
 
@@ -637,7 +639,7 @@ using astrea::Unitless = typedef mp_units::quantity<detail::unitless>;
 
 _Definition for a unitless per time quantity._ 
 ```C++
-using astrea::UnitlessPerTime = typedef mp_units::quantity<detail::unitless / detail::time_unit>;
+using astrea::UnitlessPerTime =  mp_units::quantity<detail::unitless / detail::time_unit>;
 ```
 
 
@@ -651,7 +653,7 @@ using astrea::UnitlessPerTime = typedef mp_units::quantity<detail::unitless / de
 
 _Definition for a velocity quantity._ 
 ```C++
-using astrea::Velocity = typedef mp_units::quantity<detail::distance_unit / detail::time_unit>;
+using astrea::Velocity =  mp_units::quantity<detail::distance_unit / detail::time_unit>;
 ```
 
 
@@ -664,7 +666,7 @@ using astrea::Velocity = typedef mp_units::quantity<detail::distance_unit / deta
 ### typedef days 
 
 ```C++
-using astrea::days = typedef std::chrono::duration<double, std::ratio<86400> >;
+using astrea::days =  std::chrono::duration<double, std::ratio<86400>>;
 ```
 
 
@@ -677,7 +679,7 @@ using astrea::days = typedef std::chrono::duration<double, std::ratio<86400> >;
 ### typedef hours 
 
 ```C++
-using astrea::hours = typedef std::chrono::duration<double, std::ratio<3600> >;
+using astrea::hours =  std::chrono::duration<double, std::ratio<3600>>;
 ```
 
 
@@ -690,7 +692,7 @@ using astrea::hours = typedef std::chrono::duration<double, std::ratio<3600> >;
 ### typedef microseconds 
 
 ```C++
-using astrea::microseconds = typedef std::chrono::duration<double, std::micro>;
+using astrea::microseconds =  std::chrono::duration<double, std::micro>;
 ```
 
 
@@ -703,7 +705,7 @@ using astrea::microseconds = typedef std::chrono::duration<double, std::micro>;
 ### typedef milliseconds 
 
 ```C++
-using astrea::milliseconds = typedef std::chrono::duration<double, std::milli>;
+using astrea::milliseconds =  std::chrono::duration<double, std::milli>;
 ```
 
 
@@ -716,7 +718,7 @@ using astrea::milliseconds = typedef std::chrono::duration<double, std::milli>;
 ### typedef minutes 
 
 ```C++
-using astrea::minutes = typedef std::chrono::duration<double, std::ratio<60> >;
+using astrea::minutes =  std::chrono::duration<double, std::ratio<60>>;
 ```
 
 
@@ -729,7 +731,7 @@ using astrea::minutes = typedef std::chrono::duration<double, std::ratio<60> >;
 ### typedef months 
 
 ```C++
-using astrea::months = typedef std::chrono::duration<double, std::ratio<2629746> >;
+using astrea::months =  std::chrono::duration<double, std::ratio<2629746>>;
 ```
 
 
@@ -742,7 +744,7 @@ using astrea::months = typedef std::chrono::duration<double, std::ratio<2629746>
 ### typedef nanoseconds 
 
 ```C++
-using astrea::nanoseconds = typedef std::chrono::duration<double, std::nano>;
+using astrea::nanoseconds =  std::chrono::duration<double, std::nano>;
 ```
 
 
@@ -755,7 +757,7 @@ using astrea::nanoseconds = typedef std::chrono::duration<double, std::nano>;
 ### typedef seconds 
 
 ```C++
-using astrea::seconds = typedef std::chrono::duration<double>;
+using astrea::seconds =  std::chrono::duration<double>;
 ```
 
 
@@ -768,7 +770,7 @@ using astrea::seconds = typedef std::chrono::duration<double>;
 ### typedef weeks 
 
 ```C++
-using astrea::weeks = typedef std::chrono::duration<double, std::ratio<604800> >;
+using astrea::weeks =  std::chrono::duration<double, std::ratio<604800>>;
 ```
 
 
@@ -781,7 +783,7 @@ using astrea::weeks = typedef std::chrono::duration<double, std::ratio<604800> >
 ### typedef years 
 
 ```C++
-using astrea::years = typedef std::chrono::duration<double, std::ratio<31556952> >;
+using astrea::years =  std::chrono::duration<double, std::ratio<31556952>>;
 ```
 
 
@@ -796,7 +798,7 @@ using astrea::years = typedef std::chrono::duration<double, std::ratio<31556952>
 ### variable boltzmann\_constant 
 
 ```C++
-constexpr auto astrea::boltzmann_constant;
+auto astrea::boltzmann_constant;
 ```
 
 
@@ -809,7 +811,7 @@ constexpr auto astrea::boltzmann_constant;
 ### variable speed\_of\_light\_in\_vacuum 
 
 ```C++
-constexpr Velocity astrea::speed_of_light_in_vacuum;
+Velocity astrea::speed_of_light_in_vacuum;
 ```
 
 

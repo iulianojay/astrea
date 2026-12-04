@@ -12,6 +12,9 @@
 
 * `#include <astro/state/orbital_data_formats/GeneralPerturbations.hpp>`
 * `#include <iostream>`
+* `#include <numbers>`
+* `#include <stdexcept>`
+* `#include <mp-units/systems/si.h>`
 * `#include <utilities/json_util.hpp>`
 * `#include <utilities/string_util.hpp>`
 

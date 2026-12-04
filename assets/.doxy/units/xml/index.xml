@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.9.8" xml:lang="en-US">
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.15.0" xml:lang="en-US">
   <compound refid="structastrea_1_1units_1_1earth__radii" kind="struct"><name>astrea::units::earth_radii</name>
   </compound>
   <compound refid="structstd_1_1hash_3_01mp__units_1_1quantity_3_01R_00_01Rep_01_4_01_4" kind="struct"><name>std::hash&lt; mp_units::quantity&lt; R, Rep &gt; &gt;</name>
@@ -12,53 +12,53 @@
   <compound refid="structastrea_1_1units_1_1solar__flux__units" kind="struct"><name>astrea::units::solar_flux_units</name>
   </compound>
   <compound refid="namespaceastrea" kind="namespace"><name>astrea</name>
-    <member refid="time_8hpp_1a0d37b40890ae4cdb604d24c5ebc0f369" kind="typedef"><name>nanoseconds</name></member>
-    <member refid="time_8hpp_1af257e36981f50afc08a8477da7393aff" kind="typedef"><name>microseconds</name></member>
-    <member refid="time_8hpp_1a78c82c98686748f9ec1e49930557f75c" kind="typedef"><name>milliseconds</name></member>
-    <member refid="time_8hpp_1aba7af4c5cebd5c230888eb04f9d609de" kind="typedef"><name>seconds</name></member>
-    <member refid="time_8hpp_1a7a86a50c1b2259b6cde821a6b87cd359" kind="typedef"><name>minutes</name></member>
-    <member refid="time_8hpp_1a4d7522d4aef314be5fff1574fbaeae9c" kind="typedef"><name>hours</name></member>
-    <member refid="time_8hpp_1a3489500b71118d4dd3c263ad6a9748ad" kind="typedef"><name>days</name></member>
-    <member refid="time_8hpp_1af782e5059767701614e4a77eb89ad86c" kind="typedef"><name>weeks</name></member>
-    <member refid="time_8hpp_1a2d34af24e4f8a522ada1eec5f4d88739" kind="typedef"><name>months</name></member>
-    <member refid="time_8hpp_1acffad12990452bf56a7321374347f301" kind="typedef"><name>years</name></member>
-    <member refid="typedefs_8hpp_1a83dc69de0788f82a8e7bb522aa4cffc8" kind="typedef"><name>Distance</name></member>
-    <member refid="typedefs_8hpp_1a0dec00c0cf893869d7348b3072f8f740" kind="typedef"><name>Angle</name></member>
-    <member refid="typedefs_8hpp_1a80ad3651d734badc1e6eabbb50920ee6" kind="typedef"><name>Unitless</name></member>
-    <member refid="typedefs_8hpp_1a226a4fe21c911c15a3ef55b516bd844b" kind="typedef"><name>Mass</name></member>
-    <member refid="typedefs_8hpp_1adf54634ce27335f274cb7964a9acc29a" kind="typedef"><name>Time</name></member>
-    <member refid="typedefs_8hpp_1aabcc047fd3c3d7453d946ad144a2e7f7" kind="typedef"><name>Length</name></member>
-    <member refid="typedefs_8hpp_1a2ea1a91b86e77b6b1e422452f9d77e3f" kind="typedef"><name>Velocity</name></member>
-    <member refid="typedefs_8hpp_1ae24380d670e134713a828cbc44cbcfde" kind="typedef"><name>Force</name></member>
-    <member refid="typedefs_8hpp_1a7055a454ffa41c09bc15784526596d85" kind="typedef"><name>SpecificAngularMomentum</name></member>
-    <member refid="typedefs_8hpp_1a16e4b8824994a598ed5229489bc2431b" kind="typedef"><name>UnitlessPerTime</name></member>
-    <member refid="typedefs_8hpp_1ae89815f4df4de419243bf37978b70023" kind="typedef"><name>AngularVelocity</name></member>
-    <member refid="typedefs_8hpp_1a9cf291136c699a7098cb2b274f0efbc5" kind="typedef"><name>AngularAcceleration</name></member>
-    <member refid="typedefs_8hpp_1ac731536c87104f12d3929445ade035e1" kind="typedef"><name>InterplanetaryDistance</name></member>
-    <member refid="typedefs_8hpp_1a21eafe045ab0055d538a90c43561fc0e" kind="typedef"><name>InterplanetaryVelocity</name></member>
-    <member refid="typedefs_8hpp_1a9985e7e30ad46074a668c42c9a2cc9f2" kind="typedef"><name>BodyUnitlessPerTime</name></member>
-    <member refid="typedefs_8hpp_1a095bd57504ee817d196cd11a8dac5e43" kind="typedef"><name>BodyAngularVelocity</name></member>
-    <member refid="typedefs_8hpp_1a40fd242d6644918ba0f3faf68fffa444" kind="typedef"><name>Acceleration</name></member>
-    <member refid="typedefs_8hpp_1ae9d06e3617726532e6d8ce8aedb0bfe7" kind="typedef"><name>SurfaceArea</name></member>
-    <member refid="typedefs_8hpp_1ace778074af5121fd4ac9940dfc7dfa50" kind="typedef"><name>GravParam</name></member>
-    <member refid="typedefs_8hpp_1a3ab148f4a87cd84162f5744422ba0447" kind="typedef"><name>MeanMotion</name></member>
-    <member refid="typedefs_8hpp_1ac34d87b9bd291bda863893469b0a8c91" kind="typedef"><name>MeanMotion1stDer</name></member>
-    <member refid="typedefs_8hpp_1a86c6d1a6d337cc35a6ebdf3b87db7a73" kind="typedef"><name>MeanMotion2ndDer</name></member>
-    <member refid="typedefs_8hpp_1a9d2e958f1ea9f070069446c9b17e54e1" kind="typedef"><name>BallisticCoefficient</name></member>
-    <member refid="typedefs_8hpp_1ace99d35da7c0508e31af1dfe944f9978" kind="typedef"><name>Density</name></member>
-    <member refid="typedefs_8hpp_1a34659ce3f5ce5a3a7cffa511900891e9" kind="typedef"><name>Altitude</name></member>
-    <member refid="typedefs_8hpp_1ad05638f2c98324c8eeefdc20b08733e9" kind="typedef"><name>Gain</name></member>
-    <member refid="typedefs_8hpp_1ae82601c99b7f520c56ead1ec36bfd9cf" kind="typedef"><name>SNR</name></member>
-    <member refid="typedefs_8hpp_1a14fa1dff38c53d71a8636cc7b52d1ccb" kind="typedef"><name>CNR</name></member>
-    <member refid="typedefs_8hpp_1a40ef0484449f79e0484ffb7964f6a699" kind="typedef"><name>Frequency</name></member>
-    <member refid="typedefs_8hpp_1aa59ee11525abb160f196de85354a21ba" kind="typedef"><name>Power</name></member>
-    <member refid="typedefs_8hpp_1a237c20933cfc5b616b568a4cc8ea90fe" kind="typedef"><name>PowerFluxDensity</name></member>
-    <member refid="typedefs_8hpp_1a2ad23da189a19f524b0b40678bee874f" kind="typedef"><name>Temperature</name></member>
-    <member refid="typedefs_8hpp_1a0c1e2ad627aa8aad05ab166fd0ec1bf1" kind="typedef"><name>Pressure</name></member>
-    <member refid="typedefs_8hpp_1a1a82907e178e6486e013bb8b7d32c1f6" kind="typedef"><name>Moment</name></member>
-    <member refid="typedefs_8hpp_1ae45e400c928348f292b572fcc16beadc" kind="typedef"><name>MomentOfInertia</name></member>
-    <member refid="typedefs_8hpp_1a7f5e2fc5047071b3d6edb3c1761da650" kind="typedef"><name>SolarFlux</name></member>
-    <member refid="typedefs_8hpp_1a3f8d3b365a3206b0ced656d8e2f76420" kind="typedef"><name>Chirp</name></member>
+    <member refid="time_8hpp_1a65bf5b94f8586c06d7793144cb16062f" kind="typedef"><name>nanoseconds</name></member>
+    <member refid="time_8hpp_1a37891d272438cbe3af73a1cd8ebee44c" kind="typedef"><name>microseconds</name></member>
+    <member refid="time_8hpp_1a59e4bb7e3fa3be1c1d2f0a286bd7230d" kind="typedef"><name>milliseconds</name></member>
+    <member refid="time_8hpp_1a5f0d504535b7c5968e17099352d9f498" kind="typedef"><name>seconds</name></member>
+    <member refid="time_8hpp_1aa2d9fe09afd86f8f72ebe9d3ac537c94" kind="typedef"><name>minutes</name></member>
+    <member refid="time_8hpp_1adaf50f00464b2025063516ba2d82d157" kind="typedef"><name>hours</name></member>
+    <member refid="time_8hpp_1a635b2fe8913643d84be1a410c98ea0a3" kind="typedef"><name>days</name></member>
+    <member refid="time_8hpp_1a9a0b3ffa6cb630da33e5aa32ecd889a3" kind="typedef"><name>weeks</name></member>
+    <member refid="time_8hpp_1aa7b0a98ec4d7c847a0b51f68ebccb539" kind="typedef"><name>months</name></member>
+    <member refid="time_8hpp_1a09b40fc08101c00951259037d7e87ffd" kind="typedef"><name>years</name></member>
+    <member refid="typedefs_8hpp_1ae9bcdd83cb2a89b65ef9d368cb9c549e" kind="typedef"><name>Distance</name></member>
+    <member refid="typedefs_8hpp_1aba7435673e5ee9bd3f5bc81e815c2fae" kind="typedef"><name>Angle</name></member>
+    <member refid="typedefs_8hpp_1aaeabb7372320255510cca555f9bc20fb" kind="typedef"><name>Unitless</name></member>
+    <member refid="typedefs_8hpp_1a92a87b85e1b5b37179434689fb1a7b40" kind="typedef"><name>Mass</name></member>
+    <member refid="typedefs_8hpp_1ae55a2a71aaf390d297205671d586eea4" kind="typedef"><name>Time</name></member>
+    <member refid="typedefs_8hpp_1aa6a3671643f3082053e5a8b920cdbece" kind="typedef"><name>Length</name></member>
+    <member refid="typedefs_8hpp_1a16b5fa6a43d782a1cdbaff5af967ec99" kind="typedef"><name>Velocity</name></member>
+    <member refid="typedefs_8hpp_1af2fd69cc127d0b5d3dcb89ce6d5e0a31" kind="typedef"><name>Force</name></member>
+    <member refid="typedefs_8hpp_1af1e095d50062dd42c667ffc327d391b4" kind="typedef"><name>SpecificAngularMomentum</name></member>
+    <member refid="typedefs_8hpp_1a9a3b5274b17697668359c194dcad74a6" kind="typedef"><name>UnitlessPerTime</name></member>
+    <member refid="typedefs_8hpp_1a319cb2c18e31c662deb53630075aac16" kind="typedef"><name>AngularVelocity</name></member>
+    <member refid="typedefs_8hpp_1a88869444e4ad545edb2165a202422c02" kind="typedef"><name>AngularAcceleration</name></member>
+    <member refid="typedefs_8hpp_1a1cfc048a00e1d9c102102a296347d996" kind="typedef"><name>InterplanetaryDistance</name></member>
+    <member refid="typedefs_8hpp_1a73ce37c4e411889272a8284a93a128b9" kind="typedef"><name>InterplanetaryVelocity</name></member>
+    <member refid="typedefs_8hpp_1a342284054ca4a17cc268ca1ae2440268" kind="typedef"><name>BodyUnitlessPerTime</name></member>
+    <member refid="typedefs_8hpp_1ade361b8fb5195e1f1f7454d1e0ee0f02" kind="typedef"><name>BodyAngularVelocity</name></member>
+    <member refid="typedefs_8hpp_1ac6b2829d17b8c1fc6137b70ce6064518" kind="typedef"><name>Acceleration</name></member>
+    <member refid="typedefs_8hpp_1af237b0321dfef79c6d3dca7261ebf82e" kind="typedef"><name>SurfaceArea</name></member>
+    <member refid="typedefs_8hpp_1af735e3a0f5955c79d107d7f58b8310ed" kind="typedef"><name>GravParam</name></member>
+    <member refid="typedefs_8hpp_1ad8a0667cc0d1214b5c48ca05026d3517" kind="typedef"><name>MeanMotion</name></member>
+    <member refid="typedefs_8hpp_1af6e1d51137366b51b0ed44bb1fece424" kind="typedef"><name>MeanMotion1stDer</name></member>
+    <member refid="typedefs_8hpp_1a8383ec938237ef68ced1a44c00a05665" kind="typedef"><name>MeanMotion2ndDer</name></member>
+    <member refid="typedefs_8hpp_1af7961ed15717245a42101dd3d66837e7" kind="typedef"><name>BallisticCoefficient</name></member>
+    <member refid="typedefs_8hpp_1ab19fc65b05c7247d2cff8e7d1d2b71c2" kind="typedef"><name>Density</name></member>
+    <member refid="typedefs_8hpp_1a513546c06e4808cab3e97cbc4777b6ec" kind="typedef"><name>Altitude</name></member>
+    <member refid="typedefs_8hpp_1adbef5a97f68efa97c105373f77269ac7" kind="typedef"><name>Gain</name></member>
+    <member refid="typedefs_8hpp_1a5d744d15b8276d5a343b12a04bf9363e" kind="typedef"><name>SNR</name></member>
+    <member refid="typedefs_8hpp_1a45663da982e7b524c74c6bc059b74e1b" kind="typedef"><name>CNR</name></member>
+    <member refid="typedefs_8hpp_1a02db0316c01d988506be822eeab218bf" kind="typedef"><name>Frequency</name></member>
+    <member refid="typedefs_8hpp_1ae9bcff3851503d78911b6cd445ed75c3" kind="typedef"><name>Power</name></member>
+    <member refid="typedefs_8hpp_1a572b055fdc5f529d010f84d04d4f26b8" kind="typedef"><name>PowerFluxDensity</name></member>
+    <member refid="typedefs_8hpp_1a9a988d72b8bbbaa18ab834094165a416" kind="typedef"><name>Temperature</name></member>
+    <member refid="typedefs_8hpp_1a9db732d04a4781078ea791b8e5aa303f" kind="typedef"><name>Pressure</name></member>
+    <member refid="typedefs_8hpp_1a5ac4263e60401ecade452b4218b0c7d1" kind="typedef"><name>Moment</name></member>
+    <member refid="typedefs_8hpp_1a207ac66120f7edd3b3ef44dfdfc00f07" kind="typedef"><name>MomentOfInertia</name></member>
+    <member refid="typedefs_8hpp_1a0e35210734cf11694f5768c5bd0d57cf" kind="typedef"><name>SolarFlux</name></member>
+    <member refid="typedefs_8hpp_1afc67d685c324d198ad92a988375c2879" kind="typedef"><name>Chirp</name></member>
     <member refid="constants_8hpp_1ae2529f1aa430f2dbfd071a8511a78310" kind="variable"><name>speed_of_light_in_vacuum</name></member>
     <member refid="constants_8hpp_1a8abc18858e1a30c20ea4e3f484dbbc22" kind="variable"><name>boltzmann_constant</name></member>
   </compound>

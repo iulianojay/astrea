@@ -54,18 +54,20 @@ _A class representing a_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _in the
 | ---: | :--- |
 |   | [**Event**](#function-event-14) () <br>_Default constructor for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 |   | [**Event**](#function-event-24) (T && x) <br>_Constructs a_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _with a user-defined type._ |
-|   | [**Event**](#function-event-34) (const [**Event**](classastrea_1_1astro_1_1Event.md) & other) <br>_Copy constructor for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
-|   | [**Event**](#function-event-44) ([**Event**](classastrea_1_1astro_1_1Event.md) && other) noexcept<br>_Move constructor for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
+|   | [**Event**](#function-event-34) (const Event & other) <br>_Copy constructor for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
+|   | [**Event**](#function-event-44) (Event && other) noexcept<br>_Move constructor for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 |  const T \* | [**extract**](#function-extract) () noexcept const<br>_Extracts the user-defined_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _from the_[_**Event**_](classastrea_1_1astro_1_1Event.md) _instance._ |
 |  T \* | [**extract\_mutable\_reference**](#function-extract_mutable_reference) () noexcept<br>_Extracts the user-defined_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _from the_[_**Event**_](classastrea_1_1astro_1_1Event.md) _instance._ |
+|  [**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) | [**get\_event\_direction**](#function-get_event_direction) () const<br>_Gets the direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 |  std::string | [**get\_name**](#function-get_name) () const<br>_Gets the name of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 |  const void \* | [**get\_ptr**](#function-get_ptr-12) () const<br>_Gets a pointer to the internal_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _instance._ |
 |  void \* | [**get\_ptr**](#function-get_ptr-22) () <br>_Gets a pointer to the internal_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _instance._ |
+|  bool | [**has\_trigger\_action**](#function-has_trigger_action) () const<br>_Checks if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _has a trigger action._ |
 |  bool | [**is\_terminal**](#function-is_terminal) () const<br>_Checks if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _is a terminal_[_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 |  Unitless | [**measure\_event**](#function-measure_event) (const Time & time, const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Detects if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _is triggered by a_[_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
-|  [**Event**](classastrea_1_1astro_1_1Event.md) & | [**operator=**](#function-operator) ([**Event**](classastrea_1_1astro_1_1Event.md) && other) noexcept<br>_Copy assignment operator for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
-|  [**Event**](classastrea_1_1astro_1_1Event.md) & | [**operator=**](#function-operator_1) (const [**Event**](classastrea_1_1astro_1_1Event.md) & other) <br>_Move assignment operator for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
-|  [**Event**](classastrea_1_1astro_1_1Event.md) & | [**operator=**](#function-operator_2) (T && x) <br>_Generic assignment operator for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
+|  [**Event**](classastrea_1_1astro_1_1Event.md#function-event-14) & | [**operator=**](#function-operator) ([**Event**](classastrea_1_1astro_1_1Event.md#function-event-14) && other) noexcept<br>_Copy assignment operator for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
+|  [**Event**](classastrea_1_1astro_1_1Event.md#function-event-14) & | [**operator=**](#function-operator_1) (const [**Event**](classastrea_1_1astro_1_1Event.md#function-event-14) & other) <br>_Move assignment operator for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
+|  [**Event**](classastrea_1_1astro_1_1Event.md#function-event-14) & | [**operator=**](#function-operator_2) (T && x) <br>_Generic assignment operator for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._ |
 |  void | [**trigger\_action**](#function-trigger_action) (const Time & time, [**State**](classastrea_1_1astro_1_1State.md) & state, [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Triggers the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _for a_[_**Vehicle**_](classastrea_1_1astro_1_1Vehicle.md) _._ |
 
 
@@ -269,6 +271,31 @@ T\* A pointer to the user-defined [**Event**](classastrea_1_1astro_1_1Event.md) 
 
 
 
+### function get\_event\_direction 
+
+_Gets the direction of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._
+```C++
+inline EventDirection astrea::astro::Event::get_event_direction () const
+```
+
+
+
+
+
+**Returns:**
+
+[**EventDirection**](namespaceastrea_1_1astro.md#enum-eventdirection) The direction of the [**Event**](classastrea_1_1astro_1_1Event.md). 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function get\_name 
 
 _Gets the name of the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _._
@@ -333,6 +360,38 @@ void * astrea::astro::Event::get_ptr ()
 **Returns:**
 
 void\* A pointer to the internal [**Event**](classastrea_1_1astro_1_1Event.md) instance. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function has\_trigger\_action 
+
+_Checks if the_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _has a trigger action._
+```C++
+inline bool astrea::astro::Event::has_trigger_action () const
+```
+
+
+
+
+
+**Returns:**
+
+true If the [**Event**](classastrea_1_1astro_1_1Event.md) has a trigger action. 
+
+
+
+
+**Returns:**
+
+false If the [**Event**](classastrea_1_1astro_1_1Event.md) does not have a trigger action. 
 
 
 

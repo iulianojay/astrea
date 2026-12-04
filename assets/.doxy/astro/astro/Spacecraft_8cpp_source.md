@@ -37,9 +37,12 @@
 #include <astro/platforms/thrusters/Thruster.hpp>
 #include <astro/state/StateHistory.hpp>
 #include <astro/state/orbital_data_formats/GeneralPerturbations.hpp>
+#include <astro/state/orbital_elements/Keplerian.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
+#include <astro/systems/system_utilities.hpp>
 #include <astro/time/Date.hpp>
 #include <astro/types/typedefs.hpp>
+#include <astro/utilities/conversions.hpp>
 
 
 using namespace mp_units;
@@ -61,17 +64,21 @@ Spacecraft::Spacecraft(const GeneralPerturbations& gp)
         !gp.RA_OF_ASC_NODE.has_value() || !gp.ARG_OF_PERICENTER.has_value() || !gp.MEAN_ANOMALY.has_value()) {
         std::cerr << "Missing GP info. Sad." << std::endl;
     }
-    Keplerian<frames::primary> coes(
+    const Unitless eccentricity = gp.ECCENTRICITY.value() * one;
+    const Angle meanAnomaly     = gp.MEAN_ANOMALY.value() * deg;
+
+    // GP elements are published in the TEME frame, and with a mean anomaly rather than a true anomaly
+    const Keplerian<frames::earth::teme> temeElements(
         gp.SEMIMAJOR_AXIS.value() * km,
-        gp.ECCENTRICITY.value() * one,
+        eccentricity,
         gp.INCLINATION.value() * deg,
         gp.RA_OF_ASC_NODE.value() * deg,
         gp.ARG_OF_PERICENTER.value() * deg,
-        gp.MEAN_ANOMALY.value() * deg
+        convert_mean_anomaly_to_true_anomaly(meanAnomaly, eccentricity)
     );
-    Date epoch = gp.EPOCH.has_value() ? Date(gp.EPOCH.value(), "%Y-%m-%dT%H:%M:%S") : J2000;
+    const Date epoch = gp.EPOCH.has_value() ? Date(gp.EPOCH.value(), "%Y-%m-%dT%H:%M:%S") : J2000;
 
-    store_state(State(coes, epoch));
+    store_state(State(temeElements.in_frame<frames::primary>(epoch, get_mu<planets::Earth>()), epoch));
 
     _id = utilities::IdProvider::get_next_id<"Platform">();
 

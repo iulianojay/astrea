@@ -1,0 +1,1427 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1AngularElementsInterface" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::AngularElementsInterface</compoundname>
+    <templateparamlist>
+      <param>
+        <type>typename Derived_T</type>
+      </param>
+      <param>
+        <type>IsCelestialBody auto</type>
+        <declname>_body_</declname>
+        <defname>_body_</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Elements_T</declname>
+        <defname>Elements_T</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1AngularElementsInterface_1a8fffb36c283a461c5dc66935839cc896" prot="public" static="no">
+        <type>void</type>
+        <definition>using astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::AngularElementsTag =  void</definition>
+        <argsstring></argsstring>
+        <name>AngularElementsTag</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::AngularElementsTag</qualifiedname>
+        <briefdescription>
+<para>Tag type used by <ref refid="conceptastrea_1_1astro_1_1IsAngularElementsImpl" kindref="compound">IsAngularElementsImpl</ref> concept detection. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="49" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1AngularElementsInterface_1ad5da0ca0703d93bd9708291b075bebaa" prot="public" static="no">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>&lt; sizeof...(Elements_T), 1, Elements_T... &gt;</type>
+        <definition>using astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::ArrayType =  ElementMatrix&lt;sizeof...(Elements_T), 1, Elements_T...&gt;</definition>
+        <argsstring></argsstring>
+        <name>ArrayType</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::ArrayType</qualifiedname>
+        <briefdescription>
+<para>The underlying array type representing the orbital elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="50" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1AngularElementsInterface_1aba799f87dfdccb24d2e1e86d93820965" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::body</definition>
+        <argsstring></argsstring>
+        <name>body</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::body</qualifiedname>
+        <initializer>= _body_</initializer>
+        <briefdescription>
+<para>The central body of this angular element set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="52" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1AngularElementsInterface_1ac98627e3f1d5d58602a85d73470524e5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::_icrf_frame_</definition>
+        <argsstring></argsstring>
+        <name>_icrf_frame_</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::_icrf_frame_</qualifiedname>
+        <initializer>= make_frame(_body_, <ref refid="structastrea_1_1astro_1_1axes_1_1icrf" kindref="compound">axes::icrf</ref>)</initializer>
+        <briefdescription>
+<para>Inertial frame for the body. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="53" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::_fixed_frame_</definition>
+        <argsstring></argsstring>
+        <name>_fixed_frame_</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::_fixed_frame_</qualifiedname>
+        <initializer>= <ref refid="celestial__body__utilities_8hpp_1a07c6af331a20428e309edb7d783731bb" kindref="member">get_body_fixed_frame</ref>&lt;_body_&gt;()</initializer>
+        <briefdescription>
+<para>Body-fixed rotating frame. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="54" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1AngularElementsInterface_1acc0b7fca6efac3c5e1e4269a1487af82" prot="protected" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad5da0ca0703d93bd9708291b075bebaa" kindref="member">ArrayType</ref></type>
+        <definition>ArrayType astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::_elements</definition>
+        <argsstring></argsstring>
+        <name>_elements</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::_elements</qualifiedname>
+        <briefdescription>
+<para>The underlying Derived_T representing the orbital elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="471" column="15" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="471" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::AngularElementsInterface</definition>
+        <argsstring>()=default</argsstring>
+        <name>AngularElementsInterface</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::AngularElementsInterface</qualifiedname>
+        <briefdescription>
+<para>Default constructor for AngularElements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Initializes the AngularElements with default values. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="61" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1ad3c3df0441a4ae59fd748184a433e8b1" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::AngularElementsInterface</definition>
+        <argsstring>(const Elements_T &amp;... elements)</argsstring>
+        <name>AngularElementsInterface</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::AngularElementsInterface</qualifiedname>
+        <param>
+          <type>const Elements_T &amp;...</type>
+          <declname>elements</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for AngularElements with specified elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The elements to initialize the AngularElements with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="68" column="22" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="68" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a73090067767b933064a6908b1b3c2eed" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::AngularElementsInterface</definition>
+        <argsstring>(const ArrayType &amp;elements)</argsstring>
+        <name>AngularElementsInterface</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::AngularElementsInterface</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad5da0ca0703d93bd9708291b075bebaa" kindref="member">ArrayType</ref> &amp;</type>
+          <declname>elements</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for AngularElements with an existing array of elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The array of elements to initialize the AngularElements with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="78" column="22" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="78" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a74ecf8828b9d11357f27e2a0075acc56" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::AngularElementsInterface</definition>
+        <argsstring>(ArrayType &amp;&amp;elements)</argsstring>
+        <name>AngularElementsInterface</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::AngularElementsInterface</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad5da0ca0703d93bd9708291b075bebaa" kindref="member">ArrayType</ref> &amp;&amp;</type>
+          <declname>elements</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for AngularElements by moving an existing array of elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The array of elements to move into the AngularElements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="88" column="22" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="88" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a2a4933cd42c9ca1fb29f3fe3c35ae8b7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::AngularElementsInterface</definition>
+        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r, const Date &amp;date)</argsstring>
+        <name>AngularElementsInterface</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::AngularElementsInterface</qualifiedname>
+        <param>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
+          <declname>r</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>date</declname>
+        </param>
+    <requiresclause>(equivalent(_frame_, <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac98627e3f1d5d58602a85d73470524e5" kindref="member">_icrf_frame_</ref>))    </requiresclause>
+        <briefdescription>
+<para>Constructor for Derived_T from any inertial radius vector centred on the same body. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Accepts any frame whose origin matches <emphasis>body</emphasis> and whose axis is the ICRF axis.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The inertial frame of the radius vector. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Radius vector in an ICRF-axis frame centred on the body. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>date</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> for the frame transformation. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="104" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="104" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a28655c004230e3a6e816a9b84e84f892" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::AngularElementsInterface</definition>
+        <argsstring>(const RadiusVector&lt; _fixed_frame_ &gt; &amp;r)</argsstring>
+        <name>AngularElementsInterface</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::AngularElementsInterface</qualifiedname>
+        <param>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" kindref="member">_fixed_frame_</ref> &gt; &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for Derived_T from a body-fixed radius vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Radius vector in the body-fixed frame </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="114" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="114" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a1f57996da43d47cdaa5044046ad0ec94" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsOrbitalElements</type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::AngularElementsInterface</definition>
+        <argsstring>(const T &amp;elements, const Date &amp;date)</argsstring>
+        <name>AngularElementsInterface</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::AngularElementsInterface</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>elements</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>date</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for Derived_T from orbital elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Orbital elements </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>date</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> for the frame transformation </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="126" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="126" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a9061820e7b315a8d69804e6296fffc30" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" kindref="member">_fixed_frame_</ref> &gt;</type>
+        <definition>RadiusVector&lt; _fixed_frame_ &gt; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::get_position</definition>
+        <argsstring>() const</argsstring>
+        <name>get_position</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::get_position</qualifiedname>
+        <briefdescription>
+<para>Converts the Derived_T state to a body-fixed radius vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="135" column="18" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="135" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a3d405ff79e3efa8078013ff9e7538f94" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac98627e3f1d5d58602a85d73470524e5" kindref="member">_icrf_frame_</ref> &gt;</type>
+        <definition>RadiusVector&lt; _icrf_frame_ &gt; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::get_position</definition>
+        <argsstring>(const Date &amp;date) const</argsstring>
+        <name>get_position</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::get_position</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>date</declname>
+        </param>
+        <briefdescription>
+<para>Converts the Derived_T state to an inertial radius vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>date</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> for the frame transformation </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="145" column="18" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="145" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a31417399e652c5237c8479917968cee3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>constexpr</type>
+        <definition>virtual constexpr astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::~AngularElementsInterface</definition>
+        <argsstring>()=default</argsstring>
+        <name>~AngularElementsInterface</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::~AngularElementsInterface</qualifiedname>
+        <briefdescription>
+<para>Virtual destructor for AngularElements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="153" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a52e4b3067dae690cd32045500202d18d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Derived_T &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator=</qualifiedname>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="161" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="161" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a5d1f2f1ccac33f0388f70c567eecb7b7" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(Derived_T &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator=</qualifiedname>
+        <param>
+          <type>Derived_T &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="173" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="173" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a709aeb86f907a342e5d2a01a95d9b73d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(!std::is_same_v&lt;std::remove_cvref_t&lt;Derived_U&gt;, <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" kindref="member">AngularElementsInterface</ref>&gt; &amp;&amp; IsCompatibleAngularElements&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+<para>Copy assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="188" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="188" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a84d9c23c5d2f045f912baca4c11684f2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(Derived_U &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator=</qualifiedname>
+        <param>
+          <type>Derived_U &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(!std::is_same_v&lt;std::remove_cvref_t&lt;Derived_U&gt;, <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" kindref="member">AngularElementsInterface</ref>&gt; &amp;&amp; IsCompatibleAngularElements&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+<para>Move assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="203" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="203" bodyend="207"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a124e3c53e1f0250cbb7f6a95c0310ad5" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>idx</declname>
+            <defname>idx</defname>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::get</definition>
+        <argsstring>()</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::get</qualifiedname>
+        <briefdescription>
+<para>Access an element of the array by its flat index. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The flat index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element at the specified index. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="216" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="216" bodyend="219"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1ad44458896c6ba5e62f59d551c9519a42" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>idx</declname>
+            <defname>idx</defname>
+          </param>
+        </templateparamlist>
+        <type>const auto &amp;</type>
+        <definition>const auto &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::get</definition>
+        <argsstring>() const</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::get</qualifiedname>
+        <briefdescription>
+<para>Access an element of the array by its flat index (const version). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The flat index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element at the specified index. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="228" column="33" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="228" bodyend="231"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1ac19982c334708419f2a727a507b51443" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator+</definition>
+        <argsstring>(const Derived_U &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator+</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleAngularElements&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+<para>Addition between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new Derived_T representing the sum of the two arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="242" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="242" bodyend="245"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a9870a09d1f4b903c274ba208c20c842f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator+=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator+=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleAngularElements&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+<para>Addition assignment between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified Derived_T after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="256" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="256" bodyend="260"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a917e7f606721e79665b0bf91a7166559" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator-</definition>
+        <argsstring>() const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator-</qualifiedname>
+        <briefdescription>
+<para>Unary negation of the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A new Derived_T with all elements negated. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="267" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="267" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a4a7d4282c8d8518b924065f8264073fc" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator-</definition>
+        <argsstring>(const Derived_U &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator-</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleAngularElements&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+<para>Subtraction between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new Derived_T representing the difference of the two arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="278" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="278" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a8b5ee980debd6a5febe6a3bbcd53711e" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator-=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator-=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleAngularElements&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+<para>Subtraction assignment between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified Derived_T after subtraction. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="292" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="292" bodyend="296"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1ab8e0ad7735d52aea3cfc8da0c01565ee" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator*</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator*</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Inequality comparison between equivalent Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to compare. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if any corresponding elements are not equal, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="329" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="329" bodyend="332"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a378a13111fb120f0896d25dd0dba588b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator*</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator*</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt; &amp;&amp; !std::is_arithmetic_v&lt;T&gt; &amp;&amp; !std::is_same_v&lt;T, Unitless&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="336" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="336" bodyend="339"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1aa78a958783312e0a37898a9035dd3b89" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator*=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator*=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Multiplication assignment by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to multiply by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified Derived_T after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="350" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="350" bodyend="354"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a443a4e00557f84a048c20d31427085cc" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator/</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator/</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Division by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new Derived_T representing the result of the division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="365" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="365" bodyend="368"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a4d395021aa5bda10e91ab1adc0218de6" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator/</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator/</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt; &amp;&amp; !std::is_arithmetic_v&lt;T&gt; &amp;&amp; !std::is_same_v&lt;T, Unitless&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="372" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="372" bodyend="375"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a0aa1361f564ae19e1c1a02473c50da35" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::operator/=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator/=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Division assignment by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified Derived_T after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="386" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="386" bodyend="390"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a8d42a12dab84a49328e8c23478380f2b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::dot</definition>
+        <argsstring>(const Derived_U &amp;other) const</argsstring>
+        <name>dot</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::dot</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Dot product between compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>n_row_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>n_col_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other Derived_T to compute the dot product with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The result of the dot product. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="402" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="402" bodyend="405"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a3a39c317727c752d4edaadaf11a79377" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::transpose</definition>
+        <argsstring>() const</argsstring>
+        <name>transpose</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::transpose</qualifiedname>
+        <briefdescription>
+<para>Transpose of the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A new Derived_T representing the transpose of the original array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="412" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="412" bodyend="412"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1accf3fddceb90218bd73fa9567ac35fd4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::force_to_element_array</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_element_array</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::force_to_element_array</qualifiedname>
+        <briefdescription>
+<para>Convert the Derived_T to a raw <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> containing the elements of the array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="419" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="419" bodyend="419"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1ac9e8a6235706ee12ef7d80a4829bd4d5" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" kindref="member">ArrayType::TupleType</ref></type>
+        <definition>ArrayType::TupleType astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::force_to_tuple</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_tuple</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::force_to_tuple</qualifiedname>
+        <briefdescription>
+<para>Convert the Derived_T to a raw tuple. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A tuple containing the elements of the array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="426" column="52" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="426" bodyend="426"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1a88ff39655437fe2e9c618588249753f7" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::force_to_double_vector</qualifiedname>
+        <briefdescription>
+<para>Flatten the Derived_T to a 1D vector of doubles. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A std::vector&lt;double&gt; representing the flattened version of the original array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="433" column="27" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="433" bodyend="433"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1af601c877a187a0606bb46fa7b2ceabec" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::interpolate</definition>
+        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Derived_T &amp;other, const Time &amp;targetTime) const</argsstring>
+        <name>interpolate</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::interpolate</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>thisTime</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>otherTime</declname>
+        </param>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>targetTime</declname>
+        </param>
+        <briefdescription>
+<para>Interpolates between two <ref refid="classastrea_1_1astro_1_1AngularElementsInterface" kindref="compound">AngularElementsInterface</ref> states at a given time. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>thisTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Time of the current state </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>otherTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Time of the other state </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other <ref refid="classastrea_1_1astro_1_1AngularElementsInterface" kindref="compound">AngularElementsInterface</ref> state to interpolate with </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>targetTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target time for interpolation </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1AngularElementsInterface" kindref="compound">AngularElementsInterface</ref> Interpolated <ref refid="classastrea_1_1astro_1_1AngularElementsInterface" kindref="compound">AngularElementsInterface</ref> state at the target time. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="455" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="455" bodyend="468"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1AngularElementsInterface_1a3b9e0484a608a28a3446ff48dd5390a7" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool operator==</definition>
+        <argsstring>(const Derived_T &amp;lhs, const Derived_T &amp;rhs)</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator==</qualifiedname>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Equality comparison between equal Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Use a hidden-friend non-member to avoid C++20 rewritten-member ambiguity warnings with <computeroutput>x == y</computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="303" column="34" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="303" bodyend="306"/>
+      </memberdef>
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1AngularElementsInterface_1a4f8e3b1a2c2886748f14aca5ed1ce641" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool operator==</definition>
+        <argsstring>(const Derived_T &amp;lhs, const Derived_U &amp;rhs)</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::operator==</qualifiedname>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>rhs</declname>
+        </param>
+    <requiresclause>(IsCompatibleAngularElements&lt;Derived_T, Derived_U&gt; &amp;&amp; !IsSameUnderlyingType&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+<para>Equality comparison between equivalent orbital element types. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Use a hidden-friend non-member to keep direct comparability without member-operator rewrite ambiguity. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="315" column="34" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="315" bodyend="318"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1ad6c4bb70dcac55a2bc444e5d27eb72d8" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T</type>
+        <definition>static constexpr Derived_T astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::from_double_vector</definition>
+        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
+        <name>from_double_vector</name>
+        <qualifiedname>astrea::astro::AngularElementsInterface::from_double_vector</qualifiedname>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>vec</declname>
+        </param>
+        <briefdescription>
+<para>Create a Derived_T from a std::vector of doubles. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vec</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The std::vector&lt;double&gt; to convert. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new Derived_T representing the elements in the vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="441" column="39" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="441" bodyend="444"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;</label>
+        <link refid="classastrea_1_1astro_1_1AngularElementsInterface"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>_elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::ElementMatrix&lt; sizeof...(Elements_T), 1, Elements_T... &gt;</label>
+        <link refid="structastrea_1_1astro_1_1ElementMatrix"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="47" column="1" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="47" bodyend="472"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1acc0b7fca6efac3c5e1e4269a1487af82" prot="protected" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>_fixed_frame_</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac98627e3f1d5d58602a85d73470524e5" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>_icrf_frame_</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad3c3df0441a4ae59fd748184a433e8b1" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a73090067767b933064a6908b1b3c2eed" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a74ecf8828b9d11357f27e2a0075acc56" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a2a4933cd42c9ca1fb29f3fe3c35ae8b7" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a28655c004230e3a6e816a9b84e84f892" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a1f57996da43d47cdaa5044046ad0ec94" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8fffb36c283a461c5dc66935839cc896" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>AngularElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad5da0ca0703d93bd9708291b075bebaa" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1aba799f87dfdccb24d2e1e86d93820965" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>body</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8d42a12dab84a49328e8c23478380f2b" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>dot</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a88ff39655437fe2e9c618588249753f7" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1accf3fddceb90218bd73fa9567ac35fd4" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac9e8a6235706ee12ef7d80a4829bd4d5" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>force_to_tuple</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad6c4bb70dcac55a2bc444e5d27eb72d8" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a124e3c53e1f0250cbb7f6a95c0310ad5" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad44458896c6ba5e62f59d551c9519a42" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a9061820e7b315a8d69804e6296fffc30" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a3d405ff79e3efa8078013ff9e7538f94" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1af601c877a187a0606bb46fa7b2ceabec" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>interpolate</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ab8e0ad7735d52aea3cfc8da0c01565ee" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a378a13111fb120f0896d25dd0dba588b" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1aa78a958783312e0a37898a9035dd3b89" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac19982c334708419f2a727a507b51443" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a9870a09d1f4b903c274ba208c20c842f" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a917e7f606721e79665b0bf91a7166559" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a4a7d4282c8d8518b924065f8264073fc" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8b5ee980debd6a5febe6a3bbcd53711e" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a443a4e00557f84a048c20d31427085cc" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a4d395021aa5bda10e91ab1adc0218de6" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a0aa1361f564ae19e1c1a02473c50da35" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a52e4b3067dae690cd32045500202d18d" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a5d1f2f1ccac33f0388f70c567eecb7b7" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a709aeb86f907a342e5d2a01a95d9b73d" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a84d9c23c5d2f045f912baca4c11684f2" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a3b9e0484a608a28a3446ff48dd5390a7" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a4f8e3b1a2c2886748f14aca5ed1ce641" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a3a39c317727c752d4edaadaf11a79377" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>transpose</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a31417399e652c5237c8479917968cee3" prot="public" virt="virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>~AngularElementsInterface</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

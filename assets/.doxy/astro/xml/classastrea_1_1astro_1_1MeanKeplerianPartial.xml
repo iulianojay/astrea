@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1MeanKeplerianPartial" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::MeanKeplerianPartial</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1MeanElementsInterface" prot="public" virt="non-virtual">astrea::astro::MeanElementsInterface&lt; MeanKeplerianPartial&lt; _frame_, _theory_ &gt;, _frame_, _theory_, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity &gt;</basecompoundref>
+    <includes refid="MeanKeplerian_8hpp" local="no">MeanKeplerian.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>IsFrame auto</type>
+        <declname>_frame_</declname>
+        <defname>_frame_</defname>
+      </param>
+      <param>
+        <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+        <declname>_theory_</declname>
+        <defname>_theory_</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1MeanKeplerianPartial_1a42eaad1f1d5f528b2b2616a397f89a0f" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" kindref="member">MeanElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1a126a300653472ea49bd5d908dd279706" kindref="member">MeanKeplerianPartial</ref>&lt; _frame_, _theory_ &gt;, _frame_, _theory_, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity &gt;</type>
+        <definition>using astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;::BaseType =  MeanElementsInterface&lt;
+        MeanKeplerianPartial&lt;_frame_, _theory_&gt;,
+        _frame_,
+        _theory_,
+        Velocity,
+        UnitlessPerTime,
+        AngularVelocity,
+        AngularVelocity,
+        AngularVelocity,
+        AngularVelocity&gt;</definition>
+        <argsstring></argsstring>
+        <name>BaseType</name>
+        <qualifiedname>astrea::astro::MeanKeplerianPartial::BaseType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="243" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" bodystart="243" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanKeplerianPartial_1a126a300653472ea49bd5d908dd279706" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;::MeanKeplerianPartial</definition>
+        <argsstring>()=default</argsstring>
+        <name>MeanKeplerianPartial</name>
+        <qualifiedname>astrea::astro::MeanKeplerianPartial::MeanKeplerianPartial</qualifiedname>
+        <briefdescription>
+<para>Default constructor for <ref refid="classastrea_1_1astro_1_1MeanKeplerianPartial" kindref="compound">MeanKeplerianPartial</ref>. Initializes the rates to zero. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="260" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanKeplerianPartial_1a34855ae52fbc1324a71706596be644ac" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Velocity &amp;</type>
+        <definition>const Velocity &amp; astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;::get_semimajor_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_semimajor_rate</name>
+        <qualifiedname>astrea::astro::MeanKeplerianPartial::get_semimajor_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of the mean semimajor axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="265" column="20" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" bodystart="265" bodyend="265"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanKeplerianPartial_1a9017e8f5b67bca6bf33e84dd6434f91a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const UnitlessPerTime &amp;</type>
+        <definition>const UnitlessPerTime &amp; astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;::get_eccentricity_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_eccentricity_rate</name>
+        <qualifiedname>astrea::astro::MeanKeplerianPartial::get_eccentricity_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of the mean eccentricity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="270" column="27" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" bodystart="270" bodyend="270"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanKeplerianPartial_1a81769a158fdb3d3b1cf95572cba06c18" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const AngularVelocity &amp;</type>
+        <definition>const AngularVelocity &amp; astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;::get_inclination_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_inclination_rate</name>
+        <qualifiedname>astrea::astro::MeanKeplerianPartial::get_inclination_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of the mean inclination. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="275" column="27" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" bodystart="275" bodyend="275"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanKeplerianPartial_1ae23a55b321d8993d0cab798d3c7a49aa" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const AngularVelocity &amp;</type>
+        <definition>const AngularVelocity &amp; astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;::get_right_ascension_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_right_ascension_rate</name>
+        <qualifiedname>astrea::astro::MeanKeplerianPartial::get_right_ascension_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of the mean right ascension of the ascending node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="280" column="27" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" bodystart="280" bodyend="280"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanKeplerianPartial_1a3a5f6fb07213c85a87ef9c6d93b1429f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const AngularVelocity &amp;</type>
+        <definition>const AngularVelocity &amp; astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;::get_argument_of_perigee_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_argument_of_perigee_rate</name>
+        <qualifiedname>astrea::astro::MeanKeplerianPartial::get_argument_of_perigee_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of the mean argument of perigee. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="285" column="27" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" bodystart="285" bodyend="285"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanKeplerianPartial_1a14f6b111365a4641fe77bbba5f2c59c9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const AngularVelocity &amp;</type>
+        <definition>const AngularVelocity &amp; astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;::get_mean_anomaly_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_mean_anomaly_rate</name>
+        <qualifiedname>astrea::astro::MeanKeplerianPartial::get_mean_anomaly_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of the mean anomaly. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="290" column="27" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" bodystart="290" bodyend="290"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanKeplerianPartial_1a518ca8534bb33fac32cf8cd8b560858c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref>&lt; _frame_, _theory_ &gt;</type>
+        <definition>MeanKeplerian&lt; _frame_, _theory_ &gt; astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;::operator*</definition>
+        <argsstring>(const Time &amp;time) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::MeanKeplerianPartial::operator*</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <briefdescription>
+<para>Integrates the rates over a time. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time to integrate over. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The change in the mean elements over the time. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="298" column="19" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" bodystart="298" bodyend="306"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Class representing the rates of a <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref> element set. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Multiplying by a time gives the change in the mean elements over that time, so the mean elements at a later time are <computeroutput>elements + rates * dt</computeroutput>.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The reference frame of the mean elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_theory_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean element theory the rates were created with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>astrea::astro::MeanElementsInterface&lt; MeanKeplerianPartial&lt; _frame_, _theory_ &gt;, _frame_, _theory_, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanKeplerianPartial"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::MeanElementsInterface&lt; MeanKeplerianPartial&lt; _frame_, _theory_ &gt;, _frame_, _theory_, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::MeanKeplerianPartial&lt; _frame_, _theory_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanKeplerianPartial"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" line="240" column="1" bodyfile="astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp" bodystart="241" bodyend="307"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1a42eaad1f1d5f528b2b2616a397f89a0f" prot="private" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>force_to_tuple</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>frame</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aaa1c93fc54134eea52e9aaf7f423ca2d" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae813e775a4aef4109cdcb5ca3cce03ba" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1a3a5f6fb07213c85a87ef9c6d93b1429f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>get_argument_of_perigee_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1a9017e8f5b67bca6bf33e84dd6434f91a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>get_eccentricity_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1a81769a158fdb3d3b1cf95572cba06c18" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>get_inclination_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1a14f6b111365a4641fe77bbba5f2c59c9" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>get_mean_anomaly_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1ae23a55b321d8993d0cab798d3c7a49aa" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>get_right_ascension_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1a34855ae52fbc1324a71706596be644ac" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>get_semimajor_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3f16c53922b84446d4b8ed39a383aa28" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a38beb2eb6794d58214410da136702e0f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aba179200b67b394224de963693e89de5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b07146a91c0bd419fd5a62f35075388" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>MeanElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1a126a300653472ea49bd5d908dd279706" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>MeanKeplerianPartial</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanKeplerianPartial_1a518ca8534bb33fac32cf8cd8b560858c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a42f849004f2df866bdc784fa2dda3d06" prot="public" virt="non-virtual" ambiguityscope="astrea::astro::MeanElementsInterface&lt; MeanKeplerianPartial&lt; _frame_, _theory_ &gt;, _frame_, _theory_, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity &gt;::"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a0c49d371268aaa5f11076badb93ab860" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a50c94d9452c2fc2d7c53a6057f0237d1" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab3b0521cb7468b18a417d24d50674426" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a5d1caee5a5d98f6ba55393d399a9571e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanKeplerianPartial</scope><name>theory</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

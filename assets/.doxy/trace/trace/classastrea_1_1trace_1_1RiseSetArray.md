@@ -60,8 +60,8 @@ _Represents an array of rise and set times._ [More...](#detailed-description)
 | ---: | :--- |
 |   | [**RiseSetArray**](#function-risesetarray-14) () = default<br>_Default constructor for_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
 |   | [**RiseSetArray**](#function-risesetarray-24) (const std::vector&lt; Time &gt; & risesets) <br>_Constructs a_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _from a vector of Time objects._ |
-|   | [**RiseSetArray**](#function-risesetarray-34) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & other) <br>_Copy constructor for_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
-|   | [**RiseSetArray**](#function-risesetarray-44) ([**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) && other) noexcept<br>_Move constructor for_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
+|   | [**RiseSetArray**](#function-risesetarray-34) (const RiseSetArray & other) <br>_Copy constructor for_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
+|   | [**RiseSetArray**](#function-risesetarray-44) (RiseSetArray && other) noexcept<br>_Move constructor for_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
 |  Time | [**access\_time**](#function-access_time) (const [**StatType**](namespaceastrea_1_1trace.md#enum-stattype) & stat=StatType::AVG, const Unitless percentile=0.5) const<br>_Calculates the access time based on rise and set times._  |
 |  void | [**append**](#function-append) (const Time & rise, const Time & set) <br>_Appends a rise and set time to the array._  |
 |  Time | [**average\_daily\_vis\_time**](#function-average_daily_vis_time) () const<br>_Calculates the average daily visibility time based on the rise and set times._  |
@@ -78,17 +78,17 @@ _Represents an array of rise and set times._ [More...](#detailed-description)
 |  bool | [**has\_access**](#function-has_access) (const Time & time) const<br>_Checks if the given time occurs during an access window._  |
 |  void | [**insert**](#function-insert) (const Time & rise, const Time & set) <br>_Inserts a rise and set time at the end of the array._  |
 |  Time | [**mean\_time\_to\_access**](#function-mean_time_to_access) () const<br>_Calculates the mean time to access (MTTA) for this_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
-|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) | [**operator&**](#function-operator) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & other) const<br>_Intersection operator to find common rise/set pairs between two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
-|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & | [**operator&=**](#function-operator_1) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & other) <br>_In-place intersection operator to find common rise/set pairs between two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
-|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) | [**operator-**](#function-operator-) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & other) const<br>_Difference operator to subtract one_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _from another._ |
-|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & | [**operator-=**](#function-operator-_1) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & other) <br>_In-place difference operator to subtract one_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _from another._ |
-|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & | [**operator=**](#function-operator_2) ([**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) && other) noexcept<br>_Move assignment operator for_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
-|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & | [**operator=**](#function-operator_3) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & other) <br>_Copy assignment operator for_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
-|  bool | [**operator==**](#function-operator_4) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & other) const<br>_Equality operator to compare two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
+|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) | [**operator&**](#function-operator) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & other) const<br>_Intersection operator to find common rise/set pairs between two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
+|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & | [**operator&=**](#function-operator_1) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & other) <br>_In-place intersection operator to find common rise/set pairs between two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
+|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) | [**operator-**](#function-operator-) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & other) const<br>_Difference operator to subtract one_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _from another._ |
+|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & | [**operator-=**](#function-operator-_1) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & other) <br>_In-place difference operator to subtract one_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _from another._ |
+|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & | [**operator=**](#function-operator_2) ([**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) && other) noexcept<br>_Move assignment operator for_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
+|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & | [**operator=**](#function-operator_3) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & other) <br>_Copy assignment operator for_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _._ |
+|  bool | [**operator==**](#function-operator_4) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & other) const<br>_Equality operator to compare two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
 |  Time & | [**operator[]**](#function-operator_5) (const std::size\_t & ind) <br>_Returns a reference to the rise/set pair at the specified index._  |
 |  const Time & | [**operator[]**](#function-operator_6) (const std::size\_t & ind) const<br>_Returns a const reference to the rise/set pair at the specified index._  |
-|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) | [**operator\|**](#function-operator_7) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & other) const<br>_Union operator to combine two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
-|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & | [**operator\|=**](#function-operator_8) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & other) <br>_In-place union operator to combine two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
+|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) | [**operator\|**](#function-operator_7) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & other) const<br>_Union operator to combine two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
+|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & | [**operator\|=**](#function-operator_8) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md#function-risesetarray-14) & other) <br>_In-place union operator to combine two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
 |  void | [**prepend**](#function-prepend) (const Time & rise, const Time & set) <br>_Prepends a rise and set time to the array._  |
 |  std::size\_t | [**size**](#function-size) () const<br>_Returns the number of rise/set pairs in the array._  |
 |  std::vector&lt; std::string &gt; | [**to\_string\_vector**](#function-to_string_vector) () const<br>_Converts the_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _to a vector of formatted strings._ |
@@ -399,7 +399,7 @@ const_iterator astrea::trace::RiseSetArray::begin () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the beginning of the [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md). 
+[**const\_iterator**](classastrea_1_1trace_1_1RiseSetArray.md#typedef-const_iterator) A constant iterator to the beginning of the [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md). 
 
 
 
@@ -424,7 +424,7 @@ const_iterator astrea::trace::RiseSetArray::cbegin () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the beginning of the [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md). 
+[**const\_iterator**](classastrea_1_1trace_1_1RiseSetArray.md#typedef-const_iterator) A constant iterator to the beginning of the [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md). 
 
 
 
@@ -449,7 +449,7 @@ const_iterator astrea::trace::RiseSetArray::cend () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the end of the [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md). 
+[**const\_iterator**](classastrea_1_1trace_1_1RiseSetArray.md#typedef-const_iterator) A constant iterator to the end of the [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md). 
 
 
 
@@ -531,7 +531,7 @@ const_iterator astrea::trace::RiseSetArray::end () const
 
 **Returns:**
 
-const\_iterator A constant iterator to the end of the [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md). 
+[**const\_iterator**](classastrea_1_1trace_1_1RiseSetArray.md#typedef-const_iterator) A constant iterator to the end of the [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md). 
 
 
 

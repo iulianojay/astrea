@@ -38,7 +38,11 @@ bool Sensor::contains(const astro::RadiusVector<astro::frames::earth::icrf>& sen
     const auto frame = astro::frames::dynamic::ric.instantaneous(parentPosition, parentVelocity); // RIC frame of parent
     const astro::RadiusVector<astro::frames::earth::icrf> boresightEci = // Rotate boresight from RIC to ECI frame
         frame.rotate_out_of_this_frame(_parameters.get_boresight(), date); // Don't convert to avoid re-centering of boresight
-    return _parameters.get_fov()->contains(boresightEci, sensor2target); // Check if the target is within the FOV
+    const astro::RadiusVector<astro::frames::dynamic::ric> inTrackRic = { 0.0 * astrea::detail::distance_unit,
+                                                                          1.0 * astrea::detail::distance_unit,
+                                                                          0.0 * astrea::detail::distance_unit };
+    const astro::RadiusVector<astro::frames::earth::icrf> alongTrackEci = frame.rotate_out_of_this_frame(inTrackRic, date);
+    return _parameters.get_fov()->contains(boresightEci, sensor2target, alongTrackEci); // Check if the target is within the FOV
 }
 
 } // namespace trace

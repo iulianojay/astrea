@@ -32,6 +32,15 @@ struct TerrestrialTimeClock {
 
     static constexpr duration tt_tai_offset{ 32.184 };
 
+    static constexpr std::chrono::time_point<TerrestrialTimeClock, duration> j2000{
+        std::chrono::sys_days{ std::chrono::year{ 2000 } / 1 / 1 } + std::chrono::hours{ 12 } -
+        std::chrono::sys_days{ std::chrono::year{ 1958 } / 1 / 1 }
+    };
+
+    static constexpr std::chrono::time_point<TerrestrialTimeClock, duration> t0{
+        std::chrono::sys_days{ std::chrono::year{ 1977 } / 1 / 1 } - std::chrono::sys_days{ std::chrono::year{ 1958 } / 1 / 1 } + tt_tai_offset
+    };
+
     template <class Duration>
     static auto from_sys(std::chrono::sys_time<Duration> const& timePoint) noexcept
     {

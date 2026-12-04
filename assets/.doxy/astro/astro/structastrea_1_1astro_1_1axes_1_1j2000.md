@@ -126,5 +126,5 @@ Inherits the following classes: [astrea::astro::Axis](structastrea_1_1astro_1_1A
 
 
 ------------------------------
-The documentation for this class was generated from the following file `astrea/astro/astro/frames/framework/Axis.hpp`
+The documentation for this class was generated from the following file `astrea/astro/astro/frames/definitions/axes.hpp`
 

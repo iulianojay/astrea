@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::io::icrf**](structastrea_1_1astro_1_1frames_1_1io_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::io::io\_fixed**](structastrea_1_1astro_1_1frames_1_1io_1_1io__fixed.md) | [**io\_fixed**](#variable-io_fixed)  <br> |
-|  [**astrea::astro::frames::io::j2000**](structastrea_1_1astro_1_1frames_1_1io_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::io::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::io::io\_fixed | [**io\_fixed**](#variable-io_fixed)  <br> |
+|  astrea::astro::frames::io::j2000 | [**j2000**](#variable-j2000)  <br> |
 
 
 

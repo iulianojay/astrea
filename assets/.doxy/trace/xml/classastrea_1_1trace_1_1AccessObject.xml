@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1AccessObject" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>astrea::trace::AccessObject</compoundname>
     <derivedcompoundref refid="classastrea_1_1trace_1_1GroundPoint" prot="public" virt="virtual">astrea::trace::GroundPoint&lt; _body_ &gt;</derivedcompoundref>
@@ -20,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="95" column="17" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="95" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="94" column="17" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="94" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -95,7 +95,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="52" column="10" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="52" bodyend="60"/>
+        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="52" column="10" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="52" bodyend="59"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessObject_1a2a38e7745542fa7d681c8dbfff7a2332" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -136,7 +136,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="68" column="10" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="68" bodyend="71"/>
+        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="67" column="10" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="67" bodyend="70"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessObject_1a74001e50f522dfb7452c96433698e670" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
@@ -154,7 +154,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="78" column="17" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="78" bodyend="78"/>
+        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="77" column="17" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="77" bodyend="77"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessObject_1a315695c2948714a7af494d92c4a9f598" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref> &amp;</type>
@@ -172,7 +172,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="85" column="23" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="85" bodyend="85"/>
+        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="84" column="23" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="84" bodyend="84"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessObject_1a067983557aa2ab8506d0d863729fde3f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::size_t</type>
@@ -180,10 +180,10 @@
         <argsstring>() const =0</argsstring>
         <name>get_id</name>
         <qualifiedname>astrea::trace::AccessObject::get_id</qualifiedname>
-        <reimplementedby refid="classastrea_1_1trace_1_1Sensor_1a8216026c485083cf9c0522ad436b8f48">get_id</reimplementedby>
-        <reimplementedby refid="classastrea_1_1trace_1_1Viewer_1a8808274d1fa9589e17d57475a8e20eae">get_id</reimplementedby>
         <reimplementedby refid="classastrea_1_1trace_1_1GroundPoint_1a7f17ec6d2788c8085fe4e958fde15cdb">get_id</reimplementedby>
         <reimplementedby refid="classastrea_1_1trace_1_1GroundStation_1a88155f684459f4921b30e5aae3eb7811">get_id</reimplementedby>
+        <reimplementedby refid="classastrea_1_1trace_1_1Sensor_1a8216026c485083cf9c0522ad436b8f48">get_id</reimplementedby>
+        <reimplementedby refid="classastrea_1_1trace_1_1Viewer_1ad59b275f3533a7d0f52c6b807506e4e4">get_id</reimplementedby>
         <briefdescription>
 <para>Pure virtual function to get the ID of the object. </para>
         </briefdescription>
@@ -194,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="92" column="25"/>
+        <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="91" column="25"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -238,7 +238,7 @@
         </childnode>
       </node>
     </inheritancegraph>
-    <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="32" column="1" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="32" bodyend="96"/>
+    <location file="astrea/trace/trace/platforms/AccessObject.hpp" line="32" column="1" bodyfile="astrea/trace/trace/platforms/AccessObject.hpp" bodystart="32" bodyend="95"/>
     <listofallmembers>
       <member refid="classastrea_1_1trace_1_1AccessObject_1aa3f87ce5ff8c5492e00236e0af29fb0b" prot="private" virt="non-virtual"><scope>astrea::trace::AccessObject</scope><name>_accesses</name></member>
       <member refid="classastrea_1_1trace_1_1AccessObject_1aee7325297c99363f7a85e84aee0c752a" prot="protected" virt="non-virtual"><scope>astrea::trace::AccessObject</scope><name>AccessObject</name></member>

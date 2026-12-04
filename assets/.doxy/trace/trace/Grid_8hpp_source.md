@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <optional>
 #include <ranges>
 #include <stdexcept>
 #include <vector>
@@ -23,6 +24,7 @@
 
 #include <astro/systems/system_concepts.hpp>
 
+#include <trace/platforms/ground/GeoRegion.hpp>
 #include <trace/platforms/ground/GroundPoint.hpp>
 #include <trace/types/enums.hpp>
 #include <trace/types/typedefs.hpp>
@@ -54,6 +56,22 @@ class Grid {
         _groundPoints(build_grid(latRange, lonRange, gridType, spacing, weight)),
         _gridType(gridType)
     {
+    }
+
+    Grid(
+        const GeoRegion& region,
+        const GridType& gridType,
+        const Angle& spacing                   = 5.0 * mp_units::si::unit_symbols::deg,
+        const Unitless& weight                 = 0.0 * mp_units::one,
+        const std::optional<LatRange>& latRange = std::nullopt,
+        const std::optional<LonRange>& lonRange = std::nullopt
+    ) :
+        _gridType(gridType)
+    {
+        if (region.empty()) { throw std::invalid_argument("Cannot build a grid over an empty region."); }
+        auto points = build_grid(latRange.value_or(region.lat_bounds()), lonRange.value_or(region.lon_bounds()), gridType, spacing, weight);
+        std::erase_if(points, [&region](const Point& point) { return !region.contains(point.get_latitude(), point.get_longitude()); });
+        _groundPoints = std::move(points);
     }
 
     virtual ~Grid() = default;

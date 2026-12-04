@@ -6238,7 +6238,7 @@ You're not viewing the latest version.
 
 
 <h1 id="class-astreasnapshotdatabaseutilitywrapper">Class astrea::snapshot::DatabaseUtilityWrapper<a class="headerlink" href="#class-astreasnapshotdatabaseutilitywrapper" title="Permanent link">&para;</a></h1>
-<p><strong>template &lt;<a href="./#function-get_all-12"><strong>class</strong></a> <a href="./#function-get_all-12"><strong>T</strong></a>&gt;</strong></p>
+<p><strong>template &lt;class T&gt;</strong></p>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceastrea/"><strong>astrea</strong></a> <strong>&gt;</strong> <a href="../namespaceastrea_1_1snapshot/"><strong>snapshot</strong></a> <strong>&gt;</strong> <a href="./"><strong>DatabaseUtilityWrapper</strong></a></p>
 <p><em>Database utility wrapper for the snapshot module.</em> <a href="#detailed-description">More...</a></p>
 <ul>
@@ -6255,7 +6255,7 @@ You're not viewing the latest version.
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-databaseutilitywrapper"><strong>DatabaseUtilityWrapper</strong></a> (<a href="./#function-get_all-12"><strong>T</strong></a> &amp;&amp; db) <br><em>Default constructor for</em> <a href="./"><em><strong>DatabaseUtilityWrapper</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-databaseutilitywrapper"><strong>DatabaseUtilityWrapper</strong></a> (T &amp;&amp; db) <br><em>Default constructor for</em> <a href="./"><em><strong>DatabaseUtilityWrapper</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; astro::GeneralPerturbations &gt;</td>
@@ -6266,20 +6266,20 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-get_all-22"><strong>get_all</strong></a> (Args &amp;&amp;... args) const<br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-get_all-12"><strong>const</strong></a> <a href="./#function-get_all-12"><strong>T</strong></a> &amp;</td>
+<td style="text-align: right;">const T &amp;</td>
 <td style="text-align: left;"><a href="#function-get_database"><strong>get_database</strong></a> () const<br><em>Gets the underlying database instance.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">astro::GeneralPerturbations</td>
-<td style="text-align: left;"><a href="#function-get_sat_from_norad_id"><strong>get_sat_from_norad_id</strong></a> (<a href="./#function-get_all-12"><strong>const</strong></a> <a href="./#function-get_all-12"><strong>unsigned</strong></a> &amp; id) const<br><em>Gets a GeneralPerturbations record by its NORAD ID.</em></td>
+<td style="text-align: left;"><a href="#function-get_sat_from_norad_id"><strong>get_sat_from_norad_id</strong></a> (const unsigned &amp; id) const<br><em>Gets a GeneralPerturbations record by its NORAD ID.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; astro::GeneralPerturbations &gt;</td>
-<td style="text-align: left;"><a href="#function-get_sats_by_name"><strong>get_sats_by_name</strong></a> (<a href="./#function-get_all-12"><strong>const</strong></a> std::string &amp; name) const<br><em>Gets a GeneralPerturbations record by its name.</em></td>
+<td style="text-align: left;"><a href="#function-get_sats_by_name"><strong>get_sats_by_name</strong></a> (const std::string &amp; name) const<br><em>Gets a GeneralPerturbations record by its name.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; astro::GeneralPerturbations &gt;</td>
-<td style="text-align: left;"><a href="#function-get_sats_in_range"><strong>get_sats_in_range</strong></a> (<a href="./#function-get_all-12"><strong>const</strong></a> <a href="./#function-get_all-12"><strong>Distance</strong></a> &amp; minPeriapsis, <a href="./#function-get_all-12"><strong>const</strong></a> <a href="./#function-get_all-12"><strong>Distance</strong></a> &amp; maxApoapsis) const<br><em>Gets GeneralPerturbations records within a specified range of periapsis and apoapsis.</em></td>
+<td style="text-align: left;"><a href="#function-get_sats_in_range"><strong>get_sats_in_range</strong></a> (const Distance &amp; minPeriapsis, const Distance &amp; maxApoapsis) const<br><em>Gets GeneralPerturbations records within a specified range of periapsis and apoapsis.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -6336,7 +6336,7 @@ You're not viewing the latest version.
 
 <h3 id="function-get_database">function get_database<a class="headerlink" href="#function-get_database" title="Permanent link">&para;</a></h3>
 <p><em>Gets the underlying database instance.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w">  </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">snapshot</span><span class="o">::</span><span class="n">DatabaseUtilityWrapper</span><span class="o">::</span><span class="n">get_database</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">snapshot</span><span class="o">::</span><span class="n">DatabaseUtilityWrapper</span><span class="o">::</span><span class="n">get_database</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>A reference to the wrapped database instance. </p>
@@ -6345,7 +6345,7 @@ You're not viewing the latest version.
 <h3 id="function-get_sat_from_norad_id">function get_sat_from_norad_id<a class="headerlink" href="#function-get_sat_from_norad_id" title="Permanent link">&para;</a></h3>
 <p><em>Gets a GeneralPerturbations record by its NORAD ID.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">astro</span><span class="o">::</span><span class="n">GeneralPerturbations</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">snapshot</span><span class="o">::</span><span class="n">DatabaseUtilityWrapper</span><span class="o">::</span><span class="n">get_sat_from_norad_id</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
@@ -6373,8 +6373,8 @@ You're not viewing the latest version.
 <h3 id="function-get_sats_in_range">function get_sats_in_range<a class="headerlink" href="#function-get_sats_in_range" title="Permanent link">&para;</a></h3>
 <p><em>Gets GeneralPerturbations records within a specified range of periapsis and apoapsis.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">astro</span><span class="o">::</span><span class="n">GeneralPerturbations</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">snapshot</span><span class="o">::</span><span class="n">DatabaseUtilityWrapper</span><span class="o">::</span><span class="n">get_sats_in_range</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">minPeriapsis</span><span class="p">,</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">maxApoapsis</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">minPeriapsis</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">maxApoapsis</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1PayloadPlatform" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>astrea::astro::PayloadPlatform</compoundname>
     <includes refid="PayloadPlatform_8hpp" local="no">PayloadPlatform.hpp</includes>
@@ -78,7 +78,7 @@
         <name>PayloadPlatform</name>
         <qualifiedname>astrea::astro::PayloadPlatform::PayloadPlatform</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1PayloadPlatform" kindref="compound">PayloadPlatform</ref> &amp;</type>
+          <type>const PayloadPlatform &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -107,7 +107,7 @@
         <name>PayloadPlatform</name>
         <qualifiedname>astrea::astro::PayloadPlatform::PayloadPlatform</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1PayloadPlatform" kindref="compound">PayloadPlatform</ref> &amp;&amp;</type>
+          <type>PayloadPlatform &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -130,13 +130,13 @@
         <location file="astrea/astro/astro/platforms/PayloadPlatform.hpp" line="68" column="5" bodyfile="astrea/astro/astro/platforms/PayloadPlatform.hpp" bodystart="68" bodyend="72"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1PayloadPlatform_1a5b86342be601a015b7350e019f751991" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1PayloadPlatform" kindref="compound">PayloadPlatform</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1PayloadPlatform_1a2e49768644debc910afe81927cbd6ea7" kindref="member">PayloadPlatform</ref> &amp;</type>
         <definition>PayloadPlatform &amp; astrea::astro::PayloadPlatform&lt; Payload_T &gt;::operator=</definition>
         <argsstring>(const PayloadPlatform &amp;other)</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::PayloadPlatform::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1PayloadPlatform" kindref="compound">PayloadPlatform</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1PayloadPlatform_1a2e49768644debc910afe81927cbd6ea7" kindref="member">PayloadPlatform</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -161,13 +161,13 @@
         <location file="astrea/astro/astro/platforms/PayloadPlatform.hpp" line="80" column="21" bodyfile="astrea/astro/astro/platforms/PayloadPlatform.hpp" bodystart="80" bodyend="87"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1PayloadPlatform_1a9fd042c81cc39bab05b7168c6270c6c5" prot="protected" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1PayloadPlatform" kindref="compound">PayloadPlatform</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1PayloadPlatform_1a2e49768644debc910afe81927cbd6ea7" kindref="member">PayloadPlatform</ref> &amp;</type>
         <definition>PayloadPlatform &amp; astrea::astro::PayloadPlatform&lt; Payload_T &gt;::operator=</definition>
         <argsstring>(PayloadPlatform &amp;&amp;other) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>astrea::astro::PayloadPlatform::operator=</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1PayloadPlatform" kindref="compound">PayloadPlatform</ref> &amp;&amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1PayloadPlatform_1a2e49768644debc910afe81927cbd6ea7" kindref="member">PayloadPlatform</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -214,7 +214,7 @@
         <argsstring>() const =0</argsstring>
         <name>get_id</name>
         <qualifiedname>astrea::astro::PayloadPlatform::get_id</qualifiedname>
-        <reimplementedby refid="classastrea_1_1astro_1_1Spacecraft_1ad5f2a44325e18c698cf25e33f71b2b3a">get_id</reimplementedby>
+        <reimplementedby refid="classastrea_1_1astro_1_1Spacecraft_1a1ab5db6ae57e1c85e3d9547a5cb10a43">get_id</reimplementedby>
         <briefdescription>
 <para>Get the ID of the payload. </para>
         </briefdescription>
@@ -228,12 +228,12 @@
         <location file="astrea/astro/astro/platforms/PayloadPlatform.hpp" line="110" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1PayloadPlatform_1a13ee5b1977ccfc3b56774bf3a3c2feda" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; frames::primary &gt;</type>
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; frames::primary &gt;</type>
         <definition>virtual RadiusVector&lt; frames::primary &gt; astrea::astro::PayloadPlatform&lt; Payload_T &gt;::get_position</definition>
         <argsstring>(const Date &amp;date) const =0</argsstring>
         <name>get_position</name>
         <qualifiedname>astrea::astro::PayloadPlatform::get_position</qualifiedname>
-        <reimplementedby refid="classastrea_1_1astro_1_1Spacecraft_1a984ff77af42d5cfa052244553c6dc86d">get_position</reimplementedby>
+        <reimplementedby refid="classastrea_1_1astro_1_1Spacecraft_1ae764827234638c212e6bf47511649ecb">get_position</reimplementedby>
         <param>
           <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
           <declname>date</declname>
@@ -251,7 +251,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>RadiusVector&lt;frames::primary&gt; Position of the platform. </para>
+<simplesect kind="return"><para><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector&lt;frames::primary&gt;</ref> Position of the platform. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -260,12 +260,12 @@
         <location file="astrea/astro/astro/platforms/PayloadPlatform.hpp" line="118" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1PayloadPlatform_1a85e2df0e52efc544caef7856abc6bbcc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="typedefs_8hpp_1a7d8b9c68f2d8d343d45e1bf14b6bfb18" kindref="member">VelocityVector</ref>&lt; frames::primary &gt;</type>
+        <type><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; frames::primary &gt;</type>
         <definition>virtual VelocityVector&lt; frames::primary &gt; astrea::astro::PayloadPlatform&lt; Payload_T &gt;::get_velocity</definition>
         <argsstring>(const Date &amp;date) const =0</argsstring>
         <name>get_velocity</name>
         <qualifiedname>astrea::astro::PayloadPlatform::get_velocity</qualifiedname>
-        <reimplementedby refid="classastrea_1_1astro_1_1Spacecraft_1a90fe4b7fe6b8d0f1315a234d8eae0c57">get_velocity</reimplementedby>
+        <reimplementedby refid="classastrea_1_1astro_1_1Spacecraft_1a12c657d0224e616f7628960ee66f0259">get_velocity</reimplementedby>
         <param>
           <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
           <declname>date</declname>
@@ -283,7 +283,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>VelocityVector&lt;frames::primary&gt; Velocity of the platform. </para>
+<simplesect kind="return"><para><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector&lt;frames::primary&gt;</ref> Velocity of the platform. </para>
 </simplesect>
 </para>
         </detaileddescription>

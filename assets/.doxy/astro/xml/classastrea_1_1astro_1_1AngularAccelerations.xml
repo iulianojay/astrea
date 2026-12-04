@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1AngularAccelerations" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::AngularAccelerations</compoundname>
     <includes refid="AngularVelocities_8hpp" local="no">AngularVelocities.hpp</includes>
@@ -23,7 +23,7 @@
         <name>Attitude</name>
         <qualifiedname>astrea::astro::AngularAccelerations::Attitude</qualifiedname>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref></type>
+          <type>Attitude</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -31,13 +31,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="433" column="18" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="433" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="425" column="18" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="425" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1AngularAccelerations_1a266a0fbd21645f7913d1f87da3b14b4f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::in_frame</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::in_frame</definition>
         <argsstring></argsstring>
         <name>in_frame</name>
         <qualifiedname>astrea::astro::AngularAccelerations::in_frame</qualifiedname>
@@ -48,11 +48,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="436" column="27" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="436" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="428" column="27" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="428" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1AngularAccelerations_1a0f5b9ba7e2b6b5df514469d6803caef0" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::ref_frame</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::ref_frame</definition>
         <argsstring></argsstring>
         <name>ref_frame</name>
         <qualifiedname>astrea::astro::AngularAccelerations::ref_frame</qualifiedname>
@@ -63,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="437" column="27" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="437" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="429" column="27" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="429" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -79,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="640" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="640" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="644" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="644" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -96,7 +96,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="442" column="5"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="434" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a335e425346787fd31842dbfe0848ae5a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -149,7 +149,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="451" column="5" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="451" bodyend="454"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="443" column="5" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="443" bodyend="446"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a97fcd4f78c1dae592fed26c680f36c6b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -178,7 +178,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="461" column="5" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="461" bodyend="464"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="453" column="5" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="453" bodyend="456"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a9ad592833e0f9a7ebaa3f8d73ebc47e7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>AngularAcceleration &amp;</type>
@@ -209,7 +209,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="472" column="25" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="472" bodyend="472"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="464" column="25" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="464" bodyend="464"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a828af8bf1474c2fefa65bae91bdc80d5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const AngularAcceleration &amp;</type>
@@ -240,7 +240,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="480" column="31" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="480" bodyend="480"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="472" column="31" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="472" bodyend="472"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a48895ae489f63b826476dc1ec0c2d760" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; AngularAcceleration, in_frame &gt; &amp;</type>
@@ -258,7 +258,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="487" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="487" bodyend="487"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="479" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="479" bodyend="479"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1ac2905468dc13c09e180a799aa1687e14" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; AngularAcceleration, in_frame &gt; &amp;</type>
@@ -276,16 +276,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="494" column="27" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="494" bodyend="494"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="486" column="27" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="486" bodyend="486"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a5eb3af303458b6295a7cf3cd75b86b36" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt;</type>
         <definition>AngularAccelerations&lt; in_frame, ref_frame &gt; astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::operator+</definition>
         <argsstring>(const AngularAccelerations&lt; in_frame, ref_frame &gt; &amp;other) const</argsstring>
         <name>operator+</name>
         <qualifiedname>astrea::astro::AngularAccelerations::operator+</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -307,16 +307,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="503" column="26" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="503" bodyend="506"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="495" column="26" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="495" bodyend="498"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a66ee1062c6b7cf5f484de376aa101187" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
         <definition>AngularAccelerations&lt; in_frame, ref_frame &gt; &amp; astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::operator+=</definition>
         <argsstring>(const AngularAccelerations&lt; in_frame, ref_frame &gt; &amp;other)</argsstring>
         <name>operator+=</name>
         <qualifiedname>astrea::astro::AngularAccelerations::operator+=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -338,16 +338,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="514" column="26" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="514" bodyend="518"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="506" column="26" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="506" bodyend="510"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a998cd5a6d5f886fb3727aad67d767f16" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt;</type>
+        <type><ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt;</type>
         <definition>AngularAccelerations&lt; in_frame, ref_frame &gt; astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::operator-</definition>
         <argsstring>(const AngularAccelerations&lt; in_frame, ref_frame &gt; &amp;other) const</argsstring>
         <name>operator-</name>
         <qualifiedname>astrea::astro::AngularAccelerations::operator-</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -369,16 +369,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="527" column="26" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="527" bodyend="530"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="519" column="26" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="519" bodyend="522"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a3c5c80f1837049304806ea2456dd96fa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
         <definition>AngularAccelerations&lt; in_frame, ref_frame &gt; &amp; astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::operator-=</definition>
         <argsstring>(const AngularAccelerations&lt; in_frame, ref_frame &gt; &amp;other)</argsstring>
         <name>operator-=</name>
         <qualifiedname>astrea::astro::AngularAccelerations::operator-=</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -400,7 +400,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="538" column="26" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="538" bodyend="542"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="530" column="26" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="530" bodyend="534"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a00e2d96032e8b41df4cb48278a7ee081" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -436,7 +436,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="552" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="552" bodyend="555"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="544" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="544" bodyend="547"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a7040a937d5cfaf6cef76c6757fcc4e20" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1AngularVelocities" kindref="compound">AngularVelocities</ref>&lt; in_frame, ref_frame &gt;</type>
@@ -461,13 +461,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>AngularVelocities&lt;in_frame, ref_frame&gt; A new <ref refid="classastrea_1_1astro_1_1AngularVelocities" kindref="compound">AngularVelocities</ref> that is the product of this sequence and the time </para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1AngularVelocities" kindref="compound">AngularVelocities&lt;in_frame, ref_frame&gt;</ref> A new <ref refid="classastrea_1_1astro_1_1AngularVelocities" kindref="compound">AngularVelocities</ref> that is the product of this sequence and the time </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="563" column="23" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="563" bodyend="563"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="555" column="23" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="555" bodyend="555"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1abd3f63f852d4c90ada16292ea5eda1d9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -503,7 +503,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="573" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="573" bodyend="576"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="565" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="565" bodyend="568"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a078b371cf3d26f5b983686d70915d101" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -548,7 +548,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="586" column="10" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="586" bodyend="589"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="578" column="10" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="578" bodyend="581"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1ad7bf93de01d14ffa1e2a1c55f2245936" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -557,7 +557,7 @@
         <name>dot</name>
         <qualifiedname>astrea::astro::AngularAccelerations::dot</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -579,7 +579,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="597" column="10" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="597" bodyend="600"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="589" column="10" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="589" bodyend="592"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a7b242f3794bc188153e9946e8f2fa7ea" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -624,7 +624,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="610" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="610" bodyend="613"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="602" column="21" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="602" bodyend="605"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a8e9ee79f46dc77ed6f44e931a2a6ee72" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; decltype(AngularAcceleration{} *AngularAcceleration{}), in_frame &gt;</type>
@@ -633,7 +633,7 @@
         <name>cross</name>
         <qualifiedname>astrea::astro::AngularAccelerations::cross</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations" kindref="compound">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" kindref="member">AngularAccelerations</ref>&lt; in_frame, ref_frame &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -655,16 +655,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="622" column="9" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="622" bodyend="625"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="614" column="9" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="614" bodyend="617"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a11fd9afe24b269b1b91b7750b17e0c0e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>std::vector&lt; double &gt;</type>
-        <definition>std::vector&lt; double &gt; astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::force_to_double_vector</definition>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a255c2e866fde53ee4520e67d9c7e5437" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="ElementMatrix_8hpp_1adf17d6c7da9e5a1c6c6959014149533b" kindref="member">UniformElementArray</ref>&lt; 3, AngularAcceleration &gt;</type>
+        <definition>UniformElementArray&lt; 3, AngularAcceleration &gt; astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::force_to_element_array</definition>
         <argsstring>() const</argsstring>
-        <name>force_to_double_vector</name>
-        <qualifiedname>astrea::astro::AngularAccelerations::force_to_double_vector</qualifiedname>
+        <name>force_to_element_array</name>
+        <qualifiedname>astrea::astro::AngularAccelerations::force_to_element_array</qualifiedname>
         <briefdescription>
-<para>Converts the angular sequence acceleration to a vector form for use in numerical integration. </para>
+<para>Converts the angular sequence acceleration to an element array for use in numerical integration. </para>
         </briefdescription>
         <detaileddescription>
 <para><simplesect kind="return"><para>A std::vector of Unitless quantities representing the components of the angular sequence acceleration, in the order [first, second, third]. </para>
@@ -673,7 +673,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="632" column="17" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="632" bodyend="637"/>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="624" column="25" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="624" bodyend="629"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularAccelerations_1a11fd9afe24b269b1b91b7750b17e0c0e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; astrea::astro::AngularAccelerations&lt; _in_frame_, _ref_frame_ &gt;::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::AngularAccelerations::force_to_double_vector</qualifiedname>
+        <briefdescription>
+<para>Converts the angular sequence acceleration to a std::vector of doubles for use in numerical integration. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A std::vector of doubles representing the components of the angular sequence acceleration, in the order [first, second, third]. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="636" column="17" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="636" bodyend="641"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -699,7 +717,7 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="431" column="1" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="431" bodyend="641"/>
+    <location file="astrea/astro/astro/state/attitude/AngularVelocities.hpp" line="423" column="1" bodyfile="astrea/astro/astro/state/attitude/AngularVelocities.hpp" bodystart="423" bodyend="645"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1AngularAccelerations_1a2eff198a59da8a162ca9e87957e97fd1" prot="private" virt="non-virtual"><scope>astrea::astro::AngularAccelerations</scope><name>_angularAccels</name></member>
       <member refid="classastrea_1_1astro_1_1AngularAccelerations_1a331d1830cf8302ec7191034cfa70b1d3" prot="public" virt="non-virtual"><scope>astrea::astro::AngularAccelerations</scope><name>AngularAccelerations</name></member>
@@ -711,6 +729,7 @@
       <member refid="classastrea_1_1astro_1_1AngularAccelerations_1a078b371cf3d26f5b983686d70915d101" prot="public" virt="non-virtual"><scope>astrea::astro::AngularAccelerations</scope><name>dot</name></member>
       <member refid="classastrea_1_1astro_1_1AngularAccelerations_1ad7bf93de01d14ffa1e2a1c55f2245936" prot="public" virt="non-virtual"><scope>astrea::astro::AngularAccelerations</scope><name>dot</name></member>
       <member refid="classastrea_1_1astro_1_1AngularAccelerations_1a11fd9afe24b269b1b91b7750b17e0c0e" prot="public" virt="non-virtual"><scope>astrea::astro::AngularAccelerations</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularAccelerations_1a255c2e866fde53ee4520e67d9c7e5437" prot="public" virt="non-virtual"><scope>astrea::astro::AngularAccelerations</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1AngularAccelerations_1a48895ae489f63b826476dc1ec0c2d760" prot="public" virt="non-virtual"><scope>astrea::astro::AngularAccelerations</scope><name>get_angularAccels</name></member>
       <member refid="classastrea_1_1astro_1_1AngularAccelerations_1ac2905468dc13c09e180a799aa1687e14" prot="public" virt="non-virtual"><scope>astrea::astro::AngularAccelerations</scope><name>get_angularAccels</name></member>
       <member refid="classastrea_1_1astro_1_1AngularAccelerations_1a266a0fbd21645f7913d1f87da3b14b4f" prot="public" virt="non-virtual"><scope>astrea::astro::AngularAccelerations</scope><name>in_frame</name></member>

@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Date" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Date</compoundname>
     <includes refid="Date_8hpp" local="no">Date.hpp</includes>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Date_1a71354c81079f8c9bda3cd2e07eb605b6" prot="private" static="no" mutable="no">
-        <type><ref refid="JulianDateClock_8hpp_1a5b2939b92eb16384dbaaac82f88d462d" kindref="member">JulianDate</ref></type>
+        <type><ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref></type>
         <definition>JulianDate astrea::astro::Date::_julianDate</definition>
         <argsstring></argsstring>
         <name>_julianDate</name>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="308" column="16" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="308" bodyend="-1"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="315" column="16" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="315" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -32,7 +32,7 @@
           <declname>os</declname>
         </param>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kindref="member">Date</ref> &amp;</type>
           <declname>obj</declname>
         </param>
         <briefdescription>
@@ -47,17 +47,17 @@
     <sectiondef kind="public-func">
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
-        <definition>constexpr astrea::astro::Date::Date</definition>
+        <definition>astrea::astro::Date::Date</definition>
         <argsstring>(const JulianDate &amp;jdate=J2000)</argsstring>
         <name>Date</name>
         <qualifiedname>astrea::astro::Date::Date</qualifiedname>
         <param>
-          <type>const <ref refid="JulianDateClock_8hpp_1a5b2939b92eb16384dbaaac82f88d462d" kindref="member">JulianDate</ref> &amp;</type>
+          <type>const <ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref> &amp;</type>
           <declname>jdate</declname>
           <defval>J2000</defval>
         </param>
         <briefdescription>
-<para>Construct a <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object from a JulianDate. </para>
+<para>Construct a <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object from a <ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -65,7 +65,7 @@
 <parametername>jdate</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The JulianDate to initialize the <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object. </para>
+<para>The <ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref> to initialize the <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -91,7 +91,7 @@
           <defval>&quot;%Y-%m-%d %H:%M:%S&quot;</defval>
         </param>
         <briefdescription>
-<para>Construct a <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object from a JulianDate. </para>
+<para>Construct a <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object from a <ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -99,7 +99,7 @@
 <parametername>epoch</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The JulianDate to initialize the <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object. </para>
+<para>The <ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref> to initialize the <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -133,7 +133,7 @@
         <location file="astrea/astro/astro/time/Date.hpp" line="93" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a29fb544e40783df4c2f1f6cac3c2ba29" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kindref="member">Date</ref></type>
         <definition>Date astrea::astro::Date::operator+</definition>
         <argsstring>(const Time &amp;time) const</argsstring>
         <name>operator+</name>
@@ -164,7 +164,7 @@
         <location file="astrea/astro/astro/time/Date.hpp" line="108" column="10" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="40" bodyend="44"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a9123982708f21470636d84631ea27f01" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kindref="member">Date</ref> &amp;</type>
         <definition>Date &amp; astrea::astro::Date::operator+=</definition>
         <argsstring>(const Time &amp;time)</argsstring>
         <name>operator+=</name>
@@ -195,7 +195,7 @@
         <location file="astrea/astro/astro/time/Date.hpp" line="116" column="10" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="45" bodyend="50"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a9eb866f30e595978a5ff765fec9a8ad6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref></type>
+        <type><ref refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kindref="member">Date</ref></type>
         <definition>Date astrea::astro::Date::operator-</definition>
         <argsstring>(const Time &amp;time) const</argsstring>
         <name>operator-</name>
@@ -226,7 +226,7 @@
         <location file="astrea/astro/astro/time/Date.hpp" line="124" column="10" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="51" bodyend="55"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a90bd53ed1eb420c0ed147d6173ec3240" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+        <type><ref refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kindref="member">Date</ref> &amp;</type>
         <definition>Date &amp; astrea::astro::Date::operator-=</definition>
         <argsstring>(const Time &amp;time)</argsstring>
         <name>operator-=</name>
@@ -263,7 +263,7 @@
         <name>operator-</name>
         <qualifiedname>astrea::astro::Date::operator-</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kindref="member">Date</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -294,7 +294,7 @@
         <name>operator&lt;=&gt;</name>
         <qualifiedname>astrea::astro::Date::operator&lt;=&gt;</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kindref="member">Date</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -325,7 +325,7 @@
         <name>operator==</name>
         <qualifiedname>astrea::astro::Date::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kindref="member">Date</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -350,7 +350,7 @@
         <location file="astrea/astro/astro/time/Date.hpp" line="156" column="10" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="156" bodyend="156"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1afe51751712057407887112432198cf83" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="JulianDateClock_8hpp_1a5b2939b92eb16384dbaaac82f88d462d" kindref="member">JulianDate</ref></type>
+        <type><ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref></type>
         <definition>JulianDate astrea::astro::Date::jd</definition>
         <argsstring>() const</argsstring>
         <name>jd</name>
@@ -359,7 +359,7 @@
 <para>Get the Julian date representation of this <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>JulianDate The Julian date representation of this <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object. </para>
+<para><simplesect kind="return"><para><ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref> The Julian date representation of this <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> object. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -512,7 +512,7 @@
         <location file="astrea/astro/astro/time/Date.hpp" line="228" column="29" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="228" bodyend="228"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1ac64a20ea3a81b17ebc2c0ee677902196" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="TerrestrialTimeClock_8hpp_1a2c7583451afd255f7052c95334f8f3dd" kindref="member">TerrestrialTime</ref></type>
+        <type><ref refid="TerrestrialTimeClock_8hpp_1aa9d88a2636a9751c3ff94f008b15978c" kindref="member">TerrestrialTime</ref></type>
         <definition>TerrestrialTime astrea::astro::Date::tt</definition>
         <argsstring>() const</argsstring>
         <name>tt</name>
@@ -521,7 +521,7 @@
 <para>Get the <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in Terrestrial Time (TT) clock format. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>TerrestrialTime The <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in TT clock format. </para>
+<para><simplesect kind="return"><para><ref refid="TerrestrialTimeClock_8hpp_1aa9d88a2636a9751c3ff94f008b15978c" kindref="member">TerrestrialTime</ref> The <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in TT clock format. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -529,8 +529,26 @@
         </inbodydescription>
         <location file="astrea/astro/astro/time/Date.hpp" line="235" column="21" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="235" bodyend="235"/>
       </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1aa9981a3e90bf7952aa3623f0004c8e66" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="UT1Clock_8hpp_1afd5170566205f4f372d29d7842b2c4cf" kindref="member">UniversalTime</ref></type>
+        <definition>UniversalTime astrea::astro::Date::ut1</definition>
+        <argsstring>() const</argsstring>
+        <name>ut1</name>
+        <qualifiedname>astrea::astro::Date::ut1</qualifiedname>
+        <briefdescription>
+<para>Get the <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in Universal Time (UT1) clock format. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="UT1Clock_8hpp_1afd5170566205f4f372d29d7842b2c4cf" kindref="member">UniversalTime</ref> The <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in UT1 clock format. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/time/Date.hpp" line="242" column="19" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="242" bodyend="242"/>
+      </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1abd4ba49e1840afd53ddc4e5cae689190" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="GeocentricCoordinateTimeClock_8hpp_1a583db8e9f3ee25281c9298ae9823517f" kindref="member">GeocentricCoordinateTime</ref></type>
+        <type><ref refid="GeocentricCoordinateTimeClock_8hpp_1a52bb9371ad77eff59befac21b02f4339" kindref="member">GeocentricCoordinateTime</ref></type>
         <definition>GeocentricCoordinateTime astrea::astro::Date::tcg</definition>
         <argsstring>() const</argsstring>
         <name>tcg</name>
@@ -539,16 +557,16 @@
 <para>Get the <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in <ref refid="classastrea_1_1astro_1_1Geocentric" kindref="compound">Geocentric</ref> Coordinate Time (TCG) clock format. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>GeocentricCoordinateTime The <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in TCG clock format. </para>
+<para><simplesect kind="return"><para><ref refid="GeocentricCoordinateTimeClock_8hpp_1a52bb9371ad77eff59befac21b02f4339" kindref="member">GeocentricCoordinateTime</ref> The <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in TCG clock format. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="242" column="30" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="242" bodyend="242"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="249" column="30" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="249" bodyend="249"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a12f6a802bc0cc9a4fd2b5c41ce42910f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="BarycentricDynamicalTimeClock_8hpp_1ae5a4fa53de8d24a9a4ef824771a63b02" kindref="member">BarycentricDynamicalTime</ref></type>
+        <type><ref refid="BarycentricDynamicalTimeClock_8hpp_1a7c8d2141440e02c96a82c1203a9617fb" kindref="member">BarycentricDynamicalTime</ref></type>
         <definition>BarycentricDynamicalTime astrea::astro::Date::tdb</definition>
         <argsstring>() const</argsstring>
         <name>tdb</name>
@@ -557,16 +575,16 @@
 <para>Get the <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in Barycentric Dynamical Time (TDB) clock format. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>BarycentricDynamicalTime The <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in TDB clock format. </para>
+<para><simplesect kind="return"><para><ref refid="BarycentricDynamicalTimeClock_8hpp_1a7c8d2141440e02c96a82c1203a9617fb" kindref="member">BarycentricDynamicalTime</ref> The <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in TDB clock format. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="249" column="30" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="249" bodyend="249"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="256" column="30" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="256" bodyend="256"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a46ec20027d734f078c31068b9d939f69" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="BarycentricCoordinateTimeClock_8hpp_1acabe34815bbce4559a3c3d4259afaf79" kindref="member">BarycentricCoordinateTime</ref></type>
+        <type><ref refid="BarycentricCoordinateTimeClock_8hpp_1abc7912ed5eb77923cc8b287ac6a8c93b" kindref="member">BarycentricCoordinateTime</ref></type>
         <definition>BarycentricCoordinateTime astrea::astro::Date::tcb</definition>
         <argsstring>() const</argsstring>
         <name>tcb</name>
@@ -575,13 +593,13 @@
 <para>Get the <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in Barycentric Coordinate Time (TCB) clock format. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>BarycentricCoordinateTime The <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in TCB clock format. </para>
+<para><simplesect kind="return"><para><ref refid="BarycentricCoordinateTimeClock_8hpp_1abc7912ed5eb77923cc8b287ac6a8c93b" kindref="member">BarycentricCoordinateTime</ref> The <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> in TCB clock format. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="256" column="31" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="256" bodyend="256"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="263" column="31" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="263" bodyend="263"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a59e036f0fe494c12494a5dd34305890a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::chrono::time_point&lt; std::chrono::system_clock &gt;</type>
@@ -599,7 +617,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="263" column="29" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="263" bodyend="263"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="270" column="29" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="270" bodyend="270"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a651d9af4b33b5452716621bb414593eb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -617,7 +635,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="270" column="17" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="66" bodyend="74"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="277" column="17" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="66" bodyend="74"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1aa8e006ac904f501c041c57b4ebc77e7e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -649,7 +667,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="279" column="29" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="279" bodyend="283"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="286" column="29" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="286" bodyend="290"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1ac452455e9e5913ee9448fd7458161fd8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Angle</type>
@@ -667,7 +685,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="290" column="11" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="76" bodyend="76"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="297" column="11" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="76" bodyend="84"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a3371711618a49be5c247b198fb17d26d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -702,12 +720,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="302" column="11" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="302" bodyend="305"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="309" column="11" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="309" bodyend="312"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="classastrea_1_1astro_1_1Date_1a765df1b0db6751bd51efb2f00d0feced" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref></type>
+        <type>const <ref refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kindref="member">Date</ref></type>
         <definition>const Date astrea::astro::Date::now</definition>
         <argsstring>() noexcept</argsstring>
         <name>now</name>
@@ -722,7 +740,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.hpp" line="100" column="23" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="93" bodyend="93"/>
+        <location file="astrea/astro/astro/time/Date.hpp" line="100" column="23" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="101" bodyend="101"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -731,7 +749,7 @@
     <detaileddescription>
 <para>This class provides functionality for handling dates, including conversions to and from Julian dates, sidereal time calculations, and various clock conversions. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/time/Date.hpp" line="63" column="1" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="63" bodyend="309"/>
+    <location file="astrea/astro/astro/time/Date.hpp" line="63" column="1" bodyfile="astrea/astro/astro/time/Date.hpp" bodystart="63" bodyend="316"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1Date_1a71354c81079f8c9bda3cd2e07eb605b6" prot="private" virt="non-virtual"><scope>astrea::astro::Date</scope><name>_julianDate</name></member>
       <member refid="classastrea_1_1astro_1_1Date_1a3371711618a49be5c247b198fb17d26d" prot="public" virt="non-virtual"><scope>astrea::astro::Date</scope><name>body_sidereal_time</name></member>
@@ -761,6 +779,7 @@
       <member refid="classastrea_1_1astro_1_1Date_1abd4ba49e1840afd53ddc4e5cae689190" prot="public" virt="non-virtual"><scope>astrea::astro::Date</scope><name>tcg</name></member>
       <member refid="classastrea_1_1astro_1_1Date_1a12f6a802bc0cc9a4fd2b5c41ce42910f" prot="public" virt="non-virtual"><scope>astrea::astro::Date</scope><name>tdb</name></member>
       <member refid="classastrea_1_1astro_1_1Date_1ac64a20ea3a81b17ebc2c0ee677902196" prot="public" virt="non-virtual"><scope>astrea::astro::Date</scope><name>tt</name></member>
+      <member refid="classastrea_1_1astro_1_1Date_1aa9981a3e90bf7952aa3623f0004c8e66" prot="public" virt="non-virtual"><scope>astrea::astro::Date</scope><name>ut1</name></member>
       <member refid="classastrea_1_1astro_1_1Date_1aa1e1d360bc9b7c3d99f33920b3388649" prot="public" virt="non-virtual"><scope>astrea::astro::Date</scope><name>utc</name></member>
       <member refid="classastrea_1_1astro_1_1Date_1a730e88bef182417b50a7b57702f3dde5" prot="public" virt="non-virtual"><scope>astrea::astro::Date</scope><name>year_month_day</name></member>
       <member refid="classastrea_1_1astro_1_1Date_1a0ba2c7ce5807e41ce777a6d50ffcb1e4" prot="public" virt="non-virtual"><scope>astrea::astro::Date</scope><name>~Date</name></member>

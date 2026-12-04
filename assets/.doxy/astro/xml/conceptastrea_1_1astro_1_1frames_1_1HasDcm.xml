@@ -1,22 +1,22 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="conceptastrea_1_1astro_1_1frames_1_1HasDcm" kind="concept">
     <compoundname>astrea::astro::frames::HasDcm</compoundname>
     <includes refid="transformations_8hpp" local="no">transformations.hpp</includes>
     <templateparamlist>
       <param>
-        <type>IsFrame auto</type>
+        <type>auto</type>
         <declname>frame</declname>
         <defname>frame</defname>
       </param>
       <param>
-        <type>IsFrame auto</type>
+        <type>auto</type>
         <declname>frame_u</declname>
         <defname>frame_u</defname>
       </param>
     </templateparamlist>
-    <initializer>template&lt;IsFrame auto frame, IsFrame auto frame_u&gt;
-concept <ref refid="conceptastrea_1_1astro_1_1frames_1_1HasDcm" kindref="compound">astrea::astro::frames::HasDcm</ref> =  requires(const Date&amp; date) { get_dcm&lt;frame, frame_u&gt;(date); }    </initializer>
+    <initializer>template&lt;auto frame, auto frame_u&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1frames_1_1HasDcm" kindref="compound">astrea::astro::frames::HasDcm</ref> =  requires(const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp; date) { <ref refid="defined__rotations_8hpp_1aa15efe6a24b91db4ec4ca040303a2655" kindref="member">get_dcm</ref>&lt;frame, frame_u&gt;(date); }    </initializer>
     <briefdescription>
 <para>Concept to determine if a Direction Cosine Matrix (DCM) can be obtained between two frames at a given date. </para>
     </briefdescription>

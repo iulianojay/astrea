@@ -6270,6 +6270,7 @@ You're not viewing the latest version.
 <li><strong>namespace</strong> <a href="../namespaceastrea/"><strong>astrea</strong></a>     <ul>
 <li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro/"><strong>astro</strong></a>     <ul>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1AngularAccelerations/"><strong>AngularAccelerations</strong></a> <em>Class representing the angular sequence acceleration, which is the time derivative of the angular sequence velocity.</em>     </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1AngularElementsInterface/"><strong>AngularElementsInterface</strong></a>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1AngularVelocities/"><strong>AngularVelocities</strong></a> <em>Class representing a sequence of angular velocities (either Euler or Tait-Bryan) for attitude transformations between frames.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1AtmosphericForce/"><strong>AtmosphericForce</strong></a> <em>Class to compute the atmospheric force on a vehicle.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Attitude/"><strong>Attitude</strong></a> <em>Class representing a set of orientation.</em>     </li>
@@ -6302,18 +6303,22 @@ You're not viewing the latest version.
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> <em>Class representing a date in the astrea astro library.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1DcmInterface/"><strong>DcmInterface</strong></a> <em>Class representing a 3x3 matrix, used for matrices and their rates/accelerations.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Deorbit/"><strong>Deorbit</strong></a> <em>A class representing a deorbit</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>in the astrea astro platform. This class is used as a placeholder for Events that do not have a defined state or mass.</em>    </li>
-<li><strong>struct</strong> <a href="../classastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a> <em>Class representing a direction cosine matrix (DCM) for transforming vectors between state/frames.</em>     </li>
-<li><strong>class</strong> <a href="../structastrea_1_1astro_1_1DirectionCosineMatrixAccel/"><strong>DirectionCosineMatrixAccel</strong></a> <em>Class representing a direction cosine matrix (DCM) for transforming vectors between state/frames.</em>     </li>
-<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1DirectionCosineMatrixRate/"><strong>DirectionCosineMatrixRate</strong></a> <em>Class representing a direction cosine matrix (DCM) for transforming vectors between state/frames.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1DirectionCosineMatrix/"><strong>DirectionCosineMatrix</strong></a> <em>Class representing a direction cosine matrix (</em> <a href="../namespaceastrea_1_1astro/#typedef-dcm"><em><strong>DCM</strong></em></a> <em>) for transforming vectors between state/frames.</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1DirectionCosineMatrixAccel/"><strong>DirectionCosineMatrixAccel</strong></a> <em>Class representing a direction cosine matrix (</em> <a href="../namespaceastrea_1_1astro/#typedef-dcm"><em><strong>DCM</strong></em></a> <em>) for transforming vectors between state/frames.</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1DirectionCosineMatrixRate/"><strong>DirectionCosineMatrixRate</strong></a> <em>Class representing a direction cosine matrix (</em> <a href="../namespaceastrea_1_1astro/#typedef-dcm"><em><strong>DCM</strong></em></a> <em>) for transforming vectors between state/frames.</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1DynamicAxis/"><strong>DynamicAxis</strong></a> </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1DynamicFrame/"><strong>DynamicFrame</strong></a> <em>Base class for all dynamic state/frames.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1DynamicOrigin/"><strong>DynamicOrigin</strong></a> </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1ElementMatrix/"><strong>ElementMatrix</strong></a> <em>Forward declaration of the</em> <a href="../structastrea_1_1astro_1_1ElementMatrix/"><em><strong>ElementMatrix</strong></em></a> <em>class template.</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1ElementMatrixElementTypes/"><strong>ElementMatrixElementTypes</strong></a> <em>Helper trait that exposes the ordered element type list for</em> <a href="../structastrea_1_1astro_1_1ElementMatrix/"><em><strong>ElementMatrix</strong></em></a> <em>types.</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1ElementMatrixElementTypes_3_01ElementMatrix_3_01n__row_00_01n__col_00_01elements_8_8_8_01_4_01_4/"><strong>ElementMatrixElementTypes&lt; ElementMatrix&lt; n_row, n_col, elements... &gt; &gt;</strong></a>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1EquationsOfMotion/"><strong>EquationsOfMotion</strong></a> <em>Base class for equations of motion in astrodynamics.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>Equinoctial</strong></a> <em>The</em> <a href="../classastrea_1_1astro_1_1Equinoctial/"><em><strong>Equinoctial</strong></em></a> <em>class represents the equinoctial orbital elements.</em>    </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1EquinoctialPartial/"><strong>EquinoctialPartial</strong></a> <em>Class representing a partial derivative of an</em> <a href="../classastrea_1_1astro_1_1Equinoctial/"><em><strong>Equinoctial</strong></em></a> <em>state vector.</em>    </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1EquinoctialVop/"><strong>EquinoctialVop</strong></a> <em>Class implementing the</em> <a href="../classastrea_1_1astro_1_1Equinoctial/"><em><strong>Equinoctial</strong></em></a> <em>VOP equations of motion.</em>    </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1EulerAngles/"><strong>EulerAngles</strong></a> <em>Class representing a sequence of angles (either Euler or Tait-Bryan) for attitude transformations between frames.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Event/"><strong>Event</strong></a> <em>A class representing a</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>in the astrea astro platform. This class serves as a base for user-defined Events and provides a common interface.</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1EventDetectionResult/"><strong>EventDetectionResult</strong></a>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1EventDetector/"><strong>EventDetector</strong></a> <em>A class for detecting events in the astrea astro platform.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1ExtraRegisteredFrames/"><strong>ExtraRegisteredFrames</strong></a> <em>Trait that users specialize to register additional</em> <a href="../classastrea_1_1astro_1_1Cartesian/"><em><strong>Cartesian</strong></em></a> <em>frames.</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1FixedOffsetAxis/"><strong>FixedOffsetAxis</strong></a>     <ul>
@@ -6333,8 +6338,8 @@ You're not viewing the latest version.
 </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1ForceModel/"><strong>ForceModel</strong></a> <em>Class to manage multiple force models and compute the total force on a vehicle.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1Frame/"><strong>Frame</strong></a> </li>
-<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4/"><strong>Frame&lt; _name_, _origin_, _axis_ &gt;</strong></a> <a href="../structastrea_1_1astro_1_1Frame/"><em><strong>Frame</strong></em></a> <em>with name, origin, and axis (no parent).</em>    </li>
-<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___00_01__parent___01_4/"><strong>Frame&lt; _name_, _origin_, _axis_, _parent_ &gt;</strong></a> <a href="../structastrea_1_1astro_1_1Frame/"><em><strong>Frame</strong></em></a> <em>with name, origin, axis, and parent.</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___01_4/"><strong>Frame&lt; _name_, _origin_, _axis_ &gt;</strong></a> <a href="../structastrea_1_1astro_1_1Frame/"><em><strong>Frame</strong></em></a> <em>with origin and axis only (no name, no parent).</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1Frame_3_01__name___00_01__origin___00_01__axis___00_01__parent___01_4/"><strong>Frame&lt; _name_, _origin_, _axis_, _parent_ &gt;</strong></a> <a href="../structastrea_1_1astro_1_1Frame/"><em><strong>Frame</strong></em></a> <em>with origin, axis, and parent (no name).</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><strong>GeneralPerturbations</strong></a> <a href="../structastrea_1_1astro_1_1GeneralPerturbations/"><em><strong>GeneralPerturbations</strong></em></a> <em>structure representing a Ground Position (GP) object from SpaceTrack.</em>    </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Geocentric/"><strong>Geocentric</strong></a> <em>Class representing a</em> <a href="../classastrea_1_1astro_1_1Geocentric/"><em><strong>Geocentric</strong></em></a> <em>state vector in astrodynamics.</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1GeocentricAxes/"><strong>GeocentricAxes</strong></a> </li>
@@ -6346,6 +6351,10 @@ You're not viewing the latest version.
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Integrator/"><strong>Integrator</strong></a> <a href="../classastrea_1_1astro_1_1Integrator/"><em><strong>Integrator</strong></em></a> <em>class for numerical propagation of orbital mechanics problems.</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1IntegratorSettings/"><strong>IntegratorSettings</strong></a>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Interval/"><strong>Interval</strong></a> <em>Represents a time interval with a start and end time.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl/"><strong>IsCompatibleElementMatrixImpl</strong></a> <em>Helper struct to determine if two ElementMatrices are compatible for operations.</em> </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl_3_01ElementMatrix_3_01n__row_00_01n__col_48e062debeff01117e89cd31bdb30c6b/"><strong>IsCompatibleElementMatrixImpl&lt; ElementMatrix&lt; n_row, n_col, elements... &gt;, ElementMatrix&lt; n_row_u, n_col_u, elements_u... &gt; &gt;</strong></a> <em>Specialization of</em> <a href="../structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl/"><em><strong>IsCompatibleElementMatrixImpl</strong></em></a> <em>for two</em><a href="../structastrea_1_1astro_1_1ElementMatrix/"><em><strong>ElementMatrix</strong></em></a> <em>types.</em></li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1IsElementMatrixT/"><strong>IsElementMatrixT</strong></a> <em>Helper struct to check if a type is an</em> <a href="../structastrea_1_1astro_1_1ElementMatrix/"><em><strong>ElementMatrix</strong></em></a> <em>.</em></li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1IsElementMatrixT_3_01ElementMatrix_3_01R_00_01C_00_01Es_8_8_8_01_4_01_4/"><strong>IsElementMatrixT&lt; ElementMatrix&lt; R, C, Es... &gt; &gt;</strong></a> <em>Specialization of</em> <a href="../structastrea_1_1astro_1_1IsElementMatrixT/"><em><strong>IsElementMatrixT</strong></em></a> <em>for</em><a href="../structastrea_1_1astro_1_1ElementMatrix/"><em><strong>ElementMatrix</strong></em></a> <em>types.</em></li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1J2MeanVop/"><strong>J2MeanVop</strong></a> <em>Class implementing the J2 Mean VOP equations of motion.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1JacchiaRobertsAtmosphere/"><strong>JacchiaRobertsAtmosphere</strong></a> <em>The Jaccia-Roberts atmospheric model for Earth.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1JplEphemerisTable/"><strong>JplEphemerisTable</strong></a> <em>Base class for any JPL</em> <a href="../structastrea_1_1astro_1_1CelestialBody/"><em><strong>CelestialBody</strong></em></a> <em>table.</em>    </li>
@@ -6358,6 +6367,16 @@ You're not viewing the latest version.
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1LegendreCache/"><strong>LegendreCache</strong></a> <em>Class to cache Legendre polynomial coefficients for a given celestial</em> <em>body</em> <em>, degree, and order.</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanDelaunay/"><strong>MeanDelaunay</strong></a> <em>The</em> <a href="../classastrea_1_1astro_1_1MeanDelaunay/"><em><strong>MeanDelaunay</strong></em></a> <em>class represents mean Delaunay canonical elements.</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanDsstEquinoctial/"><strong>MeanDsstEquinoctial</strong></a> <em>The</em> <a href="../classastrea_1_1astro_1_1MeanDsstEquinoctial/"><em><strong>MeanDsstEquinoctial</strong></em></a> <em>class represents mean equinoctial elements in the convention of the Draper Semianalytical Satellite Theory (Broucke and Cefola).</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanElementsInterface/"><strong>MeanElementsInterface</strong></a> <em>Base class for mean orbital element sets.</em>     </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanEquinoctial/"><strong>MeanEquinoctial</strong></a> <em>The</em> <a href="../classastrea_1_1astro_1_1MeanEquinoctial/"><em><strong>MeanEquinoctial</strong></em></a> <em>class represents mean equinoctial orbital elements.</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanEquinoctialPartial/"><strong>MeanEquinoctialPartial</strong></a> <em>Class representing the rates of a</em> <a href="../classastrea_1_1astro_1_1MeanEquinoctial/"><em><strong>MeanEquinoctial</strong></em></a> <em>element set.</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanKeplerian/"><strong>MeanKeplerian</strong></a> <em>The</em> <a href="../classastrea_1_1astro_1_1MeanKeplerian/"><em><strong>MeanKeplerian</strong></em></a> <em>class represents mean</em><a href="../classastrea_1_1astro_1_1Keplerian/"><em><strong>Keplerian</strong></em></a> <em>orbital elements.</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanKeplerianPartial/"><strong>MeanKeplerianPartial</strong></a> <em>Class representing the rates of a</em> <a href="../classastrea_1_1astro_1_1MeanKeplerian/"><em><strong>MeanKeplerian</strong></em></a> <em>element set.</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanMotionKeplerian/"><strong>MeanMotionKeplerian</strong></a> <em>The</em> <a href="../classastrea_1_1astro_1_1MeanMotionKeplerian/"><em><strong>MeanMotionKeplerian</strong></em></a> <em>class represents mean</em><a href="../classastrea_1_1astro_1_1Keplerian/"><em><strong>Keplerian</strong></em></a> <em>elements with the mean motion in place of the semimajor axis.</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanNonsingular/"><strong>MeanNonsingular</strong></a> <em>The</em> <a href="../classastrea_1_1astro_1_1MeanNonsingular/"><em><strong>MeanNonsingular</strong></em></a> <em>class represents mean nonsingular orbital elements.</em>    </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1MeanPoincare/"><strong>MeanPoincare</strong></a> <em>The</em> <a href="../classastrea_1_1astro_1_1MeanPoincare/"><em><strong>MeanPoincare</strong></em></a> <em>class represents mean Poincaré canonical elements.</em>    </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1NBodyForce/"><strong>NBodyForce</strong></a> <em>Class to compute the gravitational force due to multiple celestial bodies.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Nrlmsise00Atmosphere/"><strong>Nrlmsise00Atmosphere</strong></a>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1NullEvent/"><strong>NullEvent</strong></a> <em>A class representing a null</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>in the astrea astro platform. This class is used as a placeholder for Events that do not have a defined state or mass.</em>    </li>
@@ -6365,6 +6384,7 @@ You're not viewing the latest version.
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1OblatenessForce/"><strong>OblatenessForce</strong></a> <em>Class to compute the gravitational force due to the oblateness of a celestial</em> <em>body</em> <em>.</em>    </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1OrbitalElementPartials/"><strong>OrbitalElementPartials</strong></a> <em>Class representing partial derivatives of orbital elements.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1OrbitalElements/"><strong>OrbitalElements</strong></a> <em>Class representing a set of orbital elements.</em>     </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1OrbitalElementsInterface/"><strong>OrbitalElementsInterface</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1Origin/"><strong>Origin</strong></a> </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1Origin_3_01__name___01_4/"><strong>Origin&lt; _name_ &gt;</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4/"><strong>Origin&lt; _name_, _parent_ &gt;</strong></a>     </li>
@@ -6374,6 +6394,7 @@ You're not viewing the latest version.
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1Perturbation/"><strong>Perturbation</strong></a> <em>Struct to hold the results of a perturbation force computation, including both acceleration and torque.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1PerturbingForce/"><strong>PerturbingForce</strong></a> <em>Abstract base class for force models in astrodynamics.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Plane/"><strong>Plane</strong></a> <em>A</em> <a href="../classastrea_1_1astro_1_1Plane/"><em><strong>Plane</strong></em></a> <em>is a collection of</em><a href="../classastrea_1_1astro_1_1Spacecraft/"><em><strong>Spacecraft</strong></em></a> <em>that share the same orbital elements.</em>    </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1PrimaryFrameSelection/"><strong>PrimaryFrameSelection</strong></a> <em>Compile-time selection of astrea's primary inertial frame.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Quaternion/"><strong>Quaternion</strong></a> <em>Class representing a quaternion for attitude rotations between frames.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1QuaternionPartial/"><strong>QuaternionPartial</strong></a> <em>Class representing the partial derivative of a quaternion with respect to time, used for integration.</em>     </li>
 <li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1RK45/"><strong>RK45</strong></a>     </li>
@@ -6395,6 +6416,7 @@ You're not viewing the latest version.
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> <em>Class representing the state of an astronomical object. This class encapsulates the orbital elements, epoch, and the astrodynamics system that the state belongs to. It also optionally includes the attitude of the object as a quaternion.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1StateHistory/"><strong>StateHistory</strong></a> <em>Class to manage the history of states for an object over date.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1StatePartial/"><strong>StatePartial</strong></a>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1StateSpec/"><strong>StateSpec</strong></a>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1StateTransitionMatrix/"><strong>StateTransitionMatrix</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1StepWatcher/"><strong>StepWatcher</strong></a> <em>Function wrapper class for watching the state of the integrator at each step. This can be used for plotting or logging the state during propagation.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1SynodicAxis/"><strong>SynodicAxis</strong></a> <a href="../structastrea_1_1astro_1_1Axis/"><em><strong>Axis</strong></em></a> <em>defined by the line connecting two celestial bodies and the plane of motion of the secondary around the primary.</em>    </li>
@@ -6407,11 +6429,15 @@ You're not viewing the latest version.
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1TurnThrustersOn/"><strong>TurnThrustersOn</strong></a> <em>A class representing a</em> <a href="../classastrea_1_1astro_1_1TurnThrustersOn/"><em><strong>TurnThrustersOn</strong></em></a> __<a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>in the astrea astro platform. This class is used as a placeholder for Events that do not have a defined state or mass.</em>    </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1TwoBody/"><strong>TwoBody</strong></a> <em>Class implementing the Two Body equations of motion.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1TwoLineElements/"><strong>TwoLineElements</strong></a> <em>Class representing the two-line element (TLE) format for orbital data.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1UT1Clock/"><strong>UT1Clock</strong></a> <em>A clock implementation for Universal Time (UT1).</em>     </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1UserDefinedState/"><strong>UserDefinedState</strong></a> <em>Type-erased wrapper for user-defined state extensions.</em>     </li>
+<li><strong>class</strong> <a href="../classastrea_1_1astro_1_1UserDefinedStatePartial/"><strong>UserDefinedStatePartial</strong></a> <em>Type-erased wrapper for user-defined state partial extensions.</em>     </li>
 <li><strong>class</strong> <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> <em>A class representing a vehicle in the astrea astro platform. This class serves as a base for user-defined vehicles and provides a common interface.</em>     </li>
 <li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1axes/"><strong>axes</strong></a>     <ul>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1axes_1_1cep/"><strong>cep</strong></a> </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1axes_1_1icrf/"><strong>icrf</strong></a> </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1axes_1_1j2000/"><strong>j2000</strong></a> </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1axes_1_1teme/"><strong>teme</strong></a> </li>
 </ul>
 </li>
 <li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1barycenters/"><strong>barycenters</strong></a>     <ul>
@@ -6435,8 +6461,14 @@ You're not viewing the latest version.
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1EventInner/"><strong>EventInner</strong></a> <em>A template class for</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>inner implementations.</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1EventInnerBase/"><strong>EventInnerBase</strong></a> <em>Pure virtual base class for</em> <a href="../classastrea_1_1astro_1_1Event/"><em><strong>Event</strong></em></a> <em>inner implementations.</em>    </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1FrameBase/"><strong>FrameBase</strong></a> <em>Empty base class for all frames in astrea. This allows us to use std::derived_from to check if a type is a frame.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1NullUserDefinedState/"><strong>NullUserDefinedState</strong></a> <em>A null implementation of a user-defined state, used as a default.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1NullUserDefinedStatePartial/"><strong>NullUserDefinedStatePartial</strong></a> <em>A null implementation of a user-defined state partial, used as a default.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1OriginBase/"><strong>OriginBase</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1SynodicFrameBase/"><strong>SynodicFrameBase</strong></a> </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner/"><strong>UserDefinedStateInner</strong></a> <em>Template class for type-erased user-defined state implementations.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase/"><strong>UserDefinedStateInnerBase</strong></a> <em>Base class for type-erased user-defined state implementations.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInner/"><strong>UserDefinedStatePartialInner</strong></a> <em>Template class for type-erased user-defined state partial implementations.</em>     </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase/"><strong>UserDefinedStatePartialInnerBase</strong></a> <em>Base class for type-erased user-defined state partial implementations.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1VehicleInner/"><strong>VehicleInner</strong></a> <em>A template class for vehicle inner implementations.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1VehicleInnerBase/"><strong>VehicleInnerBase</strong></a> <em>Pure virtual base class for vehicle inner implementations.</em>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1apply__nttp__template/"><strong>apply_nttp_template</strong></a> </li>
@@ -6451,6 +6483,11 @@ You're not viewing the latest version.
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1tuple__cat__types_3_01std_1_1tuple_3_01As_8_8_8_01_4_00_01std8cf8a2c8692dfec60c2615039d60391f/"><strong>tuple_cat_types&lt; std::tuple&lt; As... &gt;, std::tuple&lt; Bs... &gt; &gt;</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1tuple__to__variant/"><strong>tuple_to_variant</strong></a> </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1detail_1_1tuple__to__variant_3_01std_1_1tuple_3_01Ts_8_8_8_01_4_00_01Extra_8_8_8_01_4/"><strong>tuple_to_variant&lt; std::tuple&lt; Ts... &gt;, Extra... &gt;</strong></a>     </li>
+</ul>
+</li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1ems/"><strong>ems</strong></a> </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1eop/"><strong>eop</strong></a>     <ul>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1eop_1_1EopInterpolant/"><strong>EopInterpolant</strong></a> <em>Pair of bracketing Earth Orientation Parameters rows and the linear interpolation fraction between them.</em>     </li>
 </ul>
 </li>
 <li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1frames/"><strong>frames</strong></a>     <ul>
@@ -6485,6 +6522,7 @@ You're not viewing the latest version.
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1frames_1_1earth_1_1earth__fixed/"><strong>earth_fixed</strong></a> </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1frames_1_1earth_1_1icrf/"><strong>icrf</strong></a> </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1frames_1_1earth_1_1j2000/"><strong>j2000</strong></a> </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1frames_1_1earth_1_1teme/"><strong>teme</strong></a> </li>
 </ul>
 </li>
 <li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1frames_1_1earth__barycenter/"><strong>earth_barycenter</strong></a>     <ul>
@@ -6723,15 +6761,18 @@ You're not viewing the latest version.
 <li><strong>class</strong> <a href="../structastrea_1_1astro_1_1star_1_1Sun/"><strong>Sun</strong></a> <em>Represents the</em> <a href="../structastrea_1_1astro_1_1star_1_1Sun/"><em><strong>Sun</strong></em></a> <em>celestial body.</em></li>
 </ul>
 </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1uniform__element__array__impl/"><strong>uniform_element_array_impl</strong></a> </li>
+<li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1uniform__element__array__impl_3_01size_00_01Element__T_00_01std_1_1inde505323003a2db73f98650448953019ea/"><strong>uniform_element_array_impl&lt; size, Element_T, std::index_sequence&lt; I... &gt; &gt;</strong></a>     </li>
 </ul>
 </li>
 </ul>
 </li>
-<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1_0d144/"><strong>astro</strong></a> </li>
-<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1_0d8/"><strong>astro</strong></a> </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1_0d047343301364030045025070063173323237036151104241/"><strong>astro</strong></a> </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1_0d154042270235375240064334147011165106351126136315/"><strong>astro</strong></a>     </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1_0d232272367257201275234175356230343245027156045217/"><strong>astro</strong></a> </li>
 <li><strong>struct</strong> <a href="../structastrea_1_1astro_1_1EventDetector_1_1EventTracker/"><strong>EventTracker</strong></a> <em>A struct for tracking events.</em>     </li>
-<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1frames_1_1_0d20/"><strong>frames</strong></a> </li>
-<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1plotting_1_1_0d208/"><strong>plotting</strong></a> </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1frames_1_1_0d165141356215255227164010220306044244164211024047/"><strong>frames</strong></a> </li>
+<li><strong>namespace</strong> <a href="../namespaceastrea_1_1astro_1_1plotting_1_1_0d117027363376045012176105265077315364326126041143/"><strong>plotting</strong></a> </li>
 <li><strong>namespace</strong> <a href="../namespacematplot/"><strong>matplot</strong></a> </li>
 <li><strong>namespace</strong> <a href="../namespacemp__units/"><strong>mp_units</strong></a>     <ul>
 <li><strong>struct</strong> <a href="../structmp__units_1_1quantity__point__like__traits_3_01astrea_1_1astro_1_1Date_01_4/"><strong>quantity_point_like_traits&lt; astrea::astro::Date &gt;</strong></a> <em>Specialization of mp_units::quantity_point_like_traits for the Date class.</em>     </li>
@@ -6742,9 +6783,11 @@ You're not viewing the latest version.
 <li><strong>namespace</strong> <a href="../namespacemp__units_1_1si_1_1unit__symbols/"><strong>unit_symbols</strong></a> </li>
 <li><strong>namespace</strong> <a href="../namespacestd/"><strong>std</strong></a>     <ul>
 <li><strong>struct</strong> <a href="../structstd_1_1hash_3_01std_1_1tuple_3_01TT_8_8_8_01_4_01_4/"><strong>hash&lt; std::tuple&lt; TT... &gt; &gt;</strong></a>     </li>
+<li><strong>struct</strong> <a href="../structstd_1_1tuple__element_3_01I_00_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n_a0e4bc43031f973e60f75e0c17e99c2f/"><strong>tuple_element&lt; I, astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</strong></a> <em>Specialization of std::tuple_element for ElementMatrix.</em> </li>
+<li><strong>struct</strong> <a href="../structstd_1_1tuple__size_3_01astrea_1_1astro_1_1ElementMatrix_3_01__n__row___00_01__n__col___00_01Elements__T_8_8_8_01_4_01_4/"><strong>tuple_size&lt; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T... &gt; &gt;</strong></a> <em>Specialization of std::tuple_size for ElementMatrix.</em> </li>
 </ul>
 </li>
-<li><strong>namespace</strong> <a href="../namespacestd_1_1_0d202/"><strong>std</strong></a> </li>
+<li><strong>namespace</strong> <a href="../namespacestd_1_1_0d247043275022045311124200144356230377171166052002/"><strong>std</strong></a> </li>
 </ul>
 
 

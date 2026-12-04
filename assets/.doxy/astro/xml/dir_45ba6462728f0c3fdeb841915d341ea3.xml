@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_45ba6462728f0c3fdeb841915d341ea3" kind="dir">
     <compoundname>astrea/astro/astro/frames</compoundname>
     <innerdir refid="dir_0fbce91be2e6463cb25c5b2d70c0c29c">astrea/astro/astro/frames/definitions</innerdir>

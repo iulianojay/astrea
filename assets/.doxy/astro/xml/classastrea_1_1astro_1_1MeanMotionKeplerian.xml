@@ -1,0 +1,459 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1MeanMotionKeplerian" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::MeanMotionKeplerian</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1MeanElementsInterface" prot="public" virt="non-virtual">astrea::astro::MeanElementsInterface&lt; MeanMotionKeplerian&lt; _frame_, _theory_ &gt;, _frame_, _theory_, AngularVelocity, Unitless, Angle, Angle, Angle, Angle &gt;</basecompoundref>
+    <includes refid="MeanMotionKeplerian_8hpp" local="no">MeanMotionKeplerian.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>IsFrame auto</type>
+        <declname>_frame_</declname>
+        <defname>_frame_</defname>
+      </param>
+      <param>
+        <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+        <declname>_theory_</declname>
+        <defname>_theory_</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1af68b988284a2649ed958de739f50029c" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" kindref="member">MeanElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a1dbbe37983692970fc298a850cf31acd" kindref="member">MeanMotionKeplerian</ref>&lt; _frame_, _theory_ &gt;, _frame_, _theory_, AngularVelocity, Unitless, Angle, Angle, Angle, Angle &gt;</type>
+        <definition>using astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::BaseType = 
+        MeanElementsInterface&lt;MeanMotionKeplerian&lt;_frame_, _theory_&gt;, _frame_, _theory_, AngularVelocity, Unitless, Angle, Angle, Angle, Angle&gt;</definition>
+        <argsstring></argsstring>
+        <name>BaseType</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::BaseType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="51" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a6de49b2c69f64515ceca88a9e0b5fa5d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+          <param>
+            <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+            <declname>theory</declname>
+            <defname>theory</defname>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;, MeanMotionKeplerian&lt; frame, theory &gt; const &amp;)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a1dbbe37983692970fc298a850cf31acd" kindref="member">MeanMotionKeplerian</ref>&lt; <ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" kindref="member">frame</ref>, <ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a5d1caee5a5d98f6ba55393d399a9571e" kindref="member">theory</ref> &gt; const &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="55" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a1dbbe37983692970fc298a850cf31acd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::MeanMotionKeplerian</definition>
+        <argsstring>()=default</argsstring>
+        <name>MeanMotionKeplerian</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::MeanMotionKeplerian</qualifiedname>
+        <briefdescription>
+<para>Default constructor for <ref refid="classastrea_1_1astro_1_1MeanMotionKeplerian" kindref="compound">MeanMotionKeplerian</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="63" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a7401246fa7cd6110984d6fd81e3455cf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::MeanMotionKeplerian</definition>
+        <argsstring>(const MeanMotionKeplerian &amp;other, const GravParam &amp;mu)</argsstring>
+        <name>MeanMotionKeplerian</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::MeanMotionKeplerian</qualifiedname>
+        <param>
+          <type>const MeanMotionKeplerian &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a <ref refid="classastrea_1_1astro_1_1MeanMotionKeplerian" kindref="compound">MeanMotionKeplerian</ref> object from another <ref refid="classastrea_1_1astro_1_1MeanMotionKeplerian" kindref="compound">MeanMotionKeplerian</ref> object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements to copy. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unused. Present for uniformity with the other element set conversions. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="71" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="71" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1aacde537fd1e4f71eb7c2804b3927444b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::MeanMotionKeplerian</definition>
+        <argsstring>(const MeanKeplerian&lt; _frame_, _theory_ &gt; &amp;elements, const GravParam &amp;mu)</argsstring>
+        <name>MeanMotionKeplerian</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::MeanMotionKeplerian</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref>&lt; _frame_, _theory_ &gt; &amp;</type>
+          <declname>elements</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+    <requiresclause>(<ref refid="mean__element__utilities_8hpp_1ac655caa7b0a294476335347b51010e4f" kindref="member">has_mean_motion_convention</ref>(_theory_))    </requiresclause>
+        <briefdescription>
+<para>Constructs <ref refid="classastrea_1_1astro_1_1MeanMotionKeplerian" kindref="compound">MeanMotionKeplerian</ref> elements from <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref> elements of the same theory. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements to convert. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="82" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.ipp" bodystart="22" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a911d5247492422cc8d4a6f9413dea5f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::~MeanMotionKeplerian</definition>
+        <argsstring>()=default</argsstring>
+        <name>~MeanMotionKeplerian</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::~MeanMotionKeplerian</qualifiedname>
+        <briefdescription>
+<para>Default destructor for <ref refid="classastrea_1_1astro_1_1MeanMotionKeplerian" kindref="compound">MeanMotionKeplerian</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="88" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a5b1d1ea10edb8ecf1b23fb49c16b82c3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>AngularVelocity &amp;</type>
+        <definition>AngularVelocity &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_mean_motion</definition>
+        <argsstring>()</argsstring>
+        <name>get_mean_motion</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_mean_motion</qualifiedname>
+        <briefdescription>
+<para>Get the mean motion. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="93" column="21" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="93" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a890b4975d295c5e621e9eef2589be95f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless &amp;</type>
+        <definition>Unitless &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_eccentricity</definition>
+        <argsstring>()</argsstring>
+        <name>get_eccentricity</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_eccentricity</qualifiedname>
+        <briefdescription>
+<para>Get the mean eccentricity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="98" column="14" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="98" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a677a32614f88d193664cef9e64f891d9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_inclination</definition>
+        <argsstring>()</argsstring>
+        <name>get_inclination</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_inclination</qualifiedname>
+        <briefdescription>
+<para>Get the mean inclination. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="103" column="11" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="103" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1ad94d7229d3ed74aba47b10b4e8902a10" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_right_ascension</definition>
+        <argsstring>()</argsstring>
+        <name>get_right_ascension</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_right_ascension</qualifiedname>
+        <briefdescription>
+<para>Get the mean right ascension of the ascending node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="108" column="11" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="108" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a658d5fcb45e30af1979cc6bf2695793e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_argument_of_perigee</definition>
+        <argsstring>()</argsstring>
+        <name>get_argument_of_perigee</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_argument_of_perigee</qualifiedname>
+        <briefdescription>
+<para>Get the mean argument of perigee. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="113" column="11" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="113" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a1ccafd4bd5893baccb762880f3247b21" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_mean_anomaly</definition>
+        <argsstring>()</argsstring>
+        <name>get_mean_anomaly</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_mean_anomaly</qualifiedname>
+        <briefdescription>
+<para>Get the mean anomaly. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="118" column="11" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="118" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a57497ce7e88360392ba3f204ababd61c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const AngularVelocity &amp;</type>
+        <definition>const AngularVelocity &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_mean_motion</definition>
+        <argsstring>() const</argsstring>
+        <name>get_mean_motion</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_mean_motion</qualifiedname>
+        <briefdescription>
+<para>Get the mean motion. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="123" column="27" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="123" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a94b88c9ff1c630ec5898d5874b68a9a1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_eccentricity</definition>
+        <argsstring>() const</argsstring>
+        <name>get_eccentricity</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_eccentricity</qualifiedname>
+        <briefdescription>
+<para>Get the mean eccentricity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="128" column="20" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="128" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1aeadc7fdcb6f60053e24df08982b74a26" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_inclination</definition>
+        <argsstring>() const</argsstring>
+        <name>get_inclination</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_inclination</qualifiedname>
+        <briefdescription>
+<para>Get the mean inclination. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="133" column="17" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="133" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a59dc5a50191e3a88631cbfc87ecbf8b6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_right_ascension</definition>
+        <argsstring>() const</argsstring>
+        <name>get_right_ascension</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_right_ascension</qualifiedname>
+        <briefdescription>
+<para>Get the mean right ascension of the ascending node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="138" column="17" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="138" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1ac37c5cf6d2654b69d3cb07722397190f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_argument_of_perigee</definition>
+        <argsstring>() const</argsstring>
+        <name>get_argument_of_perigee</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_argument_of_perigee</qualifiedname>
+        <briefdescription>
+<para>Get the mean argument of perigee. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="143" column="17" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="143" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanMotionKeplerian_1a71bdb0145840bfc6f6ed93a8e1979a01" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;::get_mean_anomaly</definition>
+        <argsstring>() const</argsstring>
+        <name>get_mean_anomaly</name>
+        <qualifiedname>astrea::astro::MeanMotionKeplerian::get_mean_anomaly</qualifiedname>
+        <briefdescription>
+<para>Get the mean anomaly. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="148" column="17" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="148" bodyend="148"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1MeanMotionKeplerian" kindref="compound">MeanMotionKeplerian</ref> class represents mean <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements with the mean motion in place of the semimajor axis. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This is the form in which two-line elements and general perturbations (OMM) data are published. The mean motion is the secular rate of the mean anomaly, in radians per unit time, so unlike a revolutions-per-day figure it can&apos;t be confused with the two-body <computeroutput>sqrt(mu / a^3)</computeroutput>: the two differ by the J2 contribution, which is why the conversion to <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref> is theory dependent. The conversion is available for theories where <computeroutput>has_mean_motion_convention(theory)</computeroutput> is true and uses the first-order J2 relation, taking J2 and the equatorial radius from the origin of the frame.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The reference frame of the mean elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_theory_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean element theory the elements were created with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>astrea::astro::MeanElementsInterface&lt; MeanMotionKeplerian&lt; _frame_, _theory_ &gt;, _frame_, _theory_, AngularVelocity, Unitless, Angle, Angle, Angle, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanMotionKeplerian"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::MeanElementsInterface&lt; MeanMotionKeplerian&lt; _frame_, _theory_ &gt;, _frame_, _theory_, AngularVelocity, Unitless, Angle, Angle, Angle, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::MeanMotionKeplerian&lt; _frame_, _theory_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanMotionKeplerian"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" line="48" column="1" bodyfile="astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp" bodystart="49" bodyend="149"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1af68b988284a2649ed958de739f50029c" prot="private" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>force_to_tuple</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>frame</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aaa1c93fc54134eea52e9aaf7f423ca2d" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae813e775a4aef4109cdcb5ca3cce03ba" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a658d5fcb45e30af1979cc6bf2695793e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_argument_of_perigee</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1ac37c5cf6d2654b69d3cb07722397190f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_argument_of_perigee</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a890b4975d295c5e621e9eef2589be95f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_eccentricity</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a94b88c9ff1c630ec5898d5874b68a9a1" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_eccentricity</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a677a32614f88d193664cef9e64f891d9" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_inclination</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1aeadc7fdcb6f60053e24df08982b74a26" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_inclination</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a1ccafd4bd5893baccb762880f3247b21" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_mean_anomaly</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a71bdb0145840bfc6f6ed93a8e1979a01" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_mean_anomaly</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a5b1d1ea10edb8ecf1b23fb49c16b82c3" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_mean_motion</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a57497ce7e88360392ba3f204ababd61c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_mean_motion</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1ad94d7229d3ed74aba47b10b4e8902a10" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_right_ascension</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a59dc5a50191e3a88631cbfc87ecbf8b6" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>get_right_ascension</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3f16c53922b84446d4b8ed39a383aa28" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a38beb2eb6794d58214410da136702e0f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aba179200b67b394224de963693e89de5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b07146a91c0bd419fd5a62f35075388" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>MeanElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a1dbbe37983692970fc298a850cf31acd" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>MeanMotionKeplerian</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a7401246fa7cd6110984d6fd81e3455cf" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>MeanMotionKeplerian</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1aacde537fd1e4f71eb7c2804b3927444b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>MeanMotionKeplerian</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a42f849004f2df866bdc784fa2dda3d06" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a0c49d371268aaa5f11076badb93ab860" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a50c94d9452c2fc2d7c53a6057f0237d1" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab3b0521cb7468b18a417d24d50674426" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a6de49b2c69f64515ceca88a9e0b5fa5d" prot="private" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a5d1caee5a5d98f6ba55393d399a9571e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>theory</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanMotionKeplerian_1a911d5247492422cc8d4a6f9413dea5f2" prot="public" virt="non-virtual"><scope>astrea::astro::MeanMotionKeplerian</scope><name>~MeanMotionKeplerian</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -14,6 +14,8 @@ _GeneralPerturbations data structure for the astro module._ [More...](#detailed-
 * `#include <optional>`
 * `#include <string>`
 * `#include <nlohmann/json.hpp>`
+* `#include <astro/frames/definitions.hpp>`
+* `#include <astro/state/mean_elements/MeanMotionKeplerian.hpp>`
 
 
 

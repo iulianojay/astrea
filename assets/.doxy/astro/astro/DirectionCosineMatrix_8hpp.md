@@ -47,7 +47,7 @@ _Header file for the DirectionCosineMatrix class in the astro namespace._ [More.
 
 | Type | Name |
 | ---: | :--- |
-| struct | [**DirectionCosineMatrix**](classastrea_1_1astro_1_1DirectionCosineMatrix.md) &lt;\_in\_frame\_, \_out\_frame\_&gt;<br>_Class representing a direction cosine matrix (DCM) for transforming vectors between state/frames._  |
+| struct | [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md) &lt;\_in\_frame\_, \_out\_frame\_&gt;<br>_Class representing a direction cosine matrix (_ [_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _) for transforming vectors between state/frames._ |
 
 
 

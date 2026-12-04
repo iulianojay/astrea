@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="conceptastrea_1_1astro_1_1IsGenericallyConstructableVehicle" kind="concept">
     <compoundname>astrea::astro::IsGenericallyConstructableVehicle</compoundname>
     <includes refid="Vehicle_8hpp" local="no">Vehicle.hpp</includes>
@@ -10,7 +10,7 @@
     </templateparamlist>
     <initializer>template&lt;typename T&gt;
 concept <ref refid="conceptastrea_1_1astro_1_1IsGenericallyConstructableVehicle" kindref="compound">astrea::astro::IsGenericallyConstructableVehicle</ref> =  requires(T) {
-    requires !std::is_same&lt;Vehicle, remove_cv_ref&lt;T&gt;&gt;::value;
+    requires !std::is_same&lt;<ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref>, remove_cv_ref&lt;T&gt;&gt;::value;
     requires IsUserDefinedVehicle&lt;T&gt;;
 }    </initializer>
     <briefdescription>

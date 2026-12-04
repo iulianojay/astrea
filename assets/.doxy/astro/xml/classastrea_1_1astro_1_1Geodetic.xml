@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Geodetic" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Geodetic</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1AngularElementsInterface" prot="public" virt="non-virtual">astrea::astro::AngularElementsInterface&lt; Geodetic&lt; _body_ &gt;, _body_, Angle, Angle, Distance &gt;</basecompoundref>
     <includes refid="Geodetic_8hpp" local="no">Geodetic.hpp</includes>
     <templateparamlist>
       <param>
@@ -10,122 +11,59 @@
         <defname>_body_</defname>
       </param>
     </templateparamlist>
-    <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Geodetic_1a293e6b6370d0f67eaafcc7c2feb4111b" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Geodetic&lt; _body_ &gt;::body</definition>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Geodetic_1a04c7988018409a1f3ce71bcde5109934" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" kindref="member">AngularElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" kindref="member">Geodetic</ref>&lt; _body_ &gt;, _body_, Angle, Angle, Distance &gt;</type>
+        <definition>using astrea::astro::Geodetic&lt; _body_ &gt;::BaseType =  AngularElementsInterface&lt;Geodetic&lt;_body_&gt;, _body_, Angle, Angle, Distance&gt;</definition>
         <argsstring></argsstring>
-        <name>body</name>
-        <qualifiedname>astrea::astro::Geodetic::body</qualifiedname>
-        <initializer>= _body_</initializer>
+        <name>BaseType</name>
+        <qualifiedname>astrea::astro::Geodetic::BaseType</qualifiedname>
         <briefdescription>
-<para>The celestial body of this <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="55" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="55" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Geodetic_1ad2e39984d866e17d9af80606b8d883d3" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Geodetic&lt; _body_ &gt;::_icrf_frame_</definition>
-        <argsstring></argsstring>
-        <name>_icrf_frame_</name>
-        <qualifiedname>astrea::astro::Geodetic::_icrf_frame_</qualifiedname>
-        <initializer>= make_frame(_body_, <ref refid="structastrea_1_1astro_1_1axes_1_1icrf" kindref="compound">axes::icrf</ref>)</initializer>
-        <briefdescription>
-<para>Inertial frame for the body. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="56" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="56" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Geodetic_1a8db07e9180f5aabe3c76fa7e08adce91" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Geodetic&lt; _body_ &gt;::_fixed_frame_</definition>
-        <argsstring></argsstring>
-        <name>_fixed_frame_</name>
-        <qualifiedname>astrea::astro::Geodetic::_fixed_frame_</qualifiedname>
-        <initializer>= get_body_fixed_frame&lt;_body_&gt;()</initializer>
-        <briefdescription>
-<para>Body-fixed rotating frame. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="57" column="27" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="57" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="52" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Geodetic_1ac535e1dfac0516a7e7588bddd536c8d6" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Geodetic&lt; _body_ &gt;::_latitude</definition>
-        <argsstring></argsstring>
-        <name>_latitude</name>
-        <qualifiedname>astrea::astro::Geodetic::_latitude</qualifiedname>
-        <briefdescription>
-<para><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> Latitude. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="293" column="11" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="293" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Geodetic_1aef58488d5f36adae2b84b52a71dc9978" prot="private" static="no" mutable="no">
-        <type>Angle</type>
-        <definition>Angle astrea::astro::Geodetic&lt; _body_ &gt;::_longitude</definition>
-        <argsstring></argsstring>
-        <name>_longitude</name>
-        <qualifiedname>astrea::astro::Geodetic::_longitude</qualifiedname>
-        <briefdescription>
-<para>Longitude. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="294" column="11" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="294" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Geodetic_1a19aed9b9f62d7922834e274f43d40c77" prot="private" static="no" mutable="no">
-        <type>Distance</type>
-        <definition>Distance astrea::astro::Geodetic&lt; _body_ &gt;::_altitude</definition>
-        <argsstring></argsstring>
-        <name>_altitude</name>
-        <qualifiedname>astrea::astro::Geodetic::_altitude</qualifiedname>
-        <briefdescription>
-<para>Altitude. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="295" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="295" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="friend">
-      <memberdef kind="friend" id="classastrea_1_1astro_1_1Geodetic_1a72477786fa622c597042a9b769b5b94d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Geodetic_1a67e409d6ae5b6185412b340c0a1ac303" prot="public" static="no">
         <templateparamlist>
           <param>
             <type>IsCelestialBody auto</type>
-            <declname>body</declname>
-            <defname>body</defname>
+            <declname>B</declname>
+            <defname>B</defname>
           </param>
         </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" kindref="member">Geodetic</ref>&lt; B &gt;</type>
+        <definition>using astrea::astro::Geodetic&lt; _body_ &gt;::Self =  Geodetic&lt;B&gt;</definition>
+        <argsstring></argsstring>
+        <name>Self</name>
+        <qualifiedname>astrea::astro::Geodetic::Self</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1Geodetic_1a9dc20389303f992cf21dd81c6b83bda2" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::ostream &amp;</type>
         <definition>std::ostream &amp; operator&lt;&lt;</definition>
-        <argsstring>(std::ostream &amp;, Geodetic&lt; body &gt; const &amp;)</argsstring>
+        <argsstring>(std::ostream &amp;os, Geodetic const &amp;elements)</argsstring>
         <name>operator&lt;&lt;</name>
         <qualifiedname>astrea::astro::Geodetic::operator&lt;&lt;</qualifiedname>
         <param>
           <type>std::ostream &amp;</type>
+          <declname>os</declname>
         </param>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; <ref refid="classastrea_1_1astro_1_1Geodetic_1a293e6b6370d0f67eaafcc7c2feb4111b" kindref="member">body</ref> &gt; const &amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" kindref="member">Geodetic</ref> const &amp;</type>
+          <declname>elements</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -133,21 +71,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="52" column="12"/>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="54" column="19" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="54" bodyend="64"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a0f839a729903887c5c3d8cb31e429b4f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>astrea::astro::Geodetic&lt; _body_ &gt;::Geodetic</definition>
-        <argsstring>(Unitless scale=0.0 *astrea::detail::unitless)</argsstring>
+        <argsstring>()=default</argsstring>
         <name>Geodetic</name>
         <qualifiedname>astrea::astro::Geodetic::Geodetic</qualifiedname>
-        <param>
-          <type>Unitless</type>
-          <declname>scale</declname>
-          <defval>0.0 *astrea::detail::unitless</defval>
-        </param>
         <briefdescription>
 <para>Default constructor for <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>. </para>
         </briefdescription>
@@ -156,316 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="64" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="64" bodyend="69"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1aafb638b20298c39a4ab5abcf7900962e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Geodetic&lt; _body_ &gt;::Geodetic</definition>
-        <argsstring>(const Angle &amp;latitude, const Angle &amp;longitude, const Distance &amp;altitude)</argsstring>
-        <name>Geodetic</name>
-        <qualifiedname>astrea::astro::Geodetic::Geodetic</qualifiedname>
-        <param>
-          <type>const Angle &amp;</type>
-          <declname>latitude</declname>
-        </param>
-        <param>
-          <type>const Angle &amp;</type>
-          <declname>longitude</declname>
-        </param>
-        <param>
-          <type>const Distance &amp;</type>
-          <declname>altitude</declname>
-        </param>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> with latitude, longitude, and altitude. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>latitude</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> latitude </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>longitude</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Longitude </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>altitude</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Altitude </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="78" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="78" bodyend="83"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a1d02237852bdf7c247e07a5796384a6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>auto</type>
-            <declname>_frame_</declname>
-            <defname>_frame_</defname>
-          </param>
-        </templateparamlist>
-        <type></type>
-        <definition>astrea::astro::Geodetic&lt; _body_ &gt;::Geodetic</definition>
-        <argsstring>(const RadiusVector&lt; _frame_ &gt; &amp;r, const Date &amp;date)</argsstring>
-        <name>Geodetic</name>
-        <qualifiedname>astrea::astro::Geodetic::Geodetic</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; _frame_ &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>date</declname>
-        </param>
-    <requiresclause>(equivalent(_frame_, make_frame(_body_, axes::icrf)))    </requiresclause>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> from a radius vector in any inertial frame centred on the same body. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>Accepts any frame whose origin matches <emphasis>body</emphasis> and whose axis is the ICRF axis, so that both the canonical named frame (e.g. <ref refid="structastrea_1_1astro_1_1frames_1_1earth_1_1icrf" kindref="compound">frames::earth::icrf</ref>) and the synthetic frame produced by make_frame(<emphasis>body</emphasis>, <ref refid="structastrea_1_1astro_1_1axes_1_1icrf" kindref="compound">axes::icrf</ref>) are accepted.</para>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>_frame_</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The inertial frame of the radius vector. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>r</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Radius vector in an ICRF-axis frame centred on the body. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Epoch date used to convert inertial to body-fixed. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="98" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="37" bodyend="40"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a6fd5dcca1a0cb069ca4fcbe349fdd616" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Geodetic&lt; _body_ &gt;::Geodetic</definition>
-        <argsstring>(const RadiusVector&lt; _fixed_frame_ &gt; &amp;r)</argsstring>
-        <name>Geodetic</name>
-        <qualifiedname>astrea::astro::Geodetic::Geodetic</qualifiedname>
-        <param>
-          <type>const <ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1Geodetic_1a8db07e9180f5aabe3c76fa7e08adce91" kindref="member">_fixed_frame_</ref> &gt; &amp;</type>
-          <declname>r</declname>
-        </param>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> from a radius vector in the body-fixed frame. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>r</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Radius vector in the body-fixed frame. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="105" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="43" bodyend="46"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1aa9227ce7fc444425426a021b8a280dcc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsOrbitalElements</type>
-            <declname>T</declname>
-            <defname>T</defname>
-          </param>
-        </templateparamlist>
-        <type></type>
-        <definition>astrea::astro::Geodetic&lt; _body_ &gt;::Geodetic</definition>
-        <argsstring>(const T &amp;elements, const Date &amp;date)</argsstring>
-        <name>Geodetic</name>
-        <qualifiedname>astrea::astro::Geodetic::Geodetic</qualifiedname>
-        <param>
-          <type>const T &amp;</type>
-          <declname>elements</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>date</declname>
-        </param>
-        <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> from orbital elements. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>elements</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Orbital elements </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Epoch date </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="114" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="114" bodyend="118"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1afaf60b9d13b1df520f129d7693170bf3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Geodetic&lt; _body_ &gt;::Geodetic</definition>
-        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;)</argsstring>
-        <name>Geodetic</name>
-        <qualifiedname>astrea::astro::Geodetic::Geodetic</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy constructor for <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="125" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="50" bodyend="55"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1ae4ffc39c86b01973df75e2bff4ba972d" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::Geodetic&lt; _body_ &gt;::Geodetic</definition>
-        <argsstring>(Geodetic&lt; _body_ &gt; &amp;&amp;) noexcept</argsstring>
-        <name>Geodetic</name>
-        <qualifiedname>astrea::astro::Geodetic::Geodetic</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;&amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Move constructor for <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="132" column="5" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="59" bodyend="64"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a7c907ceef6bc4ffb315450b2858d1267" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> &amp;</type>
-        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::Geodetic&lt; _body_ &gt;::operator=</definition>
-        <argsstring>(Geodetic&lt; _body_ &gt; &amp;&amp;) noexcept</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Geodetic::operator=</qualifiedname>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;&amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Move assignment operator for <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&amp; Reference to the current object </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="140" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="68" bodyend="76"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a5d3e0a818ecfdceaff7b9b2856243954" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> &amp;</type>
-        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::Geodetic&lt; _body_ &gt;::operator=</definition>
-        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;)</argsstring>
-        <name>operator=</name>
-        <qualifiedname>astrea::astro::Geodetic::operator=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <defname>other</defname>
-        </param>
-        <briefdescription>
-<para>Copy assignment operator for <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&amp; Reference to the current object </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="148" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="80" bodyend="83"/>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="77" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a8c873d9daa5bfc1716f48571aef7143e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -480,403 +104,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="153" column="5"/>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="82" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a68e7c9d35e13a04be86ab667749e19d0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Geodetic&lt; _body_ &gt;::operator==</definition>
-        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator==</name>
-        <qualifiedname>astrea::astro::Geodetic::operator==</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Compares two <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> objects for equality. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> objects are equal </para>
-</simplesect>
-<simplesect kind="return"><para>false if the two <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> objects are not equal </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="162" column="10" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="87" bodyend="90"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a406f6992fe39e3184aeb6ebaf8853eca" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Geodetic&lt; _body_ &gt;::operator!=</definition>
-        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator!=</name>
-        <qualifiedname>astrea::astro::Geodetic::operator!=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Compares two <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> objects for inequality. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> objects are not equal </para>
-</simplesect>
-<simplesect kind="return"><para>false if the two <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> objects are equal </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="171" column="10" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="93" bodyend="96"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1acf32b0a32e826f2c9ba8abf0aaf3c57e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref></type>
-        <definition>Geodetic&lt; _body_ &gt; astrea::astro::Geodetic&lt; _body_ &gt;::operator+</definition>
-        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator+</name>
-        <qualifiedname>astrea::astro::Geodetic::operator+</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Adds two <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> objects. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> sum. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="179" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="100" bodyend="103"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a10ef359e981f61c9fc154a344cb1758c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> &amp;</type>
-        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::Geodetic&lt; _body_ &gt;::operator+=</definition>
-        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;other)</argsstring>
-        <name>operator+=</name>
-        <qualifiedname>astrea::astro::Geodetic::operator+=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Adds another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object to the current one. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object after addition. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="187" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="106" bodyend="112"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1aceffa7e440682fdcc1be9ec948d54c44" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref></type>
-        <definition>Geodetic&lt; _body_ &gt; astrea::astro::Geodetic&lt; _body_ &gt;::operator-</definition>
-        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator-</name>
-        <qualifiedname>astrea::astro::Geodetic::operator-</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object from the current one. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> difference. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="195" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="115" bodyend="118"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1aa90d8fbcc9588dac0d3b311c8088187e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> &amp;</type>
-        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::Geodetic&lt; _body_ &gt;::operator-=</definition>
-        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;other)</argsstring>
-        <name>operator-=</name>
-        <qualifiedname>astrea::astro::Geodetic::operator-=</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object from the current one. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object after subtraction. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="203" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="121" bodyend="127"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1aff0ee856a6dcb96f89572dc33d7433ad" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref></type>
-        <definition>Geodetic&lt; _body_ &gt; astrea::astro::Geodetic&lt; _body_ &gt;::operator*</definition>
-        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
-        <name>operator*</name>
-        <qualifiedname>astrea::astro::Geodetic::operator*</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>multiplier</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to multiply with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> after multiplication. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="211" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="130" bodyend="133"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a45dc0e90620070d48ff6d9ecacd35909" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> &amp;</type>
-        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::Geodetic&lt; _body_ &gt;::operator*=</definition>
-        <argsstring>(const Unitless &amp;multiplier)</argsstring>
-        <name>operator*=</name>
-        <qualifiedname>astrea::astro::Geodetic::operator*=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>multiplier</declname>
-        </param>
-        <briefdescription>
-<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>multiplier</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to multiply with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object after multiplication. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="219" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="136" bodyend="142"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1aacc40110ed59547c740a590e82484728" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; Unitless &gt;</type>
-        <definition>std::vector&lt; Unitless &gt; astrea::astro::Geodetic&lt; _body_ &gt;::operator/</definition>
-        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;other) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Geodetic::operator/</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector by another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Another <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant vector of unitless values after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="227" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="145" bodyend="148"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a21cf5bef50acf4a70689e4f4f8c661ec" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref></type>
-        <definition>Geodetic&lt; _body_ &gt; astrea::astro::Geodetic&lt; _body_ &gt;::operator/</definition>
-        <argsstring>(const Unitless &amp;divisor) const</argsstring>
-        <name>operator/</name>
-        <qualifiedname>astrea::astro::Geodetic::operator/</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>divisor</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to divide with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="235" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="151" bodyend="154"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a01877ca5d7113dab16d306f7ae0ff532" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> &amp;</type>
-        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::Geodetic&lt; _body_ &gt;::operator/=</definition>
-        <argsstring>(const Unitless &amp;divisor)</argsstring>
-        <name>operator/=</name>
-        <qualifiedname>astrea::astro::Geodetic::operator/=</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>divisor</declname>
-        </param>
-        <briefdescription>
-<para>Divides the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector by a scalar. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>divisor</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar value to divide with </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> object after division. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="243" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="157" bodyend="163"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a398f28abdd82aded0a4d3d8b760a3fd9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1Geodetic_1a8db07e9180f5aabe3c76fa7e08adce91" kindref="member">_fixed_frame_</ref> &gt;</type>
-        <definition>RadiusVector&lt; Geodetic&lt; _body_ &gt;::_fixed_frame_ &gt; astrea::astro::Geodetic&lt; _body_ &gt;::get_position</definition>
-        <argsstring>() const</argsstring>
-        <name>get_position</name>
-        <qualifiedname>astrea::astro::Geodetic::get_position</qualifiedname>
-        <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector to a position in the body-fixed frame. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>RadiusVector in the body-fixed frame. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="250" column="18" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="179" bodyend="182"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1aee19caa47bfb8e62fabbbdc12f4c495c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="typedefs_8hpp_1a7493d5fafd58941bc3440b866a25638d" kindref="member">RadiusVector</ref>&lt; <ref refid="classastrea_1_1astro_1_1Geodetic_1ad2e39984d866e17d9af80606b8d883d3" kindref="member">_icrf_frame_</ref> &gt;</type>
-        <definition>RadiusVector&lt; Geodetic&lt; _body_ &gt;::_icrf_frame_ &gt; astrea::astro::Geodetic&lt; _body_ &gt;::get_position</definition>
-        <argsstring>(const Date &amp;date) const</argsstring>
-        <name>get_position</name>
-        <qualifiedname>astrea::astro::Geodetic::get_position</qualifiedname>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
-          <declname>date</declname>
-        </param>
-        <briefdescription>
-<para>Converts the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector to a position in the body&apos;s inertial frame. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Epoch date used to convert body-fixed to inertial. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>RadiusVector in the body&apos;s inertial frame. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="258" column="18" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="185" bodyend="188"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1ac77cf85dd093d0337a7d205a91d35f87" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a5a78b482e1aafe05440ff0c059d37391" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Angle &amp;</type>
         <definition>const Angle &amp; astrea::astro::Geodetic&lt; _body_ &gt;::get_latitude</definition>
         <argsstring>() const</argsstring>
@@ -892,9 +122,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="265" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="265" bodyend="265"/>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="89" column="34" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="89" bodyend="89"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a7ed0ff25cf9e5358a166ea4a222a2598" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1ab0ca39b3a1e2d77aef72a9c3391ba209" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Angle &amp;</type>
         <definition>const Angle &amp; astrea::astro::Geodetic&lt; _body_ &gt;::get_longitude</definition>
         <argsstring>() const</argsstring>
@@ -910,9 +140,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="272" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="272" bodyend="272"/>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="96" column="34" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="96" bodyend="96"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1af8e87b2609330b909645b5db7146ec91" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a24e5a105b8b91502bf3cfcf8a785d2d7" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Distance &amp;</type>
         <definition>const Distance &amp; astrea::astro::Geodetic&lt; _body_ &gt;::get_altitude</definition>
         <argsstring>() const</argsstring>
@@ -928,74 +158,426 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="279" column="20" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="279" bodyend="279"/>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="103" column="37" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="103" bodyend="103"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a933dc36cfd2b570d096337521072277a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref></type>
-        <definition>Geodetic&lt; _body_ &gt; astrea::astro::Geodetic&lt; _body_ &gt;::interpolate</definition>
-        <argsstring>(const Time &amp;thisTime, const Time &amp;otherTime, const Geodetic&lt; _body_ &gt; &amp;other, const Time &amp;targetTime) const</argsstring>
-        <name>interpolate</name>
-        <qualifiedname>astrea::astro::Geodetic::interpolate</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>thisTime</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>otherTime</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
-          <declname>other</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>targetTime</declname>
-        </param>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1acde6e871c76203a11aa1fbb9f88f46a0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Geodetic&lt; _body_ &gt;::get_latitude</definition>
+        <argsstring>()</argsstring>
+        <name>get_latitude</name>
+        <qualifiedname>astrea::astro::Geodetic::get_latitude</qualifiedname>
         <briefdescription>
-<para>Interpolates between two <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> states at a given time. </para>
+<para>Get the latitude of the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>thisTime</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time of the current state </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>otherTime</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Time of the other state </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Other <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state to interpolate with </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>targetTime</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Target time for interpolation </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> Interpolated <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state at the target time. </para>
+<para><simplesect kind="return"><para>const Angle&amp; Reference to the latitude component of the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="290" column="14" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.ipp" bodystart="167" bodyend="176"/>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="110" column="28" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1ac54f66b4713e7a812d05b3cb3c96645a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::Geodetic&lt; _body_ &gt;::get_longitude</definition>
+        <argsstring>()</argsstring>
+        <name>get_longitude</name>
+        <qualifiedname>astrea::astro::Geodetic::get_longitude</qualifiedname>
+        <briefdescription>
+<para>Get the longitude of the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Angle&amp; Reference to the longitude component of the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="117" column="28" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="117" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1afbc7cb2eed8418cb15969ef3e2fc760d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Distance &amp;</type>
+        <definition>Distance &amp; astrea::astro::Geodetic&lt; _body_ &gt;::get_altitude</definition>
+        <argsstring>()</argsstring>
+        <name>get_altitude</name>
+        <qualifiedname>astrea::astro::Geodetic::get_altitude</qualifiedname>
+        <briefdescription>
+<para>Get the altitude of the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Distance&amp; Reference to the altitude component of the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="124" column="31" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="124" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a716a6a5cab22a98b05d3e91f2a73eb00" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Geodetic&lt; _body_ &gt;::set_latitude</definition>
+        <argsstring>(const Angle &amp;latitude)</argsstring>
+        <name>set_latitude</name>
+        <qualifiedname>astrea::astro::Geodetic::set_latitude</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>latitude</declname>
+        </param>
+        <briefdescription>
+<para>Set the latitude of the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>latitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The latitude to set for the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="131" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="131" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a7b9a79af1f2c3c9b160d80bf947c4d89" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Geodetic&lt; _body_ &gt;::set_longitude</definition>
+        <argsstring>(const Angle &amp;longitude)</argsstring>
+        <name>set_longitude</name>
+        <qualifiedname>astrea::astro::Geodetic::set_longitude</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>longitude</declname>
+        </param>
+        <briefdescription>
+<para>Set the longitude of the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>longitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The longitude to set for the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="138" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="138" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a0c584a433eaa4aacf938117eacb06e6b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Geodetic&lt; _body_ &gt;::set_altitude</definition>
+        <argsstring>(const Distance &amp;altitude)</argsstring>
+        <name>set_altitude</name>
+        <qualifiedname>astrea::astro::Geodetic::set_altitude</qualifiedname>
+        <param>
+          <type>const Distance &amp;</type>
+          <declname>altitude</declname>
+        </param>
+        <briefdescription>
+<para>Set the altitude of the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>altitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The altitude to set for the <ref refid="classastrea_1_1astro_1_1Geodetic" kindref="compound">Geodetic</ref> state vector. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="145" column="17" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="145" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1aa841afb46309d40c2ede9d3d15a41a3a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" kindref="member">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Geodetic&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Geodetic&lt; _body_ &gt; &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Geodetic::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" kindref="member">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="70" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="161" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a6267c9dd991c9b3477b09fc7ea8d8970" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" kindref="member">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Geodetic&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(Geodetic&lt; _body_ &gt; &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Geodetic::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" kindref="member">Geodetic</ref>&lt; _body_ &gt; &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for the Derived_T. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="70" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="173" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a5ee4bf37135dde5509218dbbdd50e7a9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" kindref="member">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Geodetic&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Geodetic::operator=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="70" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="188" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a222729d720d908199b4f3e0e36fb4c25" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" kindref="member">Geodetic</ref>&lt; _body_ &gt; &amp;</type>
+        <definition>Geodetic&lt; _body_ &gt; &amp; astrea::astro::AngularElementsInterface&lt; Geodetic&lt; _body_ &gt;, _body_, Elements_T &gt;::operator=</definition>
+        <argsstring>(Derived_U &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Geodetic::operator=</qualifiedname>
+        <param>
+          <type>Derived_U &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for compatible Derived_Ts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other Derived_T. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Derived_T to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned Derived_T. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="70" column="5" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="203" bodyend="207"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a2d92e4b4be5d94acd66ccdb22e7cfb92" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; Angle, Angle, Distance &gt;</type>
+        <definition>static std::tuple&lt; Angle, Angle, Distance &gt; astrea::astro::Geodetic&lt; _body_ &gt;::from_body_fixed</definition>
+        <argsstring>(const RadiusVector&lt; frame &gt; &amp;rBodyFixed)</argsstring>
+        <name>from_body_fixed</name>
+        <qualifiedname>astrea::astro::Geodetic::from_body_fixed</qualifiedname>
+        <param>
+          <type>const <ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; frame &gt; &amp;</type>
+          <declname>rBodyFixed</declname>
+        </param>
+    <requiresclause>(equivalent(frame, <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" kindref="member">BaseType::_fixed_frame_</ref>))    </requiresclause>
+        <briefdescription>
+<para>Convert a vector from ECEF (Earth-Centered Earth-Fixed) to LLA (Latitude, Longitude, Altitude) coordinates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rEcef</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The radius vector in ECEF coordinates. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>requatorial</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The equatorial radius of the Earth. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rPolar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The polar radius of the Earth. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The latitude, longitude, and altitude as a tuple. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="157" column="30" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="157" bodyend="199"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Geodetic_1a22b0c4db9f3e4df0b03b69ffc6c286d5" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; frame &gt;</type>
+        <definition>static constexpr RadiusVector&lt; frame &gt; astrea::astro::Geodetic&lt; _body_ &gt;::to_body_fixed</definition>
+        <argsstring>(const Angle &amp;lat, const Angle &amp;lon, const Distance &amp;alt)</argsstring>
+        <name>to_body_fixed</name>
+        <qualifiedname>astrea::astro::Geodetic::to_body_fixed</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>lat</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>lon</declname>
+        </param>
+        <param>
+          <type>const Distance &amp;</type>
+          <declname>alt</declname>
+        </param>
+    <requiresclause>(equivalent(frame, <ref refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" kindref="member">BaseType::_fixed_frame_</ref>))    </requiresclause>
+        <briefdescription>
+<para>Convert a vector from LLA (Latitude, Longitude, Altitude) to ECEF (Earth-Centered Earth-Fixed) coordinates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lat</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The latitude in radians. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lon</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The longitude in radians. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The altitude in meters. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>requatorial</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The equatorial radius of the Earth. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rPolar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The polar radius of the Earth. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The radius vector in ECEF coordinates. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="214" column="42" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="214" bodyend="231"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1014,41 +596,87 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="49" column="1" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="49" bodyend="296"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>astrea::astro::AngularElementsInterface&lt; Geodetic&lt; _body_ &gt;, _body_, Angle, Angle, Distance &gt;</label>
+        <link refid="classastrea_1_1astro_1_1AngularElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::Geodetic&lt; _body_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Geodetic"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::AngularElementsInterface&lt; Geodetic&lt; _body_ &gt;, _body_, Angle, Angle, Distance &gt;</label>
+        <link refid="classastrea_1_1astro_1_1AngularElementsInterface"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::Geodetic&lt; _body_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1Geodetic"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/angular_elements/Geodetic.hpp" line="50" column="1" bodyfile="astrea/astro/astro/state/angular_elements/Geodetic.hpp" bodystart="50" bodyend="232"/>
     <listofallmembers>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a19aed9b9f62d7922834e274f43d40c77" prot="private" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>_altitude</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a8db07e9180f5aabe3c76fa7e08adce91" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>_fixed_frame_</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1ad2e39984d866e17d9af80606b8d883d3" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>_icrf_frame_</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1ac535e1dfac0516a7e7588bddd536c8d6" prot="private" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>_latitude</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1aef58488d5f36adae2b84b52a71dc9978" prot="private" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>_longitude</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a293e6b6370d0f67eaafcc7c2feb4111b" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>body</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a0f839a729903887c5c3d8cb31e429b4f" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>Geodetic</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1aafb638b20298c39a4ab5abcf7900962e" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>Geodetic</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a1d02237852bdf7c247e07a5796384a6d" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>Geodetic</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a6fd5dcca1a0cb069ca4fcbe349fdd616" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>Geodetic</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1aa9227ce7fc444425426a021b8a280dcc" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>Geodetic</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1afaf60b9d13b1df520f129d7693170bf3" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>Geodetic</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1ae4ffc39c86b01973df75e2bff4ba972d" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>Geodetic</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1af8e87b2609330b909645b5db7146ec91" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_altitude</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1ac77cf85dd093d0337a7d205a91d35f87" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_latitude</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a7ed0ff25cf9e5358a166ea4a222a2598" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_longitude</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a398f28abdd82aded0a4d3d8b760a3fd9" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_position</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1aee19caa47bfb8e62fabbbdc12f4c495c" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_position</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a933dc36cfd2b570d096337521072277a" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>interpolate</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a406f6992fe39e3184aeb6ebaf8853eca" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator!=</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1aff0ee856a6dcb96f89572dc33d7433ad" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator*</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a45dc0e90620070d48ff6d9ecacd35909" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator*=</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1acf32b0a32e826f2c9ba8abf0aaf3c57e" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator+</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a10ef359e981f61c9fc154a344cb1758c" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator+=</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1aceffa7e440682fdcc1be9ec948d54c44" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator-</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1aa90d8fbcc9588dac0d3b311c8088187e" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator-=</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1aacc40110ed59547c740a590e82484728" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a21cf5bef50acf4a70689e4f4f8c661ec" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator/</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a01877ca5d7113dab16d306f7ae0ff532" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator/=</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a72477786fa622c597042a9b769b5b94d" prot="private" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator&lt;&lt;</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a7c907ceef6bc4ffb315450b2858d1267" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a5d3e0a818ecfdceaff7b9b2856243954" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator=</name></member>
-      <member refid="classastrea_1_1astro_1_1Geodetic_1a68e7c9d35e13a04be86ab667749e19d0" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1acc0b7fca6efac3c5e1e4269a1487af82" prot="protected" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>_fixed_frame_</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac98627e3f1d5d58602a85d73470524e5" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>_icrf_frame_</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a82ab80032c6215ad2b7c9b04c7067236" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad3c3df0441a4ae59fd748184a433e8b1" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a73090067767b933064a6908b1b3c2eed" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a74ecf8828b9d11357f27e2a0075acc56" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a2a4933cd42c9ca1fb29f3fe3c35ae8b7" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a28655c004230e3a6e816a9b84e84f892" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a1f57996da43d47cdaa5044046ad0ec94" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>AngularElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8fffb36c283a461c5dc66935839cc896" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>AngularElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad5da0ca0703d93bd9708291b075bebaa" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a04c7988018409a1f3ce71bcde5109934" prot="private" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1aba799f87dfdccb24d2e1e86d93820965" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>body</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8d42a12dab84a49328e8c23478380f2b" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>dot</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a88ff39655437fe2e9c618588249753f7" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1accf3fddceb90218bd73fa9567ac35fd4" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac9e8a6235706ee12ef7d80a4829bd4d5" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>force_to_tuple</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a2d92e4b4be5d94acd66ccdb22e7cfb92" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>from_body_fixed</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad6c4bb70dcac55a2bc444e5d27eb72d8" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a89b163e31b0eb1096da965c3732784c3" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>Geodetic</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a124e3c53e1f0250cbb7f6a95c0310ad5" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad44458896c6ba5e62f59d551c9519a42" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a24e5a105b8b91502bf3cfcf8a785d2d7" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_altitude</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1afbc7cb2eed8418cb15969ef3e2fc760d" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_altitude</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a5a78b482e1aafe05440ff0c059d37391" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_latitude</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1acde6e871c76203a11aa1fbb9f88f46a0" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_latitude</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1ab0ca39b3a1e2d77aef72a9c3391ba209" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_longitude</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1ac54f66b4713e7a812d05b3cb3c96645a" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_longitude</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a9061820e7b315a8d69804e6296fffc30" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a3d405ff79e3efa8078013ff9e7538f94" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1af601c877a187a0606bb46fa7b2ceabec" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>interpolate</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ab8e0ad7735d52aea3cfc8da0c01565ee" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a378a13111fb120f0896d25dd0dba588b" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1aa78a958783312e0a37898a9035dd3b89" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac19982c334708419f2a727a507b51443" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a9870a09d1f4b903c274ba208c20c842f" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a917e7f606721e79665b0bf91a7166559" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a4a7d4282c8d8518b924065f8264073fc" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a8b5ee980debd6a5febe6a3bbcd53711e" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a443a4e00557f84a048c20d31427085cc" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a4d395021aa5bda10e91ab1adc0218de6" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a0aa1361f564ae19e1c1a02473c50da35" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a9dc20389303f992cf21dd81c6b83bda2" prot="private" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1aa841afb46309d40c2ede9d3d15a41a3a" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a6267c9dd991c9b3477b09fc7ea8d8970" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a5ee4bf37135dde5509218dbbdd50e7a9" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a222729d720d908199b4f3e0e36fb4c25" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a67e409d6ae5b6185412b340c0a1ac303" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>Self</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a0c584a433eaa4aacf938117eacb06e6b" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>set_altitude</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a716a6a5cab22a98b05d3e91f2a73eb00" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>set_latitude</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a7b9a79af1f2c3c9b160d80bf947c4d89" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>set_longitude</name></member>
+      <member refid="classastrea_1_1astro_1_1Geodetic_1a22b0c4db9f3e4df0b03b69ffc6c286d5" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>to_body_fixed</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a3a39c317727c752d4edaadaf11a79377" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>transpose</name></member>
+      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a31417399e652c5237c8479917968cee3" prot="public" virt="virtual"><scope>astrea::astro::Geodetic</scope><name>~AngularElementsInterface</name></member>
       <member refid="classastrea_1_1astro_1_1Geodetic_1a8c873d9daa5bfc1716f48571aef7143e" prot="public" virt="non-virtual"><scope>astrea::astro::Geodetic</scope><name>~Geodetic</name></member>
     </listofallmembers>
   </compounddef>

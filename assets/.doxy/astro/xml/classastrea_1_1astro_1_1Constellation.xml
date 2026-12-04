@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Constellation" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Constellation</compoundname>
     <includes refid="Constellation_8hpp" local="no">Constellation.hpp</includes>
@@ -928,7 +928,7 @@
 <para>Get a const iterator to the beginning of the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Constellation_1aa802379887be30ab070f7e73c0393b52" kindref="member">const_iterator</ref> A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -946,7 +946,7 @@
 <para>Get a const iterator to the end of the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Constellation_1aa802379887be30ab070f7e73c0393b52" kindref="member">const_iterator</ref> A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -964,7 +964,7 @@
 <para>Get a const iterator to the beginning of the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Constellation_1aa802379887be30ab070f7e73c0393b52" kindref="member">const_iterator</ref> A const iterator pointing to the first <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -982,7 +982,7 @@
 <para>Get a const iterator to the end of the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>const_iterator A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
+<para><simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Constellation_1aa802379887be30ab070f7e73c0393b52" kindref="member">const_iterator</ref> A const iterator pointing to one past the last <ref refid="classastrea_1_1astro_1_1Spacecraft" kindref="compound">Spacecraft</ref> in the <ref refid="classastrea_1_1astro_1_1Constellation" kindref="compound">Constellation</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>

@@ -1,15 +1,17 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_a5d35e082abd602943cf6d70fa2a6872" kind="dir">
     <compoundname>astrea/astro/astro/systems</compoundname>
     <innerdir refid="dir_b988f8927672605e377af1c3b431ef9b">astrea/astro/astro/systems/celestial_bodies</innerdir>
     <innerfile refid="Barycenter_8hpp">Barycenter.hpp</innerfile>
     <innerfile refid="barycenters_8hpp">barycenters.hpp</innerfile>
     <innerfile refid="celestial__bodies_8hpp">celestial_bodies.hpp</innerfile>
+    <innerfile refid="celestial__bodies__impl_8hpp">celestial_bodies_impl.hpp</innerfile>
+    <innerfile refid="celestial__body__utilities_8hpp">celestial_body_utilities.hpp</innerfile>
     <innerfile refid="CelestialBody_8hpp">CelestialBody.hpp</innerfile>
     <innerfile refid="CelestialBodyParameters_8hpp">CelestialBodyParameters.hpp</innerfile>
-    <innerfile refid="default__property__getters_8hpp">default_property_getters.hpp</innerfile>
-    <innerfile refid="property__getters_8hpp">property_getters.hpp</innerfile>
+    <innerfile refid="default__celestial__body__orbits_8hpp">default_celestial_body_orbits.hpp</innerfile>
+    <innerfile refid="eop__interpolation_8hpp">eop_interpolation.hpp</innerfile>
     <innerfile refid="system__concepts_8hpp">system_concepts.hpp</innerfile>
     <innerfile refid="system__utilities_8hpp">system_utilities.hpp</innerfile>
     <briefdescription>

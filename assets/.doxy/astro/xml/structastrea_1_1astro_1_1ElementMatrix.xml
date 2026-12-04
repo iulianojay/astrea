@@ -1,0 +1,1869 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1ElementMatrix" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::ElementMatrix</compoundname>
+    <includes refid="ElementMatrix_8hpp" local="no">ElementMatrix.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>std::size_t</type>
+        <declname>_n_row_</declname>
+        <defname>_n_row_</defname>
+      </param>
+      <param>
+        <type>std::size_t</type>
+        <declname>_n_col_</declname>
+        <defname>_n_col_</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Elements_T</declname>
+        <defname>Elements_T</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" prot="public" static="no">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_, _n_col_, Elements_T... &gt;</type>
+        <definition>using astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::Self =  ElementMatrix&lt;_n_row_, _n_col_, Elements_T...&gt;</definition>
+        <argsstring></argsstring>
+        <name>Self</name>
+        <qualifiedname>astrea::astro::ElementMatrix::Self</qualifiedname>
+        <briefdescription>
+<para>The base type of the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> for introspection. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="45" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" prot="public" static="no">
+        <type>std::tuple&lt; Elements_T... &gt;</type>
+        <definition>using astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::TupleType =  std::tuple&lt;Elements_T...&gt;</definition>
+        <argsstring></argsstring>
+        <name>TupleType</name>
+        <qualifiedname>astrea::astro::ElementMatrix::TupleType</qualifiedname>
+        <briefdescription>
+<para>The underlying tuple type of the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="46" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1ElementMatrix_1aca2c735f35c9dd0b6d03debb8cb236c0" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>mp_units::Quantity</type>
+            <declname>Partial_T</declname>
+            <defname>Partial_T</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_, _n_col_, decltype(Elements_T{}/Partial_T{})... &gt;</type>
+        <definition>using astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::partial_in = 
+        ElementMatrix&lt;_n_row_, _n_col_, decltype(Elements_T{} / Partial_T{})...&gt;</definition>
+        <argsstring></argsstring>
+        <name>partial_in</name>
+        <qualifiedname>astrea::astro::ElementMatrix::partial_in</qualifiedname>
+        <briefdescription>
+<para>Type representing partial of array w.r.t input quantity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="49" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1a01e8a86cfacad49a4507f80aab32f4b0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::n_row</definition>
+        <argsstring></argsstring>
+        <name>n_row</name>
+        <qualifiedname>astrea::astro::ElementMatrix::n_row</qualifiedname>
+        <initializer>= _n_row_</initializer>
+        <briefdescription>
+<para>The number of rows in the array. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="52" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1a903abff659a5f96780ff72f0974e2d5f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::n_col</definition>
+        <argsstring></argsstring>
+        <name>n_col</name>
+        <qualifiedname>astrea::astro::ElementMatrix::n_col</qualifiedname>
+        <initializer>= _n_col_</initializer>
+        <briefdescription>
+<para>The number of columns in the array. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="53" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1a792e50486ce9b22fdb10cd8fef995f2f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <qualifiedname>astrea::astro::ElementMatrix::size</qualifiedname>
+        <initializer>= sizeof...(Elements_T)</initializer>
+        <briefdescription>
+<para>The total number of elements in the array. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="54" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1ad1799c6463a77e9e85cee6d6c37c30b9" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::pair&lt; std::size_t, std::size_t &gt;</type>
+        <definition>std::pair&lt;std::size_t, std::size_t&gt; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::shape</definition>
+        <argsstring></argsstring>
+        <name>shape</name>
+        <qualifiedname>astrea::astro::ElementMatrix::shape</qualifiedname>
+        <initializer>{ <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a01e8a86cfacad49a4507f80aab32f4b0" kindref="member">n_row</ref>, <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a903abff659a5f96780ff72f0974e2d5f" kindref="member">n_col</ref> }</initializer>
+        <briefdescription>
+<para>The shape of the array as a pair of (n_row, n_col). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="55" column="32" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="55" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1a6324a4ce021555a51ca1833c727d1aec" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::_is_quantity_array</definition>
+        <argsstring></argsstring>
+        <name>_is_quantity_array</name>
+        <qualifiedname>astrea::astro::ElementMatrix::_is_quantity_array</qualifiedname>
+        <initializer>= mp_units::Quantity&lt;std::tuple_element_t&lt;0, std::tuple&lt;Elements_T...&gt;&gt;&gt;</initializer>
+        <briefdescription>
+<para>Whether the array is a quantity array (all elements are quantities). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="57" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1a8b56c48b2c5ae46f47a3d346acc75a23" prot="public" static="no" mutable="no">
+        <type>std::tuple&lt; Elements_T... &gt;</type>
+        <definition>std::tuple&lt;Elements_T...&gt; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::elements</definition>
+        <argsstring></argsstring>
+        <name>elements</name>
+        <qualifiedname>astrea::astro::ElementMatrix::elements</qualifiedname>
+        <briefdescription>
+<para>The underlying tuple of elements in the array. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="61" column="16" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::ElementMatrix</definition>
+        <argsstring>()=default</argsstring>
+        <name>ElementMatrix</name>
+        <qualifiedname>astrea::astro::ElementMatrix::ElementMatrix</qualifiedname>
+        <briefdescription>
+<para>Default constructor for the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="66" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1af649fe1de89515e8e438cd946992c92e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::ElementMatrix</definition>
+        <argsstring>(const Elements_T &amp;... elements)</argsstring>
+        <name>ElementMatrix</name>
+        <qualifiedname>astrea::astro::ElementMatrix::ElementMatrix</qualifiedname>
+        <param>
+          <type>const Elements_T &amp;...</type>
+          <declname>elements</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> that takes individual elements as arguments. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The individual elements to initialize the array with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="73" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="73" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a4a6a7275603cac7a001d46134e8fb1d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::ElementMatrix</definition>
+        <argsstring>(const ElementMatrix &amp;other)=default</argsstring>
+        <name>ElementMatrix</name>
+        <qualifiedname>astrea::astro::ElementMatrix::ElementMatrix</qualifiedname>
+        <param>
+          <type>const ElementMatrix &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy constructor for the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="83" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a9f339bc33b1b7a176172ef624c3e1572" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::ElementMatrix</definition>
+        <argsstring>(ElementMatrix &amp;&amp;other) noexcept=default</argsstring>
+        <name>ElementMatrix</name>
+        <qualifiedname>astrea::astro::ElementMatrix::ElementMatrix</qualifiedname>
+        <param>
+          <type>ElementMatrix &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move constructor for the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="90" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a4d623bc38fa00b8c76b16b898dd56e6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::~ElementMatrix</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ElementMatrix</name>
+        <qualifiedname>astrea::astro::ElementMatrix::~ElementMatrix</qualifiedname>
+        <briefdescription>
+<para>Virtual destructor for the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="95" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a00e32e0735103ff5c3b0c92ea03469d2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
+        <definition>ElementMatrix &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const ElementMatrix &amp;other)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy assignment operator for the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="103" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a42f1e7e6a61843c6e7e5d0c0d6afe16c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
+        <definition>ElementMatrix &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator=</definition>
+        <argsstring>(ElementMatrix &amp;&amp;other) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator=</qualifiedname>
+        <param>
+          <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator for the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="111" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ab0107f7322ec7ed6834b6f8e53e7e508" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::ElementMatrix</definition>
+        <argsstring>(const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;other)</argsstring>
+        <name>ElementMatrix</name>
+        <qualifiedname>astrea::astro::ElementMatrix::ElementMatrix</qualifiedname>
+        <param>
+          <type>const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleElementMatrix&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, ElementMatrix&lt;_n_row_, _n_col_, elements_u...&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Copy constructor for compatible ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="121" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="121" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a029880de28b69836bf029e927eb61bb0" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::ElementMatrix</definition>
+        <argsstring>(ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;&amp;other) noexcept</argsstring>
+        <name>ElementMatrix</name>
+        <qualifiedname>astrea::astro::ElementMatrix::ElementMatrix</qualifiedname>
+        <param>
+          <type>ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleElementMatrix&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, ElementMatrix&lt;_n_row_, _n_col_, elements_u...&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Move constructor for compatible ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="134" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="134" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad1e97bf889af1a2732858cf3010c65fd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
+        <definition>ElementMatrix &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator=</definition>
+        <argsstring>(const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_, _n_col_, elements_u... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleElementMatrix&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;_n_row_, _n_col_, elements_u...&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Copy assignment operator for compatible ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to copy from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="148" column="19" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="148" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a432a07991eacf8077b3201c351f86877" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
+        <definition>ElementMatrix &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator=</definition>
+        <argsstring>(ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator=</qualifiedname>
+        <param>
+          <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_, _n_col_, elements_u... &gt; &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleElementMatrix&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;_n_row_, _n_col_, elements_u...&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Move assignment operator for compatible ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the assigned <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="163" column="19" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="163" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad725b38061da6b81147af1ee7ada9811" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>idx</declname>
+            <defname>idx</defname>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::get</definition>
+        <argsstring>()</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::ElementMatrix::get</qualifiedname>
+        <briefdescription>
+<para>Access an element of the array by its flat index. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The flat index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element at the specified index. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="176" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="176" bodyend="179"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1af73dc79532c89502d554fab4fdbe7c74" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>idx</declname>
+            <defname>idx</defname>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::get</definition>
+        <argsstring>() const</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::ElementMatrix::get</qualifiedname>
+        <briefdescription>
+<para>Access an element of the array by its flat index (const version). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The flat index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element at the specified index. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="188" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="188" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a1cb9c356800c2d70be859f6fc6bcd9fa" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>row</declname>
+            <defname>row</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>col</declname>
+            <defname>col</defname>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::get</definition>
+        <argsstring>()</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::ElementMatrix::get</qualifiedname>
+        <briefdescription>
+<para>Access an element of the array by its row and column indices. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>row</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The row index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>col</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The column index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element at the specified row and column. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="201" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="201" bodyend="206"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a7f3a9861234b28a49c8853d4c6029ef0" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>row</declname>
+            <defname>row</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>col</declname>
+            <defname>col</defname>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::get</definition>
+        <argsstring>() const</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::ElementMatrix::get</qualifiedname>
+        <briefdescription>
+<para>Access an element of the array by its row and column indices (const version). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>row</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The row index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>col</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The column index of the element to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The element at the specified row and column. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="216" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="216" bodyend="221"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a5845b76d68c5d03949398d599e00a4da" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>row</declname>
+            <defname>row</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::get_row</definition>
+        <argsstring>() const</argsstring>
+        <name>get_row</name>
+        <qualifiedname>astrea::astro::ElementMatrix::get_row</qualifiedname>
+        <briefdescription>
+<para>Get a specific row of the array as a new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>row</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index of the row to retrieve. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the specified row.</para>
+</simplesect>
+<simplesect kind="note"><para>This returned value is NOT a reference to the original array, but a new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> containing the elements of the specified row. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="232" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="232" bodyend="240"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a08a44deb1fdd0d5d60ef1a77be2b209e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>col</declname>
+            <defname>col</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::get_col</definition>
+        <argsstring>() const</argsstring>
+        <name>get_col</name>
+        <qualifiedname>astrea::astro::ElementMatrix::get_col</qualifiedname>
+        <briefdescription>
+<para>Get a specific column of the array as a new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>col</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index of the column to retrieve. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the specified column.</para>
+</simplesect>
+<simplesect kind="note"><para>This returned value is NOT a reference to the original array, but a new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> containing the elements of the specified column. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="251" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="251" bodyend="259"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a41d5e40d0133a1def529aaf4c7ee68a4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>row0</declname>
+            <defname>row0</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>rowf</declname>
+            <defname>rowf</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>col0</declname>
+            <defname>col0</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>colf</declname>
+            <defname>colf</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::get_submatrix</definition>
+        <argsstring>() const</argsstring>
+        <name>get_submatrix</name>
+        <qualifiedname>astrea::astro::ElementMatrix::get_submatrix</qualifiedname>
+        <briefdescription>
+<para>Get a submatrix of the array as a new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>row0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The starting row index (inclusive) of the submatrix. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rowf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The ending row index (exclusive) of the submatrix. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>col0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The starting column index (inclusive) of the submatrix. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>colf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The ending column index (exclusive) of the submatrix. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the specified submatrix.</para>
+</simplesect>
+<simplesect kind="note"><para>This returned value is NOT a reference to the original array, but a new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> containing the elements of the specified submatrix. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="273" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="273" bodyend="283"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a9e96a0c0d608db83678158c7ccf6d008" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref></type>
+        <definition>ElementMatrix astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator+</definition>
+        <argsstring>(const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator+</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_, _n_col_, elements_u... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleElementMatrix&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;_n_row_, _n_col_, elements_u...&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Addition between equivalent ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the sum of the two arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="294" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="294" bodyend="299"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1aee900b889210a1bdbe53e3824f99f15c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
+        <definition>ElementMatrix &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator+=</definition>
+        <argsstring>(const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator+=</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_, _n_col_, elements_u... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleElementMatrix&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;_n_row_, _n_col_, elements_u...&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Addition assignment between equivalent ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="310" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="310" bodyend="313"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a29ea4882da6b63315099b5c6b50b9cd6" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref></type>
+        <definition>ElementMatrix astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator-</definition>
+        <argsstring>() const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator-</qualifiedname>
+        <briefdescription>
+<para>Unary negation of the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> with all elements negated. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="320" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="320" bodyend="324"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1aeb40688ea5789ba3d8ec06f77ac54e98" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref></type>
+        <definition>ElementMatrix astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator-</definition>
+        <argsstring>(const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator-</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_, _n_col_, elements_u... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleElementMatrix&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;_n_row_, _n_col_, elements_u...&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Subtraction between equivalent ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the difference of the two arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="335" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="335" bodyend="340"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad0ea9538d31a0ed1947885d608bcb9b3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
+        <definition>ElementMatrix &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator-=</definition>
+        <argsstring>(const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator-=</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_, _n_col_, elements_u... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleElementMatrix&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;_n_row_, _n_col_, elements_u...&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Subtraction assignment between equivalent ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> after subtraction. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="351" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="351" bodyend="354"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a45707c2f2ec6645548a8b06cda5c4cab" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator==</definition>
+        <argsstring>(const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;other) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_, _n_col_, elements_u... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleElementMatrix&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;_n_row_, _n_col_, elements_u...&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Equality comparison between equivalent ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to compare. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if all corresponding elements are equal, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="365" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="365" bodyend="370"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad5392c592d8d4617d2d6827f838fc0bf" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator*</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator*</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt;)    </requiresclause>
+        <briefdescription>
+<para>Inequality comparison between equivalent ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to compare. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if any corresponding elements are not equal, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="381" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="381" bodyend="385"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a9e5c65bedc84a5a6de561a8d44190961" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
+        <definition>ElementMatrix &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator*=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator*=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Multiplication assignment by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to multiply by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="396" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="396" bodyend="399"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a72c4dcae72b078a340bcaad8c5020b60" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator/</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator/</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt;)    </requiresclause>
+        <briefdescription>
+<para>Division by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the result of the division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="410" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="410" bodyend="414"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a32434689917f2fdf6a2b70b59fae6154" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
+        <definition>ElementMatrix &amp; astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator/=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator/=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+<para>Division assignment by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the scalar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar to divide by. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the modified <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="425" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="425" bodyend="428"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad91ca8033e99f8c602364b3969e1aaea" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>n_row_u</declname>
+            <defname>n_row_u</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>n_col_u</declname>
+            <defname>n_col_u</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::operator*</definition>
+        <argsstring>(const ElementMatrix&lt; n_row_u, n_col_u, elements_u... &gt; &amp;other) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator*</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; n_row_u, n_col_u, elements_u... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(_n_col_ == n_row_u)    </requiresclause>
+        <briefdescription>
+<para>Matrix multiplication between compatible ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>n_row_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>n_col_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to multiply with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the result of the matrix multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="441" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="441" bodyend="459"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a22ba00aa7f1210a8dad7a7487db93c7e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>n_row_u</declname>
+            <defname>n_row_u</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>n_col_u</declname>
+            <defname>n_col_u</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>elements_u</declname>
+            <defname>elements_u</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::dot</definition>
+        <argsstring>(const ElementMatrix&lt; n_row_u, n_col_u, elements_u... &gt; &amp;other) const</argsstring>
+        <name>dot</name>
+        <qualifiedname>astrea::astro::ElementMatrix::dot</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; n_row_u, n_col_u, elements_u... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>( IsElementVector&lt;_n_row_, _n_col_&gt; &amp;&amp; // row or column vector IsElementVector&lt;n_row_u, n_col_u&gt; &amp;&amp; // (_n_row_ * _n_col_ == n_row_u * n_col_u) &amp;&amp; // same <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a792e50486ce9b22fdb10cd8fef995f2f" kindref="member">size</ref> IsUniform&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>&gt; &amp;&amp; // uniform element types IsUniform&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;n_row_u, n_col_u, elements_u...&gt;&gt; // )    </requiresclause>
+        <briefdescription>
+<para>Dot product between compatible ElementMatrixs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>n_row_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>n_col_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>elements_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to compute the dot product with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The result of the dot product. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="478" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="478" bodyend="485"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a165ab65c9409dddb547a3c5ae81817b4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::transpose</definition>
+        <argsstring>() const</argsstring>
+        <name>transpose</name>
+        <qualifiedname>astrea::astro::ElementMatrix::transpose</qualifiedname>
+        <briefdescription>
+<para>Transpose of the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the transpose of the original array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="492" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="492" bodyend="500"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a6324649fd27880d312c8fa2a534ec9d6" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::determinant</definition>
+        <argsstring>() const</argsstring>
+        <name>determinant</name>
+        <qualifiedname>astrea::astro::ElementMatrix::determinant</qualifiedname>
+        <briefdescription>
+<para>Determinant of the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The determinant of the array.</para>
+</simplesect>
+<simplesect kind="note"><para>This function is only defined for square matrices (n_row == n_col). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="509" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="509" bodyend="537"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a44ff233dcb5a4863776ee3feb14dca67" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::trace</definition>
+        <argsstring>() const</argsstring>
+        <name>trace</name>
+        <qualifiedname>astrea::astro::ElementMatrix::trace</qualifiedname>
+        <briefdescription>
+<para>Trace of the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The trace of the array (sum of diagonal elements).</para>
+</simplesect>
+<simplesect kind="note"><para>This function is only defined for square matrices (n_row == n_col). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="546" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="546" bodyend="555"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a46409b3e10b33c0cde2e6f9457b6fefe" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::norm</definition>
+        <argsstring>() const</argsstring>
+        <name>norm</name>
+        <qualifiedname>astrea::astro::ElementMatrix::norm</qualifiedname>
+        <briefdescription>
+<para>Norm of the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> (Euclidean norm). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The Euclidean norm of the array.</para>
+</simplesect>
+<simplesect kind="note"><para>This function is only defined for uniform element arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="564" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="564" bodyend="573"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a81c1c9532b65f882c0abea473076c7cf" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>unsigned</type>
+            <declname>p</declname>
+            <defname>p</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::norm</definition>
+        <argsstring>() const</argsstring>
+        <name>norm</name>
+        <qualifiedname>astrea::astro::ElementMatrix::norm</qualifiedname>
+        <briefdescription>
+<para>Norm of the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> raised to a power p. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The power to which the norm is raised. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The norm of the array raised to the power p.</para>
+</simplesect>
+<simplesect kind="note"><para>This function is only defined for uniform element arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="584" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="584" bodyend="593"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a231b1acfb8c5ad99711d557977d893fd" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" kindref="member">TupleType</ref></type>
+        <definition>TupleType astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::to_tuple</definition>
+        <argsstring>() const</argsstring>
+        <name>to_tuple</name>
+        <qualifiedname>astrea::astro::ElementMatrix::to_tuple</qualifiedname>
+        <briefdescription>
+<para>Convert the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to a tuple. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A tuple containing the elements of the array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="600" column="32" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="600" bodyend="600"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a032c4d1685d6dba0a43c75c84ac688ab" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::flatten</definition>
+        <argsstring>() const</argsstring>
+        <name>flatten</name>
+        <qualifiedname>astrea::astro::ElementMatrix::flatten</qualifiedname>
+        <briefdescription>
+<para>Flatten the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to a 1D array. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the flattened version of the original array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="607" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="607" bodyend="611"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ae8de051eddeb7f9fbcf6d5145d2e9845" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::ElementMatrix::force_to_double_vector</qualifiedname>
+        <briefdescription>
+<para>Flatten the Derived_T to a 1D vector of doubles. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A std::vector&lt;double&gt; representing the flattened version of the original array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="618" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="618" bodyend="627"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a28749114481d5ac687f62cc7c5071f46" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>_n_row_u_</declname>
+            <defname>_n_row_u_</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>_n_col_u_</declname>
+            <defname>_n_col_u_</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Elements_T_U</declname>
+            <defname>Elements_T_U</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::combine_rows</definition>
+        <argsstring>(const ElementMatrix&lt; _n_row_u_, _n_col_u_, Elements_T_U... &gt; &amp;other) const</argsstring>
+        <name>combine_rows</name>
+        <qualifiedname>astrea::astro::ElementMatrix::combine_rows</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_u_, _n_col_u_, Elements_T_U... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(_n_col_ == _n_col_u_)    </requiresclause>
+        <briefdescription>
+<para>Combine two <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> objects with the same number of columns into a new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> with the rows of both arrays. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_n_row_u_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_n_col_u_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Elements_T_U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to combine with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the combined arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="656" column="10" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="656" bodyend="661"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a401df17df055c87c372333bfb0af5243" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>_n_row_u_</declname>
+            <defname>_n_row_u_</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>_n_col_u_</declname>
+            <defname>_n_col_u_</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Elements_T_U</declname>
+            <defname>Elements_T_U</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::combine_columns</definition>
+        <argsstring>(const ElementMatrix&lt; _n_row_u_, _n_col_u_, Elements_T_U... &gt; &amp;other) const</argsstring>
+        <name>combine_columns</name>
+        <qualifiedname>astrea::astro::ElementMatrix::combine_columns</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; _n_row_u_, _n_col_u_, Elements_T_U... &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(_n_row_ == _n_row_u_)    </requiresclause>
+        <briefdescription>
+<para>Combine two <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> objects with the same number of rows into a new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> with the columns of both arrays. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_n_row_u_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_n_col_u_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the other array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Elements_T_U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the other array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The other <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> to combine with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the combined arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="674" column="10" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="674" bodyend="677"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a91625e8a3a51cfe77a8f17b2cf95607d" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref></type>
+        <definition>static constexpr ElementMatrix astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::from_double_vector</definition>
+        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
+        <name>from_double_vector</name>
+        <qualifiedname>astrea::astro::ElementMatrix::from_double_vector</qualifiedname>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>vec</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="629" column="43" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="629" bodyend="643"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Forward declaration of the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> class template. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A class representing a heterogeneous array of elements, which can be used to represent various state vectors in astrodynamics.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_n_row_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows in the array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_n_col_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of columns in the array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Elements_T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the elements in the array.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>This is frame unaware and meant to be used as a base class for frame aware state vectors. </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="43" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="43" bodyend="678"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a6324a4ce021555a51ca1833c727d1aec" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>_is_quantity_array</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a401df17df055c87c372333bfb0af5243" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>combine_columns</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a28749114481d5ac687f62cc7c5071f46" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>combine_rows</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a6324649fd27880d312c8fa2a534ec9d6" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>determinant</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a22ba00aa7f1210a8dad7a7487db93c7e" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>dot</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1af649fe1de89515e8e438cd946992c92e" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a4a6a7275603cac7a001d46134e8fb1d4" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a9f339bc33b1b7a176172ef624c3e1572" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1ab0107f7322ec7ed6834b6f8e53e7e508" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a029880de28b69836bf029e927eb61bb0" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a8b56c48b2c5ae46f47a3d346acc75a23" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>elements</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a032c4d1685d6dba0a43c75c84ac688ab" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>flatten</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1ae8de051eddeb7f9fbcf6d5145d2e9845" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>force_to_double_vector</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a91625e8a3a51cfe77a8f17b2cf95607d" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>from_double_vector</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad725b38061da6b81147af1ee7ada9811" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1af73dc79532c89502d554fab4fdbe7c74" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a1cb9c356800c2d70be859f6fc6bcd9fa" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a7f3a9861234b28a49c8853d4c6029ef0" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a08a44deb1fdd0d5d60ef1a77be2b209e" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get_col</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a5845b76d68c5d03949398d599e00a4da" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get_row</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a41d5e40d0133a1def529aaf4c7ee68a4" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get_submatrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a903abff659a5f96780ff72f0974e2d5f" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>n_col</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a01e8a86cfacad49a4507f80aab32f4b0" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>n_row</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a46409b3e10b33c0cde2e6f9457b6fefe" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>norm</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a81c1c9532b65f882c0abea473076c7cf" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>norm</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad5392c592d8d4617d2d6827f838fc0bf" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator*</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad91ca8033e99f8c602364b3969e1aaea" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator*</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a9e5c65bedc84a5a6de561a8d44190961" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator*=</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a9e96a0c0d608db83678158c7ccf6d008" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator+</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1aee900b889210a1bdbe53e3824f99f15c" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator+=</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a29ea4882da6b63315099b5c6b50b9cd6" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator-</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1aeb40688ea5789ba3d8ec06f77ac54e98" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator-</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad0ea9538d31a0ed1947885d608bcb9b3" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator-=</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a72c4dcae72b078a340bcaad8c5020b60" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator/</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a32434689917f2fdf6a2b70b59fae6154" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator/=</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a00e32e0735103ff5c3b0c92ea03469d2" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a42f1e7e6a61843c6e7e5d0c0d6afe16c" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad1e97bf889af1a2732858cf3010c65fd" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a432a07991eacf8077b3201c351f86877" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a45707c2f2ec6645548a8b06cda5c4cab" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator==</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1aca2c735f35c9dd0b6d03debb8cb236c0" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>partial_in</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>Self</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad1799c6463a77e9e85cee6d6c37c30b9" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>shape</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a792e50486ce9b22fdb10cd8fef995f2f" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>size</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a231b1acfb8c5ad99711d557977d893fd" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>to_tuple</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a44ff233dcb5a4863776ee3feb14dca67" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>trace</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a165ab65c9409dddb547a3c5ae81817b4" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>transpose</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>TupleType</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a4d623bc38fa00b8c76b16b898dd56e6b" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>~ElementMatrix</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

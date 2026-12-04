@@ -75,6 +75,7 @@ inline consteval CelestialBodyParameters get_celestial_body_parameters<planets::
              .gravityCoefficientFile = _ASTRO_GRAV_DATA_ROOT_ "/Mars/jgmro_120f_sha.tab" };
 }
 
+
 #ifdef ASTREA_BUILD_MARS_EPHEMERIS
 
 template <>

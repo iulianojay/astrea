@@ -1,0 +1,467 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1MeanDelaunay" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::MeanDelaunay</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1MeanElementsInterface" prot="public" virt="non-virtual">astrea::astro::MeanElementsInterface&lt; MeanDelaunay&lt; _frame_, _theory_ &gt;, _frame_, _theory_, SpecificAngularMomentum, SpecificAngularMomentum, SpecificAngularMomentum, Angle, Angle, Angle &gt;</basecompoundref>
+    <includes refid="MeanDelaunay_8hpp" local="no">MeanDelaunay.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>IsFrame auto</type>
+        <declname>_frame_</declname>
+        <defname>_frame_</defname>
+      </param>
+      <param>
+        <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+        <declname>_theory_</declname>
+        <defname>_theory_</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1MeanDelaunay_1a3a0b353e016b89b85207e2bc43455588" prot="private" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" kindref="member">MeanElementsInterface</ref>&lt; <ref refid="classastrea_1_1astro_1_1MeanDelaunay_1acc664cdf2a2005680a2b80e5c7dec823" kindref="member">MeanDelaunay</ref>&lt; _frame_, _theory_ &gt;, _frame_, _theory_, SpecificAngularMomentum, SpecificAngularMomentum, SpecificAngularMomentum, Angle, Angle, Angle &gt;</type>
+        <definition>using astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::BaseType =  MeanElementsInterface&lt;
+        MeanDelaunay&lt;_frame_, _theory_&gt;,
+        _frame_,
+        _theory_,
+        SpecificAngularMomentum,
+        SpecificAngularMomentum,
+        SpecificAngularMomentum,
+        Angle,
+        Angle,
+        Angle&gt;</definition>
+        <argsstring></argsstring>
+        <name>BaseType</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::BaseType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="49" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanDelaunay_1a870f9012c00e1266a8c3db31b35b4bea" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+          <param>
+            <type><ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61" kindref="member">MeanElementTheory</ref></type>
+            <declname>theory</declname>
+            <defname>theory</defname>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;, MeanDelaunay&lt; frame, theory &gt; const &amp;)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1MeanDelaunay_1acc664cdf2a2005680a2b80e5c7dec823" kindref="member">MeanDelaunay</ref>&lt; <ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" kindref="member">frame</ref>, <ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a5d1caee5a5d98f6ba55393d399a9571e" kindref="member">theory</ref> &gt; const &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="61" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1acc664cdf2a2005680a2b80e5c7dec823" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::MeanDelaunay</definition>
+        <argsstring>()=default</argsstring>
+        <name>MeanDelaunay</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::MeanDelaunay</qualifiedname>
+        <briefdescription>
+<para>Default constructor for <ref refid="classastrea_1_1astro_1_1MeanDelaunay" kindref="compound">MeanDelaunay</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="69" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1ab5cda6ca2cfbf3a183b6c2eb44171976" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::MeanDelaunay</definition>
+        <argsstring>(const MeanDelaunay &amp;other, const GravParam &amp;mu)</argsstring>
+        <name>MeanDelaunay</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::MeanDelaunay</qualifiedname>
+        <param>
+          <type>const MeanDelaunay &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a <ref refid="classastrea_1_1astro_1_1MeanDelaunay" kindref="compound">MeanDelaunay</ref> object from another <ref refid="classastrea_1_1astro_1_1MeanDelaunay" kindref="compound">MeanDelaunay</ref> object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements to copy. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unused. Present for uniformity with the other element set conversions. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="77" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="77" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1adb5e2db50386b96aa7b05a84fde4b0ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::MeanDelaunay</definition>
+        <argsstring>(const MeanKeplerian&lt; _frame_, _theory_ &gt; &amp;elements, const GravParam &amp;mu)</argsstring>
+        <name>MeanDelaunay</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::MeanDelaunay</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref>&lt; _frame_, _theory_ &gt; &amp;</type>
+          <declname>elements</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para>Constructs <ref refid="classastrea_1_1astro_1_1MeanDelaunay" kindref="compound">MeanDelaunay</ref> elements from <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref> elements of the same theory. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> elements to convert. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="88" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.ipp" bodystart="28" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1af10c1d9a97718ef88d23c2dae5a69041" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::~MeanDelaunay</definition>
+        <argsstring>()=default</argsstring>
+        <name>~MeanDelaunay</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::~MeanDelaunay</qualifiedname>
+        <briefdescription>
+<para>Default destructor for <ref refid="classastrea_1_1astro_1_1MeanDelaunay" kindref="compound">MeanDelaunay</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="93" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1a85f6db2811622b4857ff113653f82e40" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>SpecificAngularMomentum &amp;</type>
+        <definition>SpecificAngularMomentum &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_L</definition>
+        <argsstring>()</argsstring>
+        <name>get_L</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_L</qualifiedname>
+        <briefdescription>
+<para>Get L (sqrt(mu a)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="98" column="29" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="98" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1a2d78b145d18cbccf5b49acdaf25f93ef" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>SpecificAngularMomentum &amp;</type>
+        <definition>SpecificAngularMomentum &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_G</definition>
+        <argsstring>()</argsstring>
+        <name>get_G</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_G</qualifiedname>
+        <briefdescription>
+<para>Get G (L sqrt(1 - e^2)), the specific angular momentum. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="103" column="29" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="103" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1a8c6279adecec29228139e32f49e255bb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>SpecificAngularMomentum &amp;</type>
+        <definition>SpecificAngularMomentum &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_H</definition>
+        <argsstring>()</argsstring>
+        <name>get_H</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_H</qualifiedname>
+        <briefdescription>
+<para>Get H (G cos(i)), the polar component of the specific angular momentum. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="108" column="29" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="108" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1a800c0d3939c2737cd9e639592c12df3e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_mean_anomaly</definition>
+        <argsstring>()</argsstring>
+        <name>get_mean_anomaly</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_mean_anomaly</qualifiedname>
+        <briefdescription>
+<para>Get l, the mean anomaly. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="113" column="11" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="113" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1ac414cefa406d6c4b5290dd10b0afb944" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_argument_of_perigee</definition>
+        <argsstring>()</argsstring>
+        <name>get_argument_of_perigee</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_argument_of_perigee</qualifiedname>
+        <briefdescription>
+<para>Get g, the argument of perigee. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="118" column="11" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="118" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1a439f23e784595862b4e2db658a3a63d7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Angle &amp;</type>
+        <definition>Angle &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_right_ascension</definition>
+        <argsstring>()</argsstring>
+        <name>get_right_ascension</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_right_ascension</qualifiedname>
+        <briefdescription>
+<para>Get h, the right ascension of the ascending node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="123" column="11" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="123" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1a736732afeabe2c79a105499611676a80" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const SpecificAngularMomentum &amp;</type>
+        <definition>const SpecificAngularMomentum &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_L</definition>
+        <argsstring>() const</argsstring>
+        <name>get_L</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_L</qualifiedname>
+        <briefdescription>
+<para>Get L (sqrt(mu a)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="128" column="35" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="128" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1a754c30a14d461cadb2c2105ef262267e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const SpecificAngularMomentum &amp;</type>
+        <definition>const SpecificAngularMomentum &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_G</definition>
+        <argsstring>() const</argsstring>
+        <name>get_G</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_G</qualifiedname>
+        <briefdescription>
+<para>Get G (L sqrt(1 - e^2)), the specific angular momentum. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="133" column="35" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="133" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1aecaea99206ff6d17ca2291b0b4bf3f79" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const SpecificAngularMomentum &amp;</type>
+        <definition>const SpecificAngularMomentum &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_H</definition>
+        <argsstring>() const</argsstring>
+        <name>get_H</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_H</qualifiedname>
+        <briefdescription>
+<para>Get H (G cos(i)), the polar component of the specific angular momentum. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="138" column="35" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="138" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1a0a3729d4a2902d59d017ce32fce6f177" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_mean_anomaly</definition>
+        <argsstring>() const</argsstring>
+        <name>get_mean_anomaly</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_mean_anomaly</qualifiedname>
+        <briefdescription>
+<para>Get l, the mean anomaly. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="143" column="17" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="143" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1aac678a0e10cacb2a8eab3d316a352c4b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_argument_of_perigee</definition>
+        <argsstring>() const</argsstring>
+        <name>get_argument_of_perigee</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_argument_of_perigee</qualifiedname>
+        <briefdescription>
+<para>Get g, the argument of perigee. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="148" column="17" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="148" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanDelaunay_1a2fedcf9333a65aa2c74657463e617d45" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;::get_right_ascension</definition>
+        <argsstring>() const</argsstring>
+        <name>get_right_ascension</name>
+        <qualifiedname>astrea::astro::MeanDelaunay::get_right_ascension</qualifiedname>
+        <briefdescription>
+<para>Get h, the right ascension of the ascending node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="153" column="17" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="153" bodyend="153"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1MeanDelaunay" kindref="compound">MeanDelaunay</ref> class represents mean Delaunay canonical elements. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The set (L, G, H, l, g, h), where L = sqrt(mu a), G = L sqrt(1 - e^2), H = G cos(i) are the action variables (specific angular momenta), and l = M, g = ω, h = Ω are their conjugate angles. Zonal-harmonic mean element theories, including Brouwer&apos;s, are derived in these variables. The set is singular for circular and equatorial orbits.</para>
+<para>Conversion to and from <ref refid="classastrea_1_1astro_1_1MeanKeplerian" kindref="compound">MeanKeplerian</ref> of the same theory is purely algebraic, but needs the gravitational parameter.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The reference frame of the mean elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>_theory_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean element theory the elements were created with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanDelaunay"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::MeanElementsInterface&lt; MeanDelaunay&lt; _frame_, _theory_ &gt;, _frame_, _theory_, SpecificAngularMomentum, SpecificAngularMomentum, SpecificAngularMomentum, Angle, Angle, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementsInterface"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::MeanDelaunay&lt; _frame_, _theory_ &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanDelaunay"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::MeanElementsInterface&lt; MeanDelaunay&lt; _frame_, _theory_ &gt;, _frame_, _theory_, SpecificAngularMomentum, SpecificAngularMomentum, SpecificAngularMomentum, Angle, Angle, Angle &gt;</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementsInterface"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" line="46" column="1" bodyfile="astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp" bodystart="47" bodyend="154"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>ArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a3a0b353e016b89b85207e2bc43455588" prot="private" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>BaseType</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>force_to_element_array</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>force_to_tuple</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>frame</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>from_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aaa1c93fc54134eea52e9aaf7f423ca2d" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae813e775a4aef4109cdcb5ca3cce03ba" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1ac414cefa406d6c4b5290dd10b0afb944" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_argument_of_perigee</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1aac678a0e10cacb2a8eab3d316a352c4b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_argument_of_perigee</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a2d78b145d18cbccf5b49acdaf25f93ef" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_G</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a754c30a14d461cadb2c2105ef262267e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_G</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a8c6279adecec29228139e32f49e255bb" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_H</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1aecaea99206ff6d17ca2291b0b4bf3f79" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_H</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a85f6db2811622b4857ff113653f82e40" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_L</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a736732afeabe2c79a105499611676a80" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_L</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a800c0d3939c2737cd9e639592c12df3e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_mean_anomaly</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a0a3729d4a2902d59d017ce32fce6f177" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_mean_anomaly</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a439f23e784595862b4e2db658a3a63d7" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_right_ascension</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a2fedcf9333a65aa2c74657463e617d45" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>get_right_ascension</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1acc664cdf2a2005680a2b80e5c7dec823" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>MeanDelaunay</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1ab5cda6ca2cfbf3a183b6c2eb44171976" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>MeanDelaunay</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1adb5e2db50386b96aa7b05a84fde4b0ef" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>MeanDelaunay</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3f16c53922b84446d4b8ed39a383aa28" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a38beb2eb6794d58214410da136702e0f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aba179200b67b394224de963693e89de5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>MeanElementsInterface</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b07146a91c0bd419fd5a62f35075388" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>MeanElementsTag</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a42f849004f2df866bdc784fa2dda3d06" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a0c49d371268aaa5f11076badb93ab860" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a50c94d9452c2fc2d7c53a6057f0237d1" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab3b0521cb7468b18a417d24d50674426" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1a870f9012c00e1266a8c3db31b35b4bea" prot="private" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a5d1caee5a5d98f6ba55393d399a9571e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>theory</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanDelaunay_1af10c1d9a97718ef88d23c2dae5a69041" prot="public" virt="non-virtual"><scope>astrea::astro::MeanDelaunay</scope><name>~MeanDelaunay</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

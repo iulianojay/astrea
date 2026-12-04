@@ -51,17 +51,19 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**acos**](#function-acos) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric arccosine function for dimensionless quantities._  |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**asin**](#function-asin) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric arcsine function for dimensionless quantities._  |
-|  constexpr mp\_units::quantity&lt; mp\_units::one, Rep &gt; | [**assoc\_legendre**](#function-assoc_legendre) (const unsigned int & n, const unsigned int & m, const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the associated Legendre function of the first kind._  |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**atan**](#function-atan) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric arctangent function for dimensionless quantities._  |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**atan2**](#function-atan2) (const mp\_units::quantity&lt; R, Rep &gt; & y, const mp\_units::quantity&lt; R, Rep &gt; & x) noexcept<br>_2D trigonometric arctangent function._  |
+|  mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**acos**](#function-acos) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric arccosine function for dimensionless quantities._  |
+|  mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**asin**](#function-asin) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric arcsine function for dimensionless quantities._  |
+|  mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**asinh**](#function-asinh) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the inverse hyperbolic sine of a dimensionless quantity._  |
+|  mp\_units::quantity&lt; mp\_units::one, Rep &gt; | [**assoc\_legendre**](#function-assoc_legendre) (const unsigned int & n, const unsigned int & m, const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the associated Legendre function of the first kind._  |
+|  mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**atan**](#function-atan) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric arctangent function for dimensionless quantities._  |
+|  mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**atan2**](#function-atan2) (const mp\_units::quantity&lt; R, Rep &gt; & y, const mp\_units::quantity&lt; R, Rep &gt; & x) noexcept<br>_2D trigonometric arctangent function._  |
 |  T | [**atan3**](#function-atan3) (T y, T x) <br> |
+|  mp\_units::QuantityOf&lt; mp\_units::isq::angular\_measure &gt; auto | [**atanh**](#function-atanh) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the inverse hyperbolic tangent of a dimensionless quantity._  |
 |  mp\_units::quantity&lt; R, Rep &gt; | [**clamp**](#function-clamp) (const mp\_units::quantity&lt; R, Rep &gt; & q, const mp\_units::quantity&lt; R, Rep &gt; & low, const mp\_units::quantity&lt; R, Rep &gt; & high) noexcept<br>_Clamps a quantity within a specified range._  |
 |  mp\_units::quantity&lt; R, Rep &gt; | [**clamp\_within\_floating\_point\_error**](#function-clamp_within_floating_point_error) (const mp\_units::quantity&lt; R, Rep &gt; & q, const mp\_units::quantity&lt; R, Rep &gt; & low, const mp\_units::quantity&lt; R, Rep &gt; & high) noexcept<br>_Bounds a quantity within a specified range, accounting for floating-point errors._  |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**cos**](#function-cos) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric cosine function for angular quantities._  |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**cosh**](#function-cosh) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the hyperbolic cosine of a given angle in radians._  |
-|  constexpr mp\_units::quantity&lt; mp\_units::one, Rep &gt; | [**cyl\_bessel\_j**](#function-cyl_bessel_j) (const Rep & nu, const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the Bessel function of the first kind of order zero._  |
+|  mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**cos**](#function-cos) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric cosine function for angular quantities._  |
+|  mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**cosh**](#function-cosh) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the hyperbolic cosine of a given angle in radians._  |
+|  mp\_units::quantity&lt; mp\_units::one, Rep &gt; | [**cyl\_bessel\_j**](#function-cyl_bessel_j) (const Rep & nu, const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the Bessel function of the first kind of order zero._  |
 |  double | [**evaluate\_chebyshev\_derivative**](#function-evaluate_chebyshev_derivative) (double x, double lb, double ub, const std::array&lt; double, N &gt; & coeff, double extrapolationTol=1.0e-6) <br>_Evaluate the derivative of the Chebyshev polynomial at the specified value, x, which must be in the range [lb, ub], using Clenshaw's recurrence formula._  |
 |  double | [**evaluate\_chebyshev\_derivative**](#function-evaluate_chebyshev_derivative) (double x, const std::array&lt; double, N &gt; & boundsCoeff, double extrapolationTol=1.0e-6) <br>_Evaluate the derivative of the Chebyshev polynomial at the specified value, x, which must be in the range [lb, ub], using Clenshaw's recurrence formula._  |
 |  double | [**evaluate\_chebyshev\_polynomial**](#function-evaluate_chebyshev_polynomial) (const double & x, const double & lb, const double & ub, const std::array&lt; double, N &gt; & coeff, const double & coeffZeroFactor=0.5, const double & extrapolationTol=1.0e-6) <br>_Evaluate the Chebyshev polynomial at the specified value, x, which must be in the range [lb, ub], using Clenshaw's recurrence formula._  |
@@ -70,13 +72,14 @@
 |  Y | [**interpolate**](#function-interpolate) (const std::vector&lt; X &gt; & x, const std::vector&lt; Y &gt; & y, const X & sx) <br>_Linear interpolation for a single point, with bounds checking._  |
 |  mp\_units::quantity&lt; R, Rep &gt; | [**max**](#function-max) (const mp\_units::quantity&lt; R, Rep &gt; & q1, const mp\_units::quantity&lt; R, Rep &gt; & q2) noexcept<br>_Returns the maximum of two quantities of the same unit._  |
 |  mp\_units::quantity&lt; R, Rep &gt; | [**min**](#function-min) (const mp\_units::quantity&lt; R, Rep &gt; & q1, const mp\_units::quantity&lt; R, Rep &gt; & q2) noexcept<br>_Returns the minimum of two quantities of the same unit._  |
-|  constexpr bool | [**nearly\_equal**](#function-nearly_equal) (const mp\_units::quantity&lt; R1, Rep &gt; & x, const mp\_units::quantity&lt; R2, Rep &gt; & y, const mp\_units::quantity&lt; mp\_units::one, Rep &gt; & relTol=0.0 \*mp\_units::one, const mp\_units::quantity&lt; mp\_units::one, Rep &gt; & absTol=0.0 \*mp\_units::one) noexcept<br>_Check if two quantities of the same unit are nearly equal within a relative and absolute tolerance._  |
+|  bool | [**nearly\_equal**](#function-nearly_equal) (const mp\_units::quantity&lt; R1, Rep &gt; & x, const mp\_units::quantity&lt; R2, Rep &gt; & y, const mp\_units::quantity&lt; mp\_units::one, Rep &gt; & relTol=0.0 \*mp\_units::one, const mp\_units::quantity&lt; mp\_units::one, Rep &gt; & absTol=0.0 \*mp\_units::one) noexcept<br>_Check if two quantities of the same unit are nearly equal within a relative and absolute tolerance._  |
 |  mp\_units::quantity&lt; mp\_units::one, Rep1 &gt; | [**pow**](#function-pow) (const mp\_units::quantity&lt; R1, Rep1 &gt; & q, const mp\_units::quantity&lt; R2, Rep2 &gt; & n) noexcept<br>_Returns the result of raising a dimensionless quantity to the power of another dimensionless quantity._  |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**sin**](#function-sin) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric sine function for angular quantities._  |
-|  constexpr auto | [**sin\_cos\_pack**](#function-sin_cos_pack) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the sine and cosine of a given angle in radians._  |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**sinc**](#function-sinc) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the sinc function for a given angle in radians._  |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**sinh**](#function-sinh) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the hyperbolic sine of a given angle in radians._  |
-|  constexpr mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**tan**](#function-tan) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric tangent function for angular quantities._  |
+|  mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**sin**](#function-sin) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric sine function for angular quantities._  |
+|  auto | [**sin\_cos\_pack**](#function-sin_cos_pack) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the sine and cosine of a given angle in radians._  |
+|  mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**sinc**](#function-sinc) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the sinc function for a given angle in radians._  |
+|  mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**sinh**](#function-sinh) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Computes the hyperbolic sine of a given angle in radians._  |
+|  mp\_units::quantity&lt; sqrt(R), Rep &gt; | [**sqrt**](#function-sqrt) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Square root of a quantity that, unlike mp\_units::sqrt, can be evaluated in constant expressions under clang._  |
+|  mp\_units::QuantityOf&lt; mp\_units::dimensionless &gt; auto | [**tan**](#function-tan) (const mp\_units::quantity&lt; R, Rep &gt; & q) noexcept<br>_Trigonometric tangent function for angular quantities._  |
 |  double | [**transform\_from\_chebyshev\_range**](#function-transform_from_chebyshev_range) (const double & x, const double & lb, const double & ub) <br>_Transform variable from the Chebyshev range of [-1, 1] to the range [lb, ub]._  |
 |  double | [**transform\_to\_chebyshev\_range**](#function-transform_to_chebyshev_range) (const double & x, const double & lb, const double & ub) <br>_Transform variable from the range [lb, ub] to the Chebyshev range of [-1, 1]._  |
 
@@ -117,7 +120,7 @@
 _Trigonometric arccosine function for dimensionless quantities._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::dimensionless > auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::acos (
+inline mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::acos (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```
@@ -160,7 +163,7 @@ The arccosine of the quantity as an angular measure (radians).
 _Trigonometric arcsine function for dimensionless quantities._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::dimensionless > auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::asin (
+inline mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::asin (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```
@@ -198,12 +201,58 @@ The arcsine of the quantity as an angular measure (radians).
 
 
 
+### function asinh 
+
+_Computes the inverse hyperbolic sine of a dimensionless quantity._ 
+```C++
+template<mp_units::ReferenceOf< mp_units::dimensionless > auto R, typename Rep>
+inline mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::asinh (
+    const mp_units::quantity< R, Rep > & q
+) noexcept
+```
+
+
+
+The hyperbolic angle is returned as an angular measure (radians), so that it can be passed straight back to sinh or cosh.
+
+
+
+
+**Template parameters:**
+
+
+* `R` The reference type for the input (e.g., dimensionless). 
+* `Rep` The representation type (e.g., double, float). 
+
+
+
+**Parameters:**
+
+
+* `q` The dimensionless quantity. 
+
+
+
+**Returns:**
+
+The inverse hyperbolic sine of the quantity as an angular measure (radians). 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function assoc\_legendre 
 
 _Computes the associated Legendre function of the first kind._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::dimensionless > auto R, typename Rep>
-constexpr mp_units::quantity< mp_units::one, Rep > astrea::math::assoc_legendre (
+mp_units::quantity< mp_units::one, Rep > astrea::math::assoc_legendre (
     const unsigned int & n,
     const unsigned int & m,
     const mp_units::quantity< R, Rep > & q
@@ -253,7 +302,7 @@ The value of the associated Legendre function at the given input.
 _Trigonometric arctangent function for dimensionless quantities._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::dimensionless > auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::atan (
+inline mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::atan (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```
@@ -295,8 +344,8 @@ The arctangent of the quantity as an angular measure (radians).
 
 _2D trigonometric arctangent function._ 
 ```C++
-template<mp_units::Quantity auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::atan2 (
+template<mp_units::Reference auto R, typename Rep>
+inline mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::atan2 (
     const mp_units::quantity< R, Rep > & y,
     const mp_units::quantity< R, Rep > & x
 ) noexcept
@@ -348,6 +397,52 @@ T astrea::math::atan3 (
 
 
 
+
+<hr>
+
+
+
+### function atanh 
+
+_Computes the inverse hyperbolic tangent of a dimensionless quantity._ 
+```C++
+template<mp_units::ReferenceOf< mp_units::dimensionless > auto R, typename Rep>
+inline mp_units::QuantityOf< mp_units::isq::angular_measure > auto astrea::math::atanh (
+    const mp_units::quantity< R, Rep > & q
+) noexcept
+```
+
+
+
+The hyperbolic angle is returned as an angular measure (radians), so that it can be passed straight back to sinh or cosh.
+
+
+
+
+**Template parameters:**
+
+
+* `R` The reference type for the input (e.g., dimensionless). 
+* `Rep` The representation type (e.g., double, float). 
+
+
+
+**Parameters:**
+
+
+* `q` The dimensionless quantity, strictly between -1 and 1. 
+
+
+
+**Returns:**
+
+The inverse hyperbolic tangent of the quantity as an angular measure (radians). 
+
+
+
+
+
+        
 
 <hr>
 
@@ -455,7 +550,7 @@ The bounded quantity, adjusted for floating-point errors if necessary.
 _Trigonometric cosine function for angular quantities._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::isq::angular_measure > auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::cos (
+inline mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::cos (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```
@@ -498,7 +593,7 @@ The cosine of the angle as a dimensionless quantity.
 _Computes the hyperbolic cosine of a given angle in radians._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::isq::angular_measure > auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::cosh (
+inline mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::cosh (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```
@@ -541,7 +636,7 @@ The value of the hyperbolic cosine at the given angle.
 _Computes the Bessel function of the first kind of order zero._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::dimensionless > auto R, typename Rep>
-constexpr mp_units::quantity< mp_units::one, Rep > astrea::math::cyl_bessel_j (
+mp_units::quantity< mp_units::one, Rep > astrea::math::cyl_bessel_j (
     const Rep & nu,
     const mp_units::quantity< R, Rep > & q
 ) noexcept
@@ -1036,7 +1131,7 @@ The minimum of the two quantities.
 _Check if two quantities of the same unit are nearly equal within a relative and absolute tolerance._ 
 ```C++
 template<auto R1, auto R2, typename Rep>
-constexpr bool astrea::math::nearly_equal (
+bool astrea::math::nearly_equal (
     const mp_units::quantity< R1, Rep > & x,
     const mp_units::quantity< R2, Rep > & y,
     const mp_units::quantity< mp_units::one, Rep > & relTol=0.0 *mp_units::one,
@@ -1137,7 +1232,7 @@ The result of raising q to the power of n, with the same unit as q (which is dim
 _Trigonometric sine function for angular quantities._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::isq::angular_measure > auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::sin (
+inline mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::sin (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```
@@ -1180,7 +1275,7 @@ The sine of the angle as a dimensionless quantity.
 _Computes the sine and cosine of a given angle in radians._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::isq::angular_measure > auto R, typename Rep>
-inline constexpr auto astrea::math::sin_cos_pack (
+inline auto astrea::math::sin_cos_pack (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```
@@ -1218,7 +1313,7 @@ A pair containing the sine and cosine of the angle.
 _Computes the sinc function for a given angle in radians._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::isq::angular_measure > auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::sinc (
+inline mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::sinc (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```
@@ -1264,7 +1359,7 @@ The value of the sinc function at the given angle.
 _Computes the hyperbolic sine of a given angle in radians._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::isq::angular_measure > auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::sinh (
+inline mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::sinh (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```
@@ -1302,12 +1397,50 @@ The value of the hyperbolic sine at the given angle.
 
 
 
+### function sqrt 
+
+_Square root of a quantity that, unlike mp\_units::sqrt, can be evaluated in constant expressions under clang._ 
+```C++
+template<auto R, typename Rep>
+mp_units::quantity< sqrt(R), Rep > astrea::math::sqrt (
+    const mp_units::quantity< R, Rep > & q
+) noexcept
+```
+
+
+
+Call it qualified ([**math::sqrt**](namespaceastrea_1_1math.md#function-sqrt)). An unqualified call is ambiguous with mp\_units::sqrt through argument-dependent lookup. At run time this is exactly mp\_units::sqrt; at compile time it uses gcem since clang cannot constant-evaluate std::sqrt.
+
+
+
+
+**Parameters:**
+
+
+* `q` The quantity to take the square root of. 
+
+
+
+**Returns:**
+
+The square root, with the reference and value square-rooted. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function tan 
 
 _Trigonometric tangent function for angular quantities._ 
 ```C++
 template<mp_units::ReferenceOf< mp_units::isq::angular_measure > auto R, typename Rep>
-inline constexpr mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::tan (
+inline mp_units::QuantityOf< mp_units::dimensionless > auto astrea::math::tan (
     const mp_units::quantity< R, Rep > & q
 ) noexcept
 ```

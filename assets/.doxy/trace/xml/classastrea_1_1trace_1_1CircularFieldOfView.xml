@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1CircularFieldOfView" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::CircularFieldOfView</compoundname>
     <basecompoundref refid="classastrea_1_1trace_1_1FieldOfView" prot="public" virt="non-virtual">astrea::trace::FieldOfView</basecompoundref>
@@ -80,10 +80,10 @@
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="53" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1CircularFieldOfView_1a6653ae918da14811e07ab37e4fd99cc6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1CircularFieldOfView_1ad20ec230228ec8e48933b212f5cd1872" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
         <definition>bool astrea::trace::CircularFieldOfView::contains</definition>
-        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target) const</argsstring>
+        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target) const override</argsstring>
         <name>contains</name>
         <qualifiedname>astrea::trace::CircularFieldOfView::contains</qualifiedname>
         <reimplements refid="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76">contains</reimplements>
@@ -182,11 +182,12 @@
       <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a495b89cecec1748f24e8e6a20274a2b4" prot="private" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>_cosHalfConeAngle</name></member>
       <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1ae4ba3fd97987e5963a9c1c45537559e3" prot="private" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>_halfConeAngle</name></member>
       <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a083b01e6c0133797b7d1cea923cbbc24" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>CircularFieldOfView</name></member>
-      <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a6653ae918da14811e07ab37e4fd99cc6" prot="public" virt="virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1ad20ec230228ec8e48933b212f5cd1872" prot="public" virt="virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7" prot="public" virt="virtual" ambiguityscope="astrea::trace::FieldOfView::"><scope>astrea::trace::CircularFieldOfView</scope><name>contains</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a81d04b924ac5862bd4b38072237bc3bb" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>FieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a29ff07554d053330704102a5b50ba291" prot="public" virt="virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>max_half_angle</name></member>
       <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1af5553e9b512fcf92a1a8c27ce761bc59" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>~CircularFieldOfView</name></member>
-      <member refid="classastrea_1_1trace_1_1FieldOfView_1a7a73e0a1fcad3b8d1e6ac0cd7c13f0e1" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>~FieldOfView</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" prot="public" virt="virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>~FieldOfView</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

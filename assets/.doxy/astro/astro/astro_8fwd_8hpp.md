@@ -12,6 +12,7 @@ _Forward declarations for the astro module._ [More...](#detailed-description)
 
 * `#include <concepts>`
 * `#include <astro/frames/framework/frame_concepts.hpp>`
+* `#include <astro/systems/system_concepts.hpp>`
 * `#include <astro/types/enums.hpp>`
 
 

@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1StateSpec" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::StateSpec</compoundname>
+    <templateparamlist>
+      <param>
+        <type>typename OrbitalElements_T</type>
+      </param>
+      <param>
+        <type>typename Attitude_T</type>
+        <defval>void</defval>
+      </param>
+      <param>
+        <type>typename UserDefinedElements_T</type>
+        <defval>void</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1StateSpec_1aed314a45ba6099b9d6744bd72e012bc4" prot="public" static="no">
+        <type>OrbitalElements_T</type>
+        <definition>using astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::OrbitalElements =  OrbitalElements_T</definition>
+        <argsstring></argsstring>
+        <name>OrbitalElements</name>
+        <qualifiedname>astrea::astro::StateSpec::OrbitalElements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="34" column="5" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1StateSpec_1a7e67f3a25b05e20fcdd9913a9a39be24" prot="public" static="no">
+        <type>Attitude_T</type>
+        <definition>using astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::Attitude =  Attitude_T</definition>
+        <argsstring></argsstring>
+        <name>Attitude</name>
+        <qualifiedname>astrea::astro::StateSpec::Attitude</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="35" column="5" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1StateSpec_1a5dc9dfdaa6490cd51c15feb15a46b08e" prot="public" static="no">
+        <type>UserDefinedElements_T</type>
+        <definition>using astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::UserDefinedElements =  UserDefinedElements_T</definition>
+        <argsstring></argsstring>
+        <name>UserDefinedElements</name>
+        <qualifiedname>astrea::astro::StateSpec::UserDefinedElements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="36" column="5" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1StateSpec_1a9c4d915b9b3f99603edc772cad2e5a32" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>unsigned</type>
+        <definition>unsigned astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::id</definition>
+        <argsstring></argsstring>
+        <name>id</name>
+        <qualifiedname>astrea::astro::StateSpec::id</qualifiedname>
+        <initializer>= assign_id()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="38" column="31" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1StateSpec_1ad0eda0668af6939432f331910c9bf3f7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::frame</definition>
+        <argsstring></argsstring>
+        <name>frame</name>
+        <qualifiedname>astrea::astro::StateSpec::frame</qualifiedname>
+        <initializer>= OrbitalElements::frame</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="39" column="27" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1StateSpec_1ac76bcc8ce9083c395ec022bae5e8742a" prot="public" static="no" consteval="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::orbital_elements_size</definition>
+        <argsstring>() const</argsstring>
+        <name>orbital_elements_size</name>
+        <qualifiedname>astrea::astro::StateSpec::orbital_elements_size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="43" column="27" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="43" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1StateSpec_1acaf14dba17cc6e8f195984e94b0ea7e2" prot="public" static="no" consteval="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::attitude_size</definition>
+        <argsstring>() const</argsstring>
+        <name>attitude_size</name>
+        <qualifiedname>astrea::astro::StateSpec::attitude_size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="44" column="27" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="44" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1StateSpec_1a7e9916cd8e7f4a5435ff3886fa91febe" prot="public" static="no" consteval="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::user_defined_elements_size</definition>
+        <argsstring>() const</argsstring>
+        <name>user_defined_elements_size</name>
+        <qualifiedname>astrea::astro::StateSpec::user_defined_elements_size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="45" column="27" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="45" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1StateSpec_1a6b898f6a0c1e8a5d0efb2e31c4561dec" prot="public" static="no" consteval="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>astrea::astro::StateSpec::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="49" column="27" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="49" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1StateSpec_1adaecd74959acebe2c012d5e2b034bd04" prot="public" static="no" consteval="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::has_attitude</definition>
+        <argsstring>() const</argsstring>
+        <name>has_attitude</name>
+        <qualifiedname>astrea::astro::StateSpec::has_attitude</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="53" column="20" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="53" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1StateSpec_1a3155372b472978eace1105313d8777d3" prot="public" static="no" consteval="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::StateSpec&lt; OrbitalElements_T, Attitude_T, UserDefinedElements_T &gt;::has_user_defined_elements</definition>
+        <argsstring>() const</argsstring>
+        <name>has_user_defined_elements</name>
+        <qualifiedname>astrea::astro::StateSpec::has_user_defined_elements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="54" column="20" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="54" bodyend="54"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="33" column="1" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="33" bodyend="55"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1a7e67f3a25b05e20fcdd9913a9a39be24" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>Attitude</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1acaf14dba17cc6e8f195984e94b0ea7e2" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>attitude_size</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1ad0eda0668af6939432f331910c9bf3f7" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>frame</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1adaecd74959acebe2c012d5e2b034bd04" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>has_attitude</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1a3155372b472978eace1105313d8777d3" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>has_user_defined_elements</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1a9c4d915b9b3f99603edc772cad2e5a32" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>id</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1ac76bcc8ce9083c395ec022bae5e8742a" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>orbital_elements_size</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1aed314a45ba6099b9d6744bd72e012bc4" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>OrbitalElements</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1a6b898f6a0c1e8a5d0efb2e31c4561dec" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>size</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1a7e9916cd8e7f4a5435ff3886fa91febe" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>user_defined_elements_size</name></member>
+      <member refid="structastrea_1_1astro_1_1StateSpec_1a5dc9dfdaa6490cd51c15feb15a46b08e" prot="public" virt="non-virtual"><scope>astrea::astro::StateSpec</scope><name>UserDefinedElements</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

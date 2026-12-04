@@ -20,8 +20,8 @@
 // astro
 #include <astro/astro.fwd.hpp>
 #include <astro/frames/definitions.hpp>
-#include <astro/frames/framework/CartesianVector.hpp>
-#include <astro/frames/framework/frame_concepts.hpp>
+#include <astro/frames/framework.hpp>
+#include <astro/state/framework/AngularElementsInterface.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
 #include <astro/systems/system_concepts.hpp>
 #include <astro/systems/system_utilities.hpp>
@@ -29,95 +29,6 @@
 
 namespace astrea {
 namespace astro {
-
-template <IsCelestialBody auto _body_>
-class Geocentric {
-
-    template <IsCelestialBody auto body>
-    friend std::ostream& operator<<(std::ostream&, Geocentric<body> const&);
-
-  public:
-    static constexpr auto body          = _body_; 
-    static constexpr auto _icrf_frame_  = make_frame(_body_, axes::icrf); 
-    static constexpr auto _fixed_frame_ = get_body_fixed_frame<_body_>(); 
-
-    Geocentric(Unitless scale = 0.0 * astrea::detail::unitless) :
-        _latitude(scale * astrea::detail::angle_unit),
-        _longitude(scale * astrea::detail::angle_unit),
-        _altitude(scale * astrea::detail::distance_unit)
-    {
-    }
-
-    Geocentric(const Angle& latitude, const Angle& longitude, const Distance& altitude) :
-        _latitude(latitude),
-        _longitude(longitude),
-        _altitude(altitude)
-    {
-    }
-
-    template <auto _frame_>
-        requires(equivalent(_frame_, make_frame(_body_, axes::icrf)))
-    Geocentric(const RadiusVector<_frame_>& r, const Date& date);
-
-    Geocentric(const RadiusVector<_fixed_frame_>& r);
-
-    template <IsOrbitalElements T>
-    Geocentric(const T& elements, const Date& date)
-    {
-        static const GravParam mu = get_mu<_body_>();
-        *this = Geocentric<_body_>(Cartesian<T::frame>(elements, mu).get_position().template in_frame<_fixed_frame_>(date));
-    }
-
-    Geocentric(const Geocentric<_body_>&);
-
-    Geocentric(Geocentric<_body_>&&) noexcept;
-
-    Geocentric<_body_>& operator=(Geocentric<_body_>&&) noexcept;
-
-    Geocentric<_body_>& operator=(const Geocentric<_body_>&);
-
-    ~Geocentric() = default;
-
-    bool operator==(const Geocentric<_body_>& other) const;
-
-    bool operator!=(const Geocentric<_body_>& other) const;
-
-    Geocentric<_body_> operator+(const Geocentric<_body_>& other) const;
-
-    Geocentric<_body_>& operator+=(const Geocentric<_body_>& other);
-
-    Geocentric<_body_> operator-(const Geocentric<_body_>& other) const;
-
-    Geocentric<_body_>& operator-=(const Geocentric<_body_>& other);
-
-    Geocentric<_body_> operator*(const Unitless& multiplier) const;
-
-    Geocentric<_body_>& operator*=(const Unitless& multiplier);
-
-    std::vector<Unitless> operator/(const Geocentric<_body_>& other) const;
-
-    Geocentric<_body_> operator/(const Unitless& divisor) const;
-
-    Geocentric<_body_>& operator/=(const Unitless& divisor);
-
-    RadiusVector<_fixed_frame_> get_position() const;
-
-    RadiusVector<_icrf_frame_> get_position(const Date& date) const;
-
-    const Angle& get_latitude() const { return _latitude; }
-
-    const Angle& get_longitude() const { return _longitude; }
-
-    const Distance& get_altitude() const { return _altitude; }
-
-    Geocentric<_body_>
-        interpolate(const Time& thisTime, const Time& otherTime, const Geocentric<_body_>& other, const Time& targetTime) const;
-
-  private:
-    Angle _latitude;    
-    Angle _longitude;   
-    Distance _altitude; 
-};
 
 template <IsCelestialBody auto body>
 inline constexpr Distance calculate_geocentric_radius(const Angle& lat)
@@ -133,48 +44,91 @@ inline constexpr Distance calculate_geocentric_radius(const Angle& lat)
     return sqrt((pow<4>(a) * cosLatSq + pow<4>(b) * sinLatSq) / (pow<2>(a) * cosLatSq + pow<2>(b) * sinLatSq));
 }
 
-template <IsFrame auto frame>
-    requires(IsBodyFixedFrame<decltype(frame)>)
-inline constexpr std::tuple<Angle, Angle, Distance> convert_body_fixed_to_geocentric(const RadiusVector<frame>& rEcef)
-{
-    using math::atan2;
-    using mp_units::sqrt;
+template <IsCelestialBody auto _body_>
+class Geocentric : public AngularElementsInterface<Geocentric<_body_>, _body_, Angle, Angle, Distance> {
 
-    const Distance& x = rEcef[0];
-    const Distance& y = rEcef[1];
-    const Distance& z = rEcef[2];
-    const Distance R  = rEcef.norm();
+    using BaseType = AngularElementsInterface<Geocentric<_body_>, _body_, Angle, Angle, Distance>;
 
-    const Distance rho = sqrt(x * x + y * y);
+    friend std::ostream& operator<<(std::ostream& os, Geocentric const& elements)
+    {
+        using mp_units::si::unit_symbols::deg;
 
-    const Angle longitude = atan2(y, x);
-    const Angle latitude  = atan2(z, rho);
+        os << "[";
+        os << elements.get_latitude().in(deg) << ", ";
+        os << elements.get_longitude().in(deg);
+        if (elements.get_altitude() != 0.0) { os << ", " << elements.get_altitude(); }
+        os << "] (Geocentric)";
+        return os;
+    }
 
-    const Distance rGeocentric = calculate_geocentric_radius<decltype(frame)::origin>(latitude);
-    const Distance altitude    = R - rGeocentric;
+  public:
+    template <IsCelestialBody auto B>
+    using Self = Geocentric<B>; // For introspection
+    using BaseType::BaseType;   // Inherit constructors from the base class
+    using BaseType::operator=;  // Inherit assignment operator from the base class
 
-    return { latitude, longitude, altitude };
-}
+    Geocentric() = default;
 
+    ~Geocentric() = default;
 
-template <IsFrame auto _frame_>
-    requires(IsBodyFixedFrame<decltype(_frame_)>)
-inline constexpr RadiusVector<_frame_> convert_geocentric_to_body_fixed(const Angle& lat, const Angle& lon, const Distance& alt)
-{
-    using math::cos;
-    using math::sin;
+    inline constexpr const Angle& get_latitude() const { return this->template get<0>(); }
 
-    const Distance rGeocentric = calculate_geocentric_radius<decltype(_frame_)::origin>(lat);
-    const Distance R           = rGeocentric + alt;
+    inline constexpr const Angle& get_longitude() const { return this->template get<1>(); }
 
-    // Ecef coordinates
-    return { R * cos(lat) * cos(lon), R * cos(lat) * sin(lon), R * sin(lat) };
-}
+    inline constexpr const Distance& get_altitude() const { return this->template get<2>(); }
+
+    inline constexpr Angle& get_latitude() { return this->template get<0>(); }
+
+    inline constexpr Angle& get_longitude() { return this->template get<1>(); }
+
+    inline constexpr Distance& get_altitude() { return this->template get<2>(); }
+
+    inline void set_latitude(const Angle& latitude) { this->template get<0>() = latitude; }
+
+    inline void set_longitude(const Angle& longitude) { this->template get<1>() = longitude; }
+
+    inline void set_altitude(const Distance& altitude) { this->template get<2>() = altitude; }
+
+    template <IsFrame auto frame>
+        requires(equivalent(frame, BaseType::_fixed_frame_))
+    static inline constexpr std::tuple<Angle, Angle, Distance> from_body_fixed(const RadiusVector<frame>& rEcef)
+    {
+        using math::atan2;
+        using mp_units::sqrt;
+
+        const Distance& x = rEcef[0];
+        const Distance& y = rEcef[1];
+        const Distance& z = rEcef[2];
+        const Distance R  = rEcef.norm();
+
+        const Distance rho = sqrt(x * x + y * y);
+
+        const Angle longitude = atan2(y, x);
+        const Angle latitude  = atan2(z, rho);
+
+        const Distance rGeocentric = calculate_geocentric_radius<_body_>(latitude);
+        const Distance altitude    = R - rGeocentric;
+
+        return { latitude, longitude, altitude };
+    }
+
+    template <IsFrame auto frame>
+        requires(equivalent(frame, BaseType::_fixed_frame_))
+    inline constexpr RadiusVector<frame> convert_geocentric_to_body_fixed(const Angle& lat, const Angle& lon, const Distance& alt)
+    {
+        using math::cos;
+        using math::sin;
+
+        const Distance rGeocentric = calculate_geocentric_radius<_body_>(lat);
+        const Distance R           = rGeocentric + alt;
+
+        // Ecef coordinates
+        return { R * cos(lat) * cos(lon), R * cos(lat) * sin(lon), R * sin(lat) };
+    }
+};
 
 } // namespace astro
 } // namespace astrea
-
-#include <astro/state/angular_elements/Geocentric.ipp>
 ```
 
 

@@ -16,6 +16,7 @@ _Class representing a_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _st
 
 
 
+Inherits the following classes: [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularElementsInterface.md)
 
 
 
@@ -30,19 +31,54 @@ _Class representing a_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _st
 
 
 
-
-
-
-
-
-
-## Public Static Attributes
+## Public Types
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**\_fixed\_frame\_**](#variable-_fixed_frame_)   = `get\_body\_fixed\_frame&lt;\_body\_&gt;()`<br>_Body-fixed rotating frame._  |
-|  constexpr auto | [**\_icrf\_frame\_**](#variable-_icrf_frame_)   = `make\_frame(\_body\_, [**axes::icrf**](structastrea_1_1astro_1_1axes_1_1icrf.md))`<br>_Inertial frame for the body._  |
-|  constexpr auto | [**body**](#variable-body)   = `\_body\_`<br>_The celestial body of this_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state._ |
+| typedef [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md#function-geodetic)&lt; B &gt; | [**Self**](#typedef-self)  <br> |
+
+
+## Public Types inherited from astrea::astro::AngularElementsInterface
+
+See [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+| typedef void | [**AngularElementsTag**](classastrea_1_1astro_1_1AngularElementsInterface.md#typedef-angularelementstag)  <br>_Tag type used by_ IsAngularElementsImpl _concept detection._ |
+| typedef [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md)&lt; sizeof...(Elements\_T), 1, Elements\_T... &gt; | [**ArrayType**](classastrea_1_1astro_1_1AngularElementsInterface.md#typedef-arraytype)  <br>_The underlying array type representing the orbital elements._  |
+
+
+
+
+
+
+
+
+
+
+
+
+## Public Static Attributes inherited from astrea::astro::AngularElementsInterface
+
+See [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  auto | [**\_fixed\_frame\_**](classastrea_1_1astro_1_1AngularElementsInterface.md#variable-_fixed_frame_)   = `[**get\_body\_fixed\_frame**](namespaceastrea_1_1astro.md#function-get_body_fixed_frame)&lt;\_body\_&gt;()`<br>_Body-fixed rotating frame._  |
+|  auto | [**\_icrf\_frame\_**](classastrea_1_1astro_1_1AngularElementsInterface.md#variable-_icrf_frame_)   = `make\_frame(\_body\_, [**axes::icrf**](structastrea_1_1astro_1_1axes_1_1icrf.md))`<br>_Inertial frame for the body._  |
+|  auto | [**body**](classastrea_1_1astro_1_1AngularElementsInterface.md#variable-body)   = `\_body\_`<br>_The central body of this angular element set._  |
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -61,33 +97,108 @@ _Class representing a_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _st
 
 | Type | Name |
 | ---: | :--- |
-|   | [**Geodetic**](#function-geodetic-17) (Unitless scale=0.0 \*astrea::detail::unitless) <br>_Default constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._ |
-|   | [**Geodetic**](#function-geodetic-27) (const Angle & latitude, const Angle & longitude, const Distance & altitude) <br>_Constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _with latitude, longitude, and altitude._ |
-|   | [**Geodetic**](#function-geodetic-37) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _from a radius vector in any inertial frame centred on the same body._ |
-|   | [**Geodetic**](#function-geodetic-47) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; [**\_fixed\_frame\_**](classastrea_1_1astro_1_1Geodetic.md#variable-_fixed_frame_) &gt; & r) <br>_Constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _from a radius vector in the body-fixed frame._ |
-|   | [**Geodetic**](#function-geodetic-57) (const T & elements, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _from orbital elements._ |
-|   | [**Geodetic**](#function-geodetic-67) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other) <br>_Copy constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._ |
-|   | [**Geodetic**](#function-geodetic-77) ([**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; && other) noexcept<br>_Move constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._ |
-|  const Distance & | [**get\_altitude**](#function-get_altitude) () const<br>_Get the altitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
-|  const Angle & | [**get\_latitude**](#function-get_latitude) () const<br>_Get the latitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
-|  const Angle & | [**get\_longitude**](#function-get_longitude) () const<br>_Get the longitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
-|  [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; [**\_fixed\_frame\_**](classastrea_1_1astro_1_1Geodetic.md#variable-_fixed_frame_) &gt; | [**get\_position**](#function-get_position-12) () const<br>_Converts the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector to a position in the body-fixed frame._ |
-|  [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; [**\_icrf\_frame\_**](classastrea_1_1astro_1_1Geodetic.md#variable-_icrf_frame_) &gt; | [**get\_position**](#function-get_position-22) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) const<br>_Converts the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector to a position in the body's inertial frame._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other, const Time & targetTime) const<br>_Interpolates between two_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _states at a given time._ |
-|  bool | [**operator!=**](#function-operator) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other) const<br>_Compares two_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _objects for inequality._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) | [**operator\***](#function-operator_1) (const Unitless & multiplier) const<br>_Multiplies the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by a scalar._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) & | [**operator\*=**](#function-operator_2) (const Unitless & multiplier) <br>_Multiplies the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by a scalar._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) | [**operator+**](#function-operator_3) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other) const<br>_Adds two_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _objects._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) & | [**operator+=**](#function-operator_4) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other) <br>_Adds another_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _object to the current one._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) | [**operator-**](#function-operator-) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other) const<br>_Subtracts another_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _object from the current one._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) & | [**operator-=**](#function-operator-_1) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other) <br>_Subtracts another_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _object from the current one._ |
-|  std::vector&lt; Unitless &gt; | [**operator/**](#function-operator_5) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other) const<br>_Divides the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by another_[_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _object._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) | [**operator/**](#function-operator_6) (const Unitless & divisor) const<br>_Divides the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by a scalar._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) & | [**operator/=**](#function-operator_7) (const Unitless & divisor) <br>_Divides the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by a scalar._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) & | [**operator=**](#function-operator_8) ([**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; && other) noexcept<br>_Move assignment operator for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._ |
-|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) & | [**operator=**](#function-operator_9) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other) <br>_Copy assignment operator for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._ |
-|  bool | [**operator==**](#function-operator_10) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)&lt; \_body\_ &gt; & other) const<br>_Compares two_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _objects for equality._ |
+|   | [**Geodetic**](#function-geodetic) () = default<br>_Default constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._ |
+|  const Distance & | [**get\_altitude**](#function-get_altitude-12) () const<br>_Get the altitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
+|  Distance & | [**get\_altitude**](#function-get_altitude-22) () <br>_Get the altitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
+|  const Angle & | [**get\_latitude**](#function-get_latitude-12) () const<br>_Get the latitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
+|  Angle & | [**get\_latitude**](#function-get_latitude-22) () <br>_Get the latitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
+|  const Angle & | [**get\_longitude**](#function-get_longitude-12) () const<br>_Get the longitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
+|  Angle & | [**get\_longitude**](#function-get_longitude-22) () <br>_Get the longitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
+|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md#function-geodetic)&lt; \_body\_ &gt; & | [**operator=**](#function-operator) (const [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md#function-geodetic)&lt; \_body\_ &gt; & other) <br>_Copy assignment operator for the Derived\_T._  |
+|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md#function-geodetic)&lt; \_body\_ &gt; & | [**operator=**](#function-operator_1) ([**Geodetic**](classastrea_1_1astro_1_1Geodetic.md#function-geodetic)&lt; \_body\_ &gt; && other) noexcept<br>_Move assignment operator for the Derived\_T._  |
+|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md#function-geodetic)&lt; \_body\_ &gt; & | [**operator=**](#function-operator_2) (const Derived\_U & other) <br>_Copy assignment operator for compatible Derived\_Ts._  |
+|  [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md#function-geodetic)&lt; \_body\_ &gt; & | [**operator=**](#function-operator_3) (Derived\_U && other) noexcept<br>_Move assignment operator for compatible Derived\_Ts._  |
+|  void | [**set\_altitude**](#function-set_altitude) (const Distance & altitude) <br>_Set the altitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
+|  void | [**set\_latitude**](#function-set_latitude) (const Angle & latitude) <br>_Set the latitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
+|  void | [**set\_longitude**](#function-set_longitude) (const Angle & longitude) <br>_Set the longitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._ |
 |   | [**~Geodetic**](#function-geodetic) () = default<br>_Default destructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._ |
+
+
+## Public Functions inherited from astrea::astro::AngularElementsInterface
+
+See [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  constexpr | [**AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-angularelementsinterface-17) () = default<br>_Default constructor for AngularElements._  |
+|  constexpr | [**AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-angularelementsinterface-27) (const Elements\_T &... elements) <br>_Constructor for AngularElements with specified elements._  |
+|  constexpr | [**AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-angularelementsinterface-37) (const [**ArrayType**](classastrea_1_1astro_1_1AngularElementsInterface.md#typedef-arraytype) & elements) <br>_Constructor for AngularElements with an existing array of elements._  |
+|  constexpr | [**AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-angularelementsinterface-47) ([**ArrayType**](classastrea_1_1astro_1_1AngularElementsInterface.md#typedef-arraytype) && elements) <br>_Constructor for AngularElements by moving an existing array of elements._  |
+|   | [**AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-angularelementsinterface-57) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Constructor for Derived\_T from any inertial radius vector centred on the same body._  |
+|   | [**AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-angularelementsinterface-67) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; [**\_fixed\_frame\_**](classastrea_1_1astro_1_1AngularElementsInterface.md#variable-_fixed_frame_) &gt; & r) <br>_Constructor for Derived\_T from a body-fixed radius vector._  |
+|   | [**AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-angularelementsinterface-77) (const T & elements, const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Constructor for Derived\_T from orbital elements._  |
+|  auto | [**dot**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-dot) (const Derived\_U & other) const<br>_Dot product between compatible Derived\_Ts._  |
+|  auto | [**force\_to\_double\_vector**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-force_to_double_vector) () const<br>_Flatten the Derived\_T to a 1D vector of doubles._  |
+|  auto | [**force\_to\_element\_array**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-force_to_element_array) () const<br>_Convert the Derived\_T to a raw_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|  [**ArrayType::TupleType**](structastrea_1_1astro_1_1ElementMatrix.md#typedef-tupletype) | [**force\_to\_tuple**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-force_to_tuple) () const<br>_Convert the Derived\_T to a raw tuple._  |
+|  auto & | [**get**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-get-12) () <br>_Access an element of the array by its flat index._  |
+|  const auto & | [**get**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-get-22) () const<br>_Access an element of the array by its flat index (const version)._  |
+|  [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; [**\_fixed\_frame\_**](classastrea_1_1astro_1_1AngularElementsInterface.md#variable-_fixed_frame_) &gt; | [**get\_position**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-get_position-12) () const<br>_Converts the Derived\_T state to a body-fixed radius vector._  |
+|  [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; [**\_icrf\_frame\_**](classastrea_1_1astro_1_1AngularElementsInterface.md#variable-_icrf_frame_) &gt; | [**get\_position**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-get_position-22) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) const<br>_Converts the Derived\_T state to an inertial radius vector._  |
+|  Derived\_T | [**interpolate**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-interpolate) (const Time & thisTime, const Time & otherTime, const Derived\_T & other, const Time & targetTime) const<br>_Interpolates between two_ [_**AngularElementsInterface**_](classastrea_1_1astro_1_1AngularElementsInterface.md) _states at a given time._ |
+|  Derived\_T | [**operator\***](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator) (const T & scalar) const<br>_Inequality comparison between equivalent Derived\_Ts._  |
+|  auto | [**operator\***](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_1) (const T & scalar) const<br> |
+|  Derived\_T & | [**operator\*=**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_2) (const T & scalar) <br>_Multiplication assignment by a scalar._  |
+|  Derived\_T | [**operator+**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_3) (const Derived\_U & other) const<br>_Addition between equivalent Derived\_Ts._  |
+|  Derived\_T & | [**operator+=**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_4) (const Derived\_U & other) <br>_Addition assignment between equivalent Derived\_Ts._  |
+|  Derived\_T | [**operator-**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator-) () const<br>_Unary negation of the Derived\_T._  |
+|  Derived\_T | [**operator-**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator-_1) (const Derived\_U & other) const<br>_Subtraction between equivalent Derived\_Ts._  |
+|  Derived\_T & | [**operator-=**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator-_2) (const Derived\_U & other) <br>_Subtraction assignment between equivalent Derived\_Ts._  |
+|  Derived\_T | [**operator/**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_5) (const T & scalar) const<br>_Division by a scalar._  |
+|  auto | [**operator/**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_6) (const T & scalar) const<br> |
+|  Derived\_T & | [**operator/=**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_7) (const T & scalar) <br>_Division assignment by a scalar._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_8) (const Derived\_T & other) <br>_Copy assignment operator for the Derived\_T._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_9) (Derived\_T && other) noexcept<br>_Move assignment operator for the Derived\_T._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_10) (const Derived\_U & other) <br>_Copy assignment operator for compatible Derived\_Ts._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-operator_11) (Derived\_U && other) noexcept<br>_Move assignment operator for compatible Derived\_Ts._  |
+|  auto | [**transpose**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-transpose) () const<br>_Transpose of the Derived\_T._  |
+| virtual constexpr | [**~AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-angularelementsinterface) () = default<br>_Virtual destructor for AngularElements._  |
+
+
+## Public Static Functions
+
+| Type | Name |
+| ---: | :--- |
+|  std::tuple&lt; Angle, Angle, Distance &gt; | [**from\_body\_fixed**](#function-from_body_fixed) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; frame &gt; & rBodyFixed) <br>_Convert a vector from ECEF (Earth-Centered Earth-Fixed) to LLA (Latitude, Longitude, Altitude) coordinates._  |
+|  [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; frame &gt; | [**to\_body\_fixed**](#function-to_body_fixed) (const Angle & lat, const Angle & lon, const Distance & alt) <br>_Convert a vector from LLA (Latitude, Longitude, Altitude) to ECEF (Earth-Centered Earth-Fixed) coordinates._  |
+
+
+## Public Static Functions inherited from astrea::astro::AngularElementsInterface
+
+See [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  Derived\_T | [**from\_double\_vector**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create a Derived\_T from a std::vector of doubles._  |
+
+
+
+
+
+
+
+
+
+
+
+
+## Protected Attributes inherited from astrea::astro::AngularElementsInterface
+
+See [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  [**ArrayType**](classastrea_1_1astro_1_1AngularElementsInterface.md#typedef-arraytype) | [**\_elements**](classastrea_1_1astro_1_1AngularElementsInterface.md#variable-_elements)  <br>_The underlying Derived\_T representing the orbital elements._  |
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -133,44 +244,15 @@ This class encapsulates the latitude, longitude, and altitude of a position in g
 
 
     
-## Public Static Attributes Documentation
+## Public Types Documentation
 
 
 
 
-### variable \_fixed\_frame\_ 
+### typedef Self 
 
-_Body-fixed rotating frame._ 
 ```C++
-constexpr auto astrea::astro::Geodetic< _body_ >::_fixed_frame_;
-```
-
-
-
-
-<hr>
-
-
-
-### variable \_icrf\_frame\_ 
-
-_Inertial frame for the body._ 
-```C++
-constexpr auto astrea::astro::Geodetic< _body_ >::_icrf_frame_;
-```
-
-
-
-
-<hr>
-
-
-
-### variable body 
-
-_The celestial body of this_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state._
-```C++
-constexpr auto astrea::astro::Geodetic< _body_ >::body;
+using astrea::astro::Geodetic< _body_ >::Self =  Geodetic<B>;
 ```
 
 
@@ -182,13 +264,11 @@ constexpr auto astrea::astro::Geodetic< _body_ >::body;
 
 
 
-### function Geodetic [1/7]
+### function Geodetic 
 
 _Default constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._
 ```C++
-inline astrea::astro::Geodetic::Geodetic (
-    Unitless scale=0.0 *astrea::detail::unitless
-) 
+astrea::astro::Geodetic::Geodetic () = default
 ```
 
 
@@ -202,189 +282,7 @@ Initializes the [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) state vector
 
 
 
-### function Geodetic [2/7]
-
-_Constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _with latitude, longitude, and altitude._
-```C++
-inline astrea::astro::Geodetic::Geodetic (
-    const Angle & latitude,
-    const Angle & longitude,
-    const Distance & altitude
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `latitude` [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) latitude 
-* `longitude` Longitude 
-* `altitude` Altitude 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function Geodetic [3/7]
-
-_Constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _from a radius vector in any inertial frame centred on the same body._
-```C++
-template<auto _frame_>
-astrea::astro::Geodetic::Geodetic (
-    const RadiusVector < _frame_ > & r,
-    const Date & date
-) 
-```
-
-
-
-Accepts any frame whose origin matches _body_ and whose axis is the ICRF axis, so that both the canonical named frame (e.g. [**frames::earth::icrf**](structastrea_1_1astro_1_1frames_1_1earth_1_1icrf.md)) and the synthetic frame produced by make\_frame(_body_, [**axes::icrf**](structastrea_1_1astro_1_1axes_1_1icrf.md)) are accepted.
-
-
-
-
-**Template parameters:**
-
-
-* `_frame_` The inertial frame of the radius vector. 
-
-
-
-**Parameters:**
-
-
-* `r` Radius vector in an ICRF-axis frame centred on the body. 
-* `date` Epoch date used to convert inertial to body-fixed. 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function Geodetic [4/7]
-
-_Constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _from a radius vector in the body-fixed frame._
-```C++
-astrea::astro::Geodetic::Geodetic (
-    const RadiusVector < _fixed_frame_ > & r
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `r` Radius vector in the body-fixed frame. 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function Geodetic [5/7]
-
-_Constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _from orbital elements._
-```C++
-template<IsOrbitalElements T>
-inline astrea::astro::Geodetic::Geodetic (
-    const T & elements,
-    const Date & date
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `elements` Orbital elements 
-* `date` Epoch date 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function Geodetic [6/7]
-
-_Copy constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._
-```C++
-astrea::astro::Geodetic::Geodetic (
-    const Geodetic < _body_ > & other
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function Geodetic [7/7]
-
-_Move constructor for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._
-```C++
-astrea::astro::Geodetic::Geodetic (
-    Geodetic < _body_ > && other
-) noexcept
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function get\_altitude 
+### function get\_altitude [1/2]
 
 _Get the altitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._
 ```C++
@@ -409,7 +307,32 @@ const Distance& Reference to the altitude component of the [**Geodetic**](classa
 
 
 
-### function get\_latitude 
+### function get\_altitude [2/2]
+
+_Get the altitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._
+```C++
+inline Distance & astrea::astro::Geodetic::get_altitude () 
+```
+
+
+
+
+
+**Returns:**
+
+const Distance& Reference to the altitude component of the [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_latitude [1/2]
 
 _Get the latitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._
 ```C++
@@ -434,7 +357,32 @@ const Angle& Reference to the latitude component of the [**Geodetic**](classastr
 
 
 
-### function get\_longitude 
+### function get\_latitude [2/2]
+
+_Get the latitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._
+```C++
+inline Angle & astrea::astro::Geodetic::get_latitude () 
+```
+
+
+
+
+
+**Returns:**
+
+const Angle& Reference to the latitude component of the [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_longitude [1/2]
 
 _Get the longitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._
 ```C++
@@ -459,11 +407,11 @@ const Angle& Reference to the longitude component of the [**Geodetic**](classast
 
 
 
-### function get\_position [1/2]
+### function get\_longitude [2/2]
 
-_Converts the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector to a position in the body-fixed frame._
+_Get the longitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._
 ```C++
-RadiusVector < _fixed_frame_ > astrea::astro::Geodetic::get_position () const
+inline Angle & astrea::astro::Geodetic::get_longitude () 
 ```
 
 
@@ -472,428 +420,7 @@ RadiusVector < _fixed_frame_ > astrea::astro::Geodetic::get_position () const
 
 **Returns:**
 
-RadiusVector in the body-fixed frame. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function get\_position [2/2]
-
-_Converts the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector to a position in the body's inertial frame._
-```C++
-RadiusVector < _icrf_frame_ > astrea::astro::Geodetic::get_position (
-    const Date & date
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `date` Epoch date used to convert body-fixed to inertial. 
-
-
-
-**Returns:**
-
-RadiusVector in the body's inertial frame. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function interpolate 
-
-_Interpolates between two_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _states at a given time._
-```C++
-Geodetic astrea::astro::Geodetic::interpolate (
-    const Time & thisTime,
-    const Time & otherTime,
-    const Geodetic < _body_ > & other,
-    const Time & targetTime
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `thisTime` Time of the current state 
-* `otherTime` Time of the other state 
-* `other` Other [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) state to interpolate with 
-* `targetTime` Target time for interpolation 
-
-
-
-**Returns:**
-
-[**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) Interpolated [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) state at the target time. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator!= 
-
-_Compares two_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _objects for inequality._
-```C++
-bool astrea::astro::Geodetic::operator!= (
-    const Geodetic < _body_ > & other
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
-
-
-
-**Returns:**
-
-true if the two [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) objects are not equal 
-
-
-
-
-**Returns:**
-
-false if the two [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) objects are equal 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator\* 
-
-_Multiplies the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by a scalar._
-```C++
-Geodetic astrea::astro::Geodetic::operator* (
-    const Unitless & multiplier
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `multiplier` Scalar value to multiply with 
-
-
-
-**Returns:**
-
-Resultant [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) after multiplication. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator\*= 
-
-_Multiplies the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by a scalar._
-```C++
-Geodetic & astrea::astro::Geodetic::operator*= (
-    const Unitless & multiplier
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `multiplier` Scalar value to multiply with 
-
-
-
-**Returns:**
-
-Reference to the current [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object after multiplication. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator+ 
-
-_Adds two_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _objects._
-```C++
-Geodetic astrea::astro::Geodetic::operator+ (
-    const Geodetic < _body_ > & other
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
-
-
-
-**Returns:**
-
-Resultant [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) sum. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator+= 
-
-_Adds another_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _object to the current one._
-```C++
-Geodetic & astrea::astro::Geodetic::operator+= (
-    const Geodetic < _body_ > & other
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
-
-
-
-**Returns:**
-
-Reference to the current [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object after addition. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator- 
-
-_Subtracts another_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _object from the current one._
-```C++
-Geodetic astrea::astro::Geodetic::operator- (
-    const Geodetic < _body_ > & other
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
-
-
-
-**Returns:**
-
-Resultant [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) difference. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator-= 
-
-_Subtracts another_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _object from the current one._
-```C++
-Geodetic & astrea::astro::Geodetic::operator-= (
-    const Geodetic < _body_ > & other
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
-
-
-
-**Returns:**
-
-Reference to the current [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object after subtraction. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator/ 
-
-_Divides the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by another_[_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _object._
-```C++
-std::vector< Unitless > astrea::astro::Geodetic::operator/ (
-    const Geodetic < _body_ > & other
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
-
-
-
-**Returns:**
-
-Resultant vector of unitless values after division. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator/ 
-
-_Divides the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by a scalar._
-```C++
-Geodetic astrea::astro::Geodetic::operator/ (
-    const Unitless & divisor
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `divisor` Scalar value to divide with 
-
-
-
-**Returns:**
-
-Resultant [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) after division. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator/= 
-
-_Divides the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector by a scalar._
-```C++
-Geodetic & astrea::astro::Geodetic::operator/= (
-    const Unitless & divisor
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `divisor` Scalar value to divide with 
-
-
-
-**Returns:**
-
-Reference to the current [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object after division. 
+const Angle& Reference to the longitude component of the [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) state vector. 
 
 
 
@@ -907,9 +434,43 @@ Reference to the current [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) obj
 
 ### function operator= 
 
-_Move assignment operator for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._
+_Copy assignment operator for the Derived\_T._ 
 ```C++
-Geodetic & astrea::astro::Geodetic::operator= (
+inline Geodetic < _body_ > & astrea::astro::Geodetic::operator= (
+    const Geodetic < _body_ > & other
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `other` The Derived\_T to copy from. 
+
+
+
+**Returns:**
+
+A reference to the assigned Derived\_T. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function operator= 
+
+_Move assignment operator for the Derived\_T._ 
+```C++
+inline Geodetic < _body_ > & astrea::astro::Geodetic::operator= (
     Geodetic < _body_ > && other
 ) noexcept
 ```
@@ -921,13 +482,13 @@ Geodetic & astrea::astro::Geodetic::operator= (
 **Parameters:**
 
 
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
+* `other` The Derived\_T to move from. 
 
 
 
 **Returns:**
 
-[**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)& Reference to the current object 
+A reference to the assigned Derived\_T. 
 
 
 
@@ -941,10 +502,10 @@ Geodetic & astrea::astro::Geodetic::operator= (
 
 ### function operator= 
 
-_Copy assignment operator for_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _._
+_Copy assignment operator for compatible Derived\_Ts._ 
 ```C++
-Geodetic & astrea::astro::Geodetic::operator= (
-    const Geodetic < _body_ > & other
+inline Geodetic < _body_ > & astrea::astro::Geodetic::operator= (
+    const Derived_U & other
 ) 
 ```
 
@@ -952,16 +513,23 @@ Geodetic & astrea::astro::Geodetic::operator= (
 
 
 
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other Derived\_T. 
+
+
+
 **Parameters:**
 
 
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
+* `other` The Derived\_T to copy from. 
 
 
 
 **Returns:**
 
-[**Geodetic**](classastrea_1_1astro_1_1Geodetic.md)& Reference to the current object 
+A reference to the assigned Derived\_T. 
 
 
 
@@ -973,13 +541,54 @@ Geodetic & astrea::astro::Geodetic::operator= (
 
 
 
-### function operator== 
+### function operator= 
 
-_Compares two_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _objects for equality._
+_Move assignment operator for compatible Derived\_Ts._ 
 ```C++
-bool astrea::astro::Geodetic::operator== (
-    const Geodetic < _body_ > & other
-) const
+inline Geodetic < _body_ > & astrea::astro::Geodetic::operator= (
+    Derived_U && other
+) noexcept
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other Derived\_T. 
+
+
+
+**Parameters:**
+
+
+* `other` The Derived\_T to move from. 
+
+
+
+**Returns:**
+
+A reference to the assigned Derived\_T. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function set\_altitude 
+
+_Set the altitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._
+```C++
+inline void astrea::astro::Geodetic::set_altitude (
+    const Distance & altitude
+) 
 ```
 
 
@@ -989,21 +598,61 @@ bool astrea::astro::Geodetic::operator== (
 **Parameters:**
 
 
-* `other` Another [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) object 
-
-
-
-**Returns:**
-
-true if the two [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) objects are equal 
+* `altitude` The altitude to set for the [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) state vector. 
 
 
 
 
-**Returns:**
+        
 
-false if the two [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) objects are not equal 
+<hr>
 
+
+
+### function set\_latitude 
+
+_Set the latitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._
+```C++
+inline void astrea::astro::Geodetic::set_latitude (
+    const Angle & latitude
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `latitude` The latitude to set for the [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) state vector. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function set\_longitude 
+
+_Set the longitude of the_ [_**Geodetic**_](classastrea_1_1astro_1_1Geodetic.md) _state vector._
+```C++
+inline void astrea::astro::Geodetic::set_longitude (
+    const Angle & longitude
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `longitude` The longitude to set for the [**Geodetic**](classastrea_1_1astro_1_1Geodetic.md) state vector. 
 
 
 
@@ -1023,6 +672,86 @@ astrea::astro::Geodetic::~Geodetic () = default
 
 
 
+
+<hr>
+## Public Static Functions Documentation
+
+
+
+
+### function from\_body\_fixed 
+
+_Convert a vector from ECEF (Earth-Centered Earth-Fixed) to LLA (Latitude, Longitude, Altitude) coordinates._ 
+```C++
+template<IsFrame auto frame>
+static inline std::tuple< Angle, Angle, Distance > astrea::astro::Geodetic::from_body_fixed (
+    const RadiusVector < frame > & rBodyFixed
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `rEcef` The radius vector in ECEF coordinates. 
+* `requatorial` The equatorial radius of the Earth. 
+* `rPolar` The polar radius of the Earth. 
+
+
+
+**Returns:**
+
+The latitude, longitude, and altitude as a tuple. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function to\_body\_fixed 
+
+_Convert a vector from LLA (Latitude, Longitude, Altitude) to ECEF (Earth-Centered Earth-Fixed) coordinates._ 
+```C++
+template<IsFrame auto frame>
+static inline RadiusVector < frame > astrea::astro::Geodetic::to_body_fixed (
+    const Angle & lat,
+    const Angle & lon,
+    const Distance & alt
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `lat` The latitude in radians. 
+* `lon` The longitude in radians. 
+* `alt` The altitude in meters. 
+* `requatorial` The equatorial radius of the Earth. 
+* `rPolar` The polar radius of the Earth. 
+
+
+
+**Returns:**
+
+The radius vector in ECEF coordinates. 
+
+
+
+
+
+        
 
 <hr>
 

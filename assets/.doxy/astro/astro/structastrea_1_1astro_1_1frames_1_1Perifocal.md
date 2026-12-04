@@ -52,8 +52,8 @@ Inherits the following classes: [astrea::astro::DynamicFrame](structastrea_1_1as
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**parent**](#variable-parent)   = `\_parent\_`<br>_The reference frame of the_ [_**Perifocal**_](structastrea_1_1astro_1_1frames_1_1Perifocal.md) _frame._ |
-|  constexpr [**tag\_type**](structastrea_1_1astro_1_1frames_1_1Perifocal.md#typedef-tag_type) | [**tag**](#variable-tag)   = `{}`<br>_Empty frame tag satisfying IsFrame._  |
+|  auto | [**parent**](#variable-parent)   = `\_parent\_`<br>_The reference frame of the_ [_**Perifocal**_](structastrea_1_1astro_1_1frames_1_1Perifocal.md) _frame._ |
+|  [**tag\_type**](structastrea_1_1astro_1_1frames_1_1Perifocal.md#typedef-tag_type) | [**tag**](#variable-tag)   = `{}`<br>_Empty frame tag satisfying_ IsFrame _._ |
 
 
 ## Public Static Attributes inherited from astrea::astro::DynamicFrame
@@ -62,7 +62,7 @@ See [astrea::astro::DynamicFrame](structastrea_1_1astro_1_1DynamicFrame.md)
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**parent**](structastrea_1_1astro_1_1DynamicFrame.md#variable-parent)   = `\_parent\_`<br>_The reference frame of the dynamic frame._  |
+|  auto | [**parent**](structastrea_1_1astro_1_1DynamicFrame.md#variable-parent)   = `\_parent\_`<br>_The reference frame of the dynamic frame._  |
 
 
 
@@ -95,7 +95,7 @@ See [astrea::astro::DynamicFrame](structastrea_1_1astro_1_1DynamicFrame.md)
 | ---: | :--- |
 |   | [**Perifocal**](#function-perifocal-12) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; [**parent**](structastrea_1_1astro_1_1frames_1_1Perifocal.md#variable-parent) &gt; & position, const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; [**parent**](structastrea_1_1astro_1_1frames_1_1Perifocal.md#variable-parent) &gt; & velocity) <br>_Constructor for the_ [_**Perifocal**_](structastrea_1_1astro_1_1frames_1_1Perifocal.md) _frame from position, velocity, and gravitational parameter._ |
 |   | [**Perifocal**](#function-perifocal-22) () = delete<br>_Default constructor is deleted to prevent instantiation without a parent frame._  |
-|  [**DirectionCosineMatrix**](classastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; [**parent**](structastrea_1_1astro_1_1frames_1_1Perifocal.md#variable-parent), [**tag**](structastrea_1_1astro_1_1frames_1_1Perifocal.md#variable-tag) &gt; | [**get\_dcm**](#function-get_dcm) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) const<br>_Gets the Direction Cosine Matrix (DCM) for the_ [_**Perifocal**_](structastrea_1_1astro_1_1frames_1_1Perifocal.md) _frame at a given date._ |
+|  [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; [**parent**](structastrea_1_1astro_1_1frames_1_1Perifocal.md#variable-parent), [**tag**](structastrea_1_1astro_1_1frames_1_1Perifocal.md#variable-tag) &gt; | [**get\_dcm**](#function-get_dcm) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) const<br>_Gets the_ [_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _) for the_[_**Perifocal**_](structastrea_1_1astro_1_1frames_1_1Perifocal.md) _frame at a given date._ |
 
 
 ## Public Functions inherited from astrea::astro::DynamicFrame
@@ -211,7 +211,7 @@ using astrea::astro::frames::Perifocal< _parent_ >::tag_type =  PerifocalTag<_pa
 
 _The reference frame of the_ [_**Perifocal**_](structastrea_1_1astro_1_1frames_1_1Perifocal.md) _frame._
 ```C++
-constexpr auto astrea::astro::frames::Perifocal< _parent_ >::parent;
+auto astrea::astro::frames::Perifocal< _parent_ >::parent;
 ```
 
 
@@ -223,9 +223,9 @@ constexpr auto astrea::astro::frames::Perifocal< _parent_ >::parent;
 
 ### variable tag 
 
-_Empty frame tag satisfying IsFrame._ 
+_Empty frame tag satisfying_ IsFrame _._
 ```C++
-constexpr tag_type astrea::astro::frames::Perifocal< _parent_ >::tag;
+tag_type astrea::astro::frames::Perifocal< _parent_ >::tag;
 ```
 
 
@@ -282,7 +282,7 @@ astrea::astro::frames::Perifocal::Perifocal () = delete
 
 ### function get\_dcm 
 
-_Gets the Direction Cosine Matrix (DCM) for the_ [_**Perifocal**_](structastrea_1_1astro_1_1frames_1_1Perifocal.md) _frame at a given date._
+_Gets the_ [_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _) for the_[_**Perifocal**_](structastrea_1_1astro_1_1frames_1_1Perifocal.md) _frame at a given date._
 ```C++
 inline DirectionCosineMatrix < parent , tag > astrea::astro::frames::Perifocal::get_dcm (
     const Date & date
@@ -299,13 +299,13 @@ Computes the specific angular momentum vector (h = r x v, giving the W axis) and
 **Parameters:**
 
 
-* `date` The date for which the DCM is requested. Unused: the perifocal frame's orientation only depends on the (unperturbed) orbital plane and periapsis location, not on the current date. 
+* `date` The date for which the [**DCM**](namespaceastrea_1_1astro.md#typedef-dcm) is requested. Unused: the perifocal frame's orientation only depends on the (unperturbed) orbital plane and periapsis location, not on the current date. 
 
 
 
 **Returns:**
 
-DirectionCosineMatrix&lt;parent, Perifocal&gt; The DCM from parent to [**Perifocal**](structastrea_1_1astro_1_1frames_1_1Perifocal.md). 
+[**DirectionCosineMatrix&lt;parent, Perifocal&gt;**](structastrea_1_1astro_1_1DirectionCosineMatrix.md) The [**DCM**](namespaceastrea_1_1astro.md#typedef-dcm) from parent to [**Perifocal**](structastrea_1_1astro_1_1frames_1_1Perifocal.md). 
 
 
 

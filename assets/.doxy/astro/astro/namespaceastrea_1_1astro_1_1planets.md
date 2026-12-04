@@ -59,14 +59,14 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::planets::Earth**](structastrea_1_1astro_1_1planets_1_1Earth.md) | [**Earth**](#variable-earth)  <br> |
-|  [**astrea::astro::planets::Jupiter**](structastrea_1_1astro_1_1planets_1_1Jupiter.md) | [**Jupiter**](#variable-jupiter)  <br> |
-|  [**astrea::astro::planets::Mars**](structastrea_1_1astro_1_1planets_1_1Mars.md) | [**Mars**](#variable-mars)  <br> |
-|  [**astrea::astro::planets::Mercury**](structastrea_1_1astro_1_1planets_1_1Mercury.md) | [**Mercury**](#variable-mercury)  <br> |
-|  [**astrea::astro::planets::Neptune**](structastrea_1_1astro_1_1planets_1_1Neptune.md) | [**Neptune**](#variable-neptune)  <br> |
-|  [**astrea::astro::planets::Saturn**](structastrea_1_1astro_1_1planets_1_1Saturn.md) | [**Saturn**](#variable-saturn)  <br> |
-|  [**astrea::astro::planets::Uranus**](structastrea_1_1astro_1_1planets_1_1Uranus.md) | [**Uranus**](#variable-uranus)  <br> |
-|  [**astrea::astro::planets::Venus**](structastrea_1_1astro_1_1planets_1_1Venus.md) | [**Venus**](#variable-venus)  <br> |
+|  astrea::astro::planets::Earth | [**Earth**](#variable-earth)  <br> |
+|  astrea::astro::planets::Jupiter | [**Jupiter**](#variable-jupiter)  <br> |
+|  astrea::astro::planets::Mars | [**Mars**](#variable-mars)  <br> |
+|  astrea::astro::planets::Mercury | [**Mercury**](#variable-mercury)  <br> |
+|  astrea::astro::planets::Neptune | [**Neptune**](#variable-neptune)  <br> |
+|  astrea::astro::planets::Saturn | [**Saturn**](#variable-saturn)  <br> |
+|  astrea::astro::planets::Uranus | [**Uranus**](#variable-uranus)  <br> |
+|  astrea::astro::planets::Venus | [**Venus**](#variable-venus)  <br> |
 |  std::unordered\_map&lt; Option, [**Switch**](structastrea_1_1astro_1_1planets_1_1Switch.md) &gt; | [**options**](#variable-options)   = `/* multi line expression */`<br> |
 
 

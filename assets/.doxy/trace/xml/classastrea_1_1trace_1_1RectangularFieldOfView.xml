@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1trace_1_1RectangularFieldOfView" kind="class" language="C++" prot="public">
+    <compoundname>astrea::trace::RectangularFieldOfView</compoundname>
+    <basecompoundref refid="classastrea_1_1trace_1_1FieldOfView" prot="public" virt="non-virtual">astrea::trace::FieldOfView</basecompoundref>
+    <includes refid="RectangularFieldOfView_8hpp" local="no">RectangularFieldOfView.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1RectangularFieldOfView_1a56a51279c8789de6d5c562bf4d08a701" prot="private" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::trace::RectangularFieldOfView::_tanHalfCrossTrack</definition>
+        <argsstring></argsstring>
+        <name>_tanHalfCrossTrack</name>
+        <qualifiedname>astrea::trace::RectangularFieldOfView::_tanHalfCrossTrack</qualifiedname>
+        <briefdescription>
+<para>tan of the cross-track half-angle </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" line="82" column="14" bodyfile="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1RectangularFieldOfView_1a3b548c5e4ec42e3fd782179d1d8ff45e" prot="private" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::trace::RectangularFieldOfView::_tanHalfAlongTrack</definition>
+        <argsstring></argsstring>
+        <name>_tanHalfAlongTrack</name>
+        <qualifiedname>astrea::trace::RectangularFieldOfView::_tanHalfAlongTrack</qualifiedname>
+        <briefdescription>
+<para>tan of the along-track half-angle </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" line="83" column="14" bodyfile="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1RectangularFieldOfView_1aaf55bd5a5b4dc1629826198714284242" prot="private" static="no" mutable="no">
+        <type>Angle</type>
+        <definition>Angle astrea::trace::RectangularFieldOfView::_maxHalfAngle</definition>
+        <argsstring></argsstring>
+        <name>_maxHalfAngle</name>
+        <qualifiedname>astrea::trace::RectangularFieldOfView::_maxHalfAngle</qualifiedname>
+        <briefdescription>
+<para>Off-boresight angle of the rectangle&apos;s corners. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" line="84" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1RectangularFieldOfView_1a42a9eb26fa09e21dc169a54e0d3f049b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::trace::RectangularFieldOfView::RectangularFieldOfView</definition>
+        <argsstring>(const Angle &amp;halfCrossTrack, const Angle &amp;halfAlongTrack)</argsstring>
+        <name>RectangularFieldOfView</name>
+        <qualifiedname>astrea::trace::RectangularFieldOfView::RectangularFieldOfView</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>halfCrossTrack</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>halfAlongTrack</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for <ref refid="classastrea_1_1trace_1_1RectangularFieldOfView" kindref="compound">RectangularFieldOfView</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>halfCrossTrack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Half-angle of the field of view in the direction perpendicular to the along-track axis. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>halfAlongTrack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Half-angle of the field of view in the direction of the along-track axis. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" line="45" column="5" bodyfile="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.cpp" bodystart="33" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1RectangularFieldOfView_1acc437ff0b1c649e56c5b0ee30eb571cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::trace::RectangularFieldOfView::~RectangularFieldOfView</definition>
+        <argsstring>()=default</argsstring>
+        <name>~RectangularFieldOfView</name>
+        <qualifiedname>astrea::trace::RectangularFieldOfView::~RectangularFieldOfView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" line="47" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1RectangularFieldOfView_1a5e279c162bad07b977469db198894afd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool astrea::trace::RectangularFieldOfView::contains</definition>
+        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target) const override</argsstring>
+        <name>contains</name>
+        <qualifiedname>astrea::trace::RectangularFieldOfView::contains</qualifiedname>
+        <reimplements refid="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76">contains</reimplements>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <declname>boresight</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+<para>Not supported: a rectangular field of view needs the sensor orientation about the boresight. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Always. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" line="56" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1RectangularFieldOfView_1ad1415a7f671052ede7f44515fc7626b4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool astrea::trace::RectangularFieldOfView::contains</definition>
+        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;alongTrack) const override</argsstring>
+        <name>contains</name>
+        <qualifiedname>astrea::trace::RectangularFieldOfView::contains</qualifiedname>
+        <reimplements refid="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7">contains</reimplements>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <declname>boresight</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <declname>alongTrack</declname>
+        </param>
+        <briefdescription>
+<para>Checks if a target is within the rectangular field of view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>boresight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The boresight vector of the sensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The target vector to check. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alongTrack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Vector defining the along-track axis. Its component along the boresight is ignored. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true If the target is within the field of view. </para>
+</simplesect>
+<simplesect kind="return"><para>false If the target is outside the field of view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" line="70" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1RectangularFieldOfView_1a639dd965df180737543ade6621a3fbde" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>Angle</type>
+        <definition>Angle astrea::trace::RectangularFieldOfView::max_half_angle</definition>
+        <argsstring>() const override</argsstring>
+        <name>max_half_angle</name>
+        <qualifiedname>astrea::trace::RectangularFieldOfView::max_half_angle</qualifiedname>
+        <reimplements refid="classastrea_1_1trace_1_1FieldOfView_1aecfc83f0135def39939cce4108753388">max_half_angle</reimplements>
+        <briefdescription>
+<para>Largest off-boresight angle in the field of view, which is the angle to the corners. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" line="79" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" bodystart="79" bodyend="79"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Rectangular field of view defined by half-angles about the boresight. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The rectangle is aligned to an along-track axis (supplied at query time), so a target is inside the field of view when the angle between its projection onto the along-track/boresight plane and the boresight is within the along-track half-angle, and likewise for the cross-track direction. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>astrea::trace::FieldOfView</label>
+        <link refid="classastrea_1_1trace_1_1FieldOfView"/>
+      </node>
+      <node id="1">
+        <label>astrea::trace::RectangularFieldOfView</label>
+        <link refid="classastrea_1_1trace_1_1RectangularFieldOfView"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::trace::FieldOfView</label>
+        <link refid="classastrea_1_1trace_1_1FieldOfView"/>
+      </node>
+      <node id="1">
+        <label>astrea::trace::RectangularFieldOfView</label>
+        <link refid="classastrea_1_1trace_1_1RectangularFieldOfView"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" line="37" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/RectangularFieldOfView.hpp" bodystart="37" bodyend="85"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1aaf55bd5a5b4dc1629826198714284242" prot="private" virt="non-virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>_maxHalfAngle</name></member>
+      <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a3b548c5e4ec42e3fd782179d1d8ff45e" prot="private" virt="non-virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>_tanHalfAlongTrack</name></member>
+      <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a56a51279c8789de6d5c562bf4d08a701" prot="private" virt="non-virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>_tanHalfCrossTrack</name></member>
+      <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a5e279c162bad07b977469db198894afd" prot="public" virt="virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1ad1415a7f671052ede7f44515fc7626b4" prot="public" virt="virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a81d04b924ac5862bd4b38072237bc3bb" prot="public" virt="non-virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>FieldOfView</name></member>
+      <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a639dd965df180737543ade6621a3fbde" prot="public" virt="virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>max_half_angle</name></member>
+      <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a42a9eb26fa09e21dc169a54e0d3f049b" prot="public" virt="non-virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>RectangularFieldOfView</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" prot="public" virt="virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>~FieldOfView</name></member>
+      <member refid="classastrea_1_1trace_1_1RectangularFieldOfView_1acc437ff0b1c649e56c5b0ee30eb571cb" prot="public" virt="non-virtual"><scope>astrea::trace::RectangularFieldOfView</scope><name>~RectangularFieldOfView</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

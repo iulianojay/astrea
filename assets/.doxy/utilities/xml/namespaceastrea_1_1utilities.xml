@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1utilities" kind="namespace" language="C++">
     <compoundname>astrea::utilities</compoundname>
-    <innerclass refid="structastrea_1_1utilities_1_1double__wrapper" prot="public">astrea::utilities::double_wrapper</innerclass>
-    <innerclass refid="classastrea_1_1utilities_1_1f__to__string__t" prot="public">astrea::utilities::f_to_string_t</innerclass>
     <innerclass refid="classastrea_1_1utilities_1_1IdProvider" prot="public">astrea::utilities::IdProvider</innerclass>
     <innerclass refid="classastrea_1_1utilities_1_1ProgressBar" prot="public">astrea::utilities::ProgressBar</innerclass>
     <innerclass refid="classastrea_1_1utilities_1_1StopWatch" prot="public">astrea::utilities::StopWatch</innerclass>
+    <innerclass refid="structastrea_1_1utilities_1_1double__wrapper" prot="public">astrea::utilities::double_wrapper</innerclass>
+    <innerclass refid="classastrea_1_1utilities_1_1f__to__string__t" prot="public">astrea::utilities::f_to_string_t</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="string__util_8hpp_1ab0fcf94ac3be9a2e1abf8b1accbd956a" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -20,15 +20,15 @@
             <defval>char</defval>
           </param>
         </templateparamlist>
-        <type>constexpr <ref refid="classastrea_1_1utilities_1_1f__to__string__t" kindref="compound">f_to_string_t</ref>&lt; N, char_type &gt;</type>
-        <definition>constexpr f_to_string_t&lt;N, char_type&gt; astrea::utilities::f_to_string</definition>
+        <type><ref refid="classastrea_1_1utilities_1_1f__to__string__t" kindref="compound">f_to_string_t</ref>&lt; N, char_type &gt;</type>
+        <definition>f_to_string_t&lt;N, char_type&gt; astrea::utilities::f_to_string</definition>
         <argsstring></argsstring>
         <name>f_to_string</name>
         <qualifiedname>astrea::utilities::f_to_string</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>Simplifies use of <computeroutput><ref refid="classastrea_1_1utilities_1_1f__to__string__t" kindref="compound">f_to_string_t</ref></computeroutput> from <computeroutput><ref refid="classastrea_1_1utilities_1_1f__to__string__t" kindref="compound">f_to_string_t</ref>&lt;N&gt;()</computeroutput> to <computeroutput>f_to_string&lt;N&gt;</computeroutput>. </para>
+<para>Simplifies use of <computeroutput><ref refid="classastrea_1_1utilities_1_1f__to__string__t" kindref="compound">f_to_string_t</ref></computeroutput> from <computeroutput><ref refid="classastrea_1_1utilities_1_1f__to__string__t" kindref="compound">f_to_string_t</ref>&lt;N&gt;()</computeroutput> to <computeroutput><ref refid="string__util_8hpp_1ab0fcf94ac3be9a2e1abf8b1accbd956a" kindref="member">f_to_string</ref>&lt;N&gt;</computeroutput>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -65,7 +65,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/utilities/utilities/json_util.cpp" line="19" column="13" bodyfile="astrea/utilities/utilities/json_util.cpp" bodystart="19" bodyend="24" declfile="astrea/utilities/utilities/json_util.hpp" declline="37" declcolumn="13"/>
+        <location file="astrea/utilities/utilities/json_util.cpp" line="19" column="13" bodyfile="astrea/utilities/utilities/json_util.cpp" bodystart="19" bodyend="24" declfile="astrea/utilities/utilities/json_util.hpp" declline="38" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="json__util_8cpp_1a47b5ce4b93047917ed631bdb8fdc0d58" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -117,7 +117,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/utilities/utilities/json_util.cpp" line="26" column="13" bodyfile="astrea/utilities/utilities/json_util.cpp" bodystart="26" bodyend="37" declfile="astrea/utilities/utilities/json_util.hpp" declline="95" declcolumn="13"/>
+        <location file="astrea/utilities/utilities/json_util.cpp" line="26" column="13" bodyfile="astrea/utilities/utilities/json_util.cpp" bodystart="26" bodyend="37" declfile="astrea/utilities/utilities/json_util.hpp" declline="96" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="json__util_8cpp_1a6fcb83cb6fecbeddaeb69ac43a4cd844" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -169,7 +169,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/utilities/utilities/json_util.cpp" line="39" column="15" bodyfile="astrea/utilities/utilities/json_util.cpp" bodystart="39" bodyend="46" declfile="astrea/utilities/utilities/json_util.hpp" declline="105" declcolumn="15"/>
+        <location file="astrea/utilities/utilities/json_util.cpp" line="39" column="15" bodyfile="astrea/utilities/utilities/json_util.cpp" bodystart="39" bodyend="46" declfile="astrea/utilities/utilities/json_util.hpp" declline="106" declcolumn="15"/>
       </memberdef>
       <memberdef kind="function" id="json__util_8hpp_1a4f73a8c26db65fa6db072a0d31d17006" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -235,7 +235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/utilities/utilities/json_util.hpp" line="49" column="3" bodyfile="astrea/utilities/utilities/json_util.hpp" bodystart="49" bodyend="63"/>
+        <location file="astrea/utilities/utilities/json_util.hpp" line="50" column="3" bodyfile="astrea/utilities/utilities/json_util.hpp" bodystart="50" bodyend="64"/>
       </memberdef>
       <memberdef kind="function" id="json__util_8hpp_1a82d9f58dce61694efbdeedaec890eddf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -301,7 +301,77 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/utilities/utilities/json_util.hpp" line="75" column="15" bodyfile="astrea/utilities/utilities/json_util.hpp" bodystart="75" bodyend="85"/>
+        <location file="astrea/utilities/utilities/json_util.hpp" line="76" column="15" bodyfile="astrea/utilities/utilities/json_util.hpp" bodystart="76" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="parallel_8hpp_1a475333f0f2f882c6b18315e082e2e7d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Fn</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void astrea::utilities::parallel_for</definition>
+        <argsstring>(const std::size_t count, Fn &amp;&amp;fn, const std::size_t maxThreads=0)</argsstring>
+        <name>parallel_for</name>
+        <qualifiedname>astrea::utilities::parallel_for</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>Fn &amp;&amp;</type>
+          <declname>fn</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>maxThreads</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>Run fn(i) for every i in [0, count) across all hardware threads. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Indices are handed out dynamically in small chunks, so uneven per-index cost balances itself. Unlike std::execution::par, this is always parallel: libstdc++ silently runs the parallel policies serially unless TBB is linked.</para>
+<para>fn must be safe to call concurrently for distinct indices. The first exception thrown by fn is rethrown on the calling thread after all workers have stopped.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Fn</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Callable taking a std::size_t index. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of indices to process. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fn</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The work to run for each index. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>maxThreads</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Upper bound on worker threads (0 = hardware concurrency). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/utilities/utilities/parallel.hpp" line="48" column="6" bodyfile="astrea/utilities/utilities/parallel.hpp" bodystart="48" bodyend="91"/>
       </memberdef>
       <memberdef kind="function" id="string__util_8cpp_1a455229793d7b30219c70666cdb047d1d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1EquinoctialVop" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::EquinoctialVop</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1EquationsOfMotion" prot="public" virt="non-virtual">astrea::astro::EquationsOfMotion</basecompoundref>
@@ -83,11 +83,11 @@
           <declname>vehicle</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a5aa05e5cfe7a19c3304a534401cf2fc1" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a5c30f20c30b19a4bc1f9b5be60baa9cf" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
           <declname>perts</declname>
         </param>
         <param>
-          <type>const <ref refid="typedefs_8hpp_1a5aa05e5cfe7a19c3304a534401cf2fc1" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
+          <type>const <ref refid="typedefs_8hpp_1a5c30f20c30b19a4bc1f9b5be60baa9cf" kindref="member">ForceVector</ref>&lt; frames::primary &gt; &amp;</type>
           <declname>control</declname>
         </param>
         <briefdescription>
@@ -136,8 +136,8 @@
         <location file="astrea/astro/astro/propagation/equations_of_motion/EquinoctialVop.hpp" line="60" column="28" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquinoctialVop.cpp" bodystart="43" bodyend="97"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EquinoctialVop_1a83b671e8cbcc944ede70026e9788c152" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>constexpr std::size_t</type>
-        <definition>constexpr std::size_t astrea::astro::EquinoctialVop::get_expected_set_id</definition>
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::EquinoctialVop::get_expected_set_id</definition>
         <argsstring>() const override</argsstring>
         <name>get_expected_set_id</name>
         <qualifiedname>astrea::astro::EquinoctialVop::get_expected_set_id</qualifiedname>
@@ -155,7 +155,7 @@
         <location file="astrea/astro/astro/propagation/equations_of_motion/EquinoctialVop.hpp" line="72" column="27" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquinoctialVop.hpp" bodystart="72" bodyend="75"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EquinoctialVop_1a7b16e6f04768e49135ef2713dcffb181" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion" kindref="compound">EquationsOfMotion</ref> &gt;</type>
+        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" kindref="member">EquationsOfMotion</ref> &gt;</type>
         <definition>std::unique_ptr&lt; EquationsOfMotion &gt; astrea::astro::EquinoctialVop::clone</definition>
         <argsstring>() const override</argsstring>
         <name>clone</name>
@@ -217,12 +217,15 @@
       <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a0461ca48063861fe8af119b969551b8a" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_dynamics</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1afe9c17968d211df71622538a6773198b" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_kinematics</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a6ce5bf0e6d75ba1061654281151ad604" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_user_defined_state_partials</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a4eec33fb06db4d14c79cdfb0926cf3f4" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a84a7175e292f8590c9b462b2258d4703" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>EquinoctialVop</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a7a83d5daad504e281d7edf9bb56c6b7b" prot="protected" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>forces</name></member>
       <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a83b671e8cbcc944ede70026e9788c152" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>get_expected_set_id</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ac1569de5b87e21bb5812c3f28e695396" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>operator()</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a45301935dda9567580f784a696a68202" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>set_user_defined_state_partial_function</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1aaea4322ced8fa258eba1fdad56c95594" prot="protected" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>udsPartialFunc</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ad66256a4c474903ebdb258eb9c2b94dc" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>~EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquinoctialVop_1aa94667f60c270e8a1a5a43ef63dbeea5" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>~EquinoctialVop</name></member>
     </listofallmembers>

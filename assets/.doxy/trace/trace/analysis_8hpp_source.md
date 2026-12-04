@@ -11,6 +11,8 @@
 
 #pragma once
 
+#include <filesystem>
+
 #include <trace/analysis/TraceConfig.hpp>
 #include <trace/analysis/stats/AccessStats.hpp>
 #include <trace/analysis/stats/FoldsOfCoverage.hpp>
@@ -26,6 +28,8 @@ struct AnalysisResult {
 };
 
 AnalysisResult run_trace_analysis(const TraceConfig& config);
+
+void plot_monte_carlo_results(const std::filesystem::path& sweepDir, const bool printProgress);
 
 } // namespace trace
 } // namespace astrea

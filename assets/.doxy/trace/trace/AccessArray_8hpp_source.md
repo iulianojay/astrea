@@ -36,6 +36,10 @@ class AccessArray {
 
     void erase(const std::size_t& senderId, const std::size_t& receiverId);
 
+    void merge(AccessArray&& other);
+
+    void reserve(const std::size_t& nPairs);
+
     std::size_t size() const;
 
     RiseSetArray get_all_accesses_to_receiver(const std::size_t& receiverId) const;

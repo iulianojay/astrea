@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
-  <compounddef id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kind="class" language="C++" prot="public">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::DirectionCosineMatrixAccel</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1DcmInterface" prot="public" virt="non-virtual">astrea::astro::DcmInterface&lt; Chirp, _in_frame_, _out_frame_ &gt;</basecompoundref>
     <includes refid="DirectionCosineMatrixAccel_8hpp" local="no">DirectionCosineMatrixAccel.hpp</includes>
@@ -19,7 +19,7 @@
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
-        <definition>constexpr astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::DirectionCosineMatrixAccel</definition>
+        <definition>astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::DirectionCosineMatrixAccel</definition>
         <argsstring>(const std::array&lt; Chirp, 9 &gt; &amp;matrix)</argsstring>
         <name>DirectionCosineMatrixAccel</name>
         <qualifiedname>astrea::astro::DirectionCosineMatrixAccel::DirectionCosineMatrixAccel</qualifiedname>
@@ -36,7 +36,7 @@
 <parametername>matrix</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>An array containing the three rows of the DCM, each represented as a <ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>. </para>
+<para>An array containing the three rows of the <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref>, each represented as a <ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -48,7 +48,7 @@
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a941665f980ed7655d025274a107fa7bd" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
-        <definition>constexpr astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::DirectionCosineMatrixAccel</definition>
+        <definition>astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::DirectionCosineMatrixAccel</definition>
         <argsstring>(const std::array&lt; Chirp, 3 &gt; &amp;row1, const std::array&lt; Chirp, 3 &gt; &amp;row2, const std::array&lt; Chirp, 3 &gt; &amp;row3)</argsstring>
         <name>DirectionCosineMatrixAccel</name>
         <qualifiedname>astrea::astro::DirectionCosineMatrixAccel::DirectionCosineMatrixAccel</qualifiedname>
@@ -73,7 +73,7 @@
 <parametername>row1</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>An array containing the three elements of the first row of the DCM. </para>
+<para>An array containing the three elements of the first row of the <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -81,7 +81,7 @@
 <parametername>row2</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>An array containing the three elements of the second row of the DCM. </para>
+<para>An array containing the three elements of the second row of the <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -89,7 +89,7 @@
 <parametername>row3</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>An array containing the three elements of the third row of the DCM. </para>
+<para>An array containing the three elements of the third row of the <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -101,12 +101,12 @@
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1ab0720992476e4e1e63f129b6307749ec" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
-        <definition>constexpr astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::DirectionCosineMatrixAccel</definition>
+        <definition>astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::DirectionCosineMatrixAccel</definition>
         <argsstring>(const DcmInterface&lt; Chirp, _in_frame_, _out_frame_ &gt; &amp;matrix)</argsstring>
         <name>DirectionCosineMatrixAccel</name>
         <qualifiedname>astrea::astro::DirectionCosineMatrixAccel::DirectionCosineMatrixAccel</qualifiedname>
         <param>
-          <type>const <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt; Chirp, _in_frame_, _out_frame_ &gt; &amp;</type>
+          <type>const DcmInterface&lt; Chirp, _in_frame_, _out_frame_ &gt; &amp;</type>
           <declname>matrix</declname>
         </param>
         <briefdescription>
@@ -118,7 +118,7 @@
 <parametername>matrix</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>A <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref> containing the elements of the DCM. </para>
+<para>A <ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref> containing the elements of the <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -129,8 +129,8 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="78" column="22" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="78" bodyend="81"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a4659f1ba8efc0fbd3de23de4ce62d00b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _out_frame_, _in_frame_ &gt;</type>
-        <definition>constexpr DirectionCosineMatrixAccel&lt; _out_frame_, _in_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::transpose</definition>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _out_frame_, _in_frame_ &gt;</type>
+        <definition>DirectionCosineMatrixAccel&lt; _out_frame_, _in_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::transpose</definition>
         <argsstring>() const</argsstring>
         <name>transpose</name>
         <qualifiedname>astrea::astro::DirectionCosineMatrixAccel::transpose</qualifiedname>
@@ -145,7 +145,7 @@
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::X</definition>
         <argsstring>(const Angle &amp;theta, const AngularVelocity &amp;thetaDot, const AngularAcceleration &amp;thetaDotDot)</argsstring>
         <name>X</name>
@@ -192,7 +192,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="91" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="91" bodyend="114"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::Y</definition>
         <argsstring>(const Angle &amp;theta, const AngularVelocity &amp;thetaDot, const AngularAcceleration &amp;thetaDotDot)</argsstring>
         <name>Y</name>
@@ -239,7 +239,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="124" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="124" bodyend="147"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::Z</definition>
         <argsstring>(const Angle &amp;theta, const AngularVelocity &amp;thetaDot, const AngularAcceleration &amp;thetaDotDot)</argsstring>
         <name>Z</name>
@@ -286,7 +286,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="157" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="157" bodyend="180"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a19716c3a28d71bc35b1a8740fe34c5c4" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::XZX</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>XZX</name>
@@ -389,7 +389,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="194" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="194" bodyend="217"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a04263e00e86de9bc748676fdd586e051" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::XYX</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>XYX</name>
@@ -492,7 +492,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="231" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="231" bodyend="254"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a61e363ea3f856f532d633d607c5d1d9f" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::YZY</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>YZY</name>
@@ -595,7 +595,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="268" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="268" bodyend="291"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1aafd7e79bd29cb2cb09f54fdb20b0d2fd" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::ZXZ</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>ZXZ</name>
@@ -698,7 +698,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="305" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="305" bodyend="328"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a29260745254c566b62712a59bc97c87e" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::ZYZ</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>ZYZ</name>
@@ -801,7 +801,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="342" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="342" bodyend="365"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a2d4d7baea088c3c3cd5d692a30eb0423" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::YXY</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>YXY</name>
@@ -904,7 +904,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="379" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="379" bodyend="402"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a1e858c524cff54c1dedbce1022f4f0c2" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::XYZ</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>XYZ</name>
@@ -1007,7 +1007,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="416" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="416" bodyend="439"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a638b21e9759bb08a03a6848de41a4437" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::YZX</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>YZX</name>
@@ -1110,7 +1110,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="453" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="453" bodyend="476"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a0b79c2c48fabad3f9b614518e972081f" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::ZXY</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>ZXY</name>
@@ -1213,7 +1213,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="490" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="490" bodyend="513"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1af11c236cf96cbec347c07452d1313e4a" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::XZY</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>XZY</name>
@@ -1316,7 +1316,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="527" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="527" bodyend="538"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a7196445201957c86ed4ee0328e9d5c12" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::ZYX</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>ZYX</name>
@@ -1419,7 +1419,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="552" column="9" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="552" bodyend="563"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1aef54dc790dd5153f1bbd72823d4ddd41" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::YXZ</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>YXZ</name>
@@ -1529,7 +1529,7 @@
             <defname>sequence</defname>
           </param>
         </templateparamlist>
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>&lt; _in_frame_, _out_frame_ &gt;</type>
         <definition>static constexpr DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt; astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::from_euler_angles</definition>
         <argsstring>(const Angle &amp;alpha, const Angle &amp;beta, const Angle &amp;gamma, const AngularVelocity &amp;alphaDot, const AngularVelocity &amp;betaDot, const AngularVelocity &amp;gammaDot, const AngularAcceleration &amp;alphaDotDot, const AngularAcceleration &amp;betaDotDot, const AngularAcceleration &amp;gammaDotDot)</argsstring>
         <name>from_euler_angles</name>
@@ -1665,7 +1665,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="606" column="56" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="606" bodyend="678"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a2c632d9fb4cecacabf44d92b4992f01d" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref></type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref></type>
         <definition>static constexpr DirectionCosineMatrixAccel astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::identity</definition>
         <argsstring>()</argsstring>
         <name>identity</name>
@@ -1679,7 +1679,7 @@
         <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" line="685" column="56" bodyfile="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp" bodystart="685" bodyend="688"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1aaec33db6ac6ce05b49d080c75aee8308" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>constexpr <ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref></type>
+        <type><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref></type>
         <definition>static constexpr DirectionCosineMatrixAccel astrea::astro::DirectionCosineMatrixAccel&lt; _in_frame_, _out_frame_ &gt;::zero</definition>
         <argsstring>()</argsstring>
         <name>zero</name>
@@ -1694,7 +1694,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Class representing a direction cosine matrix (DCM) for transforming vectors between state/frames. </para>
+<para>Class representing a direction cosine matrix (<ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref>) for transforming vectors between state/frames. </para>
     </briefdescription>
     <detaileddescription>
 <para>This class provides methods to create DCMs for various rotations and to apply them to vectors.</para>
@@ -1703,7 +1703,7 @@
 <parametername>_out_frame_</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The frame type to which the DCM applies. </para>
+<para>The frame type to which the <ref refid="DirectionCosineMatrix_8hpp_1aae0bc58cec641f710150c5f27b3a601e" kindref="member">DCM</ref> applies. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1739,10 +1739,6 @@
       <member refid="structastrea_1_1astro_1_1DcmInterface_1a3b6dcd1efe22c6ac8490f89201295878" prot="protected" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>_multiply</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1acfc3d24723f5a2201b53310700e070f0" prot="protected" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>_normalize</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1a62b273617fa7a7d343353b0ba2837fa1" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>data</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1a15a722c4753d19be8d1d0a185c382f49" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>DcmInterface</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1ab43cc271116cb7f145f353ffd60f0b41" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>DcmInterface</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1afa1cd991010888d664ea0ad3bec75f5e" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>DcmInterface</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1a7c414d903419899b7aae920c825c801d" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>DcmInterface</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1a2315bb7302b2c649f58b65947533cf02" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>determinant</name></member>
       <member refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>DirectionCosineMatrixAccel</name></member>
       <member refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a941665f980ed7655d025274a107fa7bd" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>DirectionCosineMatrixAccel</name></member>
@@ -1752,14 +1748,9 @@
       <member refid="structastrea_1_1astro_1_1DcmInterface_1a97be6a75b21573986b830738c7bcd4a7" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>in_frame</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1afdefad21f497cf49cc1fd6818d03e5d9" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>normalize</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1ab2ce6540f87db2510d7d0120e4da93e7" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>operator*</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1a638b3f83502dd0690135fc50cacb2d31" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>operator*</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1a7c7edfbb79b165dd0dc2327b0e0328ec" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>operator*</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1abc0bff04bbdc1abc84a46a794df38de4" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>operator*</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1ae6d056075b72aabcbab32283ccf728bb" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>operator+</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1a30723a4c1e490bddf21357fb7899a6ed" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>operator-</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1afd71e9c382e0b5c4d68ec37a2f884f8d" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>operator-</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1a473de739a35c7b812f87f4ffcb420832" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>operator[]</name></member>
-      <member refid="structastrea_1_1astro_1_1DcmInterface_1afa37976598d95d7eb9e579494b0b3e48" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>operator[]</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1ad1da3a11fbd2eaaf6ceb629c4679b5e0" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>out_frame</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1abc192d4a40875c4973570c42b97d3fc5" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>row</name></member>
       <member refid="structastrea_1_1astro_1_1DcmInterface_1a67c8b821d1bb9ccbfc81961c5fb012da" prot="public" virt="non-virtual"><scope>astrea::astro::DirectionCosineMatrixAccel</scope><name>trace</name></member>

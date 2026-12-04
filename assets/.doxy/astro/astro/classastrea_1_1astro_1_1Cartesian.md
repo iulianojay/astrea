@@ -16,6 +16,7 @@ _Class representing a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _
 
 
 
+Inherits the following classes: [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
 
 
 
@@ -34,7 +35,21 @@ _Class representing a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _
 
 | Type | Name |
 | ---: | :--- |
-| typedef [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; F &gt; | [**BaseType**](#typedef-basetype)  <br> |
+| typedef [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; F &gt; | [**Self**](#typedef-self)  <br> |
+
+
+## Public Types inherited from astrea::astro::OrbitalElementsInterface
+
+See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+| typedef [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md)&lt; sizeof...(Elements\_T), 1, Elements\_T... &gt; | [**ArrayType**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-arraytype)  <br>_The underlying array type representing the orbital elements._  |
+| typedef void | [**OrbitalElementsTag**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-orbitalelementstag)  <br>_Tag type used by_ IsOrbitalElementsImpl _concept detection._ |
+
+
+
+
 
 
 
@@ -45,7 +60,21 @@ _Class representing a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**frame**](#variable-frame)   = `\_frame\_`<br>_The reference frame of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  auto | [**frame**](#variable-frame)   = `\_frame\_`<br>_The reference frame of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -64,60 +93,126 @@ _Class representing a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _
 
 | Type | Name |
 | ---: | :--- |
-|   | [**Cartesian**](#function-cartesian-18) (Unitless scale=0.0 \*astrea::detail::unitless) <br>_Default constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._ |
-|   | [**Cartesian**](#function-cartesian-28) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r, const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) <br>_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _with position and velocity vectors._ |
-|   | [**Cartesian**](#function-cartesian-38) (const Distance & x, const Distance & y, const Distance & z, const Velocity & vx, const Velocity & vy, const Velocity & vz) <br>_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _with individual position and velocity components._ |
-|   | [**Cartesian**](#function-cartesian-48) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & elements, const GravParam & mu) <br>_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _from another_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object._ |
-|   | [**Cartesian**](#function-cartesian-58) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & elements, const GravParam & mu) <br>_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _from_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements._ |
-|   | [**Cartesian**](#function-cartesian-68) (const [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; & elements, const GravParam & mu) <br>_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _from_[_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _elements._ |
-|   | [**Cartesian**](#function-cartesian-78) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other) <br>_Copy constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._ |
-|   | [**Cartesian**](#function-cartesian-88) ([**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; &&) noexcept<br>_Move constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._ |
-|  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a vector of unitless values._ |
-|  const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & | [**get\_position**](#function-get_position) () const<br>_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a RadiusVector&lt;__frame_ _&gt;._ |
-|  const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & | [**get\_velocity**](#function-get_velocity) () const<br>_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a VelocityVector&lt;__frame_ _&gt;._ |
-|  const Velocity & | [**get\_vx**](#function-get_vx) () const<br>_Get the vx value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
-|  const Velocity & | [**get\_vy**](#function-get_vy) () const<br>_Get the vy value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
-|  const Velocity & | [**get\_vz**](#function-get_vz) () const<br>_Get the vz value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
-|  const Distance & | [**get\_x**](#function-get_x) () const<br>_Get the x value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
-|  const Distance & | [**get\_y**](#function-get_y) () const<br>_Get the y value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
-|  const Distance & | [**get\_z**](#function-get_z) () const<br>_Get the z value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; target\_frame &gt; | [**in\_frame**](#function-in_frame-12) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch) const<br>_Converts this_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state to an equivalent_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state in a different frame._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; target\_frame &gt; | [**in\_frame**](#function-in_frame-22) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam &) const<br> |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**interpolate**](#function-interpolate) (const Time & thisTime, const Time & otherTime, const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other, const GravParam & mu, const Time & targetTime) const<br>_Interpolates between two_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _states at a given time._ |
-|  bool | [**operator!=**](#function-operator) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other) const<br>_Compares two_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _objects for inequality._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**operator\***](#function-operator_1) (const Unitless & multiplier) const<br>_Multiplies the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a scalar._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator\*=**](#function-operator_2) (const Unitless & multiplier) <br>_Multiplies the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a scalar._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**operator+**](#function-operator_3) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other) const<br>_Adds two_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _objects._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**operator+**](#function-operator_4) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r) const<br> |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**operator+**](#function-operator_5) (const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) const<br> |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator+=**](#function-operator_6) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other) <br>_Adds another_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object to the current one._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator+=**](#function-operator_7) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r) <br> |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator+=**](#function-operator_8) (const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) <br> |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**operator-**](#function-operator-) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other) const<br>_Subtracts another_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object from the current one._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**operator-**](#function-operator-_1) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r) const<br> |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**operator-**](#function-operator-_2) (const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) const<br> |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator-=**](#function-operator-_3) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other) <br>_Subtracts another_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object from the current one._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator-=**](#function-operator-_4) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r) <br> |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator-=**](#function-operator-_5) (const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) <br> |
-|  [**CartesianPartial**](classastrea_1_1astro_1_1CartesianPartial.md)&lt; \_frame\_ &gt; | [**operator/**](#function-operator_9) (const Time & time) const<br>_Divides the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a time._ |
-|  std::vector&lt; Unitless &gt; | [**operator/**](#function-operator_10) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other) const<br>_Divides the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by another_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**operator/**](#function-operator_11) (const Unitless & divisor) const<br>_Divides the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a scalar._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator/=**](#function-operator_12) (const Unitless & divisor) <br>_Divides the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a scalar._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator=**](#function-operator_13) ([**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; && other) noexcept<br>_Move assignment operator for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) & | [**operator=**](#function-operator_14) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other) <br>_Copy assignment operator for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._ |
-|  bool | [**operator==**](#function-operator_15) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; & other) const<br>_Compares two_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _objects for equality._ |
+|   | [**Cartesian**](#function-cartesian-15) () = default<br>_Default constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._ |
+|   | [**Cartesian**](#function-cartesian-25) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r, const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) <br>_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _with position and velocity vectors._ |
+|   | [**Cartesian**](#function-cartesian-35) (const Cartesian & elements, const GravParam & mu) <br>_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _from another_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object._ |
+|   | [**Cartesian**](#function-cartesian-45) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; & elements, const GravParam & mu) <br>_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _from_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements._ |
+|   | [**Cartesian**](#function-cartesian-55) (const [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; & elements, const GravParam & mu) <br>_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _from_[_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _elements._ |
+|  [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; | [**get\_position**](#function-get_position) () const<br>_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a_[_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _&lt;__frame_ _&gt;._ |
+|  [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; | [**get\_velocity**](#function-get_velocity) () const<br>_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a_[_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _&lt;__frame_ _&gt;._ |
+|  Velocity & | [**get\_vx**](#function-get_vx-12) () <br>_Get the vx value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  const Velocity & | [**get\_vx**](#function-get_vx-22) () const<br>_Get the vx value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  Velocity & | [**get\_vy**](#function-get_vy-12) () <br>_Get the vy value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  const Velocity & | [**get\_vy**](#function-get_vy-22) () const<br>_Get the vy value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  Velocity & | [**get\_vz**](#function-get_vz-12) () <br>_Get the vz value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  const Velocity & | [**get\_vz**](#function-get_vz-22) () const<br>_Get the vz value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  Distance & | [**get\_x**](#function-get_x-12) () <br>_Get the x value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  const Distance & | [**get\_x**](#function-get_x-22) () const<br>_Get the x value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  Distance & | [**get\_y**](#function-get_y-12) () <br>_Get the y value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  const Distance & | [**get\_y**](#function-get_y-22) () const<br>_Get the y value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  Distance & | [**get\_z**](#function-get_z-12) () <br>_Get the z value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  const Distance & | [**get\_z**](#function-get_z-22) () const<br>_Get the z value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; target\_frame &gt; | [**in\_frame**](#function-in_frame) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch, const GravParam & mu={}) const<br>_Converts this_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state to an equivalent_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state in a different frame._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; | [**operator\***](#function-operator) (const T & scalar) const<br>_Inequality comparison between equivalent Derived\_Ts._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; & | [**operator\*=**](#function-operator_1) (const T & scalar) <br>_Multiplication assignment by a scalar._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15) | [**operator+**](#function-operator_2) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r) const<br>_Adds a_ [_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _to the_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15) | [**operator+**](#function-operator_3) (const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) const<br>_Adds a_ [_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _to the_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; | [**operator+**](#function-operator_4) (const Derived\_U & other) const<br>_Addition between equivalent Derived\_Ts._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15) & | [**operator+=**](#function-operator_5) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r) <br>_Adds a_ [_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _to the current_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15) & | [**operator+=**](#function-operator_6) (const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) <br>_Adds a_ [_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _to the current_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; & | [**operator+=**](#function-operator_7) (const Derived\_U & other) <br>_Addition assignment between equivalent Derived\_Ts._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15) | [**operator-**](#function-operator-) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r) const<br>_Subtracts a_ [_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _from the_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15) | [**operator-**](#function-operator-_1) (const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) const<br>_Subtracts a_ [_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _from the_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; | [**operator-**](#function-operator-_2) () const<br>_Unary negation of the Derived\_T._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; | [**operator-**](#function-operator-_3) (const Derived\_U & other) const<br>_Subtraction between equivalent Derived\_Ts._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15) & | [**operator-=**](#function-operator-_4) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; & r) <br>_Subtracts a_ [_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _from the current_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15) & | [**operator-=**](#function-operator-_5) (const [**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt; \_frame\_ &gt; & v) <br>_Subtracts a_ [_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _from the current_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._ |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; & | [**operator-=**](#function-operator-_6) (const Derived\_U & other) <br>_Subtraction assignment between equivalent Derived\_Ts._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; | [**operator/**](#function-operator_8) (const T & scalar) const<br>_Division by a scalar._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; & | [**operator/=**](#function-operator_9) (const T & scalar) <br>_Division assignment by a scalar._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; & | [**operator=**](#function-operator_10) (const [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; & other) <br>_Copy assignment operator for the Derived\_T._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; & | [**operator=**](#function-operator_11) ([**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; && other) noexcept<br>_Move assignment operator for the Derived\_T._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; & | [**operator=**](#function-operator_12) (const Derived\_U & other) <br>_Copy assignment operator for compatible Derived\_Ts._  |
+|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md#function-cartesian-15)&lt; \_frame\_ &gt; & | [**operator=**](#function-operator_13) (Derived\_U && other) noexcept<br>_Move assignment operator for compatible Derived\_Ts._  |
 |   | [**~Cartesian**](#function-cartesian) () = default<br>_Default destructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._ |
 
 
-## Public Static Functions
+## Public Functions inherited from astrea::astro::OrbitalElementsInterface
+
+See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**GEO**](#function-geo) (const GravParam & mu) <br>_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a GEO orbit._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**GPS**](#function-gps) (const GravParam & mu) <br>_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a GPS orbit._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**HMEO**](#function-hmeo) (const GravParam & mu) <br>_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a HMEO orbit._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**LEO**](#function-leo) (const GravParam & mu) <br>_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a LEO orbit._ |
-|  [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) | [**LMEO**](#function-lmeo) (const GravParam & mu) <br>_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a LMEO orbit._ |
+|  constexpr | [**OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface-14) () = default<br>_Default constructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _._ |
+|  constexpr | [**OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface-24) (const Elements\_T &... elements) <br>_Constructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _with specified elements._ |
+|  constexpr | [**OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface-34) (const [**ArrayType**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-arraytype) & elements) <br>_Constructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _with an existing array of elements._ |
+|  constexpr | [**OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface-44) ([**ArrayType**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-arraytype) && elements) <br>_Constructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _by moving an existing array of elements._ |
+|  auto | [**dot**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-dot) (const Derived\_U & other) const<br>_Dot product between compatible Derived\_Ts._  |
+|  auto | [**force\_to\_double\_vector**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-force_to_double_vector) () const<br>_Flatten the Derived\_T to a 1D vector of doubles._  |
+|  auto | [**force\_to\_element\_array**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-force_to_element_array) () const<br>_Convert the Derived\_T to a raw_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|  [**ArrayType::TupleType**](structastrea_1_1astro_1_1ElementMatrix.md#typedef-tupletype) | [**force\_to\_tuple**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-force_to_tuple) () const<br>_Convert the Derived\_T to a raw tuple._  |
+|  auto & | [**get**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-get-12) () <br>_Access an element of the array by its flat index._  |
+|  const auto & | [**get**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-get-22) () const<br>_Access an element of the array by its flat index (const version)._  |
+|  Derived\_T | [**interpolate**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-interpolate) (const Time & thisTime, const Time & otherTime, const Derived\_T & other, const Time & targetTime) const<br>_Interpolates between two_ [_**OrbitalElementsInterface**_](classastrea_1_1astro_1_1OrbitalElementsInterface.md) _states at a given time._ |
+|  Derived\_T | [**operator\***](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator) (const T & scalar) const<br>_Inequality comparison between equivalent Derived\_Ts._  |
+|  auto | [**operator\***](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_1) (const T & scalar) const<br> |
+|  Derived\_T & | [**operator\*=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_2) (const T & scalar) <br>_Multiplication assignment by a scalar._  |
+|  Derived\_T | [**operator+**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_3) (const Derived\_U & other) const<br>_Addition between equivalent Derived\_Ts._  |
+|  Derived\_T & | [**operator+=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_4) (const Derived\_U & other) <br>_Addition assignment between equivalent Derived\_Ts._  |
+|  Derived\_T | [**operator-**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator-) () const<br>_Unary negation of the Derived\_T._  |
+|  Derived\_T | [**operator-**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator-_1) (const Derived\_U & other) const<br>_Subtraction between equivalent Derived\_Ts._  |
+|  Derived\_T & | [**operator-=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator-_2) (const Derived\_U & other) <br>_Subtraction assignment between equivalent Derived\_Ts._  |
+|  Derived\_T | [**operator/**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_5) (const T & scalar) const<br>_Division by a scalar._  |
+|  auto | [**operator/**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_6) (const T & scalar) const<br> |
+|  Derived\_T & | [**operator/=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_7) (const T & scalar) <br>_Division assignment by a scalar._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_8) (const Derived\_T & other) <br>_Copy assignment operator for the Derived\_T._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_9) (Derived\_T && other) noexcept<br>_Move assignment operator for the Derived\_T._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_10) (const Derived\_U & other) <br>_Copy assignment operator for compatible Derived\_Ts._  |
+|  Derived\_T & | [**operator=**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-operator_11) (Derived\_U && other) noexcept<br>_Move assignment operator for compatible Derived\_Ts._  |
+|  auto | [**transpose**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-transpose) () const<br>_Transpose of the Derived\_T._  |
+| virtual constexpr | [**~OrbitalElementsInterface**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-orbitalelementsinterface) () = default<br>_Virtual destructor for_ [_**OrbitalElements**_](classastrea_1_1astro_1_1OrbitalElements.md) _._ |
+
+
+
+
+## Public Static Functions inherited from astrea::astro::OrbitalElementsInterface
+
+See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  Derived\_T | [**from\_double\_vector**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create a Derived\_T from a std::vector of doubles._  |
+
+
+
+
+
+
+
+
+
+
+
+
+## Protected Attributes inherited from astrea::astro::OrbitalElementsInterface
+
+See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
+
+| Type | Name |
+| ---: | :--- |
+|  [**ArrayType**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#typedef-arraytype) | [**\_elements**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#variable-_elements)  <br>_The underlying Derived\_T representing the orbital elements._  |
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -156,10 +251,10 @@ This class encapsulates the position and velocity of a vehicle in [**Cartesian**
 
 
 
-### typedef BaseType 
+### typedef Self 
 
 ```C++
-using astrea::astro::Cartesian< _frame_ >::BaseType =  Cartesian<F>;
+using astrea::astro::Cartesian< _frame_ >::Self =  Cartesian<F>;
 ```
 
 
@@ -175,7 +270,7 @@ using astrea::astro::Cartesian< _frame_ >::BaseType =  Cartesian<F>;
 
 _The reference frame of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
-constexpr auto astrea::astro::Cartesian< _frame_ >::frame;
+auto astrea::astro::Cartesian< _frame_ >::frame;
 ```
 
 
@@ -187,13 +282,11 @@ constexpr auto astrea::astro::Cartesian< _frame_ >::frame;
 
 
 
-### function Cartesian [1/8]
+### function Cartesian [1/5]
 
 _Default constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._
 ```C++
-inline astrea::astro::Cartesian::Cartesian (
-    Unitless scale=0.0 *astrea::detail::unitless
-) 
+astrea::astro::Cartesian::Cartesian () = default
 ```
 
 
@@ -207,7 +300,7 @@ Initializes the [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vect
 
 
 
-### function Cartesian [2/8]
+### function Cartesian [2/5]
 
 _Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _with position and velocity vectors._
 ```C++
@@ -236,44 +329,7 @@ inline astrea::astro::Cartesian::Cartesian (
 
 
 
-### function Cartesian [3/8]
-
-_Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _with individual position and velocity components._
-```C++
-inline astrea::astro::Cartesian::Cartesian (
-    const Distance & x,
-    const Distance & y,
-    const Distance & z,
-    const Velocity & vx,
-    const Velocity & vy,
-    const Velocity & vz
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `x` X component of position 
-* `y` Y component of position 
-* `z` Z component of position 
-* `vx` X component of velocity 
-* `vy` Y component of velocity 
-* `vz` Z component of velocity 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function Cartesian [4/8]
+### function Cartesian [3/5]
 
 _Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _from another_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object._
 ```C++
@@ -302,7 +358,7 @@ inline astrea::astro::Cartesian::Cartesian (
 
 
 
-### function Cartesian [5/8]
+### function Cartesian [4/5]
 
 _Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _from_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements._
 ```C++
@@ -331,7 +387,7 @@ astrea::astro::Cartesian::Cartesian (
 
 
 
-### function Cartesian [6/8]
+### function Cartesian [5/5]
 
 _Constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _from_[_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _elements._
 ```C++
@@ -360,90 +416,11 @@ astrea::astro::Cartesian::Cartesian (
 
 
 
-### function Cartesian [7/8]
-
-_Copy constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._
-```C++
-astrea::astro::Cartesian::Cartesian (
-    const Cartesian < _frame_ > & other
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function Cartesian [8/8]
-
-_Move constructor for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._
-```C++
-astrea::astro::Cartesian::Cartesian (
-    Cartesian < _frame_ > &&
-) noexcept
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function force\_to\_double\_vector 
-
-_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a vector of unitless values._
-```C++
-std::vector< double > astrea::astro::Cartesian::force_to_double_vector () const
-```
-
-
-
-
-
-**Returns:**
-
-std::vector&lt;Unitless&gt; Vector containing the x, y, z, vx, vy, and vz components of the [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
 ### function get\_position 
 
-_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a RadiusVector&lt;__frame_ _&gt;._
+_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a_[_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _&lt;__frame_ _&gt;._
 ```C++
-inline const RadiusVector < _frame_ > & astrea::astro::Cartesian::get_position () const
+inline RadiusVector < _frame_ > astrea::astro::Cartesian::get_position () const
 ```
 
 
@@ -452,7 +429,7 @@ inline const RadiusVector < _frame_ > & astrea::astro::Cartesian::get_position (
 
 **Returns:**
 
-RadiusVector&lt;_frame_&gt; The position vector in [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) coordinates. 
+[**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt;_frame_&gt; The position vector in [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) coordinates. 
 
 
 
@@ -466,9 +443,9 @@ RadiusVector&lt;_frame_&gt; The position vector in [**Cartesian**](classastrea_1
 
 ### function get\_velocity 
 
-_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a VelocityVector&lt;__frame_ _&gt;._
+_Converts the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector to a_[_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _&lt;__frame_ _&gt;._
 ```C++
-inline const VelocityVector < _frame_ > & astrea::astro::Cartesian::get_velocity () const
+inline VelocityVector < _frame_ > astrea::astro::Cartesian::get_velocity () const
 ```
 
 
@@ -477,7 +454,7 @@ inline const VelocityVector < _frame_ > & astrea::astro::Cartesian::get_velocity
 
 **Returns:**
 
-VelocityVector&lt;_frame_&gt; The velocity vector in [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) coordinates. 
+[**VelocityVector**](namespaceastrea_1_1astro.md#typedef-velocityvector)&lt;_frame_&gt; The velocity vector in [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) coordinates. 
 
 
 
@@ -489,7 +466,32 @@ VelocityVector&lt;_frame_&gt; The velocity vector in [**Cartesian**](classastrea
 
 
 
-### function get\_vx 
+### function get\_vx [1/2]
+
+_Get the vx value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
+```C++
+inline Velocity & astrea::astro::Cartesian::get_vx () 
+```
+
+
+
+
+
+**Returns:**
+
+const Velocity& Reference to the vx component of the [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_vx [2/2]
 
 _Get the vx value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
@@ -514,7 +516,32 @@ const Velocity& Reference to the vx component of the [**Cartesian**](classastrea
 
 
 
-### function get\_vy 
+### function get\_vy [1/2]
+
+_Get the vy value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
+```C++
+inline Velocity & astrea::astro::Cartesian::get_vy () 
+```
+
+
+
+
+
+**Returns:**
+
+Velocity& Reference to the vy component of the [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_vy [2/2]
 
 _Get the vy value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
@@ -539,7 +566,32 @@ const Velocity& Reference to the vy component of the [**Cartesian**](classastrea
 
 
 
-### function get\_vz 
+### function get\_vz [1/2]
+
+_Get the vz value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
+```C++
+inline Velocity & astrea::astro::Cartesian::get_vz () 
+```
+
+
+
+
+
+**Returns:**
+
+Velocity& Reference to the vz component of the [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_vz [2/2]
 
 _Get the vz value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
@@ -564,7 +616,32 @@ const Velocity& Reference to the vz component of the [**Cartesian**](classastrea
 
 
 
-### function get\_x 
+### function get\_x [1/2]
+
+_Get the x value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
+```C++
+inline Distance & astrea::astro::Cartesian::get_x () 
+```
+
+
+
+
+
+**Returns:**
+
+Distance& Reference to the x component of the [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_x [2/2]
 
 _Get the x value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
@@ -589,7 +666,32 @@ const Distance& Reference to the x component of the [**Cartesian**](classastrea_
 
 
 
-### function get\_y 
+### function get\_y [1/2]
+
+_Get the y value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
+```C++
+inline Distance & astrea::astro::Cartesian::get_y () 
+```
+
+
+
+
+
+**Returns:**
+
+Distance& Reference to the y component of the [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_y [2/2]
 
 _Get the y value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
@@ -614,7 +716,32 @@ const Distance& Reference to the y component of the [**Cartesian**](classastrea_
 
 
 
-### function get\_z 
+### function get\_z [1/2]
+
+_Get the z value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
+```C++
+inline Distance & astrea::astro::Cartesian::get_z () 
+```
+
+
+
+
+
+**Returns:**
+
+Distance& Reference to the z component of the [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_z [2/2]
 
 _Get the z value of the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
@@ -639,13 +766,14 @@ const Distance& Reference to the z component of the [**Cartesian**](classastrea_
 
 
 
-### function in\_frame [1/2]
+### function in\_frame 
 
 _Converts this_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state to an equivalent_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state in a different frame._
 ```C++
 template<IsFrame auto target_frame>
 inline Cartesian < target_frame > astrea::astro::Cartesian::in_frame (
-    const Date & epoch
+    const Date & epoch,
+    const GravParam & mu={}
 ) const
 ```
 
@@ -667,6 +795,7 @@ Uses proper physical frame transformation (translation and rotation) via in\_fra
 
 
 * `epoch` The epoch at which to evaluate the frame transformation. 
+* `mu` The gravitational parameter of the central body (not used in this function). 
 
 
 
@@ -684,112 +813,12 @@ Cartesian&lt;target\_frame&gt; This state expressed in the target frame.
 
 
 
-### function in\_frame [2/2]
-
-```C++
-template<IsFrame auto target_frame>
-inline Cartesian < target_frame > astrea::astro::Cartesian::in_frame (
-    const Date & epoch,
-    const GravParam &
-) const
-```
-
-
-
-
-<hr>
-
-
-
-### function interpolate 
-
-_Interpolates between two_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _states at a given time._
-```C++
-Cartesian astrea::astro::Cartesian::interpolate (
-    const Time & thisTime,
-    const Time & otherTime,
-    const Cartesian < _frame_ > & other,
-    const GravParam & mu,
-    const Time & targetTime
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `thisTime` Time of the current state 
-* `otherTime` Time of the other state 
-* `other` Other [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state to interpolate with 
-* `mu` Gravitational parameter of the central body 
-* `targetTime` Target time for interpolation 
-
-
-
-**Returns:**
-
-[**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) Interpolated [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state at the target time. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator!= 
-
-_Compares two_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _objects for inequality._
-```C++
-bool astrea::astro::Cartesian::operator!= (
-    const Cartesian < _frame_ > & other
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
-
-
-
-**Returns:**
-
-true if the two [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) objects are not equal 
-
-
-
-
-**Returns:**
-
-false if the two [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) objects are equal 
-
-
-
-
-
-        
-
-<hr>
-
-
-
 ### function operator\* 
 
-_Multiplies the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a scalar._
+_Inequality comparison between equivalent Derived\_Ts._ 
 ```C++
-Cartesian astrea::astro::Cartesian::operator* (
-    const Unitless & multiplier
+inline Cartesian < _frame_ > astrea::astro::Cartesian::operator* (
+    const T & scalar
 ) const
 ```
 
@@ -797,16 +826,23 @@ Cartesian astrea::astro::Cartesian::operator* (
 
 
 
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other array. 
+
+
+
 **Parameters:**
 
 
-* `multiplier` Scalar value to multiply with 
+* `other` The other Derived\_T to compare. 
 
 
 
 **Returns:**
 
-Resultant [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) after multiplication. 
+True if any corresponding elements are not equal, false otherwise. 
 
 
 
@@ -820,10 +856,10 @@ Resultant [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) after multiplica
 
 ### function operator\*= 
 
-_Multiplies the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a scalar._
+_Multiplication assignment by a scalar._ 
 ```C++
-Cartesian & astrea::astro::Cartesian::operator*= (
-    const Unitless & multiplier
+inline Cartesian < _frame_ > & astrea::astro::Cartesian::operator*= (
+    const T & scalar
 ) 
 ```
 
@@ -831,16 +867,23 @@ Cartesian & astrea::astro::Cartesian::operator*= (
 
 
 
+**Template parameters:**
+
+
+* `T` The type of the scalar. 
+
+
+
 **Parameters:**
 
 
-* `multiplier` Scalar value to multiply with 
+* `scalar` The scalar to multiply by. 
 
 
 
 **Returns:**
 
-Reference to the current [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object after multiplication. 
+A reference to the modified Derived\_T after multiplication. 
 
 
 
@@ -854,10 +897,10 @@ Reference to the current [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) o
 
 ### function operator+ 
 
-_Adds two_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _objects._
+_Adds a_ [_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _to the_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
 Cartesian astrea::astro::Cartesian::operator+ (
-    const Cartesian < _frame_ > & other
+    const RadiusVector < _frame_ > & r
 ) const
 ```
 
@@ -868,7 +911,7 @@ Cartesian astrea::astro::Cartesian::operator+ (
 **Parameters:**
 
 
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
+* `r` Radius vector to add 
 
 
 
@@ -888,21 +931,7 @@ Resultant [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) sum.
 
 ### function operator+ 
 
-```C++
-Cartesian astrea::astro::Cartesian::operator+ (
-    const RadiusVector < _frame_ > & r
-) const
-```
-
-
-
-
-<hr>
-
-
-
-### function operator+ 
-
+_Adds a_ [_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _to the_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
 Cartesian astrea::astro::Cartesian::operator+ (
     const VelocityVector < _frame_ > & v
@@ -912,16 +941,75 @@ Cartesian astrea::astro::Cartesian::operator+ (
 
 
 
+
+**Parameters:**
+
+
+* `v` Velocity vector to add 
+
+
+
+**Returns:**
+
+Resultant [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) sum. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function operator+ 
+
+_Addition between equivalent Derived\_Ts._ 
+```C++
+inline Cartesian < _frame_ > astrea::astro::Cartesian::operator+ (
+    const Derived_U & other
+) const
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other array. 
+
+
+
+**Parameters:**
+
+
+* `other` The other Derived\_T to add. 
+
+
+
+**Returns:**
+
+A new Derived\_T representing the sum of the two arrays. 
+
+
+
+
+
+        
+
 <hr>
 
 
 
 ### function operator+= 
 
-_Adds another_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object to the current one._
+_Adds a_ [_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _to the current_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
 Cartesian & astrea::astro::Cartesian::operator+= (
-    const Cartesian < _frame_ > & other
+    const RadiusVector < _frame_ > & r
 ) 
 ```
 
@@ -932,7 +1020,7 @@ Cartesian & astrea::astro::Cartesian::operator+= (
 **Parameters:**
 
 
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
+* `r` Radius vector to add 
 
 
 
@@ -952,21 +1040,7 @@ Reference to the current [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) o
 
 ### function operator+= 
 
-```C++
-Cartesian & astrea::astro::Cartesian::operator+= (
-    const RadiusVector < _frame_ > & r
-) 
-```
-
-
-
-
-<hr>
-
-
-
-### function operator+= 
-
+_Adds a_ [_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _to the current_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
 Cartesian & astrea::astro::Cartesian::operator+= (
     const VelocityVector < _frame_ > & v
@@ -976,16 +1050,75 @@ Cartesian & astrea::astro::Cartesian::operator+= (
 
 
 
+
+**Parameters:**
+
+
+* `v` Velocity vector to add 
+
+
+
+**Returns:**
+
+Reference to the current [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object after addition. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function operator+= 
+
+_Addition assignment between equivalent Derived\_Ts._ 
+```C++
+inline Cartesian < _frame_ > & astrea::astro::Cartesian::operator+= (
+    const Derived_U & other
+) 
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other array. 
+
+
+
+**Parameters:**
+
+
+* `other` The other Derived\_T to add. 
+
+
+
+**Returns:**
+
+A reference to the modified Derived\_T after addition. 
+
+
+
+
+
+        
+
 <hr>
 
 
 
 ### function operator- 
 
-_Subtracts another_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object from the current one._
+_Subtracts a_ [_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _from the_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
 Cartesian astrea::astro::Cartesian::operator- (
-    const Cartesian < _frame_ > & other
+    const RadiusVector < _frame_ > & r
 ) const
 ```
 
@@ -996,7 +1129,7 @@ Cartesian astrea::astro::Cartesian::operator- (
 **Parameters:**
 
 
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
+* `r` Radius vector to subtract 
 
 
 
@@ -1016,21 +1149,7 @@ Resultant [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) difference.
 
 ### function operator- 
 
-```C++
-Cartesian astrea::astro::Cartesian::operator- (
-    const RadiusVector < _frame_ > & r
-) const
-```
-
-
-
-
-<hr>
-
-
-
-### function operator- 
-
+_Subtracts a_ [_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _from the_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
 Cartesian astrea::astro::Cartesian::operator- (
     const VelocityVector < _frame_ > & v
@@ -1040,16 +1159,100 @@ Cartesian astrea::astro::Cartesian::operator- (
 
 
 
+
+**Parameters:**
+
+
+* `v` Velocity vector to subtract 
+
+
+
+**Returns:**
+
+Resultant [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) difference. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function operator- 
+
+_Unary negation of the Derived\_T._ 
+```C++
+inline Cartesian < _frame_ > astrea::astro::Cartesian::operator- () const
+```
+
+
+
+
+
+**Returns:**
+
+A new Derived\_T with all elements negated. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function operator- 
+
+_Subtraction between equivalent Derived\_Ts._ 
+```C++
+inline Cartesian < _frame_ > astrea::astro::Cartesian::operator- (
+    const Derived_U & other
+) const
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other array. 
+
+
+
+**Parameters:**
+
+
+* `other` The other Derived\_T to subtract. 
+
+
+
+**Returns:**
+
+A new Derived\_T representing the difference of the two arrays. 
+
+
+
+
+
+        
+
 <hr>
 
 
 
 ### function operator-= 
 
-_Subtracts another_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object from the current one._
+_Subtracts a_ [_**RadiusVector**_](namespaceastrea_1_1astro.md#typedef-radiusvector) _from the current_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
 Cartesian & astrea::astro::Cartesian::operator-= (
-    const Cartesian < _frame_ > & other
+    const RadiusVector < _frame_ > & r
 ) 
 ```
 
@@ -1060,7 +1263,7 @@ Cartesian & astrea::astro::Cartesian::operator-= (
 **Parameters:**
 
 
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
+* `r` Radius vector to subtract 
 
 
 
@@ -1080,21 +1283,7 @@ Reference to the current [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) o
 
 ### function operator-= 
 
-```C++
-Cartesian & astrea::astro::Cartesian::operator-= (
-    const RadiusVector < _frame_ > & r
-) 
-```
-
-
-
-
-<hr>
-
-
-
-### function operator-= 
-
+_Subtracts a_ [_**VelocityVector**_](namespaceastrea_1_1astro.md#typedef-velocityvector) _from the current_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._
 ```C++
 Cartesian & astrea::astro::Cartesian::operator-= (
     const VelocityVector < _frame_ > & v
@@ -1104,33 +1293,58 @@ Cartesian & astrea::astro::Cartesian::operator-= (
 
 
 
+
+**Parameters:**
+
+
+* `v` Velocity vector to subtract 
+
+
+
+**Returns:**
+
+Reference to the current [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object after subtraction. 
+
+
+
+
+
+        
+
 <hr>
 
 
 
-### function operator/ 
+### function operator-= 
 
-_Divides the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a time._
+_Subtraction assignment between equivalent Derived\_Ts._ 
 ```C++
-CartesianPartial < _frame_ > astrea::astro::Cartesian::operator/ (
-    const Time & time
-) const
+inline Cartesian < _frame_ > & astrea::astro::Cartesian::operator-= (
+    const Derived_U & other
+) 
 ```
 
 
 
 
 
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other array. 
+
+
+
 **Parameters:**
 
 
-* `time` Time value to divide by 
+* `other` The other Derived\_T to subtract. 
 
 
 
 **Returns:**
 
-Resultant [**CartesianPartial**](classastrea_1_1astro_1_1CartesianPartial.md) after division. 
+A reference to the modified Derived\_T after subtraction. 
 
 
 
@@ -1144,10 +1358,10 @@ Resultant [**CartesianPartial**](classastrea_1_1astro_1_1CartesianPartial.md) af
 
 ### function operator/ 
 
-_Divides the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by another_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _object._
+_Division by a scalar._ 
 ```C++
-std::vector< Unitless > astrea::astro::Cartesian::operator/ (
-    const Cartesian < _frame_ > & other
+inline Cartesian < _frame_ > astrea::astro::Cartesian::operator/ (
+    const T & scalar
 ) const
 ```
 
@@ -1155,50 +1369,23 @@ std::vector< Unitless > astrea::astro::Cartesian::operator/ (
 
 
 
-**Parameters:**
+**Template parameters:**
 
 
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
-
-
-
-**Returns:**
-
-Resultant vector of unitless values after division. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function operator/ 
-
-_Divides the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a scalar._
-```C++
-Cartesian astrea::astro::Cartesian::operator/ (
-    const Unitless & divisor
-) const
-```
-
-
+* `T` The type of the scalar. 
 
 
 
 **Parameters:**
 
 
-* `divisor` Scalar value to divide with 
+* `scalar` The scalar to divide by. 
 
 
 
 **Returns:**
 
-Resultant [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) after division. 
+A new Derived\_T representing the result of the division. 
 
 
 
@@ -1212,10 +1399,10 @@ Resultant [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) after division.
 
 ### function operator/= 
 
-_Divides the_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector by a scalar._
+_Division assignment by a scalar._ 
 ```C++
-Cartesian & astrea::astro::Cartesian::operator/= (
-    const Unitless & divisor
+inline Cartesian < _frame_ > & astrea::astro::Cartesian::operator/= (
+    const T & scalar
 ) 
 ```
 
@@ -1223,16 +1410,23 @@ Cartesian & astrea::astro::Cartesian::operator/= (
 
 
 
+**Template parameters:**
+
+
+* `T` The type of the scalar. 
+
+
+
 **Parameters:**
 
 
-* `divisor` Scalar value to divide with 
+* `scalar` The scalar to divide by. 
 
 
 
 **Returns:**
 
-Reference to the current [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object after division. 
+A reference to the modified Derived\_T after division. 
 
 
 
@@ -1246,9 +1440,43 @@ Reference to the current [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) o
 
 ### function operator= 
 
-_Move assignment operator for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._
+_Copy assignment operator for the Derived\_T._ 
 ```C++
-Cartesian & astrea::astro::Cartesian::operator= (
+inline Cartesian < _frame_ > & astrea::astro::Cartesian::operator= (
+    const Cartesian < _frame_ > & other
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `other` The Derived\_T to copy from. 
+
+
+
+**Returns:**
+
+A reference to the assigned Derived\_T. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function operator= 
+
+_Move assignment operator for the Derived\_T._ 
+```C++
+inline Cartesian < _frame_ > & astrea::astro::Cartesian::operator= (
     Cartesian < _frame_ > && other
 ) noexcept
 ```
@@ -1260,13 +1488,13 @@ Cartesian & astrea::astro::Cartesian::operator= (
 **Parameters:**
 
 
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
+* `other` The Derived\_T to move from. 
 
 
 
 **Returns:**
 
-[**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)& Reference to the current object 
+A reference to the assigned Derived\_T. 
 
 
 
@@ -1280,10 +1508,10 @@ Cartesian & astrea::astro::Cartesian::operator= (
 
 ### function operator= 
 
-_Copy assignment operator for_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _._
+_Copy assignment operator for compatible Derived\_Ts._ 
 ```C++
-Cartesian & astrea::astro::Cartesian::operator= (
-    const Cartesian < _frame_ > & other
+inline Cartesian < _frame_ > & astrea::astro::Cartesian::operator= (
+    const Derived_U & other
 ) 
 ```
 
@@ -1291,16 +1519,23 @@ Cartesian & astrea::astro::Cartesian::operator= (
 
 
 
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other Derived\_T. 
+
+
+
 **Parameters:**
 
 
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
+* `other` The Derived\_T to copy from. 
 
 
 
 **Returns:**
 
-[**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)& Reference to the current object 
+A reference to the assigned Derived\_T. 
 
 
 
@@ -1312,36 +1547,36 @@ Cartesian & astrea::astro::Cartesian::operator= (
 
 
 
-### function operator== 
+### function operator= 
 
-_Compares two_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _objects for equality._
+_Move assignment operator for compatible Derived\_Ts._ 
 ```C++
-bool astrea::astro::Cartesian::operator== (
-    const Cartesian < _frame_ > & other
-) const
+inline Cartesian < _frame_ > & astrea::astro::Cartesian::operator= (
+    Derived_U && other
+) noexcept
 ```
 
 
 
 
 
+**Template parameters:**
+
+
+* `elements_u` The types of the elements in the other Derived\_T. 
+
+
+
 **Parameters:**
 
 
-* `other` Another [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) object 
+* `other` The Derived\_T to move from. 
 
 
 
 **Returns:**
 
-true if the two [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) objects are equal 
-
-
-
-
-**Returns:**
-
-false if the two [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) objects are not equal 
+A reference to the assigned Derived\_T. 
 
 
 
@@ -1362,193 +1597,6 @@ astrea::astro::Cartesian::~Cartesian () = default
 
 
 
-
-<hr>
-## Public Static Functions Documentation
-
-
-
-
-### function GEO 
-
-_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a GEO orbit._
-```C++
-static Cartesian astrea::astro::Cartesian::GEO (
-    const GravParam & mu
-) 
-```
-
-
-
-This method return predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) Predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector for a GEO orbit. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function GPS 
-
-_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a GPS orbit._
-```C++
-static Cartesian astrea::astro::Cartesian::GPS (
-    const GravParam & mu
-) 
-```
-
-
-
-This method return predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) Predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector for a GPS orbit. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function HMEO 
-
-_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a HMEO orbit._
-```C++
-static Cartesian astrea::astro::Cartesian::HMEO (
-    const GravParam & mu
-) 
-```
-
-
-
-This method return predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) Predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector for a HMEO orbit. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function LEO 
-
-_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a LEO orbit._
-```C++
-static Cartesian astrea::astro::Cartesian::LEO (
-    const GravParam & mu
-) 
-```
-
-
-
-This method return predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) Predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector for a LEO orbit. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function LMEO 
-
-_A static method to create_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vectors for a LMEO orbit._
-```C++
-static Cartesian astrea::astro::Cartesian::LMEO (
-    const GravParam & mu
-) 
-```
-
-
-
-This method return predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vectors for various types of orbits.
-
-
-
-
-**Parameters:**
-
-
-* `mu` Gravitational parameter of the central body 
-
-
-
-**Returns:**
-
-[**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) Predefined [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md) state vector for a LMEO orbit. 
-
-
-
-
-
-        
 
 <hr>
 

@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon" kind="struct" language="C++" prot="private">
+    <compoundname>astrea::trace::GeoRegion::BoundedPolygon</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1af941b219b7dadd65073776e81b6a3099" prot="public" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1trace_1_1GeoRegion_1a2e3f863a9f1d0424429bbfe09e0e0fc2" kindref="member">Polygon</ref></type>
+        <definition>Polygon astrea::trace::GeoRegion::BoundedPolygon::rings</definition>
+        <argsstring></argsstring>
+        <name>rings</name>
+        <qualifiedname>astrea::trace::GeoRegion::BoundedPolygon::rings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="149" column="17" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a1955609a98ff01abe905dd792027d77a" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double astrea::trace::GeoRegion::BoundedPolygon::minLon</definition>
+        <argsstring></argsstring>
+        <name>minLon</name>
+        <qualifiedname>astrea::trace::GeoRegion::BoundedPolygon::minLon</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="150" column="16" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a7b8e6abd7620cf777ce30976da4c45ff" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double astrea::trace::GeoRegion::BoundedPolygon::maxLon</definition>
+        <argsstring></argsstring>
+        <name>maxLon</name>
+        <qualifiedname>astrea::trace::GeoRegion::BoundedPolygon::maxLon</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="150" column="23" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a6b04c6df2c1c1767db843ecb702ae838" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double astrea::trace::GeoRegion::BoundedPolygon::minLat</definition>
+        <argsstring></argsstring>
+        <name>minLat</name>
+        <qualifiedname>astrea::trace::GeoRegion::BoundedPolygon::minLat</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="150" column="30" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a256bbf24865b257df5aa9d8ca634ca02" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double astrea::trace::GeoRegion::BoundedPolygon::maxLat</definition>
+        <argsstring></argsstring>
+        <name>maxLat</name>
+        <qualifiedname>astrea::trace::GeoRegion::BoundedPolygon::maxLat</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="150" column="37" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="150" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A polygon together with its bounding box, so most points are rejected without walking its edges. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/trace/trace/platforms/ground/GeoRegion.hpp" line="148" column="5" bodyfile="astrea/trace/trace/platforms/ground/GeoRegion.hpp" bodystart="148" bodyend="151"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a256bbf24865b257df5aa9d8ca634ca02" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion::BoundedPolygon</scope><name>maxLat</name></member>
+      <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a7b8e6abd7620cf777ce30976da4c45ff" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion::BoundedPolygon</scope><name>maxLon</name></member>
+      <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a6b04c6df2c1c1767db843ecb702ae838" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion::BoundedPolygon</scope><name>minLat</name></member>
+      <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1a1955609a98ff01abe905dd792027d77a" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion::BoundedPolygon</scope><name>minLon</name></member>
+      <member refid="structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon_1af941b219b7dadd65073776e81b6a3099" prot="public" virt="non-virtual"><scope>astrea::trace::GeoRegion::BoundedPolygon</scope><name>rings</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

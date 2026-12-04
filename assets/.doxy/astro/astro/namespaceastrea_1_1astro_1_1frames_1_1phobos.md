@@ -42,9 +42,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::phobos::icrf**](structastrea_1_1astro_1_1frames_1_1phobos_1_1icrf.md) | [**icrf**](#variable-icrf)  <br> |
-|  [**astrea::astro::frames::phobos::j2000**](structastrea_1_1astro_1_1frames_1_1phobos_1_1j2000.md) | [**j2000**](#variable-j2000)  <br> |
-|  [**astrea::astro::frames::phobos::phobos\_fixed**](structastrea_1_1astro_1_1frames_1_1phobos_1_1phobos__fixed.md) | [**phobos\_fixed**](#variable-phobos_fixed)  <br> |
+|  astrea::astro::frames::phobos::icrf | [**icrf**](#variable-icrf)  <br> |
+|  astrea::astro::frames::phobos::j2000 | [**j2000**](#variable-j2000)  <br> |
+|  astrea::astro::frames::phobos::phobos\_fixed | [**phobos\_fixed**](#variable-phobos_fixed)  <br> |
 
 
 

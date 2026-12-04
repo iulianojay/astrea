@@ -1,13 +1,14 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1axes" kind="namespace" language="C++">
     <compoundname>astrea::astro::axes</compoundname>
-    <innerclass refid="structastrea_1_1astro_1_1axes_1_1cep" prot="public">astrea::astro::axes::cep</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1axes_1_1icrf" prot="public">astrea::astro::axes::icrf</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1axes_1_1j2000" prot="public">astrea::astro::axes::j2000</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1axes_1_1cep" prot="public">astrea::astro::axes::cep</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1axes_1_1teme" prot="public">astrea::astro::axes::teme</innerclass>
     <sectiondef kind="var">
-      <memberdef kind="variable" id="Axis_8hpp_1aca8b01926b1a2c88cce9c066eb344ec3" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1axes_1_1icrf" kindref="compound">astrea::astro::axes::icrf</ref></type>
+      <memberdef kind="variable" id="axes_8hpp_1aca8b01926b1a2c88cce9c066eb344ec3" prot="public" static="no" mutable="no">
+        <type>astrea::astro::axes::icrf</type>
         <definition>astrea::astro::axes::icrf astrea::astro::axes::icrf</definition>
         <argsstring></argsstring>
         <name>icrf</name>
@@ -18,10 +19,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/Axis.hpp" line="92" column="6"/>
+        <location file="astrea/astro/astro/frames/definitions/axes.hpp" line="31" column="6"/>
       </memberdef>
-      <memberdef kind="variable" id="Axis_8hpp_1a29bfe37b31015ce645739123202fc5e2" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1axes_1_1j2000" kindref="compound">astrea::astro::axes::j2000</ref></type>
+      <memberdef kind="variable" id="axes_8hpp_1a29bfe37b31015ce645739123202fc5e2" prot="public" static="no" mutable="no">
+        <type>astrea::astro::axes::j2000</type>
         <definition>astrea::astro::axes::j2000 astrea::astro::axes::j2000</definition>
         <argsstring></argsstring>
         <name>j2000</name>
@@ -32,10 +33,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/Axis.hpp" line="97" column="7"/>
+        <location file="astrea/astro/astro/frames/definitions/axes.hpp" line="36" column="7"/>
       </memberdef>
-      <memberdef kind="variable" id="Axis_8hpp_1a8f9ea8ab52c92885077c1eedc8544157" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1axes_1_1cep" kindref="compound">astrea::astro::axes::cep</ref></type>
+      <memberdef kind="variable" id="axes_8hpp_1a8f9ea8ab52c92885077c1eedc8544157" prot="public" static="no" mutable="no">
+        <type>astrea::astro::axes::cep</type>
         <definition>astrea::astro::axes::cep astrea::astro::axes::cep</definition>
         <argsstring></argsstring>
         <name>cep</name>
@@ -46,13 +47,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/Axis.hpp" line="104" column="5"/>
+        <location file="astrea/astro/astro/frames/definitions/axes.hpp" line="43" column="5"/>
+      </memberdef>
+      <memberdef kind="variable" id="axes_8hpp_1a3fd42d4ed28378834e5ec136855cd397" prot="public" static="no" mutable="no">
+        <type>astrea::astro::axes::teme</type>
+        <definition>astrea::astro::axes::teme astrea::astro::axes::teme</definition>
+        <argsstring></argsstring>
+        <name>teme</name>
+        <qualifiedname>astrea::astro::axes::teme</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/frames/definitions/axes.hpp" line="50" column="6"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/frames/framework/Axis.hpp" line="87" column="1"/>
+    <location file="astrea/astro/astro/frames/definitions/axes.hpp" line="26" column="1"/>
   </compounddef>
 </doxygen>

@@ -57,7 +57,7 @@ _A class for detecting events in the astrea astro platform._
 |  void | [**add\_event**](#function-add_event) (const [**Event**](classastrea_1_1astro_1_1Event.md) & event) <br>_Adds an_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _to the list of Events to track._ |
 |  void | [**add\_events**](#function-add_events) (const std::vector&lt; [**Event**](classastrea_1_1astro_1_1Event.md) &gt; & events) <br>_Sets the list of Events to track._  |
 |  void | [**clear\_events**](#function-clear_events) () <br>_Clears all Events from the list of Events to track._  |
-|  bool | [**detect\_events**](#function-detect_events) (const Time & time, [**State**](classastrea_1_1astro_1_1State.md) & state, [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) <br>_Detects events for a given time and vehicle._  |
+|  [**EventDetectionResult**](structastrea_1_1astro_1_1EventDetectionResult.md) | [**detect\_and\_trigger\_events**](#function-detect_and_trigger_events) (Time & time, [**State**](classastrea_1_1astro_1_1State.md) & state, [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) <br>_Detects events for a given time and vehicle._  |
 |  gtl::btree\_map&lt; std::string, std::vector&lt; [**Date**](classastrea_1_1astro_1_1Date.md) &gt; &gt; | [**get\_event\_times**](#function-get_event_times) (const [**Date**](classastrea_1_1astro_1_1Date.md) & epoch) const<br>_Retrieves the event times recorded during propagation._  |
 |  std::vector&lt; [**Event**](classastrea_1_1astro_1_1Event.md) &gt; | [**get\_events**](#function-get_events) () const<br>_Get events being tracked._  |
 |   | [**~EventDetector**](#function-eventdetector) () = default<br>_Destructor for_ [_**EventDetector**_](classastrea_1_1astro_1_1EventDetector.md) _._ |
@@ -203,12 +203,12 @@ void astrea::astro::EventDetector::clear_events ()
 
 
 
-### function detect\_events 
+### function detect\_and\_trigger\_events 
 
 _Detects events for a given time and vehicle._ 
 ```C++
-bool astrea::astro::EventDetector::detect_events (
-    const Time & time,
+EventDetectionResult astrea::astro::EventDetector::detect_and_trigger_events (
+    Time & time,
     State & state,
     Vehicle & vehicle
 ) 
@@ -229,14 +229,7 @@ bool astrea::astro::EventDetector::detect_events (
 
 **Returns:**
 
-true If a terminal event was detected. 
-
-
-
-
-**Returns:**
-
-false If no terminal event was detected. 
+[**EventDetectionResult**](structastrea_1_1astro_1_1EventDetectionResult.md) An object indicating whether a terminal event was detected and whether any event was triggered. 
 
 
 

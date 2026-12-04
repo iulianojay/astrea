@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_b988f8927672605e377af1c3b431ef9b" kind="dir">
     <compoundname>astrea/astro/astro/systems/celestial_bodies</compoundname>
     <innerdir refid="dir_0d926747df7aa4605536658442a7f1d2">astrea/astro/astro/systems/celestial_bodies/Earth</innerdir>

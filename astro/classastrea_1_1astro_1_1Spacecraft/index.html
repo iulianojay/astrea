@@ -6254,35 +6254,35 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr Unitless</td>
+<td style="text-align: right;">Unitless</td>
 <td style="text-align: left;"><a href="#variable-default_coefficient_of_drag"><strong>DEFAULT_COEFFICIENT_OF_DRAG</strong></a>   = <code>2.2 \* mp\_units::one</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr Unitless</td>
+<td style="text-align: right;">Unitless</td>
 <td style="text-align: left;"><a href="#variable-default_coefficient_of_lift"><strong>DEFAULT_COEFFICIENT_OF_LIFT</strong></a>   = <code>0.9 \* mp\_units::one</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr Unitless</td>
+<td style="text-align: right;">Unitless</td>
 <td style="text-align: left;"><a href="#variable-default_coefficient_of_reflectivity"><strong>DEFAULT_COEFFICIENT_OF_REFLECTIVITY</strong></a>   = <code>1.1 \* mp\_units::one</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr <a href="../classastrea_1_1astro_1_1InertiaTensor/"><strong>InertiaTensor</strong></a>&lt; <a href="../structastrea_1_1astro_1_1frames_1_1dynamic_1_1body/"><strong>frames::dynamic::body</strong></a> &gt;</td>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1InertiaTensor/"><strong>InertiaTensor</strong></a>&lt; <a href="../structastrea_1_1astro_1_1frames_1_1dynamic_1_1body/"><strong>frames::dynamic::body</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#variable-default_inertia_tensor"><strong>DEFAULT_INERTIA_TENSOR</strong></a>   = <code>/* multi line expression */</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr SurfaceArea</td>
+<td style="text-align: right;">SurfaceArea</td>
 <td style="text-align: left;"><a href="#variable-default_lift_area"><strong>DEFAULT_LIFT_AREA</strong></a>   = <code>1.0 \* mp\_units::si::unit\_symbols::m \* mp\_units::si::unit\_symbols::m</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr Mass</td>
+<td style="text-align: right;">Mass</td>
 <td style="text-align: left;"><a href="#variable-default_mass"><strong>DEFAULT_MASS</strong></a>   = <code>1000.0 \* mp\_units::si::unit\_symbols::kg</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr SurfaceArea</td>
+<td style="text-align: right;">SurfaceArea</td>
 <td style="text-align: left;"><a href="#variable-default_ram_area"><strong>DEFAULT_RAM_AREA</strong></a>   = <code>1.0 \* mp\_units::si::unit\_symbols::m \* mp\_units::si::unit\_symbols::m</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr SurfaceArea</td>
+<td style="text-align: right;">SurfaceArea</td>
 <td style="text-align: left;"><a href="#variable-default_solar_area"><strong>DEFAULT_SOLAR_AREA</strong></a>   = <code>1.0 \* mp\_units::si::unit\_symbols::m \* mp\_units::si::unit\_symbols::m</code><br></td>
 </tr>
 </tbody>
@@ -6322,7 +6322,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">virtual std::size_t</td>
-<td style="text-align: left;"><a href="#function-get_id"><strong>get_id</strong></a> () const<br><em>Gets the unique identifier of the spacecraft.</em></td>
+<td style="text-align: left;"><a href="#function-get_id"><strong>get_id</strong></a> () override const<br><em>Gets the unique identifier of the spacecraft.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classastrea_1_1astro_1_1InertiaTensor/"><strong>InertiaTensor</strong></a>&lt; <a href="../structastrea_1_1astro_1_1frames_1_1dynamic_1_1body/"><strong>frames::dynamic::body</strong></a> &gt;</td>
@@ -6350,7 +6350,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../namespaceastrea_1_1astro/#typedef-radiusvector"><strong>RadiusVector</strong></a>&lt; frames::primary &gt;</td>
-<td style="text-align: left;"><a href="#function-get_position"><strong>get_position</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; date) const<br><em>Gets the inertial position of the spacecraft at a specific date.</em></td>
+<td style="text-align: left;"><a href="#function-get_position"><strong>get_position</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; date) override const<br><em>Gets the inertial position of the spacecraft at a specific date.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">SurfaceArea</td>
@@ -6370,11 +6370,11 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../namespaceastrea_1_1astro/#typedef-velocityvector"><strong>VelocityVector</strong></a>&lt; frames::primary &gt;</td>
-<td style="text-align: left;"><a href="#function-get_velocity"><strong>get_velocity</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; date) const<br><em>Gets the inertial velocity of the spacecraft at a specific date.</em></td>
+<td style="text-align: left;"><a href="#function-get_velocity"><strong>get_velocity</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; date) override const<br><em>Gets the inertial velocity of the spacecraft at a specific date.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-operator"><strong>operator==</strong></a> (const <a href="./"><strong>Spacecraft</strong></a> &amp; other) const<br><em>Equality operator to compare two</em> <a href="./"><em><strong>Spacecraft</strong></em></a> <em>objects.</em></td>
+<td style="text-align: left;"><a href="#function-operator"><strong>operator==</strong></a> (const <a href="./#function-spacecraft-12"><strong>Spacecraft</strong></a> &amp; other) const<br><em>Equality operator to compare two</em> <a href="./"><em><strong>Spacecraft</strong></em></a> <em>objects.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -6557,19 +6557,19 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-payloadplatform-23"><strong>PayloadPlatform</strong></a> (const <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><strong>PayloadPlatform</strong></a> &amp; other) <br><em>Copy constructor for</em> <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><em><strong>PayloadPlatform</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-payloadplatform-23"><strong>PayloadPlatform</strong></a> (const PayloadPlatform &amp; other) <br><em>Copy constructor for</em> <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><em><strong>PayloadPlatform</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-payloadplatform-33"><strong>PayloadPlatform</strong></a> (<a href="../classastrea_1_1astro_1_1PayloadPlatform/"><strong>PayloadPlatform</strong></a> &amp;&amp; other) noexcept<br><em>Move constructor for</em> <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><em><strong>PayloadPlatform</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-payloadplatform-33"><strong>PayloadPlatform</strong></a> (PayloadPlatform &amp;&amp; other) noexcept<br><em>Move constructor for</em> <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><em><strong>PayloadPlatform</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/"><strong>PayloadPlatform</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-operator"><strong>operator=</strong></a> (const <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><strong>PayloadPlatform</strong></a> &amp; other) <br><em>Copy assignment operator for</em> <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><em><strong>PayloadPlatform</strong></em></a> <em>.</em></td>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-payloadplatform-13"><strong>PayloadPlatform</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-operator"><strong>operator=</strong></a> (const <a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-payloadplatform-13"><strong>PayloadPlatform</strong></a> &amp; other) <br><em>Copy assignment operator for</em> <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><em><strong>PayloadPlatform</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/"><strong>PayloadPlatform</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-operator_1"><strong>operator=</strong></a> (<a href="../classastrea_1_1astro_1_1PayloadPlatform/"><strong>PayloadPlatform</strong></a> &amp;&amp; other) noexcept<br><em>Move assignment operator for</em> <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><em><strong>PayloadPlatform</strong></em></a> <em>.</em></td>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-payloadplatform-13"><strong>PayloadPlatform</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-operator_1"><strong>operator=</strong></a> (<a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-payloadplatform-13"><strong>PayloadPlatform</strong></a> &amp;&amp; other) noexcept<br><em>Move assignment operator for</em> <a href="../classastrea_1_1astro_1_1PayloadPlatform/"><em><strong>PayloadPlatform</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -6583,42 +6583,42 @@ You're not viewing the latest version.
 </table>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-default_coefficient_of_drag">variable DEFAULT_COEFFICIENT_OF_DRAG<a class="headerlink" href="#variable-default_coefficient_of_drag" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_COEFFICIENT_OF_DRAG</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_COEFFICIENT_OF_DRAG</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-default_coefficient_of_lift">variable DEFAULT_COEFFICIENT_OF_LIFT<a class="headerlink" href="#variable-default_coefficient_of_lift" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_COEFFICIENT_OF_LIFT</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_COEFFICIENT_OF_LIFT</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-default_coefficient_of_reflectivity">variable DEFAULT_COEFFICIENT_OF_REFLECTIVITY<a class="headerlink" href="#variable-default_coefficient_of_reflectivity" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_COEFFICIENT_OF_REFLECTIVITY</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_COEFFICIENT_OF_REFLECTIVITY</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-default_inertia_tensor">variable DEFAULT_INERTIA_TENSOR<a class="headerlink" href="#variable-default_inertia_tensor" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">InertiaTensor</span><span class="o">&lt;</span><span class="n">frames</span><span class="o">::</span><span class="n">dynamic</span><span class="o">::</span><span class="n">body</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_INERTIA_TENSOR</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">InertiaTensor</span><span class="o">&lt;</span><span class="n">frames</span><span class="o">::</span><span class="n">dynamic</span><span class="o">::</span><span class="n">body</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_INERTIA_TENSOR</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-default_lift_area">variable DEFAULT_LIFT_AREA<a class="headerlink" href="#variable-default_lift_area" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">SurfaceArea</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_LIFT_AREA</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">SurfaceArea</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_LIFT_AREA</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-default_mass">variable DEFAULT_MASS<a class="headerlink" href="#variable-default_mass" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">Mass</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_MASS</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Mass</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_MASS</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-default_ram_area">variable DEFAULT_RAM_AREA<a class="headerlink" href="#variable-default_ram_area" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">SurfaceArea</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_RAM_AREA</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">SurfaceArea</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_RAM_AREA</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="variable-default_solar_area">variable DEFAULT_SOLAR_AREA<a class="headerlink" href="#variable-default_solar_area" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">SurfaceArea</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_SOLAR_AREA</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">SurfaceArea</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">DEFAULT_SOLAR_AREA</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
@@ -6681,12 +6681,12 @@ You're not viewing the latest version.
 <li><code>state</code> The state of the spacecraft for which to get the thrust. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>ForceVector&lt;frames::primary&gt; The thrust of the spacecraft. </p>
+<p><a href="../namespaceastrea_1_1astro/#typedef-forcevector"><strong>ForceVector&lt;frames::primary&gt;</strong></a> The thrust of the spacecraft. </p>
 <hr>
 
 <h3 id="function-get_id">function get_id<a class="headerlink" href="#function-get_id" title="Permanent link">&para;</a></h3>
 <p><em>Gets the unique identifier of the spacecraft.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">get_id</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">get_id</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>std::size_t The unique identifier of the spacecraft. </p>
@@ -6700,7 +6700,7 @@ You're not viewing the latest version.
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the spacecraft. </p>
+<p><a href="../classastrea_1_1astro_1_1InertiaTensor/"><strong>InertiaTensor&lt;frames::dynamic::body&gt;</strong></a> The inertia tensor of the spacecraft. </p>
 <hr>
 
 <h3 id="function-get_initial_state-12">function get_initial_state [1/2]<a class="headerlink" href="#function-get_initial_state-12" title="Permanent link">&para;</a></h3>
@@ -6752,14 +6752,14 @@ You're not viewing the latest version.
 <p><em>Gets the inertial position of the spacecraft at a specific date.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">RadiusVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frames</span><span class="o">::</span><span class="n">primary</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">get_position</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">date</span>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>date</code> The date at which to retrieve the position. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>RadiusVector&lt;frames::primary&gt; The inertial position of the spacecraft. </p>
+<p><a href="../namespaceastrea_1_1astro/#typedef-radiusvector"><strong>RadiusVector&lt;frames::primary&gt;</strong></a> The inertial position of the spacecraft. </p>
 <p>Implements <a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-get_position"><em>astrea::astro::PayloadPlatform::get_position</em></a></p>
 <hr>
 
@@ -6803,14 +6803,14 @@ You're not viewing the latest version.
 <p><em>Gets the inertial velocity of the spacecraft at a specific date.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">VelocityVector</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frames</span><span class="o">::</span><span class="n">primary</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Spacecraft</span><span class="o">::</span><span class="n">get_velocity</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">date</span>
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>date</code> The date at which to retrieve the velocity. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>VelocityVector&lt;frames::primary&gt; The inertial velocity of the spacecraft. </p>
+<p><a href="../namespaceastrea_1_1astro/#typedef-velocityvector"><strong>VelocityVector&lt;frames::primary&gt;</strong></a> The inertial velocity of the spacecraft. </p>
 <p>Implements <a href="../classastrea_1_1astro_1_1PayloadPlatform/#function-get_velocity"><em>astrea::astro::PayloadPlatform::get_velocity</em></a></p>
 <hr>
 

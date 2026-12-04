@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="HyperStats_8hpp" kind="file" language="C++">
     <compoundname>HyperStats.hpp</compoundname>
     <includes local="no">string</includes>
@@ -258,7 +258,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">trace<sp/>{</highlight></codeline>
 <codeline lineno="37"><highlight class="normal"></highlight></codeline>
 <codeline lineno="43"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>T<sp/>=<sp/>Time&gt;</highlight></codeline>
-<codeline lineno="44" refid="structastrea_1_1trace_1_1HyperStats" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1HyperStats" kindref="compound">HyperStats</ref><sp/>{</highlight></codeline>
+<codeline lineno="44" refid="structastrea_1_1trace_1_1HyperStats" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1HyperStats_1ac1968225bcde96ea4487e6c951c82ce0" kindref="member">HyperStats</ref><sp/>{</highlight></codeline>
 <codeline lineno="45"><highlight class="normal"></highlight></codeline>
 <codeline lineno="49" refid="structastrea_1_1trace_1_1HyperStats_1ac1968225bcde96ea4487e6c951c82ce0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1HyperStats_1ac1968225bcde96ea4487e6c951c82ce0" kindref="member">HyperStats</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="50"><highlight class="normal"></highlight></codeline>
@@ -305,7 +305,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="102" refid="structastrea_1_1trace_1_1HyperStats_1ad293e07355c0981f557cd4a625b05c89" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="structastrea_1_1trace_1_1HyperStats_1ad293e07355c0981f557cd4a625b05c89" kindref="member">to_string_vector</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="103"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
 <codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/>retval;</highlight></codeline>
-<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>retval.reserve(<ref refid="structastrea_1_1trace_1_1HyperStats" kindref="compound">HyperStats&lt;T&gt;::size</ref>());</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>retval.reserve(HyperStats&lt;T&gt;::size());</highlight></codeline>
 <codeline lineno="106"><highlight class="normal"></highlight></codeline>
 <codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>minStrVec<sp/>=<sp/><ref refid="structastrea_1_1trace_1_1HyperStats_1af069f3c7f363f5c9b8ce4859ed0e38db" kindref="member">min</ref>.to_string_vector();</highlight></codeline>
 <codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>avgStrVec<sp/>=<sp/><ref refid="structastrea_1_1trace_1_1HyperStats_1ac6ff34fef00c0eb7d85ac16767475ba4" kindref="member">avg</ref>.to_string_vector();</highlight></codeline>
@@ -323,7 +323,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>retval;</highlight></codeline>
 <codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="122"><highlight class="normal"></highlight></codeline>
-<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>std::size_t<sp/>size()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;::size</ref>()<sp/>*<sp/>(3<sp/>+<sp/>DEFAULT_PERCENTILES.size());<sp/>}</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>std::size_t<sp/>size()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Stats&lt;T&gt;::size()<sp/>*<sp/>(3<sp/>+<sp/>DEFAULT_PERCENTILES.size());<sp/>}</highlight></codeline>
 <codeline lineno="124"><highlight class="normal"></highlight></codeline>
 <codeline lineno="125" refid="structastrea_1_1trace_1_1HyperStats_1af069f3c7f363f5c9b8ce4859ed0e38db" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref><sp/><ref refid="structastrea_1_1trace_1_1HyperStats_1af069f3c7f363f5c9b8ce4859ed0e38db" kindref="member">min</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="126" refid="structastrea_1_1trace_1_1HyperStats_1a0303eacb7218c2caaf327c8066640571" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1Stats" kindref="compound">Stats&lt;T&gt;</ref><sp/><ref refid="structastrea_1_1trace_1_1HyperStats_1a0303eacb7218c2caaf327c8066640571" kindref="member">max</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
@@ -332,7 +332,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="129"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="130"><highlight class="normal"></highlight></codeline>
 <codeline lineno="131"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="132"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="132"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/trace/trace/analysis/stats/HyperStats.hpp"/>
   </compounddef>

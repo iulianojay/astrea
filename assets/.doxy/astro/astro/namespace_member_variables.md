@@ -7,6 +7,7 @@
 
 * **always\_false** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **a** ([**astrea::astro::DOP45**](namespaceastrea_1_1astro_1_1DOP45.md), [**astrea::astro::DOP78**](namespaceastrea_1_1astro_1_1DOP78.md), [**astrea::astro::RK45**](namespaceastrea_1_1astro_1_1RK45.md), [**astrea::astro::RKF45**](namespaceastrea_1_1astro_1_1RKF45.md), [**astrea::astro::RKF78**](namespaceastrea_1_1astro_1_1RKF78.md))
+* **always\_false\_type\_v** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
 * **AR\_MASS** ([**astrea::astro::planets**](namespaceastrea_1_1astro_1_1planets.md))
 
 
@@ -141,7 +142,7 @@
 * **pqw** ([**astrea::astro::frames::dynamic**](namespaceastrea_1_1astro_1_1frames_1_1dynamic.md))
 * **phobos\_fixed** ([**astrea::astro::frames::phobos**](namespaceastrea_1_1astro_1_1frames_1_1phobos.md))
 * **perifocal\_tag** ([**astrea::astro::frames**](namespaceastrea_1_1astro_1_1frames.md))
-* **primary** ([**astrea::astro::frames**](namespaceastrea_1_1astro_1_1frames.md))
+* **primary** ([**astrea::astro::frames**](namespaceastrea_1_1astro_1_1frames.md), [**astrea::astro**](namespaceastrea_1_1astro.md))
 * **primary\_fixed** ([**astrea::astro::frames**](namespaceastrea_1_1astro_1_1frames.md))
 * **Phobos** ([**astrea::astro::moons**](namespaceastrea_1_1astro_1_1moons.md))
 * **PAVGM** ([**astrea::astro::planets**](namespaceastrea_1_1astro_1_1planets.md))
@@ -152,6 +153,8 @@
 * **PT** ([**astrea::astro::planets**](namespaceastrea_1_1astro_1_1planets.md))
 * **PTL** ([**astrea::astro::planets**](namespaceastrea_1_1astro_1_1planets.md))
 * **PTM** ([**astrea::astro::planets**](namespaceastrea_1_1astro_1_1planets.md))
+* **primary\_axes** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **primary\_body** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 ## r
@@ -177,6 +180,8 @@
 
 ## t
 
+* **teme** ([**astrea::astro::axes**](namespaceastrea_1_1astro_1_1axes.md), [**astrea::astro::frames::earth**](namespaceastrea_1_1astro_1_1frames_1_1earth.md))
+* **tod** ([**astrea::astro::frames::earth**](namespaceastrea_1_1astro_1_1frames_1_1earth.md))
 * **titan\_fixed** ([**astrea::astro::frames::titan**](namespaceastrea_1_1astro_1_1frames_1_1titan.md))
 * **titania\_fixed** ([**astrea::astro::frames::titania**](namespaceastrea_1_1astro_1_1frames_1_1titania.md))
 * **triton\_fixed** ([**astrea::astro::frames::triton**](namespaceastrea_1_1astro_1_1frames_1_1triton.md))

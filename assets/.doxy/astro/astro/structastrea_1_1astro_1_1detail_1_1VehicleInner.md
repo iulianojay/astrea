@@ -81,8 +81,8 @@ Inherits the following classes: [astrea::astro::detail::VehicleInnerBase](struct
 | Type | Name |
 | ---: | :--- |
 |   | [**VehicleInner**](#function-vehicleinner-15) () = default<br>_Default constructor for_ [_**VehicleInner**_](structastrea_1_1astro_1_1detail_1_1VehicleInner.md) _._ |
-|   | [**VehicleInner**](#function-vehicleinner-25) (const [**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md) &) = delete<br>_Deleted copy assignment operator._  |
-|   | [**VehicleInner**](#function-vehicleinner-35) ([**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md) &&) = delete<br>_Deleted move assignment operator._  |
+|   | [**VehicleInner**](#function-vehicleinner-25) (const VehicleInner &) = delete<br>_Deleted copy assignment operator._  |
+|   | [**VehicleInner**](#function-vehicleinner-35) (VehicleInner &&) = delete<br>_Deleted move assignment operator._  |
 |   | [**VehicleInner**](#function-vehicleinner-45) (const T & x) <br>_Constructs a_ [_**VehicleInner**_](structastrea_1_1astro_1_1detail_1_1VehicleInner.md) _with a given value._ |
 |   | [**VehicleInner**](#function-vehicleinner-55) (T && x) <br>_Constructs a_ [_**VehicleInner**_](structastrea_1_1astro_1_1detail_1_1VehicleInner.md) _with a given value._ |
 | virtual std::unique\_ptr&lt; [**VehicleInnerBase**](structastrea_1_1astro_1_1detail_1_1VehicleInnerBase.md) &gt; | [**clone**](#function-clone) () const<br>_Clones the vehicle inner implementation._  |
@@ -102,8 +102,8 @@ Inherits the following classes: [astrea::astro::detail::VehicleInnerBase](struct
 | virtual void \* | [**get\_ptr**](#function-get_ptr-22) () <br>_Gets a pointer to the internal vehicle instance._  |
 | virtual SurfaceArea | [**get\_ram\_area**](#function-get_ram_area) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the ram area of the vehicle or a default value._  |
 | virtual SurfaceArea | [**get\_solar\_area**](#function-get_solar_area) (const [**State**](classastrea_1_1astro_1_1State.md) & state) const<br>_Gets the solar area of the vehicle or a default value._  |
-|  [**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md) & | [**operator=**](#function-operator) (const [**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md) &) = delete<br>_Deleted copy assignment operator._  |
-|  [**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md) & | [**operator=**](#function-operator_1) ([**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md) &&) = delete<br>_Deleted move assignment operator._  |
+|  [**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md#function-vehicleinner-15) & | [**operator=**](#function-operator) (const [**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md#function-vehicleinner-15) &) = delete<br>_Deleted copy assignment operator._  |
+|  [**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md#function-vehicleinner-15) & | [**operator=**](#function-operator_1) ([**VehicleInner**](structastrea_1_1astro_1_1detail_1_1VehicleInner.md#function-vehicleinner-15) &&) = delete<br>_Deleted move assignment operator._  |
 | virtual const std::type\_info & | [**type**](#function-type) () const<br>_Gets the type information of the internal vehicle instance._  |
 
 
@@ -616,7 +616,7 @@ inline virtual InertiaTensor < frames::dynamic::body > astrea::astro::detail::Ve
 
 **Returns:**
 
-InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the vehicle. 
+[**InertiaTensor&lt;frames::dynamic::body&gt;**](classastrea_1_1astro_1_1InertiaTensor.md) The inertia tensor of the vehicle. 
 
 
 
@@ -1282,7 +1282,7 @@ static inline InertiaTensor < frames::dynamic::body > astrea::astro::detail::Veh
 
 **Returns:**
 
-InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the vehicle. 
+[**InertiaTensor&lt;frames::dynamic::body&gt;**](classastrea_1_1astro_1_1InertiaTensor.md) The inertia tensor of the vehicle. 
 
 
 
@@ -1326,7 +1326,7 @@ static inline InertiaTensor < frames::dynamic::body > astrea::astro::detail::Veh
 
 **Returns:**
 
-InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the vehicle. 
+[**InertiaTensor&lt;frames::dynamic::body&gt;**](classastrea_1_1astro_1_1InertiaTensor.md) The inertia tensor of the vehicle. 
 
 
 

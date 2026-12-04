@@ -13,6 +13,8 @@ _This file defines the Equinoctial class and its associated methods._ [More...](
 * `#include <iosfwd>`
 * `#include <units/units.hpp>`
 * `#include <astro/astro.fwd.hpp>`
+* `#include <astro/state/framework/OrbitalElementsInterface.hpp>`
+* `#include <astro/state/mean_elements/mean_element_utilities.hpp>`
 * `#include <astro/types/typedefs.hpp>`
 * `#include <astro/state/orbital_elements/Equinoctial.ipp>`
 

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="DirectionCosineMatrixAccel_8hpp" kind="file" language="C++">
     <compoundname>DirectionCosineMatrixAccel.hpp</compoundname>
     <includes local="no">array</includes>
@@ -27,40 +27,42 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
       </node>
-      <node id="22">
+      <node id="23">
         <label>astro/frames/framework/Axis.hpp</label>
         <link refid="Axis_8hpp"/>
-        <childnode refid="20" relation="include">
-        </childnode>
         <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
       </node>
-      <node id="15">
+      <node id="16">
         <label>astro/frames/framework/CartesianVector.hpp</label>
         <link refid="CartesianVector_8hpp"/>
         <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
       </node>
-      <node id="14">
+      <node id="15">
         <label>astro/frames/framework/DcmInterface.hpp</label>
         <link refid="DcmInterface_8hpp"/>
         <childnode refid="2" relation="include">
@@ -77,14 +79,14 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="24">
+      <node id="25">
         <label>astro/frames/framework/DirectionCosineMatrix.hpp</label>
         <link refid="DirectionCosineMatrix_8hpp"/>
         <childnode refid="2" relation="include">
@@ -97,7 +99,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -105,11 +107,11 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -131,18 +133,18 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="26">
+      <node id="27">
         <label>astro/frames/framework/DirectionCosineMatrixRate.hpp</label>
         <link refid="DirectionCosineMatrixRate_8hpp"/>
         <childnode refid="2" relation="include">
@@ -161,37 +163,37 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>astro/frames/framework/Frame.hpp</label>
+        <link refid="Frame_8hpp"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
       </node>
-      <node id="19">
-        <label>astro/frames/framework/Frame.hpp</label>
-        <link refid="Frame_8hpp"/>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-      </node>
-      <node id="23">
+      <node id="24">
         <label>astro/frames/framework/Origin.hpp</label>
         <link refid="Origin_8hpp"/>
-        <childnode refid="20" relation="include">
-        </childnode>
         <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -205,9 +207,15 @@
         </childnode>
       </node>
       <node id="12">
+        <label>astro/systems/system_concepts.hpp</label>
+        <link refid="system__concepts_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
         <label>astro/types/enums.hpp</label>
         <link refid="enums_8hpp"/>
-        <childnode refid="13" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -222,31 +230,31 @@
       <node id="4">
         <label>iostream</label>
       </node>
-      <node id="25">
+      <node id="26">
         <label>math/trig.hpp</label>
       </node>
-      <node id="17">
+      <node id="18">
         <label>mp-units/framework.h</label>
       </node>
-      <node id="21">
+      <node id="22">
         <label>mp-units/framework/symbol_text.h</label>
       </node>
       <node id="5">
         <label>mp-units/math.h</label>
       </node>
-      <node id="18">
+      <node id="19">
         <label>mp-units/systems/si.h</label>
       </node>
       <node id="6">
         <label>mp-units/systems/si/math.h</label>
       </node>
-      <node id="13">
+      <node id="14">
         <label>stdint.h</label>
       </node>
-      <node id="20">
+      <node id="21">
         <label>type_traits</label>
       </node>
-      <node id="16">
+      <node id="17">
         <label>typeinfo</label>
       </node>
       <node id="7">
@@ -278,13 +286,13 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
         <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
@@ -294,47 +302,15 @@
         </childnode>
         <childnode refid="40" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="55" relation="include">
         </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
         <childnode refid="57" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-      </node>
-      <node id="75">
-        <label>astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp</label>
-        <link refid="body__centered__inertial__frames_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="76" relation="include">
-        </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
-        <childnode refid="78" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-      </node>
-      <node id="82">
-        <label>astrea/astro/astro/frames/definitions/body_fixed_frames.hpp</label>
-        <link refid="body__fixed__frames_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -342,69 +318,37 @@
         <link refid="defined__rotations_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="60" relation="include">
+        <childnode refid="58" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="59" relation="include">
         </childnode>
       </node>
-      <node id="60">
+      <node id="58">
         <label>astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp</label>
         <link refid="defined__rotations__earth_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="44">
+      <node id="42">
         <label>astrea/astro/astro/frames/definitions/dynamic_frames.hpp</label>
         <link refid="dynamic__frames_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="43">
+      <node id="41">
         <label>astrea/astro/astro/frames/definitions/dynamic_frames/EastNorthUp.hpp</label>
         <link refid="EastNorthUp_8hpp"/>
-        <childnode refid="44" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="76">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/LocalHorizontalLocalVertical.hpp</label>
-        <link refid="LocalHorizontalLocalVertical_8hpp"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
-      <node id="77">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/Perifocal.hpp</label>
-        <link refid="Perifocal_8hpp"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="78">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/RadialInTrackCrossTrack.hpp</label>
-        <link refid="RadialInTrackCrossTrack_8hpp"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="79">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/VelocityNormalBinormal.hpp</label>
-        <link refid="VelocityNormalBinormal_8hpp"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="45">
+      <node id="43">
         <label>astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp</label>
         <link refid="tags_8hpp"/>
-        <childnode refid="44" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -412,79 +356,57 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="47" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
       </node>
-      <node id="62">
+      <node id="60">
         <label>astrea/astro/astro/frames/definitions/frame_registry.hpp</label>
         <link refid="frame__registry_8hpp"/>
-        <childnode refid="45" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
-      </node>
-      <node id="80">
-        <label>astrea/astro/astro/frames/definitions/primary_frame.hpp</label>
-        <link refid="primary__frame_8hpp"/>
-        <childnode refid="62" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="81" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
-      </node>
-      <node id="83">
-        <label>astrea/astro/astro/frames/definitions/synodic_frames.hpp</label>
-        <link refid="synodic__frames_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
-      <node id="61">
-        <label>astrea/astro/astro/frames/definitions/transformations.hpp</label>
-        <link refid="transformations_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="43" relation="include">
         </childnode>
-        <childnode refid="62" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
+      </node>
+      <node id="59">
+        <label>astrea/astro/astro/frames/definitions/transformations.hpp</label>
+        <link refid="transformations_8hpp"/>
+        <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="41" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="63" relation="include">
         </childnode>
         <childnode refid="70" relation="include">
         </childnode>
       </node>
-      <node id="63">
+      <node id="88">
         <label>astrea/astro/astro/frames/framework.hpp</label>
         <link refid="framework_8hpp_source"/>
         <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -492,10 +414,10 @@
         <link refid="DirectionCosineMatrixAccel_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="63" relation="include">
+        <childnode refid="88" relation="include">
         </childnode>
       </node>
-      <node id="54">
+      <node id="52">
         <label>astrea/astro/astro/frames/framework/TopocentricFrame.hpp</label>
         <link refid="TopocentricFrame_8hpp"/>
       </node>
@@ -505,26 +427,20 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="46">
+      <node id="44">
         <label>astrea/astro/astro/platforms/InertiaTensor.hpp</label>
         <link refid="InertiaTensor_8hpp"/>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
       </node>
       <node id="6">
         <label>astrea/astro/astro/platforms/Payload.hpp</label>
         <link refid="Payload_8hpp"/>
         <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="81">
-        <label>astrea/astro/astro/platforms/PayloadPlatform.hpp</label>
-        <link refid="PayloadPlatform_8hpp"/>
-        <childnode refid="6" relation="include">
         </childnode>
       </node>
       <node id="13">
@@ -536,9 +452,9 @@
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
         <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
       </node>
       <node id="12">
@@ -585,28 +501,26 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="22">
+      <node id="23">
         <label>astrea/astro/astro/propagation/analytic/LambertSolver.hpp</label>
         <link refid="LambertSolver_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="24">
+      <node id="25">
         <label>astrea/astro/astro/propagation/equations_of_motion/CircularRestrictedThreeBodyProblem.hpp</label>
         <link refid="CircularRestrictedThreeBodyProblem_8hpp"/>
       </node>
-      <node id="25">
+      <node id="26">
         <label>astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp</label>
         <link refid="CowellsMethod_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="23">
+      <node id="24">
         <label>astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp</label>
         <link refid="EquationsOfMotion_8hpp"/>
         <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="25" relation="include">
         </childnode>
@@ -618,28 +532,30 @@
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
         <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="26">
+      <node id="27">
         <label>astrea/astro/astro/propagation/equations_of_motion/EquinoctialVop.hpp</label>
         <link refid="EquinoctialVop_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="27">
+      <node id="28">
         <label>astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.hpp</label>
         <link refid="J2MeanVop_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="28">
+      <node id="29">
         <label>astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp</label>
         <link refid="KeplerianVop_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="29">
+      <node id="30">
         <label>astrea/astro/astro/propagation/equations_of_motion/TwoBody.hpp</label>
         <link refid="TwoBody_8hpp"/>
         <childnode refid="15" relation="include">
@@ -653,6 +569,8 @@
         <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
         </childnode>
       </node>
       <node id="16">
@@ -669,7 +587,7 @@
         <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="30">
+      <node id="19">
         <label>astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp</label>
         <link refid="ImpulsiveBurn_8hpp"/>
         <childnode refid="15" relation="include">
@@ -686,13 +604,11 @@
         <link refid="ForceModel_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
         <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
         <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -700,35 +616,37 @@
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
       </node>
-      <node id="85">
+      <node id="86">
         <label>astrea/astro/astro/propagation/force_models/LegendreCache.hpp</label>
         <link refid="LegendreCache_8hpp"/>
-        <childnode refid="21" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
       </node>
-      <node id="84">
+      <node id="85">
         <label>astrea/astro/astro/propagation/force_models/LegendreCache.ipp</label>
         <link refid="LegendreCache_8ipp_source"/>
-        <childnode refid="85" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="20">
         <label>astrea/astro/astro/propagation/force_models/NBodyForce.hpp</label>
         <link refid="NBodyForce_8hpp_source"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="22">
         <label>astrea/astro/astro/propagation/force_models/OblatenessForce.hpp</label>
         <link refid="OblatenessForce_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="20">
+      <node id="21">
         <label>astrea/astro/astro/propagation/force_models/OblatenessForce.ipp</label>
         <link refid="OblatenessForce_8ipp_source"/>
-        <childnode refid="21" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
       </node>
       <node id="31">
@@ -750,9 +668,9 @@
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
@@ -763,18 +681,18 @@
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="52">
+      <node id="50">
         <label>astrea/astro/astro/propagation/force_models/space_weather.hpp</label>
         <link refid="space__weather_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="51">
+      <node id="49">
         <label>astrea/astro/astro/propagation/force_models/space_weather/atmosphere.hpp</label>
         <link refid="atmosphere_8hpp_source"/>
         <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
       </node>
       <node id="17">
@@ -795,27 +713,27 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="50">
+      <node id="48">
         <label>astrea/astro/astro/state/State.hpp</label>
         <link refid="State_8hpp"/>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="51" relation="include">
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
       </node>
-      <node id="53">
+      <node id="51">
         <label>astrea/astro/astro/state/StateHistory.hpp</label>
         <link refid="StateHistory_8hpp"/>
         <childnode refid="9" relation="include">
@@ -826,7 +744,7 @@
       <node id="37">
         <label>astrea/astro/astro/state/angular_elements.hpp</label>
         <link refid="angular__elements_8hpp"/>
-        <childnode refid="20" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="38" relation="include">
         </childnode>
@@ -838,105 +756,229 @@
         </childnode>
       </node>
       <node id="39">
-        <label>astrea/astro/astro/state/angular_elements/Cylindrical.ipp</label>
-        <link refid="Cylindrical_8ipp_source"/>
-        <childnode refid="36" relation="include">
-        </childnode>
-      </node>
-      <node id="40">
         <label>astrea/astro/astro/state/angular_elements/Geocentric.hpp</label>
         <link refid="Geocentric_8hpp"/>
         <childnode refid="37" relation="include">
         </childnode>
       </node>
-      <node id="41">
-        <label>astrea/astro/astro/state/angular_elements/Geocentric.ipp</label>
-        <link refid="Geocentric_8ipp_source"/>
-        <childnode refid="40" relation="include">
-        </childnode>
-      </node>
-      <node id="42">
+      <node id="40">
         <label>astrea/astro/astro/state/angular_elements/Geodetic.hpp</label>
         <link refid="Geodetic_8hpp"/>
-        <childnode refid="43" relation="include">
+        <childnode refid="41" relation="include">
         </childnode>
-        <childnode refid="54" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="51" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
       </node>
-      <node id="55">
-        <label>astrea/astro/astro/state/angular_elements/Geodetic.ipp</label>
-        <link refid="Geodetic_8ipp_source"/>
-        <childnode refid="42" relation="include">
-        </childnode>
-      </node>
-      <node id="56">
+      <node id="53">
         <label>astrea/astro/astro/state/angular_elements/Spherical.hpp</label>
         <link refid="Spherical_8hpp"/>
         <childnode refid="37" relation="include">
         </childnode>
       </node>
-      <node id="57">
-        <label>astrea/astro/astro/state/angular_elements/Spherical.ipp</label>
-        <link refid="Spherical_8ipp_source"/>
-        <childnode refid="56" relation="include">
-        </childnode>
-      </node>
-      <node id="48">
+      <node id="46">
         <label>astrea/astro/astro/state/attitude.hpp</label>
         <link refid="attitude_8hpp"/>
         <childnode refid="38" relation="include">
         </childnode>
       </node>
-      <node id="47">
+      <node id="45">
         <label>astrea/astro/astro/state/attitude/AngularVelocities.hpp</label>
         <link refid="AngularVelocities_8hpp"/>
-        <childnode refid="48" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
       </node>
-      <node id="49">
+      <node id="47">
         <label>astrea/astro/astro/state/attitude/Attitude.hpp</label>
         <link refid="Attitude_8hpp"/>
-        <childnode refid="50" relation="include">
-        </childnode>
         <childnode refid="48" relation="include">
         </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
       </node>
-      <node id="59">
+      <node id="54">
+        <label>astrea/astro/astro/state/framework/AngularElementsInterface.hpp</label>
+        <link refid="AngularElementsInterface_8hpp"/>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+      </node>
+      <node id="89">
+        <label>astrea/astro/astro/state/framework/MeanElementsInterface.hpp</label>
+        <link refid="MeanElementsInterface_8hpp"/>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+      </node>
+      <node id="90">
+        <label>astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp</label>
+        <link refid="OrbitalElementsInterface_8hpp"/>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+      </node>
+      <node id="67">
+        <label>astrea/astro/astro/state/mean_elements.hpp</label>
+        <link refid="mean__elements_8hpp"/>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="74">
+        <label>astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp</label>
+        <link refid="MeanDelaunay_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+      </node>
+      <node id="77">
+        <label>astrea/astro/astro/state/mean_elements/MeanDsstEquinoctial.hpp</label>
+        <link refid="MeanDsstEquinoctial_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp</label>
+        <link refid="MeanEquinoctial_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp</label>
+        <link refid="MeanEquinoctial_8ipp_source"/>
+        <childnode refid="66" relation="include">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp</label>
+        <link refid="MeanKeplerian_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+      </node>
+      <node id="72">
+        <label>astrea/astro/astro/state/mean_elements/MeanKeplerian.ipp</label>
+        <link refid="MeanKeplerian_8ipp_source"/>
+        <childnode refid="73" relation="include">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp</label>
+        <link refid="MeanMotionKeplerian_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+      </node>
+      <node id="81">
+        <label>astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.ipp</label>
+        <link refid="MeanMotionKeplerian_8ipp_source"/>
+        <childnode refid="78" relation="include">
+        </childnode>
+      </node>
+      <node id="79">
+        <label>astrea/astro/astro/state/mean_elements/MeanNonsingular.hpp</label>
+        <link refid="MeanNonsingular_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="76">
+        <label>astrea/astro/astro/state/mean_elements/MeanPoincare.hpp</label>
+        <link refid="MeanPoincare_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="75">
+        <label>astrea/astro/astro/state/mean_elements/MeanPoincare.ipp</label>
+        <link refid="MeanPoincare_8ipp_source"/>
+        <childnode refid="76" relation="include">
+        </childnode>
+      </node>
+      <node id="80">
+        <label>astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp</label>
+        <link refid="mean__element__conversions_8hpp"/>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+      </node>
+      <node id="56">
         <label>astrea/astro/astro/state/orbital_data_formats.hpp</label>
         <link refid="orbital__data__formats_8hpp"/>
         <childnode refid="38" relation="include">
         </childnode>
       </node>
-      <node id="58">
-        <label>astrea/astro/astro/state/orbital_data_formats/TwoLineElements.hpp</label>
-        <link refid="TwoLineElements_8hpp"/>
-        <childnode refid="59" relation="include">
+      <node id="55">
+        <label>astrea/astro/astro/state/orbital_data_formats/GeneralPerturbations.hpp</label>
+        <link refid="GeneralPerturbations_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
         </childnode>
       </node>
-      <node id="65">
+      <node id="57">
+        <label>astrea/astro/astro/state/orbital_data_formats/TwoLineElements.hpp</label>
+        <link refid="TwoLineElements_8hpp"/>
+        <childnode refid="56" relation="include">
+        </childnode>
+      </node>
+      <node id="62">
         <label>astrea/astro/astro/state/orbital_elements.hpp</label>
         <link refid="orbital__elements_8hpp"/>
         <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
         </childnode>
       </node>
       <node id="69">
         <label>astrea/astro/astro/state/orbital_elements/Cartesian.hpp</label>
         <link refid="Cartesian_8hpp"/>
-        <childnode refid="20" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="65" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
         <childnode refid="70" relation="include">
         </childnode>
-        <childnode refid="64" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
-        <childnode refid="72" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
       </node>
       <node id="68">
@@ -945,30 +987,24 @@
         <childnode refid="69" relation="include">
         </childnode>
       </node>
-      <node id="67">
+      <node id="64">
         <label>astrea/astro/astro/state/orbital_elements/Equinoctial.hpp</label>
         <link refid="Equinoctial_8hpp"/>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
         <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
         <childnode refid="70" relation="include">
         </childnode>
-        <childnode refid="64" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
       </node>
-      <node id="66">
+      <node id="63">
         <label>astrea/astro/astro/state/orbital_elements/Equinoctial.ipp</label>
         <link refid="Equinoctial_8ipp_source"/>
-        <childnode refid="67" relation="include">
+        <childnode refid="64" relation="include">
         </childnode>
       </node>
       <node id="71">
@@ -976,25 +1012,21 @@
         <link refid="Keplerian_8hpp"/>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="72" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
+        <childnode refid="80" relation="include">
         </childnode>
         <childnode refid="57" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="65" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="63" relation="include">
         </childnode>
-        <childnode refid="64" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
-        <childnode refid="72" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
       </node>
       <node id="70">
@@ -1003,11 +1035,9 @@
         <childnode refid="71" relation="include">
         </childnode>
       </node>
-      <node id="64">
+      <node id="61">
         <label>astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp</label>
         <link refid="OrbitalElements_8hpp"/>
-        <childnode refid="24" relation="include">
-        </childnode>
         <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
@@ -1018,73 +1048,13 @@
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
-        <childnode refid="65" relation="include">
-        </childnode>
-      </node>
-      <node id="73">
-        <label>astrea/astro/astro/systems.hpp</label>
-        <link refid="systems_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="74">
-        <label>astrea/astro/astro/systems/celestial_bodies.hpp</label>
-        <link refid="celestial__bodies_8hpp"/>
-        <childnode refid="75" relation="include">
-        </childnode>
-        <childnode refid="82" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-        <childnode refid="83" relation="include">
-        </childnode>
-        <childnode refid="84" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="73" relation="include">
-        </childnode>
-        <childnode refid="86" relation="include">
-        </childnode>
-      </node>
-      <node id="72">
-        <label>astrea/astro/astro/systems/default_property_getters.hpp</label>
-        <link refid="default__property__getters_8hpp"/>
-        <childnode refid="73" relation="include">
-        </childnode>
-        <childnode refid="74" relation="include">
-        </childnode>
-      </node>
-      <node id="86">
-        <label>astrea/astro/astro/systems/system_utilities.hpp</label>
-        <link refid="system__utilities_8hpp_source"/>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="36" relation="include">
         </childnode>
@@ -1092,21 +1062,65 @@
         </childnode>
         <childnode refid="40" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
+      </node>
+      <node id="83">
+        <label>astrea/astro/astro/systems.hpp</label>
+        <link refid="systems_8hpp"/>
+        <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="56" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+      </node>
+      <node id="84">
+        <label>astrea/astro/astro/systems/celestial_bodies.hpp</label>
+        <link refid="celestial__bodies_8hpp"/>
+        <childnode refid="85" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+      </node>
+      <node id="82">
+        <label>astrea/astro/astro/systems/default_celestial_body_orbits.hpp</label>
+        <link refid="default__celestial__body__orbits_8hpp"/>
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+      </node>
+      <node id="87">
+        <label>astrea/astro/astro/systems/system_utilities.hpp</label>
+        <link refid="system__utilities_8hpp_source"/>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="63" relation="include">
         </childnode>
-        <childnode refid="73" relation="include">
+        <childnode refid="83" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
@@ -1151,24 +1165,24 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="39"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astro<sp/>{</highlight></codeline>
 <codeline lineno="40"><highlight class="normal"></highlight></codeline>
 <codeline lineno="48"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFrame<sp/>auto<sp/>_in_frame_,<sp/>IsFrame<sp/>auto<sp/>_out_frame_&gt;</highlight></codeline>
-<codeline lineno="49" refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt;Chirp,<sp/>_in_frame_,<sp/>_out_frame_&gt;<sp/>{</highlight></codeline>
+<codeline lineno="49" refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>DcmInterface&lt;Chirp,<sp/>_in_frame_,<sp/>_out_frame_&gt;<sp/>{</highlight></codeline>
 <codeline lineno="50"><highlight class="normal"></highlight></codeline>
 <codeline lineno="56" refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::array&lt;Chirp,<sp/>9&gt;&amp;<sp/>matrix)<sp/>:</highlight></codeline>
-<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt;Chirp,<sp/>_in_frame_,<sp/>_out_frame_&gt;{<sp/>matrix<sp/>}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DcmInterface&lt;Chirp,<sp/>_in_frame_,<sp/>_out_frame_&gt;{<sp/>matrix<sp/>}</highlight></codeline>
 <codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="60"><highlight class="normal"></highlight></codeline>
 <codeline lineno="68" refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a941665f980ed7655d025274a107fa7bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a941665f980ed7655d025274a107fa7bd" kindref="member">DirectionCosineMatrixAccel</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::array&lt;Chirp,<sp/>3&gt;&amp;<sp/>row1,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::array&lt;Chirp,<sp/>3&gt;&amp;<sp/>row2,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::array&lt;Chirp,<sp/>3&gt;&amp;<sp/>row3)<sp/>:</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt;Chirp,<sp/>_in_frame_,<sp/>_out_frame_&gt;{<sp/>row1,<sp/>row2,<sp/>row3<sp/>}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DcmInterface&lt;Chirp,<sp/>_in_frame_,<sp/>_out_frame_&gt;{<sp/>row1,<sp/>row2,<sp/>row3<sp/>}</highlight></codeline>
 <codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="72"><highlight class="normal"></highlight></codeline>
-<codeline lineno="78" refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1ab0720992476e4e1e63f129b6307749ec" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1ab0720992476e4e1e63f129b6307749ec" kindref="member">DirectionCosineMatrixAccel</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface&lt;Chirp, _in_frame_, _out_frame_&gt;</ref>&amp;<sp/>matrix)<sp/>:</highlight></codeline>
-<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface</ref>&lt;Chirp,<sp/>_in_frame_,<sp/>_out_frame_&gt;{<sp/>matrix<sp/>}</highlight></codeline>
+<codeline lineno="78" refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1ab0720992476e4e1e63f129b6307749ec" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1ab0720992476e4e1e63f129b6307749ec" kindref="member">DirectionCosineMatrixAccel</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>DcmInterface&lt;Chirp,<sp/>_in_frame_,<sp/>_out_frame_&gt;&amp;<sp/>matrix)<sp/>:</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DcmInterface&lt;Chirp,<sp/>_in_frame_,<sp/>_out_frame_&gt;{<sp/>matrix<sp/>}</highlight></codeline>
 <codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="82"><highlight class="normal"></highlight></codeline>
-<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>DirectionCosineMatrixAccel&lt;_in_frame_,<sp/>_out_frame_&gt;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;</ref></highlight></codeline>
 <codeline lineno="91" refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Angle&amp;<sp/>theta,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularVelocity&amp;<sp/>thetaDot,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>thetaDotDot)</highlight></codeline>
 <codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">mp_units;</highlight></codeline>
@@ -1257,15 +1271,15 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>betaDotDot,</highlight></codeline>
 <codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>gammaDotDot)</highlight></codeline>
 <codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha);</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha);</highlight></codeline>
 <codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1aeb330e72488927b67ba1b987d087aebf" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha,<sp/>alphaDot);</highlight></codeline>
 <codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha,<sp/>alphaDot,<sp/>alphaDotDot);</highlight></codeline>
 <codeline lineno="207"><highlight class="normal"></highlight></codeline>
-<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta);</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta);</highlight></codeline>
 <codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1a902f62edd0b0cdb6b4a908e287cce1e0" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta,<sp/>betaDot);</highlight></codeline>
 <codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta,<sp/>betaDot,<sp/>betaDotDot);</highlight></codeline>
 <codeline lineno="211"><highlight class="normal"></highlight></codeline>
-<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>X2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma);</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>X2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma);</highlight></codeline>
 <codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>X2dot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1aeb330e72488927b67ba1b987d087aebf" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma,<sp/>gammaDot);</highlight></codeline>
 <codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>X2ddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma,<sp/>gammaDot,<sp/>gammaDotDot);</highlight></codeline>
 <codeline lineno="215"><highlight class="normal"></highlight></codeline>
@@ -1283,15 +1297,15 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>betaDotDot,</highlight></codeline>
 <codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>gammaDotDot)</highlight></codeline>
 <codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha);</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha);</highlight></codeline>
 <codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1aeb330e72488927b67ba1b987d087aebf" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha,<sp/>alphaDot);</highlight></codeline>
 <codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha,<sp/>alphaDot,<sp/>alphaDotDot);</highlight></codeline>
 <codeline lineno="244"><highlight class="normal"></highlight></codeline>
-<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta);</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta);</highlight></codeline>
 <codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Ydot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1ab95107ccde844184a71e0b7568b644dd" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta,<sp/>betaDot);</highlight></codeline>
 <codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Yddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta,<sp/>betaDot,<sp/>betaDotDot);</highlight></codeline>
 <codeline lineno="248"><highlight class="normal"></highlight></codeline>
-<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>X2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma);</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>X2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma);</highlight></codeline>
 <codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>X2dot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1aeb330e72488927b67ba1b987d087aebf" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma,<sp/>gammaDot);</highlight></codeline>
 <codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>X2ddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma,<sp/>gammaDot,<sp/>gammaDotDot);</highlight></codeline>
 <codeline lineno="252"><highlight class="normal"></highlight></codeline>
@@ -1309,15 +1323,15 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>betaDotDot,</highlight></codeline>
 <codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>gammaDotDot)</highlight></codeline>
 <codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha);</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha);</highlight></codeline>
 <codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Ydot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1ab95107ccde844184a71e0b7568b644dd" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha,<sp/>alphaDot);</highlight></codeline>
 <codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Yddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha,<sp/>alphaDot,<sp/>alphaDotDot);</highlight></codeline>
 <codeline lineno="281"><highlight class="normal"></highlight></codeline>
-<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta);</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta);</highlight></codeline>
 <codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1a902f62edd0b0cdb6b4a908e287cce1e0" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta,<sp/>betaDot);</highlight></codeline>
 <codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta,<sp/>betaDot,<sp/>betaDotDot);</highlight></codeline>
 <codeline lineno="285"><highlight class="normal"></highlight></codeline>
-<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Y2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma);</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Y2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma);</highlight></codeline>
 <codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Y2dot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1ab95107ccde844184a71e0b7568b644dd" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma,<sp/>gammaDot);</highlight></codeline>
 <codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Y2ddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma,<sp/>gammaDot,<sp/>gammaDotDot);</highlight></codeline>
 <codeline lineno="289"><highlight class="normal"></highlight></codeline>
@@ -1335,15 +1349,15 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>betaDotDot,</highlight></codeline>
 <codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>gammaDotDot)</highlight></codeline>
 <codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha);</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha);</highlight></codeline>
 <codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1a902f62edd0b0cdb6b4a908e287cce1e0" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha,<sp/>alphaDot);</highlight></codeline>
 <codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha,<sp/>alphaDot,<sp/>alphaDotDot);</highlight></codeline>
 <codeline lineno="318"><highlight class="normal"></highlight></codeline>
-<codeline lineno="319"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta);</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta);</highlight></codeline>
 <codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1aeb330e72488927b67ba1b987d087aebf" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta,<sp/>betaDot);</highlight></codeline>
 <codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta,<sp/>betaDot,<sp/>betaDotDot);</highlight></codeline>
 <codeline lineno="322"><highlight class="normal"></highlight></codeline>
-<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Z2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma);</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Z2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma);</highlight></codeline>
 <codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Z2dot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1a902f62edd0b0cdb6b4a908e287cce1e0" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma,<sp/>gammaDot);</highlight></codeline>
 <codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Z2ddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma,<sp/>gammaDot,<sp/>gammaDotDot);</highlight></codeline>
 <codeline lineno="326"><highlight class="normal"></highlight></codeline>
@@ -1361,15 +1375,15 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>betaDotDot,</highlight></codeline>
 <codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>gammaDotDot)</highlight></codeline>
 <codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha);</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha);</highlight></codeline>
 <codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1a902f62edd0b0cdb6b4a908e287cce1e0" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha,<sp/>alphaDot);</highlight></codeline>
 <codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha,<sp/>alphaDot,<sp/>alphaDotDot);</highlight></codeline>
 <codeline lineno="355"><highlight class="normal"></highlight></codeline>
-<codeline lineno="356"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta);</highlight></codeline>
+<codeline lineno="356"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta);</highlight></codeline>
 <codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Ydot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1ab95107ccde844184a71e0b7568b644dd" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta,<sp/>betaDot);</highlight></codeline>
 <codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Yddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta,<sp/>betaDot,<sp/>betaDotDot);</highlight></codeline>
 <codeline lineno="359"><highlight class="normal"></highlight></codeline>
-<codeline lineno="360"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Z2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma);</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Z2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma);</highlight></codeline>
 <codeline lineno="361"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Z2dot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1a902f62edd0b0cdb6b4a908e287cce1e0" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma,<sp/>gammaDot);</highlight></codeline>
 <codeline lineno="362"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Z2ddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma,<sp/>gammaDot,<sp/>gammaDotDot);</highlight></codeline>
 <codeline lineno="363"><highlight class="normal"></highlight></codeline>
@@ -1387,15 +1401,15 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="386"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>betaDotDot,</highlight></codeline>
 <codeline lineno="387"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>gammaDotDot)</highlight></codeline>
 <codeline lineno="388"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="389"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha);</highlight></codeline>
+<codeline lineno="389"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha);</highlight></codeline>
 <codeline lineno="390"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Ydot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1ab95107ccde844184a71e0b7568b644dd" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha,<sp/>alphaDot);</highlight></codeline>
 <codeline lineno="391"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Yddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha,<sp/>alphaDot,<sp/>alphaDotDot);</highlight></codeline>
 <codeline lineno="392"><highlight class="normal"></highlight></codeline>
-<codeline lineno="393"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta);</highlight></codeline>
+<codeline lineno="393"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta);</highlight></codeline>
 <codeline lineno="394"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1aeb330e72488927b67ba1b987d087aebf" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta,<sp/>betaDot);</highlight></codeline>
 <codeline lineno="395"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta,<sp/>betaDot,<sp/>betaDotDot);</highlight></codeline>
 <codeline lineno="396"><highlight class="normal"></highlight></codeline>
-<codeline lineno="397"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Y2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma);</highlight></codeline>
+<codeline lineno="397"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Y2<sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma);</highlight></codeline>
 <codeline lineno="398"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Y2dot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1ab95107ccde844184a71e0b7568b644dd" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma,<sp/>gammaDot);</highlight></codeline>
 <codeline lineno="399"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Y2ddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma,<sp/>gammaDot,<sp/>gammaDotDot);</highlight></codeline>
 <codeline lineno="400"><highlight class="normal"></highlight></codeline>
@@ -1417,11 +1431,11 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="427"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1aeb330e72488927b67ba1b987d087aebf" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha,<sp/>alphaDot);</highlight></codeline>
 <codeline lineno="428"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::X</ref>(alpha,<sp/>alphaDot,<sp/>alphaDotDot);</highlight></codeline>
 <codeline lineno="429"><highlight class="normal"></highlight></codeline>
-<codeline lineno="430"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta);</highlight></codeline>
+<codeline lineno="430"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta);</highlight></codeline>
 <codeline lineno="431"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Ydot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1ab95107ccde844184a71e0b7568b644dd" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta,<sp/>betaDot);</highlight></codeline>
 <codeline lineno="432"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Yddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Y</ref>(beta,<sp/>betaDot,<sp/>betaDotDot);</highlight></codeline>
 <codeline lineno="433"><highlight class="normal"></highlight></codeline>
-<codeline lineno="434"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma);</highlight></codeline>
+<codeline lineno="434"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma);</highlight></codeline>
 <codeline lineno="435"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1a902f62edd0b0cdb6b4a908e287cce1e0" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma,<sp/>gammaDot);</highlight></codeline>
 <codeline lineno="436"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Z</ref>(gamma,<sp/>gammaDot,<sp/>gammaDotDot);</highlight></codeline>
 <codeline lineno="437"><highlight class="normal"></highlight></codeline>
@@ -1439,15 +1453,15 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="460"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>betaDotDot,</highlight></codeline>
 <codeline lineno="461"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>gammaDotDot)</highlight></codeline>
 <codeline lineno="462"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="463"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha);</highlight></codeline>
+<codeline lineno="463"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha);</highlight></codeline>
 <codeline lineno="464"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Ydot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1ab95107ccde844184a71e0b7568b644dd" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha,<sp/>alphaDot);</highlight></codeline>
 <codeline lineno="465"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Yddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Y</ref>(alpha,<sp/>alphaDot,<sp/>alphaDotDot);</highlight></codeline>
 <codeline lineno="466"><highlight class="normal"></highlight></codeline>
-<codeline lineno="467"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta);</highlight></codeline>
+<codeline lineno="467"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta);</highlight></codeline>
 <codeline lineno="468"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1a902f62edd0b0cdb6b4a908e287cce1e0" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta,<sp/>betaDot);</highlight></codeline>
 <codeline lineno="469"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Z</ref>(beta,<sp/>betaDot,<sp/>betaDotDot);</highlight></codeline>
 <codeline lineno="470"><highlight class="normal"></highlight></codeline>
-<codeline lineno="471"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma);</highlight></codeline>
+<codeline lineno="471"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma);</highlight></codeline>
 <codeline lineno="472"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1aeb330e72488927b67ba1b987d087aebf" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma,<sp/>gammaDot);</highlight></codeline>
 <codeline lineno="473"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::X</ref>(gamma,<sp/>gammaDot,<sp/>gammaDotDot);</highlight></codeline>
 <codeline lineno="474"><highlight class="normal"></highlight></codeline>
@@ -1465,15 +1479,15 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="497"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>betaDotDot,</highlight></codeline>
 <codeline lineno="498"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AngularAcceleration&amp;<sp/>gammaDotDot)</highlight></codeline>
 <codeline lineno="499"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="500"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha);</highlight></codeline>
+<codeline lineno="500"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">Z</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1aca43b28b252686c7ce956d234c23217f" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha);</highlight></codeline>
 <codeline lineno="501"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1a902f62edd0b0cdb6b4a908e287cce1e0" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha,<sp/>alphaDot);</highlight></codeline>
 <codeline lineno="502"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Zddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a208238715794822b543e593ab4ef1935" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Z</ref>(alpha,<sp/>alphaDot,<sp/>alphaDotDot);</highlight></codeline>
 <codeline lineno="503"><highlight class="normal"></highlight></codeline>
-<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta);</highlight></codeline>
+<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">X</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1af8e8f2616cc22f02075e9aeaa9455275" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta);</highlight></codeline>
 <codeline lineno="505"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xdot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1aeb330e72488927b67ba1b987d087aebf" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta,<sp/>betaDot);</highlight></codeline>
 <codeline lineno="506"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Xddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a779ff2795417001ae385655bc057e828" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::X</ref>(beta,<sp/>betaDot,<sp/>betaDotDot);</highlight></codeline>
 <codeline lineno="507"><highlight class="normal"></highlight></codeline>
-<codeline lineno="508"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma);</highlight></codeline>
+<codeline lineno="508"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">Y</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrix_1a0dc085a3320f491d490074ed5df1c195" kindref="member">DirectionCosineMatrix&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma);</highlight></codeline>
 <codeline lineno="509"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Ydot<sp/><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixRate_1ab95107ccde844184a71e0b7568b644dd" kindref="member">DirectionCosineMatrixRate&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma,<sp/>gammaDot);</highlight></codeline>
 <codeline lineno="510"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Yddot<sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a20c99e9312caeb8409ac1b7b955f1556" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;::Y</ref>(gamma,<sp/>gammaDot,<sp/>gammaDotDot);</highlight></codeline>
 <codeline lineno="511"><highlight class="normal"></highlight></codeline>
@@ -1523,7 +1537,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="588"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="589"><highlight class="normal"></highlight></codeline>
 <codeline lineno="605"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;RotationSequence<sp/>sequence&gt;</highlight></codeline>
-<codeline lineno="606" refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1ae204a26f196caec1e4dc1cf66646e5ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;</ref><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1ae204a26f196caec1e4dc1cf66646e5ac" kindref="member">from_euler_angles</ref>(</highlight></codeline>
+<codeline lineno="606" refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1ae204a26f196caec1e4dc1cf66646e5ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;</ref><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1ae204a26f196caec1e4dc1cf66646e5ac" kindref="member">from_euler_angles</ref>(</highlight></codeline>
 <codeline lineno="607"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Angle&amp;<sp/>alpha,</highlight></codeline>
 <codeline lineno="608"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Angle&amp;<sp/>beta,</highlight></codeline>
 <codeline lineno="609"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Angle&amp;<sp/>gamma,</highlight></codeline>
@@ -1597,17 +1611,17 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="677"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="678"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="679"><highlight class="normal"></highlight></codeline>
-<codeline lineno="680"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel&lt;_out_frame_, _in_frame_&gt;</ref><sp/>transpose()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="680"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel&lt;_out_frame_, _in_frame_&gt;</ref><sp/><ref refid="structastrea_1_1astro_1_1DcmInterface_1a125c845e66fc94b94ba7e552dca2ca4e" kindref="member">transpose</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="681"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
 <codeline lineno="682"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="structastrea_1_1astro_1_1DcmInterface" kindref="compound">DcmInterface&lt;Chirp, _in_frame_, _out_frame_&gt;</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this).<ref refid="structastrea_1_1astro_1_1DcmInterface_1a125c845e66fc94b94ba7e552dca2ca4e" kindref="member">transpose</ref>()<sp/>};</highlight></codeline>
 <codeline lineno="683"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="684"><highlight class="normal"></highlight></codeline>
-<codeline lineno="685"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>DirectionCosineMatrixAccel<sp/>identity()</highlight></codeline>
+<codeline lineno="685"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref><sp/><ref refid="structastrea_1_1astro_1_1DcmInterface_1abffe5fcb4ea0cb166734e7ffc724681d" kindref="member">identity</ref>()</highlight></codeline>
 <codeline lineno="686"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="687"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<sp/><ref refid="structastrea_1_1astro_1_1DcmInterface_1abffe5fcb4ea0cb166734e7ffc724681d" kindref="member">DcmInterface&lt;Chirp, _in_frame_, _out_frame_&gt;::identity</ref>()<sp/>};</highlight></codeline>
 <codeline lineno="688"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="689"><highlight class="normal"></highlight></codeline>
-<codeline lineno="690"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref><sp/>zero()</highlight></codeline>
+<codeline lineno="690"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel_1a34ea9b034117ba73d9533ca654d169e5" kindref="member">DirectionCosineMatrixAccel</ref><sp/><ref refid="structastrea_1_1astro_1_1DcmInterface_1ad69e7a9e2b853b7dd6d9cedca3bba94d" kindref="member">zero</ref>()</highlight></codeline>
 <codeline lineno="691"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="692"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<sp/><ref refid="structastrea_1_1astro_1_1DcmInterface_1ad69e7a9e2b853b7dd6d9cedca3bba94d" kindref="member">DcmInterface&lt;Chirp, _in_frame_, _out_frame_&gt;::zero</ref>()<sp/>};</highlight></codeline>
 <codeline lineno="693"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -1615,14 +1629,14 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="695"><highlight class="normal"></highlight></codeline>
 <codeline lineno="696"><highlight class="normal"></highlight></codeline>
 <codeline lineno="704"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFrame<sp/>auto<sp/>_in_frame_,<sp/>IsFrame<sp/>auto<sp/>_out_frame_&gt;</highlight></codeline>
-<codeline lineno="705" refid="DirectionCosineMatrixAccel_8hpp_1a989e4c3e7135e701dbaa7e9eea6583d8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DcmAccel</ref><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;</ref>;</highlight></codeline>
+<codeline lineno="705" refid="DirectionCosineMatrixAccel_8hpp_1a0db488a082cfa5b6e10ea644cb16c2c4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="DirectionCosineMatrixAccel_8hpp_1a0db488a082cfa5b6e10ea644cb16c2c4" kindref="member">DcmAccel</ref><sp/>=<sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DirectionCosineMatrixAccel&lt;_in_frame_, _out_frame_&gt;</ref>;</highlight></codeline>
 <codeline lineno="706"><highlight class="normal"></highlight></codeline>
 <codeline lineno="707"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Defined<sp/>template<sp/>function<sp/>and<sp/>then<sp/>delete<sp/>it<sp/>so<sp/>we<sp/>can<sp/>enforce<sp/>lookup<sp/>restrictions</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="708"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFrame<sp/>auto<sp/>frame,<sp/>IsFrame<sp/>auto<sp/>frame_u&gt;</highlight></codeline>
-<codeline lineno="709"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1DirectionCosineMatrixAccel" kindref="compound">DcmAccel&lt;frame, frame_u&gt;</ref><sp/>get_dcm_accel(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp;<sp/>date)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="709"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="DirectionCosineMatrixAccel_8hpp_1a0db488a082cfa5b6e10ea644cb16c2c4" kindref="member">DcmAccel&lt;frame, frame_u&gt;</ref><sp/>get_dcm_accel(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp;<sp/>date)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="710"><highlight class="normal"></highlight></codeline>
 <codeline lineno="711"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="712"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="712"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/astro/astro/frames/framework/DirectionCosineMatrixAccel.hpp"/>
   </compounddef>

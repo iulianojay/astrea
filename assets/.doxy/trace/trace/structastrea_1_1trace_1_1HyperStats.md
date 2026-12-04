@@ -10,7 +10,7 @@
 
 
 
-_The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represents statistics of statistics, allowing for the calculation of statistics on a vector of Stats&lt;T&gt;._[More...](#detailed-description)
+_The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represents statistics of statistics, allowing for the calculation of statistics on a vector of_[_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _._[More...](#detailed-description)
 
 * `#include <HyperStats.hpp>`
 
@@ -38,10 +38,10 @@ _The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represe
 
 | Type | Name |
 | ---: | :--- |
-|  [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; | [**avg**](#variable-avg)  <br>_Statistics for the average values across the input Stats&lt;T&gt; vector._  |
-|  [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; | [**max**](#variable-max)  <br>_Statistics for the maximum values across the input Stats&lt;T&gt; vector._  |
-|  [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; | [**min**](#variable-min)  <br>_Statistics for the minimum values across the input Stats&lt;T&gt; vector._  |
-|  std::vector&lt; [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; &gt; | [**percentiles**](#variable-percentiles)  <br>_Statistics for each percentile across the input Stats&lt;T&gt; vector._  |
+|  [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; | [**avg**](#variable-avg)  <br>_Statistics for the average values across the input_ [_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _vector._ |
+|  [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; | [**max**](#variable-max)  <br>_Statistics for the maximum values across the input_ [_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _vector._ |
+|  [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; | [**min**](#variable-min)  <br>_Statistics for the minimum values across the input_ [_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _vector._ |
+|  std::vector&lt; [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; &gt; | [**percentiles**](#variable-percentiles)  <br>_Statistics for each percentile across the input_ [_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _vector._ |
 
 
 
@@ -63,7 +63,7 @@ _The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represe
 | Type | Name |
 | ---: | :--- |
 |   | [**HyperStats**](#function-hyperstats-12) () = default<br>_Default constructor for_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _._ |
-|   | [**HyperStats**](#function-hyperstats-22) (const std::vector&lt; [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; &gt; & statsVec) <br>_Constructs a_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _object from a vector of Stats&lt;T&gt;._ |
+|   | [**HyperStats**](#function-hyperstats-22) (const std::vector&lt; [**Stats**](structastrea_1_1trace_1_1Stats.md)&lt; T &gt; &gt; & statsVec) <br>_Constructs a_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _object from a vector of_[_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _._ |
 |  std::vector&lt; std::string &gt; | [**to\_string\_vector**](#function-to_string_vector) () const<br>_Converts the statistics of statistics to a vector of strings for output._  |
 
 
@@ -71,7 +71,7 @@ _The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represe
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr std::size\_t | [**size**](#function-size) () <br> |
+|  std::size\_t | [**size**](#function-size) () <br> |
 
 
 
@@ -101,7 +101,7 @@ _The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represe
 ## Detailed Description
 
 
-It contains Stats&lt;T&gt; for the minimum, maximum, and average values across the input Stats&lt;T&gt; vector, as well as a vector of Stats&lt;T&gt; for each percentile. 
+It contains [**Stats&lt;T&gt;**](structastrea_1_1trace_1_1Stats.md) for the minimum, maximum, and average values across the input [**Stats&lt;T&gt;**](structastrea_1_1trace_1_1Stats.md) vector, as well as a vector of [**Stats&lt;T&gt;**](structastrea_1_1trace_1_1Stats.md) for each percentile. 
 
 
     
@@ -112,7 +112,7 @@ It contains Stats&lt;T&gt; for the minimum, maximum, and average values across t
 
 ### variable avg 
 
-_Statistics for the average values across the input Stats&lt;T&gt; vector._ 
+_Statistics for the average values across the input_ [_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _vector._
 ```C++
 Stats<T> astrea::trace::HyperStats< T >::avg;
 ```
@@ -126,7 +126,7 @@ Stats<T> astrea::trace::HyperStats< T >::avg;
 
 ### variable max 
 
-_Statistics for the maximum values across the input Stats&lt;T&gt; vector._ 
+_Statistics for the maximum values across the input_ [_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _vector._
 ```C++
 Stats<T> astrea::trace::HyperStats< T >::max;
 ```
@@ -140,7 +140,7 @@ Stats<T> astrea::trace::HyperStats< T >::max;
 
 ### variable min 
 
-_Statistics for the minimum values across the input Stats&lt;T&gt; vector._ 
+_Statistics for the minimum values across the input_ [_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _vector._
 ```C++
 Stats<T> astrea::trace::HyperStats< T >::min;
 ```
@@ -154,7 +154,7 @@ Stats<T> astrea::trace::HyperStats< T >::min;
 
 ### variable percentiles 
 
-_Statistics for each percentile across the input Stats&lt;T&gt; vector._ 
+_Statistics for each percentile across the input_ [_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _vector._
 ```C++
 std::vector<Stats<T> > astrea::trace::HyperStats< T >::percentiles;
 ```
@@ -184,7 +184,7 @@ astrea::trace::HyperStats::HyperStats () = default
 
 ### function HyperStats [2/2]
 
-_Constructs a_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _object from a vector of Stats&lt;T&gt;._
+_Constructs a_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _object from a vector of_[_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _._
 ```C++
 inline astrea::trace::HyperStats::HyperStats (
     const std::vector< Stats < T > > & statsVec
@@ -198,7 +198,7 @@ inline astrea::trace::HyperStats::HyperStats (
 **Parameters:**
 
 
-* `statsVec` A vector of Stats&lt;T&gt; to calculate the statistics of. 
+* `statsVec` A vector of [**Stats&lt;T&gt;**](structastrea_1_1trace_1_1Stats.md) to calculate the statistics of. 
 
 
 
@@ -246,7 +246,7 @@ std::vector&lt;std::string&gt; A vector of strings representing the statistics o
 ### function size 
 
 ```C++
-static inline constexpr std::size_t astrea::trace::HyperStats::size () 
+static inline std::size_t astrea::trace::HyperStats::size () 
 ```
 
 

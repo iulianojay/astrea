@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1frames_1_1venus__sun__barycenter_1_1vss" kind="struct" language="C++" prot="public" final="yes">
     <compoundname>astrea::astro::frames::venus_sun_barycenter::vss</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1SynodicFrame" prot="public" virt="non-virtual">astrea::astro::SynodicFrame&lt;&quot;Venus-Sun Synodic Frame&quot;, barycenters::VenusSunBarycenter, planets::Venus, star::Sun &gt;</basecompoundref>

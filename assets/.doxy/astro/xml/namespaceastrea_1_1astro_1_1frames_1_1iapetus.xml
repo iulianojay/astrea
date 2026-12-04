@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceastrea_1_1astro_1_1frames_1_1iapetus" kind="namespace" language="C++">
     <compoundname>astrea::astro::frames::iapetus</compoundname>
-    <innerclass refid="structastrea_1_1astro_1_1frames_1_1iapetus_1_1iapetus__fixed" prot="public">astrea::astro::frames::iapetus::iapetus_fixed</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1iapetus_1_1icrf" prot="public">astrea::astro::frames::iapetus::icrf</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1frames_1_1iapetus_1_1j2000" prot="public">astrea::astro::frames::iapetus::j2000</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1frames_1_1iapetus_1_1iapetus__fixed" prot="public">astrea::astro::frames::iapetus::iapetus_fixed</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1a903b050873a2e89d8b6a8255c3025c39" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1iapetus_1_1icrf" kindref="compound">astrea::astro::frames::iapetus::icrf</ref></type>
+        <type>astrea::astro::frames::iapetus::icrf</type>
         <definition>astrea::astro::frames::iapetus::icrf astrea::astro::frames::iapetus::icrf</definition>
         <argsstring></argsstring>
         <name>icrf</name>
@@ -18,10 +18,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="143" column="6"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="146" column="6"/>
       </memberdef>
       <memberdef kind="variable" id="body__centered__inertial__frames_8hpp_1a2cbb215be9d96914b6d6cf0a34219e33" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1iapetus_1_1j2000" kindref="compound">astrea::astro::frames::iapetus::j2000</ref></type>
+        <type>astrea::astro::frames::iapetus::j2000</type>
         <definition>astrea::astro::frames::iapetus::j2000 astrea::astro::frames::iapetus::j2000</definition>
         <argsstring></argsstring>
         <name>j2000</name>
@@ -32,10 +32,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="145" column="7"/>
+        <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="148" column="7"/>
       </memberdef>
       <memberdef kind="variable" id="body__fixed__frames_8hpp_1aed11e4ac9fa47577782b822e370293a5" prot="public" static="no" mutable="no">
-        <type><ref refid="structastrea_1_1astro_1_1frames_1_1iapetus_1_1iapetus__fixed" kindref="compound">astrea::astro::frames::iapetus::iapetus_fixed</ref></type>
+        <type>astrea::astro::frames::iapetus::iapetus_fixed</type>
         <definition>astrea::astro::frames::iapetus::iapetus_fixed astrea::astro::frames::iapetus::iapetus_fixed</definition>
         <argsstring></argsstring>
         <name>iapetus_fixed</name>
@@ -46,13 +46,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="115" column="15"/>
+        <location file="astrea/astro/astro/frames/definitions/body_fixed_frames.hpp" line="116" column="15"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="141" column="1"/>
+    <location file="astrea/astro/astro/frames/definitions/body_centered_inertial_frames.hpp" line="144" column="1"/>
   </compounddef>
 </doxygen>

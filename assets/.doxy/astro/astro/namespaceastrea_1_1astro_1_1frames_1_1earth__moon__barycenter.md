@@ -40,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::frames::earth\_moon\_barycenter::ems**](structastrea_1_1astro_1_1frames_1_1earth__moon__barycenter_1_1ems.md) | [**ems**](#variable-ems)  <br> |
+|  astrea::astro::frames::earth\_moon\_barycenter::ems | [**ems**](#variable-ems)  <br> |
 
 
 

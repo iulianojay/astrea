@@ -52,19 +52,19 @@
 
 | Type | Name |
 | ---: | :--- |
-|  [**astrea::astro::moons::Callisto**](structastrea_1_1astro_1_1moons_1_1Callisto.md) | [**Callisto**](#variable-callisto)  <br> |
-|  [**astrea::astro::moons::Deimos**](structastrea_1_1astro_1_1moons_1_1Deimos.md) | [**Deimos**](#variable-deimos)  <br> |
-|  [**astrea::astro::moons::Europa**](structastrea_1_1astro_1_1moons_1_1Europa.md) | [**Europa**](#variable-europa)  <br> |
-|  [**astrea::astro::moons::Ganymede**](structastrea_1_1astro_1_1moons_1_1Ganymede.md) | [**Ganymede**](#variable-ganymede)  <br> |
-|  [**astrea::astro::moons::Iapetus**](structastrea_1_1astro_1_1moons_1_1Iapetus.md) | [**Iapetus**](#variable-iapetus)  <br> |
-|  [**astrea::astro::moons::Io**](structastrea_1_1astro_1_1moons_1_1Io.md) | [**Io**](#variable-io)  <br> |
-|  [**astrea::astro::moons::Moon**](structastrea_1_1astro_1_1moons_1_1Moon.md) | [**Moon**](#variable-moon)  <br> |
-|  [**astrea::astro::moons::Oberon**](structastrea_1_1astro_1_1moons_1_1Oberon.md) | [**Oberon**](#variable-oberon)  <br> |
-|  [**astrea::astro::moons::Phobos**](structastrea_1_1astro_1_1moons_1_1Phobos.md) | [**Phobos**](#variable-phobos)  <br> |
-|  [**astrea::astro::moons::Rhea**](structastrea_1_1astro_1_1moons_1_1Rhea.md) | [**Rhea**](#variable-rhea)  <br> |
-|  [**astrea::astro::moons::Titan**](structastrea_1_1astro_1_1moons_1_1Titan.md) | [**Titan**](#variable-titan)  <br> |
-|  [**astrea::astro::moons::Titania**](structastrea_1_1astro_1_1moons_1_1Titania.md) | [**Titania**](#variable-titania)  <br> |
-|  [**astrea::astro::moons::Triton**](structastrea_1_1astro_1_1moons_1_1Triton.md) | [**Triton**](#variable-triton)  <br> |
+|  astrea::astro::moons::Callisto | [**Callisto**](#variable-callisto)  <br> |
+|  astrea::astro::moons::Deimos | [**Deimos**](#variable-deimos)  <br> |
+|  astrea::astro::moons::Europa | [**Europa**](#variable-europa)  <br> |
+|  astrea::astro::moons::Ganymede | [**Ganymede**](#variable-ganymede)  <br> |
+|  astrea::astro::moons::Iapetus | [**Iapetus**](#variable-iapetus)  <br> |
+|  astrea::astro::moons::Io | [**Io**](#variable-io)  <br> |
+|  astrea::astro::moons::Moon | [**Moon**](#variable-moon)  <br> |
+|  astrea::astro::moons::Oberon | [**Oberon**](#variable-oberon)  <br> |
+|  astrea::astro::moons::Phobos | [**Phobos**](#variable-phobos)  <br> |
+|  astrea::astro::moons::Rhea | [**Rhea**](#variable-rhea)  <br> |
+|  astrea::astro::moons::Titan | [**Titan**](#variable-titan)  <br> |
+|  astrea::astro::moons::Titania | [**Titania**](#variable-titania)  <br> |
+|  astrea::astro::moons::Triton | [**Triton**](#variable-triton)  <br> |
 
 
 

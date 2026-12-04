@@ -45,10 +45,10 @@ _Specialization of mp\_units::quantity\_point\_like\_traits for the Date class._
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr bool | [**explicit\_export**](#variable-explicit_export)   = `true`<br> |
-|  constexpr bool | [**explicit\_import**](#variable-explicit_import)   = `false`<br> |
-|  constexpr auto | [**point\_origin**](#variable-point_origin)   = `astrea::astro::J2K`<br> |
-|  constexpr auto | [**reference**](#variable-reference)   = `non\_si::day`<br> |
+|  bool | [**explicit\_export**](#variable-explicit_export)   = `true`<br> |
+|  bool | [**explicit\_import**](#variable-explicit_import)   = `false`<br> |
+|  auto | [**point\_origin**](#variable-point_origin)   = `astrea::astro::J2K`<br> |
+|  auto | [**reference**](#variable-reference)   = `non\_si::day`<br> |
 
 
 
@@ -69,8 +69,8 @@ _Specialization of mp\_units::quantity\_point\_like\_traits for the Date class._
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr [**astrea::astro::Date**](classastrea_1_1astro_1_1Date.md) | [**from\_numerical\_value**](#function-from_numerical_value) (rep v) <br> |
-|  constexpr rep | [**to\_numerical\_value**](#function-to_numerical_value) ([**astrea::astro::Date**](classastrea_1_1astro_1_1Date.md) date) <br> |
+|  [**astrea::astro::Date**](classastrea_1_1astro_1_1Date.md) | [**from\_numerical\_value**](#function-from_numerical_value) (rep v) <br> |
+|  rep | [**to\_numerical\_value**](#function-to_numerical_value) ([**astrea::astro::Date**](classastrea_1_1astro_1_1Date.md) date) <br> |
 
 
 
@@ -127,7 +127,7 @@ using mp_units::quantity_point_like_traits< astrea::astro::Date >::rep =  long d
 ### variable explicit\_export 
 
 ```C++
-constexpr bool mp_units::quantity_point_like_traits< astrea::astro::Date >::explicit_export;
+bool mp_units::quantity_point_like_traits< astrea::astro::Date >::explicit_export;
 ```
 
 
@@ -140,7 +140,7 @@ constexpr bool mp_units::quantity_point_like_traits< astrea::astro::Date >::expl
 ### variable explicit\_import 
 
 ```C++
-constexpr bool mp_units::quantity_point_like_traits< astrea::astro::Date >::explicit_import;
+bool mp_units::quantity_point_like_traits< astrea::astro::Date >::explicit_import;
 ```
 
 
@@ -153,7 +153,7 @@ constexpr bool mp_units::quantity_point_like_traits< astrea::astro::Date >::expl
 ### variable point\_origin 
 
 ```C++
-constexpr auto mp_units::quantity_point_like_traits< astrea::astro::Date >::point_origin;
+auto mp_units::quantity_point_like_traits< astrea::astro::Date >::point_origin;
 ```
 
 
@@ -166,7 +166,7 @@ constexpr auto mp_units::quantity_point_like_traits< astrea::astro::Date >::poin
 ### variable reference 
 
 ```C++
-constexpr auto mp_units::quantity_point_like_traits< astrea::astro::Date >::reference;
+auto mp_units::quantity_point_like_traits< astrea::astro::Date >::reference;
 ```
 
 
@@ -181,7 +181,7 @@ constexpr auto mp_units::quantity_point_like_traits< astrea::astro::Date >::refe
 ### function from\_numerical\_value 
 
 ```C++
-static inline constexpr astrea::astro::Date mp_units::quantity_point_like_traits< astrea::astro::Date >::from_numerical_value (
+static inline astrea::astro::Date mp_units::quantity_point_like_traits< astrea::astro::Date >::from_numerical_value (
     rep v
 ) 
 ```
@@ -196,7 +196,7 @@ static inline constexpr astrea::astro::Date mp_units::quantity_point_like_traits
 ### function to\_numerical\_value 
 
 ```C++
-static inline constexpr rep mp_units::quantity_point_like_traits< astrea::astro::Date >::to_numerical_value (
+static inline rep mp_units::quantity_point_like_traits< astrea::astro::Date >::to_numerical_value (
     astrea::astro::Date date
 ) 
 ```

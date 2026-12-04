@@ -23,6 +23,9 @@
 
 #include <trace/analysis/stats/FoldsOfCoverage.hpp>
 
+#include <algorithm>
+#include <cmath>
+
 #include <trace/risesets/AccessArray.hpp>
 
 using mp_units::one;
@@ -39,7 +42,22 @@ FoldsOfCoverage::FoldsOfCoverage(const AccessArray& access, const Time& resoluti
         ids.insert(idPair.receiver);
     }
 
-    const std::size_t nTimes = (end / resolution).numerical_value_in(one) + 1; // +1 to include end
+    // Count folds at the midpoint of each time step rather than at its edges. Access windows start and end on the
+    // analysis time grid, and rise/set times are open at the rise, so a window lasting one step contains no edge sample
+    // once rounding nudges the grids apart, and short accesses would be lost. A midpoint sits half a step inside any
+    // window that spans its step, so each window contributes exactly one sample per step it covers.
+    const double steps        = std::max((end / resolution).numerical_value_in(one), 0.0);
+    const double wholeSteps   = std::round(steps);
+    const std::size_t nSteps  = std::max<std::size_t>(
+        1, static_cast<std::size_t>(std::abs(steps - wholeSteps) < 1.0e-9 ? wholeSteps : std::ceil(steps))
+    );
+    std::vector<Time> sampleTimes(nSteps);
+    for (std::size_t iStep = 0; iStep < nSteps; ++iStep) {
+        const Time stepStart = static_cast<double>(iStep) * resolution;
+        const Time stepEnd   = std::min(stepStart + resolution, std::max(end, stepStart));
+        sampleTimes[iStep]   = 0.5 * (stepStart + stepEnd);
+    }
+
     for (const auto& id : ids) {
         // collect all risesets for this receiver
         std::vector<RiseSetArray> allRisesets;
@@ -49,13 +67,11 @@ FoldsOfCoverage::FoldsOfCoverage(const AccessArray& access, const Time& resoluti
         }
 
         // loop over time
-        _folds[id] = std::vector<double>(nTimes, 0);
-        for (std::size_t iTime = 0; iTime < nTimes; ++iTime) {
-            const Time t = iTime * resolution;
-
+        _folds[id] = std::vector<double>(nSteps, 0);
+        for (std::size_t iStep = 0; iStep < nSteps; ++iStep) {
             // check every riseset if it has access at this time
             for (const auto& riseset : allRisesets) {
-                if (riseset.has_access(t)) { ++_folds[id][iTime]; }
+                if (riseset.has_access(sampleTimes[iStep])) { ++_folds[id][iStep]; }
             }
         }
     }

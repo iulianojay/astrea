@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1Axis_3_01__name___00_01__parent___01_4" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::Axis&lt; _name_, _parent_ &gt;</compoundname>
     <basecompoundref refid="structastrea_1_1astro_1_1detail_1_1AxisBase" prot="public" virt="non-virtual">astrea::astro::detail::AxisBase</basecompoundref>
@@ -17,8 +17,8 @@
     </templateparamlist>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="structastrea_1_1astro_1_1Axis_3_01__name___00_01__parent___01_4_1a1e78e0c2451845a31657ca53810cb55f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Axis&lt; _name_, _parent_ &gt;::name</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::Axis&lt; _name_, _parent_ &gt;::name</definition>
         <argsstring></argsstring>
         <name>name</name>
         <qualifiedname>astrea::astro::Axis&lt; _name_, _parent_ &gt;::name</qualifiedname>
@@ -33,8 +33,8 @@
         <location file="astrea/astro/astro/frames/framework/Axis.hpp" line="61" column="27" bodyfile="astrea/astro/astro/frames/framework/Axis.hpp" bodystart="61" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1Axis_3_01__name___00_01__parent___01_4_1a04f3f2c9225c52105e944c7dba65d08f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr auto</type>
-        <definition>constexpr auto astrea::astro::Axis&lt; _name_, _parent_ &gt;::parent</definition>
+        <type>auto</type>
+        <definition>auto astrea::astro::Axis&lt; _name_, _parent_ &gt;::parent</definition>
         <argsstring></argsstring>
         <name>parent</name>
         <qualifiedname>astrea::astro::Axis&lt; _name_, _parent_ &gt;::parent</qualifiedname>

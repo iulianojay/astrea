@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1detail_1_1VehicleInnerBase" kind="struct" language="C++" prot="public" abstract="yes">
     <compoundname>astrea::astro::detail::VehicleInnerBase</compoundname>
     <derivedcompoundref refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" prot="public" virt="non-virtual">astrea::astro::detail::VehicleInner&lt; T &gt;</derivedcompoundref>
@@ -76,7 +76,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>InertiaTensor&lt;frames::dynamic::body&gt; The inertia tensor of the vehicle. </para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1InertiaTensor" kindref="compound">InertiaTensor&lt;frames::dynamic::body&gt;</ref> The inertia tensor of the vehicle. </para>
 </simplesect>
 </para>
         </detaileddescription>

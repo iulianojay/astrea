@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="output_8hpp" kind="file" language="C++">
     <compoundname>output.hpp</compoundname>
     <includes local="no">filesystem</includes>
@@ -372,7 +372,7 @@
         <label>astro/systems.hpp</label>
       </node>
       <node id="43">
-        <label>astro/systems/property_getters.hpp</label>
+        <label>astro/systems/celestial_body_utilities.hpp</label>
       </node>
       <node id="27">
         <label>astro/systems/system_concepts.hpp</label>
@@ -670,7 +670,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="205"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="206"><highlight class="normal"></highlight></codeline>
 <codeline lineno="207"><highlight class="normal"></highlight></codeline>
-<codeline lineno="214" refid="classastrea_1_1trace_1_1DatabaseOutputManager" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1trace_1_1DatabaseOutputManager" kindref="compound">DatabaseOutputManager</ref><sp/>{</highlight></codeline>
+<codeline lineno="214" refid="classastrea_1_1trace_1_1DatabaseOutputManager" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1trace_1_1DatabaseOutputManager_1a986c3b1806a73c88d1b68a19bdbbd1d7" kindref="member">DatabaseOutputManager</ref><sp/>{</highlight></codeline>
 <codeline lineno="215"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">DatabaseStorage<sp/>=<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(make_database_storage(std::filesystem::path{}));</highlight></codeline>
 <codeline lineno="217"><highlight class="normal"></highlight></codeline>
@@ -895,7 +895,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="501"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>foldsVector]<sp/>:<sp/>folds)<sp/>{</highlight></codeline>
 <codeline lineno="502"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string<sp/></highlight><highlight class="keywordtype">object</highlight><highlight class="normal"><sp/>=<sp/>get_object_name_from_id(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>satellites,<sp/>grounds);</highlight></codeline>
 <codeline lineno="503"><highlight class="normal"></highlight></codeline>
-<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>statsVector<sp/>=<sp/>folds.<ref refid="classastrea_1_1trace_1_1FoldsOfCoverage_1aff1de2012c2874928d114050b0b8d818" kindref="member">get_stats</ref>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">).to_string_vector();</highlight></codeline>
+<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>statsVector<sp/>=<sp/>folds.get_stats(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">).to_string_vector();</highlight></codeline>
 <codeline lineno="505"><highlight class="normal"></highlight></codeline>
 <codeline lineno="506"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(statsVector.size()<sp/>&gt;=<sp/>3)<sp/>{</highlight></codeline>
 <codeline lineno="507"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>minFolds<sp/>=<sp/>std::stod(statsVector[0]);</highlight></codeline>
@@ -1005,7 +1005,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="642"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="643"><highlight class="normal"></highlight></codeline>
 <codeline lineno="644"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="645"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="645"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/trace/trace/io/output.hpp"/>
   </compounddef>

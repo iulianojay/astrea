@@ -92,6 +92,8 @@ class Date {
 
     TerrestrialTime tt() const { return in_clock<TerrestrialTimeClock>(); }
 
+    UniversalTime ut1() const { return in_clock<UT1Clock>(); }
+
     GeocentricCoordinateTime tcg() const { return in_clock<GeocentricCoordinateTimeClock>(); }
 
     BarycentricDynamicalTime tdb() const { return in_clock<BarycentricDynamicalTimeClock>(); }

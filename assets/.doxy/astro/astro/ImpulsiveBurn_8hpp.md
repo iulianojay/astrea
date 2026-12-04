@@ -15,6 +15,7 @@ _A class representing a null Event in the astrea astro platform._ [More...](#det
 * `#include <astro/astro.fwd.hpp>`
 * `#include <astro/frames/definitions.hpp>`
 * `#include <astro/frames/definitions/dynamic_frames/tags.hpp>`
+* `#include <astro/propagation/event_detection/Event.hpp>`
 * `#include <astro/utilities/conversions.hpp>`
 
 

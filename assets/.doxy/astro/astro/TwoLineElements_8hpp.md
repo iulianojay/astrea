@@ -15,6 +15,7 @@ _Header file for the TwoLineElements class._ [More...](#detailed-description)
 * `#include <units/units.hpp>`
 * `#include <astro/astro.fwd.hpp>`
 * `#include <astro/frames/definitions.hpp>`
+* `#include <astro/state/mean_elements/MeanMotionKeplerian.hpp>`
 * `#include <astro/state/orbital_elements/Keplerian.hpp>`
 * `#include <astro/time/Date.hpp>`
 

@@ -10,6 +10,8 @@ Here is a list of all files with brief descriptions:
             * **dir** [**analysis**](dir_46c4498db40ce3dbd9ced60b5dc27dd1.md)     
                 * **file** [**AccessAnalyzer.cpp**](AccessAnalyzer_8cpp.md)     
                 * **file** [**AccessAnalyzer.hpp**](AccessAnalyzer_8hpp.md) _Header file for access analysis functions in the astrea access library._     
+                * **file** [**MonteCarlo.cpp**](MonteCarlo_8cpp.md)     
+                * **file** [**MonteCarlo.hpp**](MonteCarlo_8hpp.md) _Expands a trace configuration with a "monte\_carlo" block into one configuration per parameter combination._     
                 * **file** [**PositionCache.cpp**](PositionCache_8cpp.md)     
                 * **file** [**PositionCache.hpp**](PositionCache_8hpp.md) _Header file for position caching trace library._     
                 * **file** [**SpatialIndex.cpp**](SpatialIndex_8cpp.md)     
@@ -36,6 +38,8 @@ Here is a list of all files with brief descriptions:
             * **dir** [**platforms**](dir_4dbda61db413396ce1d3b920f98dbf93.md)     
                 * **file** [**AccessObject.hpp**](AccessObject_8hpp.md) _AccessObject class for managing access rights._     
                 * **dir** [**ground**](dir_f1cb7431ef00eaab1d7c5caeb9788760.md)     
+                    * **file** [**GeoRegion.cpp**](GeoRegion_8cpp.md)     
+                    * **file** [**GeoRegion.hpp**](GeoRegion_8hpp.md) _Geographic regions (countries, oceans) described by latitude/longitude polygons._     
                     * **file** [**Grid.hpp**](Grid_8hpp.md) _Grid class for managing a grid of ground points._     
                     * **file** [**GroundArchitecture.hpp**](GroundArchitecture_8hpp.md) _GroundArchitecture class definition._     
                     * **file** [**GroundPoint.hpp**](GroundPoint_8hpp.md) _Header file for the GroundPoint class._     
@@ -52,6 +56,8 @@ Here is a list of all files with brief descriptions:
                         * **file** [**FieldOfView.hpp**](FieldOfView_8hpp.md) _Field of View (FoV) classes for representing different types of sensor fields of view._     
                         * **file** [**PolygonalFieldOfView.cpp**](PolygonalFieldOfView_8cpp.md)     
                         * **file** [**PolygonalFieldOfView.hpp**](PolygonalFieldOfView_8hpp.md)     
+                        * **file** [**RectangularFieldOfView.cpp**](RectangularFieldOfView_8cpp.md)     
+                        * **file** [**RectangularFieldOfView.hpp**](RectangularFieldOfView_8hpp.md) _Rectangular field of view for sensors in the astrea trace library._     
                 * **dir** [**vehicles**](dir_9708b761f2d3397b5afefec8b7ac12b4.md)     
                     * **file** [**Viewer.hpp**](Viewer_8hpp.md) _Viewer class for managing access and sensors on a spacecraft._     
             * **dir** [**risesets**](dir_3852194babc4edab798292ba09c53d6d.md)     

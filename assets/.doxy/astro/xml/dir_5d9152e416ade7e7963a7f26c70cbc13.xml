@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_5d9152e416ade7e7963a7f26c70cbc13" kind="dir">
+    <compoundname>astrea/astro/astro/state/mean_elements</compoundname>
+    <innerfile refid="mean__element__conversions_8hpp">mean_element_conversions.hpp</innerfile>
+    <innerfile refid="mean__element__utilities_8hpp">mean_element_utilities.hpp</innerfile>
+    <innerfile refid="MeanDelaunay_8hpp">MeanDelaunay.hpp</innerfile>
+    <innerfile refid="MeanDelaunay_8ipp">MeanDelaunay.ipp</innerfile>
+    <innerfile refid="MeanDsstEquinoctial_8hpp">MeanDsstEquinoctial.hpp</innerfile>
+    <innerfile refid="MeanDsstEquinoctial_8ipp">MeanDsstEquinoctial.ipp</innerfile>
+    <innerfile refid="MeanEquinoctial_8hpp">MeanEquinoctial.hpp</innerfile>
+    <innerfile refid="MeanEquinoctial_8ipp">MeanEquinoctial.ipp</innerfile>
+    <innerfile refid="MeanKeplerian_8hpp">MeanKeplerian.hpp</innerfile>
+    <innerfile refid="MeanKeplerian_8ipp">MeanKeplerian.ipp</innerfile>
+    <innerfile refid="MeanMotionKeplerian_8hpp">MeanMotionKeplerian.hpp</innerfile>
+    <innerfile refid="MeanMotionKeplerian_8ipp">MeanMotionKeplerian.ipp</innerfile>
+    <innerfile refid="MeanNonsingular_8hpp">MeanNonsingular.hpp</innerfile>
+    <innerfile refid="MeanNonsingular_8ipp">MeanNonsingular.ipp</innerfile>
+    <innerfile refid="MeanPoincare_8hpp">MeanPoincare.hpp</innerfile>
+    <innerfile refid="MeanPoincare_8ipp">MeanPoincare.ipp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/mean_elements/"/>
+  </compounddef>
+</doxygen>

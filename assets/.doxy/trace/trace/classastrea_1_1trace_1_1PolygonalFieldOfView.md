@@ -76,7 +76,7 @@ Inherits the following classes: [astrea::trace::FieldOfView](classastrea_1_1trac
 |   | [**PolygonalFieldOfView**](#function-polygonalfieldofview-13) (const Angle & halfConeAngle=std::numbers::pi/4.0 \*mp\_units::si::unit\_symbols::rad, const int & nPoints=72) <br>_Constructor for_ [_**PolygonalFieldOfView**_](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _._ |
 |   | [**PolygonalFieldOfView**](#function-polygonalfieldofview-23) (const Angle & halfConeWidth, const Angle & halfConeHeight, const int & nPoints=72) <br>_Constructor for_ [_**PolygonalFieldOfView**_](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _with specified half-cone width and height._ |
 |   | [**PolygonalFieldOfView**](#function-polygonalfieldofview-33) (const gtl::flat\_hash\_map&lt; Angle, Angle &gt; & points) <br>_Constructor for_ [_**PolygonalFieldOfView**_](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _with a set of points._ |
-| virtual bool | [**contains**](#function-contains) (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & target) const<br>_Checks if a target is within the polygonal field of view._  |
+| virtual bool | [**contains**](#function-contains) (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & target) override const<br>_Checks if a target is within the polygonal field of view._  |
 | virtual Angle | [**max\_half\_angle**](#function-max_half_angle) () override const<br>_Returns the maximum off-boresight half-angle for this field of view._  |
 |   | [**~PolygonalFieldOfView**](#function-polygonalfieldofview) () = default<br>_Default destructor for_ [_**PolygonalFieldOfView**_](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _._ |
 
@@ -88,9 +88,10 @@ See [astrea::trace::FieldOfView](classastrea_1_1trace_1_1FieldOfView.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md#function-fieldofview) () = default<br>_Default constructor for_ [_**FieldOfView**_](classastrea_1_1trace_1_1FieldOfView.md) _._ |
-| virtual bool | [**contains**](classastrea_1_1trace_1_1FieldOfView.md#function-contains) (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & target) const = 0<br>_Checks if a target is within the field of view._  |
+| virtual bool | [**contains**](classastrea_1_1trace_1_1FieldOfView.md#function-contains-12) (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & target) const = 0<br>_Checks if a target is within the field of view._  |
+| virtual bool | [**contains**](classastrea_1_1trace_1_1FieldOfView.md#function-contains-22) (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & target, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & alongTrack) const<br>_Checks if a target is within the field of view, given the orientation of the sensor about its boresight._  |
 | virtual Angle | [**max\_half\_angle**](classastrea_1_1trace_1_1FieldOfView.md#function-max_half_angle) () const<br>_Returns the maximum off-boresight half-angle for this field of view._  |
-|   | [**~FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md#function-fieldofview) () = default<br>_Virtual destructor for_ [_**FieldOfView**_](classastrea_1_1trace_1_1FieldOfView.md) _._ |
+| virtual  | [**~FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md#function-fieldofview) () = default<br>_Virtual destructor for_ [_**FieldOfView**_](classastrea_1_1trace_1_1FieldOfView.md) _._ |
 
 
 
@@ -251,7 +252,7 @@ _Checks if a target is within the polygonal field of view._
 virtual bool astrea::trace::PolygonalFieldOfView::contains (
     const astro::CartesianVector< Distance, astro::frames::earth::icrf > & boresight,
     const astro::CartesianVector< Distance, astro::frames::earth::icrf > & target
-) const
+) override const
 ```
 
 
@@ -282,7 +283,7 @@ false If the target is outside the polygonal field of view.
 
 
         
-Implements [*astrea::trace::FieldOfView::contains*](classastrea_1_1trace_1_1FieldOfView.md#function-contains)
+Implements [*astrea::trace::FieldOfView::contains*](classastrea_1_1trace_1_1FieldOfView.md#function-contains-12)
 
 
 <hr>

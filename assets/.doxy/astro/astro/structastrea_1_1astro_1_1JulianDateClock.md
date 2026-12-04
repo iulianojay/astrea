@@ -46,7 +46,7 @@ _A clock implementation for Julian Dates._ [More...](#detailed-description)
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr bool | [**is\_steady**](#variable-is_steady)   = `/* multi line expression */`<br>_Indicates that the clock is not steady, meaning it can be adjusted or may have leap seconds._  |
+|  bool | [**is\_steady**](#variable-is_steady)   = `/* multi line expression */`<br>_Indicates that the clock is not steady, meaning it can be adjusted or may have leap seconds._  |
 
 
 
@@ -170,7 +170,7 @@ using astrea::astro::JulianDateClock::time_point =  std::chrono::time_point<Juli
 
 _Indicates that the clock is not steady, meaning it can be adjusted or may have leap seconds._ 
 ```C++
-constexpr bool astrea::astro::JulianDateClock::is_steady;
+bool astrea::astro::JulianDateClock::is_steady;
 ```
 
 
@@ -212,7 +212,7 @@ static inline auto astrea::astro::JulianDateClock::from_sys (
 
 **Returns:**
 
-JulianDateTime&lt;Duration&gt; The converted Julian [**Date**](classastrea_1_1astro_1_1Date.md) time point. 
+[**JulianDateTime&lt;Duration&gt;**](namespaceastrea_1_1astro.md#typedef-juliandatetime) The converted Julian [**Date**](classastrea_1_1astro_1_1Date.md) time point. 
 
 
 

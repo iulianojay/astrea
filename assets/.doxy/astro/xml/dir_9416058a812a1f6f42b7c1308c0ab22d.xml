@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_9416058a812a1f6f42b7c1308c0ab22d" kind="dir">
     <compoundname>astrea/astro/astro/time/clocks</compoundname>
     <innerfile refid="BarycentricCoordinateTimeClock_8hpp">BarycentricCoordinateTimeClock.hpp</innerfile>
@@ -7,6 +7,8 @@
     <innerfile refid="GeocentricCoordinateTimeClock_8hpp">GeocentricCoordinateTimeClock.hpp</innerfile>
     <innerfile refid="JulianDateClock_8hpp">JulianDateClock.hpp</innerfile>
     <innerfile refid="TerrestrialTimeClock_8hpp">TerrestrialTimeClock.hpp</innerfile>
+    <innerfile refid="UT1Clock_8cpp">UT1Clock.cpp</innerfile>
+    <innerfile refid="UT1Clock_8hpp">UT1Clock.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

@@ -47,8 +47,8 @@ Inherits the following classes: [astrea::astro::Axis](structastrea_1_1astro_1_1A
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**primary**](#variable-primary)   = `\_primary\_`<br> |
-|  constexpr auto | [**secondary**](#variable-secondary)   = `\_secondary\_`<br> |
+|  auto | [**primary**](#variable-primary)   = `\_primary\_`<br> |
+|  auto | [**secondary**](#variable-secondary)   = `\_secondary\_`<br> |
 
 
 
@@ -148,7 +148,7 @@ The x-axis points from the primary to the secondary, the z-axis is normal to the
 ### variable primary 
 
 ```C++
-constexpr auto astrea::astro::SynodicAxis< _primary_, _secondary_ >::primary;
+auto astrea::astro::SynodicAxis< _primary_, _secondary_ >::primary;
 ```
 
 
@@ -161,7 +161,7 @@ constexpr auto astrea::astro::SynodicAxis< _primary_, _secondary_ >::primary;
 ### variable secondary 
 
 ```C++
-constexpr auto astrea::astro::SynodicAxis< _primary_, _secondary_ >::secondary;
+auto astrea::astro::SynodicAxis< _primary_, _secondary_ >::secondary;
 ```
 
 

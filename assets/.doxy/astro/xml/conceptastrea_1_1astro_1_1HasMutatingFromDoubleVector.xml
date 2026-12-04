@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1HasMutatingFromDoubleVector" kind="concept">
+    <compoundname>astrea::astro::HasMutatingFromDoubleVector</compoundname>
+    <includes refid="UserDefinedState_8hpp" local="no">UserDefinedState.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1HasMutatingFromDoubleVector" kindref="compound">astrea::astro::HasMutatingFromDoubleVector</ref> =  requires(T value, const std::vector&lt;double&gt;&amp; vec) {
+    requires std::is_member_function_pointer_v&lt;decltype(&amp;T::from_double_vector)&gt;;
+    { value.from_double_vector(vec) };
+}    </initializer>
+    <briefdescription>
+<para>Concept to check if a type has a mutating from_double_vector method. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="56" column="1"/>
+  </compounddef>
+</doxygen>

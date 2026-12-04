@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="typedefs_8hpp" kind="file" language="C++">
     <compoundname>typedefs.hpp</compoundname>
     <includes local="no">cstdint</includes>
@@ -14,6 +14,7 @@
     <includedby refid="TraceConfig_8hpp" local="no">astrea/trace/trace/analysis/TraceConfig.hpp</includedby>
     <includedby refid="analysis_8cpp" local="no">astrea/trace/trace/analysis/analysis.cpp</includedby>
     <includedby refid="AccessObject_8hpp" local="no">astrea/trace/trace/platforms/AccessObject.hpp</includedby>
+    <includedby refid="GeoRegion_8hpp" local="no">astrea/trace/trace/platforms/ground/GeoRegion.hpp</includedby>
     <includedby refid="Grid_8hpp" local="no">astrea/trace/trace/platforms/ground/Grid.hpp</includedby>
     <includedby refid="GroundPoint_8hpp" local="no">astrea/trace/trace/platforms/ground/GroundPoint.hpp</includedby>
     <includedby refid="Antenna_8hpp" local="no">astrea/trace/trace/platforms/sensors/Antenna.hpp</includedby>
@@ -94,7 +95,7 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="18">
+      <node id="19">
         <label>astrea/trace/trace/analysis/stats/AccessStats.hpp</label>
         <link refid="AccessStats_8hpp"/>
         <childnode refid="7" relation="include">
@@ -104,7 +105,7 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="22">
         <label>astrea/trace/trace/analysis/stats/FoldsOfCoverage.hpp</label>
         <link refid="FoldsOfCoverage_8hpp"/>
         <childnode refid="7" relation="include">
@@ -114,36 +115,36 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="20">
         <label>astrea/trace/trace/analysis/stats/HyperStats.hpp</label>
         <link refid="HyperStats_8hpp"/>
-        <childnode refid="18" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="22">
+      <node id="23">
         <label>astrea/trace/trace/analysis/stats/RiseSetStats.hpp</label>
         <link refid="RiseSetStats_8hpp"/>
-        <childnode refid="18" relation="include">
-        </childnode>
         <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="20">
+      <node id="21">
         <label>astrea/trace/trace/analysis/stats/Stats.hpp</label>
         <link refid="Stats_8hpp"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
         <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
@@ -162,6 +163,16 @@
         <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>astrea/trace/trace/platforms/ground/GeoRegion.hpp</label>
+        <link refid="GeoRegion_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
         </childnode>
       </node>
       <node id="10">
@@ -222,7 +233,7 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="23">
+      <node id="24">
         <label>astrea/trace/trace/risesets/AccessArray.hpp</label>
         <link refid="AccessArray_8hpp"/>
         <childnode refid="2" relation="include">
@@ -238,20 +249,20 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="17">
+      <node id="18">
         <label>astrea/trace/trace/risesets/RiseSetArray.hpp</label>
         <link refid="RiseSetArray_8hpp"/>
         <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
@@ -260,20 +271,22 @@
         <label>astrea/trace/trace/trace.hpp</label>
         <link refid="trace_8hpp"/>
       </node>
-      <node id="24">
+      <node id="25">
         <label>astrea/trace/trace/types/enums.hpp</label>
         <link refid="enums_8hpp"/>
-        <childnode refid="18" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
         <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
@@ -291,20 +304,23 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
         <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
+    <innerclass refid="structastrea_1_1trace_1_1SensorPointing" prot="public">astrea::trace::SensorPointing</innerclass>
     <innernamespace refid="namespaceastrea">astrea</innernamespace>
     <innernamespace refid="namespaceastrea_1_1trace">astrea::trace</innernamespace>
     <briefdescription>
@@ -335,34 +351,41 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astrea<sp/>{</highlight></codeline>
 <codeline lineno="30"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">trace<sp/>{</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="35" refid="typedefs_8hpp_1a433642ed3c2878bcde24598bdf615893" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a433642ed3c2878bcde24598bdf615893" kindref="member">EnumType</ref><sp/>=<sp/>uint32_t;</highlight></codeline>
+<codeline lineno="35" refid="typedefs_8hpp_1ae3f6dec9c7d48e54f0d6f4684de89b6a" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1ae3f6dec9c7d48e54f0d6f4684de89b6a" kindref="member">EnumType</ref><sp/>=<sp/>uint32_t;</highlight></codeline>
 <codeline lineno="36"><highlight class="normal"></highlight></codeline>
-<codeline lineno="42" refid="typedefs_8hpp_1a1f5b508729d8e61c11b9fadb9f101bb4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a1f5b508729d8e61c11b9fadb9f101bb4" kindref="member">LatLon</ref><sp/>=<sp/>std::pair&lt;Angle,<sp/>Angle&gt;;</highlight></codeline>
+<codeline lineno="42" refid="typedefs_8hpp_1ac790d4e4cdccc6a105c5ef7d2100e680" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1ac790d4e4cdccc6a105c5ef7d2100e680" kindref="member">LatLon</ref><sp/>=<sp/>std::pair&lt;Angle,<sp/>Angle&gt;;</highlight></codeline>
 <codeline lineno="43"><highlight class="normal"></highlight></codeline>
-<codeline lineno="49" refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1adb267a53d491ab1e364558578b7aba52" kindref="member">LatRange</ref><sp/>=<sp/>std::pair&lt;Angle,<sp/>Angle&gt;;</highlight></codeline>
+<codeline lineno="49" refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1af7adaf3517bb1e1f83584bf57632baae" kindref="member">LatRange</ref><sp/>=<sp/>std::pair&lt;Angle,<sp/>Angle&gt;;</highlight></codeline>
 <codeline lineno="50"><highlight class="normal"></highlight></codeline>
-<codeline lineno="56" refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1aef2e871664c74fcdae58e1b6db70c9b5" kindref="member">LonRange</ref><sp/>=<sp/>std::pair&lt;Angle,<sp/>Angle&gt;;</highlight></codeline>
+<codeline lineno="56" refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref><sp/>=<sp/>std::pair&lt;Angle,<sp/>Angle&gt;;</highlight></codeline>
 <codeline lineno="57"><highlight class="normal"></highlight></codeline>
 <codeline lineno="61"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">EciRadiusVec<sp/>=<sp/>astro::CartesianVector&lt;Distance,<sp/>astro::frames::earth::icrf&gt;;</highlight></codeline>
 <codeline lineno="62"><highlight class="normal"></highlight></codeline>
-<codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="PositionCache_8hpp_1afe793f30269c8d02fd6e9d89649ff7c9" kindref="member">EcefRadiusVec</ref><sp/>=<sp/>astro::CartesianVector&lt;Distance,<sp/>astro::frames::earth::earth_fixed&gt;;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" kindref="member">EcefRadiusVec</ref><sp/>=<sp/>astro::CartesianVector&lt;Distance,<sp/>astro::frames::earth::earth_fixed&gt;;</highlight></codeline>
 <codeline lineno="67"><highlight class="normal"></highlight></codeline>
-<codeline lineno="71" refid="typedefs_8hpp_1aba5ee9c881a98fb1fdd78cce68fdc378" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1aba5ee9c881a98fb1fdd78cce68fdc378" kindref="member">DateVector</ref><sp/>=<sp/>std::vector&lt;astro::Date&gt;;</highlight></codeline>
+<codeline lineno="71" refid="typedefs_8hpp_1aed62770c07c91d74dfb4aacb676f13e5" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1aed62770c07c91d74dfb4aacb676f13e5" kindref="member">EciToEcefDcm</ref><sp/>=<sp/>astro::DCM&lt;astro::frames::earth::icrf,<sp/>astro::frames::earth::earth_fixed&gt;;</highlight></codeline>
 <codeline lineno="72"><highlight class="normal"></highlight></codeline>
-<codeline lineno="76"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="Plotter_8hpp_1a6577a4b6ee15f2bc01192d4e545278e5" kindref="member">ViewerConstellation</ref><sp/>=<sp/>astro::Constellation&lt;Viewer&gt;;</highlight></codeline>
+<codeline lineno="76" refid="typedefs_8hpp_1a62110f7fdbd007ff4fbef921bcdb62d9" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a62110f7fdbd007ff4fbef921bcdb62d9" kindref="member">DateVector</ref><sp/>=<sp/>std::vector&lt;astro::Date&gt;;</highlight></codeline>
 <codeline lineno="77"><highlight class="normal"></highlight></codeline>
-<codeline lineno="81" refid="typedefs_8hpp_1a6e01e2965d87fedc35dcd4b9da8bf8fa" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a6e01e2965d87fedc35dcd4b9da8bf8fa" kindref="member">ViewerRefVec</ref><sp/>=<sp/>std::vector&lt;std::shared_ptr&lt;Viewer&gt;&gt;;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="Plotter_8hpp_1a185f47ce9ba35b9dcd23ed8ede2f1560" kindref="member">ViewerConstellation</ref><sp/>=<sp/>astro::Constellation&lt;Viewer&gt;;</highlight></codeline>
 <codeline lineno="82"><highlight class="normal"></highlight></codeline>
-<codeline lineno="86" refid="typedefs_8hpp_1a58a4b43ed97587828db93eab81e2fafb" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a58a4b43ed97587828db93eab81e2fafb" kindref="member">GroundStationRefVec</ref><sp/>=<sp/>std::vector&lt;std::shared_ptr&lt;GroundStation&lt;astro::planets::Earth&gt;&gt;&gt;;</highlight></codeline>
+<codeline lineno="86" refid="typedefs_8hpp_1a84a0f648fc45f43bde0a314ee50e611c" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a84a0f648fc45f43bde0a314ee50e611c" kindref="member">ViewerRefVec</ref><sp/>=<sp/>std::vector&lt;std::shared_ptr&lt;Viewer&gt;&gt;;</highlight></codeline>
 <codeline lineno="87"><highlight class="normal"></highlight></codeline>
-<codeline lineno="93" refid="typedefs_8hpp_1a343001e7eb8323eb6ee3ff0f3c3a35a4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a343001e7eb8323eb6ee3ff0f3c3a35a4" kindref="member">GroundPointRefVec</ref><sp/>=<sp/>std::vector&lt;std::shared_ptr&lt;GroundPoint&lt;astro::planets::Earth&gt;&gt;&gt;;</highlight></codeline>
-<codeline lineno="94"><highlight class="normal"></highlight></codeline>
-<codeline lineno="98" refid="typedefs_8hpp_1ad15872bf64dbeccb549ccad1986be66d" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1ad15872bf64dbeccb549ccad1986be66d" kindref="member">PairVec</ref><sp/>=<sp/>std::vector&lt;std::pair&lt;std::size_t,<sp/>std::size_t&gt;&gt;;</highlight></codeline>
+<codeline lineno="91" refid="typedefs_8hpp_1af828bef9a4f12123fdd170d18d233248" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1af828bef9a4f12123fdd170d18d233248" kindref="member">GroundStationRefVec</ref><sp/>=<sp/>std::vector&lt;std::shared_ptr&lt;GroundStation&lt;astro::planets::Earth&gt;&gt;&gt;;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98" refid="typedefs_8hpp_1aaf80ea565ac17149e0085f9112168d4c" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1aaf80ea565ac17149e0085f9112168d4c" kindref="member">GroundPointRefVec</ref><sp/>=<sp/>std::vector&lt;std::shared_ptr&lt;GroundPoint&lt;astro::planets::Earth&gt;&gt;&gt;;</highlight></codeline>
 <codeline lineno="99"><highlight class="normal"></highlight></codeline>
-<codeline lineno="107" refid="typedefs_8hpp_1adec0f497a15d2aa470499fdac84de9f7" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1adec0f497a15d2aa470499fdac84de9f7" kindref="member">BoresightTable</ref><sp/>=<sp/>std::vector&lt;std::vector&lt;EciRadiusVec&gt;&gt;;</highlight></codeline>
-<codeline lineno="108"><highlight class="normal"></highlight></codeline>
-<codeline lineno="109"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="110"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight></codeline>
+<codeline lineno="103" refid="typedefs_8hpp_1ae2eb26d94f3dde5d0942192a8ea31b96" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1ae2eb26d94f3dde5d0942192a8ea31b96" kindref="member">PairVec</ref><sp/>=<sp/>std::vector&lt;std::pair&lt;std::size_t,<sp/>std::size_t&gt;&gt;;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="112" refid="structastrea_1_1trace_1_1SensorPointing" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1SensorPointing" kindref="compound">SensorPointing</ref><sp/>{</highlight></codeline>
+<codeline lineno="113" refid="structastrea_1_1trace_1_1SensorPointing_1ae1ed3b0734f793515305a410e4d6b52f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" kindref="member">EcefRadiusVec</ref><sp/><ref refid="structastrea_1_1trace_1_1SensorPointing_1ae1ed3b0734f793515305a410e4d6b52f" kindref="member">boresight</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="114" refid="structastrea_1_1trace_1_1SensorPointing_1a64155321e72a150a415d5cf119dcf9df" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" kindref="member">EcefRadiusVec</ref><sp/><ref refid="structastrea_1_1trace_1_1SensorPointing_1a64155321e72a150a415d5cf119dcf9df" kindref="member">alongTrack</ref>;<sp/></highlight></codeline>
+<codeline lineno="115"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight></codeline>
+<codeline lineno="124" refid="typedefs_8hpp_1ae0a09e5caf3e469650d6c09866ab7baa" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1ae0a09e5caf3e469650d6c09866ab7baa" kindref="member">PointingTable</ref><sp/>=<sp/>std::vector&lt;std::vector&lt;SensorPointing&gt;&gt;;</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/trace/trace/types/typedefs.hpp"/>
   </compounddef>

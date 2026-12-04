@@ -35,16 +35,16 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr auto | [**angle\_unit**](#variable-angle_unit)   = `mp\_units::si::unit\_symbols::rad`<br> |
-|  constexpr auto | [**distance\_unit**](#variable-distance_unit)   = `mp\_units::si::unit\_symbols::km`<br> |
-|  constexpr auto | [**force\_unit**](#variable-force_unit)   = `(mass\_unit \* distance\_unit) / (time\_unit \* time\_unit)`<br> |
-|  constexpr auto | [**frequency\_unit**](#variable-frequency_unit)   = `mp\_units::si::unit\_symbols::Hz`<br> |
-|  constexpr auto | [**mass\_unit**](#variable-mass_unit)   = `mp\_units::si::unit\_symbols::kg`<br> |
-|  constexpr auto | [**power\_unit**](#variable-power_unit)   = `mp\_units::si::unit\_symbols::W`<br> |
-|  constexpr auto | [**pressure\_unit**](#variable-pressure_unit)   = `force\_unit / (distance\_unit \* distance\_unit)`<br> |
-|  constexpr auto | [**temperature\_unit**](#variable-temperature_unit)   = `mp\_units::si::unit\_symbols::K`<br> |
-|  constexpr auto | [**time\_unit**](#variable-time_unit)   = `mp\_units::si::unit\_symbols::s`<br> |
-|  constexpr auto | [**unitless**](#variable-unitless)   = `mp\_units::one`<br> |
+|  auto | [**angle\_unit**](#variable-angle_unit)   = `mp\_units::si::unit\_symbols::rad`<br> |
+|  auto | [**distance\_unit**](#variable-distance_unit)   = `mp\_units::si::unit\_symbols::km`<br> |
+|  auto | [**force\_unit**](#variable-force_unit)   = `(mass\_unit \* distance\_unit) / (time\_unit \* time\_unit)`<br> |
+|  auto | [**frequency\_unit**](#variable-frequency_unit)   = `mp\_units::si::unit\_symbols::Hz`<br> |
+|  auto | [**mass\_unit**](#variable-mass_unit)   = `mp\_units::si::unit\_symbols::kg`<br> |
+|  auto | [**power\_unit**](#variable-power_unit)   = `mp\_units::si::unit\_symbols::W`<br> |
+|  auto | [**pressure\_unit**](#variable-pressure_unit)   = `force\_unit / (distance\_unit \* distance\_unit)`<br> |
+|  auto | [**temperature\_unit**](#variable-temperature_unit)   = `mp\_units::si::unit\_symbols::K`<br> |
+|  auto | [**time\_unit**](#variable-time_unit)   = `mp\_units::si::unit\_symbols::s`<br> |
+|  auto | [**unitless**](#variable-unitless)   = `mp\_units::one`<br> |
 
 
 
@@ -97,7 +97,7 @@
 ### variable angle\_unit 
 
 ```C++
-constexpr auto astrea::detail::angle_unit;
+auto astrea::detail::angle_unit;
 ```
 
 
@@ -110,7 +110,7 @@ constexpr auto astrea::detail::angle_unit;
 ### variable distance\_unit 
 
 ```C++
-constexpr auto astrea::detail::distance_unit;
+auto astrea::detail::distance_unit;
 ```
 
 
@@ -123,7 +123,7 @@ constexpr auto astrea::detail::distance_unit;
 ### variable force\_unit 
 
 ```C++
-constexpr auto astrea::detail::force_unit;
+auto astrea::detail::force_unit;
 ```
 
 
@@ -136,7 +136,7 @@ constexpr auto astrea::detail::force_unit;
 ### variable frequency\_unit 
 
 ```C++
-constexpr auto astrea::detail::frequency_unit;
+auto astrea::detail::frequency_unit;
 ```
 
 
@@ -149,7 +149,7 @@ constexpr auto astrea::detail::frequency_unit;
 ### variable mass\_unit 
 
 ```C++
-constexpr auto astrea::detail::mass_unit;
+auto astrea::detail::mass_unit;
 ```
 
 
@@ -162,7 +162,7 @@ constexpr auto astrea::detail::mass_unit;
 ### variable power\_unit 
 
 ```C++
-constexpr auto astrea::detail::power_unit;
+auto astrea::detail::power_unit;
 ```
 
 
@@ -175,7 +175,7 @@ constexpr auto astrea::detail::power_unit;
 ### variable pressure\_unit 
 
 ```C++
-constexpr auto astrea::detail::pressure_unit;
+auto astrea::detail::pressure_unit;
 ```
 
 
@@ -188,7 +188,7 @@ constexpr auto astrea::detail::pressure_unit;
 ### variable temperature\_unit 
 
 ```C++
-constexpr auto astrea::detail::temperature_unit;
+auto astrea::detail::temperature_unit;
 ```
 
 
@@ -201,7 +201,7 @@ constexpr auto astrea::detail::temperature_unit;
 ### variable time\_unit 
 
 ```C++
-constexpr auto astrea::detail::time_unit;
+auto astrea::detail::time_unit;
 ```
 
 
@@ -214,7 +214,7 @@ constexpr auto astrea::detail::time_unit;
 ### variable unitless 
 
 ```C++
-constexpr auto astrea::detail::unitless;
+auto astrea::detail::unitless;
 ```
 
 
