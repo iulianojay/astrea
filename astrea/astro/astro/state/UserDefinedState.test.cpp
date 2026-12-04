@@ -25,13 +25,6 @@ struct MockUserDefinedState {
 
     std::vector<double> force_to_double_vector() const { return values; }
 
-    static MockUserDefinedState from_double_vector(const std::vector<double>& vec)
-    {
-        MockUserDefinedState state;
-        state.values = vec;
-        return state;
-    }
-
     MockUserDefinedState operator+(const MockUserDefinedState& other) const
     {
         MockUserDefinedState out = *this;
@@ -92,13 +85,6 @@ struct OtherUserDefinedState {
 
     std::vector<double> force_to_double_vector() const { return values; }
 
-    static OtherUserDefinedState from_double_vector(const std::vector<double>& vec)
-    {
-        OtherUserDefinedState state;
-        state.values = vec;
-        return state;
-    }
-
     OtherUserDefinedState operator+(const OtherUserDefinedState&) const { return *this; }
     OtherUserDefinedState& operator+=(const OtherUserDefinedState&) { return *this; }
     OtherUserDefinedState operator-(const OtherUserDefinedState&) const { return *this; }
@@ -128,16 +114,6 @@ int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
-}
-
-TEST(UserDefinedStateTest, VectorConversionRoundTrip)
-{
-    UserDefinedState state(MockUserDefinedState{});
-    EXPECT_EQ(state.get_name(), "MockUserDefinedState");
-    EXPECT_EQ(state.force_to_double_vector(), (std::vector<double>{ 1.0, 2.0, 3.0 }));
-
-    auto& newState = state.from_double_vector({ 4.0, 5.0, 6.0 });
-    EXPECT_EQ(newState.force_to_double_vector(), (std::vector<double>{ 4.0, 5.0, 6.0 }));
 }
 
 TEST(UserDefinedStateTest, SupportsMathOperations)

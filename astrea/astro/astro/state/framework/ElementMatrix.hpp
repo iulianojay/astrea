@@ -635,22 +635,6 @@ struct ElementMatrix {
         }
     }
 
-    static inline constexpr ElementMatrix from_double_vector(const std::vector<double>& vec)
-    {
-        if (vec.size() != size) { throw std::invalid_argument("Input vector size must match ElementMatrix size"); }
-
-        if constexpr (_is_quantity_array) {
-            return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-                return ElementMatrix{ Elements_T{ vec[idx] * Elements_T{}.unit }... };
-            }(std::make_index_sequence<size>{});
-        }
-        else {
-            return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-                return ElementMatrix{ vec[idx]... };
-            }(std::make_index_sequence<size>{});
-        }
-    }
-
     /**
      * @brief Combine two ElementMatrix objects with the same number of columns into a new ElementMatrix with the rows of both arrays.
      *

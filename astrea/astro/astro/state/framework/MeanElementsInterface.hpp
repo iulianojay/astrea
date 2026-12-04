@@ -116,7 +116,10 @@ class MeanElementsInterface {
      * @param other The mean elements to add.
      * @return The element-wise sum.
      */
-    inline constexpr Derived_T operator+(const Derived_T& other) const { return Derived_T{ _elements + other._elements }; }
+    inline constexpr Derived_T operator+(const Derived_T& other) const
+    {
+        return Derived_T{ _elements + other._elements };
+    }
 
     /**
      * @brief Element-wise addition assignment.
@@ -143,7 +146,10 @@ class MeanElementsInterface {
      * @param other The mean elements to subtract.
      * @return The element-wise difference.
      */
-    inline constexpr Derived_T operator-(const Derived_T& other) const { return Derived_T{ _elements - other._elements }; }
+    inline constexpr Derived_T operator-(const Derived_T& other) const
+    {
+        return Derived_T{ _elements - other._elements };
+    }
 
     /**
      * @brief Element-wise subtraction assignment.
@@ -162,7 +168,10 @@ class MeanElementsInterface {
      *
      * Use a hidden-friend non-member to avoid C++20 rewritten-member ambiguity warnings with `x == y`.
      */
-    friend inline constexpr bool operator==(const Derived_T& lhs, const Derived_T& rhs) { return lhs._elements == rhs._elements; }
+    friend inline constexpr bool operator==(const Derived_T& lhs, const Derived_T& rhs)
+    {
+        return lhs._elements == rhs._elements;
+    }
 
     /**
      * @brief Multiplication by a scalar.
@@ -238,17 +247,6 @@ class MeanElementsInterface {
      * @return A std::vector<double> representing the flattened elements.
      */
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
-
-    /**
-     * @brief Create mean elements from a std::vector of doubles.
-     *
-     * @param vec The std::vector<double> to convert.
-     * @return The mean elements represented by the vector.
-     */
-    inline constexpr static Derived_T from_double_vector(const std::vector<double>& vec)
-    {
-        return Derived_T{ ArrayType::from_double_vector(vec) };
-    }
 
   protected:
     ArrayType _elements; //!< The underlying array of mean elements.

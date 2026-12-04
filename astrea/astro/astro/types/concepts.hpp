@@ -139,5 +139,13 @@ concept HasGetName = requires(const T event) {
 template <typename T, typename U>
 concept IsSameUnderlyingType = std::is_same_v<std::remove_cvref_t<T>, std::remove_cvref_t<U>>;
 
+/**
+ * @brief Concept to check if a type is frame-aware.
+ *
+ * @tparam T The type to check.
+ */
+template <typename T>
+concept IsFrameAware = requires { T::frame; };
+
 } // namespace astro
 } // namespace astrea

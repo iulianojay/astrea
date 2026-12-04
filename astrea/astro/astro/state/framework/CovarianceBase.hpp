@@ -268,11 +268,6 @@ struct CovarianceBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...
     inline constexpr auto force_to_tuple() const { return _elements.to_tuple(); }
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
 
-    inline constexpr static Derived_T from_double_vector(const std::vector<double>& vec)
-    {
-        return Derived_T{ MatrixType::from_double_vector(vec) };
-    }
-
   protected:
     ElementMatrix<_size_, _size_, Elements_T...> _elements;
 };

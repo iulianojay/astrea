@@ -370,17 +370,6 @@ class OrbitalElementsInterface {
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
 
     /**
-     * @brief Create a Derived_T from a std::vector of doubles.
-     *
-     * @param vec The std::vector<double> to convert.
-     * @return A new Derived_T representing the elements in the vector.
-     */
-    inline constexpr static Derived_T from_double_vector(const std::vector<double>& vec)
-    {
-        return Derived_T{ ArrayType::from_double_vector(vec) };
-    }
-
-    /**
      * @brief Interpolates between two OrbitalElementsInterface states at a given time.
      *
      * @param thisTime Time of the current state

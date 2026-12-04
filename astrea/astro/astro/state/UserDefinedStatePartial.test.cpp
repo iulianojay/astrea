@@ -29,13 +29,6 @@ struct MockUserDefinedStatePartial {
 
     std::vector<double> force_to_double_vector() const { return values; }
 
-    static MockUserDefinedStatePartial from_double_vector(const std::vector<double>& vec)
-    {
-        MockUserDefinedStatePartial state;
-        state.values = vec;
-        return state;
-    }
-
     MockUserDefinedStatePartial operator+(const MockUserDefinedStatePartial& other) const
     {
         MockUserDefinedStatePartial out = *this;
@@ -97,13 +90,6 @@ struct MockUserDefinedStateForTime {
     std::vector<double> values{ 1.0, 2.0, 3.0 };
 
     std::vector<double> force_to_double_vector() const { return values; }
-
-    static MockUserDefinedStateForTime from_double_vector(const std::vector<double>& vec)
-    {
-        MockUserDefinedStateForTime state;
-        state.values = vec;
-        return state;
-    }
 
     MockUserDefinedStateForTime operator+(const MockUserDefinedStateForTime& other) const
     {
@@ -172,13 +158,6 @@ struct OtherUserDefinedStatePartial {
 
     std::vector<double> force_to_double_vector() const { return values; }
 
-    static OtherUserDefinedStatePartial from_double_vector(const std::vector<double>& vec)
-    {
-        OtherUserDefinedStatePartial state;
-        state.values = vec;
-        return state;
-    }
-
     OtherUserDefinedStatePartial operator+(const OtherUserDefinedStatePartial&) const { return *this; }
     OtherUserDefinedStatePartial& operator+=(const OtherUserDefinedStatePartial&) { return *this; }
     OtherUserDefinedStatePartial operator-(const OtherUserDefinedStatePartial&) const { return *this; }
@@ -208,16 +187,6 @@ int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
-}
-
-TEST(UserDefinedStatePartialTest, VectorConversionRoundTrip)
-{
-    UserDefinedStatePartial state(MockUserDefinedStatePartial{});
-    EXPECT_EQ(state.get_name(), "MockUserDefinedStatePartial");
-    EXPECT_EQ(state.force_to_double_vector(), (std::vector<double>{ 1.0, 2.0, 3.0 }));
-
-    auto& newState = state.from_double_vector({ 4.0, 5.0, 6.0 });
-    EXPECT_EQ(newState.force_to_double_vector(), (std::vector<double>{ 4.0, 5.0, 6.0 }));
 }
 
 TEST(UserDefinedStatePartialTest, SupportsMathOperations)

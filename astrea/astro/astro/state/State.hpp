@@ -25,6 +25,7 @@
 #include <astro/state/UserDefinedState.hpp>
 #include <astro/state/attitude/Attitude.hpp>
 #include <astro/state/attitude/Quaternion.hpp>
+#include <astro/state/dynamics/Covariance.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
 #include <astro/systems/celestial_body_utilities.hpp>
 #include <astro/systems/system_utilities.hpp>
@@ -62,12 +63,14 @@ class State {
         const OrbitalElements& elements,
         const Date& epoch,
         const std::optional<Attitude>& attitude                 = std::nullopt,
-        const std::optional<UserDefinedState>& userDefinedState = std::nullopt
+        const std::optional<UserDefinedState>& userDefinedState = std::nullopt,
+        const std::optional<Covariance>& covariance             = std::nullopt
     ) :
         _elements(elements),
         _epoch(epoch),
         _attitude(attitude),
-        _userDefinedState(userDefinedState)
+        _userDefinedState(userDefinedState),
+        _covariance(covariance)
     {
     }
 
@@ -84,12 +87,14 @@ class State {
         const T& elements,
         const Date& epoch,
         const std::optional<Attitude>& attitude                 = std::nullopt,
-        const std::optional<UserDefinedState>& userDefinedState = std::nullopt
+        const std::optional<UserDefinedState>& userDefinedState = std::nullopt,
+        const std::optional<Covariance>& covariance             = std::nullopt
     ) :
         _elements(elements.template in_frame<frames::primary>(epoch, astrea::astro::get_mu<T::frame.origin>())),
         _epoch(epoch),
         _attitude(attitude),
-        _userDefinedState(userDefinedState)
+        _userDefinedState(userDefinedState),
+        _covariance(covariance)
     {
     }
 
@@ -138,6 +143,13 @@ class State {
      * @return const std::optional<UserDefinedState>& The optional user-defined payload.
      */
     const std::optional<UserDefinedState>& get_user_defined_state() const { return _userDefinedState; }
+
+    /**
+     * @brief Gets the optional covariance matrix of the state.
+     *
+     * @return const std::optional<Covariance>& The optional covariance matrix.
+     */
+    const std::optional<Covariance>& get_covariance() const { return _covariance; }
 
     /**
      * @brief Gets the gravitational parameter (mu) derived from the origin of the current elements' frame.
@@ -303,6 +315,13 @@ class State {
     void set_user_defined_state(const UserDefinedState& userDefinedState) { _userDefinedState = userDefinedState; }
 
     /**
+     * @brief Sets the covariance matrix of the state.
+     *
+     * @param covariance The covariance matrix to set.
+     */
+    void set_covariance(const Covariance& covariance) { _covariance = covariance; }
+
+    /**
      * @brief Checks if the state has an attitude.
      *
      * @return true if the state has an attitude, false otherwise.
@@ -315,6 +334,13 @@ class State {
      * @return true if the state has a user-defined state, false otherwise.
      */
     bool has_user_defined_state() const { return _userDefinedState.has_value(); }
+
+    /**
+     * @brief Checks if the state has a covariance matrix.
+     *
+     * @return true if the state has a covariance matrix, false otherwise.
+     */
+    bool has_covariance() const { return _covariance.has_value(); }
 
     /**
      * @brief Interpolates the state to a target time using linear interpolation.
@@ -332,6 +358,7 @@ class State {
     Date _epoch; //!< The epoch of the state, representing the time at which the orbital elements are defined.
     std::optional<Attitude> _attitude;                 //!< The attitude of the state, represented as a quaternion.
     std::optional<UserDefinedState> _userDefinedState; //!< Optional user-defined state payload.
+    std::optional<Covariance> _covariance;             //!< Optional covariance matrix of the state.
 
     /**
      * @brief Converts the State to a vector of Unitless values.
@@ -349,17 +376,12 @@ class State {
             const auto& userDefinedVector = _userDefinedState->force_to_double_vector();
             retval.insert(retval.end(), userDefinedVector.begin(), userDefinedVector.end());
         }
+        if (_covariance.has_value()) {
+            const auto& covarianceVector = _covariance->force_to_double_vector();
+            retval.insert(retval.end(), covarianceVector.begin(), covarianceVector.end());
+        }
         return retval;
     }
-
-    /**
-     * @brief Creates an State object from a vector of Unitless values.
-     *
-     * @param vec The vector of Unitless values.
-     * @param idx The index of the orbital element type to create.
-     * @return State The created State object.
-     */
-    State from_double_vector(const std::vector<double>& vec, const std::size_t idx) const;
 
     /**
      * @brief Adds two State objects together.

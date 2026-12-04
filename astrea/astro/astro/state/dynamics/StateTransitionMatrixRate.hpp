@@ -32,6 +32,9 @@
 namespace astrea {
 namespace astro {
 
+/**
+ * @brief Variant type for the StateTransitionMatrixRate class.
+ */
 template <template <auto> class... FrameIndexedTypes>
 using StmRateVariant = typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
     typename detail::apply_nttp_template<CartesianJacobian, detail::AllRegisteredFrames>::type,

@@ -30,29 +30,56 @@
 #include <astro/state/orbital_elements/Cartesian.hpp>
 #include <astro/state/orbital_elements/Equinoctial.hpp>
 #include <astro/state/orbital_elements/Keplerian.hpp>
+#include <astro/types/concepts.hpp>
 #include <astro/types/type_traits.hpp>
 #include <astro/types/variant_util.hpp>
 
 namespace astrea {
 namespace astro {
 
+/**
+ * @brief Type alias for a Cartesian state transition matrix in a given frame.
+ *
+ * @tparam _frame_ The frame in which the state transition matrix is defined.
+ */
 template <IsFrame auto _frame_>
 using CartesianStm = StmBase<Cartesian<_frame_>, _frame_>;
 
+/**
+ * @brief Type alias for a Keplerian state transition matrix in a given frame.
+ *
+ * @tparam _frame_ The frame in which the state transition matrix is defined.
+ */
 template <IsFrame auto _frame_>
 using KeplerianStm = StmBase<Keplerian<_frame_>, _frame_>;
 
+/**
+ * @brief Type alias for an Equinoctial state transition matrix in a given frame.
+ *
+ * @tparam _frame_ The frame in which the state transition matrix is defined.
+ */
 template <IsFrame auto _frame_>
 using EquinoctialStm = StmBase<Equinoctial<_frame_>, _frame_>;
 
+/**
+ * @brief Type alias for a variant type that can hold any of the state transition matrix types.
+ *
+ * @tparam FrameIndexedTypes Additional frame-indexed state transition matrix types to include in the variant.
+ */
 template <template <auto> class... FrameIndexedTypes>
 using StmVariant = typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
     typename astrea::astro::detail::apply_nttp_template<CartesianStm, astrea::astro::detail::AllRegisteredFrames>::type,
     typename astrea::astro::detail::apply_nttp_template<FrameIndexedTypes, astrea::astro::detail::AllRegisteredFrames>::type...>::type>::type;
 
-template <typename T>
-concept IsFrameAwareStm = requires { T::frame; };
-
+/**
+ * @brief Concept to check if a type is a state transition matrix type.
+ *
+ * This concept checks if a type is a valid state transition matrix type, ensuring it meets
+ * the requirements for being default constructible, copyable, movable, destructible,
+ * and frame-aware.
+ *
+ * @tparam T The type to check.
+ */
 template <typename T>
 concept IsStm = requires(T) {
     std::is_same<T, remove_cv_ref<T>>::value;
@@ -61,10 +88,17 @@ concept IsStm = requires(T) {
     std::is_move_constructible<T>::value;
     std::is_destructible<T>::value;
     requires !std::is_same<T, StateTransitionMatrix>::value;
-    requires IsFrameAwareStm<T>;
+    requires IsFrameAware<T>;
     typename T::StmTag;
 };
 
+/**
+ * @brief Wrapper class representing a state transition matrix (STM).
+ *
+ * This class encapsulates a state transition matrix, which can be of different types (Cartesian, Keplerian,
+ * Equinoctial) and can be defined in different frames. The underlying type is stored as a variant, allowing for
+ * flexible handling of different STM types.
+ */
 class StateTransitionMatrix {
 
     using VariantType = StmVariant<KeplerianStm, EquinoctialStm>;
@@ -73,13 +107,19 @@ class StateTransitionMatrix {
 
   public:
     /**
-     * @brief Default constructor for StateTransitionMatrix.
+     * @brief Default constructor for StateTransitionMatrix initializing to CartesianStm<frames::primary>.
      */
     StateTransitionMatrix() :
         _stm(CartesianStm<frames::primary>())
     {
     }
 
+    /**
+     * @brief Constructor initializing with a specific STM type.
+     *
+     * @tparam frame The frame in which the STM is defined.
+     * @param stm The state transition matrix to initialize with.
+     */
     template <IsFrame auto frame>
         requires(IsRegisteredFrame<frame>)
     StateTransitionMatrix(CartesianStm<frame> stm) :
@@ -87,6 +127,12 @@ class StateTransitionMatrix {
     {
     }
 
+    /**
+     * @brief Constructor initializing with a specific STM type.
+     *
+     * @tparam frame The frame in which the STM is defined.
+     * @param stm The state transition matrix to initialize with.
+     */
     template <IsFrame auto frame>
         requires(IsRegisteredFrame<frame>)
     StateTransitionMatrix(KeplerianStm<frame> stm) :
@@ -94,6 +140,12 @@ class StateTransitionMatrix {
     {
     }
 
+    /**
+     * @brief Constructor initializing with a specific STM type.
+     *
+     * @tparam frame The frame in which the STM is defined.
+     * @param stm The state transition matrix to initialize with.
+     */
     template <IsFrame auto frame>
         requires(IsRegisteredFrame<frame>)
     StateTransitionMatrix(EquinoctialStm<frame> stm) :
@@ -117,26 +169,121 @@ class StateTransitionMatrix {
      */
     StateTransitionMatrix(const EquationsOfMotion& eom, const State& state, const Vehicle& vehicle);
 
+    /**
+     * @brief Compares two StateTransitionMatrix objects for equality.
+     *
+     * @param other Another StateTransitionMatrix object to compare with.
+     * @return true if the two StateTransitionMatrix objects are equal
+     * @return false if the two StateTransitionMatrix objects are not equal
+     */
     bool operator==(const StateTransitionMatrix& other) const;
+
+    /**
+     * @brief Adds two StateTransitionMatrix objects.
+     *
+     * @param other Another StateTransitionMatrix object to add.
+     * @return Resultant StateTransitionMatrix after addition.
+     */
     StateTransitionMatrix operator+(const StateTransitionMatrix& other) const;
+
+    /**
+     * @brief Adds another StateTransitionMatrix object to the current one.
+     *
+     * @param other Another StateTransitionMatrix object to add.
+     * @return Reference to the current StateTransitionMatrix object after addition.
+     */
     StateTransitionMatrix& operator+=(const StateTransitionMatrix& other);
+
+    /**
+     * @brief Subtracts another StateTransitionMatrix object from the current one.
+     *
+     * @param other Another StateTransitionMatrix object to subtract.
+     * @return Resultant StateTransitionMatrix after subtraction.
+     */
     StateTransitionMatrix operator-(const StateTransitionMatrix& other) const;
+
+    /**
+     * @brief Subtracts another StateTransitionMatrix object from the current one.
+     *
+     * @param other Another StateTransitionMatrix object to subtract.
+     * @return Reference to the current StateTransitionMatrix object after subtraction.
+     */
     StateTransitionMatrix& operator-=(const StateTransitionMatrix& other);
 
+    /**
+     * @brief Multiplies the StateTransitionMatrix by a scalar.
+     *
+     * @param multiplier Scalar value to multiply with
+     * @return Resultant StateTransitionMatrix after multiplication.
+     */
     StateTransitionMatrix operator*(const Unitless& multiplier) const;
+
+    /**
+     * @brief Multiplies the StateTransitionMatrix by a scalar.
+     *
+     * @param multiplier Scalar value to multiply with
+     * @return Reference to the current StateTransitionMatrix object after multiplication.
+     */
     StateTransitionMatrix& operator*=(const Unitless& multiplier);
+
+    /**
+     * @brief Divides the StateTransitionMatrix by a scalar.
+     *
+     * @param divisor Scalar value to divide with
+     * @return Resultant StateTransitionMatrix after division.
+     */
     StateTransitionMatrix operator/(const Unitless& divisor) const;
+
+    /**
+     * @brief Divides the StateTransitionMatrix by a scalar.
+     *
+     * @param divisor Scalar value to divide with
+     * @return Reference to the current StateTransitionMatrix object after division.
+     */
     StateTransitionMatrix& operator/=(const Unitless& divisor);
 
+    /**
+     * @brief Multiplies the StateTransitionMatrix by a StateTransitionMatrix.
+     *
+     * @param deltaState Another StateTransitionMatrix object to multiply with
+     * @return Resultant StateTransitionMatrix after multiplication.
+     */
     OrbitalElements operator*(const OrbitalElements& deltaState) const;
 
+    /**
+     * @brief Converts the StateTransitionMatrix to a vector of double.
+     *
+     * @return std::vector<double> Vector containing the STM as double values.
+     */
     std::vector<double> force_to_double_vector() const;
 
+    /**
+     * @brief Extracts the underlying state transition matrix as a variant.
+     *
+     * @return const VariantType& Reference to the underlying state transition matrix variant.
+     */
     const VariantType& extract() const;
+
+    /**
+     * @brief Extracts the underlying state transition matrix as a variant.
+     *
+     * @return VariantType& Reference to the underlying state transition matrix variant.
+     */
     VariantType& extract();
 
+    /**
+     * @brief Returns the index of the current state transition matrix in the variant.
+     *
+     * @return std::size_t The index of the current state transition matrix in the variant.
+     */
     constexpr std::size_t index() const { return _stm.index(); }
 
+    /**
+     * @brief Returns the set ID for a specific type of state transition matrix.
+     *
+     * @tparam T The type of state transition matrix.
+     * @return std::size_t The set ID for the specified type.
+     */
     template <typename T>
     static constexpr std::size_t get_set_id()
     {

@@ -58,9 +58,6 @@ using OrbitalElementVariant = typename detail::tuple_to_variant<typename detail:
     typename detail::apply_nttp_template<Cartesian, detail::AllRegisteredFrames>::type,
     typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
 
-template <typename T>
-concept IsFrameAware = requires { T::frame; };
-
 /**
  * @brief Concept to check if a type is an orbital elements type.
  *
@@ -382,15 +379,6 @@ class OrbitalElements {
      * @return The converted orbital elements.
      */
     OrbitalElements convert_to_set_impl(const std::size_t idx, const Date& epoch, const GravParam& mu) const;
-
-    /**
-     * @brief Creates an OrbitalElements object from a vector of Unitless values.
-     *
-     * @param vec The vector of Unitless values.
-     * @param idx The index of the orbital element type to create.
-     * @return OrbitalElements The created OrbitalElements object.
-     */
-    static OrbitalElements from_double_vector(const std::vector<double>& vec, const std::size_t idx);
 };
 
 template <template <auto> class... FrameIndexedTypes>

@@ -48,13 +48,6 @@ struct MockUserDefinedStatePartialPayload {
 
     std::vector<double> force_to_double_vector() const { return values; }
 
-    static MockUserDefinedStatePartialPayload from_double_vector(const std::vector<double>& vec)
-    {
-        MockUserDefinedStatePartialPayload out;
-        out.values = vec;
-        return out;
-    }
-
     MockUserDefinedStatePartialPayload operator+(const MockUserDefinedStatePartialPayload& other) const
     {
         return { { values[0] + other.values[0], values[1] + other.values[1] } };
@@ -97,13 +90,6 @@ struct MockUserDefinedStatePayload {
     std::vector<double> values{ 1.0, 2.0 };
 
     std::vector<double> force_to_double_vector() const { return values; }
-
-    static MockUserDefinedStatePayload from_double_vector(const std::vector<double>& vec)
-    {
-        MockUserDefinedStatePayload out;
-        out.values = vec;
-        return out;
-    }
 
     MockUserDefinedStatePayload operator+(const MockUserDefinedStatePayload& other) const
     {

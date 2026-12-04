@@ -25,6 +25,7 @@ std::ostream& operator<<(std::ostream& os, const State& state)
     os << state.get_epoch() << ", " << state.get_elements();
     if (state.has_attitude()) { os << ", " << state.get_attitude().value(); }
     if (state.has_user_defined_state()) { os << ", " << state.get_user_defined_state().value(); }
+    if (state.has_covariance()) { os << ", " << state.get_covariance().value(); }
     return os;
 }
 
@@ -36,30 +37,14 @@ State::State(const StateHistory& history)
     *this = history.first();
 }
 
-
-State State::from_double_vector(const std::vector<double>& vec, const std::size_t idx) const
-{
-    if (vec.size() == 6) { return State(OrbitalElements::from_double_vector(vec, idx), Date()); }
-
-    const auto elementValues = std::vector<double>(vec.begin(), vec.begin() + 6);
-
-    if (vec.size() == 10) {
-        const auto attitudeValues = std::vector<double>(vec.begin() + 6, vec.end());
-        return State(OrbitalElements::from_double_vector(elementValues, idx), Date(), Attitude::from_double_vector(attitudeValues));
-    }
-
-    const auto attitudeValues = std::vector<double>(vec.begin() + 6, vec.begin() + 10);
-    const auto usdValues      = std::vector<double>(vec.begin() + 10, vec.end());
-    auto temp                 = _userDefinedState.value();
-    return State(OrbitalElements::from_double_vector(elementValues, idx), Date(), Attitude::from_double_vector(attitudeValues), temp.from_double_vector(usdValues));
-}
-
 bool State::operator==(const State& other) const
 {
     return _epoch == other._epoch && _elements == other._elements && _attitude.has_value() == other._attitude.has_value() &&
            (!_attitude.has_value() || _attitude.value() == other._attitude.value()) &&
            _userDefinedState.has_value() == other._userDefinedState.has_value() &&
-           (!_userDefinedState.has_value() || _userDefinedState.value() == other._userDefinedState.value());
+           (!_userDefinedState.has_value() || _userDefinedState.value() == other._userDefinedState.value()) &&
+           _covariance.has_value() == other._covariance.has_value() &&
+           (!_covariance.has_value() || _covariance.value() == other._covariance.value());
 }
 
 State State::operator+(const State& other) const
@@ -164,7 +149,8 @@ State State::interpolate(const Time& thisTime, const Time& otherTime, const Stat
         interpolatedAttitude =
             std::optional<Attitude>(_attitude.value().interpolate(thisTime, otherTime, other._attitude.value(), targetTime));
     }
-    std::optional<UserDefinedState> interpolatedUserDefinedState = std::nullopt; // TODO: Add interpolation for user-defined state
+    std::optional<UserDefinedState> interpolatedUserDefinedState = std::nullopt;
+    // TODO: Add interpolation for user-defined state
     // if (_userDefinedState.has_value() && other._userDefinedState.has_value()) {
     //     interpolatedUserDefinedState = std::optional<UserDefinedState>(
     //         _userDefinedState.value().interpolate(thisTime, otherTime, other._userDefinedState.value(), targetTime)

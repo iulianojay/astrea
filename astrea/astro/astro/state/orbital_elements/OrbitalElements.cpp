@@ -183,18 +183,6 @@ OrbitalElements OrbitalElements::convert_to_set_impl(const std::size_t idx, cons
     }(std::make_index_sequence<std::variant_size_v<ElementVariant>>{});
 }
 
-OrbitalElements OrbitalElements::from_double_vector(const std::vector<double>& vec, const std::size_t idx)
-{
-    return [&]<std::size_t... Is>(std::index_sequence<Is...>) -> OrbitalElements {
-        OrbitalElements result;
-        bool found =
-            ((Is == idx ? (result = OrbitalElements(std::variant_alternative_t<Is, ElementVariant>::from_double_vector(vec)), true) : false) ||
-             ...);
-        if (!found) throw std::runtime_error("Invalid orbital element set index for from_double_vector.");
-        return result;
-    }(std::make_index_sequence<std::variant_size_v<ElementVariant>>{});
-}
-
 
 OrbitalElements OrbitalElementPartials::operator*(const Time& time) const
 {

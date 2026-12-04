@@ -38,27 +38,6 @@ namespace astro {
 class UserDefinedStatePartial;
 
 /**
- * @brief Concept to check if a type has a static from_double_vector method.
- *
- * @tparam T The type to check.
- */
-template <typename T>
-concept HasStaticFromDoubleVector = requires(const std::vector<double>& vec) {
-    { T::from_double_vector(vec) } -> std::same_as<T>;
-};
-
-/**
- * @brief Concept to check if a type has a mutating from_double_vector method.
- *
- * @tparam T The type to check.
- */
-template <typename T>
-concept HasMutatingFromDoubleVector = requires(T value, const std::vector<double>& vec) {
-    requires std::is_member_function_pointer_v<decltype(&T::from_double_vector)>;
-    { value.from_double_vector(vec) };
-};
-
-/**
  * @brief Concept to check if a type is streamable to std::ostream.
  *
  * @tparam T The type to check.
@@ -96,7 +75,6 @@ struct UserDefinedStateInnerBase {
     virtual ~UserDefinedStateInnerBase() {}
 
     virtual std::vector<double> force_to_double_vector() const                                                = 0;
-    virtual void from_double_vector(const std::vector<double>& vec)                                           = 0;
     virtual std::unique_ptr<UserDefinedStateInnerBase> add(const UserDefinedStateInnerBase& other) const      = 0;
     virtual std::unique_ptr<UserDefinedStateInnerBase> subtract(const UserDefinedStateInnerBase& other) const = 0;
     virtual std::unique_ptr<UserDefinedStateInnerBase> multiply(const Unitless& scalar) const                 = 0;
@@ -140,8 +118,6 @@ struct UserDefinedStateInner final : public UserDefinedStateInnerBase {
     }
 
     std::vector<double> force_to_double_vector() const final { return _value.force_to_double_vector(); }
-
-    void from_double_vector(const std::vector<double>& vec) final { from_double_vector_impl(_value, vec); }
 
     std::unique_ptr<UserDefinedStateInnerBase> add(const UserDefinedStateInnerBase& other) const final
     {
@@ -204,27 +180,6 @@ struct UserDefinedStateInner final : public UserDefinedStateInnerBase {
     static UserDefinedStatePartial divide_by_time_impl(const U& value, const Time& divisor);
 
     template <typename U>
-        requires(HasMutatingFromDoubleVector<U>)
-    static void from_double_vector_impl(U& value, const std::vector<double>& vec)
-    {
-        value.from_double_vector(vec);
-    }
-
-    template <typename U>
-        requires(!HasMutatingFromDoubleVector<U> && HasStaticFromDoubleVector<U>)
-    static void from_double_vector_impl(U& value, const std::vector<double>& vec)
-    {
-        value = U::from_double_vector(vec);
-    }
-
-    template <typename U>
-        requires(!HasMutatingFromDoubleVector<U> && !HasStaticFromDoubleVector<U>)
-    static void from_double_vector_impl(U& value, const std::vector<double>& vec)
-    {
-        throw std::runtime_error("User-defined state does not support construction from a double vector.");
-    }
-
-    template <typename U>
         requires(!HasGetName<U>)
     static std::string get_name_impl(const U&)
     {
@@ -254,7 +209,6 @@ struct UserDefinedStateInner final : public UserDefinedStateInnerBase {
  */
 struct NullUserDefinedState {
     std::vector<double> force_to_double_vector() const { return {}; }
-    void from_double_vector(const std::vector<double>&) {}
     NullUserDefinedState operator+(const NullUserDefinedState&) const { return {}; }
     NullUserDefinedState& operator+=(const NullUserDefinedState&) { return *this; }
     NullUserDefinedState operator-(const NullUserDefinedState&) const { return {}; }
@@ -409,18 +363,6 @@ class UserDefinedState {
      * @return std::vector<double> Vector containing the user-defined state as double values.
      */
     std::vector<double> force_to_double_vector() const { return ptr()->force_to_double_vector(); }
-
-    /**
-     * @brief Mutates the user-defined state from a vector of double values.
-     *
-     * @param vec The vector of double values to set the user-defined state from.
-     * @return UserDefinedState& Reference to the current instance after mutation.
-     */
-    UserDefinedState& from_double_vector(const std::vector<double>& vec)
-    {
-        ptr()->from_double_vector(vec);
-        return *this;
-    }
 
     /**
      * @brief Gets the name of the user-defined state type.

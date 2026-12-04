@@ -436,17 +436,6 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
      */
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
 
-    /**
-     * @brief Create a Derived_T from a std::vector of doubles.
-     *
-     * @param vec The std::vector<double> to convert.
-     * @return A new Derived_T representing the elements in the vector.
-     */
-    inline constexpr static Derived_T from_double_vector(const std::vector<double>& vec)
-    {
-        return Derived_T{ MatrixType::from_double_vector(vec) };
-    }
-
   protected:
     ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the stm.
 };

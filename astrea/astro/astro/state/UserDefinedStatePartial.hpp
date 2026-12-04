@@ -37,27 +37,6 @@ namespace astrea {
 namespace astro {
 
 /**
- * @brief Concept to check if a type has a static from_double_vector method.
- *
- * @tparam T The type to check.
- */
-template <typename T>
-concept HasStaticFromDoubleVectorPartial = requires(const std::vector<double>& vec) {
-    { T::from_double_vector(vec) } -> std::same_as<T>;
-};
-
-/**
- * @brief Concept to check if a type has a mutating from_double_vector method.
- *
- * @tparam T The type to check.
- */
-template <typename T>
-concept HasMutatingFromDoubleVectorPartial = requires(T value, const std::vector<double>& vec) {
-    requires std::is_member_function_pointer_v<decltype(&T::from_double_vector)>;
-    { value.from_double_vector(vec) };
-};
-
-/**
  * @brief Concept to check if a type is streamable to std::ostream.
  *
  * @tparam T The type to check.
@@ -94,8 +73,7 @@ namespace detail {
 struct UserDefinedStatePartialInnerBase {
     virtual ~UserDefinedStatePartialInnerBase() {}
 
-    virtual std::vector<double> force_to_double_vector() const      = 0;
-    virtual void from_double_vector(const std::vector<double>& vec) = 0;
+    virtual std::vector<double> force_to_double_vector() const = 0;
     virtual std::unique_ptr<UserDefinedStatePartialInnerBase> add(const UserDefinedStatePartialInnerBase& other) const = 0;
     virtual std::unique_ptr<UserDefinedStatePartialInnerBase> subtract(const UserDefinedStatePartialInnerBase& other) const = 0;
     virtual std::unique_ptr<UserDefinedStatePartialInnerBase> multiply(const Unitless& scalar) const = 0;
@@ -139,8 +117,6 @@ struct UserDefinedStatePartialInner final : public UserDefinedStatePartialInnerB
     }
 
     std::vector<double> force_to_double_vector() const final { return _value.force_to_double_vector(); }
-
-    void from_double_vector(const std::vector<double>& vec) final { from_double_vector_impl(_value, vec); }
 
     std::unique_ptr<UserDefinedStatePartialInnerBase> add(const UserDefinedStatePartialInnerBase& other) const final
     {
@@ -196,27 +172,6 @@ struct UserDefinedStatePartialInner final : public UserDefinedStatePartialInnerB
     UserDefinedState multiply_by_time(const Time& time) const final { return multiply_by_time_impl(_value, time); }
 
     template <typename U>
-        requires(HasMutatingFromDoubleVectorPartial<U>)
-    static void from_double_vector_impl(U& value, const std::vector<double>& vec)
-    {
-        value.from_double_vector(vec);
-    }
-
-    template <typename U>
-        requires(!HasMutatingFromDoubleVectorPartial<U> && HasStaticFromDoubleVectorPartial<U>)
-    static void from_double_vector_impl(U& value, const std::vector<double>& vec)
-    {
-        value = U::from_double_vector(vec);
-    }
-
-    template <typename U>
-        requires(!HasMutatingFromDoubleVectorPartial<U> && !HasStaticFromDoubleVectorPartial<U>)
-    static void from_double_vector_impl(U& value, const std::vector<double>& vec)
-    {
-        throw std::runtime_error("User-defined state partial does not support construction from a double vector.");
-    }
-
-    template <typename U>
         requires(!HasGetName<U>)
     static std::string get_name_impl(const U&)
     {
@@ -259,7 +214,6 @@ struct UserDefinedStatePartialInner final : public UserDefinedStatePartialInnerB
  */
 struct NullUserDefinedStatePartial {
     std::vector<double> force_to_double_vector() const { return {}; }
-    void from_double_vector(const std::vector<double>&) {}
     NullUserDefinedStatePartial operator+(const NullUserDefinedStatePartial&) const { return {}; }
     NullUserDefinedStatePartial& operator+=(const NullUserDefinedStatePartial&) { return *this; }
     NullUserDefinedStatePartial operator-(const NullUserDefinedStatePartial&) const { return {}; }
@@ -413,18 +367,6 @@ class UserDefinedStatePartial {
      * @return std::vector<double> Vector containing the user-defined state partial as double values.
      */
     std::vector<double> force_to_double_vector() const { return ptr()->force_to_double_vector(); }
-
-    /**
-     * @brief Mutates the user-defined state partial from a vector of double values.
-     *
-     * @param vec The vector of double values to set the user-defined state partial from.
-     * @return UserDefinedStatePartial& Reference to the current instance after mutation.
-     */
-    UserDefinedStatePartial& from_double_vector(const std::vector<double>& vec)
-    {
-        ptr()->from_double_vector(vec);
-        return *this;
-    }
 
     /**
      * @brief Adds another UserDefinedStatePartial to this UserDefinedStatePartial.
