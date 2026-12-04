@@ -263,6 +263,12 @@ option(BUILD_EOP "Build Earth Orientation Parameters" ON)
 set(EOP_START_YEAR "1990" CACHE STRING "Discard Earth Orientation Parameters before this year (empty keeps all). Earlier dates use the first retained row.")
 generate_eop_files(${CMAKE_CURRENT_LIST_DIR})
 
+# Speed up inertial <-> Earth-fixed rotations by interpolating the nutation series on an hourly grid (~2e-5 arcsec error)
+option(INTERPOLATE_NUTATION "Interpolate nutation angles hourly instead of evaluating the full series every call" ON)
+if(${INTERPOLATE_NUTATION})
+    list(APPEND EPHEMERIS_COMPILE_DEFINES ASTREA_INTERPOLATE_NUTATION)
+endif()
+
 # Includes
 set(ASTRO_DIRS
     ${CMAKE_CURRENT_LIST_DIR}

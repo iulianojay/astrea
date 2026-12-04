@@ -24,6 +24,7 @@ set(TRACE_SOURCES
     ${TRACE_BASE}/analysis/AccessAnalyzer.cpp
     ${TRACE_BASE}/analysis/PositionCache.cpp
     ${TRACE_BASE}/analysis/SpatialIndex.cpp
+    ${TRACE_BASE}/analysis/MonteCarlo.cpp
     ${TRACE_BASE}/analysis/analysis.cpp
 
     ${TRACE_BASE}/analysis/plots/Plotter.cpp
@@ -32,12 +33,14 @@ set(TRACE_SOURCES
     ${TRACE_BASE}/analysis/stats/AccessStats.cpp
     ${TRACE_BASE}/analysis/stats/FoldsOfCoverage.cpp
 
+    ${TRACE_BASE}/platforms/ground/GeoRegion.cpp
     ${TRACE_BASE}/platforms/sensors/Antenna.cpp
     ${TRACE_BASE}/platforms/sensors/Sensor.cpp
 
     ${TRACE_BASE}/platforms/sensors/fov/FieldOfView.cpp
     ${TRACE_BASE}/platforms/sensors/fov/CircularFieldOfView.cpp
     ${TRACE_BASE}/platforms/sensors/fov/PolygonalFieldOfView.cpp
+    ${TRACE_BASE}/platforms/sensors/fov/RectangularFieldOfView.cpp
 
     ${TRACE_BASE}/risesets/AccessArray.cpp
     ${TRACE_BASE}/risesets/RiseSetArray.cpp
@@ -53,6 +56,7 @@ set(TRACE_HEADERS
     ${TRACE_BASE}/analysis/AccessAnalyzer.hpp
     ${TRACE_BASE}/analysis/PositionCache.hpp
     ${TRACE_BASE}/analysis/SpatialIndex.hpp
+    ${TRACE_BASE}/analysis/MonteCarlo.hpp
     ${TRACE_BASE}/analysis/analysis.hpp
     ${TRACE_BASE}/analysis/TraceConfig.hpp
 
@@ -69,7 +73,9 @@ set(TRACE_HEADERS
     ${TRACE_BASE}/platforms/sensors/fov/FieldOfView.hpp
     ${TRACE_BASE}/platforms/sensors/fov/CircularFieldOfView.hpp
     ${TRACE_BASE}/platforms/sensors/fov/PolygonalFieldOfView.hpp
+    ${TRACE_BASE}/platforms/sensors/fov/RectangularFieldOfView.hpp
 
+    ${TRACE_BASE}/platforms/ground/GeoRegion.hpp
     ${TRACE_BASE}/platforms/ground/Grid.hpp
     ${TRACE_BASE}/platforms/ground/GroundArchitecture.hpp
     ${TRACE_BASE}/platforms/ground/GroundPoint.hpp

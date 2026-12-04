@@ -67,6 +67,7 @@ username := $(shell whoami)
 eop_file := $(abspath ./astrea/astro/data/earth_orientation_parameters/eop.long)
 rebuild_eop := ON
 eop_start_year := 1990
+interpolate_nutation := ON
 
 .DEFAULT_GOAL := install
 
@@ -124,6 +125,7 @@ build: conan-install
 	-DEOP_FILE=$(eop_file) \
 	-DREBUILD_EOP=$(rebuild_eop) \
 	-DEOP_START_YEAR=$(eop_start_year) \
+	-DINTERPOLATE_NUTATION=$(interpolate_nutation) \
 
 .PHONY: build-gcc
 build-gcc: gcc build

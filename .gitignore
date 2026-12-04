@@ -34,6 +34,7 @@ snapshot.db
 snapshot.db-journal
 spacetrack.query-history.json
 astrea/astro/pyastro/6dof_report/nasa_6dof_report.html
+astrea/trace/examples/output
 
 # NASA 6DOF checkcases data files
 **/nasa_6dof_checkcases/checkcases/**/*.csv

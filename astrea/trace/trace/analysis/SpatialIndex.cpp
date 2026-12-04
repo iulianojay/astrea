@@ -12,6 +12,7 @@
  */
 #include <trace/analysis/SpatialIndex.hpp>
 
+#include <algorithm>
 #include <mp-units/math.h>
 #include <mp-units/systems/si/math.h>
 
@@ -50,11 +51,14 @@ SpatialIndex::SpatialIndex(const Angle& binSize) :
     }
 }
 
-SpatialIndex::SpatialIndex(const GroundPointRefVec& groundPoints) :
-    SpatialIndex() // delegate: initialise bins with the default bin size first
+SpatialIndex::SpatialIndex(const GroundPointRefVec& groundPoints, const Angle& binSize) :
+    SpatialIndex(binSize)
 {
     for (std::size_t i = 0; i < groundPoints.size(); ++i) {
-        add_ground_point(i, groundPoints[i]->get_latitude(), groundPoints[i]->get_longitude());
+        const auto position = groundPoints[i]->get_position();
+        const Angle latitude = asin(position.get_z() / position.norm());
+        const Angle longitude = atan2(position.get_y(), position.get_x());
+        add_ground_point(i, latitude, longitude);
     }
 }
 
@@ -66,37 +70,45 @@ void SpatialIndex::add_ground_point(std::size_t groundPointIdx, const Angle& lat
 
 std::unordered_set<std::size_t> SpatialIndex::get_nearby_ground_points(const Angle& lat, const Angle& lon, const Angle& radius) const
 {
-    std::unordered_set<std::size_t> result;
+    std::vector<std::size_t> nearby;
+    get_nearby_ground_points(lat, lon, radius, nearby);
+    return std::unordered_set<std::size_t>(nearby.begin(), nearby.end());
+}
 
+void SpatialIndex::get_nearby_ground_points(const Angle& lat, const Angle& lon, const Angle& radius, std::vector<std::size_t>& out) const
+{
     // Determine which bins to check based on radius
     const std::size_t centerLatBin = get_lat_bin_index(lat);
     const std::size_t centerLonBin = get_lon_bin_index(lon);
 
-    // Calculate bin radius (how many bins away to check)
-    const std::size_t binRadius = static_cast<std::size_t>(ceil<one>(radius / _binSize)) + 1;
+    const Angle rightAngle = 90.0 * deg;
+    const std::size_t latBinRadius = static_cast<std::size_t>(ceil<one>(radius / _binSize)) + 1;
+    // A spherical cap spans more longitude at high latitudes; if it reaches a pole,
+    // every longitude is potentially nearby.
+    const Angle lonRadius = radius >= rightAngle || abs(lat) + radius >= rightAngle ?
+                                Angle(180.0 * deg) :
+                                asin(sin(radius) / cos(lat));
+    const std::size_t lonBinRadius = static_cast<std::size_t>(ceil<one>(lonRadius / _binSize)) + 1;
 
-    // Check all bins within radius
-    for (std::size_t iLat = 0; iLat < _nLatBins; ++iLat) {
-        if (abs(static_cast<int>(iLat) - static_cast<int>(centerLatBin)) > static_cast<int>(binRadius)) {
-            continue; // Skip bins too far away
+    const auto append_bin = [&](const std::size_t iLat, const std::size_t iLon) {
+        const auto& indices = _bins[iLat * _nLonBins + iLon].groundPointIndices;
+        out.insert(out.end(), indices.begin(), indices.end());
+    };
+
+    const std::size_t firstLat = centerLatBin > latBinRadius ? centerLatBin - latBinRadius : 0;
+    const std::size_t lastLat  = std::min(centerLatBin + latBinRadius, _nLatBins - 1);
+    // Walk only the longitude bins within lonBinRadius of the centre (wrapping), instead of testing every bin.
+    const bool allLongitudes = 2 * lonBinRadius + 1 >= _nLonBins;
+    for (std::size_t iLat = firstLat; iLat <= lastLat; ++iLat) {
+        if (allLongitudes) {
+            for (std::size_t iLon = 0; iLon < _nLonBins; ++iLon) { append_bin(iLat, iLon); }
         }
-
-        for (std::size_t iLon = 0; iLon < _nLonBins; ++iLon) {
-            if (abs(static_cast<int>(iLon) - static_cast<int>(centerLonBin)) > static_cast<int>(binRadius)) {
-                continue; // Skip bins too far away
-            }
-
-            const std::size_t binIdx = iLat * _nLonBins + iLon;
-            const auto& bin          = _bins[binIdx];
-
-            // Add all ground points in this bin
-            for (const auto& gpIdx : bin.groundPointIndices) {
-                result.insert(gpIdx);
+        else {
+            for (std::size_t offset = 0; offset <= 2 * lonBinRadius; ++offset) {
+                append_bin(iLat, (centerLonBin + _nLonBins - lonBinRadius + offset) % _nLonBins);
             }
         }
     }
-
-    return result;
 }
 
 std::vector<std::size_t> SpatialIndex::get_all_ground_points() const
