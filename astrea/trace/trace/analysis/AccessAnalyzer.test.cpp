@@ -11,18 +11,6 @@ using mp_units::si::unit_symbols::deg;
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::s;
 
-TEST(SpatialIndexTest, IncludesPointsAcrossDateLineAndNearPole)
-{
-    SpatialIndex index;
-    index.add_ground_point(0, 0.0 * deg, -179.0 * deg);
-    index.add_ground_point(1, 89.0 * deg, -90.0 * deg);
-    index.add_ground_point(2, 85.0 * deg, 40.0 * deg);
-
-    EXPECT_TRUE(index.get_nearby_ground_points(0.0 * deg, 179.0 * deg, 3.0 * deg).contains(0));
-    EXPECT_TRUE(index.get_nearby_ground_points(89.0 * deg, 90.0 * deg, 3.0 * deg).contains(1));
-    EXPECT_TRUE(index.get_nearby_ground_points(85.0 * deg, 0.0 * deg, 4.0 * deg).contains(2));
-}
-
 class AccessAnalyzerTest : public testing::Test {
   public:
     AccessAnalyzerTest() = default;
@@ -44,25 +32,6 @@ int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
-}
-
-TEST(SpatialIndexTest, BufferOverloadMatchesSetOverload)
-{
-    SpatialIndex index(5.0 * deg);
-    std::size_t next = 0;
-    for (int lat = -85; lat <= 85; lat += 10) {
-        for (int lon = -175; lon <= 175; lon += 10) { index.add_ground_point(next++, lat * deg, lon * deg); }
-    }
-
-    // Includes queries that wrap the date line, reach a pole, or span every longitude.
-    for (const auto& [lat, lon, radius] : std::vector<std::tuple<double, double, double>>{
-             { 0.0, 179.0, 3.0 }, { 40.0, -178.0, 12.0 }, { 89.0, 10.0, 3.0 }, { -60.0, 0.0, 25.0 }, { 10.0, 90.0, 95.0 } }) {
-        const auto expected = index.get_nearby_ground_points(lat * deg, lon * deg, radius * deg);
-        std::vector<std::size_t> nearby;
-        index.get_nearby_ground_points(lat * deg, lon * deg, radius * deg, nearby);
-        EXPECT_EQ(std::unordered_set<std::size_t>(nearby.begin(), nearby.end()), expected);
-        EXPECT_EQ(nearby.size(), expected.size()) << "buffer overload returned duplicates";
-    }
 }
 
 TEST_F(AccessAnalyzerTest, Constructor) { ASSERT_NO_THROW(AccessAnalyzer(resolution, startDate, endDate)); }

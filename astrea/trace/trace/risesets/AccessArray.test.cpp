@@ -116,3 +116,47 @@ TEST_F(AccessArrayTest, GetAllAccessesFromSender)
     ASSERT_EQ(access1.get_all_accesses_from_sender(senderId), arr1);
     ASSERT_EQ(access1.get_all_accesses_from_sender(receiverId), RiseSetArray());
 }
+TEST_F(AccessArrayTest, MergeMovesNewPairsAndUnionsSharedOnes)
+{
+    using mp_units::si::unit_symbols::s;
+
+    AccessArray other;
+    other[senderId, receiverId] = RiseSetArray({ 1.5 * s, 2.5 * s, t3, t4 }); // overlaps arr1, adds arr2
+    other[receiverId, senderId] = arr2;                                       // only in other
+
+    access1.merge(std::move(other));
+
+    ASSERT_EQ(access1.size(), 2);
+    EXPECT_EQ(access1.at(senderId, receiverId), RiseSetArray({ t1, 2.5 * s, t3, t4 }));
+    EXPECT_EQ(access1.at(receiverId, senderId), arr2);
+    EXPECT_EQ(other.size(), 0);
+}
+
+TEST_F(AccessArrayTest, MergeOfPerWorkerPartsMatchesUnion)
+{
+    // The analyzer builds one AccessArray per worker and merges them, which must equal the serial union
+    AccessArray partA;
+    partA[1, 2] = arr1;
+    partA[3, 4] = arr2;
+    AccessArray partB;
+    partB[1, 2]                = arr2;
+    partB[5, 6]                = arr1;
+    const AccessArray expected = partA | partB;
+
+    AccessArray merged;
+    merged.reserve(4);
+    merged.merge(std::move(partA));
+    merged.merge(std::move(partB));
+    EXPECT_EQ(merged, expected);
+}
+
+TEST_F(AccessArrayTest, MergeEmptyArrayIsNoOp)
+{
+    const AccessArray before = access1;
+    access1.merge(AccessArray());
+    EXPECT_EQ(access1, before);
+
+    AccessArray empty;
+    empty.merge(std::move(access1));
+    EXPECT_EQ(empty, before);
+}
