@@ -75,6 +75,7 @@ class AccessAnalyzer {
         _printProgress(printProgress)
     {
         create_date_vector();
+        build_frame_rotations();
     }
 
     /**
@@ -118,6 +119,7 @@ class AccessAnalyzer {
     astro::Date _startDate;       //!< Start date for access analysis
     astro::Date _endDate;         //!< End date for access analysis
     DateVector _dates;            //!< Vector of dates, created from startDate, endDate, and resolution
+    std::vector<EciToEcefDcm> _ecefFromEci; //!< ECI->ECEF rotation at each date; computed once because it is shared by every platform
     PositionCache _positionCache; //!< Optimized contiguous cache for platform positions
     bool _printProgress;          //!< Flag to indicate whether to print progress during calculations
 
@@ -133,6 +135,14 @@ class AccessAnalyzer {
     void create_date_vector();
 
     /**
+     * @brief Compute the ECI->ECEF rotation at every date.
+     *
+     * The rotation (precession, nutation, Earth rotation, polar motion) is by far the most expensive part of
+     * converting a position to ECEF and depends only on the date, so it is evaluated once per date instead of once per platform.
+     */
+    void build_frame_rotations();
+
+    /**
      * @brief Check if two states are occulting each other.
      *
      * @param state1 The first state to check.
@@ -142,50 +152,6 @@ class AccessAnalyzer {
      * @return false If the two states are not occulting each other.
      */
     bool is_central_body_occulting(const EcefRadiusVec& position1, const EcefRadiusVec& position2, const bool atmosphereBlocks) const;
-
-    /**
-     * @brief Find accesses between two sensor platforms.
-     *
-     * @param platform1 The first sensor platform.
-     * @param platform2 The second sensor platform.
-     * @param dates The dates at which to check for accesses.
-     * @param sys The astrodynamics system used for calculations.
-     * @param twoWay Flag indicating if the access should be two-way (default is false).
-     * @return RiseSetArray A collection of rise/set pairs representing the accesses.
-     */
-    RiseSetArray find_platform_to_platform_accesses(
-        std::shared_ptr<astro::PayloadPlatform<Sensor>> platform1,
-        std::shared_ptr<astro::PayloadPlatform<Sensor>> platform2,
-        const bool twoWay = false
-    ) const;
-
-    /**
-     * @brief Find accesses between a sensor platform and a ground point.
-     *
-     * @param platform The sensor platform for which to find accesses.
-     * @param groundPoint The ground point to check for accesses.
-     * @return RiseSetArray A collection of rise/set pairs representing the accesses.
-     */
-    RiseSetArray find_platform_to_ground_point_accesses(
-        std::shared_ptr<astro::PayloadPlatform<Sensor>> platform,
-        const std::shared_ptr<GroundPoint<astro::planets::Earth>> groundPoint
-    ) const;
-
-    /**
-     * @brief Find accesses between a sensor and another sensor.
-     *
-     * @param accessInfo A vector of AccessInfo objects containing trace information.
-     * @param sensor1 The first sensor for which to find accesses.
-     * @param sensor2 The second sensor to check for accesses.
-     * @param twoWay Flag indicating if the access should be two-way (default is false).
-     * @return RiseSetArray A collection of rise/set pairs representing the accesses.
-     */
-    RiseSetArray find_sensor_accesses(
-        const std::vector<AccessInfo>& accessInfo,
-        const Sensor& sensor1,
-        const std::optional<Sensor> sensor2 = std::nullopt,
-        const bool twoWay                   = false
-    ) const;
 
     /**
      * @brief Check if a satellite can access a ground point based on Earth occulating.
@@ -235,44 +201,47 @@ class AccessAnalyzer {
      *        Replaces the asin/acos occlusion test with a single dot-product elevation check,
      *        valid because the ground position is fixed on Earth's surface.
      */
-    std::vector<AccessInfo> build_ground_access_info(const std::size_t& satId, const std::size_t& gpId) const;
+    std::vector<AccessInfo> build_ground_access_info(
+        const std::size_t& satId, const std::size_t& gpId,
+        const std::vector<std::pair<std::size_t, std::size_t>>& intervals
+    ) const;
 
     /**
-     * @brief For each viewer, find all ground-point indices (by position in groundPoints)
-     *        reachable at any timestep given the sensor footprints and satellite ground track.
+     * @brief Find consecutive candidate timestep intervals for each viewer and ground point.
      *
      * @param viewers       The satellite platforms.
      * @param spatialIndex  Pre-built spatial index of the ground points.
-     * @return Per-viewer vector of reachable ground-point indices.
+     * @param groundPoints The indexed ground points.
+     * @return Per-viewer, per-ground-point vectors of inclusive timestep intervals.
      */
-    std::vector<std::vector<std::size_t>>
-        compute_candidate_ground_points(const ViewerRefVec& viewers, const SpatialIndex& spatialIndex) const;
+    std::vector<std::vector<std::vector<std::pair<std::size_t, std::size_t>>>>
+        compute_candidate_ground_points(const ViewerRefVec& viewers, const SpatialIndex& spatialIndex, const GroundPointRefVec& groundPoints) const;
 
     /**
-     * @brief Pre-compute ECI boresight vectors for every sensor on a platform at every timestep.
+     * @brief Pre-compute Earth-fixed pointing (boresight and along-track axis) for every sensor on a platform at every timestep.
      *
      * Hoists the RIC-frame construction and boresight rotation out of the inner
      * ground-point loop so the cost is O(N_sensors * N_time) instead of
      * O(N_sensors * N_time * N_groundPoints).
      *
      * @param platform The sensor platform.
-     * @return BoresightTable boresights[sensor_idx][time_idx] in ECI.
+     * @return PointingTable pointings[sensor_idx][time_idx] in the Earth-fixed frame.
      */
-    BoresightTable compute_sensor_boresights(std::shared_ptr<astro::PayloadPlatform<Sensor>> platform) const;
+    PointingTable compute_sensor_pointings(std::shared_ptr<astro::PayloadPlatform<Sensor>> platform) const;
 
     /**
-     * @brief Find sensor accesses using a pre-computed ECI boresight table.
+     * @brief Find sensor accesses using a pre-computed Earth-fixed pointing table.
      *
      * Replaces the per-timestep sensor.contains() call (which rebuilds the RIC
-     * frame) with a direct fov->contains() using a pre-computed boresight vector.
+     * frame) with a direct fov->contains() using a pre-computed boresight and along-track vector, avoiding a per-pair frame rotation.
      *
      * @param accessInfo Per-timestep geometry and occlusion data.
-     * @param boresightEci Pre-computed ECI boresight vector for this sensor, indexed by time.
+     * @param pointingEarthFixed Pre-computed Earth-fixed pointing for this sensor, indexed by time.
      * @param fov Field of view to check against.
      * @return RiseSetArray Access windows for this sensor.
      */
     RiseSetArray
-        find_sensor_accesses_precomputed(const std::vector<AccessInfo>& accessInfo, const std::vector<EciRadiusVec>& boresightEci, const FieldOfView* fov) const;
+        find_sensor_accesses_precomputed(const std::vector<AccessInfo>& accessInfo, const std::vector<SensorPointing>& pointingEarthFixed, const FieldOfView* fov) const;
 };
 
 } // namespace trace

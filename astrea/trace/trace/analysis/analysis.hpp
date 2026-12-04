@@ -18,6 +18,8 @@
  */
 #pragma once
 
+#include <filesystem>
+
 #include <trace/analysis/TraceConfig.hpp>
 #include <trace/analysis/stats/AccessStats.hpp>
 #include <trace/analysis/stats/FoldsOfCoverage.hpp>
@@ -45,6 +47,17 @@ struct AnalysisResult {
  * @param config The TraceConfig containing all settings for the analysis.
  */
 AnalysisResult run_trace_analysis(const TraceConfig& config);
+
+/**
+ * @brief Plot summary metrics across a Monte Carlo sweep by running pytrace/monte_carlo.py on its output directory.
+ *
+ * The directory must hold the manifest and run directories the driver writes for a sweep. Plots and a summary CSV
+ * are written to "<sweepDir>/plots". Failures are reported to stderr rather than thrown.
+ *
+ * @param sweepDir The base output directory of the sweep.
+ * @param printProgress Whether to print the command and timing.
+ */
+void plot_monte_carlo_results(const std::filesystem::path& sweepDir, const bool printProgress);
 
 } // namespace trace
 } // namespace astrea

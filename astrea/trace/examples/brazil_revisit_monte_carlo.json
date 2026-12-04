@@ -1,0 +1,76 @@
+{
+    "analysis": {
+        "sim_time_days": 30,
+        "resolution_min": 0.16667,
+        "epoch": "2026-06-01 00:00:00"
+    },
+    "constellation": {
+        "altitude_km": 555,
+        "inclination_deg": 97.77,
+        "n_sats": 2,
+        "n_planes": 1,
+        "phasing": 1,
+        "anchor_raan_deg": 98.167,
+        "anchor_true_anomaly_deg": 0
+    },
+    "sensors": [
+        {
+            "name": "imager_left",
+            "fov": {
+                "type": "rectangular",
+                "half_cross_track_deg": 10,
+                "half_along_track_deg": 7.5
+            },
+            "off_nadir_cross_track_deg": -25
+        },
+        {
+            "name": "imager_right",
+            "fov": {
+                "type": "rectangular",
+                "half_cross_track_deg": 10,
+                "half_along_track_deg": 7.5
+            },
+            "off_nadir_cross_track_deg": 25
+        }
+    ],
+    "grounds": {
+        "grids": [
+            {
+                "type": "uniform",
+                "country": "Brazil",
+                "spacing_deg": 0.5,
+                "lat_range_deg": [
+                    -34,
+                    6
+                ],
+                "lon_range_deg": [
+                    -74,
+                    -34
+                ]
+            }
+        ]
+    },
+    "monte_carlo": {
+        "analysis-epoch": [
+            "2026-01-01 00:00:00",
+            "2026-02-01 00:00:00",
+            "2026-03-01 00:00:00",
+            "2026-04-01 00:00:00",
+            "2026-05-01 00:00:00",
+            "2026-06-01 00:00:00",
+            "2026-07-01 00:00:00",
+            "2026-08-01 00:00:00",
+            "2026-09-01 00:00:00",
+            "2026-10-01 00:00:00",
+            "2026-11-01 00:00:00",
+            "2026-12-01 00:00:00"
+        ]
+    },
+    "output": {
+        "outdir": "astrea/trace/examples/output/brazil_revisit_monte_carlo_year",
+        "db_name": "brazil_revisit.db",
+        "print_progress": false,
+        "run_plotter": false,
+        "save_results": true
+    }
+}

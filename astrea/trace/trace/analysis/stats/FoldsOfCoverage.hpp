@@ -33,8 +33,9 @@ namespace trace {
 /**
  * @brief The FoldsOfCoverage class represents the folds of coverage (simultaneous accesses) for each receiver ID over time.
  *
- * It calculates the number of accesses (folds) for each receiver ID at each time point based on the provided
- * AccessArray and time parameters. It also computes statistics for the folds of coverage for each receiver ID.
+ * It calculates the number of accesses (folds) for each receiver ID in each time step, sampled at the step's midpoint,
+ * based on the provided AccessArray and time parameters. It also computes statistics for the folds of coverage for each
+ * receiver ID.
  */
 class FoldsOfCoverage {
   public:
@@ -47,7 +48,7 @@ class FoldsOfCoverage {
      * @brief Constructs a FoldsOfCoverage object from an AccessArray and time parameters.
      *
      * @param access The AccessArray containing the rise sets for each sender-receiver pair.
-     * @param resolution The time resolution for calculating folds of coverage.
+     * @param resolution The time step; folds are sampled at the midpoint of each step from 0 to end.
      * @param end The end time for calculating folds of coverage.
      */
     FoldsOfCoverage(const AccessArray& access, const Time& resolution, const Time& end);
