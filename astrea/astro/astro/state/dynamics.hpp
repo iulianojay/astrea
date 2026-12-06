@@ -19,6 +19,7 @@
 #pragma once
 
 #include <astro/state/dynamics/Covariance.hpp>
+#include <astro/state/dynamics/CovarianceRate.hpp>
 #include <astro/state/dynamics/Jacobian.hpp>
 #include <astro/state/dynamics/StateTransitionMatrix.hpp>
 #include <astro/state/dynamics/StateTransitionMatrixRate.hpp>

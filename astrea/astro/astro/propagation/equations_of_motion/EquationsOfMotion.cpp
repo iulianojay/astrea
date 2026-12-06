@@ -25,7 +25,7 @@
 #include <astro/propagation/force_models/Perturbation.hpp>
 #include <astro/state/State.hpp>
 #include <astro/state/attitude/Attitude.hpp>
-#include <astro/state/dynamics/Jacobian.hpp>
+#include <astro/state/dynamics.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <astro/types/typedefs.hpp>

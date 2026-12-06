@@ -44,7 +44,7 @@ struct StmColMajorTuplePack<PartialType, StateTuple, std::index_sequence<I...>> 
 } // namespace
 
 template <typename StateArrayType>
-inline consteval auto get_stm_partial_matrix()
+inline consteval auto get_stm_element_matrix()
 {
     /**
      * s = [s0, s1, ..., sn] where si is the ith component of the state vector
@@ -82,6 +82,13 @@ inline consteval auto get_stm_partial_matrix()
 
     // but this is in column-major order, so we need to transpose
     return colMajorElementMatrix.transpose();
+}
+
+
+template <typename StateArrayType>
+inline consteval auto get_stm_rate_element_matrix()
+{
+    return get_stm_element_matrix<StateArrayType>() / Time{};
 }
 
 template <typename T>
@@ -449,16 +456,34 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
 
 template <typename State_T, IsFrame auto _frame_>
 class StmBase
-    : public StmBaseImpl<StmBase<State_T, _frame_>, decltype(get_stm_partial_matrix<typename State_T::ArrayType>())> {
+    : public StmBaseImpl<StmBase<State_T, _frame_>, decltype(get_stm_element_matrix<typename State_T::ArrayType>())> {
 
   public:
     static constexpr auto frame = _frame_;
     using StmTag                = void;    //!< Tag type used by IsStmImpl concept detection.
     using StateType             = State_T; //!< The underlying state type the stm is associated with.
     using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
-    using MatrixType = decltype(get_stm_partial_matrix<StateArrayType>()); //!< The underlying array type representing the stm.
+    using MatrixType = decltype(get_stm_element_matrix<StateArrayType>()); //!< The underlying array type representing the stm.
 
     using Base = StmBaseImpl<StmBase<State_T, _frame_>, MatrixType>;
+    using Base::Base;
+    using Base::operator=;
+
+    static_assert(StateArrayType::n_row > 0 && StateArrayType::n_col == 1, "State_T::ArrayType must be a column vector with at least one row");
+};
+
+template <typename State_T, IsFrame auto _frame_>
+class StmRateBase
+    : public StmBaseImpl<StmRateBase<State_T, _frame_>, decltype(get_stm_rate_element_matrix<typename State_T::ArrayType>())> {
+
+  public:
+    static constexpr auto frame = _frame_;
+    using StmTag                = void;    //!< Tag type used by IsStmImpl concept detection.
+    using StateType             = State_T; //!< The underlying state type the stm is associated with.
+    using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
+    using MatrixType = decltype(get_stm_rate_element_matrix<StateArrayType>()); //!< The underlying array type representing the stm.
+
+    using Base = StmBaseImpl<StmRateBase<State_T, _frame_>, MatrixType>;
     using Base::Base;
     using Base::operator=;
 

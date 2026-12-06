@@ -53,7 +53,7 @@ struct CovarianceDifferenceColMajorTuplePack<StateTuple, std::index_sequence<col
 } // namespace
 
 template <typename StateArrayType>
-inline consteval auto get_covariance_difference_matrix()
+inline consteval auto get_covariance_element_matrix()
 {
     using StateTuple = typename StateArrayType::TupleType;
 
@@ -67,6 +67,12 @@ inline consteval auto get_covariance_difference_matrix()
     }(std::make_index_sequence<std::tuple_size_v<ColMajorTupleType>>{});
 
     return colMajorElementMatrix.transpose();
+}
+
+template <typename StateArrayType>
+inline consteval auto get_covariance_rate_element_matrix()
+{
+    return get_covariance_element_matrix<StateArrayType>() / Time{};
 }
 
 template <typename T>
@@ -274,15 +280,32 @@ struct CovarianceBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...
 
 template <typename State_T, IsFrame auto _frame_>
 class CovarianceBase
-    : public CovarianceBaseImpl<CovarianceBase<State_T, _frame_>, decltype(get_covariance_difference_matrix<typename State_T::ArrayType>())> {
+    : public CovarianceBaseImpl<CovarianceBase<State_T, _frame_>, decltype(get_covariance_element_matrix<typename State_T::ArrayType>())> {
 
   public:
     static constexpr auto frame = _frame_;
     using CovarianceTag         = void;
     using StateArrayType        = typename State_T::ArrayType;
-    using MatrixType            = decltype(get_covariance_difference_matrix<StateArrayType>());
+    using MatrixType            = decltype(get_covariance_element_matrix<StateArrayType>());
 
     using Base = CovarianceBaseImpl<CovarianceBase<State_T, _frame_>, MatrixType>;
+    using Base::Base;
+    using Base::operator=;
+
+    static_assert(StateArrayType::n_row > 0 && StateArrayType::n_col == 1, "State_T::ArrayType must be a column vector with at least one row");
+};
+
+template <typename State_T, IsFrame auto _frame_>
+class CovarianceRateBase
+    : public CovarianceBaseImpl<CovarianceRateBase<State_T, _frame_>, decltype(get_covariance_rate_element_matrix<typename State_T::ArrayType>())> {
+
+  public:
+    static constexpr auto frame = _frame_;
+    using CovarianceTag         = void;
+    using StateArrayType        = typename State_T::ArrayType;
+    using MatrixType            = decltype(get_covariance_rate_element_matrix<StateArrayType>());
+
+    using Base = CovarianceBaseImpl<CovarianceRateBase<State_T, _frame_>, MatrixType>;
     using Base::Base;
     using Base::operator=;
 

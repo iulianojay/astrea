@@ -30,7 +30,7 @@ StateTransitionMatrix StateTransitionMatrix::identity(const State& state)
                 throw std::runtime_error("Unsupported state type for initializing StateTransitionMatrix.");
             }
         },
-        state.extract()
+        state.get_elements().extract()
     );
 }
 

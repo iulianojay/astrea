@@ -18,6 +18,7 @@
  */
 #pragma once
 
+#include "dynamics/StateTransitionMatrix.hpp"
 #include <iosfwd>
 #include <optional>
 
@@ -25,7 +26,7 @@
 #include <astro/state/UserDefinedState.hpp>
 #include <astro/state/attitude/Attitude.hpp>
 #include <astro/state/attitude/Quaternion.hpp>
-#include <astro/state/dynamics/Covariance.hpp>
+#include <astro/state/dynamics.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
 #include <astro/systems/celestial_body_utilities.hpp>
 #include <astro/systems/system_utilities.hpp>
@@ -143,6 +144,13 @@ class State {
      * @return const std::optional<UserDefinedState>& The optional user-defined payload.
      */
     const std::optional<UserDefinedState>& get_user_defined_state() const { return _userDefinedState; }
+
+    /**
+     * @brief Gets the optional state transition matrix (STM) of the state.
+     *
+     * @return const std::optional<StateTransitionMatrix>& The optional STM.
+     */
+    const std::optional<StateTransitionMatrix>& get_stm() const { return _stm; }
 
     /**
      * @brief Gets the optional covariance matrix of the state.
@@ -315,6 +323,13 @@ class State {
     void set_user_defined_state(const UserDefinedState& userDefinedState) { _userDefinedState = userDefinedState; }
 
     /**
+     * @brief Sets the state transition matrix (STM) of the state.
+     *
+     * @param stm The state transition matrix to set.
+     */
+    void set_stm(const StateTransitionMatrix& stm) { _stm = stm; }
+
+    /**
      * @brief Sets the covariance matrix of the state.
      *
      * @param covariance The covariance matrix to set.
@@ -334,6 +349,13 @@ class State {
      * @return true if the state has a user-defined state, false otherwise.
      */
     bool has_user_defined_state() const { return _userDefinedState.has_value(); }
+
+    /**
+     * @brief Checks if the state has a state transition matrix (STM).
+     *
+     * @return true if the state has an STM, false otherwise.
+     */
+    bool has_stm() const { return _stm.has_value(); }
 
     /**
      * @brief Checks if the state has a covariance matrix.
@@ -483,12 +505,16 @@ class StatePartial {
         const Date& epoch,
         const OrbitalElementPartials& elementPartials,
         const std::optional<AttitudePartials>& attitudePartial                = std::nullopt,
-        const std::optional<UserDefinedStatePartial>& userDefinedStatePartial = std::nullopt
+        const std::optional<UserDefinedStatePartial>& userDefinedStatePartial = std::nullopt,
+        const std::optional<StateTransitionMatrixRate>& stmRate               = std::nullopt,
+        const std::optional<CovarianceRate>& covarianceRate                   = std::nullopt
     ) :
         _epoch(epoch),
         _elementPartials(elementPartials),
         _attitudePartial(attitudePartial),
-        _userDefinedStatePartial(userDefinedStatePartial)
+        _userDefinedStatePartial(userDefinedStatePartial),
+        _stmRate(stmRate),
+        _covarianceRate(covarianceRate)
     {
     }
 
@@ -523,6 +549,14 @@ class StatePartial {
             const auto& userDefinedVector = _userDefinedStatePartial->force_to_double_vector();
             retval.insert(retval.end(), userDefinedVector.begin(), userDefinedVector.end());
         }
+        if (_stmRate.has_value()) {
+            const auto& stmRateVector = _stmRate->force_to_double_vector();
+            retval.insert(retval.end(), stmRateVector.begin(), stmRateVector.end());
+        }
+        if (_covarianceRate.has_value()) {
+            const auto& covarianceRateVector = _covarianceRate->force_to_double_vector();
+            retval.insert(retval.end(), covarianceRateVector.begin(), covarianceRateVector.end());
+        }
         return retval;
     }
 
@@ -531,6 +565,8 @@ class StatePartial {
     OrbitalElementPartials _elementPartials; //!< The orbital element partials of the state, defining the shape and attitude of the orbit.
     std::optional<AttitudePartials> _attitudePartial; //!< The attitude partial of the state, represented as a quaternion derivative.
     std::optional<UserDefinedStatePartial> _userDefinedStatePartial; //!< The user-defined state partial of the state.
+    std::optional<StateTransitionMatrixRate> _stmRate; //!< Optional state transition matrix rate (STM rate) if propagating STM.
+    std::optional<CovarianceRate> _covarianceRate; //!< Optional covariance rate if propagating covariance.
 };
 
 } // namespace astro

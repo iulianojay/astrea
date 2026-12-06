@@ -111,13 +111,7 @@ StateTransitionMatrix StateTransitionMatrixRate::operator*(const Time& dt) const
     return std::visit(
         [&](const auto& x) -> StateTransitionMatrix {
             using T = std::remove_cvref_t<decltype(x)>;
-            if constexpr (std::is_same_v<T, CartesianJacobian<T::frame>>) { return CartesianStm<T::frame>(x * dt); }
-            else if constexpr (std::is_same_v<T, KeplerianJacobian<T::frame>>) {
-                return KeplerianStm<T::frame>(x * dt);
-            }
-            else {
-                return EquinoctialStm<T::frame>(x * dt);
-            }
+            return { x * dt };
         },
         _stmRate
     );

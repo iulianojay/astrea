@@ -85,6 +85,18 @@ struct ElementMatrix {
     }
 
     /**
+     * @brief Constructor for the ElementMatrix that takes individual elements as rvalue references.
+     *
+     * @param elements The individual elements to initialize the array with.
+     */
+    template <typename... Elements_U>
+        requires(sizeof...(Elements_U) == sizeof...(Elements_T) && std::conjunction_v<std::is_convertible<Elements_U, Elements_T>...>)
+    explicit ElementMatrix(Elements_U&&... elements) :
+        elements(std::forward<Elements_U>(elements)...)
+    {
+    }
+
+    /**
      * @brief Copy constructor for the ElementMatrix.
      *
      * @param other The ElementMatrix to copy from.

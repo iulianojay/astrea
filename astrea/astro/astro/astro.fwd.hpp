@@ -82,6 +82,15 @@ using KeplerianStm = StmBase<Keplerian<_frame_>, _frame_>;
 template <IsFrame auto _frame_>
 using EquinoctialStm = StmBase<Equinoctial<_frame_>, _frame_>;
 class StateTransitionMatrix;
+
+template <typename State_T, IsFrame auto _frame_>
+class StmRateBase;
+template <IsFrame auto _frame_>
+using CartesianStmRate = StmRateBase<Cartesian<_frame_>, _frame_>;
+template <IsFrame auto _frame_>
+using KeplerianStmRate = StmRateBase<Keplerian<_frame_>, _frame_>;
+template <IsFrame auto _frame_>
+using EquinoctialStmRate = StmRateBase<Equinoctial<_frame_>, _frame_>;
 class StateTransitionMatrixRate;
 
 template <typename State_T, IsFrame auto _frame_>
@@ -103,6 +112,16 @@ using KeplerianCovariance = CovarianceBase<Keplerian<_frame_>, _frame_>;
 template <IsFrame auto _frame_>
 using EquinoctialCovariance = CovarianceBase<Equinoctial<_frame_>, _frame_>;
 class Covariance;
+
+template <typename State_T, IsFrame auto _frame_>
+class CovarianceRateBase;
+template <IsFrame auto _frame_>
+using CartesianCovarianceRate = CovarianceRateBase<Cartesian<_frame_>, _frame_>;
+template <IsFrame auto _frame_>
+using KeplerianCovarianceRate = CovarianceRateBase<Keplerian<_frame_>, _frame_>;
+template <IsFrame auto _frame_>
+using EquinoctialCovarianceRate = CovarianceRateBase<Equinoctial<_frame_>, _frame_>;
+class CovarianceRate;
 
 // Quaternions
 template <IsFrame auto _in_frame_, IsFrame auto _out_frame_>

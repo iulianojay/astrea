@@ -25,7 +25,7 @@
 
 #include <astro/astro.fwd.hpp>
 #include <astro/frames/definitions/frame_registry.hpp>
-#include <astro/state/dynamics/Jacobian.hpp>
+#include <astro/state/framework/StmBase.hpp>
 #include <astro/types/type_traits.hpp>
 #include <astro/types/variant_util.hpp>
 
@@ -33,42 +33,66 @@ namespace astrea {
 namespace astro {
 
 /**
+ * @brief Type alias for a Cartesian state transition matrix in a given frame.
+ *
+ * @tparam _frame_ The frame in which the state transition matrix is defined.
+ */
+template <IsFrame auto _frame_>
+using CartesianStmRate = StmRateBase<Cartesian<_frame_>, _frame_>;
+
+/**
+ * @brief Type alias for a Keplerian state transition matrix in a given frame.
+ *
+ * @tparam _frame_ The frame in which the state transition matrix is defined.
+ */
+template <IsFrame auto _frame_>
+using KeplerianStmRate = StmRateBase<Keplerian<_frame_>, _frame_>;
+
+/**
+ * @brief Type alias for an Equinoctial state transition matrix in a given frame.
+ *
+ * @tparam _frame_ The frame in which the state transition matrix is defined.
+ */
+template <IsFrame auto _frame_>
+using EquinoctialStmRate = StmRateBase<Equinoctial<_frame_>, _frame_>;
+
+/**
  * @brief Variant type for the StateTransitionMatrixRate class.
  */
 template <template <auto> class... FrameIndexedTypes>
 using StmRateVariant = typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
-    typename detail::apply_nttp_template<CartesianJacobian, detail::AllRegisteredFrames>::type,
+    typename detail::apply_nttp_template<CartesianStmRate, detail::AllRegisteredFrames>::type,
     typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
 
 class StateTransitionMatrixRate {
 
-    using VariantType = StmRateVariant<KeplerianJacobian, EquinoctialJacobian>;
+    using VariantType = StmRateVariant<KeplerianStmRate, EquinoctialStmRate>;
 
     friend std::ostream& operator<<(std::ostream& os, const StateTransitionMatrixRate& stmRate);
 
   public:
     StateTransitionMatrixRate() :
-        _stmRate(CartesianJacobian<frames::primary>())
+        _stmRate(CartesianStmRate<frames::primary>())
     {
     }
 
     template <IsFrame auto frame>
         requires(IsRegisteredFrame<frame>)
-    StateTransitionMatrixRate(CartesianJacobian<frame> stmRate) :
+    StateTransitionMatrixRate(CartesianStmRate<frame> stmRate) :
         _stmRate(stmRate)
     {
     }
 
     template <IsFrame auto frame>
         requires(IsRegisteredFrame<frame>)
-    StateTransitionMatrixRate(KeplerianJacobian<frame> stmRate) :
+    StateTransitionMatrixRate(KeplerianStmRate<frame> stmRate) :
         _stmRate(stmRate)
     {
     }
 
     template <IsFrame auto frame>
         requires(IsRegisteredFrame<frame>)
-    StateTransitionMatrixRate(EquinoctialJacobian<frame> stmRate) :
+    StateTransitionMatrixRate(EquinoctialStmRate<frame> stmRate) :
         _stmRate(stmRate)
     {
     }
