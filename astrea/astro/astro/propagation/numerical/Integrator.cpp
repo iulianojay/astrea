@@ -128,6 +128,9 @@ StateHistory Integrator::propagate_impl(const State& state0, const Time& propTim
     _epoch0     = state0.get_epoch();
     State state = state0.convert_to_set(_eom->get_expected_set_id());
 
+    // STM
+    if (_propagateStm) { state.initialize_stm(); }
+
     // Fruit Loop
     StateHistory stateHistory;
     if (_store) { stateHistory.insert(state); }

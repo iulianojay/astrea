@@ -124,6 +124,15 @@ class EquationsOfMotion {
     virtual Jacobian compute_jacobian(const State& state, const Vehicle& vehicle) const;
 
     /**
+     * @brief Computes the process noise matrix for the state dynamics.
+     *
+     * @param state The current state of the vehicle.
+     * @param vehicle The vehicle for which the process noise is being computed.
+     * @return Covariance The computed process noise matrix.
+     */
+    virtual Covariance compute_process_noise(const State& state, const Vehicle& vehicle) const;
+
+    /**
      * @brief Returns the expected set of orbital elements for this method.
      *
      * @return std::size_t The expected set id of orbital elements.

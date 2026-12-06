@@ -139,7 +139,24 @@ StatePartial EquationsOfMotion::operator()(const State& state, const Vehicle& ve
             std::optional<UserDefinedStatePartial>(compute_user_defined_state_partials(state, vehicle, perts, control)) :
             std::nullopt;
 
-    return StatePartial(state.get_epoch(), dynamics, kinematics, udsPartial);
+    // STM and Covariance
+    std::optional<Jacobian> jacobian                 = std::nullopt;
+    std::optional<StateTransitionMatrixRate> stmRate = std::nullopt;
+    if (state.has_stm()) {
+        jacobian        = compute_jacobian(state, vehicle);
+        const auto& stm = state.get_stm().value();
+        stmRate         = jacobian.value() * stm;
+    }
+
+    std::optional<CovarianceRate> covRate = std::nullopt;
+    if (state.has_covariance()) {
+        const auto& cov  = state.get_covariance().value();
+        const auto jac   = jacobian.has_value() ? jacobian.value() : compute_jacobian(state, vehicle);
+        const auto noise = compute_process_noise(state, vehicle);
+        covRate          = jac * cov + cov * jac.transpose() + noise;
+    }
+
+    return StatePartial(state.get_epoch(), dynamics, kinematics, udsPartial, stmRate, covRate);
 }
 
 AttitudePartials EquationsOfMotion::compute_kinematics(
@@ -209,6 +226,12 @@ Jacobian EquationsOfMotion::compute_jacobian(const State& state, const Vehicle& 
         },
         state.get_elements().extract()
     );
+}
+
+Covariance EquationsOfMotion::compute_process_noise(const State& state, const Vehicle& vehicle) const
+{
+    // Compute the process noise matrix based on the current state and vehicle, somehow
+    return Covariance(); // Placeholder implementation, replace with actual computation
 }
 
 } // namespace astro

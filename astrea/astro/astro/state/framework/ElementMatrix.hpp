@@ -669,6 +669,23 @@ struct ElementMatrix {
         return this->transpose().combine_rows(other.transpose()).transpose();
     }
 
+    /**
+     * @brief Create an identity matrix of the same size as the current ElementMatrix.
+     *
+     * @return A new ElementMatrix representing the identity matrix.
+     *
+     * @note This function is only defined for square matrices (n_row == n_col).
+     */
+    static inline constexpr auto identity()
+    {
+        static_assert(_n_row_ == _n_col_, "Identity matrix is only defined for square matrices");
+        return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+            return ElementMatrix<_n_row_, _n_col_, decltype((idx / _n_col_ == idx % _n_col_) ? 1 : 0)...>{
+                ((idx / _n_col_ == idx % _n_col_) ? 1 : 0)...
+            };
+        }(std::make_index_sequence<size>{});
+    }
+
   private:
     friend std::ostream& operator<<(std::ostream& os, ElementMatrix const& mat)
     {

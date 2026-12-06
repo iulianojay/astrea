@@ -159,6 +159,14 @@ class StateTransitionMatrix {
     ~StateTransitionMatrix() = default;
 
     /**
+     * @brief Initializes a StateTransitionMatrix from a given state as an identity matrix of the same type as the state elements.
+     *
+     * @param state The state from which to initialize the STM.
+     * @return StateTransitionMatrix The initialized state transition matrix.
+     */
+    static StateTransitionMatrix identity(const State& state);
+
+    /**
      * @brief Compares two StateTransitionMatrix objects for equality.
      *
      * @param other Another StateTransitionMatrix object to compare with.

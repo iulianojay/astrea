@@ -12,6 +12,28 @@
 namespace astrea {
 namespace astro {
 
+StateTransitionMatrix StateTransitionMatrix::identity(const State& state)
+{
+    std::visit(
+        [&](const auto& elements) -> StateTransitionMatrix {
+            using StateT = std::remove_cvref_t<decltype(elements)>;
+            if constexpr (std::is_same_v<StateT, Cartesian<StateT::frame>>) {
+                return StateTransitionMatrix(CartesianStm<StateT::frame>::identity());
+            }
+            else if constexpr (std::is_same_v<StateT, Keplerian<StateT::frame>>) {
+                return StateTransitionMatrix(KeplerianStm<StateT::frame>::identity());
+            }
+            else if constexpr (std::is_same_v<StateT, Equinoctial<StateT::frame>>) {
+                return StateTransitionMatrix(EquinoctialStm<StateT::frame>::identity());
+            }
+            else {
+                throw std::runtime_error("Unsupported state type for initializing StateTransitionMatrix.");
+            }
+        },
+        state.extract()
+    );
+}
+
 std::ostream& operator<<(std::ostream& os, const StateTransitionMatrix& stm)
 {
     std::visit([&os](const auto& x) { os << x; }, stm._stm);

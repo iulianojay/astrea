@@ -353,12 +353,18 @@ class State {
      */
     State interpolate(const Time& thisTime, const Time& otherTime, const State& other, const Time& targetTime) const;
 
+    /**
+     * @brief Initializes the state transition matrix (STM) to the identity matrix.
+     */
+    void initialize_stm() { _stm = StateTransitionMatrix::identity(*this); }
+
   private:
     OrbitalElements _elements; //!< The orbital elements of the state, defining the shape and attitude of the orbit.
     Date _epoch; //!< The epoch of the state, representing the time at which the orbital elements are defined.
     std::optional<Attitude> _attitude;                 //!< The attitude of the state, represented as a quaternion.
     std::optional<UserDefinedState> _userDefinedState; //!< Optional user-defined state payload.
     std::optional<Covariance> _covariance;             //!< Optional covariance matrix of the state.
+    std::optional<StateTransitionMatrix> _stm;         //!< Optional state transition matrix (STM) if propagating STM.
 
     /**
      * @brief Converts the State to a vector of Unitless values.

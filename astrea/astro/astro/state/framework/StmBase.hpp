@@ -129,6 +129,13 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
     }
 
     /**
+     * @brief Constructor for Stm with an ElementMatrix (move semantics).
+     *
+     * @param elements The ElementMatrix to initialize the Stm with.
+     */
+    static inline constexpr StmBaseImpl identity() { return StmBaseImpl(MatrixType::identity()); }
+
+    /**
      * @brief Inequality comparison between equivalent Derived_Ts.
      *
      * @tparam elements_u The types of the elements in the other array.
