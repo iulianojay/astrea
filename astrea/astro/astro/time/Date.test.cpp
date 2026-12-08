@@ -45,6 +45,20 @@ int main(int argc, char** argv)
 
 TEST_F(DateTest, EpochToJulianDate) { ASSERT_EQ(epoch_to_julian_date("2000-01-01 12:00:00.0"), J2000); }
 
+TEST_F(DateTest, EpochToJulianDateCustomFormat)
+{
+    ASSERT_EQ(epoch_to_julian_date("2000-01-01T12:00:00.000Z", "%Y-%m-%dT%H:%M:%SZ"), J2000);
+}
+
+TEST_F(DateTest, EpochToJulianDateRejectsInvalidEpoch)
+{
+    ASSERT_THROW(epoch_to_julian_date("not a date"), std::invalid_argument);
+    ASSERT_THROW(epoch_to_julian_date("2000-01-01T12:00:00Z"), std::invalid_argument);
+    ASSERT_THROW(epoch_to_julian_date("2000-13-01 12:00:00"), std::invalid_argument);
+    ASSERT_THROW(epoch_to_julian_date("2000-01-01 12:00:00Z"), std::invalid_argument);
+    ASSERT_THROW(Date("2000-01-01"), std::invalid_argument);
+}
+
 TEST_F(DateTest, JulianDateToSiderealTime)
 {
     // Vallado, Ex. 3-5

@@ -18,6 +18,7 @@
 #include <iomanip>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
 
 #include <mp-units/math.h>
 
@@ -92,6 +93,9 @@ JulianDate epoch_to_julian_date(const std::string& epoch, const std::string form
     std::istringstream epochStream{ epoch };
     sys_time<std::chrono::milliseconds> systemTime;
     epochStream >> std::chrono::parse(format, systemTime);
+    if (epochStream.fail() || !(epochStream >> std::ws).eof()) {
+        throw std::invalid_argument(std::format("Failed to parse epoch \"{}\" with format \"{}\".", epoch, format));
+    }
 
     // Convert with clock cast
     return round<std::chrono::milliseconds>(clock_cast<JulianDateClock>(systemTime));

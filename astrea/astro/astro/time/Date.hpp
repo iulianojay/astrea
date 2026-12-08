@@ -40,6 +40,7 @@ namespace astro {
  * @param epoch The date string to convert.
  * @param format The format of the date string, default is "%Y-%m-%d %H:%M:%S".
  * @return JulianDate The JulianDate representation of the input date.
+ * @throws std::invalid_argument If the epoch does not match the format or contains unparsed trailing characters.
  */
 JulianDate epoch_to_julian_date(const std::string& epoch, const std::string format = "%Y-%m-%d %H:%M:%S");
 
@@ -81,6 +82,7 @@ class Date {
      *
      * @param epoch The JulianDate to initialize the Date object.
      * @param format The format of the date string, default is "%Y-%m-%d %H:%M:%S".
+     * @throws std::invalid_argument If the epoch does not match the format or contains unparsed trailing characters.
      */
     Date(const std::string& epoch, const std::string& format = "%Y-%m-%d %H:%M:%S") :
         _julianDate(epoch_to_julian_date(epoch, format))
