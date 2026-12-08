@@ -50,6 +50,13 @@ TEST_F(DateTest, EpochToJulianDateCustomFormat)
     ASSERT_EQ(epoch_to_julian_date("2000-01-01T12:00:00.000Z", "%Y-%m-%dT%H:%M:%SZ"), J2000);
 }
 
+TEST_F(DateTest, EpochToJulianDateSubMillisecondDigits)
+{
+    // Double-precision Julian dates resolve ~40 us near J2000; millisecond rounding would be off by 470 us.
+    const Date start("2000-01-01 12:00:00");
+    ASSERT_NEAR((Date("2000-01-01 12:00:00.23847") - start).numerical_value_in(s), 0.23847, 1.0e-4);
+}
+
 TEST_F(DateTest, EpochToJulianDateRejectsInvalidEpoch)
 {
     ASSERT_THROW(epoch_to_julian_date("not a date"), std::invalid_argument);
@@ -145,6 +152,15 @@ TEST_F(DateTest, TT)
 }
 
 TEST_F(DateTest, Epoch) { ASSERT_EQ(Date(J2000).epoch(), "2000-01-01 12:00:00.000"); }
+
+TEST_F(DateTest, ClockConversionsKeepSubMillisecondPrecision)
+{
+    // Millisecond rounding would put the 0.23847 s offset 470 us off; double Julian dates resolve ~40 us.
+    const Date start("2000-01-01 12:00:00");
+    const Date later("2000-01-01 12:00:00.23847");
+    ASSERT_NEAR(std::chrono::duration<double>(later.tt() - start.tt()).count(), 0.23847, 1.0e-4);
+    ASSERT_NEAR(std::chrono::duration<double>(later.sys() - start.sys()).count(), 0.23847, 1.0e-4);
+}
 
 TEST_F(DateTest, GMST)
 {
