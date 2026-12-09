@@ -155,3 +155,13 @@ TEST_F(RiseSetArrayTest, Stream)
     ASSERT_NO_THROW(ss << arr1);
     ASSERT_FALSE(ss.str().empty());
 }
+TEST_F(RiseSetArrayTest, StreamOperatorListsEveryTime)
+{
+    std::stringstream empty;
+    empty << RiseSetArray();
+    EXPECT_EQ(empty.str(), "[]");
+
+    std::stringstream filled;
+    filled << arr1;
+    EXPECT_EQ(filled.str(), "[1 s, 2 s]");
+}

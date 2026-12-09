@@ -362,11 +362,14 @@ void AccessAnalyzer::create_date_vector()
         _times.push_back(duration - next <= _edgeTolerance ? duration : next);
     }
 
+    // The ends are the exact input dates, since a date rebuilt from its offset can round past the end of an ephemeris
     _dates.clear();
     _dates.reserve(_times.size());
     for (const Time& time : _times) {
         _dates.emplace_back(_startDate + time);
     }
+    _dates.front() = _startDate;
+    _dates.back()  = _endDate;
 }
 
 void AccessAnalyzer::build_frame_rotations()
