@@ -260,6 +260,38 @@ TEST_F(OutputRegressionTest, DatabasePersistsAcrossManagerInstances)
     EXPECT_GT(reader.get_storage().get_all<GroundTrackRecord>().size(), 0);
 }
 
+TEST_F(OutputRegressionTest, RunsShareOneDatabaseAndReplaceOnlyTheirOwnRows)
+{
+    auto constel = make_constellation();
+    auto grounds = make_grounds();
+
+    AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
+    const auto accesses = analyzer.find_accesses(constel, grounds);
+    const AccessStats stats(accesses);
+    const FoldsOfCoverage folds(accesses, propTime);
+
+    const auto save = [&](const int run, const double altitude) {
+        DatabaseOutputManager manager(dbPath, false, run);
+        manager.save_run({ { "constellation-altitude_km", altitude } }, { { "constellation", { { "altitude_km", altitude } } } });
+        manager.save_results(folds, stats, accesses, constel, grounds);
+    };
+    save(0, 550.0);
+    save(1, 560.0);
+    save(1, 570.0); // Saving a run again replaces its rows and leaves the other run alone
+
+    DatabaseOutputManager reader(dbPath, false);
+    auto& storage   = reader.get_storage();
+    const auto runs = storage.get_all<RunRecord>();
+    ASSERT_EQ(runs.size(), 2);
+    EXPECT_EQ(nlohmann::json::parse(runs[1].parameters).at("constellation-altitude_km"), 570.0);
+    EXPECT_EQ(nlohmann::json::parse(runs[1].config).at("constellation").at("altitude_km"), 570.0);
+
+    const auto rows = [&](const int run) { return storage.count<RiseSetRecord>(where(c(&RiseSetRecord::run) == run)); };
+    EXPECT_GT(rows(0), 0);
+    EXPECT_EQ(rows(0), rows(1));
+    EXPECT_EQ(storage.count<GroundLocationRecord>(where(c(&GroundLocationRecord::run) == 1)), grounds.size());
+}
+
 TEST_F(OutputRegressionTest, ClearAllTablesEmptiesEveryTable)
 {
     auto constel = make_constellation();

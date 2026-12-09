@@ -117,8 +117,8 @@ A grid needs either both ranges, or a `country` or `ocean`. Names are looked up,
 
 | Key | Description |
 | --- | --- |
-| `outdir` | Directory for the results database and plots, created if needed. For a sweep, each run writes to `<outdir>/run_NNNN`. |
-| `db_name` | File name of the SQLite results database, written in `outdir`. |
+| `outdir` | Directory for the results database, plots and a copy of the configuration file, created if needed. Every run of a sweep writes to the same directory and database. |
+| `db_name` | File name of the SQLite results database, written in `outdir`. An existing database of that name is replaced. |
 | `print_progress` | Print progress and the time taken by each stage. |
 | `save_results` | Save the results database. |
 | `run_plotter` | Plot the results after saving them. Has no effect unless `save_results` is enabled. |

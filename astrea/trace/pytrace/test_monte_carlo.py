@@ -27,53 +27,66 @@ from monte_carlo import (
 POINTS = ["[0°, 0°] (Earth)", "[0°, 1°] (Earth)", "[0°, 2°] (Earth)", "[0°, 3°] (Earth)"]
 
 
+def write_run_tables(conn: sqlite3.Connection, scale: float = 1.0, run: int | None = None) -> None:
+    """Four ground points: the first two have access, the third has none, the fourth is absent from every table.
+
+    With a run, every table gets a run column, as Trace writes it; without one, the tables are in the older layout.
+    """
+    column = "run INTEGER, " if run is not None else ""
+    prefix = (run,) if run is not None else ()
+    slots = lambda n: ", ".join(["?"] * (len(prefix) + n))
+
+    conn.execute(f"CREATE TABLE IF NOT EXISTS ground_locations ({column}name TEXT, latitude REAL, longitude REAL)")
+    conn.executemany(f"INSERT INTO ground_locations VALUES ({slots(1)}, 0, 0)", [prefix + (name,) for name in POINTS])
+    conn.execute(f"CREATE TABLE IF NOT EXISTS folds ({column}object TEXT, min_folds REAL, avg_folds REAL, max_folds REAL)")
+    conn.executemany(
+        f"INSERT INTO folds VALUES ({slots(1)}, 0, ?, ?)",
+        [
+            prefix + (POINTS[0] + " [sensor]", 0.5 * scale, 1.0),
+            prefix + (POINTS[1], 0.25 * scale, 1.0),
+            prefix + (POINTS[2], 0.0, 0.0),
+        ],
+    )
+    conn.execute(f"CREATE TABLE IF NOT EXISTS access_metrics ({column}object TEXT, metric_type TEXT, time_value REAL)")
+    conn.executemany(
+        f"INSERT INTO access_metrics VALUES ({slots(3)})",
+        [
+            prefix + (POINTS[0], "AVG_DAILY_VIS", 3600.0 * scale),
+            prefix + (POINTS[1], "AVG_DAILY_VIS", 7200.0 * scale),
+            prefix + (POINTS[0], "MTTA", 3600.0 * scale),
+            prefix + (POINTS[1], "MTTA", 10800.0 * scale),
+            prefix + (POINTS[2], "MTTA", float("inf")),
+        ],
+    )
+    conn.execute(
+        f"CREATE TABLE IF NOT EXISTS receiver_rise_set_metrics ({column}object TEXT, metric_type TEXT, stat_type TEXT, percentiles TEXT)"
+    )
+    gap = lambda seconds: ",".join(["1"] * 7 + [str(seconds), "9"])
+    conn.executemany(
+        f"INSERT INTO receiver_rise_set_metrics VALUES ({slots(1)}, 'GAP', 'BASIC', ?)",
+        [prefix + (POINTS[0], gap(3600.0 * scale)), prefix + (POINTS[1], gap(7200.0 * scale)), prefix + (POINTS[2], "")],
+    )
+    conn.execute(f"INSERT INTO receiver_rise_set_metrics VALUES ({slots(1)}, 'GAP', 'HYPER', '999')", prefix + (POINTS[0],))
+
+
 def write_run_db(path: str, scale: float = 1.0) -> None:
-    """Four ground points: the first two have access, the third has none, the fourth is absent from every table."""
+    """A single run in the layout written before runs were recorded."""
     with closing(sqlite3.connect(path)) as conn:
-        conn.execute("CREATE TABLE ground_locations (name TEXT, latitude REAL, longitude REAL)")
-        conn.executemany("INSERT INTO ground_locations VALUES (?, 0, 0)", [(name,) for name in POINTS])
-        conn.execute("CREATE TABLE folds (object TEXT, min_folds REAL, avg_folds REAL, max_folds REAL)")
-        conn.executemany(
-            "INSERT INTO folds VALUES (?, 0, ?, ?)",
-            [
-                (POINTS[0] + " [sensor]", 0.5 * scale, 1.0),
-                (POINTS[1], 0.25 * scale, 1.0),
-                (POINTS[2], 0.0, 0.0),
-            ],
-        )
-        conn.execute("CREATE TABLE access_metrics (object TEXT, metric_type TEXT, time_value REAL)")
-        conn.executemany(
-            "INSERT INTO access_metrics VALUES (?, ?, ?)",
-            [
-                (POINTS[0], "AVG_DAILY_VIS", 3600.0 * scale),
-                (POINTS[1], "AVG_DAILY_VIS", 7200.0 * scale),
-                (POINTS[0], "MTTA", 3600.0 * scale),
-                (POINTS[1], "MTTA", 10800.0 * scale),
-                (POINTS[2], "MTTA", float("inf")),
-            ],
-        )
-        conn.execute(
-            "CREATE TABLE receiver_rise_set_metrics (object TEXT, metric_type TEXT, stat_type TEXT, percentiles TEXT)"
-        )
-        gap = lambda seconds: ",".join(["1"] * 7 + [str(seconds), "9"])
-        conn.executemany(
-            "INSERT INTO receiver_rise_set_metrics VALUES (?, 'GAP', 'BASIC', ?)",
-            [(POINTS[0], gap(3600.0 * scale)), (POINTS[1], gap(7200.0 * scale)), (POINTS[2], "")],
-        )
-        conn.execute("INSERT INTO receiver_rise_set_metrics VALUES (?, 'GAP', 'HYPER', '999')", (POINTS[0],))
+        write_run_tables(conn, scale)
         conn.commit()
 
 
-def write_sweep(root: str, runs: list[dict], manifest_prefix: str = "elsewhere") -> None:
-    """Write run directories and a manifest whose outdirs deliberately point somewhere else."""
-    entries = []
-    for index, parameters in enumerate(runs):
-        run_dir = os.path.join(root, f"run_{index:04d}")
-        os.makedirs(run_dir)
-        write_run_db(os.path.join(run_dir, "results.db"), scale=1.0 + index)
-        entries.append({"run": index, "outdir": f"{manifest_prefix}/run_{index:04d}", "parameters": parameters})
-    with open(os.path.join(root, "monte_carlo_manifest.json"), "w") as handle:
-        json.dump({"runs": entries}, handle)
+def write_sweep(root: str, runs: list[dict], missing: tuple[int, ...] = ()) -> str:
+    """Write every run of a sweep to one database, as Trace does, and return its path. Runs in missing have no results."""
+    path = os.path.join(root, "results.db")
+    with closing(sqlite3.connect(path)) as conn:
+        conn.execute("CREATE TABLE runs (run INTEGER PRIMARY KEY, parameters TEXT, config TEXT)")
+        for index, parameters in enumerate(runs):
+            conn.execute("INSERT INTO runs VALUES (?, ?, '{}')", (index, json.dumps(parameters)))
+            if index not in missing:
+                write_run_tables(conn, scale=1.0 + index, run=index)
+        conn.commit()
+    return path
 
 
 class SummarizeRunTest(unittest.TestCase):
@@ -81,7 +94,7 @@ class SummarizeRunTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "results.db")
             write_run_db(path)
-            summary = summarize_run(path, ("min", "mean", "median", "p95", "max"))
+            summary = summarize_run(path, stats=("min", "mean", "median", "p95", "max"))
 
         self.assertAlmostEqual(summary["coverage_fraction"], 2 / 4)
         # Only the first two points have gaps: the third has an empty gap row and the fourth has no row at all
@@ -107,7 +120,7 @@ class SummarizeRunTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "results.db")
             write_run_db(path)
-            summary = summarize_run(path, ("max", "p99"))
+            summary = summarize_run(path, stats=("max", "p99"))
         self.assertEqual(list(summary), metric_columns(("max", "p99")))
         self.assertIn("gap_p95_hours_p99", summary)
         self.assertNotIn("gap_p95_hours_mean", summary)
@@ -148,27 +161,31 @@ class ParseStatTest(unittest.TestCase):
 
 
 class BuildSummaryTest(unittest.TestCase):
-    def test_runs_are_found_by_name_even_when_the_manifest_paths_do_not_resolve(self):
+    def test_each_run_is_read_from_the_shared_database(self):
         with tempfile.TemporaryDirectory() as tmp:
-            write_sweep(tmp, [{"a": 1}, {"a": 2}])
-            summary, params = build_summary(tmp)
+            path = write_sweep(tmp, [{"a": 1}, {"a": 2}])
+            summary, params = build_summary(path)
         self.assertEqual(params, ["a"])
+        self.assertEqual(list(summary["run"]), [0, 1])
         self.assertEqual(list(summary["a"]), [1, 2])
         self.assertAlmostEqual(summary["folds_mean"][1], 2 * summary["folds_mean"][0])
 
-    def test_run_without_a_database_is_kept_with_nan_metrics(self):
+    def test_run_without_results_is_kept_with_nan_metrics(self):
         with tempfile.TemporaryDirectory() as tmp:
-            write_sweep(tmp, [{"a": 1}, {"a": 2}])
-            os.remove(os.path.join(tmp, "run_0001", "results.db"))
-            summary, _ = build_summary(tmp)
+            path = write_sweep(tmp, [{"a": 1}, {"a": 2}], missing=(1,))
+            summary, _ = build_summary(path)
         self.assertEqual(len(summary), 2)
         self.assertTrue(np.isnan(summary["folds_mean"][1]))
         self.assertFalse(np.isnan(summary["folds_mean"][0]))
 
-    def test_missing_manifest(self):
+    def test_database_without_runs_is_a_single_unswept_run(self):
         with tempfile.TemporaryDirectory() as tmp:
-            with self.assertRaises(FileNotFoundError):
-                build_summary(tmp)
+            path = os.path.join(tmp, "results.db")
+            write_run_db(path)
+            summary, params = build_summary(path)
+        self.assertEqual(params, [])
+        self.assertEqual(len(summary), 1)
+        self.assertAlmostEqual(summary["coverage_fraction"][0], 2 / 4)
 
 
 class PlotMonteCarloTest(unittest.TestCase):
@@ -176,8 +193,8 @@ class PlotMonteCarloTest(unittest.TestCase):
 
     def plot(self, runs, stats=DEFAULT_STATS):
         with tempfile.TemporaryDirectory() as tmp:
-            write_sweep(tmp, runs)
-            summary, params = build_summary(tmp, stats)
+            path = write_sweep(tmp, runs)
+            summary, params = build_summary(path, stats)
             outdir = os.path.join(tmp, "plots")
             files = plot_monte_carlo(summary, params, outdir, stats)
             self.assertTrue(all(os.path.getsize(path) > 0 for path in files))

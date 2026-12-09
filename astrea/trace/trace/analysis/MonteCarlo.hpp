@@ -63,8 +63,8 @@ struct MonteCarloRun {
  * to contain a "monte_carlo" key is inserted verbatim rather than expanded again.
  * Combinations are ordered by chain (alphabetically) with the last chain varying fastest.
  *
- * When the block is absent or empty, a single run holding the unmodified config is returned. Otherwise each run's
- * "output.outdir" becomes "<outdir>/run_NNNN" so runs never overwrite each other.
+ * When the block is absent or empty, a single run holding the unmodified config is returned. Runs keep the configured
+ * output directory and database, and are told apart by their index in the database's "run" column.
  *
  * @param baseConfig The parsed trace config, optionally containing a "monte_carlo" block.
  * @return std::vector<MonteCarloRun> The runs to execute, in order.
@@ -73,24 +73,17 @@ struct MonteCarloRun {
 std::vector<MonteCarloRun> expand_monte_carlo(const nlohmann::json& baseConfig);
 
 /**
- * @brief Delete the output of a previous sweep so a smaller or failed sweep cannot be mixed with stale results.
+ * @brief Delete the output of a sweep written in the earlier layout, with one directory and database per run.
  *
  * Conservative by design: it reads "<outdir>/monte_carlo_manifest.json" and removes only the "run_NNNN" directories
- * that manifest lists, plus the "monte_carlo_*.png" and "monte_carlo_summary.csv" files in "<outdir>/plots".
- * Anything else in the directory is left alone, and nothing is removed when there is no readable manifest.
+ * that manifest lists, the manifest itself, and the "monte_carlo_*.png" and "monte_carlo_summary.csv" files in
+ * "<outdir>/plots". Anything else in the directory is left alone, and nothing is removed when there is no readable
+ * manifest.
  *
  * @param outdir The base output directory of the sweep.
- * @return std::size_t Number of run directories and plot files removed.
+ * @return std::size_t Number of run directories, manifests and plot files removed.
  */
 std::size_t clear_previous_monte_carlo_results(const std::filesystem::path& outdir);
-
-/**
- * @brief Summarize a sweep as JSON so each run's output directory can be traced back to its parameter values.
- *
- * @param runs The runs returned by expand_monte_carlo.
- * @return nlohmann::json {"runs": [{"run": i, "outdir": "...", "parameters": {chain: value, ...}}, ...]}
- */
-nlohmann::json monte_carlo_manifest(const std::vector<MonteCarloRun>& runs);
 
 } // namespace trace
 } // namespace astrea

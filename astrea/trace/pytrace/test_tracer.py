@@ -123,6 +123,21 @@ class RevisitGapPlotsTest(unittest.TestCase):
             self.assertLessEqual(np.nanmax(smoothed), 4.0 + 1e-10)
 
 
+class RunSelectionTest(unittest.TestCase):
+    def test_reads_only_the_requested_run_of_a_shared_database(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "results.db")
+            with closing(sqlite3.connect(path)) as conn:
+                conn.execute("CREATE TABLE access_metrics (run INTEGER, object TEXT, metric_type TEXT, time_value REAL)")
+                conn.executemany(
+                    "INSERT INTO access_metrics VALUES (?, 'a', 'MTTA', ?)", [(0, 10.0), (1, 20.0), (1, 30.0)]
+                )
+                conn.commit()
+            outdir = os.path.join(tmp, "plots")
+            self.assertEqual(list(Tracer(path, outdir).read_access_metrics_data()["time_value"]), [10.0])
+            self.assertEqual(list(Tracer(tmp, outdir, run=1).read_access_metrics_data()["time_value"]), [20.0, 30.0])
+
+
 class RegionMaskTest(unittest.TestCase):
     def test_full_rectangular_grid_is_not_masked(self):
         lons, lats = np.meshgrid(np.arange(-70.0, -49.0, 2.0), np.arange(-30.0, -9.0, 2.0))

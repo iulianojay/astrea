@@ -86,16 +86,17 @@ TEST(MonteCarloTest, ProducesEveryCombinationWithTheLastChainVaryingFastest)
     }
 }
 
-TEST(MonteCarloTest, EachRunGetsItsOwnOutputDirectory)
+TEST(MonteCarloTest, RunsShareTheOutputDirectoryAndDatabase)
 {
     json config           = base_config();
     config["monte_carlo"] = { { "constellation-altitude_km", { 550, 555, 560 } } };
 
     const auto runs = expand_monte_carlo(config);
     ASSERT_EQ(runs.size(), 3u);
-    EXPECT_EQ(runs[0].config.at("output").at("outdir"), "out/brazil/run_0000");
-    EXPECT_EQ(runs[2].config.at("output").at("outdir"), "out/brazil/run_0002");
-    EXPECT_EQ(runs[2].config.at("output").at("db_name"), "a.db");
+    for (const auto& run : runs) {
+        EXPECT_EQ(run.config.at("output").at("outdir"), "out/brazil");
+        EXPECT_EQ(run.config.at("output").at("db_name"), "a.db");
+    }
 }
 
 TEST(MonteCarloTest, ArraySegmentsBroadcastToElementsThatHaveTheRestOfThePath)
@@ -253,18 +254,6 @@ TEST(MonteCarloTest, RejectsMalformedBlocks)
     }
 }
 
-TEST(MonteCarloTest, ManifestMapsRunsToParameters)
-{
-    json config           = base_config();
-    config["monte_carlo"] = { { "constellation-altitude_km", { 550, 555 } } };
-
-    const auto manifest = monte_carlo_manifest(expand_monte_carlo(config));
-    ASSERT_EQ(manifest.at("runs").size(), 2u);
-    EXPECT_EQ(manifest.at("runs")[1].at("run"), 1);
-    EXPECT_EQ(manifest.at("runs")[1].at("outdir"), "out/brazil/run_0001");
-    EXPECT_EQ(manifest.at("runs")[1].at("parameters").at("constellation-altitude_km"), 555);
-}
-
 namespace fs = std::filesystem;
 
 class ClearPreviousResultsTest : public testing::Test {
@@ -308,8 +297,9 @@ TEST_F(ClearPreviousResultsTest, RemovesOnlyTheRunsAndPlotsOfThePreviousSweep)
     // The manifest records paths relative to wherever the sweep was launched from
     write_manifest({ "some/other/place/run_0000", "some/other/place/run_0001" });
 
-    EXPECT_EQ(clear_previous_monte_carlo_results(root), 4u);
+    EXPECT_EQ(clear_previous_monte_carlo_results(root), 5u);
 
+    EXPECT_FALSE(fs::exists(root / "monte_carlo_manifest.json"));
     EXPECT_FALSE(fs::exists(root / "run_0000"));
     EXPECT_FALSE(fs::exists(root / "run_0001"));
     EXPECT_FALSE(fs::exists(root / "plots" / "monte_carlo_gap_p95_hours_max.png"));
@@ -327,7 +317,8 @@ TEST_F(ClearPreviousResultsTest, NeverRemovesAnythingThatIsNotARunDirectory)
     touch(root / "run_12ab" / "data.db");
     write_manifest({ "x/important", "x/run_", "x/run_12ab", "x/..", "" });
 
-    EXPECT_EQ(clear_previous_monte_carlo_results(root), 0u);
+    // Only the manifest itself goes
+    EXPECT_EQ(clear_previous_monte_carlo_results(root), 1u);
     EXPECT_TRUE(fs::exists(root / "important" / "data.db"));
     EXPECT_TRUE(fs::exists(root / "run_" / "data.db"));
     EXPECT_TRUE(fs::exists(root / "run_12ab" / "data.db"));

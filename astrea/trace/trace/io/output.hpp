@@ -27,6 +27,7 @@
 
 #include <gtl/phmap.hpp>
 #include <mp-units/systems/si/units.h>
+#include <nlohmann/json.hpp>
 #include <sqlite_orm/sqlite_orm.h>
 
 #include <astro/frames/definitions.hpp>
@@ -49,8 +50,14 @@ namespace astrea {
 namespace trace {
 
 // Database schema structures
+struct RunRecord {
+    int run;
+    std::string parameters; // JSON object mapping each swept lookup chain to its value; empty for a single run
+    std::string config;     // JSON of the complete configuration the run used
+};
 struct RiseSetRecord {
     int id;
+    int run;
     std::string sender;
     std::string receiver;
     std::string riseSetTimes;
@@ -58,6 +65,7 @@ struct RiseSetRecord {
 
 struct RiseSetMetricsRecord {
     int id;
+    int run;
     std::string sender;
     std::string receiver;
     std::string metricType;
@@ -69,6 +77,7 @@ struct RiseSetMetricsRecord {
 
 struct ReceiverRiseSetMetricsRecord {
     int id;
+    int run;
     std::string object;
     std::string metricType;
     std::string statType;
@@ -80,6 +89,7 @@ struct ReceiverRiseSetMetricsRecord {
 
 struct AccessMetricsRecord {
     int id;
+    int run;
     std::string object;
     std::string metricType;
     double timeValue;
@@ -87,6 +97,7 @@ struct AccessMetricsRecord {
 
 struct FoldsRecord {
     int id;
+    int run;
     std::string object;
     double minFolds;
     double avgFolds;
@@ -96,6 +107,7 @@ struct FoldsRecord {
 
 struct GroundLocationRecord {
     int id;
+    int run;
     std::string name;
     double latitude;
     double longitude;
@@ -104,6 +116,7 @@ struct GroundLocationRecord {
 
 struct GroundTrackRecord {
     int id;
+    int run;
     std::string satellite;
     double timeSec;
     double latitude;
@@ -117,8 +130,16 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
     return make_storage(
         dbPath.string(),
         make_table(
+            "runs",
+            make_column("run", &RunRecord::run, primary_key()),
+            make_column("parameters", &RunRecord::parameters),
+            make_column("config", &RunRecord::config)
+        ),
+
+        make_table(
             "rise_sets",
             make_column("id", &RiseSetRecord::id, primary_key().autoincrement()),
+            make_column("run", &RiseSetRecord::run),
             make_column("sender", &RiseSetRecord::sender),
             make_column("receiver", &RiseSetRecord::receiver),
             make_column("rise_set_times", &RiseSetRecord::riseSetTimes)
@@ -127,6 +148,7 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
         make_table(
             "rise_set_metrics",
             make_column("id", &RiseSetMetricsRecord::id, primary_key().autoincrement()),
+            make_column("run", &RiseSetMetricsRecord::run),
             make_column("sender", &RiseSetMetricsRecord::sender),
             make_column("receiver", &RiseSetMetricsRecord::receiver),
             make_column("metric_type", &RiseSetMetricsRecord::metricType),
@@ -139,6 +161,7 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
         make_table(
             "receiver_rise_set_metrics",
             make_column("id", &ReceiverRiseSetMetricsRecord::id, primary_key().autoincrement()),
+            make_column("run", &ReceiverRiseSetMetricsRecord::run),
             make_column("object", &ReceiverRiseSetMetricsRecord::object),
             make_column("metric_type", &ReceiverRiseSetMetricsRecord::metricType),
             make_column("stat_type", &ReceiverRiseSetMetricsRecord::statType),
@@ -151,6 +174,7 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
         make_table(
             "access_metrics",
             make_column("id", &AccessMetricsRecord::id, primary_key().autoincrement()),
+            make_column("run", &AccessMetricsRecord::run),
             make_column("object", &AccessMetricsRecord::object),
             make_column("metric_type", &AccessMetricsRecord::metricType),
             make_column("time_value", &AccessMetricsRecord::timeValue)
@@ -159,6 +183,7 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
         make_table(
             "folds",
             make_column("id", &FoldsRecord::id, primary_key().autoincrement()),
+            make_column("run", &FoldsRecord::run),
             make_column("object", &FoldsRecord::object),
             make_column("min_folds", &FoldsRecord::minFolds),
             make_column("avg_folds", &FoldsRecord::avgFolds),
@@ -169,6 +194,7 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
         make_table(
             "ground_locations",
             make_column("id", &GroundLocationRecord::id, primary_key().autoincrement()),
+            make_column("run", &GroundLocationRecord::run),
             make_column("name", &GroundLocationRecord::name),
             make_column("latitude", &GroundLocationRecord::latitude),
             make_column("longitude", &GroundLocationRecord::longitude),
@@ -178,6 +204,7 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
         make_table(
             "ground_track",
             make_column("id", &GroundTrackRecord::id, primary_key().autoincrement()),
+            make_column("run", &GroundTrackRecord::run),
             make_column("satellite", &GroundTrackRecord::satellite),
             make_column("time_sec", &GroundTrackRecord::timeSec),
             make_column("latitude", &GroundTrackRecord::latitude),
@@ -235,19 +262,25 @@ class DatabaseOutputManager {
 
   private:
     DatabaseStorage _storage;
+    int _run; //!< Run whose results this manager writes
 
   public:
     /**
-     * @brief Constructs a DatabaseOutputManager with the specified database path.
+     * @brief Constructs a DatabaseOutputManager that writes the results of one run to a database.
+     *
+     * Every results table has a "run" column, so the runs of a Monte Carlo sweep share one database. Saving replaces
+     * only the rows of this manager's run.
      *
      * @param dbPath The path to the database file. Will be created if it doesn't exist.
      * @param overwrite If true, the existing database will be overwritten. Default is false.
+     * @param run Index of the run whose results are written. Default is 0, the only run of an analysis without a sweep.
      */
-    explicit DatabaseOutputManager(const std::filesystem::path& dbPath, const bool overwrite = false) :
+    explicit DatabaseOutputManager(const std::filesystem::path& dbPath, const bool overwrite = false, const int run = 0) :
         _storage([&dbPath, overwrite]() {
             if (overwrite) { std::filesystem::remove(dbPath); }
             return make_database_storage(dbPath);
-        }())
+        }()),
+        _run(run)
     {
         _storage.sync_schema();
         optimize_database_performance();
@@ -269,6 +302,17 @@ class DatabaseOutputManager {
     }
 
   public:
+    /**
+     * @brief Records this run's swept parameters and complete configuration in the runs table.
+     *
+     * @param parameters JSON object mapping each swept lookup chain to its value; empty for an analysis without a sweep.
+     * @param config The complete configuration the run used.
+     */
+    void save_run(const nlohmann::json& parameters, const nlohmann::json& config)
+    {
+        _storage.replace(RunRecord{ _run, parameters.dump(), config.dump() });
+    }
+
     /**
      * @brief Saves all results to the database in a structured format.
      *
@@ -311,7 +355,7 @@ class DatabaseOutputManager {
     {
         const ObjectNames names(satellites, grounds);
         // Clear existing data first
-        _storage.remove_all<RiseSetRecord>();
+        _storage.remove_all<RiseSetRecord>(sqlite_orm::where(sqlite_orm::c(&RiseSetRecord::run) == _run));
 
         // Use transaction for bulk inserts
         _storage.transaction([&] {
@@ -328,7 +372,7 @@ class DatabaseOutputManager {
                         riseSetStream << riseSetStrings[i];
                     }
 
-                    RiseSetRecord record{ -1, sender, receiver, riseSetStream.str() };
+                    RiseSetRecord record{ -1, _run, sender, receiver, riseSetStream.str() };
                     _storage.insert(record);
                 }
             }
@@ -350,7 +394,7 @@ class DatabaseOutputManager {
     {
         const ObjectNames names(satellites, grounds);
         // Clear existing data first
-        _storage.remove_all<RiseSetMetricsRecord>();
+        _storage.remove_all<RiseSetMetricsRecord>(sqlite_orm::where(sqlite_orm::c(&RiseSetMetricsRecord::run) == _run));
 
         // Use transaction for bulk inserts
         _storage.transaction([&] {
@@ -380,8 +424,9 @@ class DatabaseOutputManager {
                                 percentilesStream << statsVector[idx];
                             }
 
-                            RiseSetMetricsRecord record{ -1,      sender,  receiver, metricStr,
-                                                         minTime, avgTime, maxTime,  percentilesStream.str() };
+                            RiseSetMetricsRecord record{ -1,       _run,      sender,
+                                                         receiver, metricStr, minTime,
+                                                         avgTime,  maxTime,   percentilesStream.str() };
                             _storage.insert(record);
                         }
                     }
@@ -405,7 +450,7 @@ class DatabaseOutputManager {
     {
         const ObjectNames names(satellites, grounds);
         // Clear existing data first
-        _storage.remove_all<ReceiverRiseSetMetricsRecord>();
+        _storage.remove_all<ReceiverRiseSetMetricsRecord>(sqlite_orm::where(sqlite_orm::c(&ReceiverRiseSetMetricsRecord::run) == _run));
 
         // Use transaction for bulk inserts
         _storage.transaction([&] {
@@ -437,8 +482,9 @@ class DatabaseOutputManager {
                             percentilesStream << statsVector[i];
                         }
 
-                        ReceiverRiseSetMetricsRecord record{ -1,      object,  metricStr, "BASIC",
-                                                             minTime, avgTime, maxTime,   percentilesStream.str() };
+                        ReceiverRiseSetMetricsRecord record{ -1,        _run,    object,
+                                                             metricStr, "BASIC", minTime,
+                                                             avgTime,   maxTime, percentilesStream.str() };
                         _storage.insert(record);
                     }
 
@@ -458,9 +504,9 @@ class DatabaseOutputManager {
                             hyperPercentilesStream << hyperStatsVector[i];
                         }
 
-                        ReceiverRiseSetMetricsRecord hyperRecord{
-                            -1, object, metricStr, "HYPER", hyperMin, hyperAvg, hyperMax, hyperPercentilesStream.str()
-                        };
+                        ReceiverRiseSetMetricsRecord hyperRecord{ -1,        _run,     object,
+                                                                  metricStr, "HYPER",  hyperMin,
+                                                                  hyperAvg,  hyperMax, hyperPercentilesStream.str() };
                         _storage.insert(hyperRecord);
                     }
                 }
@@ -484,7 +530,7 @@ class DatabaseOutputManager {
     {
         const ObjectNames names(satellites, grounds);
         // Clear existing data first
-        _storage.remove_all<AccessMetricsRecord>();
+        _storage.remove_all<AccessMetricsRecord>(sqlite_orm::where(sqlite_orm::c(&AccessMetricsRecord::run) == _run));
 
         // Use transaction for bulk inserts
         _storage.transaction([&] {
@@ -495,7 +541,7 @@ class DatabaseOutputManager {
                     const std::string metricStr = ACCESS_METRIC_STRINGS.at(metric);
                     double timeValue            = statsMap.at(metric).numerical_value_ref_in(s);
 
-                    AccessMetricsRecord record{ -1, object, metricStr, timeValue };
+                    AccessMetricsRecord record{ -1, _run, object, metricStr, timeValue };
                     _storage.insert(record);
                 }
             }
@@ -517,7 +563,7 @@ class DatabaseOutputManager {
     {
         const ObjectNames names(satellites, grounds);
         // Clear existing data first
-        _storage.remove_all<FoldsRecord>();
+        _storage.remove_all<FoldsRecord>(sqlite_orm::where(sqlite_orm::c(&FoldsRecord::run) == _run));
 
         // Use transaction for bulk inserts
         _storage.transaction([&] {
@@ -538,7 +584,7 @@ class DatabaseOutputManager {
                         percentilesStream << statsVector[i];
                     }
 
-                    FoldsRecord record{ -1, object, minFolds, avgFolds, maxFolds, percentilesStream.str() };
+                    FoldsRecord record{ -1, _run, object, minFolds, avgFolds, maxFolds, percentilesStream.str() };
                     _storage.insert(record);
                 }
             }
@@ -556,7 +602,7 @@ class DatabaseOutputManager {
     void save_ground_locations(const U& grounds)
     {
         // Clear existing data first
-        _storage.remove_all<GroundLocationRecord>();
+        _storage.remove_all<GroundLocationRecord>(sqlite_orm::where(sqlite_orm::c(&GroundLocationRecord::run) == _run));
 
         // Use transaction for bulk inserts
         _storage.transaction([&] {
@@ -567,6 +613,7 @@ class DatabaseOutputManager {
                                   ground.get_altitude();
                               }) {
                     GroundLocationRecord record{ -1,
+                                                 _run,
                                                  ground.get_name(),
                                                  ground.get_latitude().numerical_value_in(deg),
                                                  ground.get_longitude().numerical_value_in(deg),
@@ -592,7 +639,7 @@ class DatabaseOutputManager {
     {
         using namespace mp_units::si::unit_symbols;
 
-        _storage.remove_all<GroundTrackRecord>();
+        _storage.remove_all<GroundTrackRecord>(sqlite_orm::where(sqlite_orm::c(&GroundTrackRecord::run) == _run));
 
         // Build date vector matching AccessAnalyzer::create_date_vector()
         std::vector<astro::Date> dates;
@@ -623,7 +670,7 @@ class DatabaseOutputManager {
                             const double latDeg         = std::asin(z / r) * rad_to_deg;
                             const double lonDeg         = std::atan2(y, x) * rad_to_deg;
                             const double timeSec        = (date - startDate).numerical_value_in(s);
-                            _storage.insert(GroundTrackRecord{ -1, satName, timeSec, latDeg, lonDeg });
+                            _storage.insert(GroundTrackRecord{ -1, _run, satName, timeSec, latDeg, lonDeg });
                         }
                     }
                 }
@@ -640,6 +687,7 @@ class DatabaseOutputManager {
      */
     void clear_all_tables()
     {
+        _storage.remove_all<RunRecord>();
         _storage.remove_all<RiseSetRecord>();
         _storage.remove_all<RiseSetMetricsRecord>();
         _storage.remove_all<ReceiverRiseSetMetricsRecord>();

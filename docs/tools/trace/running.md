@@ -23,7 +23,7 @@ trace astrea/trace/examples/brazil_revisit.json
 
 `trace --help` summarises the configuration and shows where the examples are.
 
-Relative paths in the configuration, such as the output directory, are resolved against the working directory. The example configurations in `astrea/trace/examples` use paths relative to the repository root, so run them from there.
+Relative paths in the configuration, such as the output directory, are resolved against the working directory. With `save_results` enabled, the configuration file is copied into the output directory alongside the results, and a previous results database with the same name is replaced. The example configurations in `astrea/trace/examples` use paths relative to the repository root, so run them from there.
 
 The whole configuration is checked before anything runs, so a typo or an invalid value fails immediately rather than partway through. With `print_progress` enabled, Trace reports the time taken by each stage (propagation, access analysis, saving and plotting).
 
@@ -49,22 +49,22 @@ Trace runs every combination of the values, here 9 runs. The rules are:
 
 Runs execute one after another, since each already uses every core. A failed run is reported and the sweep carries on with the rest.
 
-Each run writes its results to `<outdir>/run_NNNN`, and the sweep writes `<outdir>/monte_carlo_manifest.json` mapping each run to its parameter values. Before a sweep starts, Trace removes the run directories and summary plots listed in a previous sweep's manifest in the same directory, so results from different sweeps are never mixed. Nothing else in the directory is touched.
+Every run writes to the same results database, recorded as one row of its `runs` table with the run's swept parameter values and complete configuration, and identified in every results table by its `run` column (see [Outputs](outputs.md#results-database)). Output directories written by earlier versions of Trace, with a `run_NNNN` directory per run and a `monte_carlo_manifest.json`, are cleaned up when a sweep is rerun into them.
 
 `astrea/trace/examples/brazil_revisit_monte_carlo.json` is an example that sweeps the epoch across a year.
 
 ## Plotting
 
-When both `save_results` and `run_plotter` are enabled, Trace plots each run's results, and for a sweep it also plots summary metrics across the runs (see [Outputs](outputs.md)). The plotters are Python scripts in `astrea/trace/pytrace`, run with [`uv`](https://docs.astral.sh/uv/) using Python 3.13 and the plotting dependencies in an isolated environment. Install `uv` and make sure it is on your `PATH`; the first run may need to download Python and the packages. Trace creates the results and plots directories if they do not exist.
+When both `save_results` and `run_plotter` are enabled, Trace plots maps of the results of a single run, or summary metrics across the runs of a sweep (see [Outputs](outputs.md)). Maps of one run of a sweep can be drawn by hand with the map plotter's `--run` option. The plotters are Python scripts in `astrea/trace/pytrace`, run with [`uv`](https://docs.astral.sh/uv/) using Python 3.13 and the plotting dependencies in an isolated environment. Install `uv` and make sure it is on your `PATH`; the first run may need to download Python and the packages. Trace creates the results and plots directories if they do not exist.
 
 The plotters can also be run by hand on existing results:
 
 ```bash
-# Maps for one run, written to <results dir>/plots by default
+# Maps of one run, written to a plots directory beside the database by default
 uv run --no-project --python 3.13 --with basemap --with basemap-data-hires --with pandas --with scipy --with matplotlib \
-    python astrea/trace/pytrace/tracer.py <results dir> [--outdir <dir>]
+    python astrea/trace/pytrace/tracer.py <database or its directory> [--run <run>] [--outdir <dir>]
 
-# Summary of a sweep, written to <sweep dir>/plots by default
+# Summary of a sweep, written to a plots directory beside the database by default
 uv run --no-project --python 3.13 --with pandas --with matplotlib \
-    python astrea/trace/pytrace/monte_carlo.py <sweep dir> [--outdir <dir>] [--stats min,mean,median,p95,max]
+    python astrea/trace/pytrace/monte_carlo.py <database or its directory> [--outdir <dir>] [--stats min,mean,median,p95,max]
 ```

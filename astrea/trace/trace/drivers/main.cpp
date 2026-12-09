@@ -14,6 +14,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -91,23 +92,44 @@ int main(int argc, char* argv[])
     }
 
     const bool isMonteCarlo = !runs.front().parameters.empty();
-    if (isMonteCarlo) {
-        std::cout << "[trace] Monte Carlo: " << runs.size() << " runs" << std::endl;
-        try {
-            const std::filesystem::path outdir = root.at("output").at("outdir").get<std::string>();
-            // A previous sweep's leftovers would otherwise mix with this one, e.g. when it had more points or a run fails.
-            const auto removed = clear_previous_monte_carlo_results(outdir);
-            if (removed > 0) {
-                std::cout << "[trace] Removed " << removed << " results from a previous Monte Carlo sweep" << std::endl;
+    if (isMonteCarlo) { std::cout << "[trace] Monte Carlo: " << runs.size() << " runs" << std::endl; }
+
+    // Every run of a sweep writes to the same database, so each database is replaced once, before any run, and the
+    // input file is kept with the results it produced.
+    std::set<std::filesystem::path> outdirs;
+    std::set<std::filesystem::path> databases;
+    std::set<std::filesystem::path> summaryDatabases;
+    for (const auto& config : configs) {
+        const auto& output = config.outputSettings;
+        if (!output.saveResults) { continue; }
+        outdirs.insert(output.outdir);
+        databases.insert(std::filesystem::path(output.outdir) / output.dbName);
+        if (output.runPlotter) { summaryDatabases.insert(std::filesystem::path(output.outdir) / output.dbName); }
+    }
+    try {
+        for (const auto& outdir : outdirs) {
+            if (isMonteCarlo) {
+                // Results of an earlier sweep written with one directory per run would otherwise sit beside these
+                const auto removed = clear_previous_monte_carlo_results(outdir);
+                if (removed > 0) {
+                    std::cout << "[trace] Removed " << removed << " results from a previous Monte Carlo sweep" << std::endl;
+                }
             }
             std::filesystem::create_directories(outdir);
-            std::ofstream manifest(outdir / "monte_carlo_manifest.json");
-            manifest << monte_carlo_manifest(runs).dump(4) << "\n";
+            const std::filesystem::path copy = outdir / std::filesystem::path(path).filename();
+            if (!std::filesystem::exists(copy) || !std::filesystem::equivalent(path, copy)) {
+                std::filesystem::copy_file(path, copy, std::filesystem::copy_options::overwrite_existing);
+            }
         }
-        catch (const std::exception& e) {
-            std::cerr << "[trace] Error: cannot write Monte Carlo manifest: " << e.what() << "\n";
-            return 1;
+        for (const auto& database : databases) {
+            for (const char* suffix : { "", "-wal", "-shm" }) {
+                std::filesystem::remove(database.string() + suffix);
+            }
         }
+    }
+    catch (const std::exception& e) {
+        std::cerr << "[trace] Error: cannot prepare the output directory: " << e.what() << "\n";
+        return 1;
     }
 
     // Runs are sequential because each analysis already uses every core.
@@ -126,7 +148,15 @@ int main(int argc, char* argv[])
                 }
                 std::cout << std::endl;
             }
-            run_trace_analysis(configs[run.index]);
+
+            RunInfo info;
+            info.index   = static_cast<int>(run.index);
+            info.config  = run.config;
+            info.plotRun = !isMonteCarlo; // A sweep is summarised across runs instead
+            for (const auto& [chain, value] : run.parameters) {
+                info.parameters[chain] = value;
+            }
+            run_trace_analysis(configs[run.index], info);
         }
         catch (const std::exception& e) {
             ++nFailed;
@@ -136,9 +166,8 @@ int main(int argc, char* argv[])
 
     // Summary plots across runs follow the same switch as the per-run plots.
     if (isMonteCarlo) {
-        const auto& output = root.at("output");
-        if (output.at("save_results").get<bool>() && output.at("run_plotter").get<bool>()) {
-            plot_monte_carlo_results(output.at("outdir").get<std::string>(), output.at("print_progress").get<bool>());
+        for (const auto& database : summaryDatabases) {
+            plot_monte_carlo_results(database, configs.front().outputSettings.printProgress);
         }
     }
 
