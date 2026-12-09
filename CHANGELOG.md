@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - [BUGFIX] Throw on failed Date string parsing (#0) ([#236](../../pull/236))
+- [CHORE]: Bump the all-deps group across 1 directory with 8 updates ([#237](../../pull/237))
+- [CHORE]: Bump the all-deps group with 3 updates ([#232](../../pull/232))
 - [FEATURE] Mean Element Support ([#231](../../pull/231))
 - [CHORE]: Bump the all-deps group with 2 updates ([#228](../../pull/228))
 - [CHORE]: Bump the all-deps group with 3 updates ([#227](../../pull/227))
