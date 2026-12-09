@@ -29,7 +29,7 @@ Ground points are named by their coordinates and satellites by their names. Time
 | `rise_set_metrics` | For each pair, the minimum, mean and maximum of the gaps between accesses (`GAP`) and of the access durations (`ACCESS_TIME`), with percentiles. |
 | `receiver_rise_set_metrics` | The same gap and duration statistics for each ground point over all of its accesses (`BASIC`), and statistics of those across the ground points. |
 | `access_metrics` | Mean time to access (`MTTA`) and average daily visibility (`AVG_DAILY_VIS`) of each ground point. |
-| `folds` | Minimum, mean, maximum and percentiles of the number of satellites seeing each ground point at once. |
+| `folds` | Folds of coverage of each ground point: the number of satellites seeing it at once. The minimum and maximum held for any length of time, the time-averaged mean, and percentiles weighted by time, all computed exactly from the access windows. |
 | `ground_locations` | Latitude, longitude (degrees) and altitude (km) of each ground point. |
 | `ground_track` | Latitude and longitude of each satellite at every time step. |
 

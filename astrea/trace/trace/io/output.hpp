@@ -25,6 +25,7 @@
 #include <optional>
 #include <sstream>
 
+#include <gtl/phmap.hpp>
 #include <mp-units/systems/si/units.h>
 #include <sqlite_orm/sqlite_orm.h>
 
@@ -185,24 +186,41 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
     );
 }
 
-template <typename T, typename U>
-std::string get_object_name_from_id(std::size_t id, const astro::Constellation<T>& satellites, const U& grounds = U())
-{
-    std::string name = "Not Found :(";
-    for (const auto& shell : satellites.get_shells()) {
-        for (const auto& plane : shell.get_planes()) {
-            for (const auto& viewer : plane.get_all_spacecraft()) {
-                if (viewer.get_id() == id) { name = viewer.get_name(); }
+/**
+ * @brief Names of every satellite and ground object, by ID, for labelling database records.
+ *
+ * Built once per save, since looking each name up by scanning the constellation and grid is quadratic in the number of
+ * objects. Unnamed satellites are labelled "SAT-<id>", and IDs that are not found "Not Found :(".
+ */
+class ObjectNames {
+  public:
+    template <typename T, typename U>
+    ObjectNames(const astro::Constellation<T>& satellites, const U& grounds)
+    {
+        for (const auto& shell : satellites.get_shells()) {
+            for (const auto& plane : shell.get_planes()) {
+                for (const auto& viewer : plane.get_all_spacecraft()) {
+                    // Unnamed satellites get the same label as in the ground track table
+                    const std::string name  = viewer.get_name();
+                    _names[viewer.get_id()] = name.empty() ? "SAT-" + std::to_string(viewer.get_id()) : name;
+                }
             }
         }
-    }
-    if (grounds.size() != 0) {
         for (const auto& ground : grounds) {
-            if (ground.get_id() == id) { name = ground.get_name(); }
+            _names[ground.get_id()] = ground.get_name();
         }
     }
-    return name;
-}
+
+    const std::string& operator()(const std::size_t id) const
+    {
+        static const std::string NOT_FOUND = "Not Found :(";
+        const auto name                    = _names.find(id);
+        return name == _names.end() ? NOT_FOUND : name->second;
+    }
+
+  private:
+    gtl::flat_hash_map<std::size_t, std::string> _names;
+};
 
 
 /**
@@ -291,6 +309,7 @@ class DatabaseOutputManager {
     template <typename T, typename U>
     void save_risesets(const AccessArray& accesses, const astro::Constellation<T>& satellites, const U& grounds = U())
     {
+        const ObjectNames names(satellites, grounds);
         // Clear existing data first
         _storage.remove_all<RiseSetRecord>();
 
@@ -298,8 +317,8 @@ class DatabaseOutputManager {
         _storage.transaction([&] {
             for (const auto& [idPair, risesets] : accesses) {
                 if (risesets.size() > 0) {
-                    const std::string sender   = get_object_name_from_id(idPair.sender, satellites, grounds);
-                    const std::string receiver = get_object_name_from_id(idPair.receiver, satellites, grounds);
+                    const std::string sender   = names(idPair.sender);
+                    const std::string receiver = names(idPair.receiver);
 
                     // Convert rise-set times to a single string
                     std::stringstream riseSetStream;
@@ -329,6 +348,7 @@ class DatabaseOutputManager {
     template <typename T, typename U>
     void save_riseset_metrics(const AccessArray& accesses, const astro::Constellation<T>& satellites, const U& grounds = U())
     {
+        const ObjectNames names(satellites, grounds);
         // Clear existing data first
         _storage.remove_all<RiseSetMetricsRecord>();
 
@@ -336,8 +356,8 @@ class DatabaseOutputManager {
         _storage.transaction([&] {
             for (const auto& [idPair, risesets] : accesses) {
                 if (risesets.size() > 0) {
-                    const std::string sender   = get_object_name_from_id(idPair.sender, satellites, grounds);
-                    const std::string receiver = get_object_name_from_id(idPair.receiver, satellites, grounds);
+                    const std::string sender   = names(idPair.sender);
+                    const std::string receiver = names(idPair.receiver);
 
                     RiseSetStats stats(risesets);
                     auto statsVector = stats.to_string_vector();
@@ -383,6 +403,7 @@ class DatabaseOutputManager {
     template <typename T, typename U>
     void save_receiver_riseset_metrics(const AccessStats& stats, const astro::Constellation<T>& satellites, const U& grounds = U())
     {
+        const ObjectNames names(satellites, grounds);
         // Clear existing data first
         _storage.remove_all<ReceiverRiseSetMetricsRecord>();
 
@@ -398,7 +419,7 @@ class DatabaseOutputManager {
                 const std::string metricStr = RISE_SET_METRIC_STRINGS.at(metric);
 
                 for (const auto& [id, statsMap] : stats.get_riseset_statistics()) {
-                    const std::string object = get_object_name_from_id(id, satellites, grounds);
+                    const std::string object = names(id);
 
                     // Get stats vector for this metric
                     auto statsVector = statsMap.at(metric).to_string_vector();
@@ -461,13 +482,14 @@ class DatabaseOutputManager {
     template <typename T, typename U>
     void save_access_metrics(const AccessStats& stats, const astro::Constellation<T>& satellites, const U& grounds = U())
     {
+        const ObjectNames names(satellites, grounds);
         // Clear existing data first
         _storage.remove_all<AccessMetricsRecord>();
 
         // Use transaction for bulk inserts
         _storage.transaction([&] {
             for (const auto& [id, statsMap] : stats.get_access_metrics()) {
-                const std::string object = get_object_name_from_id(id, satellites, grounds);
+                const std::string object = names(id);
 
                 for (const auto& metric : ALL_ACCESS_METRICS) {
                     const std::string metricStr = ACCESS_METRIC_STRINGS.at(metric);
@@ -493,13 +515,14 @@ class DatabaseOutputManager {
     template <typename T, typename U>
     void save_number_of_folds(const FoldsOfCoverage& folds, const astro::Constellation<T>& satellites, const U& grounds)
     {
+        const ObjectNames names(satellites, grounds);
         // Clear existing data first
         _storage.remove_all<FoldsRecord>();
 
         // Use transaction for bulk inserts
         _storage.transaction([&] {
             for (const auto& [id, foldsVector] : folds) {
-                const std::string object = get_object_name_from_id(id, satellites, grounds);
+                const std::string object = names(id);
 
                 auto statsVector = folds.get_stats(id).to_string_vector();
 

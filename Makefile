@@ -53,6 +53,8 @@ build_type := Release
 build_type_lower := $(shell echo $(build_type) | tr A-Z a-z)
 build_path := $(abspath ./build/$(compiler)/$(comp)/$(build_type))
 install_path := $(abspath ./install/$(compiler)/$(comp)/$(build_type))
+# Where make install links the command-line tools (trace, snapshot) so they can be run by name; empty to skip
+link_dir := $(HOME)/.local/bin
 build_tests := OFF
 build_benchmarks := OFF
 build_examples := OFF
@@ -83,6 +85,9 @@ profile: profiling install
 .PHONY: install
 install: build
 	$(CMAKE) --build $(build_path) --target install -j$(jobs)
+	@if [ -n "$(link_dir)" ] && [ "$(compiler)" != "mingw" ] && [ "$(compiler)" != "msvc" ]; then \
+		bash ./scripts/link_executables.sh $(install_path) $(link_dir); \
+	fi
 
 .PHONY: conan-install
 

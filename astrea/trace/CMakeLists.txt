@@ -147,7 +147,8 @@ endif()
 
 # Executable
 add_executable(${PROJECT_NAME}_exe ${TRACE_BASE}/drivers/main.cpp)
-set_target_properties(${PROJECT_NAME}_exe PROPERTIES VERSION ${PROJECT_VERSION} OUTPUT_NAME ${PROJECT_NAME} CLEAN_DIRECT_OUTPUT 1)
+# Installed in bin/trace/, so the libraries are two levels up in lib/
+set_target_properties(${PROJECT_NAME}_exe PROPERTIES VERSION ${PROJECT_VERSION} OUTPUT_NAME ${PROJECT_NAME} CLEAN_DIRECT_OUTPUT 1 INSTALL_RPATH "\$ORIGIN/../../lib")
 target_include_directories(${PROJECT_NAME}_exe PUBLIC ${TRACE_DIRS})
 target_link_libraries(${PROJECT_NAME}_exe PUBLIC ${PROJECT_NAME}_shared snapshot_shared)
 target_compile_options(${PROJECT_NAME}_exe PUBLIC -Wno-unused-local-typedefs -Wno-uninitialized -Wno-maybe-uninitialized)
@@ -161,7 +162,7 @@ target_link_libraries(access_resolution_study PRIVATE ${PROJECT_NAME}_shared)
 
 # Install executable
 install(TARGETS ${PROJECT_NAME}_exe
-    RUNTIME DESTINATION bin/snapshot
+    RUNTIME DESTINATION bin/${PROJECT_NAME}
 )
 
 file(MAKE_DIRECTORY ${CMAKE_INSTALL_PREFIX}/include)

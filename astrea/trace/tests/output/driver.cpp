@@ -111,7 +111,7 @@ TEST_F(OutputRegressionTest, SaveResultsPopulatesGroundLocationsTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
@@ -136,7 +136,7 @@ TEST_F(OutputRegressionTest, SaveResultsPopulatesRiseSetsTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
@@ -161,7 +161,7 @@ TEST_F(OutputRegressionTest, SaveResultsPopulatesRiseSetMetricsTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
@@ -183,7 +183,7 @@ TEST_F(OutputRegressionTest, SaveResultsPopulatesAccessMetricsTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
@@ -244,7 +244,7 @@ TEST_F(OutputRegressionTest, DatabasePersistsAcrossManagerInstances)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     // Write with first manager instance.
     {
@@ -268,7 +268,7 @@ TEST_F(OutputRegressionTest, ClearAllTablesEmptiesEveryTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
@@ -333,14 +333,20 @@ TEST_F(OutputRegressionTest, FoldsAreNonNegativeAndBoundedByConstellationSize)
 
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     const double nSats = static_cast<double>(constel.size());
-    for (const auto& [id, foldVec] : folds) {
-        for (double f : foldVec) {
-            EXPECT_GE(f, 0.0) << "Negative fold count at receiver " << id;
-            EXPECT_LE(f, nSats) << "Fold count exceeds constellation size at receiver " << id;
+    for (const auto& [id, timeAtFolds] : folds) {
+        EXPECT_LE(timeAtFolds.size(), constel.size() + 1) << "Fold count exceeds constellation size at receiver " << id;
+        Time total = Time::zero();
+        for (const Time& time : timeAtFolds) {
+            EXPECT_GE(time, Time::zero()) << "Negative time at a fold count at receiver " << id;
+            total += time;
         }
+        EXPECT_NEAR(total.numerical_value_in(s), propTime.numerical_value_in(s), 1.0e-6)
+            << "Fold times must cover the analysis window";
+        EXPECT_GE(folds.get_stats(id).min, 0.0);
+        EXPECT_LE(folds.get_stats(id).max, nSats);
     }
 }
 
@@ -422,7 +428,7 @@ TEST_F(OutputRegressionTest, RiseSetRecordCountMatchesNonEmptyAccessPairs)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     std::size_t nonEmptyPairs = 0;
     for (const auto& [idPair, risesets] : accesses)

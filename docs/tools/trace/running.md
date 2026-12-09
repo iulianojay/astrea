@@ -1,8 +1,17 @@
 # Running Trace
 
-## Building
+## Installing
 
-Trace is built with the rest of Astrea; see [Installation and Usage](../../getting_started/installation_and_usage.md). The build produces a `trace` executable in the build tree under `astrea/trace/` (for example `build/gcc/gcc-16-26/Release/astrea/trace/trace`), and `make install` copies it to `install/<compiler>/<configuration>/<build type>/bin/snapshot/trace`.
+Trace is built and installed with the rest of Astrea; see [Installation and Usage](../../getting_started/installation_and_usage.md). `make install` installs the executable to `install/<compiler>/<configuration>/<build type>/bin/trace/trace`, then links it into `~/.local/bin` so it can be run by name from anywhere:
+
+```bash
+make install
+trace --help
+```
+
+`~/.local/bin` is on the `PATH` by default on most Linux distributions. If it is not on yours, `make install` prints the line to add to your shell profile. The link points at the most recently installed build, so installing another configuration (for example `make debug install`) switches `trace` to it. To link somewhere else, pass `link_dir`, e.g. `make install link_dir=/usr/local/bin`, or pass `link_dir=` to skip linking. An existing file with the same name that is not a link is never replaced.
+
+The executable can also be run directly from the build tree, as `build/<compiler>/<configuration>/<build type>/astrea/trace/trace`.
 
 ## Running a configuration
 
@@ -11,6 +20,8 @@ Trace takes a single argument, the path to a [configuration file](configuration.
 ```bash
 trace astrea/trace/examples/brazil_revisit.json
 ```
+
+`trace --help` summarises the configuration and shows where the examples are.
 
 Relative paths in the configuration, such as the output directory, are resolved against the working directory. The example configurations in `astrea/trace/examples` use paths relative to the repository root, so run them from there.
 

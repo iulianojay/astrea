@@ -33,9 +33,10 @@ namespace trace {
 /**
  * @brief The FoldsOfCoverage class represents the folds of coverage (simultaneous accesses) for each receiver ID over time.
  *
- * It calculates the number of accesses (folds) for each receiver ID in each time step, sampled at the step's midpoint,
- * based on the provided AccessArray and time parameters. It also computes statistics for the folds of coverage for each
- * receiver ID.
+ * The number of senders with access to a receiver changes only at the rises and sets of its access windows, so the folds
+ * are computed exactly from those events rather than sampled. For each receiver, the class keeps the total time spent at
+ * each number of folds, and statistics over time: the minimum and maximum number of folds held for any length of time,
+ * the time-averaged number of folds, and nearest-rank percentiles weighted by time.
  */
 class FoldsOfCoverage {
   public:
@@ -45,65 +46,65 @@ class FoldsOfCoverage {
     FoldsOfCoverage() = default;
 
     /**
-     * @brief Constructs a FoldsOfCoverage object from an AccessArray and time parameters.
+     * @brief Constructs a FoldsOfCoverage object from an AccessArray.
      *
      * @param access The AccessArray containing the rise sets for each sender-receiver pair.
-     * @param resolution The time step; folds are sampled at the midpoint of each step from 0 to end.
-     * @param end The end time for calculating folds of coverage.
+     * @param end The end of the analysis window, which starts at 0. Windows are clipped to it.
      */
-    FoldsOfCoverage(const AccessArray& access, const Time& resolution, const Time& end);
+    FoldsOfCoverage(const AccessArray& access, const Time& end);
 
     /**
-     * @brief Iterator type for the FoldsOfCoverage.
+     * @brief Iterator type for the FoldsOfCoverage. Each element maps a receiver ID to the time it spends at each
+     * number of folds, indexed by the number of folds.
      */
-    using iterator = gtl::flat_hash_map<std::size_t, std::vector<double>>::iterator;
+    using iterator = gtl::flat_hash_map<std::size_t, std::vector<Time>>::iterator;
 
     /**
      * @brief Constant iterator type for the FoldsOfCoverage.
      */
-    using const_iterator = gtl::flat_hash_map<std::size_t, std::vector<double>>::const_iterator;
+    using const_iterator = gtl::flat_hash_map<std::size_t, std::vector<Time>>::const_iterator;
 
     /**
      * @brief Returns an iterator to the beginning of the FoldsOfCoverage.
      *
      * @return iterator An iterator to the beginning of the FoldsOfCoverage.
      */
-    iterator begin() { return _folds.begin(); }
+    iterator begin() { return _timeAtFolds.begin(); }
 
     /**
      * @brief Returns an iterator to the end of the FoldsOfCoverage.
      *
      * @return iterator An iterator to the end of the FoldsOfCoverage.
      */
-    iterator end() { return _folds.end(); }
+    iterator end() { return _timeAtFolds.end(); }
 
     /**
      * @brief Returns a constant iterator to the beginning of the FoldsOfCoverage.
      *
      * @return const_iterator A constant iterator to the beginning of the FoldsOfCoverage.
      */
-    const_iterator begin() const { return _folds.begin(); }
+    const_iterator begin() const { return _timeAtFolds.begin(); }
 
     /**
      * @brief Returns a constant iterator to the end of the FoldsOfCoverage.
      *
      * @return const_iterator A constant iterator to the end of the FoldsOfCoverage.
      */
-    const_iterator end() const { return _folds.end(); }
+    const_iterator end() const { return _timeAtFolds.end(); }
 
     /**
      * @brief Returns a constant iterator to the beginning of the FoldsOfCoverage.
      *
      * @return const_iterator A constant iterator to the beginning of the FoldsOfCoverage.
      */
-    const_iterator cbegin() const { return _folds.cbegin(); }
+    const_iterator cbegin() const { return _timeAtFolds.cbegin(); }
 
     /**
      * @brief Returns a constant iterator to the end of the FoldsOfCoverage.
      *
      * @return const_iterator A constant iterator to the end of the FoldsOfCoverage.
      */
-    const_iterator cend() const { return _folds.cend(); }
+    const_iterator cend() const { return _timeAtFolds.cend(); }
 
     /**
      * @brief Returns the statistics for a given ID.
@@ -114,7 +115,7 @@ class FoldsOfCoverage {
     const Stats<double>& get_stats(const std::size_t& id) const { return _stats.at(id); }
 
   private:
-    gtl::flat_hash_map<std::size_t, std::vector<double>> _folds; //!< Map of receiver ID to vector of folds of coverage over time.
+    gtl::flat_hash_map<std::size_t, std::vector<Time>> _timeAtFolds; //!< Map of receiver ID to the time spent at each number of folds.
     gtl::flat_hash_map<std::size_t, Stats<double>> _stats; //!< Map of receiver ID to statistics for the folds of coverage.
 };
 

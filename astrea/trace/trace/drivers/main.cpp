@@ -25,10 +25,45 @@
 using namespace astrea;
 using namespace trace;
 
+namespace {
+
+void print_usage(std::ostream& out) { out << "Usage: trace <config.json>\n       trace --help\n"; }
+
+void print_help()
+{
+    print_usage(std::cout);
+    std::cout << R"(
+Runs a coverage and revisit analysis described by a JSON configuration file: propagates a Walker
+constellation, finds when its sensors can see a grid of ground points, and reports revisit statistics.
+
+The configuration has these blocks:
+  analysis        Analysis window and time step: sim_time_days, resolution_min, epoch
+  constellation   Walker constellation: altitude_km, inclination_deg, n_sats, n_planes, phasing,
+                  anchor_raan_deg, anchor_true_anomaly_deg
+  sensors         Sensors carried by every satellite: name, fov, and an optional boresight
+  grounds         Ground grid, over a latitude/longitude box or named countries and oceans
+  output          What to save and where: outdir, db_name, print_progress, save_results, run_plotter
+  monte_carlo     Optional sweep over values of any of the settings above
+
+Relative paths in the configuration are resolved against the working directory.
+
+Examples:       )"
+              << (std::filesystem::path(_TRACE_ROOT_) / "examples").string() << R"(
+Documentation:  https://iulianojay.github.io/astrea/tools/trace/
+)";
+}
+
+} // namespace
+
 int main(int argc, char* argv[])
 {
+    if (argc == 2 && (std::string(argv[1]) == "--help" || std::string(argv[1]) == "-h")) {
+        print_help();
+        return 0;
+    }
     if (argc != 2) {
-        std::cerr << "[trace] Usage: " << argv[0] << " <config.json>\n";
+        print_usage(std::cerr);
+        std::cerr << "Run 'trace --help' for more information.\n";
         return 1;
     }
 

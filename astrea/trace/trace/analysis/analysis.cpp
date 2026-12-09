@@ -213,7 +213,7 @@ AnalysisResult run_trace_analysis(const TraceConfig& config)
     const AccessArray accesses =
         propagate_and_run_access_analysis(constellation, grid, epoch, propTime, accessResolution, printProgress);
 
-    const AnalysisResult results{ accesses, AccessStats(accesses), FoldsOfCoverage(accesses, accessResolution, propTime) };
+    const AnalysisResult results{ accesses, AccessStats(accesses), FoldsOfCoverage(accesses, propTime) };
 
     // Save results
     if (outputSettings.saveResults) {
