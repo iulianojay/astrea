@@ -61,7 +61,7 @@ struct AnalysisSettings {
 struct ConstellationSettings {
     Distance altitude;       //!< Altitude of the constellation
     Angle inclination;       //!< Inclination of the constellation
-    std::size_t nSats;       //!< Number of satellites per plane
+    std::size_t nSats;       //!< Total number of satellites (Walker T), a multiple of nPlanes
     std::size_t nPlanes;     //!< Number of planes in the constellation
     Unitless phasing;        //!< Phasing parameter for walkers
     Angle anchorRaan;        //!< Right ascension of the ascending node for the anchor satellite

@@ -183,6 +183,13 @@ nav:
             - Cartesian Vectors: examples/fundamentals/frames/cartesian_vectors.md
       - Advanced:
           - Platforms and Payloads: examples/advanced/platforms_and_payloads.md
+  - Tools:
+      - Trace:
+          - Overview: tools/trace/index.md
+          - Running Trace: tools/trace/running.md
+          - Configuration: tools/trace/configuration.md
+          - Outputs: tools/trace/outputs.md
+          - Access Analysis: tools/trace/access_analysis.md
   - Design:
       - Design: design/index.md
       - Type System: design/type_system.md
