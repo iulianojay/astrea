@@ -18,12 +18,14 @@
  */
 #pragma once
 
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <numbers>
 #include <optional>
 #include <sstream>
+#include <stdexcept>
 
 #include <gtl/phmap.hpp>
 #include <mp-units/systems/si/units.h>
@@ -211,6 +213,23 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
             make_column("longitude", &GroundTrackRecord::longitude)
         )
     );
+}
+
+/**
+ * @brief Reads back a number formatted by a stats to_string_vector.
+ *
+ * Unlike std::stod, values that underflow to a subnormal (such as a near-zero time stored at full precision) are
+ * returned as parsed rather than thrown as out of range.
+ *
+ * @throws std::invalid_argument If the text is not entirely a number.
+ */
+inline double parse_number(const std::string& text)
+{
+    const char* begin  = text.c_str();
+    char* end          = nullptr;
+    const double value = std::strtod(begin, &end);
+    if (end == begin || *end != '\0') { throw std::invalid_argument("Cannot read \"" + text + "\" as a number."); }
+    return value;
 }
 
 /**
@@ -412,9 +431,9 @@ class DatabaseOutputManager {
                         const std::string metricStr = RISE_SET_METRIC_STRINGS.at(metric);
 
                         if (idx + 2 < statsVector.size()) {
-                            double minTime = std::stod(statsVector[idx]);
-                            double avgTime = std::stod(statsVector[idx + 1]);
-                            double maxTime = std::stod(statsVector[idx + 2]);
+                            double minTime = parse_number(statsVector[idx]);
+                            double avgTime = parse_number(statsVector[idx + 1]);
+                            double maxTime = parse_number(statsVector[idx + 2]);
                             idx += 3;
 
                             // Collect percentile values
@@ -471,9 +490,9 @@ class DatabaseOutputManager {
 
                     // Parse and store min/avg/max and percentiles
                     if (statsVector.size() >= 3) {
-                        double minTime = std::stod(statsVector[0]);
-                        double avgTime = std::stod(statsVector[1]);
-                        double maxTime = std::stod(statsVector[2]);
+                        double minTime = parse_number(statsVector[0]);
+                        double avgTime = parse_number(statsVector[1]);
+                        double maxTime = parse_number(statsVector[2]);
 
                         // Collect percentiles
                         std::stringstream percentilesStream;
@@ -493,9 +512,9 @@ class DatabaseOutputManager {
                     auto hyperStatsVector = hyperStats.to_string_vector();
 
                     if (hyperStatsVector.size() >= 3) {
-                        double hyperMin = std::stod(hyperStatsVector[0]);
-                        double hyperAvg = std::stod(hyperStatsVector[1]);
-                        double hyperMax = std::stod(hyperStatsVector[2]);
+                        double hyperMin = parse_number(hyperStatsVector[0]);
+                        double hyperAvg = parse_number(hyperStatsVector[1]);
+                        double hyperMax = parse_number(hyperStatsVector[2]);
 
                         // Collect hyper percentiles
                         std::stringstream hyperPercentilesStream;
@@ -573,9 +592,9 @@ class DatabaseOutputManager {
                 auto statsVector = folds.get_stats(id).to_string_vector();
 
                 if (statsVector.size() >= 3) {
-                    double minFolds = std::stod(statsVector[0]);
-                    double avgFolds = std::stod(statsVector[1]);
-                    double maxFolds = std::stod(statsVector[2]);
+                    double minFolds = parse_number(statsVector[0]);
+                    double avgFolds = parse_number(statsVector[1]);
+                    double maxFolds = parse_number(statsVector[2]);
 
                     // Collect percentiles
                     std::stringstream percentilesStream;
