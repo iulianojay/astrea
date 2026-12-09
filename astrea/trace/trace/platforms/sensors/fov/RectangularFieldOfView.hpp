@@ -32,7 +32,7 @@ namespace trace {
  *
  * The rectangle is aligned to an along-track axis (supplied at query time), so a target is inside the field of view
  * when the angle between its projection onto the along-track/boresight plane and the boresight is within
- * the along-track half-angle, and likewise for the cross-track direction.
+ * the along-track half-angle, and likewise for the cross-track direction. Queries must supply the along-track axis.
  */
 class RectangularFieldOfView : public FieldOfView {
   public:
@@ -46,42 +46,27 @@ class RectangularFieldOfView : public FieldOfView {
 
     ~RectangularFieldOfView() = default;
 
-    using FieldOfView::contains;
-
-    /**
-     * @brief Not supported: a rectangular field of view needs the sensor orientation about the boresight.
-     *
-     * @throws std::logic_error Always.
-     */
-    bool contains(
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target
-    ) const override;
-
-    /**
-     * @brief Checks if a target is within the rectangular field of view.
-     *
-     * @param boresight The boresight vector of the sensor.
-     * @param target The target vector to check.
-     * @param alongTrack Vector defining the along-track axis. Its component along the boresight is ignored.
-     * @return true If the target is within the field of view.
-     * @return false If the target is outside the field of view.
-     */
-    bool contains(
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target,
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& alongTrack
-    ) const override;
-
     /**
      * @brief Largest off-boresight angle in the field of view, which is the angle to the corners.
      */
     Angle max_half_angle() const override { return _maxHalfAngle; }
 
+  protected:
+    /**
+     * @brief Angle by which the target is inside the rectangle.
+     *
+     * The target's along-track and cross-track angles are measured from the boresight in the planes spanned by the
+     * boresight and each axis. The margin is the smaller of the two half-angles' clearances.
+     *
+     * @throws std::logic_error If the sensor's orientation is not known, including when the along-track axis is
+     * parallel to the boresight.
+     */
+    Angle sensor_frame_margin(const SensorFrameDirection& direction, const bool isOriented) const override;
+
   private:
-    Unitless _tanHalfCrossTrack; //!< tan of the cross-track half-angle
-    Unitless _tanHalfAlongTrack; //!< tan of the along-track half-angle
-    Angle _maxHalfAngle;         //!< Off-boresight angle of the rectangle's corners
+    Angle _halfCrossTrack; //!< Cross-track half-angle
+    Angle _halfAlongTrack; //!< Along-track half-angle
+    Angle _maxHalfAngle;   //!< Off-boresight angle of the rectangle's corners
 };
 
 } // namespace trace

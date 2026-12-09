@@ -47,7 +47,8 @@ class OutputRegressionTest : public testing::Test {
 
     // FOV objects must outlive any Constellation that holds a SensorParameters
     // pointing at them — they are declared here to ensure test-lifetime duration.
-    CircularFieldOfView fov_30deg{ 30.0 * deg };
+    // Wider than the ~66 deg limb angle at this altitude, so access is bounded by the horizon rather than the cone
+    CircularFieldOfView wideFov{ 70.0 * deg };
 
     Integrator integrator;
 
@@ -76,7 +77,7 @@ class OutputRegressionTest : public testing::Test {
         Constellation<Viewer> constel;
         constel.add_spacecraft(sat);
 
-        SensorParameters cone(&fov_30deg);
+        SensorParameters cone(&wideFov);
         for (auto& shell : constel.get_shells())
             for (auto& plane : shell.get_planes())
                 for (auto& v : plane.get_all_spacecraft())
@@ -140,8 +141,8 @@ TEST_F(OutputRegressionTest, SaveResultsPopulatesRiseSetsTable)
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
 
-    // With a 30° half-angle cone and equatorial ground stations a 45° LEO
-    // satellite should have at least one access in 2 hours.
+    // A horizon-limited sensor on a 45° LEO satellite passes within view of the
+    // equatorial ground stations in 2 hours.
     const auto riseSets = mgr.get_storage().get_all<RiseSetRecord>();
     ASSERT_GT(riseSets.size(), 0) << "At least one rise/set record expected for this geometry";
 

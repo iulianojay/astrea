@@ -37,7 +37,6 @@ set(TRACE_SOURCES
     ${TRACE_BASE}/platforms/sensors/Antenna.cpp
     ${TRACE_BASE}/platforms/sensors/Sensor.cpp
 
-    ${TRACE_BASE}/platforms/sensors/fov/FieldOfView.cpp
     ${TRACE_BASE}/platforms/sensors/fov/CircularFieldOfView.cpp
     ${TRACE_BASE}/platforms/sensors/fov/PolygonalFieldOfView.cpp
     ${TRACE_BASE}/platforms/sensors/fov/RectangularFieldOfView.cpp
@@ -84,6 +83,7 @@ set(TRACE_HEADERS
     ${TRACE_BASE}/platforms/vehicles/Viewer.hpp
 
     ${TRACE_BASE}/risesets/AccessArray.hpp
+    ${TRACE_BASE}/risesets/margin_rise_sets.hpp
     ${TRACE_BASE}/risesets/RiseSetArray.hpp
     ${TRACE_BASE}/risesets/riseset_utils.hpp
 
