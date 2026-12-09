@@ -5,7 +5,7 @@ revisit gap, visibility) is aggregated across the points with several statistics
 default), and every metric/statistic pair is plotted against the swept parameters: a line for one parameter, a heatmap
 for two, and a grid of heatmaps for three or more.
 
-Usage: python monte_carlo.py <results> [--outdir <dir>] [--stats min,mean,median,p95,max]
+Usage: python monte_carlo.py <results> [--outdir <dir>] [--stats min,mean,median,p95,max] [--markers]
 where <results> is the sweep's results database, or the directory containing it.
 """
 
@@ -25,7 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from results_db import find_database, list_runs, read_run
+from results_db import find_database, list_runs, read_all_runs, read_run
 
 GAP_PERCENTILES = (1, 5, 10, 25, 50, 75, 90, 95, 99)
 DEFAULT_STATS = ("min", "mean", "median", "p95", "max")
@@ -151,6 +151,19 @@ def _aggregate(values: np.ndarray, function: Callable[[np.ndarray], float]) -> f
     return function(finite) if finite.size else np.nan
 
 
+# The rows of each results table that the summary uses: name -> (table, columns, filter)
+SUMMARY_TABLES = {
+    "ground": ("ground_locations", "name", ""),
+    "folds": ("folds", "object, max_folds, avg_folds", ""),
+    "access": ("access_metrics", "object, metric_type, time_value", ""),
+    "gaps": (
+        "receiver_rise_set_metrics",
+        "object, percentiles",
+        "metric_type = 'GAP' AND stat_type = 'BASIC'",
+    ),
+}
+
+
 def summarize_run(
     db_path: str, run: int = 0, stats: Sequence[str] = DEFAULT_STATS
 ) -> dict:
@@ -159,21 +172,21 @@ def summarize_run(
     Points with no access are absent from the metric tables, so they count as zero for folds and visibility, and are
     left out of the time-to-access and gap statistics, which are undefined for them.
     """
-    parsed = [parse_stat(stat) for stat in stats]
     with closing(sqlite3.connect(db_path)) as conn:
-        ground = read_run(conn, "ground_locations", run, "name")
-        names = sorted(set(ground["name"])) if "name" in ground else []
-        folds = read_run(conn, "folds", run, "object, max_folds, avg_folds")
-        access = read_run(
-            conn, "access_metrics", run, "object, metric_type, time_value"
-        )
-        gaps = read_run(
-            conn,
-            "receiver_rise_set_metrics",
-            run,
-            "object, percentiles",
-            "metric_type = 'GAP' AND stat_type = 'BASIC'",
-        )
+        tables = {
+            name: read_run(conn, table, run, columns, where)
+            for name, (table, columns, where) in SUMMARY_TABLES.items()
+        }
+    return _summarize_tables(tables, stats)
+
+
+def _summarize_tables(tables: dict[str, pd.DataFrame], stats: Sequence[str]) -> dict:
+    """Reduce one run's rows of SUMMARY_TABLES to the scalar columns of metric_columns(stats)."""
+    parsed = [parse_stat(stat) for stat in stats]
+    ground, folds, access, gaps = (
+        tables[name].copy() for name in ("ground", "folds", "access", "gaps")
+    )
+    names = sorted(set(ground["name"])) if "name" in ground else []
 
     summary = {column: np.nan for column in metric_columns(stats)}
     if not names:
@@ -232,15 +245,27 @@ def build_summary(
     db_path: str, stats: Sequence[str] = DEFAULT_STATS
 ) -> tuple[pd.DataFrame, list[str]]:
     """One row per run: the swept parameter values followed by the metrics. Also returns the parameter names."""
+    # Each table is read once and split by run, since selecting each run separately rescans the table every time
     with closing(sqlite3.connect(db_path)) as conn:
         runs = list_runs(conn)
+        by_run = {}
+        for name, (table, columns, where) in SUMMARY_TABLES.items():
+            frame = read_all_runs(conn, table, columns, where)
+            groups = dict(tuple(frame.groupby("run"))) if not frame.empty else {}
+            empty = frame.drop(columns="run").iloc[0:0] if not frame.empty else frame
+            by_run[name] = (groups, empty)
+
     params: list[str] = []
     rows = []
     for run, parameters in runs:
         for chain in parameters:
             if chain not in params:
                 params.append(chain)
-        rows.append({"run": run, **parameters, **summarize_run(db_path, run, stats)})
+        tables = {
+            name: groups[run].drop(columns="run") if run in groups else empty
+            for name, (groups, empty) in by_run.items()
+        }
+        rows.append({"run": run, **parameters, **_summarize_tables(tables, stats)})
     return pd.DataFrame(rows), params
 
 
@@ -278,14 +303,14 @@ def _lookup(summary: pd.DataFrame, params: list[str], metric: str) -> dict:
     return dict(zip(keys, summary[metric]))
 
 
-def _plot_line(summary, param, metric, title, ylabel, outdir) -> str:
+def _plot_line(summary, param, metric, title, ylabel, outdir, markers=False) -> str:
     values = _axis_values(summary, param)
     y = [_lookup(summary, [param], metric).get((_key(v),), np.nan) for v in values]
     numeric = _is_numeric(values)
     x = values if numeric else list(range(len(values)))
 
     fig, ax = plt.subplots(figsize=(8, 5))
-    ax.plot(x, y, marker="o", markersize=3, linewidth=0.8)
+    ax.plot(x, y, marker="o" if markers else None, markersize=3, linewidth=0.8)
     if not numeric:
         ax.set_xticks(x)
         ax.set_xticklabels([_label(v) for v in values], rotation=30, ha="right")
@@ -390,19 +415,37 @@ def _plot_heatmaps(summary, swept, metric, title, ylabel, outdir) -> str:
     return _save(fig, outdir, metric)
 
 
+def figure_name(metric: str) -> str:
+    """File name of a metric's figure: the summary column, without the unit that the figure chooses itself."""
+    return metric.replace("_hours", "") + ".png"
+
+
 def _save(fig, outdir: str, metric: str) -> str:
-    path = os.path.join(outdir, f"monte_carlo_{metric}.png")
+    path = os.path.join(outdir, figure_name(metric))
     fig.savefig(path, format="png", dpi=200, bbox_inches="tight")
     plt.close(fig)
     return path
 
 
+def is_summary_figure(name: str) -> bool:
+    """Whether a file name is one this script writes, with any statistic, or wrote with the earlier monte_carlo_ prefix."""
+    if not name.endswith(".png"):
+        return False
+    stem = name[: -len(".png")]
+    if stem.startswith("monte_carlo_") or stem in (COVERAGE, REVISIT):
+        return True
+    return any(
+        stem.startswith(figure_name(metric)[: -len(".png")] + "_") for metric in POINT_METRICS
+    )
+
+
 def clear_previous_plots(outdir: str) -> int:
-    """Remove monte_carlo_*.png figures left by an earlier run, e.g. one that used different statistics."""
+    """Remove summary figures left by an earlier run, e.g. one that used different statistics."""
     removed = 0
-    for path in glob.glob(os.path.join(outdir, "monte_carlo_*.png")):
-        os.remove(path)
-        removed += 1
+    for path in glob.glob(os.path.join(outdir, "*.png")):
+        if is_summary_figure(os.path.basename(path)):
+            os.remove(path)
+            removed += 1
     return removed
 
 
@@ -411,8 +454,9 @@ def plot_monte_carlo(
     params: list[str],
     outdir: str,
     stats: Sequence[str] = DEFAULT_STATS,
+    markers: bool = False,
 ) -> list[str]:
-    """Write one figure per metric and statistic and return their paths."""
+    """Write one figure per metric and statistic and return their paths. markers marks each run on line plots."""
     os.makedirs(outdir, exist_ok=True)
     swept = swept_parameters(summary, params)
     if not swept:
@@ -433,7 +477,7 @@ def plot_monte_carlo(
             ylabel = f"{TIME_LABEL} ({unit})"
         if len(swept) == 1:
             written.append(
-                _plot_line(figure_data, swept[0], column, title, ylabel, outdir)
+                _plot_line(figure_data, swept[0], column, title, ylabel, outdir, markers)
             )
         else:
             written.append(
@@ -463,6 +507,11 @@ def main() -> None:
         default=",".join(DEFAULT_STATS),
         help="Comma-separated statistics across ground points: min, max, mean, std, median or pN (default: %(default)s).",
     )
+    parser.add_argument(
+        "--markers",
+        action="store_true",
+        help="Mark each run on line plots (off by default, since large sweeps make them unreadable).",
+    )
     args = parser.parse_args()
 
     stats = [stat for stat in args.stats.split(",") if stat.strip()]
@@ -478,7 +527,7 @@ def main() -> None:
     print(
         f"\t Summarised {len(summary)} runs; plotting {', '.join(swept_parameters(summary, params)) or 'nothing'}..."
     )
-    for path in plot_monte_carlo(summary, params, outdir, stats):
+    for path in plot_monte_carlo(summary, params, outdir, stats, args.markers):
         print(f"\t Wrote {path}")
 
 

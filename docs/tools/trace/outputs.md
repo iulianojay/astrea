@@ -17,7 +17,8 @@ Every run of a [Monte Carlo sweep](running.md#monte-carlo-sweeps) writes to the 
 ├── <config>.json                Copy of the configuration file, including the monte_carlo block
 └── plots/
     ├── monte_carlo_summary.csv  One row of summary metrics per run
-    └── monte_carlo_*.png        Each metric plotted against the swept parameters
+    ├── <metric>_<stat>.png      Each metric plotted against the swept parameters, e.g. gap_p95_max.png
+    └── <parameters>/            Maps of one run drawn by hand, e.g. constellation-altitude_km=550/
 ```
 
 ## Results database
@@ -49,6 +50,6 @@ The revisit gap maps show nearest-rank percentiles of the complete gaps between 
 
 The mean time to access map uses the same display smoothing and preserves missing-data regions. Smoothing does not change the stored results.
 
-For a sweep, every run is reduced to scalar metrics over its grid: the fraction of points with any access, the fraction visited at least twice, and, for folds of coverage, mean time to access, the 95th percentile revisit gap and average daily visibility, the minimum, mean, median, 95th percentile and maximum across the grid points. Each metric is plotted against the swept parameters: as a line for one parameter, a heatmap for two, and a grid of heatmaps for three or more. The statistics can be changed by running the [sweep plotter](running.md#plotting) by hand with `--stats`. Maps of any one run of a sweep can be drawn by running the map plotter by hand with `--run`.
+For a sweep, every run is reduced to scalar metrics over its grid: the fraction of points with any access, the fraction visited at least twice, and, for folds of coverage, mean time to access, the 95th percentile revisit gap and average daily visibility, the minimum, mean, median, 95th percentile and maximum across the grid points. Each metric is plotted against the swept parameters: as a line for one parameter, a heatmap for two, and a grid of heatmaps for three or more. The statistics can be changed by running the [sweep plotter](running.md#plotting) by hand with `--stats`, and `--markers` marks each run on the line plots. Maps of any one run of a sweep can be drawn by running the map plotter by hand with `--run`. They go in a subfolder of `plots` named after the run's swept parameters, as `chain=value` pairs separated by commas.
 
 See [Running Trace](running.md#plotting) for the plotters' requirements.

@@ -131,6 +131,15 @@ inline auto make_database_storage(const std::filesystem::path& dbPath)
     using namespace sqlite_orm;
     return make_storage(
         dbPath.string(),
+        // Readers select one run at a time, which would otherwise scan every run's rows
+        make_index("rise_sets_run", &RiseSetRecord::run),
+        make_index("rise_set_metrics_run", &RiseSetMetricsRecord::run),
+        make_index("receiver_rise_set_metrics_run", &ReceiverRiseSetMetricsRecord::run),
+        make_index("access_metrics_run", &AccessMetricsRecord::run),
+        make_index("folds_run", &FoldsRecord::run),
+        make_index("ground_locations_run", &GroundLocationRecord::run),
+        make_index("ground_track_run", &GroundTrackRecord::run),
+
         make_table(
             "runs",
             make_column("run", &RunRecord::run, primary_key()),

@@ -8,6 +8,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 from scipy.interpolate import griddata
+from results_db import default_plot_dir
 from tracer import Tracer, _gap_percentile_hours, _region_mask, _smooth_metric_grid
 
 
@@ -136,6 +137,36 @@ class RunSelectionTest(unittest.TestCase):
             outdir = os.path.join(tmp, "plots")
             self.assertEqual(list(Tracer(path, outdir).read_access_metrics_data()["time_value"]), [10.0])
             self.assertEqual(list(Tracer(tmp, outdir, run=1).read_access_metrics_data()["time_value"]), [20.0, 30.0])
+
+
+class RunPlotDirTest(unittest.TestCase):
+    def test_run_of_a_sweep_plots_into_a_folder_named_after_its_parameters(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "results.db")
+            with closing(sqlite3.connect(path)) as conn:
+                conn.execute("CREATE TABLE runs (run INTEGER PRIMARY KEY, parameters TEXT, config TEXT)")
+                conn.executemany(
+                    "INSERT INTO runs VALUES (?, ?, '{}')",
+                    [
+                        (0, '{"constellation-altitude_km": 550.5, "sensors-0-name": "left"}'),
+                        (1, '{"sensors-0-fov": {"type": "circular", "half_cone_angle_deg": 10}}'),
+                    ],
+                )
+                conn.commit()
+            plots = os.path.join(tmp, "plots")
+            self.assertEqual(
+                default_plot_dir(path, 0), os.path.join(plots, "constellation-altitude_km=550.5,sensors-0-name=left")
+            )
+            self.assertEqual(
+                default_plot_dir(path, 1),
+                os.path.join(plots, "sensors-0-fov=__type___circular_,_half_cone_angle_deg__10_"),
+            )
+
+    def test_single_run_plots_into_the_plots_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "results.db")
+            sqlite3.connect(path).close()
+            self.assertEqual(default_plot_dir(path, 0), os.path.join(tmp, "plots"))
 
 
 class RegionMaskTest(unittest.TestCase):

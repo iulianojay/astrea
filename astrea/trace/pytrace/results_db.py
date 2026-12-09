@@ -8,7 +8,9 @@ are read as a single run.
 import glob
 import json
 import os
+import re
 import sqlite3
+from contextlib import closing
 
 import pandas as pd
 
@@ -47,6 +49,23 @@ def read_run(
         return pd.DataFrame()
 
 
+def read_all_runs(
+    conn: sqlite3.Connection, table: str, columns: str, where: str = ""
+) -> pd.DataFrame:
+    """Rows of every run from a results table in one pass, with a run column (0 for a table without one)."""
+    has_run = has_column(conn, table, "run")
+    query = f"SELECT {'run, ' if has_run else ''}{columns} FROM {table}"
+    if where:
+        query += f" WHERE {where}"
+    try:
+        frame = pd.read_sql_query(query, conn)
+    except (pd.errors.DatabaseError, sqlite3.DatabaseError):
+        return pd.DataFrame()
+    if not has_run:
+        frame.insert(0, "run", 0)
+    return frame
+
+
 def list_runs(conn: sqlite3.Connection) -> list[tuple[int, dict]]:
     """Each run's index and swept parameters, in run order. A database without a runs table holds the single run 0."""
     try:
@@ -54,3 +73,23 @@ def list_runs(conn: sqlite3.Connection) -> list[tuple[int, dict]]:
     except sqlite3.DatabaseError:
         return [(0, {})]
     return [(run, json.loads(parameters) if parameters else {}) for run, parameters in rows]
+
+
+def run_label(parameters: dict) -> str:
+    """Folder name for a run's plots, from its swept parameters, e.g. "constellation-altitude_km=550".
+
+    Pairs are joined with "," in the order given, and characters that are unsafe in file names are replaced with "_".
+    """
+    text = ",".join(
+        f"{chain}={value if isinstance(value, (int, float, str)) else json.dumps(value, separators=(',', ':'))}"
+        for chain, value in parameters.items()
+    )
+    return re.sub(r"[^A-Za-z0-9._=,+-]", "_", text)
+
+
+def default_plot_dir(db_path: str, run: int) -> str:
+    """Plots go in a plots directory beside the database; a run of a sweep gets a subfolder named after its parameters."""
+    plots = os.path.join(os.path.dirname(os.path.abspath(db_path)), "plots")
+    with closing(sqlite3.connect(db_path)) as conn:
+        parameters = dict(list_runs(conn)).get(run, {})
+    return os.path.join(plots, run_label(parameters)) if parameters else plots

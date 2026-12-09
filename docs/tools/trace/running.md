@@ -60,11 +60,12 @@ When both `save_results` and `run_plotter` are enabled, Trace plots maps of the 
 The plotters can also be run by hand on existing results:
 
 ```bash
-# Maps of one run, written to a plots directory beside the database by default
+# Maps of one run, written to a plots directory beside the database by default, in a subfolder named after the
+# run's swept parameters for a run of a sweep
 uv run --no-project --python 3.13 --with basemap --with basemap-data-hires --with pandas --with scipy --with matplotlib \
     python astrea/trace/pytrace/tracer.py <database or its directory> [--run <run>] [--outdir <dir>]
 
 # Summary of a sweep, written to a plots directory beside the database by default
 uv run --no-project --python 3.13 --with pandas --with matplotlib \
-    python astrea/trace/pytrace/monte_carlo.py <database or its directory> [--outdir <dir>] [--stats min,mean,median,p95,max]
+    python astrea/trace/pytrace/monte_carlo.py <database or its directory> [--outdir <dir>] [--stats min,mean,median,p95,max] [--markers]
 ```

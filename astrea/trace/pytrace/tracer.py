@@ -17,7 +17,7 @@ from scipy.interpolate import griddata
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 from matplotlib.colors import Normalize as norm
-from results_db import find_database, read_run
+from results_db import default_plot_dir, find_database, read_run
 
 ASTREA_ROOT = os.getenv("ASTREA_ROOT")
 
@@ -756,7 +756,10 @@ if __name__ == "__main__":
     argparser.add_argument(
         "--outdir",
         type=str,
-        help="The output directory for the plots (default: a plots directory beside the database).",
+        help=(
+            "The output directory for the plots (default: a plots directory beside the database, with a subfolder "
+            "named after the run's parameters for a run of a Monte Carlo sweep)."
+        ),
         default=None,
     )
     argparser.add_argument(
@@ -768,7 +771,7 @@ if __name__ == "__main__":
     args = argparser.parse_args()
 
     dbPath = find_database(args.results)
-    outDir = args.outdir or os.path.join(os.path.dirname(os.path.abspath(dbPath)), "plots")
+    outDir = args.outdir or default_plot_dir(dbPath, args.run)
 
     tracer = Tracer(dbPath, outDir, args.run)
 

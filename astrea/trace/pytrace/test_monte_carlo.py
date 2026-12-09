@@ -5,7 +5,9 @@ import sqlite3
 import tempfile
 import unittest
 from contextlib import closing
+from unittest.mock import patch
 
+import monte_carlo
 import numpy as np
 import pandas as pd
 from monte_carlo import (
@@ -203,15 +205,31 @@ class PlotMonteCarloTest(unittest.TestCase):
     def test_one_swept_parameter_makes_a_line_plot_per_metric_and_statistic(self):
         _, _, files = self.plot([{"alt": 500}, {"alt": 510}, {"alt": 520}])
         self.assertEqual(len(files), self.FIGURES)
-        self.assertIn("monte_carlo_gap_p95_hours_p95.png", files)
-        self.assertIn("monte_carlo_coverage_fraction.png", files)
-        self.assertIn("monte_carlo_revisit_fraction.png", files)
+        self.assertIn("gap_p95_p95.png", files)
+        self.assertIn("mtta_mean.png", files)
+        self.assertIn("coverage_fraction.png", files)
+        self.assertIn("revisit_fraction.png", files)
+
+    def test_line_plots_mark_runs_only_when_asked(self):
+        markers = []
+        original = monte_carlo.plt.Axes.plot
+
+        def record(ax, *args, **kwargs):
+            markers.append(kwargs.get("marker"))
+            return original(ax, *args, **kwargs)
+
+        with patch.object(monte_carlo.plt.Axes, "plot", record), tempfile.TemporaryDirectory() as tmp:
+            summary, params = build_summary(write_sweep(tmp, [{"alt": 500}, {"alt": 510}]), ("max",))
+            plot_monte_carlo(summary, params, os.path.join(tmp, "plain"), ("max",))
+            plot_monte_carlo(summary, params, os.path.join(tmp, "marked"), ("max",), markers=True)
+        figures = 2 + 4
+        self.assertEqual(markers, [None] * figures + ["o"] * figures)
 
     def test_custom_statistics_choose_the_figures(self):
         _, _, files = self.plot([{"alt": 500}, {"alt": 510}], stats=("max",))
         self.assertEqual(len(files), 2 + 4)
-        self.assertIn("monte_carlo_folds_max.png", files)
-        self.assertNotIn("monte_carlo_folds_mean.png", files)
+        self.assertIn("folds_max.png", files)
+        self.assertNotIn("folds_mean.png", files)
 
     def test_two_and_three_swept_parameters_make_heatmaps(self):
         two = [{"alt": a, "n": n} for a in (500, 510, 520) for n in (2, 4)]
@@ -270,12 +288,14 @@ class ChooseTimeUnitTest(unittest.TestCase):
 
 
 class ClearPreviousPlotsTest(unittest.TestCase):
-    def test_removes_only_monte_carlo_figures(self):
+    def test_removes_only_summary_figures(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ["monte_carlo_folds_max.png", "monte_carlo_old_stat.png", "monte_carlo_summary.csv", "ground_track.png"]:
+            ours = ["folds_max.png", "gap_p95_p99.png", "coverage_fraction.png", "monte_carlo_old_stat.png"]
+            theirs = ["monte_carlo_summary.csv", "ground_track.png", "avg_folds_of_coverage.png", "mean_time_to_access.png"]
+            for name in ours + theirs:
                 open(os.path.join(tmp, name), "w").close()
-            self.assertEqual(clear_previous_plots(tmp), 2)
-            self.assertEqual(sorted(os.listdir(tmp)), ["ground_track.png", "monte_carlo_summary.csv"])
+            self.assertEqual(clear_previous_plots(tmp), len(ours))
+            self.assertEqual(sorted(os.listdir(tmp)), sorted(theirs))
 
 
 if __name__ == "__main__":
