@@ -2150,6 +2150,13 @@ JulianDate astrea::astro::epoch_to_julian_date (
 
 
 
+**Exception:**
+
+
+* `std::invalid_argument` If the epoch does not match the format or contains unparsed trailing characters. 
+
+
+
 
         
 

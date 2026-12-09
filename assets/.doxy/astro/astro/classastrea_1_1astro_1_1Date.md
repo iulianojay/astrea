@@ -175,6 +175,13 @@ inline astrea::astro::Date::Date (
 
 
 
+**Exception:**
+
+
+* `std::invalid_argument` If the epoch does not match the format or contains unparsed trailing characters. 
+
+
+
 
         
 
@@ -326,6 +333,9 @@ template<typename Clock_T>
 inline std::chrono::time_point< Clock_T > astrea::astro::Date::in_clock () const
 ```
 
+
+
+Clocks with floating-point durations receive the full-precision value. Clocks with integer durations are rounded to their own resolution.
 
 
 

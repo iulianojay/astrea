@@ -16,6 +16,7 @@
 * `#include <iomanip>`
 * `#include <iostream>`
 * `#include <sstream>`
+* `#include <stdexcept>`
 * `#include <mp-units/math.h>`
 * `#include <astro/systems/celestial_bodies/Earth/Earth.hpp>`
 * `#include <astro/utilities/conversions.hpp>`

@@ -6412,6 +6412,10 @@ You're not viewing the latest version.
 <li><code>epoch</code> The <a href="../namespaceastrea_1_1astro/#typedef-juliandate"><strong>JulianDate</strong></a> to initialize the <a href="./"><strong>Date</strong></a> object. </li>
 <li><code>format</code> The format of the date string, default is "%Y-%m-%d %H:%M:%S". </li>
 </ul>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::invalid_argument</code> If the epoch does not match the format or contains unparsed trailing characters. </li>
+</ul>
 <hr>
 
 <h3 id="function-body_sidereal_time">function body_sidereal_time<a class="headerlink" href="#function-body_sidereal_time" title="Permanent link">&para;</a></h3>
@@ -6465,6 +6469,7 @@ You're not viewing the latest version.
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Clock_T</span><span class="o">&gt;</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">time_point</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Clock_T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Date</span><span class="o">::</span><span class="n">in_clock</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
+<p>Clocks with floating-point durations receive the full-precision value. Clocks with integer durations are rounded to their own resolution.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Clock_T</code> The clock type to convert to. </li>

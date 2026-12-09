@@ -9159,7 +9159,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.cpp" line="33" column="1" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="33" bodyend="37"/>
+        <location file="astrea/astro/astro/time/Date.cpp" line="34" column="1" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="34" bodyend="38"/>
       </memberdef>
       <memberdef kind="function" id="Date_8cpp_1a5244bfb04dac3f4898fed19b9b15ef41" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref></type>
@@ -9199,11 +9199,20 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
 </parameterlist>
 <simplesect kind="return"><para><ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref> The <ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref> representation of the input date. </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the epoch does not match the format or contains unparsed trailing characters. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.cpp" line="87" column="12" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="87" bodyend="98" declfile="astrea/astro/astro/time/Date.hpp" declline="44" declcolumn="12"/>
+        <location file="astrea/astro/astro/time/Date.cpp" line="88" column="12" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="88" bodyend="103" declfile="astrea/astro/astro/time/Date.hpp" declline="45" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="Date_8cpp_1a340203ee85c903564b934f035fd71104" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Angle</type>
@@ -9244,7 +9253,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.cpp" line="104" column="7" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="104" bodyend="131" declfile="astrea/astro/astro/time/Date.hpp" declline="55" declcolumn="7"/>
+        <location file="astrea/astro/astro/time/Date.cpp" line="109" column="7" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="109" bodyend="136" declfile="astrea/astro/astro/time/Date.hpp" declline="56" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="variant__util_8hpp_1aa38abfa35ca406c322cd7faa9df214bf" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>

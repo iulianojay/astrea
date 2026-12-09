@@ -28,6 +28,7 @@
 #include <iomanip>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
 
 #include <mp-units/math.h>
 
@@ -98,13 +99,17 @@ JulianDate epoch_to_julian_date(const std::string& epoch, const std::string form
 {
     using namespace std::chrono;
 
-    // Stream date string into time point
+    // Stream date string into time point. Microseconds lets %S read up to 6 fractional digits without the
+    // narrow year range of nanoseconds.
     std::istringstream epochStream{ epoch };
-    sys_time<std::chrono::milliseconds> systemTime;
+    sys_time<std::chrono::microseconds> systemTime;
     epochStream >> std::chrono::parse(format, systemTime);
+    if (epochStream.fail() || !(epochStream >> std::ws).eof()) {
+        throw std::invalid_argument(std::format("Failed to parse epoch \"{}\" with format \"{}\".", epoch, format));
+    }
 
     // Convert with clock cast
-    return round<std::chrono::milliseconds>(clock_cast<JulianDateClock>(systemTime));
+    return clock_cast<JulianDateClock>(systemTime);
 }
 
 
