@@ -13,6 +13,7 @@
 
 #include <trace/risesets/riseset_utils.hpp>
 
+#include <format>
 #include <fstream>
 #include <limits>
 #include <sstream>
@@ -30,10 +31,8 @@ namespace trace {
 
 std::string to_formatted_string(Time t)
 {
-    std::ostringstream out;
-    out.precision(1);
-    out << std::fixed << t.numerical_value_in(mp_units::si::unit_symbols::s);
-    return std::move(out).str();
+    // The shortest decimal that reads back as exactly the same value, so stored times lose no precision
+    return std::format("{}", t.numerical_value_in(mp_units::si::unit_symbols::s));
 }
 
 RiseSetArray riseset_union(const RiseSetArray& a, const RiseSetArray& b)

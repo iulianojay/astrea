@@ -21,7 +21,7 @@ A [Monte Carlo sweep](running.md#monte-carlo-sweeps) writes one such directory p
 
 ## Results database
 
-Ground points are named by their coordinates and satellites by their names. Times are in seconds from the epoch, stored to 0.1 s.
+Ground points are named by their coordinates and satellites by their names. Times are in seconds from the epoch, stored at full precision.
 
 | Table | Contents |
 | --- | --- |

@@ -152,6 +152,11 @@ target_include_directories(${PROJECT_NAME}_exe PUBLIC ${TRACE_DIRS})
 target_link_libraries(${PROJECT_NAME}_exe PUBLIC ${PROJECT_NAME}_shared snapshot_shared)
 target_compile_options(${PROJECT_NAME}_exe PUBLIC -Wno-unused-local-typedefs -Wno-uninitialized -Wno-maybe-uninitialized)
 
+# Studies: standalone drivers that are not built by default or run with the tests. Each is run by its own script.
+add_executable(access_resolution_study EXCLUDE_FROM_ALL ${CMAKE_CURRENT_LIST_DIR}/studies/access_resolution/main.cpp)
+target_include_directories(access_resolution_study PRIVATE ${TRACE_DIRS})
+target_link_libraries(access_resolution_study PRIVATE ${PROJECT_NAME}_shared)
+
 # add_custom_target          (${PROJECT_NAME}_exe_symlink ALL COMMAND ${CMAKE_COMMAND} -E create_symlink ${PROJECT_NAME}_exe ${PROJECT_NAME})
 
 # Install executable

@@ -203,3 +203,13 @@ TEST(RiseSetUtilities, DifferenceEmpty)
     c    = riseset_difference(b, a);
     ASSERT_EQ(c, cExp);
 }
+
+TEST(RiseSetUtilities, FormattedTimesKeepFullPrecision)
+{
+    using mp_units::si::unit_symbols::ms;
+
+    const Time refinedEdge = 1766.3001234567 * s;
+    EXPECT_EQ(std::stod(to_formatted_string(refinedEdge)) * s, refinedEdge);
+    EXPECT_EQ(to_formatted_string(1.5 * s), "1.5");
+    EXPECT_EQ(to_formatted_string(250.0 * ms), "0.25");
+}

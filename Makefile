@@ -247,6 +247,10 @@ rerun_tests:
 run_benchmarks:
 	sh ./scripts/run_benchmarks.sh
 
+.PHONY: access_resolution_study
+access_resolution_study:
+	bash ./scripts/run_access_resolution_study.sh $(build_path)
+
 .PHONY: run_examples
 run_examples:
 	sh ./scripts/run_examples.sh

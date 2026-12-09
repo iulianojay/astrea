@@ -190,6 +190,7 @@ nav:
           - Configuration: tools/trace/configuration.md
           - Outputs: tools/trace/outputs.md
           - Access Analysis: tools/trace/access_analysis.md
+          - Access Resolution Benchmark: tools/trace/access_resolution_report.md
   - Design:
       - Design: design/index.md
       - Type System: design/type_system.md

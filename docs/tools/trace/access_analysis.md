@@ -40,22 +40,16 @@ the time the ground track takes to cross the sensor footprint's radius, where $\
 | Step | What to expect |
 | --- | --- |
 | Up to $2\,T_c$ | Essentially every access is found. The only misses seen were sub-second grazes of the footprint edge. |
-| $2$ to $4\,T_c$ | Short accesses start to be lost (70&ndash;98% of all windows found in the runs below). |
+| $2$ to $4\,T_c$ | Short accesses start to be lost (70&ndash;98% of all windows found in the benchmark). |
 | Beyond $4\,T_c$ | Most accesses shorter than the step are lost. Only accesses longer than the step are guaranteed. |
 
 ### Measurements
 
-These were measured for 12 satellites at 7000 km and 53&deg; inclination over a 3&deg; grid between &plusmn;60&deg; latitude for 6 hours, with nadir cones of three sizes. The reference windows come from a 1 s run, with every edge checked by bisecting an independent brute-force visibility test (`Sensor::contains` plus the horizon, evaluated directly from the ephemeris) to 10 &micro;s. The table gives the share of reference windows found, with the step as a multiple of $T_c$ in brackets:
+The [Access Resolution Benchmark](access_resolution_report.md) measures these effects on a LEO constellation with nadir cones of three sizes, against windows found by an independent brute-force visibility test. It reports, for each step, the share of windows found by access duration, the edge error and the runtime, and is regenerated with `make access_resolution_study`.
 
-| Cone half-angle ($T_c$) | 10 s | 30 s | 60 s | 120 s | 300 s |
-| --- | --- | --- | --- | --- | --- |
-| 10&deg; (16 s) | 99.98% (0.6) | 99.98% (1.9) | 97.8% (3.8) | 22.2% (7.5) | 10.1% (19) |
-| 30&deg; (53 s) | 100% (0.2) | 100% (0.6) | 100% (1.1) | 95.7% (2.3) | 31.7% (5.6) |
-| 50&deg; (117 s) | 100% (0.1) | 100% (0.3) | 100% (0.5) | 99.997% (1.0) | 70.5% (2.6) |
+In those runs, for steps up to $2\,T_c$ the median edge error was a few milliseconds and the 99th percentile a few tens of milliseconds. That is at the level of the ephemeris' own interpolation between propagated states, since edges are located on an interpolation of the sampled geometry. The largest errors, up to several hundred milliseconds, were on grazing passes where the target barely enters the field of view and the edge time is very sensitive to the geometry. Beyond $2\,T_c$ the edge error grows quickly.
 
-Edges are located to the edge tolerance on an interpolation of the sampled geometry, so their accuracy is limited by how well that interpolation matches the ephemeris. For steps up to $2\,T_c$, the median edge differed from the brute-force edge by 0.5&ndash;3.7 ms and the 99th percentile by 4&ndash;34 ms, which is at the level of the ephemeris' own interpolation between propagated states. The largest differences, up to several hundred milliseconds, were on grazing passes where the target barely enters the field of view and the edge time is very sensitive to the geometry. Beyond $2\,T_c$ the edge error grows quickly, to a 74&ndash;290 ms median at a 300 s step for the 30&deg; and 50&deg; cones.
-
-Coarser steps are faster, but the edge refinement means runtime does not fall in proportion: for the 50&deg; cone, a 1 s step took 0.76 s and a 60 s step 0.085 s.
+Coarser steps are faster, but the edge refinement means runtime does not fall in proportion to the step.
 
 !!! note
-    In Trace, `resolution_min` is also the propagation step, and the [results database](outputs.md#results-database) stores times to 0.1 s.
+    In Trace, `resolution_min` is also the propagation step.
