@@ -20,6 +20,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <numbers>
 #include <optional>
 #include <vector>
 
@@ -143,6 +144,8 @@ std::optional<MarginSample<Margin>> find_brief_excursion(
     const Time& tolerance
 )
 {
+    using namespace mp_units;
+
     // Orient the margin so it is non-negative in the current state and an excursion is a dip below zero
     const bool visible  = is_visible(start.margin);
     const auto oriented = [visible](const Margin& margin) { return visible ? margin : -margin; };
@@ -152,9 +155,7 @@ std::optional<MarginSample<Margin>> find_brief_excursion(
     const Margin gStart    = oriented(start.margin);
     const Margin gEnd      = oriented(end.margin);
     const Margin gNext     = oriented(next.margin);
-    if (!mp_units::isfinite(gPrevious) || !mp_units::isfinite(gStart) || !mp_units::isfinite(gEnd) || !mp_units::isfinite(gNext)) {
-        return std::nullopt;
-    }
+    if (!isfinite(gPrevious) || !isfinite(gStart) || !isfinite(gEnd) || !isfinite(gNext)) { return std::nullopt; }
 
     // The dip can only be inside the interval if the margin falls into it and rises out of it
     const auto slopeIn  = (gStart - gPrevious) / (start.time - previous.time);
@@ -171,13 +172,14 @@ std::optional<MarginSample<Margin>> find_brief_excursion(
     const Margin vertexMargin = marginAt(vertex);
     if (flipped(vertexMargin)) { return MarginSample<Margin>{ vertex, vertexMargin }; }
 
-    static constexpr double kGoldenSection = 0.3819660112501051;
-    Time lower                             = start.time;
-    Time upper                             = end.time;
-    Time left                              = lower + kGoldenSection * (upper - lower);
-    Time right                             = upper - kGoldenSection * (upper - lower);
-    Margin gLeft                           = marginAt(left);
-    Margin gRight                          = marginAt(right);
+    static constexpr double GOLDEN_SECTION = 2.0 - std::numbers::phi;
+
+    Time lower    = start.time;
+    Time upper    = end.time;
+    Time left     = lower + GOLDEN_SECTION * (upper - lower);
+    Time right    = upper - GOLDEN_SECTION * (upper - lower);
+    Margin gLeft  = marginAt(left);
+    Margin gRight = marginAt(right);
     while (true) {
         if (flipped(gLeft)) { return MarginSample<Margin>{ left, gLeft }; }
         if (flipped(gRight)) { return MarginSample<Margin>{ right, gRight }; }
@@ -187,14 +189,14 @@ std::optional<MarginSample<Margin>> find_brief_excursion(
             upper  = right;
             right  = left;
             gRight = gLeft;
-            left   = lower + kGoldenSection * (upper - lower);
+            left   = lower + GOLDEN_SECTION * (upper - lower);
             gLeft  = marginAt(left);
         }
         else {
             lower  = left;
             left   = right;
             gLeft  = gRight;
-            right  = upper - kGoldenSection * (upper - lower);
+            right  = upper - GOLDEN_SECTION * (upper - lower);
             gRight = marginAt(right);
         }
     }

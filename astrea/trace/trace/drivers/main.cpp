@@ -11,6 +11,7 @@
  * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -20,6 +21,12 @@
 
 #include <nlohmann/json.hpp>
 
+#ifdef _WIN32
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
+
 #include <trace/analysis/analysis.hpp>
 #include <trace/trace.hpp>
 
@@ -27,6 +34,15 @@ using namespace astrea;
 using namespace trace;
 
 namespace {
+
+bool stdout_is_terminal()
+{
+#ifdef _WIN32
+    return _isatty(_fileno(stdout)) != 0;
+#else
+    return isatty(fileno(stdout)) != 0;
+#endif
+}
 
 void print_usage(std::ostream& out) { out << "Usage: trace <config.json>\n       trace --help\n"; }
 
@@ -132,21 +148,35 @@ int main(int argc, char* argv[])
         return 1;
     }
 
+    // Each run's progress line overwrites the previous one on a terminal, unless the run prints progress of its own
+    const bool isTerminal = stdout_is_terminal();
+    bool lineOpen         = false;
+    const auto endLine    = [&lineOpen]() {
+        if (lineOpen) { std::cout << std::endl; }
+        lineOpen = false;
+    };
+
     // Runs are sequential because each analysis already uses every core.
     std::size_t nFailed = 0;
     for (const auto& run : runs) {
         try {
             if (isMonteCarlo) {
-                static bool firstCall = true;
-                if (firstCall) {
-                    firstCall = false;
-                    std::cout << std::endl;
+                const bool overwrite = isTerminal && !configs[run.index].outputSettings.printProgress;
+                if (overwrite) { std::cout << "\r\033[K"; }
+                else {
+                    endLine();
                 }
-                std::cout << "\r[trace] Monte Carlo run " << run.index + 1 << "/" << runs.size() << ":";
+                std::cout << "[trace] Monte Carlo run " << run.index + 1 << "/" << runs.size() << ":";
                 for (const auto& [chain, value] : run.parameters) {
                     std::cout << " " << chain << "=" << value;
                 }
-                std::cout << std::endl;
+                if (overwrite) {
+                    std::cout << std::flush;
+                    lineOpen = true;
+                }
+                else {
+                    std::cout << std::endl;
+                }
             }
 
             RunInfo info;
@@ -160,9 +190,11 @@ int main(int argc, char* argv[])
         }
         catch (const std::exception& e) {
             ++nFailed;
+            endLine(); // Keep the failed run's line, followed by its error
             std::cerr << "[trace] Error: run " << run.index << " failed: " << e.what() << "\n";
         }
     }
+    endLine();
 
     // Summary plots across runs follow the same switch as the per-run plots.
     if (isMonteCarlo) {
