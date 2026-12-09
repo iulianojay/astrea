@@ -12,7 +12,7 @@ cxx := g++
 cxx_std := 26
 cxx_name := $(shell echo $(cxx) | sed 's/clang++/clang/; s/g++/gcc/' | sed 's/-[0-9.]*$$//')
 cxx_ver := $(shell $(cxx) -dumpversion | cut -d. -f1)
-gcov_exec = $(shell dirname "$$(readlink -f "$$(command -v $(cxx))")")/gcov
+gcov_exec = $(shell d=$$(dirname "$$(readlink -f "$$(command -v $(cxx))")"); if [ -x "$$d/gcov-$(cxx_ver)" ]; then echo "$$d/gcov-$(cxx_ver)"; else echo "$$d/gcov"; fi)
 comp := $(cxx_name)-$(cxx_ver)-$(cxx_std)
 tests_path := tests
 uname_s := $(shell uname -s 2>/dev/null || echo Unknown)
@@ -164,7 +164,7 @@ relwithdebinfo:
 define refresh_compiler_paths
 	$(eval cxx_name := $(shell echo $(cxx) | sed 's/clang++/clang/; s/g++/gcc/' | sed 's/-[0-9.]*$$//'))
 	$(eval cxx_ver := $(shell $(cxx) -dumpversion | cut -d. -f1))
-	$(eval gcov_exec = $(shell dirname "$$(readlink -f "$$(command -v $(cxx))")")/gcov)
+	$(eval gcov_exec = $(shell d=$$(dirname "$$(readlink -f "$$(command -v $(cxx))")"); if [ -x "$$d/gcov-$(cxx_ver)" ]; then echo "$$d/gcov-$(cxx_ver)"; else echo "$$d/gcov"; fi))
 	$(eval comp := $(cxx_name)-$(cxx_ver)-$(cxx_std))
 	$(eval build_path := $(abspath ./build/$(compiler)/$(comp)/$(build_type)))
 	$(eval install_path := $(abspath ./install/$(compiler)/$(comp)/$(build_type)))
