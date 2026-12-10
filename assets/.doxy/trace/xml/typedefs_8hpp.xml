@@ -264,14 +264,20 @@
         </childnode>
         <childnode refid="24" relation="include">
         </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
         <childnode refid="3" relation="include">
         </childnode>
+      </node>
+      <node id="25">
+        <label>astrea/trace/trace/risesets/margin_rise_sets.hpp</label>
+        <link refid="margin__rise__sets_8hpp"/>
       </node>
       <node id="3">
         <label>astrea/trace/trace/trace.hpp</label>
         <link refid="trace_8hpp"/>
       </node>
-      <node id="25">
+      <node id="26">
         <label>astrea/trace/trace/types/enums.hpp</label>
         <link refid="enums_8hpp"/>
         <childnode refid="6" relation="include">
@@ -316,7 +322,7 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
@@ -359,7 +365,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="50"><highlight class="normal"></highlight></codeline>
 <codeline lineno="56" refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a92a2d5f92a139585b259dd6fc80ed5c8" kindref="member">LonRange</ref><sp/>=<sp/>std::pair&lt;Angle,<sp/>Angle&gt;;</highlight></codeline>
 <codeline lineno="57"><highlight class="normal"></highlight></codeline>
-<codeline lineno="61"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">EciRadiusVec<sp/>=<sp/>astro::CartesianVector&lt;Distance,<sp/>astro::frames::earth::icrf&gt;;</highlight></codeline>
+<codeline lineno="61" refid="typedefs_8hpp_1a5e9be463c77532f2b0b296e06ae0d7af" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="typedefs_8hpp_1a5e9be463c77532f2b0b296e06ae0d7af" kindref="member">EciRadiusVec</ref><sp/>=<sp/>astro::CartesianVector&lt;Distance,<sp/>astro::frames::earth::icrf&gt;;</highlight></codeline>
 <codeline lineno="62"><highlight class="normal"></highlight></codeline>
 <codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" kindref="member">EcefRadiusVec</ref><sp/>=<sp/>astro::CartesianVector&lt;Distance,<sp/>astro::frames::earth::earth_fixed&gt;;</highlight></codeline>
 <codeline lineno="67"><highlight class="normal"></highlight></codeline>

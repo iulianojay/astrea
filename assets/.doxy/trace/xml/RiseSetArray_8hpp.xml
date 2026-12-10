@@ -15,6 +15,7 @@
     <includedby refid="output_8hpp" local="no">astrea/trace/trace/io/output.hpp</includedby>
     <includedby refid="AccessArray_8hpp" local="no">astrea/trace/trace/risesets/AccessArray.hpp</includedby>
     <includedby refid="RiseSetArray_8cpp" local="no">astrea/trace/trace/risesets/RiseSetArray.cpp</includedby>
+    <includedby refid="margin__rise__sets_8hpp" local="no">astrea/trace/trace/risesets/margin_rise_sets.hpp</includedby>
     <includedby refid="riseset__utils_8cpp" local="no">astrea/trace/trace/risesets/riseset_utils.cpp</includedby>
     <includedby refid="trace_8hpp" local="no">astrea/trace/trace/trace.hpp</includedby>
     <incdepgraph>
@@ -277,8 +278,14 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
         <childnode refid="3" relation="include">
         </childnode>
+      </node>
+      <node id="20">
+        <label>astrea/trace/trace/risesets/margin_rise_sets.hpp</label>
+        <link refid="margin__rise__sets_8hpp"/>
       </node>
       <node id="3">
         <label>astrea/trace/trace/trace.hpp</label>

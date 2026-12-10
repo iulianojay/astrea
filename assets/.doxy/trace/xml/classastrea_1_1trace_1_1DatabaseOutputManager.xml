@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="216" column="5" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="216" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="289" column="5" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="289" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -32,14 +32,29 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="219" column="21" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="219" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="292" column="21" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="292" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1DatabaseOutputManager_1afcd4744024426868a7c5d2dbfd583b85" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int astrea::trace::DatabaseOutputManager::_run</definition>
+        <argsstring></argsstring>
+        <name>_run</name>
+        <qualifiedname>astrea::trace::DatabaseOutputManager::_run</qualifiedname>
+        <briefdescription>
+<para>Run whose results this manager writes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="293" column="9" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="293" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1a986c3b1806a73c88d1b68a19bdbbd1d7" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1a48b3190dd3e11ed57b50e3a523f808cb" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
         <definition>astrea::trace::DatabaseOutputManager::DatabaseOutputManager</definition>
-        <argsstring>(const std::filesystem::path &amp;dbPath, const bool overwrite=false)</argsstring>
+        <argsstring>(const std::filesystem::path &amp;dbPath, const bool overwrite=false, const int run=0)</argsstring>
         <name>DatabaseOutputManager</name>
         <qualifiedname>astrea::trace::DatabaseOutputManager::DatabaseOutputManager</qualifiedname>
         <param>
@@ -51,10 +66,16 @@
           <declname>overwrite</declname>
           <defval>false</defval>
         </param>
+        <param>
+          <type>const int</type>
+          <declname>run</declname>
+          <defval>0</defval>
+        </param>
         <briefdescription>
-<para>Constructs a <ref refid="classastrea_1_1trace_1_1DatabaseOutputManager" kindref="compound">DatabaseOutputManager</ref> with the specified database path. </para>
+<para>Constructs a <ref refid="classastrea_1_1trace_1_1DatabaseOutputManager" kindref="compound">DatabaseOutputManager</ref> that writes the results of one run to a database. </para>
         </briefdescription>
         <detaileddescription>
+<para>Every results table has a &quot;run&quot; column, so the runs of a Monte Carlo sweep share one database. Saving replaces only the rows of this manager&apos;s run.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dbPath</parametername>
@@ -71,12 +92,61 @@
 <para>If true, the existing database will be overwritten. Default is false. </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>run</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Index of the run whose results are written. Default is 0, the only run of an analysis without a sweep. </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="228" column="14" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="228" bodyend="236"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="306" column="14" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="306" bodyend="315"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1a3707e8ea91e0c20111dc2e8f613feb1d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::trace::DatabaseOutputManager::save_run</definition>
+        <argsstring>(const nlohmann::json &amp;parameters, const nlohmann::json &amp;config)</argsstring>
+        <name>save_run</name>
+        <qualifiedname>astrea::trace::DatabaseOutputManager::save_run</qualifiedname>
+        <param>
+          <type>const nlohmann::json &amp;</type>
+          <declname>parameters</declname>
+        </param>
+        <param>
+          <type>const nlohmann::json &amp;</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+<para>Records this run&apos;s swept parameters and complete configuration in the runs table. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>parameters</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JSON object mapping each swept lookup chain to its value; empty for an analysis without a sweep. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The complete configuration the run used. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="339" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="339" bodyend="342"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1a465fba42855e0fdd0ec1e2b69ddd3882" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -179,7 +249,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="266" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="266" bodyend="280"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="356" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="356" bodyend="370"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1adce9a06eabe6d2919320b8cb27dea389" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -258,7 +328,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="292" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="292" bodyend="318"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="382" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="382" bodyend="409"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1a5e3f7bc363092986a7600d6ec55ac5e9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -337,7 +407,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="330" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="330" bodyend="372"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="421" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="421" bodyend="465"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1a3790f104d20d5e7679b26c042107cecb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -416,7 +486,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="384" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="384" bodyend="449"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="477" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="477" bodyend="544"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1a34a05a10accaefe024b7d62d9f5bfe9c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -495,7 +565,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="462" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="462" bodyend="482"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="557" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="557" bodyend="578"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1ae53d25e7b49df57672590fe734c99341" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -573,7 +643,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="494" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="494" bodyend="524"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="590" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="590" bodyend="621"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1aea71b7108a610fa95118b05689708197" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -616,7 +686,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="533" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="533" bodyend="556"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="630" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="630" bodyend="654"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1ac14e7693bc6383a85463b19ee8b2e1af" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -695,7 +765,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="568" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="568" bodyend="610"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="666" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="666" bodyend="708"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1af53f6128a50cadfbff7a146addfa9ea6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -711,7 +781,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="618" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="618" bodyend="627"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="716" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="716" bodyend="726"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1a50fdf626954fc935336362a0995c93da" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>DatabaseStorage &amp;</type>
@@ -729,7 +799,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="634" column="21" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="634" bodyend="634"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="733" column="21" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="733" bodyend="733"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1DatabaseOutputManager_1ae1aefd018b65271bd988703f059068b3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const DatabaseStorage &amp;</type>
@@ -747,7 +817,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="641" column="27" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="641" bodyend="641"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="740" column="27" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="740" bodyend="740"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -764,7 +834,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="242" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="242" bodyend="251"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="321" column="10" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="321" bodyend="330"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -773,11 +843,12 @@
     <detaileddescription>
 <para>This class creates or loads a database on construction and provides methods to save various types of analysis data using the same database connection. </para>
     </detaileddescription>
-    <location file="astrea/trace/trace/io/output.hpp" line="214" column="1" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="214" bodyend="642"/>
+    <location file="astrea/trace/trace/io/output.hpp" line="287" column="1" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="287" bodyend="741"/>
     <listofallmembers>
+      <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1afcd4744024426868a7c5d2dbfd583b85" prot="private" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>_run</name></member>
       <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1adf01be5b735a1140ac54000a960a1f2e" prot="private" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>_storage</name></member>
       <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1af53f6128a50cadfbff7a146addfa9ea6" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>clear_all_tables</name></member>
-      <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1a986c3b1806a73c88d1b68a19bdbbd1d7" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>DatabaseOutputManager</name></member>
+      <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1a48b3190dd3e11ed57b50e3a523f808cb" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>DatabaseOutputManager</name></member>
       <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1a671eff6532fe81d7f4147c3be482121f" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>DatabaseStorage</name></member>
       <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1a50fdf626954fc935336362a0995c93da" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>get_storage</name></member>
       <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1ae1aefd018b65271bd988703f059068b3" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>get_storage</name></member>
@@ -790,6 +861,7 @@
       <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1a465fba42855e0fdd0ec1e2b69ddd3882" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>save_results</name></member>
       <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1a5e3f7bc363092986a7600d6ec55ac5e9" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>save_riseset_metrics</name></member>
       <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1adce9a06eabe6d2919320b8cb27dea389" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>save_risesets</name></member>
+      <member refid="classastrea_1_1trace_1_1DatabaseOutputManager_1a3707e8ea91e0c20111dc2e8f613feb1d" prot="public" virt="non-virtual"><scope>astrea::trace::DatabaseOutputManager</scope><name>save_run</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

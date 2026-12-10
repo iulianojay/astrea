@@ -20,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="54" column="5"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="63" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -36,80 +36,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="61" column="13"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="70" column="13"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>bool</type>
-        <definition>virtual bool astrea::trace::FieldOfView::contains</definition>
-        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target) const =0</argsstring>
-        <name>contains</name>
-        <qualifiedname>astrea::trace::FieldOfView::contains</qualifiedname>
-        <reimplementedby refid="classastrea_1_1trace_1_1CircularFieldOfView_1ad20ec230228ec8e48933b212f5cd1872">contains</reimplementedby>
-        <reimplementedby refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c6a2bdc54211d085e71b38dff529b9f">contains</reimplementedby>
-        <reimplementedby refid="classastrea_1_1trace_1_1RectangularFieldOfView_1a5e279c162bad07b977469db198894afd">contains</reimplementedby>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a39f71ac4792ffc43f1b4ab659ec5bc18" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>astro::IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type>Angle</type>
+        <definition>Angle astrea::trace::FieldOfView::margin</definition>
+        <argsstring>(const astro::CartesianVector&lt; Distance, frame &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, frame &gt; &amp;target, const astro::CartesianVector&lt; Distance, frame &gt; &amp;alongTrack) const</argsstring>
+        <name>margin</name>
+        <qualifiedname>astrea::trace::FieldOfView::margin</qualifiedname>
         <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
           <declname>boresight</declname>
         </param>
         <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
-          <declname>target</declname>
-        </param>
-        <briefdescription>
-<para>Checks if a target is within the field of view. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>boresight</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The boresight vector of the sensor. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>target</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The target vector to check. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true If the target is within the field of view. </para>
-</simplesect>
-<simplesect kind="return"><para>false If the target is outside the field of view. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="71" column="18"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>bool</type>
-        <definition>virtual bool astrea::trace::FieldOfView::contains</definition>
-        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;alongTrack) const</argsstring>
-        <name>contains</name>
-        <qualifiedname>astrea::trace::FieldOfView::contains</qualifiedname>
-        <reimplementedby refid="classastrea_1_1trace_1_1RectangularFieldOfView_1ad1415a7f671052ede7f44515fc7626b4">contains</reimplementedby>
-        <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
-          <declname>boresight</declname>
-        </param>
-        <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
           <declname>target</declname>
         </param>
         <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
           <declname>alongTrack</declname>
         </param>
         <briefdescription>
-<para>Checks if a target is within the field of view, given the orientation of the sensor about its boresight. </para>
+<para>Signed angular margin of a target inside the field of view, given the sensor&apos;s orientation about its boresight. </para>
         </briefdescription>
         <detaileddescription>
-<para>Shapes that are not rotationally symmetric about the boresight (e.g. rectangular) override this. The default ignores the orientation and defers to the two-argument overload.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>boresight</parametername>
@@ -131,7 +88,137 @@
 <parametername>alongTrack</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Vector defining the sensor&apos;s along-track axis, in the same frame as the boresight. </para>
+<para>Vector defining the sensor&apos;s along-track axis. Its component along the boresight is ignored. An axis parallel to the boresight (e.g. a forward-looking sensor) defines no orientation, so it is treated as absent. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Angle Angle by which the target is inside the field of view; negative when it is outside. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the shape needs the sensor&apos;s orientation and the along-track axis is parallel to the boresight. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="84" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="84" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a8da82726f17cc9abe3061807f0e26f3a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>astro::IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type>Angle</type>
+        <definition>Angle astrea::trace::FieldOfView::margin</definition>
+        <argsstring>(const astro::CartesianVector&lt; Distance, frame &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, frame &gt; &amp;target) const</argsstring>
+        <name>margin</name>
+        <qualifiedname>astrea::trace::FieldOfView::margin</qualifiedname>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>boresight</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+<para>Signed angular margin of a target inside the field of view, for shapes that do not need the sensor&apos;s orientation about its boresight. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>boresight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The boresight vector of the sensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The target vector to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Angle Angle by which the target is inside the field of view; negative when it is outside. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the shape needs the sensor&apos;s orientation. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="105" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="105" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1ad0dda524cad5479d2ae544ce7f09bd22" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>astro::IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool astrea::trace::FieldOfView::contains</definition>
+        <argsstring>(const astro::CartesianVector&lt; Distance, frame &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, frame &gt; &amp;target, const astro::CartesianVector&lt; Distance, frame &gt; &amp;alongTrack) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>astrea::trace::FieldOfView::contains</qualifiedname>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>boresight</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>alongTrack</declname>
+        </param>
+        <briefdescription>
+<para>Checks if a target is within the field of view, given the sensor&apos;s orientation about its boresight. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>boresight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The boresight vector of the sensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The target vector to check. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alongTrack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Vector defining the sensor&apos;s along-track axis. Its component along the boresight is ignored. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -143,7 +230,68 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="88" column="18" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="88" bodyend="95"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="120" column="10" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="120" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1aab9859caffa9f0e75f7c70bc7e7d447d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>astro::IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool astrea::trace::FieldOfView::contains</definition>
+        <argsstring>(const astro::CartesianVector&lt; Distance, frame &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, frame &gt; &amp;target) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>astrea::trace::FieldOfView::contains</qualifiedname>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>boresight</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+<para>Checks if a target is within the field of view, for shapes that do not need the sensor&apos;s orientation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>boresight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The boresight vector of the sensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The target vector to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true If the target is within the field of view. </para>
+</simplesect>
+<simplesect kind="return"><para>false If the target is outside the field of view. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the shape needs the sensor&apos;s orientation. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="139" column="10" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="139" bodyend="142"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1aecfc83f0135def39939cce4108753388" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>Angle</type>
@@ -165,14 +313,124 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="105" column="19" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="105" bodyend="105"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="152" column="19" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="152" bodyend="152"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1aa09892193545aa9ecff71b0a2763ae91" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>Angle</type>
+        <definition>virtual Angle astrea::trace::FieldOfView::sensor_frame_margin</definition>
+        <argsstring>(const SensorFrameDirection &amp;direction, const bool isOriented) const =0</argsstring>
+        <name>sensor_frame_margin</name>
+        <qualifiedname>astrea::trace::FieldOfView::sensor_frame_margin</qualifiedname>
+        <reimplementedby refid="classastrea_1_1trace_1_1CircularFieldOfView_1ad3a6f83810d569f07847a47487993695">sensor_frame_margin</reimplementedby>
+        <reimplementedby refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a0d7d83ca8879a233905dea13b60969b0">sensor_frame_margin</reimplementedby>
+        <reimplementedby refid="classastrea_1_1trace_1_1RectangularFieldOfView_1aa2f6c320a82c5d901fed3cae5f79a4ff">sensor_frame_margin</reimplementedby>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1SensorFrameDirection" kindref="compound">SensorFrameDirection</ref> &amp;</type>
+          <declname>direction</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>isOriented</declname>
+        </param>
+        <briefdescription>
+<para>Signed angular margin of a target direction given in the sensor&apos;s own axes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>direction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target direction in the sensor&apos;s axes. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isOriented</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>False when the caller gave no along-track axis, in which case the along-track and cross-track axes are an arbitrary perpendicular pair and only rotationally symmetric quantities are meaningful. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Angle Angle by which the target is inside the field of view; negative when it is outside. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="163" column="19"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1ac93820b75fdf052658716744a0fdf6bd" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>astro::IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1trace_1_1SensorFrameDirection" kindref="compound">SensorFrameDirection</ref></type>
+        <definition>static SensorFrameDirection astrea::trace::FieldOfView::to_sensor_frame</definition>
+        <argsstring>(const astro::CartesianVector&lt; Distance, frame &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, frame &gt; &amp;target, const astro::CartesianVector&lt; Distance, frame &gt; &amp;alongTrack)</argsstring>
+        <name>to_sensor_frame</name>
+        <qualifiedname>astrea::trace::FieldOfView::to_sensor_frame</qualifiedname>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>boresight</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>alongTrack</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="167" column="33" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="167" bodyend="179"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1FieldOfView_1a14f9a399a940d77b2c14cab0cca92be0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>astro::IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type>astro::CartesianVector&lt; Distance, frame &gt;</type>
+        <definition>static astro::CartesianVector&lt; Distance, frame &gt; astrea::trace::FieldOfView::reference_axis</definition>
+        <argsstring>(const astro::CartesianVector&lt; Distance, frame &gt; &amp;boresight)</argsstring>
+        <name>reference_axis</name>
+        <qualifiedname>astrea::trace::FieldOfView::reference_axis</qualifiedname>
+        <param>
+          <type>const astro::CartesianVector&lt; Distance, frame &gt; &amp;</type>
+          <declname>boresight</declname>
+        </param>
+        <briefdescription>
+<para>The frame axis least aligned with the boresight, used as the along-track axis when none is given. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="183" column="35" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="183" bodyend="192"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Base class for Field of View (FoV) representations. </para>
     </briefdescription>
     <detaileddescription>
-<para>This class defines the interface for different types of fields of view. </para>
+<para>This class defines the interface for different types of fields of view. Each shape reports a signed angular margin to its boundary, which is non-negative inside the field of view. The margin is continuous in the target direction, so access analysis can locate exactly when a target crosses the boundary.</para>
+<para>Queries accept vectors in any frame, as long as every vector in one query is in the same frame. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="2">
@@ -198,12 +456,17 @@
         </childnode>
       </node>
     </inheritancegraph>
-    <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="49" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="49" bodyend="106"/>
+    <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="58" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="58" bodyend="193"/>
     <listofallmembers>
-      <member refid="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76" prot="public" virt="pure-virtual"><scope>astrea::trace::FieldOfView</scope><name>contains</name></member>
-      <member refid="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7" prot="public" virt="virtual"><scope>astrea::trace::FieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1ad0dda524cad5479d2ae544ce7f09bd22" prot="public" virt="non-virtual"><scope>astrea::trace::FieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1aab9859caffa9f0e75f7c70bc7e7d447d" prot="public" virt="non-virtual"><scope>astrea::trace::FieldOfView</scope><name>contains</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a81d04b924ac5862bd4b38072237bc3bb" prot="public" virt="non-virtual"><scope>astrea::trace::FieldOfView</scope><name>FieldOfView</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a39f71ac4792ffc43f1b4ab659ec5bc18" prot="public" virt="non-virtual"><scope>astrea::trace::FieldOfView</scope><name>margin</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a8da82726f17cc9abe3061807f0e26f3a" prot="public" virt="non-virtual"><scope>astrea::trace::FieldOfView</scope><name>margin</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1aecfc83f0135def39939cce4108753388" prot="public" virt="virtual"><scope>astrea::trace::FieldOfView</scope><name>max_half_angle</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a14f9a399a940d77b2c14cab0cca92be0" prot="private" virt="non-virtual"><scope>astrea::trace::FieldOfView</scope><name>reference_axis</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1aa09892193545aa9ecff71b0a2763ae91" prot="protected" virt="pure-virtual"><scope>astrea::trace::FieldOfView</scope><name>sensor_frame_margin</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1ac93820b75fdf052658716744a0fdf6bd" prot="private" virt="non-virtual"><scope>astrea::trace::FieldOfView</scope><name>to_sensor_frame</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" prot="public" virt="virtual"><scope>astrea::trace::FieldOfView</scope><name>~FieldOfView</name></member>
     </listofallmembers>
   </compounddef>

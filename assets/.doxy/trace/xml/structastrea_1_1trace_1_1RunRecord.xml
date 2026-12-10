@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1trace_1_1RunRecord" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::trace::RunRecord</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1RunRecord_1ab0e197c7a8cc7500e9486ab00f32ffc5" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int astrea::trace::RunRecord::run</definition>
+        <argsstring></argsstring>
+        <name>run</name>
+        <qualifiedname>astrea::trace::RunRecord::run</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="56" column="9" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1RunRecord_1a697bf98aa7364406741f7c0efd3be507" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string astrea::trace::RunRecord::parameters</definition>
+        <argsstring></argsstring>
+        <name>parameters</name>
+        <qualifiedname>astrea::trace::RunRecord::parameters</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="57" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1RunRecord_1a6a668081a319de9dd8e77cf3ce6dfe5f" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string astrea::trace::RunRecord::config</definition>
+        <argsstring></argsstring>
+        <name>config</name>
+        <qualifiedname>astrea::trace::RunRecord::config</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="58" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/trace/trace/io/output.hpp" line="55" column="1" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="55" bodyend="59"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1trace_1_1RunRecord_1a6a668081a319de9dd8e77cf3ce6dfe5f" prot="public" virt="non-virtual"><scope>astrea::trace::RunRecord</scope><name>config</name></member>
+      <member refid="structastrea_1_1trace_1_1RunRecord_1a697bf98aa7364406741f7c0efd3be507" prot="public" virt="non-virtual"><scope>astrea::trace::RunRecord</scope><name>parameters</name></member>
+      <member refid="structastrea_1_1trace_1_1RunRecord_1ab0e197c7a8cc7500e9486ab00f32ffc5" prot="public" virt="non-virtual"><scope>astrea::trace::RunRecord</scope><name>run</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

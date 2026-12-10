@@ -685,6 +685,9 @@ virtual RadiusVector < frames::primary > astrea::astro::Spacecraft::get_position
 
 
 
+Dates between stored states are interpolated rather than snapped to the nearest state.
+
+
 
 
 **Parameters:**
@@ -823,6 +826,9 @@ virtual VelocityVector < frames::primary > astrea::astro::Spacecraft::get_veloci
 ) override const
 ```
 
+
+
+Dates between stored states are interpolated rather than snapped to the nearest state.
 
 
 

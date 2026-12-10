@@ -23,8 +23,13 @@
 
 #include <trace/platforms/sensors/fov/PolygonalFieldOfView.hpp>
 
+#include <algorithm>
 #include <cmath>
+#include <iterator>
 #include <stdexcept>
+
+#include <mp-units/math.h>
+#include <mp-units/systems/si/math.h>
 
 #include <astro/frames/definitions.hpp>
 #include <astro/frames/framework/CartesianVector.hpp>
@@ -37,8 +42,6 @@ using namespace mp_units::si;
 
 using mp_units::si::unit_symbols::rad;
 
-using EciRadiusVec = astro::RadiusVector<astro::frames::earth::icrf>;
-
 PolygonalFieldOfView::PolygonalFieldOfView(const Angle& halfConeAngle, const int& nPoints)
 {
     static const Angle TWO_PI = 2.0 * std::numbers::pi * rad;
@@ -46,6 +49,7 @@ PolygonalFieldOfView::PolygonalFieldOfView(const Angle& halfConeAngle, const int
         _points[theta] = halfConeAngle;
     }
     find_min_and_max_angles();
+    sort_vertices();
 }
 
 PolygonalFieldOfView::PolygonalFieldOfView(const Angle& halfConeWidth, const Angle& halfConeHeight, const int& nPoints)
@@ -76,62 +80,52 @@ void PolygonalFieldOfView::find_min_and_max_angles()
 }
 
 
-bool PolygonalFieldOfView::contains(const EciRadiusVec& boresight, const EciRadiusVec& target) const
+void PolygonalFieldOfView::sort_vertices()
 {
-    // First we check if it's within the smallest enclosing cone or outside the largest
-    // I'm hoping this covers most cases
-    const Angle angleBetween = calculate_angle_between_vectors(boresight, target);
-    if (angleBetween <= _minHalfAngle) { return true; }
-    else if (angleBetween > _maxHalfAngle) {
-        return false;
+    static const Angle TWO_PI = 2.0 * std::numbers::pi * rad;
+    _vertices.clear();
+    _vertices.reserve(_points.size());
+    for (const auto& [azimuth, halfAngle] : _points) {
+        Angle wrapped = azimuth;
+        while (wrapped < Angle::zero()) {
+            wrapped += TWO_PI;
+        }
+        while (wrapped >= TWO_PI) {
+            wrapped -= TWO_PI;
+        }
+        _vertices.emplace_back(wrapped, halfAngle);
     }
-
-    // Neither less than the smallest angle nor greater than the largest angle, so we have to do
-    // actual math. Build out the polygon of the FoV in the plane normal to the boresight
-    static const std::vector<std::pair<Unitless, Unitless>> polygon = build_polygon();
-
-    // Check if the target vector is in the trangle formed by the origin and the two vertices
-    // NOTE: The second angle calculated here (atan2) is wrong - it should be calculated from the plane normal to
-    //  the boresight vector, not to the ECI x-y plane
-    const std::pair<Unitless, Unitless>& point = { sin(angleBetween) * cos(atan2(target[1], target[0])),
-                                                   sin(angleBetween) * sin(atan2(target[1], target[0])) };
-
-    // Run in polygon test
-    return point_in_polygon(point, polygon);
+    std::sort(_vertices.begin(), _vertices.end());
 }
 
-std::vector<std::pair<Unitless, Unitless>> PolygonalFieldOfView::build_polygon() const
+Angle PolygonalFieldOfView::boundary_angle(const Angle& azimuth) const
 {
-    // This assumes the distance from the origin to the points is 1 unit
-    // This will make it harder to compute the intersection of the target vector with the polygon plane
-    std::vector<std::pair<Unitless, Unitless>> polygon;
-    for (auto it = _points.begin(); it != _points.end(); ++it) {
-        // Construct x, y from angles
-        const Unitless xVertex1 = sin(it->second) * cos(it->first);
-        const Unitless yVertex1 = sin(it->second) * sin(it->first);
-        polygon.emplace_back(xVertex1, yVertex1);
-    }
-    return polygon;
+    static const Angle TWO_PI = 2.0 * std::numbers::pi * rad;
+    if (_vertices.size() == 1) { return _vertices.front().second; }
+
+    // Neighbouring vertices either side of the azimuth, wrapping around 2 pi
+    const auto upper = std::upper_bound(_vertices.begin(), _vertices.end(), azimuth, [](const Angle& az, const auto& vertex) {
+        return az < vertex.first;
+    });
+    const auto& next     = upper == _vertices.end() ? _vertices.front() : *upper;
+    const auto& previous = upper == _vertices.begin() ? _vertices.back() : *std::prev(upper);
+
+    Angle span = next.first - previous.first;
+    if (span <= Angle::zero()) { span += TWO_PI; }
+    Angle offset = azimuth - previous.first;
+    if (offset < Angle::zero()) { offset += TWO_PI; }
+    return previous.second + (offset / span) * (next.second - previous.second);
 }
 
-
-bool point_in_polygon(const std::pair<Unitless, Unitless>& point, const std::vector<std::pair<Unitless, Unitless>>& polygon)
+Angle PolygonalFieldOfView::sensor_frame_margin(const SensorFrameDirection& direction, const bool) const
 {
-    // Ray-casting algorithm for point in polygon
-    bool inside      = false;
-    std::size_t n    = polygon.size();
-    const Unitless x = point.first;
-    const Unitless y = point.second;
-    for (std::size_t ii = 0, jj = n - 1; ii < n; jj = ii++) {
-        const Unitless xi = polygon[ii].first;
-        const Unitless yi = polygon[ii].second;
-        const Unitless xj = polygon[jj].first;
-        const Unitless yj = polygon[jj].second;
+    static const Angle TWO_PI = 2.0 * std::numbers::pi * rad;
+    const Unitless lateral = sqrt(direction.alongTrack * direction.alongTrack + direction.crossTrack * direction.crossTrack);
+    const Angle offBoresight = atan2(lateral, direction.boresight);
 
-        // TODO: Is this real or hallucinated?
-        if (((yi > y) != (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) { inside = !inside; }
-    }
-    return inside;
+    Angle azimuth = atan2(direction.crossTrack, direction.alongTrack);
+    if (azimuth < Angle::zero()) { azimuth += TWO_PI; }
+    return boundary_angle(azimuth) - offBoresight;
 }
 
 } // namespace trace

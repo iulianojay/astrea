@@ -131,13 +131,6 @@ nlohmann::json candidate_values(const std::string& chain, const nlohmann::json& 
     return values;
 }
 
-std::string run_name(const std::size_t index, const std::size_t nRuns)
-{
-    const std::size_t width = std::max<std::size_t>(4, std::to_string(nRuns - 1).size());
-    std::string digits      = std::to_string(index);
-    return "run_" + std::string(width - digits.size(), '0') + digits;
-}
-
 } // namespace
 
 std::vector<MonteCarloRun> expand_monte_carlo(const nlohmann::json& baseConfig)
@@ -181,8 +174,6 @@ std::vector<MonteCarloRun> expand_monte_carlo(const nlohmann::json& baseConfig)
         axes.push_back(values);
     }
 
-    const std::filesystem::path baseOutdir = base.at("output").at("outdir").get<std::string>();
-
     std::vector<MonteCarloRun> runs;
     runs.reserve(nRuns);
     for (std::size_t run = 0; run < nRuns; ++run) {
@@ -198,8 +189,6 @@ std::vector<MonteCarloRun> expand_monte_carlo(const nlohmann::json& baseConfig)
             entry.parameters.emplace_back(chains[iChain], value);
         }
         std::reverse(entry.parameters.begin(), entry.parameters.end());
-
-        entry.config["output"]["outdir"] = (baseOutdir / run_name(run, nRuns)).string();
         runs.push_back(std::move(entry));
     }
     return runs;
@@ -228,6 +217,8 @@ std::size_t clear_previous_monte_carlo_results(const std::filesystem::path& outd
         if (isRunName && fs::is_directory(outdir / name, ec) && fs::remove_all(outdir / name, ec) > 0) { ++removed; }
     }
 
+    if (fs::remove(outdir / MANIFEST_NAME, ec)) { ++removed; }
+
     const fs::path plots = outdir / "plots";
     if (fs::is_directory(plots, ec)) {
         for (const auto& entry : fs::directory_iterator(plots, ec)) {
@@ -237,19 +228,6 @@ std::size_t clear_previous_monte_carlo_results(const std::filesystem::path& outd
         }
     }
     return removed;
-}
-
-nlohmann::json monte_carlo_manifest(const std::vector<MonteCarloRun>& runs)
-{
-    nlohmann::json manifest = { { "runs", nlohmann::json::array() } };
-    for (const auto& run : runs) {
-        nlohmann::json parameters = nlohmann::json::object();
-        for (const auto& [chain, value] : run.parameters) { parameters[chain] = value; }
-        manifest["runs"].push_back({ { "run", run.index },
-                                     { "outdir", run.config.at("output").at("outdir") },
-                                     { "parameters", parameters } });
-    }
-    return manifest;
 }
 
 } // namespace trace

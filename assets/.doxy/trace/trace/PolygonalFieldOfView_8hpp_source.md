@@ -35,33 +35,30 @@ class PolygonalFieldOfView : public FieldOfView {
         _points(points)
     {
         find_min_and_max_angles();
+        sort_vertices();
     }
 
     ~PolygonalFieldOfView() = default;
 
-    bool contains(
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target
-    ) const override;
-
     Angle max_half_angle() const override { return _maxHalfAngle; }
 
+  protected:
+    Angle sensor_frame_margin(const SensorFrameDirection& direction, const bool isOriented) const override;
+
   private:
-    // TODO: These angle are actually defined w.r.t a frame so we need to figure out what that
-    // is and how to define it meaningfully.
-    // Probably will be some body-fixed frame aligned with the sensor boresight
-    // The key angle is the azimuthal angle around the boresight, and the value angle is the
-    // off-boresight angle at that azimuth
+    // The key angle is the azimuth around the boresight, measured from the sensor's along-track axis towards its
+    // cross-track axis, and the value angle is the off-boresight angle of the boundary at that azimuth
     gtl::flat_hash_map<Angle, Angle> _points;                    
+    std::vector<std::pair<Angle, Angle>> _vertices; 
     Angle _minHalfAngle = 0.0 * mp_units::si::unit_symbols::rad; 
     Angle _maxHalfAngle = std::numeric_limits<Angle>::infinity(); 
 
     void find_min_and_max_angles();
 
-    std::vector<std::pair<Unitless, Unitless>> build_polygon() const;
-};
+    void sort_vertices();
 
-bool point_in_polygon(const std::pair<Unitless, Unitless>& point, const std::vector<std::pair<Unitless, Unitless>>& polygon);
+    Angle boundary_angle(const Angle& azimuth) const;
+};
 
 } // namespace trace
 } // namespace astrea

@@ -38,6 +38,7 @@
 |  int | [**id**](#variable-id)  <br> |
 |  std::string | [**metricType**](#variable-metrictype)  <br> |
 |  std::string | [**object**](#variable-object)  <br> |
+|  int | [**run**](#variable-run)  <br> |
 |  double | [**timeValue**](#variable-timevalue)  <br> |
 
 
@@ -118,6 +119,19 @@ std::string astrea::trace::AccessMetricsRecord::metricType;
 
 ```C++
 std::string astrea::trace::AccessMetricsRecord::object;
+```
+
+
+
+
+<hr>
+
+
+
+### variable run 
+
+```C++
+int astrea::trace::AccessMetricsRecord::run;
 ```
 
 

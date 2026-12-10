@@ -38,36 +38,30 @@ namespace trace {
 using namespace mp_units;
 using namespace mp_units::si;
 
-using EciRadiusVec = astro::RadiusVector<astro::frames::earth::icrf>;
-
-RectangularFieldOfView::RectangularFieldOfView(const Angle& halfCrossTrack, const Angle& halfAlongTrack)
+RectangularFieldOfView::RectangularFieldOfView(const Angle& halfCrossTrack, const Angle& halfAlongTrack) :
+    _halfCrossTrack(halfCrossTrack),
+    _halfAlongTrack(halfAlongTrack)
 {
     static const Angle RIGHT_ANGLE = std::numbers::pi / 2.0 * astrea::detail::angle_unit;
     if (halfCrossTrack <= Angle::zero() || halfAlongTrack <= Angle::zero() || halfCrossTrack >= RIGHT_ANGLE ||
         halfAlongTrack >= RIGHT_ANGLE) {
         throw std::invalid_argument("Rectangular field of view half-angles must be between 0 and 90 degrees.");
     }
-    _tanHalfCrossTrack = tan(halfCrossTrack);
-    _tanHalfAlongTrack = tan(halfAlongTrack);
-    _maxHalfAngle      = atan(sqrt(_tanHalfCrossTrack * _tanHalfCrossTrack + _tanHalfAlongTrack * _tanHalfAlongTrack));
+    const Unitless tanHalfCrossTrack = tan(halfCrossTrack);
+    const Unitless tanHalfAlongTrack = tan(halfAlongTrack);
+    _maxHalfAngle = atan(sqrt(tanHalfCrossTrack * tanHalfCrossTrack + tanHalfAlongTrack * tanHalfAlongTrack));
 }
 
-bool RectangularFieldOfView::contains(const EciRadiusVec&, const EciRadiusVec&) const
+Angle RectangularFieldOfView::sensor_frame_margin(const SensorFrameDirection& direction, const bool isOriented) const
 {
-    throw std::logic_error("RectangularFieldOfView requires the sensor's along-track axis to check containment.");
-}
+    if (!isOriented) {
+        throw std::logic_error("RectangularFieldOfView requires an along-track axis that is not parallel to the boresight to check containment.");
+    }
 
-bool RectangularFieldOfView::contains(const EciRadiusVec& boresight, const EciRadiusVec& target, const EciRadiusVec& alongTrack) const
-{
-    // Orthonormal sensor axes: the along-track axis is the along-track input made perpendicular to the boresight
-    const auto boresightDir = boresight.direction();
-    const auto crossDir     = boresightDir.cross(alongTrack).direction();
-    const auto alongDir     = crossDir.cross(boresightDir).direction();
-
-    const Distance depth = target.dot(boresightDir);
-    if (depth <= Distance::zero()) { return false; }
-
-    return abs(target.dot(alongDir)) <= _tanHalfAlongTrack * depth && abs(target.dot(crossDir)) <= _tanHalfCrossTrack * depth;
+    // atan2 keeps the angles continuous behind the sensor, where they exceed 90 degrees and so any half-angle
+    const Angle alongAngle = atan2(direction.alongTrack, direction.boresight);
+    const Angle crossAngle = atan2(direction.crossTrack, direction.boresight);
+    return std::min(_halfAlongTrack - abs(alongAngle), _halfCrossTrack - abs(crossAngle));
 }
 
 } // namespace trace

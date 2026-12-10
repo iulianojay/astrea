@@ -101,20 +101,22 @@
 
 ## m
 
+* [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md)
+([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## o
 
+* [**ObjectNames**](classastrea_1_1trace_1_1ObjectNames.md)
+([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**OutputSettings**](structastrea_1_1trace_1_1OutputSettings.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## p
 
-* [**PairResult**](structastrea_1_1trace_1_1PairResult.md)
-([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**Plotter**](classastrea_1_1trace_1_1plotting_1_1Plotter.md)
 ([**astrea::trace::plotting**](namespaceastrea_1_1trace_1_1plotting.md))
 * [**PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md)
@@ -137,11 +139,17 @@
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**RiseSetStats**](structastrea_1_1trace_1_1RiseSetStats.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* [**RunInfo**](structastrea_1_1trace_1_1RunInfo.md)
+([**astrea::trace**](namespaceastrea_1_1trace.md))
+* [**RunRecord**](structastrea_1_1trace_1_1RunRecord.md)
+([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## s
 
 * [**Sensor**](classastrea_1_1trace_1_1Sensor.md)
+([**astrea::trace**](namespaceastrea_1_1trace.md))
+* [**SensorFrameDirection**](structastrea_1_1trace_1_1SensorFrameDirection.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * [**SensorParameters**](classastrea_1_1trace_1_1SensorParameters.md)
 ([**astrea::trace**](namespaceastrea_1_1trace.md))

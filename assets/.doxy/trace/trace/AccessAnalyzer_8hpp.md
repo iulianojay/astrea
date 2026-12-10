@@ -11,12 +11,14 @@
 _Header file for access analysis functions in the astrea access library._ [More...](#detailed-description)
 
 * `#include <memory>`
+* `#include <stdexcept>`
 * `#include <vector>`
 * `#include <gtl/phmap.hpp>`
 * `#include <astro/astro.fwd.hpp>`
 * `#include <astro/frames/definitions.hpp>`
 * `#include <astro/frames/framework/CartesianVector.hpp>`
 * `#include <astro/systems/celestial_bodies/Earth/Earth.hpp>`
+* `#include <astro/systems/celestial_body_utilities.hpp>`
 * `#include <astro/time/Date.hpp>`
 * `#include <units/units.hpp>`
 * `#include <utilities/ProgressBar.hpp>`
@@ -52,7 +54,7 @@ _Header file for access analysis functions in the astrea access library._ [More.
 
 | Type | Name |
 | ---: | :--- |
-| class | [**AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md) <br> |
+| class | [**AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md) <br>_Finds access windows between viewers, ground stations, and ground grids._  |
 
 
 

@@ -38,6 +38,7 @@
 |  int | [**id**](#variable-id)  <br> |
 |  double | [**latitude**](#variable-latitude)  <br> |
 |  double | [**longitude**](#variable-longitude)  <br> |
+|  int | [**run**](#variable-run)  <br> |
 |  std::string | [**satellite**](#variable-satellite)  <br> |
 |  double | [**timeSec**](#variable-timesec)  <br> |
 
@@ -119,6 +120,19 @@ double astrea::trace::GroundTrackRecord::latitude;
 
 ```C++
 double astrea::trace::GroundTrackRecord::longitude;
+```
+
+
+
+
+<hr>
+
+
+
+### variable run 
+
+```C++
+int astrea::trace::GroundTrackRecord::run;
 ```
 
 

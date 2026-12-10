@@ -73,7 +73,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="40" column="12" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="306" bodyend="315"/>
+        <location file="astrea/trace/trace/risesets/RiseSetArray.hpp" line="40" column="12" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="306" bodyend="316"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">

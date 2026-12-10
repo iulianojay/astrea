@@ -15,7 +15,6 @@
 
 ## c
 
-* **calculate\_angle\_between\_vectors** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **clear\_previous\_monte\_carlo\_results** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
@@ -34,13 +33,24 @@
 * **expand\_monte\_carlo** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
+## f
+
+* **find\_brief\_excursion** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **find\_rise\_sets** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **find\_transition** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+
+
 ## g
 
 * **GRID\_TYPE\_STRINGS** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **GridType** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **GroundPointRefVec** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **GroundStationRefVec** ([**astrea::trace**](namespaceastrea_1_1trace.md))
-* **get\_object\_name\_from\_id** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+
+
+## i
+
+* **is\_visible** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## l
@@ -53,7 +63,6 @@
 ## m
 
 * **make\_database\_storage** ([**astrea::trace**](namespaceastrea_1_1trace.md))
-* **monte\_carlo\_manifest** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 
 ## o
@@ -66,8 +75,8 @@
 * **PairVec** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **PatternApproximation** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **PointingTable** ([**astrea::trace**](namespaceastrea_1_1trace.md))
+* **parse\_number** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **plot\_monte\_carlo\_results** ([**astrea::trace**](namespaceastrea_1_1trace.md))
-* **point\_in\_polygon** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 * **propagate\_and\_run\_access\_analysis** ([**astrea::trace**](namespaceastrea_1_1trace.md))
 
 

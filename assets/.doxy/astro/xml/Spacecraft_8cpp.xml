@@ -2332,18 +2332,20 @@
 <codeline lineno="140"><highlight class="normal"></highlight></codeline>
 <codeline lineno="141"><highlight class="normal"><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector&lt;frames::primary&gt;</ref><sp/><ref refid="classastrea_1_1astro_1_1Spacecraft_1ae764827234638c212e6bf47511649ecb" kindref="member">Spacecraft::get_position</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp;<sp/>date)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="142"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Cartesian&lt;frames::primary&gt;<sp/>elements<sp/>=<sp/>_stateHistory.get_state_at(date).in_element_set&lt;Cartesian&lt;frames::primary&gt;&gt;();</highlight></codeline>
-<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>elements.get_position();</highlight></codeline>
-<codeline lineno="145"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="146"><highlight class="normal"></highlight></codeline>
-<codeline lineno="147"><highlight class="normal"><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector&lt;frames::primary&gt;</ref><sp/><ref refid="classastrea_1_1astro_1_1Spacecraft_1a12c657d0224e616f7628960ee66f0259" kindref="member">Spacecraft::get_velocity</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp;<sp/>date)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
-<codeline lineno="148"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Cartesian&lt;frames::primary&gt;<sp/>elements<sp/>=<sp/>_stateHistory.get_state_at(date).in_element_set&lt;Cartesian&lt;frames::primary&gt;&gt;();</highlight></codeline>
-<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>elements.get_velocity();</highlight></codeline>
-<codeline lineno="151"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="152"><highlight class="normal"></highlight></codeline>
-<codeline lineno="153"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="154"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Cartesian&lt;frames::primary&gt;<sp/>elements<sp/>=</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_stateHistory.get_state_at(date,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">).in_element_set&lt;Cartesian&lt;frames::primary&gt;&gt;();</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>elements.get_position();</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector&lt;frames::primary&gt;</ref><sp/><ref refid="classastrea_1_1astro_1_1Spacecraft_1a12c657d0224e616f7628960ee66f0259" kindref="member">Spacecraft::get_velocity</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp;<sp/>date)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="149"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Cartesian&lt;frames::primary&gt;<sp/>elements<sp/>=</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_stateHistory.get_state_at(date,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">).in_element_set&lt;Cartesian&lt;frames::primary&gt;&gt;();</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>elements.get_velocity();</highlight></codeline>
+<codeline lineno="153"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/astro/astro/platforms/vehicles/Spacecraft.cpp"/>
   </compounddef>

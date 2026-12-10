@@ -4,9 +4,10 @@
 
 Here are the classes, structs, unions and interfaces with brief descriptions:
 
+* **namespace** [**anonymous namespace{astrea/trace/trace/drivers/main.cpp}**](namespace_0d336202321043201155343055340276256040161304270134.md) 
 * **namespace** [**astrea**](namespaceastrea.md)     
     * **namespace** [**trace**](namespaceastrea_1_1trace.md)     
-        * **class** [**AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md)     
+        * **class** [**AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md) _Finds access windows between viewers, ground stations, and ground grids._     
         * **class** [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) _Represents a collection of access times indexed by sender and receiver IDs. This class provides methods to manipulate and query access times for different sender-receiver pairs._     
         * **struct** [**AccessInfo**](structastrea_1_1trace_1_1AccessInfo.md)     
         * **struct** [**AccessMetricsRecord**](structastrea_1_1trace_1_1AccessMetricsRecord.md)     
@@ -34,9 +35,10 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**GroundTrackRecord**](structastrea_1_1trace_1_1GroundTrackRecord.md)     
         * **struct** [**HyperStats**](structastrea_1_1trace_1_1HyperStats.md) _The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represents statistics of statistics, allowing for the calculation of statistics on a vector of_[_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _._    
         * **struct** [**IdPair**](structastrea_1_1trace_1_1IdPair.md) _Represents a pair of IDs for sender and receiver._     
+        * **struct** [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md) _A visibility margin sampled at a time._     
         * **struct** [**MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md) _One fully resolved configuration produced by expand\_monte\_carlo._     
+        * **class** [**ObjectNames**](classastrea_1_1trace_1_1ObjectNames.md) _Names of every satellite and ground object, by ID, for labelling database records._     
         * **struct** [**OutputSettings**](structastrea_1_1trace_1_1OutputSettings.md)     
-        * **struct** [**PairResult**](structastrea_1_1trace_1_1PairResult.md) _Per-viewer result for one (viewer, ground-point) work item._     
         * **class** [**PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _Polygonal field of view implementation._     
         * **class** [**PositionCache**](classastrea_1_1trace_1_1PositionCache.md) _Contiguous memory cache for platform positions across time._     
         * **struct** [**ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md)     
@@ -45,7 +47,10 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md)     
         * **struct** [**RiseSetRecord**](structastrea_1_1trace_1_1RiseSetRecord.md)     
         * **struct** [**RiseSetStats**](structastrea_1_1trace_1_1RiseSetStats.md) _The_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _struct represents statistics for rise and set times based on a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a_[_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._    
+        * **struct** [**RunInfo**](structastrea_1_1trace_1_1RunInfo.md) _Identifies one run of an analysis in its results database._     
+        * **struct** [**RunRecord**](structastrea_1_1trace_1_1RunRecord.md)     
         * **class** [**Sensor**](classastrea_1_1trace_1_1Sensor.md) [_**Sensor**_](classastrea_1_1trace_1_1Sensor.md) _class representing a sensor on a platform._    
+        * **struct** [**SensorFrameDirection**](structastrea_1_1trace_1_1SensorFrameDirection.md) _Direction of a target in a sensor's own axes._     
         * **class** [**SensorParameters**](classastrea_1_1trace_1_1SensorParameters.md) _Class for storing and managing sensor parameters._     
         * **struct** [**SensorPointing**](structastrea_1_1trace_1_1SensorPointing.md) _Earth-fixed pointing of a sensor at a single timestep._     
         * **struct** [**SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md)     
@@ -57,6 +62,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
             * **class** [**Plotter**](classastrea_1_1trace_1_1plotting_1_1Plotter.md)     
 * **namespace** [**trace**](namespaceastrea_1_1trace_1_1_0d203301006110211050323166154011133017364347115305.md) 
 * **namespace** [**trace**](namespaceastrea_1_1trace_1_1_0d206310261355013021137126272200343306366373162305.md) 
+* **namespace** [**trace**](namespaceastrea_1_1trace_1_1_0d216040337377036056151334324005303367107057256147.md) 
 * **namespace** [**trace**](namespaceastrea_1_1trace_1_1_0d276363356267257220005072016375011350276176176037.md) 
 * **struct** [**BoundedPolygon**](structastrea_1_1trace_1_1GeoRegion_1_1BoundedPolygon.md) _A polygon together with its bounding box, so most points are rejected without walking its edges._     
 * **namespace** [**plotting**](namespaceastrea_1_1trace_1_1plotting_1_1_0d373150206240176301043375116331142173050131212102.md) 

@@ -34,7 +34,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md) <br> |
+| class | [**AccessAnalyzer**](classastrea_1_1trace_1_1AccessAnalyzer.md) <br>_Finds access windows between viewers, ground stations, and ground grids._  |
 | class | [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) <br>_Represents a collection of access times indexed by sender and receiver IDs. This class provides methods to manipulate and query access times for different sender-receiver pairs._  |
 | struct | [**AccessInfo**](structastrea_1_1trace_1_1AccessInfo.md) <br> |
 | struct | [**AccessMetricsRecord**](structastrea_1_1trace_1_1AccessMetricsRecord.md) <br> |
@@ -62,9 +62,10 @@
 | struct | [**GroundTrackRecord**](structastrea_1_1trace_1_1GroundTrackRecord.md) <br> |
 | struct | [**HyperStats**](structastrea_1_1trace_1_1HyperStats.md) &lt;class T&gt;<br>_The_ [_**HyperStats**_](structastrea_1_1trace_1_1HyperStats.md) _struct represents statistics of statistics, allowing for the calculation of statistics on a vector of_[_**Stats&lt;T&gt;**_](structastrea_1_1trace_1_1Stats.md) _._ |
 | struct | [**IdPair**](structastrea_1_1trace_1_1IdPair.md) <br>_Represents a pair of IDs for sender and receiver._  |
+| struct | [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md) &lt;typename Margin&gt;<br>_A visibility margin sampled at a time._  |
 | struct | [**MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md) <br>_One fully resolved configuration produced by expand\_monte\_carlo._  |
+| class | [**ObjectNames**](classastrea_1_1trace_1_1ObjectNames.md) <br>_Names of every satellite and ground object, by ID, for labelling database records._  |
 | struct | [**OutputSettings**](structastrea_1_1trace_1_1OutputSettings.md) <br> |
-| struct | [**PairResult**](structastrea_1_1trace_1_1PairResult.md) <br>_Per-viewer result for one (viewer, ground-point) work item._  |
 | class | [**PolygonalFieldOfView**](classastrea_1_1trace_1_1PolygonalFieldOfView.md) <br>_Polygonal field of view implementation._  |
 | class | [**PositionCache**](classastrea_1_1trace_1_1PositionCache.md) <br>_Contiguous memory cache for platform positions across time._  |
 | struct | [**ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md) <br> |
@@ -73,7 +74,10 @@
 | struct | [**RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md) <br> |
 | struct | [**RiseSetRecord**](structastrea_1_1trace_1_1RiseSetRecord.md) <br> |
 | struct | [**RiseSetStats**](structastrea_1_1trace_1_1RiseSetStats.md) <br>_The_ [_**RiseSetStats**_](structastrea_1_1trace_1_1RiseSetStats.md) _struct represents statistics for rise and set times based on a_[_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _and a_[_**RiseSetMetric**_](namespaceastrea_1_1trace.md#enum-risesetmetric) _._ |
+| struct | [**RunInfo**](structastrea_1_1trace_1_1RunInfo.md) <br>_Identifies one run of an analysis in its results database._  |
+| struct | [**RunRecord**](structastrea_1_1trace_1_1RunRecord.md) <br> |
 | class | [**Sensor**](classastrea_1_1trace_1_1Sensor.md) <br>[_**Sensor**_](classastrea_1_1trace_1_1Sensor.md) _class representing a sensor on a platform._ |
+| struct | [**SensorFrameDirection**](structastrea_1_1trace_1_1SensorFrameDirection.md) <br>_Direction of a target in a sensor's own axes._  |
 | class | [**SensorParameters**](classastrea_1_1trace_1_1SensorParameters.md) <br>_Class for storing and managing sensor parameters._  |
 | struct | [**SensorPointing**](structastrea_1_1trace_1_1SensorPointing.md) <br>_Earth-fixed pointing of a sensor at a single timestep._  |
 | struct | [**SensorSettings**](structastrea_1_1trace_1_1SensorSettings.md) <br> |
@@ -90,7 +94,7 @@
 | enum [**EnumType**](namespaceastrea_1_1trace.md#typedef-enumtype) | [**AccessMetric**](#enum-accessmetric)  <br>_Enumeration for different access metrics._  |
 | typedef std::vector&lt; astro::Date &gt; | [**DateVector**](#typedef-datevector)  <br>_Type alias for a vector of time values._  |
 | typedef astro::RadiusVector&lt; astro::frames::earth::earth\_fixed &gt; | [**EcefRadiusVec**](#typedef-ecefradiusvec)  <br>_Type definition for ECEF radius vectors._  |
-| typedef astro::RadiusVector&lt; astro::frames::earth::icrf &gt; | [**EciRadiusVec**](#typedef-eciradiusvec)  <br>_Type definition for ECI radius vectors._  |
+| typedef astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; | [**EciRadiusVec**](#typedef-eciradiusvec)  <br>_Type definition for ECI radius vectors._  |
 | typedef astro::DCM&lt; astro::frames::earth::icrf, astro::frames::earth::earth\_fixed &gt; | [**EciToEcefDcm**](#typedef-ecitoecefdcm)  <br>_Rotation from ECI to ECEF at a single instant._  |
 | typedef uint32\_t | [**EnumType**](#typedef-enumtype)  <br>_Type definition for enumeration types._  |
 | enum [**EnumType**](namespaceastrea_1_1trace.md#typedef-enumtype) | [**GridType**](#enum-gridtype)  <br>_Enumeration for different grid types._  |
@@ -144,22 +148,22 @@
 
 | Type | Name |
 | ---: | :--- |
-|  Angle | [**calculate\_angle\_between\_vectors**](#function-calculate_angle_between_vectors) (const EciRadiusVec & vector1, const EciRadiusVec & vector2) <br> |
-|  Angle | [**calculate\_angle\_between\_vectors**](#function-calculate_angle_between_vectors) (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & vector1, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & vector2) <br>_Computes the angle between two radius vectors._  |
-|  std::size\_t | [**clear\_previous\_monte\_carlo\_results**](#function-clear_previous_monte_carlo_results) (const std::filesystem::path & outdir) <br>_Delete the output of a previous sweep so a smaller or failed sweep cannot be mixed with stale results._  |
+|  std::size\_t | [**clear\_previous\_monte\_carlo\_results**](#function-clear_previous_monte_carlo_results) (const std::filesystem::path & outdir) <br>_Delete the output of a sweep written in the earlier layout, with one directory and database per run._  |
 |  std::vector&lt; [**MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md) &gt; | [**expand\_monte\_carlo**](#function-expand_monte_carlo) (const nlohmann::json & baseConfig) <br>_Expand a trace config into one config per combination of the values in its "monte\_carlo" block._  |
-|  std::string | [**get\_object\_name\_from\_id**](#function-get_object_name_from_id) (std::size\_t id, const astro::Constellation&lt; T &gt; & satellites, const U & grounds=U()) <br> |
+|  std::optional&lt; [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md)&lt; Margin &gt; &gt; | [**find\_brief\_excursion**](#function-find_brief_excursion) (const MarginFunction & marginAt, const [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md)&lt; Margin &gt; & previous, const [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md)&lt; Margin &gt; & start, const [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md)&lt; Margin &gt; & end, const [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md)&lt; Margin &gt; & next, const Time & tolerance) <br>_Looks for a short excursion to the opposite visibility between two neighbouring same-visibility samples._  |
+|  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) | [**find\_rise\_sets**](#function-find_rise_sets) (const std::vector&lt; [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md)&lt; Margin &gt; &gt; & samples, const MarginFunction & marginAt, const Time & tolerance) <br>_Builds rise/set windows from consecutive margin samples, refining every visibility change to a time tolerance._  |
+|  Time | [**find\_transition**](#function-find_transition) (const MarginFunction & marginAt, const [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md)&lt; Margin &gt; & lower, const [**MarginSample**](structastrea_1_1trace_1_1MarginSample.md)&lt; Margin &gt; & upper, const Time & tolerance) <br>_Finds the time where the visibility margin changes sign between two samples of opposite visibility._  |
+|  bool | [**is\_visible**](#function-is_visible) (const Margin & margin) <br>_Whether a margin represents a visible target._  |
 |  auto | [**make\_database\_storage**](#function-make_database_storage) (const std::filesystem::path & dbPath) <br> |
-|  nlohmann::json | [**monte\_carlo\_manifest**](#function-monte_carlo_manifest) (const std::vector&lt; [**MonteCarloRun**](structastrea_1_1trace_1_1MonteCarloRun.md) &gt; & runs) <br>_Summarize a sweep as JSON so each run's output directory can be traced back to its parameter values._  |
 |  std::ostream & | [**operator&lt;&lt;**](#function-operator) (std::ostream & os, const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & accessarray) <br>_Overloads the output stream operator for the_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
 |  std::ostream & | [**operator&lt;&lt;**](#function-operator_1) (std::ostream & os, const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & risesets) <br> |
-|  void | [**plot\_monte\_carlo\_results**](#function-plot_monte_carlo_results) (const std::filesystem::path & sweepDir, const bool printProgress) <br>_Plot summary metrics across a Monte Carlo sweep by running pytrace/monte\_carlo.py on its output directory._  |
-|  bool | [**point\_in\_polygon**](#function-point_in_polygon) (const std::pair&lt; Unitless, Unitless &gt; & point, const std::vector&lt; std::pair&lt; Unitless, Unitless &gt; &gt; & polygon) <br> |
+|  double | [**parse\_number**](#function-parse_number) (const std::string & text) <br>_Reads back a number formatted by a stats to\_string\_vector._  |
+|  void | [**plot\_monte\_carlo\_results**](#function-plot_monte_carlo_results) (const std::filesystem::path & dbPath, const bool printProgress) <br>_Plot summary metrics across a Monte Carlo sweep by running pytrace/monte\_carlo.py on its results database._  |
 |  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) | [**riseset\_difference**](#function-riseset_difference) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & a, const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & b) <br>_Difference of two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
 |  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) | [**riseset\_intersection**](#function-riseset_intersection) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & a, const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & b) <br>_Intersection of two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
 |  [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) | [**riseset\_union**](#function-riseset_union) (const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & a, const [**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) & b) <br>_Union of two_ [_**RiseSetArray**_](classastrea_1_1trace_1_1RiseSetArray.md) _objects._ |
-|  [**AnalysisResult**](structastrea_1_1trace_1_1AnalysisResult.md) | [**run\_trace\_analysis**](#function-run_trace_analysis) (const [**TraceConfig**](structastrea_1_1trace_1_1TraceConfig.md) & config) <br>_Run a full trace analysis (propagation + access + statistics) from a_ [_**TraceConfig**_](structastrea_1_1trace_1_1TraceConfig.md) _._ |
-|  std::string | [**to\_formatted\_string**](#function-to_formatted_string) (Time t) <br>_Converts a Time object to a formatted string._  |
+|  [**AnalysisResult**](structastrea_1_1trace_1_1AnalysisResult.md) | [**run\_trace\_analysis**](#function-run_trace_analysis) (const [**TraceConfig**](structastrea_1_1trace_1_1TraceConfig.md) & config, const [**RunInfo**](structastrea_1_1trace_1_1RunInfo.md) & run={}) <br>_Run a full trace analysis (propagation + access + statistics) from a_ [_**TraceConfig**_](structastrea_1_1trace_1_1TraceConfig.md) _._ |
+|  std::string | [**to\_formatted\_string**](#function-to_formatted_string) (Time t) <br>_Converts a Time object to a string in seconds._  |
 
 
 ## Public Static Functions
@@ -248,7 +252,7 @@ typedef astro::CartesianVector< Distance, astro::frames::earth::earth_fixed > as
 
 _Type definition for ECI radius vectors._ 
 ```C++
-typedef astro::CartesianVector< Distance, astro::frames::earth::icrf > astrea::trace::EciRadiusVec =  astro::RadiusVector<astro::frames::earth::icrf>;
+using astrea::trace::EciRadiusVec =  astro::CartesianVector<Distance, astro::frames::earth::icrf>;
 ```
 
 
@@ -640,61 +644,9 @@ const gtl::flat_hash_map<StatType, std::string> astrea::trace::STAT_TYPE_STRINGS
 
 
 
-### function calculate\_angle\_between\_vectors 
-
-```C++
-Angle astrea::trace::calculate_angle_between_vectors (
-    const EciRadiusVec & vector1,
-    const EciRadiusVec & vector2
-) 
-```
-
-
-
-
-<hr>
-
-
-
-### function calculate\_angle\_between\_vectors 
-
-_Computes the angle between two radius vectors._ 
-```C++
-Angle astrea::trace::calculate_angle_between_vectors (
-    const astro::CartesianVector< Distance, astro::frames::earth::icrf > & vector1,
-    const astro::CartesianVector< Distance, astro::frames::earth::icrf > & vector2
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `vector1` The first radius vector. 
-* `vector2` The second radius vector. 
-
-
-
-**Returns:**
-
-Angle The angle between the two vectors. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
 ### function clear\_previous\_monte\_carlo\_results 
 
-_Delete the output of a previous sweep so a smaller or failed sweep cannot be mixed with stale results._ 
+_Delete the output of a sweep written in the earlier layout, with one directory and database per run._ 
 ```C++
 std::size_t astrea::trace::clear_previous_monte_carlo_results (
     const std::filesystem::path & outdir
@@ -703,7 +655,7 @@ std::size_t astrea::trace::clear_previous_monte_carlo_results (
 
 
 
-Conservative by design: it reads "&lt;outdir&gt;/monte\_carlo\_manifest.json" and removes only the "run\_NNNN" directories that manifest lists, plus the "monte\_carlo\_\*.png" and "monte\_carlo\_summary.csv" files in "&lt;outdir&gt;/plots". Anything else in the directory is left alone, and nothing is removed when there is no readable manifest.
+Conservative by design: it reads "&lt;outdir&gt;/monte\_carlo\_manifest.json" and removes only the "run\_NNNN" directories that manifest lists, the manifest itself, and the "monte\_carlo\_\*.png" and "monte\_carlo\_summary.csv" files in "&lt;outdir&gt;/plots". Anything else in the directory is left alone, and nothing is removed when there is no readable manifest.
 
 
 
@@ -717,7 +669,7 @@ Conservative by design: it reads "&lt;outdir&gt;/monte\_carlo\_manifest.json" an
 
 **Returns:**
 
-std::size\_t Number of run directories and plot files removed. 
+std::size\_t Number of run directories, manifests and plot files removed. 
 
 
 
@@ -752,7 +704,7 @@ Every combination is run (the Cartesian product, 9 runs above). Chain segments a
 Every chain must match something in the base config, so a mistyped key is an error rather than a silently ignored sweep. The block is expanded once, as written: chains cannot reach into the block itself, and a swept value that happens to contain a "monte\_carlo" key is inserted verbatim rather than expanded again. Combinations are ordered by chain (alphabetically) with the last chain varying fastest.
 
 
-When the block is absent or empty, a single run holding the unmodified config is returned. Otherwise each run's "output.outdir" becomes "&lt;outdir&gt;/run\_NNNN" so runs never overwrite each other.
+When the block is absent or empty, a single run holding the unmodified config is returned. Runs keep the configured output directory and database, and are told apart by their index in the database's "run" column.
 
 
 
@@ -785,14 +737,147 @@ std::vector&lt;MonteCarloRun&gt; The runs to execute, in order.
 
 
 
-### function get\_object\_name\_from\_id 
+### function find\_brief\_excursion 
 
+_Looks for a short excursion to the opposite visibility between two neighbouring same-visibility samples._ 
 ```C++
-template<typename T, typename U>
-std::string astrea::trace::get_object_name_from_id (
-    std::size_t id,
-    const astro::Constellation< T > & satellites,
-    const U & grounds=U()
+template<typename Margin, typename MarginFunction>
+std::optional< MarginSample < Margin > > astrea::trace::find_brief_excursion (
+    const MarginFunction & marginAt,
+    const MarginSample < Margin > & previous,
+    const MarginSample < Margin > & start,
+    const MarginSample < Margin > & end,
+    const MarginSample < Margin > & next,
+    const Time & tolerance
+) 
+```
+
+
+
+The secant lines through the neighbouring intervals, extended into the interval, bound the margin there whenever the margin is convex towards the boundary over the four samples. The search only runs when that bound reaches the boundary, so it finds every such excursion, including ones with kinks (e.g. from combining constraints with min/max).
+
+
+
+
+**Parameters:**
+
+
+* `marginAt` Callable returning the margin at an arbitrary time within the samples. 
+* `previous` Sample before the interval. 
+* `start` Sample at the start of the interval. 
+* `end` Sample at the end of the interval, with the same visibility as start. 
+* `next` Sample after the interval. 
+* `tolerance` Time tolerance at which to stop searching. 
+
+
+
+**Returns:**
+
+std::optional&lt;MarginSample&lt;Margin&gt;&gt; A sample of opposite visibility within the interval, if found. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function find\_rise\_sets 
+
+_Builds rise/set windows from consecutive margin samples, refining every visibility change to a time tolerance._ 
+```C++
+template<typename Margin, typename MarginFunction>
+RiseSetArray astrea::trace::find_rise_sets (
+    const std::vector< MarginSample < Margin > > & samples,
+    const MarginFunction & marginAt,
+    const Time & tolerance
+) 
+```
+
+
+
+Each sign change between neighbouring samples is refined with find\_transition. Brief accesses (and brief losses of access) that fall entirely between two samples, away from the first and last intervals, are recovered with find\_brief\_excursion. Windows open at the first sample or still open at the last sample are clipped to those sample times.
+
+
+
+
+**Parameters:**
+
+
+* `samples` Margin samples in ascending time order. Every pair of neighbouring samples is treated as adjacent. 
+* `marginAt` Callable returning the margin at an arbitrary time between the first and last sample. 
+* `tolerance` Time tolerance for each refined edge. 
+
+
+
+**Returns:**
+
+[**RiseSetArray**](classastrea_1_1trace_1_1RiseSetArray.md) Visibility windows. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function find\_transition 
+
+_Finds the time where the visibility margin changes sign between two samples of opposite visibility._ 
+```C++
+template<typename Margin, typename MarginFunction>
+Time astrea::trace::find_transition (
+    const MarginFunction & marginAt,
+    const MarginSample < Margin > & lower,
+    const MarginSample < Margin > & upper,
+    const Time & tolerance
+) 
+```
+
+
+
+Uses the ITP method (Oliveira & Takahashi, 2020), which keeps bisection's worst-case iteration count but converges superlinearly on smooth margins. Discontinuous margins still converge, at the bisection rate.
+
+
+
+
+**Parameters:**
+
+
+* `marginAt` Callable returning the margin at an arbitrary time within the bracket. 
+* `lower` Earlier sample. 
+* `upper` Later sample, whose visibility differs from lower. 
+* `tolerance` Maximum distance between the returned time and the true transition. 
+
+
+
+**Returns:**
+
+Time Transition time. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function is\_visible 
+
+_Whether a margin represents a visible target._ 
+```C++
+template<typename Margin>
+bool astrea::trace::is_visible (
+    const Margin & margin
 ) 
 ```
 
@@ -813,40 +898,6 @@ inline auto astrea::trace::make_database_storage (
 
 
 
-
-<hr>
-
-
-
-### function monte\_carlo\_manifest 
-
-_Summarize a sweep as JSON so each run's output directory can be traced back to its parameter values._ 
-```C++
-nlohmann::json astrea::trace::monte_carlo_manifest (
-    const std::vector< MonteCarloRun > & runs
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `runs` The runs returned by expand\_monte\_carlo. 
-
-
-
-**Returns:**
-
-nlohmann::json {"runs": [{"run": i, "outdir": "...", "parameters": {chain: value, ...}}, ...]} 
-
-
-
-
-
-        
 
 <hr>
 
@@ -904,28 +955,26 @@ std::ostream & astrea::trace::operator<< (
 
 
 
-### function plot\_monte\_carlo\_results 
+### function parse\_number 
 
-_Plot summary metrics across a Monte Carlo sweep by running pytrace/monte\_carlo.py on its output directory._ 
+_Reads back a number formatted by a stats to\_string\_vector._ 
 ```C++
-void astrea::trace::plot_monte_carlo_results (
-    const std::filesystem::path & sweepDir,
-    const bool printProgress
+inline double astrea::trace::parse_number (
+    const std::string & text
 ) 
 ```
 
 
 
-The directory must hold the manifest and run directories the driver writes for a sweep. Plots and a summary CSV are written to "&lt;sweepDir&gt;/plots". Failures are reported to stderr rather than thrown.
+Unlike std::stod, values that underflow to a subnormal (such as a near-zero time stored at full precision) are returned as parsed rather than thrown as out of range.
 
 
 
 
-**Parameters:**
+**Exception:**
 
 
-* `sweepDir` The base output directory of the sweep. 
-* `printProgress` Whether to print the command and timing. 
+* `std::invalid_argument` If the text is not entirely a number. 
 
 
 
@@ -936,17 +985,33 @@ The directory must hold the manifest and run directories the driver writes for a
 
 
 
-### function point\_in\_polygon 
+### function plot\_monte\_carlo\_results 
 
+_Plot summary metrics across a Monte Carlo sweep by running pytrace/monte\_carlo.py on its results database._ 
 ```C++
-bool astrea::trace::point_in_polygon (
-    const std::pair< Unitless, Unitless > & point,
-    const std::vector< std::pair< Unitless, Unitless > > & polygon
+void astrea::trace::plot_monte_carlo_results (
+    const std::filesystem::path & dbPath,
+    const bool printProgress
 ) 
 ```
 
 
 
+Plots and a summary CSV are written to a "plots" directory next to the database. Failures are reported to stderr rather than thrown.
+
+
+
+
+**Parameters:**
+
+
+* `dbPath` The results database holding every run of the sweep. 
+* `printProgress` Whether to print the command and timing. 
+
+
+
+
+        
 
 <hr>
 
@@ -1065,13 +1130,14 @@ RiseSetArray astrea::trace::riseset_union (
 _Run a full trace analysis (propagation + access + statistics) from a_ [_**TraceConfig**_](structastrea_1_1trace_1_1TraceConfig.md) _._
 ```C++
 AnalysisResult astrea::trace::run_trace_analysis (
-    const TraceConfig & config
+    const TraceConfig & config,
+    const RunInfo & run={}
 ) 
 ```
 
 
 
-Builds the constellation, attaches sensors, builds the coverage grid, propagates with J2 mean-element dynamics, runs the access analyzer, and returns the aggregated statistics. Output (DB write, Python plotting) is the responsibility of the caller.
+Builds the constellation, attaches sensors, builds the coverage grid, propagates the satellites, runs the access analyzer, and returns the aggregated statistics. When the configuration saves results, they are written to its database as run `run.index`, replacing any earlier results of that run but leaving other runs in place, and the run's maps are plotted if enabled.
 
 
 
@@ -1080,6 +1146,7 @@ Builds the constellation, attaches sensors, builds the coverage grid, propagates
 
 
 * `config` The [**TraceConfig**](structastrea_1_1trace_1_1TraceConfig.md) containing all settings for the analysis. 
+* `run` Which run this is, recorded with the results. 
 
 
 
@@ -1092,7 +1159,7 @@ Builds the constellation, attaches sensors, builds the coverage grid, propagates
 
 ### function to\_formatted\_string 
 
-_Converts a Time object to a formatted string._ 
+_Converts a Time object to a string in seconds._ 
 ```C++
 std::string astrea::trace::to_formatted_string (
     Time t
@@ -1112,7 +1179,7 @@ std::string astrea::trace::to_formatted_string (
 
 **Returns:**
 
-std::string A formatted string representation of the Time object. 
+std::string The time in seconds, as the shortest decimal that parses back to exactly the same value. 
 
 
 

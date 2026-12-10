@@ -2,6 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1trace_1_1AccessAnalyzer" kind="class" language="C++" prot="public">
     <compoundname>astrea::trace::AccessAnalyzer</compoundname>
+    <includes refid="AccessAnalyzer_8hpp" local="no">AccessAnalyzer.hpp</includes>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1adbaf5780cdd95189c2d2b2b48a815e2a" prot="private" static="no" mutable="no">
         <type>Time</type>
@@ -16,7 +17,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="118" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="118" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="165" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="165" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1a5f3ec30a189f4446a8f35b79b3b3e000" prot="private" static="no" mutable="no">
+        <type>Time</type>
+        <definition>Time astrea::trace::AccessAnalyzer::_edgeTolerance</definition>
+        <argsstring></argsstring>
+        <name>_edgeTolerance</name>
+        <qualifiedname>astrea::trace::AccessAnalyzer::_edgeTolerance</qualifiedname>
+        <briefdescription>
+<para>Maximum error of each refined access window edge. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="166" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="166" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1a723c1372f27256aea420a3cfe6489711" prot="private" static="no" mutable="no">
         <type>astro::Date</type>
@@ -31,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="119" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="119" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="167" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="167" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1a44ffcc6b137924f0db6f43457212323a" prot="private" static="no" mutable="no">
         <type>astro::Date</type>
@@ -46,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="120" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="120" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="168" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="168" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1adf86378c31cf85124b4033ff6178d20a" prot="private" static="no" mutable="no">
         <type><ref refid="typedefs_8hpp_1a62110f7fdbd007ff4fbef921bcdb62d9" kindref="member">DateVector</ref></type>
@@ -61,7 +77,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="121" column="16" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="121" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="169" column="16" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="169" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1a390c34797daa9fb883dcb0709d0c2b0f" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; Time &gt;</type>
+        <definition>std::vector&lt;Time&gt; astrea::trace::AccessAnalyzer::_times</definition>
+        <argsstring></argsstring>
+        <name>_times</name>
+        <qualifiedname>astrea::trace::AccessAnalyzer::_times</qualifiedname>
+        <briefdescription>
+<para>Time of each date since startDate. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="170" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="170" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1a0ff83ade2392db3c208f21711f8b0b6f" prot="private" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="typedefs_8hpp_1aed62770c07c91d74dfb4aacb676f13e5" kindref="member">EciToEcefDcm</ref> &gt;</type>
@@ -76,7 +107,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="122" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="122" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="171" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="171" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1ab4b659089d8c6e3521e61f7c901ab893" prot="private" static="no" mutable="no">
         <type><ref refid="classastrea_1_1trace_1_1PositionCache" kindref="compound">PositionCache</ref></type>
@@ -91,7 +122,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="123" column="19" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="123" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="172" column="19" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="172" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1a00bcc7905e27b24902356f57c70f3abf" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -106,14 +137,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="124" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="124" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="173" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="173" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1AccessAnalyzer_1a7038cd95832159344b94a34a21cfbc6d" prot="private" static="no" mutable="no">
+        <type>Distance</type>
+        <definition>Distance astrea::trace::AccessAnalyzer::_blockingRadius</definition>
+        <argsstring></argsstring>
+        <name>_blockingRadius</name>
+        <qualifiedname>astrea::trace::AccessAnalyzer::_blockingRadius</qualifiedname>
+        <initializer>= astrea::astro::get_crash_radius&lt;astro::planets::Earth&gt;()</initializer>
+        <briefdescription>
+<para>Radius of the sphere that blocks lines of sight between platforms, including the atmosphere. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="176" column="14" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="176" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a7873a17961dfbc1a21366a6f4c889fff" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1ad5db3029f68665c60f67190a2b335ad9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>astrea::trace::AccessAnalyzer::AccessAnalyzer</definition>
-        <argsstring>(const Time &amp;resolution, const astro::Date &amp;startDate, const astro::Date &amp;endDate, const bool printProgress=false)</argsstring>
+        <argsstring>(const Time &amp;resolution, const astro::Date &amp;startDate, const astro::Date &amp;endDate, const bool printProgress=false, const Time &amp;edgeTolerance=1.0 *mp_units::si::unit_symbols::ms)</argsstring>
         <name>AccessAnalyzer</name>
         <qualifiedname>astrea::trace::AccessAnalyzer::AccessAnalyzer</qualifiedname>
         <param>
@@ -133,10 +180,16 @@
           <declname>printProgress</declname>
           <defval>false</defval>
         </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>edgeTolerance</declname>
+          <defval>1.0 *mp_units::si::unit_symbols::ms</defval>
+        </param>
         <briefdescription>
 <para>Constructor for <ref refid="classastrea_1_1trace_1_1AccessAnalyzer" kindref="compound">AccessAnalyzer</ref> with specified resolution and date range. </para>
         </briefdescription>
         <detaileddescription>
+<para>Geometry is sampled every resolution step, and each access window edge is then refined between samples to within edgeTolerance, so a coarse resolution still yields precise windows. Accesses (and gaps) shorter than a step are also recovered wherever the visibility margin is convex around them over the neighbouring samples.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>resolution</parametername>
@@ -169,12 +222,20 @@
 <para>Flag indicating whether to print progress during calculations. </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>edgeTolerance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Maximum error of each refined access window edge. </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="71" column="5" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="71" bodyend="79"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="110" column="5" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="110" bodyend="126"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a9bfab58340c044170adb8adcc994065e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -189,7 +250,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="84" column="5"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="131" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a1d82f21723ea141888b98a47ac2fc8ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref></type>
@@ -233,7 +294,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="93" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="317" bodyend="391"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="140" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="439" bodyend="526"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1ae2fbeafdef97e3202d2b6b30fcc37442" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref></type>
@@ -313,7 +374,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="106" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="393" bodyend="485"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="153" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="528" bodyend="629"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a2b45762206e5ec82d1e58f22d10be546" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref></type>
@@ -361,7 +422,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="115" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="487" bodyend="614"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="162" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="631" bodyend="758"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -372,16 +433,14 @@
         <name>create_date_vector</name>
         <qualifiedname>astrea::trace::AccessAnalyzer::create_date_vector</qualifiedname>
         <briefdescription>
-<para>Create a date vector from input start date, end date, and resolution. </para>
+<para>Create the sample dates from the start date, end date, and resolution. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para><ref refid="typedefs_8hpp_1a62110f7fdbd007ff4fbef921bcdb62d9" kindref="member">DateVector</ref> A vector of dates corresponding to the state history. </para>
-</simplesect>
-</para>
+<para>Samples are spaced by the resolution, with the last step shortened to end exactly at the end date. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="135" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="238" bodyend="251"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="187" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="353" bodyend="373"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1ac53c12e7833b80025f5ee69c5ab02796" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -397,121 +456,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="143" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="253" bodyend="259"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a61c2291d5ab0311b54080134f08c7891" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::trace::AccessAnalyzer::is_central_body_occulting</definition>
-        <argsstring>(const EcefRadiusVec &amp;position1, const EcefRadiusVec &amp;position2, const bool atmosphereBlocks) const</argsstring>
-        <name>is_central_body_occulting</name>
-        <qualifiedname>astrea::trace::AccessAnalyzer::is_central_body_occulting</qualifiedname>
-        <param>
-          <type>const <ref refid="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" kindref="member">EcefRadiusVec</ref> &amp;</type>
-          <declname>position1</declname>
-        </param>
-        <param>
-          <type>const <ref refid="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" kindref="member">EcefRadiusVec</ref> &amp;</type>
-          <declname>position2</declname>
-        </param>
-        <param>
-          <type>const bool</type>
-          <declname>atmosphereBlocks</declname>
-        </param>
-        <briefdescription>
-<para>Check if two states are occulting each other. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>state1</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The first state to check. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>state2</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The second state to check. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>atmosphereBlocks</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Flag indicating if the atmosphere should be considered as blocking access. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true If the two states are occulting each other. </para>
-</simplesect>
-<simplesect kind="return"><para>false If the two states are not occulting each other. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="154" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="788" bodyend="820"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a28f00379eb505451a6cb6a0c1f9d7da0" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::trace::AccessAnalyzer::can_objects_ever_access_each_other</definition>
-        <argsstring>(const std::size_t &amp;id1, const std::size_t &amp;id2, const bool atmosphereBlocks) const</argsstring>
-        <name>can_objects_ever_access_each_other</name>
-        <qualifiedname>astrea::trace::AccessAnalyzer::can_objects_ever_access_each_other</qualifiedname>
-        <param>
-          <type>const std::size_t &amp;</type>
-          <declname>id1</declname>
-        </param>
-        <param>
-          <type>const std::size_t &amp;</type>
-          <declname>id2</declname>
-        </param>
-        <param>
-          <type>const bool</type>
-          <declname>atmosphereBlocks</declname>
-        </param>
-        <briefdescription>
-<para>Check if a satellite can access a ground point based on Earth occulating. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>id1</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The id of the first object. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>id2</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The id of the second object. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>atmosphereBlocks</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Flag indicating if the atmosphere should be considered as blocking access. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true If the objects can access each other. </para>
-</simplesect>
-<simplesect kind="return"><para>false If the objects never access each other. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="165" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="777" bodyend="786"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="195" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="375" bodyend="381"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1affcfa946c62f719f120d94fa23b0ff2a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="typedefs_8hpp_1a84a0f648fc45f43bde0a314ee50e611c" kindref="member">ViewerRefVec</ref></type>
@@ -542,7 +487,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="173" column="18" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="261" bodyend="290"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="203" column="18" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="383" bodyend="412"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1ae3168714ac59e979a1ebc8efd867f5b4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="typedefs_8hpp_1af828bef9a4f12123fdd170d18d233248" kindref="member">GroundStationRefVec</ref></type>
@@ -573,7 +518,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="182" column="25" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="292" bodyend="302"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="212" column="25" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="414" bodyend="424"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1aa47d54ece5bf38dcff32300bcbe8cc5f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="typedefs_8hpp_1aaf80ea565ac17149e0085f9112168d4c" kindref="member">GroundPointRefVec</ref></type>
@@ -604,7 +549,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="190" column="23" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="304" bodyend="314"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="220" column="23" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="426" bodyend="436"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a35fed5ffc965812dc852a7e70689748e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="structastrea_1_1trace_1_1AccessInfo" kindref="compound">AccessInfo</ref> &gt;</type>
@@ -621,40 +566,68 @@
           <declname>id2</declname>
         </param>
         <briefdescription>
-<para>Build access information for a pair of objects based on their cached positions. Uses the full is_central_body_occulting check; prefer build_ground_access_info when id2 refers to a surface-fixed ground point. </para>
+<para>Sample the geometry between two cached platforms in flight at every timestep. </para>
         </briefdescription>
         <detaileddescription>
+<para>The line-of-sight margin treats the Earth, including its atmosphere, as a sphere of radius _blockingRadius, so links that graze the atmosphere are blocked. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="197" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="616" bodyend="633"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="228" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="760" bodyend="772"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a6cef45c8888f912276fd3ac2f9ec1105" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a8942260ccfc14f55eca53d39206b93d9" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="structastrea_1_1trace_1_1AccessInfo" kindref="compound">AccessInfo</ref> &gt;</type>
         <definition>std::vector&lt; AccessInfo &gt; astrea::trace::AccessAnalyzer::build_ground_access_info</definition>
-        <argsstring>(const std::size_t &amp;satId, const std::size_t &amp;gpId, const std::vector&lt; std::pair&lt; std::size_t, std::size_t &gt; &gt; &amp;intervals) const</argsstring>
+        <argsstring>(const std::size_t &amp;satIdx, const EcefRadiusVec &amp;groundPos, const std::pair&lt; std::size_t, std::size_t &gt; &amp;run) const</argsstring>
         <name>build_ground_access_info</name>
         <qualifiedname>astrea::trace::AccessAnalyzer::build_ground_access_info</qualifiedname>
         <param>
           <type>const std::size_t &amp;</type>
-          <declname>satId</declname>
+          <declname>satIdx</declname>
         </param>
         <param>
-          <type>const std::size_t &amp;</type>
-          <declname>gpId</declname>
+          <type>const <ref refid="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" kindref="member">EcefRadiusVec</ref> &amp;</type>
+          <declname>groundPos</declname>
         </param>
         <param>
-          <type>const std::vector&lt; std::pair&lt; std::size_t, std::size_t &gt; &gt; &amp;</type>
-          <declname>intervals</declname>
+          <type>const std::pair&lt; std::size_t, std::size_t &gt; &amp;</type>
+          <declname>run</declname>
         </param>
         <briefdescription>
-<para>Fast-path access info builder for satellite-to-ground-point pairs. Replaces the asin/acos occlusion test with a single dot-product elevation check, valid because the ground position is fixed on Earth&apos;s surface. </para>
+<para>Sample the geometry between a satellite and a surface-fixed point (grid point or ground station) over a contiguous run of timesteps. </para>
         </briefdescription>
         <detaileddescription>
+<para>The line-of-sight margin is the satellite&apos;s elevation above the ground point&apos;s local horizontal.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>satIdx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Position cache index of the satellite. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>groundPos</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Earth-fixed position of the ground point. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>run</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Inclusive range of timestep indices to sample. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="204" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="635" bodyend="672"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="241" column="9" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="775" bodyend="784"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a0c8ed2d11860261c44a95eb259f4406e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::vector&lt; std::vector&lt; std::pair&lt; std::size_t, std::size_t &gt; &gt; &gt; &gt;</type>
@@ -703,13 +676,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Per-viewer, per-ground-point vectors of inclusive timestep intervals. </para>
+<simplesect kind="return"><para>Per-viewer, per-ground-point vectors of inclusive timestep intervals. Each interval is padded by two timesteps on either side (where available) so the refinement has samples bracketing every visibility change. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="218" column="9" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="714" bodyend="752"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="253" column="9" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="826" bodyend="893"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1a57f5b33532f1c0ad383b51a31a62393b" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="typedefs_8hpp_1ae0a09e5caf3e469650d6c09866ab7baa" kindref="member">PointingTable</ref></type>
@@ -741,94 +714,50 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="230" column="19" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="674" bodyend="711"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1AccessAnalyzer_1acf6a74353711b207922cce81425488a4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
-        <definition>RiseSetArray astrea::trace::AccessAnalyzer::find_sensor_accesses_precomputed</definition>
-        <argsstring>(const std::vector&lt; AccessInfo &gt; &amp;accessInfo, const std::vector&lt; SensorPointing &gt; &amp;pointingEarthFixed, const FieldOfView *fov) const</argsstring>
-        <name>find_sensor_accesses_precomputed</name>
-        <qualifiedname>astrea::trace::AccessAnalyzer::find_sensor_accesses_precomputed</qualifiedname>
-        <param>
-          <type>const std::vector&lt; <ref refid="structastrea_1_1trace_1_1AccessInfo" kindref="compound">AccessInfo</ref> &gt; &amp;</type>
-          <declname>accessInfo</declname>
-        </param>
-        <param>
-          <type>const std::vector&lt; <ref refid="structastrea_1_1trace_1_1SensorPointing" kindref="compound">SensorPointing</ref> &gt; &amp;</type>
-          <declname>pointingEarthFixed</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1trace_1_1FieldOfView" kindref="compound">FieldOfView</ref> *</type>
-          <declname>fov</declname>
-        </param>
-        <briefdescription>
-<para>Find sensor accesses using a pre-computed Earth-fixed pointing table. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>Replaces the per-timestep sensor.contains() call (which rebuilds the RIC frame) with a direct fov-&gt;contains() using a pre-computed boresight and along-track vector, avoiding a per-pair frame rotation.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>accessInfo</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Per-timestep geometry and occlusion data. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>pointingEarthFixed</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Pre-computed Earth-fixed pointing for this sensor, indexed by time. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>fov</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Field of view to check against. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> Access windows for this sensor. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="244" column="9" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="754" bodyend="775"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="265" column="19" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="786" bodyend="823"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>Finds access windows between viewers, ground stations, and ground grids. </para>
     </briefdescription>
     <detaileddescription>
+<para>Every visibility constraint (each field of view, and the Earth blocking the line of sight) reports a signed angular margin that is non-negative when the target is visible. The geometry is sampled every resolution step h; each visibility change is then located between samples by root finding on the margin, interpolating the sampled positions and sensor pointings with cubic Lagrange polynomials.</para>
+<para>Precision, with h the resolution and eps the edge tolerance:<itemizedlist>
+<listitem><para>Each reported edge is within eps of where the interpolated margin crosses zero. The interpolation error shrinks as h^4 (metres for LEO at minute-scale steps); error in the propagated ephemeris itself adds to it.</para>
+</listitem><listitem><para>An access (or loss of access) lasting at least h always contains a sample, so it is never missed.</para>
+</listitem><listitem><para>A shorter one that falls entirely between two samples is found whenever the margin, oriented so that the current state is positive, is convex over the surrounding four samples (e.g. a single pass across a field of view). The secant lines of the neighbouring steps then bound the margin from below, so the search always runs; it then golden-section searches the step down to a bracket of 2 eps, by which point a sample lies within about 0.76 eps of the margin&apos;s peak. Under convexity, the longest access that can be missed is therefore about 1.5 eps.</para>
+</listitem><listitem><para>Where the margin is not convex over those samples (it changes curvature within three steps, e.g. a target grazing the corner of a rectangular field of view), an access shorter than h can be missed. The worst case is just under h, so reduce the resolution to bound it.</para>
+</listitem><listitem><para>Within the first and last steps of the analysis window, interpolated samples are added until the step without a neighbour is shorter than eps, so the same bounds hold up to eps from either end.</para>
+</listitem><listitem><para>For grids, the satellite footprint used to cull ground points is padded by half the largest ground-track motion per step, so the sample nearest to any between-sample access is still evaluated.</para>
+</listitem></itemizedlist>
+</para>
+<para>Choosing the resolution: the margin stays convex over three steps while h is short compared with the footprint crossing time T_c = R_E rho / v_g, where rho = asin(r / R_E sin(theta)) - theta is the footprint&apos;s Earth central angle for a nadir cone of half-angle theta at radius r, and v_g is the ground-track speed (use the narrowest footprint dimension for other sensors). In LEO benchmarks against brute-force truth, steps up to 2 T_c found essentially every access (misses were sub-second grazes) with millisecond-level edges; between 2 and 4 T_c, 70-98% of windows were found; beyond that, most accesses shorter than h were lost. See the Trace documentation for the measurements. </para>
     </detaileddescription>
-    <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="60" column="1" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="60" bodyend="245"/>
+    <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="94" column="1" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.hpp" bodystart="94" bodyend="266"/>
     <listofallmembers>
+      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a7038cd95832159344b94a34a21cfbc6d" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_blockingRadius</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1adf86378c31cf85124b4033ff6178d20a" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_dates</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a0ff83ade2392db3c208f21711f8b0b6f" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_ecefFromEci</name></member>
+      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a5f3ec30a189f4446a8f35b79b3b3e000" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_edgeTolerance</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a44ffcc6b137924f0db6f43457212323a" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_endDate</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ab4b659089d8c6e3521e61f7c901ab893" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_positionCache</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a00bcc7905e27b24902356f57c70f3abf" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_printProgress</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1adbaf5780cdd95189c2d2b2b48a815e2a" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_resolution</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a723c1372f27256aea420a3cfe6489711" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_startDate</name></member>
-      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a7873a17961dfbc1a21366a6f4c889fff" prot="public" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>AccessAnalyzer</name></member>
+      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a390c34797daa9fb883dcb0709d0c2b0f" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>_times</name></member>
+      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ad5db3029f68665c60f67190a2b335ad9" prot="public" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>AccessAnalyzer</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a35fed5ffc965812dc852a7e70689748e" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>build_access_info</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ac53c12e7833b80025f5ee69c5ab02796" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>build_frame_rotations</name></member>
-      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a6cef45c8888f912276fd3ac2f9ec1105" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>build_ground_access_info</name></member>
+      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a8942260ccfc14f55eca53d39206b93d9" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>build_ground_access_info</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ae3168714ac59e979a1ebc8efd867f5b4" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>cache_ground_points</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1aa47d54ece5bf38dcff32300bcbe8cc5f" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>cache_ground_points</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1affcfa946c62f719f120d94fa23b0ff2a" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>cache_viewers</name></member>
-      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a28f00379eb505451a6cb6a0c1f9d7da0" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>can_objects_ever_access_each_other</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a0c8ed2d11860261c44a95eb259f4406e" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>compute_candidate_ground_points</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a57f5b33532f1c0ad383b51a31a62393b" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>compute_sensor_pointings</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1aeb047942c3b6de75d54ea3f1e5e927f0" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>create_date_vector</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1ae2fbeafdef97e3202d2b6b30fcc37442" prot="public" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>find_accesses</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a2b45762206e5ec82d1e58f22d10be546" prot="public" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>find_accesses</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a1d82f21723ea141888b98a47ac2fc8ad" prot="public" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>find_internal_accesses</name></member>
-      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1acf6a74353711b207922cce81425488a4" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>find_sensor_accesses_precomputed</name></member>
-      <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a61c2291d5ab0311b54080134f08c7891" prot="private" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>is_central_body_occulting</name></member>
       <member refid="classastrea_1_1trace_1_1AccessAnalyzer_1a9bfab58340c044170adb8adcc994065e" prot="public" virt="non-virtual"><scope>astrea::trace::AccessAnalyzer</scope><name>~AccessAnalyzer</name></member>
     </listofallmembers>
   </compounddef>

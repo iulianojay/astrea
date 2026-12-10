@@ -27,28 +27,28 @@ class FoldsOfCoverage {
   public:
     FoldsOfCoverage() = default;
 
-    FoldsOfCoverage(const AccessArray& access, const Time& resolution, const Time& end);
+    FoldsOfCoverage(const AccessArray& access, const Time& end);
 
-    using iterator = gtl::flat_hash_map<std::size_t, std::vector<double>>::iterator;
+    using iterator = gtl::flat_hash_map<std::size_t, std::vector<Time>>::iterator;
 
-    using const_iterator = gtl::flat_hash_map<std::size_t, std::vector<double>>::const_iterator;
+    using const_iterator = gtl::flat_hash_map<std::size_t, std::vector<Time>>::const_iterator;
 
-    iterator begin() { return _folds.begin(); }
+    iterator begin() { return _timeAtFolds.begin(); }
 
-    iterator end() { return _folds.end(); }
+    iterator end() { return _timeAtFolds.end(); }
 
-    const_iterator begin() const { return _folds.begin(); }
+    const_iterator begin() const { return _timeAtFolds.begin(); }
 
-    const_iterator end() const { return _folds.end(); }
+    const_iterator end() const { return _timeAtFolds.end(); }
 
-    const_iterator cbegin() const { return _folds.cbegin(); }
+    const_iterator cbegin() const { return _timeAtFolds.cbegin(); }
 
-    const_iterator cend() const { return _folds.cend(); }
+    const_iterator cend() const { return _timeAtFolds.cend(); }
 
     const Stats<double>& get_stats(const std::size_t& id) const { return _stats.at(id); }
 
   private:
-    gtl::flat_hash_map<std::size_t, std::vector<double>> _folds; 
+    gtl::flat_hash_map<std::size_t, std::vector<Time>> _timeAtFolds; 
     gtl::flat_hash_map<std::size_t, Stats<double>> _stats; 
 };
 

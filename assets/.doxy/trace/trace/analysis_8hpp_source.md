@@ -13,6 +13,8 @@
 
 #include <filesystem>
 
+#include <nlohmann/json.hpp>
+
 #include <trace/analysis/TraceConfig.hpp>
 #include <trace/analysis/stats/AccessStats.hpp>
 #include <trace/analysis/stats/FoldsOfCoverage.hpp>
@@ -27,9 +29,16 @@ struct AnalysisResult {
     FoldsOfCoverage folds; 
 };
 
-AnalysisResult run_trace_analysis(const TraceConfig& config);
+struct RunInfo {
+    int index                 = 0;                        
+    nlohmann::json parameters = nlohmann::json::object(); 
+    nlohmann::json config;                                
+    bool plotRun = true;                                  
+};
 
-void plot_monte_carlo_results(const std::filesystem::path& sweepDir, const bool printProgress);
+AnalysisResult run_trace_analysis(const TraceConfig& config, const RunInfo& run = {});
+
+void plot_monte_carlo_results(const std::filesystem::path& dbPath, const bool printProgress);
 
 } // namespace trace
 } // namespace astrea

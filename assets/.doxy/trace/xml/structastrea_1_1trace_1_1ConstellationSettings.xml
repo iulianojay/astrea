@@ -40,7 +40,7 @@
         <name>nSats</name>
         <qualifiedname>astrea::trace::ConstellationSettings::nSats</qualifiedname>
         <briefdescription>
-<para>Number of satellites per plane. </para>
+<para>Total number of satellites (Walker T), a multiple of nPlanes. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

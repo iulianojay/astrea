@@ -81,7 +81,7 @@ void Plotter::plot_number_of_folds(
     auto h = build_figure("Number of Folds");
 
     // Get data
-    FoldsOfCoverage folds(accesses, resolution, end);
+    FoldsOfCoverage folds(accesses, end);
 
     const auto [lats, lons] = extract_lats_lons(grounds);
 

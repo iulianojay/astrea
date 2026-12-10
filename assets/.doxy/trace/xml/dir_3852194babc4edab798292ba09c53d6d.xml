@@ -4,6 +4,7 @@
     <compoundname>astrea/trace/trace/risesets</compoundname>
     <innerfile refid="AccessArray_8cpp">AccessArray.cpp</innerfile>
     <innerfile refid="AccessArray_8hpp">AccessArray.hpp</innerfile>
+    <innerfile refid="margin__rise__sets_8hpp">margin_rise_sets.hpp</innerfile>
     <innerfile refid="riseset__utils_8cpp">riseset_utils.cpp</innerfile>
     <innerfile refid="riseset__utils_8hpp">riseset_utils.hpp</innerfile>
     <innerfile refid="RiseSetArray_8cpp">RiseSetArray.cpp</innerfile>

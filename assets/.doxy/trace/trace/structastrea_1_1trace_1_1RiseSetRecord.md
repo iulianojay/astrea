@@ -38,6 +38,7 @@
 |  int | [**id**](#variable-id)  <br> |
 |  std::string | [**receiver**](#variable-receiver)  <br> |
 |  std::string | [**riseSetTimes**](#variable-risesettimes)  <br> |
+|  int | [**run**](#variable-run)  <br> |
 |  std::string | [**sender**](#variable-sender)  <br> |
 
 
@@ -118,6 +119,19 @@ std::string astrea::trace::RiseSetRecord::receiver;
 
 ```C++
 std::string astrea::trace::RiseSetRecord::riseSetTimes;
+```
+
+
+
+
+<hr>
+
+
+
+### variable run 
+
+```C++
+int astrea::trace::RiseSetRecord::run;
 ```
 
 

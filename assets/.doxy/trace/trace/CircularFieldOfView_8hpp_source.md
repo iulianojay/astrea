@@ -32,16 +32,13 @@ class CircularFieldOfView : public FieldOfView {
 
     ~CircularFieldOfView() = default;
 
-    bool contains(
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target
-    ) const override;
-
     Angle max_half_angle() const override { return _halfConeAngle; }
 
+  protected:
+    Angle sensor_frame_margin(const SensorFrameDirection& direction, const bool isOriented) const override;
+
   private:
-    Angle _halfConeAngle;       // Half-cone angle defining the circular field of view
-    Unitless _cosHalfConeAngle; // cos(_halfConeAngle), pre-computed for fast containment checks
+    Angle _halfConeAngle; // Half-cone angle defining the circular field of view
 };
 
 } // namespace trace

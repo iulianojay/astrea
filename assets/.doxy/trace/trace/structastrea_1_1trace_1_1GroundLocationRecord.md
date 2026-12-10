@@ -40,6 +40,7 @@
 |  double | [**latitude**](#variable-latitude)  <br> |
 |  double | [**longitude**](#variable-longitude)  <br> |
 |  std::string | [**name**](#variable-name)  <br> |
+|  int | [**run**](#variable-run)  <br> |
 
 
 
@@ -145,6 +146,19 @@ double astrea::trace::GroundLocationRecord::longitude;
 
 ```C++
 std::string astrea::trace::GroundLocationRecord::name;
+```
+
+
+
+
+<hr>
+
+
+
+### variable run 
+
+```C++
+int astrea::trace::GroundLocationRecord::run;
 ```
 
 

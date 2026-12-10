@@ -42,6 +42,7 @@
 |  double | [**minTime**](#variable-mintime)  <br> |
 |  std::string | [**percentiles**](#variable-percentiles)  <br> |
 |  std::string | [**receiver**](#variable-receiver)  <br> |
+|  int | [**run**](#variable-run)  <br> |
 |  std::string | [**sender**](#variable-sender)  <br> |
 
 
@@ -174,6 +175,19 @@ std::string astrea::trace::RiseSetMetricsRecord::percentiles;
 
 ```C++
 std::string astrea::trace::RiseSetMetricsRecord::receiver;
+```
+
+
+
+
+<hr>
+
+
+
+### variable run 
+
+```C++
+int astrea::trace::RiseSetMetricsRecord::run;
 ```
 
 

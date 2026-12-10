@@ -57,7 +57,7 @@ _A class for managing database output operations with a single database instance
 
 | Type | Name |
 | ---: | :--- |
-|   | [**DatabaseOutputManager**](#function-databaseoutputmanager) (const std::filesystem::path & dbPath, const bool overwrite=false) <br>_Constructs a_ [_**DatabaseOutputManager**_](classastrea_1_1trace_1_1DatabaseOutputManager.md) _with the specified database path._ |
+|   | [**DatabaseOutputManager**](#function-databaseoutputmanager) (const std::filesystem::path & dbPath, const bool overwrite=false, const int run=0) <br>_Constructs a_ [_**DatabaseOutputManager**_](classastrea_1_1trace_1_1DatabaseOutputManager.md) _that writes the results of one run to a database._ |
 |  void | [**clear\_all\_tables**](#function-clear_all_tables) () <br>_Clears all data from all tables in the database._  |
 |  DatabaseStorage & | [**get\_storage**](#function-get_storage-12) () <br>_Gets a reference to the underlying database storage._  |
 |  const DatabaseStorage & | [**get\_storage**](#function-get_storage-22) () const<br>_Gets a const reference to the underlying database storage._  |
@@ -69,6 +69,7 @@ _A class for managing database output operations with a single database instance
 |  void | [**save\_results**](#function-save_results) (const [**FoldsOfCoverage**](classastrea_1_1trace_1_1FoldsOfCoverage.md) & folds, const [**AccessStats**](structastrea_1_1trace_1_1AccessStats.md) & stats, const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & accesses, const astro::Constellation&lt; T &gt; & satellites, const U & grounds=U()) <br>_Saves all results to the database in a structured format._  |
 |  void | [**save\_riseset\_metrics**](#function-save_riseset_metrics) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & accesses, const astro::Constellation&lt; T &gt; & satellites, const U & grounds=U()) <br>_Saves the RiseSet metrics to the database in a structured format._  |
 |  void | [**save\_risesets**](#function-save_risesets) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & accesses, const astro::Constellation&lt; T &gt; & satellites, const U & grounds=U()) <br>_Saves the_ [_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _to the database in a structured format._ |
+|  void | [**save\_run**](#function-save_run) (const nlohmann::json & parameters, const nlohmann::json & config) <br>_Records this run's swept parameters and complete configuration in the runs table._  |
 
 
 
@@ -126,14 +127,18 @@ using astrea::trace::DatabaseOutputManager::DatabaseStorage =  decltype(make_dat
 
 ### function DatabaseOutputManager 
 
-_Constructs a_ [_**DatabaseOutputManager**_](classastrea_1_1trace_1_1DatabaseOutputManager.md) _with the specified database path._
+_Constructs a_ [_**DatabaseOutputManager**_](classastrea_1_1trace_1_1DatabaseOutputManager.md) _that writes the results of one run to a database._
 ```C++
 inline explicit astrea::trace::DatabaseOutputManager::DatabaseOutputManager (
     const std::filesystem::path & dbPath,
-    const bool overwrite=false
+    const bool overwrite=false,
+    const int run=0
 ) 
 ```
 
+
+
+Every results table has a "run" column, so the runs of a Monte Carlo sweep share one database. Saving replaces only the rows of this manager's run.
 
 
 
@@ -143,6 +148,7 @@ inline explicit astrea::trace::DatabaseOutputManager::DatabaseOutputManager (
 
 * `dbPath` The path to the database file. Will be created if it doesn't exist. 
 * `overwrite` If true, the existing database will be overwritten. Default is false. 
+* `run` Index of the run whose results are written. Default is 0, the only run of an analysis without a sweep. 
 
 
 
@@ -531,6 +537,35 @@ inline void astrea::trace::DatabaseOutputManager::save_risesets (
 * `accesses` The [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) containing the access times to be saved. 
 * `satellites` The Constellation containing the Spacecraft for which access times are being saved. 
 * `grounds` The [**GroundArchitecture**](classastrea_1_1trace_1_1GroundArchitecture.md) containing the ground stations for which access times are being saved 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function save\_run 
+
+_Records this run's swept parameters and complete configuration in the runs table._ 
+```C++
+inline void astrea::trace::DatabaseOutputManager::save_run (
+    const nlohmann::json & parameters,
+    const nlohmann::json & config
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `parameters` JSON object mapping each swept lookup chain to its value; empty for an analysis without a sweep. 
+* `config` The complete configuration the run used. 
 
 
 

@@ -2530,7 +2530,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="594" column="1" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="594" bodyend="599"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="588" column="1" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="588" bodyend="593"/>
       </memberdef>
       <memberdef kind="function" id="CartesianVector_8hpp_1a4a7b8e2d4ada1a115468da39bcb041e2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2604,7 +2604,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="613" column="5" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="613" bodyend="616"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="607" column="5" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="607" bodyend="610"/>
       </memberdef>
       <memberdef kind="function" id="CartesianVector_8hpp_1a87dabd1f79a50c9f124e93c0362d2ccd" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2678,7 +2678,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="630" column="5" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="630" bodyend="633"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="624" column="5" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="624" bodyend="627"/>
       </memberdef>
       <memberdef kind="function" id="DcmInterface_8hpp_1a999440c3b33953cfa524ce9b39176e9a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>

@@ -41,6 +41,7 @@
 |  double | [**minFolds**](#variable-minfolds)  <br> |
 |  std::string | [**object**](#variable-object)  <br> |
 |  std::string | [**percentiles**](#variable-percentiles)  <br> |
+|  int | [**run**](#variable-run)  <br> |
 
 
 
@@ -159,6 +160,19 @@ std::string astrea::trace::FoldsRecord::object;
 
 ```C++
 std::string astrea::trace::FoldsRecord::percentiles;
+```
+
+
+
+
+<hr>
+
+
+
+### variable run 
+
+```C++
+int astrea::trace::FoldsRecord::run;
 ```
 
 

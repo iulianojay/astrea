@@ -35,10 +35,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  bool | [**isOcculted**](#variable-isocculted)  <br> |
+|  Angle | [**lineOfSight**](#variable-lineofsight)  <br> |
 |  [**EcefRadiusVec**](namespaceastrea_1_1trace.md#typedef-ecefradiusvec) | [**radius1to2**](#variable-radius1to2)  <br> |
-|  Time | [**time**](#variable-time)  <br> |
-|  std::size\_t | [**timeIndex**](#variable-timeindex)   = `0`<br> |
+|  std::size\_t | [**timeIndex**](#variable-timeindex)  <br> |
 
 
 
@@ -88,10 +87,10 @@
 
 
 
-### variable isOcculted 
+### variable lineOfSight 
 
 ```C++
-bool astrea::trace::AccessInfo::isOcculted;
+Angle astrea::trace::AccessInfo::lineOfSight;
 ```
 
 
@@ -105,19 +104,6 @@ bool astrea::trace::AccessInfo::isOcculted;
 
 ```C++
 EcefRadiusVec astrea::trace::AccessInfo::radius1to2;
-```
-
-
-
-
-<hr>
-
-
-
-### variable time 
-
-```C++
-Time astrea::trace::AccessInfo::time;
 ```
 
 

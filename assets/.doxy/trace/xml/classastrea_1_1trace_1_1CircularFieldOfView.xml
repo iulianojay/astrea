@@ -17,21 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="71" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" bodystart="71" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1trace_1_1CircularFieldOfView_1a495b89cecec1748f24e8e6a20274a2b4" prot="private" static="no" mutable="no">
-        <type>Unitless</type>
-        <definition>Unitless astrea::trace::CircularFieldOfView::_cosHalfConeAngle</definition>
-        <argsstring></argsstring>
-        <name>_cosHalfConeAngle</name>
-        <qualifiedname>astrea::trace::CircularFieldOfView::_cosHalfConeAngle</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="72" column="14" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" bodystart="72" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="64" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" bodystart="64" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -63,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="48" column="5" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.cpp" bodystart="29" bodyend="33"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="48" column="5" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.cpp" bodystart="28" bodyend="31"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1CircularFieldOfView_1af5553e9b512fcf92a1a8c27ce761bc59" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -79,52 +65,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="53" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1CircularFieldOfView_1ad20ec230228ec8e48933b212f5cd1872" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
-        <type>bool</type>
-        <definition>bool astrea::trace::CircularFieldOfView::contains</definition>
-        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target) const override</argsstring>
-        <name>contains</name>
-        <qualifiedname>astrea::trace::CircularFieldOfView::contains</qualifiedname>
-        <reimplements refid="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76">contains</reimplements>
-        <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
-          <declname>boresight</declname>
-        </param>
-        <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
-          <declname>target</declname>
-        </param>
-        <briefdescription>
-<para>Checks if a target is within the circular field of view. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>boresight</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The boresight vector of the sensor. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>target</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The target vector to check. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true If the target is within the circular field of view. </para>
-</simplesect>
-<simplesect kind="return"><para>false If the target is outside the circular field of view. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="63" column="10" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.cpp" bodystart="35" bodyend="43"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1CircularFieldOfView_1a29ff07554d053330704102a5b50ba291" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>Angle</type>
@@ -144,7 +84,33 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="68" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" bodystart="68" bodyend="68"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="55" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" bodystart="55" bodyend="55"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1CircularFieldOfView_1ad3a6f83810d569f07847a47487993695" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>Angle</type>
+        <definition>Angle astrea::trace::CircularFieldOfView::sensor_frame_margin</definition>
+        <argsstring>(const SensorFrameDirection &amp;direction, const bool isOriented) const override</argsstring>
+        <name>sensor_frame_margin</name>
+        <qualifiedname>astrea::trace::CircularFieldOfView::sensor_frame_margin</qualifiedname>
+        <reimplements refid="classastrea_1_1trace_1_1FieldOfView_1aa09892193545aa9ecff71b0a2763ae91">sensor_frame_margin</reimplements>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1SensorFrameDirection" kindref="compound">SensorFrameDirection</ref> &amp;</type>
+          <declname>direction</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>isOriented</declname>
+        </param>
+        <briefdescription>
+<para>Half-cone angle minus the target&apos;s off-boresight angle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="61" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.cpp" bodystart="33" bodyend="37"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -177,15 +143,17 @@
         <link refid="classastrea_1_1trace_1_1FieldOfView"/>
       </node>
     </collaborationgraph>
-    <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="41" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" bodystart="41" bodyend="73"/>
+    <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" line="41" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.hpp" bodystart="41" bodyend="65"/>
     <listofallmembers>
-      <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a495b89cecec1748f24e8e6a20274a2b4" prot="private" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>_cosHalfConeAngle</name></member>
       <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1ae4ba3fd97987e5963a9c1c45537559e3" prot="private" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>_halfConeAngle</name></member>
       <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a083b01e6c0133797b7d1cea923cbbc24" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>CircularFieldOfView</name></member>
-      <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1ad20ec230228ec8e48933b212f5cd1872" prot="public" virt="virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>contains</name></member>
-      <member refid="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7" prot="public" virt="virtual" ambiguityscope="astrea::trace::FieldOfView::"><scope>astrea::trace::CircularFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1ad0dda524cad5479d2ae544ce7f09bd22" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1aab9859caffa9f0e75f7c70bc7e7d447d" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>contains</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a81d04b924ac5862bd4b38072237bc3bb" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>FieldOfView</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a39f71ac4792ffc43f1b4ab659ec5bc18" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>margin</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a8da82726f17cc9abe3061807f0e26f3a" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>margin</name></member>
       <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1a29ff07554d053330704102a5b50ba291" prot="public" virt="virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>max_half_angle</name></member>
+      <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1ad3a6f83810d569f07847a47487993695" prot="protected" virt="virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>sensor_frame_margin</name></member>
       <member refid="classastrea_1_1trace_1_1CircularFieldOfView_1af5553e9b512fcf92a1a8c27ce761bc59" prot="public" virt="non-virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>~CircularFieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" prot="public" virt="virtual"><scope>astrea::trace::CircularFieldOfView</scope><name>~FieldOfView</name></member>
     </listofallmembers>

@@ -225,19 +225,13 @@ struct CartesianVector {
         using namespace mp_units;
         using namespace mp_units::si;
 
-        const Value_T v1Mag = norm();
-        const Value_U v2Mag = other.norm();
-
-        if (v1Mag == 0.0 || v2Mag == 0.0) {
+        if (norm() == 0.0 || other.norm() == 0.0) {
             throw std::runtime_error("Cannot calculate angle with zero-magnitude vector");
         }
 
-        const auto v1DotV2 = dot(other);
-        const auto ratio   = v1DotV2 / (v1Mag * v2Mag);
-
-        // magic number is 0.5 ULP for floats near 1.0
-        if (abs(ratio - 1.0 * one) < 2.107342e-08 * one) { return 0.0 * astrea::detail::angle_unit; }
-        return acos(ratio);
+        // atan2 of |v1 x v2| and v1 . v2 stays accurate near 0 and pi, where acos of the normalised dot product loses
+        // precision and can leave its domain through rounding
+        return atan2(cross(other).norm(), dot(other));
     }
 
     template <IsFrame auto frame_u>

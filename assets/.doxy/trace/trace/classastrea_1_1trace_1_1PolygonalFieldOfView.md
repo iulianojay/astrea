@@ -76,7 +76,6 @@ Inherits the following classes: [astrea::trace::FieldOfView](classastrea_1_1trac
 |   | [**PolygonalFieldOfView**](#function-polygonalfieldofview-13) (const Angle & halfConeAngle=std::numbers::pi/4.0 \*mp\_units::si::unit\_symbols::rad, const int & nPoints=72) <br>_Constructor for_ [_**PolygonalFieldOfView**_](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _._ |
 |   | [**PolygonalFieldOfView**](#function-polygonalfieldofview-23) (const Angle & halfConeWidth, const Angle & halfConeHeight, const int & nPoints=72) <br>_Constructor for_ [_**PolygonalFieldOfView**_](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _with specified half-cone width and height._ |
 |   | [**PolygonalFieldOfView**](#function-polygonalfieldofview-33) (const gtl::flat\_hash\_map&lt; Angle, Angle &gt; & points) <br>_Constructor for_ [_**PolygonalFieldOfView**_](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _with a set of points._ |
-| virtual bool | [**contains**](#function-contains) (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & target) override const<br>_Checks if a target is within the polygonal field of view._  |
 | virtual Angle | [**max\_half\_angle**](#function-max_half_angle) () override const<br>_Returns the maximum off-boresight half-angle for this field of view._  |
 |   | [**~PolygonalFieldOfView**](#function-polygonalfieldofview) () = default<br>_Default destructor for_ [_**PolygonalFieldOfView**_](classastrea_1_1trace_1_1PolygonalFieldOfView.md) _._ |
 
@@ -88,8 +87,10 @@ See [astrea::trace::FieldOfView](classastrea_1_1trace_1_1FieldOfView.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md#function-fieldofview) () = default<br>_Default constructor for_ [_**FieldOfView**_](classastrea_1_1trace_1_1FieldOfView.md) _._ |
-| virtual bool | [**contains**](classastrea_1_1trace_1_1FieldOfView.md#function-contains-12) (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & target) const = 0<br>_Checks if a target is within the field of view._  |
-| virtual bool | [**contains**](classastrea_1_1trace_1_1FieldOfView.md#function-contains-22) (const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & target, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; & alongTrack) const<br>_Checks if a target is within the field of view, given the orientation of the sensor about its boresight._  |
+|  bool | [**contains**](classastrea_1_1trace_1_1FieldOfView.md#function-contains-12) (const astro::CartesianVector&lt; Distance, frame &gt; & boresight, const astro::CartesianVector&lt; Distance, frame &gt; & target, const astro::CartesianVector&lt; Distance, frame &gt; & alongTrack) const<br>_Checks if a target is within the field of view, given the sensor's orientation about its boresight._  |
+|  bool | [**contains**](classastrea_1_1trace_1_1FieldOfView.md#function-contains-22) (const astro::CartesianVector&lt; Distance, frame &gt; & boresight, const astro::CartesianVector&lt; Distance, frame &gt; & target) const<br>_Checks if a target is within the field of view, for shapes that do not need the sensor's orientation._  |
+|  Angle | [**margin**](classastrea_1_1trace_1_1FieldOfView.md#function-margin-12) (const astro::CartesianVector&lt; Distance, frame &gt; & boresight, const astro::CartesianVector&lt; Distance, frame &gt; & target, const astro::CartesianVector&lt; Distance, frame &gt; & alongTrack) const<br>_Signed angular margin of a target inside the field of view, given the sensor's orientation about its boresight._  |
+|  Angle | [**margin**](classastrea_1_1trace_1_1FieldOfView.md#function-margin-22) (const astro::CartesianVector&lt; Distance, frame &gt; & boresight, const astro::CartesianVector&lt; Distance, frame &gt; & target) const<br>_Signed angular margin of a target inside the field of view, for shapes that do not need the sensor's orientation about its boresight._  |
 | virtual Angle | [**max\_half\_angle**](classastrea_1_1trace_1_1FieldOfView.md#function-max_half_angle) () const<br>_Returns the maximum off-boresight half-angle for this field of view._  |
 | virtual  | [**~FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md#function-fieldofview) () = default<br>_Virtual destructor for_ [_**FieldOfView**_](classastrea_1_1trace_1_1FieldOfView.md) _._ |
 
@@ -138,8 +139,20 @@ See [astrea::trace::FieldOfView](classastrea_1_1trace_1_1FieldOfView.md)
 
 
 
+## Protected Functions
+
+| Type | Name |
+| ---: | :--- |
+| virtual Angle | [**sensor\_frame\_margin**](#function-sensor_frame_margin) (const [**SensorFrameDirection**](structastrea_1_1trace_1_1SensorFrameDirection.md) & direction, const bool isOriented) override const<br>_Boundary off-boresight angle at the target's azimuth minus the target's off-boresight angle._  |
 
 
+## Protected Functions inherited from astrea::trace::FieldOfView
+
+See [astrea::trace::FieldOfView](classastrea_1_1trace_1_1FieldOfView.md)
+
+| Type | Name |
+| ---: | :--- |
+| virtual Angle | [**sensor\_frame\_margin**](classastrea_1_1trace_1_1FieldOfView.md#function-sensor_frame_margin) (const [**SensorFrameDirection**](structastrea_1_1trace_1_1SensorFrameDirection.md) & direction, const bool isOriented) const = 0<br>_Signed angular margin of a target direction given in the sensor's own axes._  |
 
 
 
@@ -245,51 +258,6 @@ inline astrea::trace::PolygonalFieldOfView::PolygonalFieldOfView (
 
 
 
-### function contains 
-
-_Checks if a target is within the polygonal field of view._ 
-```C++
-virtual bool astrea::trace::PolygonalFieldOfView::contains (
-    const astro::CartesianVector< Distance, astro::frames::earth::icrf > & boresight,
-    const astro::CartesianVector< Distance, astro::frames::earth::icrf > & target
-) override const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `boresight` The boresight vector of the sensor. 
-* `target` The target vector to check. 
-
-
-
-**Returns:**
-
-true If the target is within the polygonal field of view. 
-
-
-
-
-**Returns:**
-
-false If the target is outside the polygonal field of view. 
-
-
-
-
-
-        
-Implements [*astrea::trace::FieldOfView::contains*](classastrea_1_1trace_1_1FieldOfView.md#function-contains-12)
-
-
-<hr>
-
-
-
 ### function max\_half\_angle 
 
 _Returns the maximum off-boresight half-angle for this field of view._ 
@@ -328,6 +296,31 @@ astrea::trace::PolygonalFieldOfView::~PolygonalFieldOfView () = default
 ```
 
 
+
+
+<hr>
+## Protected Functions Documentation
+
+
+
+
+### function sensor\_frame\_margin 
+
+_Boundary off-boresight angle at the target's azimuth minus the target's off-boresight angle._ 
+```C++
+virtual Angle astrea::trace::PolygonalFieldOfView::sensor_frame_margin (
+    const SensorFrameDirection & direction,
+    const bool isOriented
+) override const
+```
+
+
+
+The boundary's off-boresight angle is interpolated linearly in azimuth between the neighbouring vertices. Without the sensor's orientation the azimuth is measured from an arbitrary axis, so only rotationally symmetric polygons give meaningful results. 
+
+
+        
+Implements [*astrea::trace::FieldOfView::sensor\_frame\_margin*](classastrea_1_1trace_1_1FieldOfView.md#function-sensor_frame_margin)
 
 
 <hr>

@@ -32,8 +32,8 @@ _The_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _class
 
 | Type | Name |
 | ---: | :--- |
-| typedef gtl::flat\_hash\_map&lt; std::size\_t, std::vector&lt; double &gt; &gt;::const\_iterator | [**const\_iterator**](#typedef-const_iterator)  <br>_Constant iterator type for the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._ |
-| typedef gtl::flat\_hash\_map&lt; std::size\_t, std::vector&lt; double &gt; &gt;::iterator | [**iterator**](#typedef-iterator)  <br>_Iterator type for the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._ |
+| typedef gtl::flat\_hash\_map&lt; std::size\_t, std::vector&lt; Time &gt; &gt;::const\_iterator | [**const\_iterator**](#typedef-const_iterator)  <br>_Constant iterator type for the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._ |
+| typedef gtl::flat\_hash\_map&lt; std::size\_t, std::vector&lt; Time &gt; &gt;::iterator | [**iterator**](#typedef-iterator)  <br>_Iterator type for the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _. Each element maps a receiver ID to the time it spends at each number of folds, indexed by the number of folds._ |
 
 
 
@@ -59,7 +59,7 @@ _The_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _class
 | Type | Name |
 | ---: | :--- |
 |   | [**FoldsOfCoverage**](#function-foldsofcoverage-12) () = default<br>_Default constructor for_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._ |
-|   | [**FoldsOfCoverage**](#function-foldsofcoverage-22) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & access, const Time & resolution, const Time & end) <br>_Constructs a_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _object from an_[_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _and time parameters._ |
+|   | [**FoldsOfCoverage**](#function-foldsofcoverage-22) (const [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) & access, const Time & end) <br>_Constructs a_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _object from an_[_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._ |
 |  [**iterator**](classastrea_1_1trace_1_1FoldsOfCoverage.md#typedef-iterator) | [**begin**](#function-begin-12) () <br>_Returns an iterator to the beginning of the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._ |
 |  [**const\_iterator**](classastrea_1_1trace_1_1FoldsOfCoverage.md#typedef-const_iterator) | [**begin**](#function-begin-22) () const<br>_Returns a constant iterator to the beginning of the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._ |
 |  [**const\_iterator**](classastrea_1_1trace_1_1FoldsOfCoverage.md#typedef-const_iterator) | [**cbegin**](#function-cbegin) () const<br>_Returns a constant iterator to the beginning of the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._ |
@@ -98,7 +98,7 @@ _The_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _class
 ## Detailed Description
 
 
-It calculates the number of accesses (folds) for each receiver ID in each time step, sampled at the step's midpoint, based on the provided [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) and time parameters. It also computes statistics for the folds of coverage for each receiver ID. 
+The number of senders with access to a receiver changes only at the rises and sets of its access windows, so the folds are computed exactly from those events rather than sampled. For each receiver, the class keeps the total time spent at each number of folds, and statistics over time: the minimum and maximum number of folds held for any length of time, the time-averaged number of folds, and nearest-rank percentiles weighted by time. 
 
 
     
@@ -111,7 +111,7 @@ It calculates the number of accesses (folds) for each receiver ID in each time s
 
 _Constant iterator type for the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._
 ```C++
-using astrea::trace::FoldsOfCoverage::const_iterator =  gtl::flat_hash_map<std::size_t, std::vector<double>>::const_iterator;
+using astrea::trace::FoldsOfCoverage::const_iterator =  gtl::flat_hash_map<std::size_t, std::vector<Time>>::const_iterator;
 ```
 
 
@@ -123,9 +123,9 @@ using astrea::trace::FoldsOfCoverage::const_iterator =  gtl::flat_hash_map<std::
 
 ### typedef iterator 
 
-_Iterator type for the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _._
+_Iterator type for the_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _. Each element maps a receiver ID to the time it spends at each number of folds, indexed by the number of folds._
 ```C++
-using astrea::trace::FoldsOfCoverage::iterator =  gtl::flat_hash_map<std::size_t, std::vector<double>>::iterator;
+using astrea::trace::FoldsOfCoverage::iterator =  gtl::flat_hash_map<std::size_t, std::vector<Time>>::iterator;
 ```
 
 
@@ -153,11 +153,10 @@ astrea::trace::FoldsOfCoverage::FoldsOfCoverage () = default
 
 ### function FoldsOfCoverage [2/2]
 
-_Constructs a_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _object from an_[_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _and time parameters._
+_Constructs a_ [_**FoldsOfCoverage**_](classastrea_1_1trace_1_1FoldsOfCoverage.md) _object from an_[_**AccessArray**_](classastrea_1_1trace_1_1AccessArray.md) _._
 ```C++
 astrea::trace::FoldsOfCoverage::FoldsOfCoverage (
     const AccessArray & access,
-    const Time & resolution,
     const Time & end
 ) 
 ```
@@ -170,8 +169,7 @@ astrea::trace::FoldsOfCoverage::FoldsOfCoverage (
 
 
 * `access` The [**AccessArray**](classastrea_1_1trace_1_1AccessArray.md) containing the rise sets for each sender-receiver pair. 
-* `resolution` The time step; folds are sampled at the midpoint of each step from 0 to end. 
-* `end` The end time for calculating folds of coverage. 
+* `end` The end of the analysis window, which starts at 0. Windows are clipped to it. 
 
 
 

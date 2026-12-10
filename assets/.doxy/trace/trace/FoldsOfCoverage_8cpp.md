@@ -13,6 +13,8 @@
 * `#include <trace/analysis/stats/FoldsOfCoverage.hpp>`
 * `#include <algorithm>`
 * `#include <cmath>`
+* `#include <utility>`
+* `#include <mp-units/framework.h>`
 * `#include <trace/risesets/AccessArray.hpp>`
 
 

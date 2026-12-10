@@ -15,7 +15,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="97" column="9" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="97" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="111" column="9" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1GroundLocationRecord_1a05300c3d701b5b2a6f2a915f91465703" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int astrea::trace::GroundLocationRecord::run</definition>
+        <argsstring></argsstring>
+        <name>run</name>
+        <qualifiedname>astrea::trace::GroundLocationRecord::run</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="112" column="9" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="112" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1GroundLocationRecord_1a7747a3a34778a647fffaf76530b813d0" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -29,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="98" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="98" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="113" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="113" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1GroundLocationRecord_1a1dd35d90e280ea8ffeac58f58b269cee" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -43,7 +57,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="99" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="99" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="114" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="114" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1GroundLocationRecord_1a7f74502c2f7090864d55d195ae53ec15" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -57,7 +71,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="100" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="100" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="115" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="115" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1GroundLocationRecord_1a0117025b0bbe628cba2b1845d35de8a5" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -71,20 +85,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="101" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="101" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="116" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="116" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/trace/trace/io/output.hpp" line="96" column="1" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="96" bodyend="102"/>
+    <location file="astrea/trace/trace/io/output.hpp" line="110" column="1" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="110" bodyend="117"/>
     <listofallmembers>
       <member refid="structastrea_1_1trace_1_1GroundLocationRecord_1a0117025b0bbe628cba2b1845d35de8a5" prot="public" virt="non-virtual"><scope>astrea::trace::GroundLocationRecord</scope><name>altitude</name></member>
       <member refid="structastrea_1_1trace_1_1GroundLocationRecord_1a56fd31beba2dde9b524620553b792b90" prot="public" virt="non-virtual"><scope>astrea::trace::GroundLocationRecord</scope><name>id</name></member>
       <member refid="structastrea_1_1trace_1_1GroundLocationRecord_1a1dd35d90e280ea8ffeac58f58b269cee" prot="public" virt="non-virtual"><scope>astrea::trace::GroundLocationRecord</scope><name>latitude</name></member>
       <member refid="structastrea_1_1trace_1_1GroundLocationRecord_1a7f74502c2f7090864d55d195ae53ec15" prot="public" virt="non-virtual"><scope>astrea::trace::GroundLocationRecord</scope><name>longitude</name></member>
       <member refid="structastrea_1_1trace_1_1GroundLocationRecord_1a7747a3a34778a647fffaf76530b813d0" prot="public" virt="non-virtual"><scope>astrea::trace::GroundLocationRecord</scope><name>name</name></member>
+      <member refid="structastrea_1_1trace_1_1GroundLocationRecord_1a05300c3d701b5b2a6f2a915f91465703" prot="public" virt="non-virtual"><scope>astrea::trace::GroundLocationRecord</scope><name>run</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

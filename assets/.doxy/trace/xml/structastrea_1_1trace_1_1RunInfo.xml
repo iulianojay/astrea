@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1trace_1_1RunInfo" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::trace::RunInfo</compoundname>
+    <includes refid="analysis_8hpp" local="no">analysis.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1RunInfo_1a6adfd9c2602b4fd101e291d8c3fc80a0" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int astrea::trace::RunInfo::index</definition>
+        <argsstring></argsstring>
+        <name>index</name>
+        <qualifiedname>astrea::trace::RunInfo::index</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Run number; 0 for an analysis without a sweep. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/analysis.hpp" line="46" column="9" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1RunInfo_1a8d5d034800eb3cce7b0d1bec1b0ad9a2" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json astrea::trace::RunInfo::parameters</definition>
+        <argsstring></argsstring>
+        <name>parameters</name>
+        <qualifiedname>astrea::trace::RunInfo::parameters</qualifiedname>
+        <initializer>= nlohmann::json::object()</initializer>
+        <briefdescription>
+<para>Swept lookup chains and their values for this run. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/analysis.hpp" line="47" column="20" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1RunInfo_1a94978a1646fb136c97e9aaa166f16319" prot="public" static="no" mutable="no">
+        <type>nlohmann::json</type>
+        <definition>nlohmann::json astrea::trace::RunInfo::config</definition>
+        <argsstring></argsstring>
+        <name>config</name>
+        <qualifiedname>astrea::trace::RunInfo::config</qualifiedname>
+        <briefdescription>
+<para>The complete configuration of the run, as given. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/analysis.hpp" line="48" column="20" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1RunInfo_1a64640a709ab0594d8d05f86aaaecf813" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::trace::RunInfo::plotRun</definition>
+        <argsstring></argsstring>
+        <name>plotRun</name>
+        <qualifiedname>astrea::trace::RunInfo::plotRun</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+<para>Whether to plot this run&apos;s maps when plotting is enabled. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/analysis/analysis.hpp" line="49" column="10" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Identifies one run of an analysis in its results database. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/trace/trace/analysis/analysis.hpp" line="45" column="1" bodyfile="astrea/trace/trace/analysis/analysis.hpp" bodystart="45" bodyend="50"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1trace_1_1RunInfo_1a94978a1646fb136c97e9aaa166f16319" prot="public" virt="non-virtual"><scope>astrea::trace::RunInfo</scope><name>config</name></member>
+      <member refid="structastrea_1_1trace_1_1RunInfo_1a6adfd9c2602b4fd101e291d8c3fc80a0" prot="public" virt="non-virtual"><scope>astrea::trace::RunInfo</scope><name>index</name></member>
+      <member refid="structastrea_1_1trace_1_1RunInfo_1a8d5d034800eb3cce7b0d1bec1b0ad9a2" prot="public" virt="non-virtual"><scope>astrea::trace::RunInfo</scope><name>parameters</name></member>
+      <member refid="structastrea_1_1trace_1_1RunInfo_1a64640a709ab0594d8d05f86aaaecf813" prot="public" virt="non-virtual"><scope>astrea::trace::RunInfo</scope><name>plotRun</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

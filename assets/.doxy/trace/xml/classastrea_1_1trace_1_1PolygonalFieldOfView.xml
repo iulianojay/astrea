@@ -18,7 +18,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="96" column="24" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="96" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="91" column="24" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1af985648766ef1c103ebf16d0052b30e2" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; Angle, Angle &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;Angle, Angle&gt; &gt; astrea::trace::PolygonalFieldOfView::_vertices</definition>
+        <argsstring></argsstring>
+        <name>_vertices</name>
+        <qualifiedname>astrea::trace::PolygonalFieldOfView::_vertices</qualifiedname>
+        <briefdescription>
+<para>(azimuth in [0, 2pi), off-boresight angle), by azimuth </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="92" column="17" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1a8909f8e42b015203296905b475a98479" prot="private" static="no" mutable="no">
         <type>Angle</type>
@@ -34,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="97" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="97" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="93" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1ab630f4158139f02aa84bf2255afa99da" prot="private" static="no" mutable="no">
         <type>Angle</type>
@@ -50,7 +65,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="98" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="98" bodyend="-1"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="94" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="94" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -95,7 +110,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="48" column="5" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="32" bodyend="39"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="48" column="5" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="35" bodyend="43"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1a398ce6e768a32ffd8c4e497ec2aa1345" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -149,7 +164,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="57" column="5" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="41" bodyend="55"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="57" column="5" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="45" bodyend="59"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1aed8b1a5d877e7fa808f2fc131fde4e7f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -178,7 +193,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="64" column="5" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="64" bodyend="68"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="64" column="5" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="64" bodyend="69"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1ae1ad07b56ac0f6c8918df5677eeb3180" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -193,53 +208,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="73" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c6a2bdc54211d085e71b38dff529b9f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
-        <type>bool</type>
-        <definition>bool astrea::trace::PolygonalFieldOfView::contains</definition>
-        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;boresight, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;target) const override</argsstring>
-        <name>contains</name>
-        <qualifiedname>astrea::trace::PolygonalFieldOfView::contains</qualifiedname>
-        <reimplements refid="classastrea_1_1trace_1_1FieldOfView_1a0137e9279399302d4288927fcb874a76">contains</reimplements>
-        <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
-          <declname>boresight</declname>
-        </param>
-        <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
-          <declname>target</declname>
-        </param>
-        <briefdescription>
-<para>Checks if a target is within the polygonal field of view. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>boresight</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The boresight vector of the sensor. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>target</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The target vector to check. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>true If the target is within the polygonal field of view. </para>
-</simplesect>
-<simplesect kind="return"><para>false If the target is outside the polygonal field of view. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="83" column="10" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="69" bodyend="91"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="74" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1ac3b66a99fa67b73802346d2693cdcdc7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>Angle</type>
@@ -259,7 +228,34 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="88" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="88" bodyend="88"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="76" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="76" bodyend="76"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1a0d7d83ca8879a233905dea13b60969b0" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>Angle</type>
+        <definition>Angle astrea::trace::PolygonalFieldOfView::sensor_frame_margin</definition>
+        <argsstring>(const SensorFrameDirection &amp;direction, const bool isOriented) const override</argsstring>
+        <name>sensor_frame_margin</name>
+        <qualifiedname>astrea::trace::PolygonalFieldOfView::sensor_frame_margin</qualifiedname>
+        <reimplements refid="classastrea_1_1trace_1_1FieldOfView_1aa09892193545aa9ecff71b0a2763ae91">sensor_frame_margin</reimplements>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1SensorFrameDirection" kindref="compound">SensorFrameDirection</ref> &amp;</type>
+          <declname>direction</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>isOriented</declname>
+        </param>
+        <briefdescription>
+<para>Boundary off-boresight angle at the target&apos;s azimuth minus the target&apos;s off-boresight angle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The boundary&apos;s off-boresight angle is interpolated linearly in azimuth between the neighbouring vertices. Without the sensor&apos;s orientation the azimuth is measured from an arbitrary axis, so only rotationally symmetric polygons give meaningful results. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="86" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="110" bodyend="119"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -276,25 +272,53 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="103" column="10" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="57" bodyend="66"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="99" column="10" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="61" bodyend="70"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1a31473aee8361b7f92306307fdab8a78b" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; std::pair&lt; Unitless, Unitless &gt; &gt;</type>
-        <definition>std::vector&lt; std::pair&lt; Unitless, Unitless &gt; &gt; astrea::trace::PolygonalFieldOfView::build_polygon</definition>
-        <argsstring>() const</argsstring>
-        <name>build_polygon</name>
-        <qualifiedname>astrea::trace::PolygonalFieldOfView::build_polygon</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1a0d678709f316168ff27e2d754686d578" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::trace::PolygonalFieldOfView::sort_vertices</definition>
+        <argsstring>()</argsstring>
+        <name>sort_vertices</name>
+        <qualifiedname>astrea::trace::PolygonalFieldOfView::sort_vertices</qualifiedname>
         <briefdescription>
-<para>Builds the polygon from the defined points. </para>
+<para>Builds _vertices from _points, ordered by azimuth. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>std::vector&lt;std::pair&lt;Unitless, Unitless&gt;&gt; The constructed polygon as a vector of (x, y) pairs. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="104" column="10" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="73" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c19db5f0c21876f38e2050e43b6c366" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Angle</type>
+        <definition>Angle astrea::trace::PolygonalFieldOfView::boundary_angle</definition>
+        <argsstring>(const Angle &amp;azimuth) const</argsstring>
+        <name>boundary_angle</name>
+        <qualifiedname>astrea::trace::PolygonalFieldOfView::boundary_angle</qualifiedname>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>azimuth</declname>
+        </param>
+        <briefdescription>
+<para>Off-boresight angle of the boundary at an azimuth. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>azimuth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Azimuth around the boresight. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Angle Boundary off-boresight angle, interpolated between the neighbouring vertices. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="110" column="17" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="93" bodyend="105"/>
+        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="112" column="11" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="91" bodyend="108"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -327,20 +351,25 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="40" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="40" bodyend="111"/>
+    <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" line="40" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" bodystart="40" bodyend="113"/>
     <listofallmembers>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1ab630f4158139f02aa84bf2255afa99da" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>_maxHalfAngle</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a8909f8e42b015203296905b475a98479" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>_minHalfAngle</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a390fa94deace1fde2ebd94b1f9b84f5f" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>_points</name></member>
-      <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a31473aee8361b7f92306307fdab8a78b" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>build_polygon</name></member>
-      <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c6a2bdc54211d085e71b38dff529b9f" prot="public" virt="virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>contains</name></member>
-      <member refid="classastrea_1_1trace_1_1FieldOfView_1a8bcaa66f5db493899800980b668109d7" prot="public" virt="virtual" ambiguityscope="astrea::trace::FieldOfView::"><scope>astrea::trace::PolygonalFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1af985648766ef1c103ebf16d0052b30e2" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>_vertices</name></member>
+      <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a1c19db5f0c21876f38e2050e43b6c366" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>boundary_angle</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1ad0dda524cad5479d2ae544ce7f09bd22" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>contains</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1aab9859caffa9f0e75f7c70bc7e7d447d" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>contains</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a81d04b924ac5862bd4b38072237bc3bb" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>FieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a7c1c848443028ab3115d6886b48571d7" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>find_min_and_max_angles</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a39f71ac4792ffc43f1b4ab659ec5bc18" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>margin</name></member>
+      <member refid="classastrea_1_1trace_1_1FieldOfView_1a8da82726f17cc9abe3061807f0e26f3a" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>margin</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1ac3b66a99fa67b73802346d2693cdcdc7" prot="public" virt="virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>max_half_angle</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1abe155797fd84f564812b6e0dd8cb2eb5" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>PolygonalFieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a398ce6e768a32ffd8c4e497ec2aa1345" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>PolygonalFieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1aed8b1a5d877e7fa808f2fc131fde4e7f" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>PolygonalFieldOfView</name></member>
+      <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a0d7d83ca8879a233905dea13b60969b0" prot="protected" virt="virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>sensor_frame_margin</name></member>
+      <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1a0d678709f316168ff27e2d754686d578" prot="private" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>sort_vertices</name></member>
       <member refid="classastrea_1_1trace_1_1FieldOfView_1a422e25de72382ca41deab68b3a85f135" prot="public" virt="virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>~FieldOfView</name></member>
       <member refid="classastrea_1_1trace_1_1PolygonalFieldOfView_1ae1ad07b56ac0f6c8918df5677eeb3180" prot="public" virt="non-virtual"><scope>astrea::trace::PolygonalFieldOfView</scope><name>~PolygonalFieldOfView</name></member>
     </listofallmembers>

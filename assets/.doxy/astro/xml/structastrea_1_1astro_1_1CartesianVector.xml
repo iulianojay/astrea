@@ -45,7 +45,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="581" column="16" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="581" bodyend="-1"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="575" column="16" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="575" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1104,7 +1104,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="422" column="28" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="422" bodyend="440"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="422" column="28" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="422" bodyend="434"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1CartesianVector_1a4d9aaf80fb1d8d3504db3e2076fb6a22" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1152,7 +1152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="451" column="38" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="451" bodyend="454"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="445" column="38" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="445" bodyend="448"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1CartesianVector_1a3c2b60171079f96607605ee3e3af81ce" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1202,7 +1202,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="465" column="38" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="465" bodyend="468"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="459" column="38" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="459" bodyend="462"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1CartesianVector_1a244121f055ebd7c5ad3347e7ee9a4924" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1255,7 +1255,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="480" column="9" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="480" bodyend="483"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="474" column="9" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="474" bodyend="477"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1CartesianVector_1a8d21a4ade1651083908376d6fc0bb386" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1312,7 +1312,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="495" column="38"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="489" column="38"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1CartesianVector_1a558195c37c1b1612331a6f9cd960a661" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1383,7 +1383,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="511" column="9" bodyfile="astrea/astro/astro/frames/definitions/transformations.hpp" bodystart="689" bodyend="692"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="505" column="9" bodyfile="astrea/astro/astro/frames/definitions/transformations.hpp" bodystart="689" bodyend="692"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1CartesianVector_1abe4347644854daf777c3e83f9b2e9f75" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1466,7 +1466,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="528" column="9" bodyfile="astrea/astro/astro/frames/definitions/transformations.hpp" bodystart="697" bodyend="704"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="522" column="9" bodyfile="astrea/astro/astro/frames/definitions/transformations.hpp" bodystart="697" bodyend="704"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1CartesianVector_1ad0ea53f4631eb9c3b80f041a8ad7106f" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1530,7 +1530,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="552" column="38" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="552" bodyend="557"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="546" column="38" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="546" bodyend="551"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1CartesianVector_1a1fcda94927ff3cb69f6f7e420edf79f4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1593,7 +1593,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="574" column="38" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="574" bodyend="579"/>
+        <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="568" column="38" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="568" bodyend="573"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1612,7 +1612,7 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="59" column="1" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="59" bodyend="582"/>
+    <location file="astrea/astro/astro/frames/framework/CartesianVector.hpp" line="59" column="1" bodyfile="astrea/astro/astro/frames/framework/CartesianVector.hpp" bodystart="59" bodyend="576"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1CartesianVector_1a82948a7a054dba5e8ec3437308f88309" prot="public" virt="non-virtual"><scope>astrea::astro::CartesianVector</scope><name>_vector</name></member>
       <member refid="structastrea_1_1astro_1_1CartesianVector_1a9a3907c7285fcbabf802da65a77d26be" prot="public" virt="non-virtual"><scope>astrea::astro::CartesianVector</scope><name>CartesianVector</name></member>

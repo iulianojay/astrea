@@ -27,25 +27,15 @@ class RectangularFieldOfView : public FieldOfView {
 
     ~RectangularFieldOfView() = default;
 
-    using FieldOfView::contains;
-
-    bool contains(
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target
-    ) const override;
-
-    bool contains(
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target,
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& alongTrack
-    ) const override;
-
     Angle max_half_angle() const override { return _maxHalfAngle; }
 
+  protected:
+    Angle sensor_frame_margin(const SensorFrameDirection& direction, const bool isOriented) const override;
+
   private:
-    Unitless _tanHalfCrossTrack; 
-    Unitless _tanHalfAlongTrack; 
-    Angle _maxHalfAngle;         
+    Angle _halfCrossTrack; 
+    Angle _halfAlongTrack; 
+    Angle _maxHalfAngle;   
 };
 
 } // namespace trace

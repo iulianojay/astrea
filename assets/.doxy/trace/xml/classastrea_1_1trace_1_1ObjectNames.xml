@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1trace_1_1ObjectNames" kind="class" language="C++" prot="public">
+    <compoundname>astrea::trace::ObjectNames</compoundname>
+    <includes refid="output_8hpp" local="no">output.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1trace_1_1ObjectNames_1a80010466d565f616174209c5fa6e079e" prot="private" static="no" mutable="no">
+        <type>gtl::flat_hash_map&lt; std::size_t, std::string &gt;</type>
+        <definition>gtl::flat_hash_map&lt;std::size_t, std::string&gt; astrea::trace::ObjectNames::_names</definition>
+        <argsstring></argsstring>
+        <name>_names</name>
+        <qualifiedname>astrea::trace::ObjectNames::_names</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="277" column="24" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="277" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1trace_1_1ObjectNames_1abac6b477f200f79e5c1441c3fea8bab7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::trace::ObjectNames::ObjectNames</definition>
+        <argsstring>(const astro::Constellation&lt; T &gt; &amp;satellites, const U &amp;grounds)</argsstring>
+        <name>ObjectNames</name>
+        <qualifiedname>astrea::trace::ObjectNames::ObjectNames</qualifiedname>
+        <param>
+          <type>const astro::Constellation&lt; T &gt; &amp;</type>
+          <declname>satellites</declname>
+        </param>
+        <param>
+          <type>const U &amp;</type>
+          <declname>grounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="253" column="5" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="253" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1trace_1_1ObjectNames_1a3d3a3dabc4425c1a912589c6e2f15c79" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; astrea::trace::ObjectNames::operator()</definition>
+        <argsstring>(const std::size_t id) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>astrea::trace::ObjectNames::operator()</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="269" column="23" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="269" bodyend="274"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Names of every satellite and ground object, by ID, for labelling database records. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Built once per save, since looking each name up by scanning the constellation and grid is quadratic in the number of objects. Unnamed satellites are labelled &quot;SAT-&lt;id&gt;&quot;, and IDs that are not found &quot;Not Found :(&quot;. </para>
+    </detaileddescription>
+    <location file="astrea/trace/trace/io/output.hpp" line="250" column="1" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="250" bodyend="278"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1trace_1_1ObjectNames_1a80010466d565f616174209c5fa6e079e" prot="private" virt="non-virtual"><scope>astrea::trace::ObjectNames</scope><name>_names</name></member>
+      <member refid="classastrea_1_1trace_1_1ObjectNames_1abac6b477f200f79e5c1441c3fea8bab7" prot="public" virt="non-virtual"><scope>astrea::trace::ObjectNames</scope><name>ObjectNames</name></member>
+      <member refid="classastrea_1_1trace_1_1ObjectNames_1a3d3a3dabc4425c1a912589c6e2f15c79" prot="public" virt="non-virtual"><scope>astrea::trace::ObjectNames</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

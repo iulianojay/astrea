@@ -3,19 +3,19 @@
   <compounddef id="structastrea_1_1trace_1_1AccessInfo" kind="struct" language="C++" prot="public">
     <compoundname>astrea::trace::AccessInfo</compoundname>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="structastrea_1_1trace_1_1AccessInfo_1a5b5f93be17a781dee393b042199a558c" prot="public" static="no" mutable="no">
-        <type>Time</type>
-        <definition>Time astrea::trace::AccessInfo::time</definition>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1AccessInfo_1a1f659a9971911ab18612a5cee8f36e5c" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::trace::AccessInfo::timeIndex</definition>
         <argsstring></argsstring>
-        <name>time</name>
-        <qualifiedname>astrea::trace::AccessInfo::time</qualifiedname>
+        <name>timeIndex</name>
+        <qualifiedname>astrea::trace::AccessInfo::timeIndex</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="65" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="65" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="69" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="69" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1AccessInfo_1a32931a0c03365033cab3938e0afa874e" prot="public" static="no" mutable="no">
         <type><ref refid="PositionCache_8hpp_1a2e5a5aa9ecb236321cbe907947a12d05" kindref="member">EcefRadiusVec</ref></type>
@@ -29,47 +29,31 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="66" column="19" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="66" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="70" column="19" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="70" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structastrea_1_1trace_1_1AccessInfo_1a196e58dd538116c3eb71ce3450315b4f" prot="public" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool astrea::trace::AccessInfo::isOcculted</definition>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1AccessInfo_1ae4aad51ed9b39c6c530e4967dd840e2f" prot="public" static="no" mutable="no">
+        <type>Angle</type>
+        <definition>Angle astrea::trace::AccessInfo::lineOfSight</definition>
         <argsstring></argsstring>
-        <name>isOcculted</name>
-        <qualifiedname>astrea::trace::AccessInfo::isOcculted</qualifiedname>
+        <name>lineOfSight</name>
+        <qualifiedname>astrea::trace::AccessInfo::lineOfSight</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="67" column="10" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="67" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="structastrea_1_1trace_1_1AccessInfo_1a1f659a9971911ab18612a5cee8f36e5c" prot="public" static="no" mutable="no">
-        <type>std::size_t</type>
-        <definition>std::size_t astrea::trace::AccessInfo::timeIndex</definition>
-        <argsstring></argsstring>
-        <name>timeIndex</name>
-        <qualifiedname>astrea::trace::AccessInfo::timeIndex</qualifiedname>
-        <initializer>= 0</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="68" column="17" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="68" bodyend="-1"/>
+        <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="71" column="11" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="71" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="64" column="1" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="64" bodyend="69"/>
+    <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="68" column="1" bodyfile="astrea/trace/trace/analysis/AccessAnalyzer.cpp" bodystart="68" bodyend="72"/>
     <listofallmembers>
-      <member refid="structastrea_1_1trace_1_1AccessInfo_1a196e58dd538116c3eb71ce3450315b4f" prot="public" virt="non-virtual"><scope>astrea::trace::AccessInfo</scope><name>isOcculted</name></member>
+      <member refid="structastrea_1_1trace_1_1AccessInfo_1ae4aad51ed9b39c6c530e4967dd840e2f" prot="public" virt="non-virtual"><scope>astrea::trace::AccessInfo</scope><name>lineOfSight</name></member>
       <member refid="structastrea_1_1trace_1_1AccessInfo_1a32931a0c03365033cab3938e0afa874e" prot="public" virt="non-virtual"><scope>astrea::trace::AccessInfo</scope><name>radius1to2</name></member>
-      <member refid="structastrea_1_1trace_1_1AccessInfo_1a5b5f93be17a781dee393b042199a558c" prot="public" virt="non-virtual"><scope>astrea::trace::AccessInfo</scope><name>time</name></member>
       <member refid="structastrea_1_1trace_1_1AccessInfo_1a1f659a9971911ab18612a5cee8f36e5c" prot="public" virt="non-virtual"><scope>astrea::trace::AccessInfo</scope><name>timeIndex</name></member>
     </listofallmembers>
   </compounddef>

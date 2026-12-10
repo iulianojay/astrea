@@ -1,0 +1,343 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="margin__rise__sets_8hpp" kind="file" language="C++">
+    <compoundname>margin_rise_sets.hpp</compoundname>
+    <includes local="no">algorithm</includes>
+    <includes local="no">cmath</includes>
+    <includes local="no">numbers</includes>
+    <includes local="no">optional</includes>
+    <includes local="no">vector</includes>
+    <includes local="no">mp-units/math.h</includes>
+    <includes local="no">units/units.hpp</includes>
+    <includes refid="RiseSetArray_8hpp" local="no">trace/risesets/RiseSetArray.hpp</includes>
+    <includedby refid="AccessAnalyzer_8cpp" local="no">astrea/trace/trace/analysis/AccessAnalyzer.cpp</includedby>
+    <incdepgraph>
+      <node id="9">
+        <label>trace/risesets/RiseSetArray.hpp</label>
+        <link refid="RiseSetArray_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>astrea/trace/trace/risesets/margin_rise_sets.hpp</label>
+        <link refid="margin__rise__sets_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>trace/risesets/riseset_utils.hpp</label>
+        <link refid="riseset__utils_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>trace/trace.fwd.hpp</label>
+        <link refid="trace_8fwd_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>trace/types/enums.hpp</label>
+        <link refid="enums_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>trace/types/typedefs.hpp</label>
+        <link refid="typedefs_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>algorithm</label>
+      </node>
+      <node id="15">
+        <label>array</label>
+      </node>
+      <node id="19">
+        <label>astro/astro.fwd.hpp</label>
+      </node>
+      <node id="20">
+        <label>astro/frames.hpp</label>
+      </node>
+      <node id="21">
+        <label>astro/systems.hpp</label>
+      </node>
+      <node id="13">
+        <label>astro/systems/system_concepts.hpp</label>
+      </node>
+      <node id="3">
+        <label>cmath</label>
+      </node>
+      <node id="18">
+        <label>cstdint</label>
+      </node>
+      <node id="16">
+        <label>gtl/phmap.hpp</label>
+      </node>
+      <node id="7">
+        <label>mp-units/math.h</label>
+      </node>
+      <node id="4">
+        <label>numbers</label>
+      </node>
+      <node id="5">
+        <label>optional</label>
+      </node>
+      <node id="11">
+        <label>string</label>
+      </node>
+      <node id="8">
+        <label>units/units.hpp</label>
+      </node>
+      <node id="6">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structastrea_1_1trace_1_1MarginSample" prot="public">astrea::trace::MarginSample</innerclass>
+    <innernamespace refid="namespaceastrea">astrea</innernamespace>
+    <innernamespace refid="namespaceastrea_1_1trace">astrea::trace</innernamespace>
+    <briefdescription>
+<para>Builds rise/set windows from sampled visibility margins, refining each edge to a time tolerance. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="author"><para>Jay Iuliano (<ulink url="mailto:iuliano.jay@gmail.com">iuliano.jay@gmail.com</ulink>) </para>
+</simplesect>
+<simplesect kind="date"><para>2026-12-08</para>
+</simplesect>
+<simplesect kind="copyright"><para>Copyright (c) 2025-2026 Jay Iuliano</para>
+</simplesect>
+The GNU Lesser General Public License (LGPL)</para>
+<para>This file is part of Astrea. Astrea is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. Astrea is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. You should have received a copy of the GNU General Public License along with Astrea. If not, see <ulink url="https://www.gnu.org/licenses/">https://www.gnu.org/licenses/</ulink>. </para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;algorithm&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cmath&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;numbers&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;optional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;mp-units/math.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;units/units.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="RiseSetArray_8hpp" kindref="compound">trace/risesets/RiseSetArray.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astrea<sp/>{</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">trace<sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Margin&gt;</highlight></codeline>
+<codeline lineno="45" refid="structastrea_1_1trace_1_1MarginSample" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample</ref><sp/>{</highlight></codeline>
+<codeline lineno="46" refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="47" refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Margin<sp/><ref refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" kindref="member">margin</ref>;<sp/></highlight></codeline>
+<codeline lineno="48"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Margin&gt;</highlight></codeline>
+<codeline lineno="54" refid="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" kindref="member">is_visible</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin&amp;<sp/>margin)</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>margin<sp/>&gt;=<sp/>Margin::zero();</highlight></codeline>
+<codeline lineno="57"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Margin,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>MarginFunction&gt;</highlight></codeline>
+<codeline lineno="72" refid="margin__rise__sets_8hpp_1aa7b8751434df8b2995a7bf17016da6e4" refkind="member"><highlight class="normal">Time<sp/><ref refid="margin__rise__sets_8hpp_1aa7b8751434df8b2995a7bf17016da6e4" kindref="member">find_transition</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>MarginFunction&amp;<sp/>marginAt,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>&amp;<sp/>lower,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>&amp;<sp/>upper,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>tolerance)</highlight></codeline>
+<codeline lineno="73"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::one;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Orient<sp/>the<sp/>margin<sp/>so<sp/>it<sp/>increases<sp/>across<sp/>the<sp/>bracket,<sp/>as<sp/>ITP<sp/>expects</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>lowerVisible<sp/>=<sp/><ref refid="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" kindref="member">is_visible</ref>(lower.<ref refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" kindref="member">margin</ref>);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>oriented<sp/><sp/><sp/><sp/><sp/>=<sp/>[lowerVisible](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin&amp;<sp/>margin)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>lowerVisible<sp/>?<sp/>-margin<sp/>:<sp/>margin;<sp/>};</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/>a<sp/><sp/><sp/><sp/>=<sp/>lower.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/>b<sp/><sp/><sp/><sp/>=<sp/>upper.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/>Margin<sp/>ya<sp/>=<sp/>oriented(lower.<ref refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" kindref="member">margin</ref>);</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>Margin<sp/>yb<sp/>=<sp/>oriented(upper.<ref refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" kindref="member">margin</ref>);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>width0<sp/>=<sp/>b<sp/>-<sp/>a;</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(width0<sp/>&lt;=<sp/>2.0<sp/>*<sp/>tolerance)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>a<sp/>+<sp/>width0<sp/>/<sp/>2.0;<sp/>}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ITP<sp/>hyper-parameters:<sp/>kappa1<sp/>=<sp/>0.2<sp/>/<sp/>width,<sp/>kappa2<sp/>=<sp/>2,<sp/>n0<sp/>=<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>kappa1<sp/><sp/>=<sp/>0.2<sp/>/<sp/>width0;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nHalf<sp/><sp/><sp/><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(std::ceil(std::log2((width0<sp/>/<sp/>(2.0<sp/>*<sp/>tolerance)).numerical_value_in(one))));</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nMax<sp/><sp/><sp/><sp/><sp/>=<sp/>nHalf<sp/>+<sp/>1;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>epsilon<sp/>=<sp/>tolerance;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>iter<sp/>=<sp/>0;<sp/>b<sp/>-<sp/>a<sp/>&gt;<sp/>2.0<sp/>*<sp/>tolerance;<sp/>++iter)<sp/>{</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>half<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>b<sp/>-<sp/>a;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>mid<sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>a<sp/>+<sp/>half<sp/>/<sp/>2.0;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>radius<sp/><sp/><sp/><sp/>=<sp/>std::max(epsilon<sp/>*<sp/>std::ldexp(1.0,<sp/>nMax<sp/>-<sp/>iter)<sp/>-<sp/>half<sp/>/<sp/>2.0,<sp/>Time::zero());</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>truncator<sp/>=<sp/>kappa1<sp/>*<sp/>half<sp/>*<sp/>half;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Interpolate<sp/>(regula<sp/>falsi),<sp/>unless<sp/>an<sp/>endpoint<sp/>margin<sp/>is<sp/>unbounded</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>finite<sp/>=<sp/>mp_units::isfinite(ya)<sp/>&amp;&amp;<sp/>mp_units::isfinite(yb);</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>falsi<sp/><sp/>=<sp/>finite<sp/>?<sp/>(yb<sp/>*<sp/>a<sp/>-<sp/>ya<sp/>*<sp/>b)<sp/>/<sp/>(yb<sp/>-<sp/>ya)<sp/>:<sp/>mid;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Truncate<sp/>towards<sp/>the<sp/>midpoint,<sp/>then<sp/>project<sp/>into<sp/>the<sp/>minmax<sp/>radius<sp/>around<sp/>it</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>sigma<sp/>=<sp/>mid<sp/>&gt;=<sp/>falsi<sp/>?<sp/>1.0<sp/>:<sp/>-1.0;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>trial<sp/><sp/><sp/>=<sp/>truncator<sp/>&lt;=<sp/>mp_units::abs(mid<sp/>-<sp/>falsi)<sp/>?<sp/>falsi<sp/>+<sp/>sigma<sp/>*<sp/>truncator<sp/>:<sp/>mid;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>next<sp/><sp/><sp/><sp/>=<sp/>mp_units::abs(trial<sp/>-<sp/>mid)<sp/>&lt;=<sp/>radius<sp/>?<sp/>trial<sp/>:<sp/>mid<sp/>-<sp/>sigma<sp/>*<sp/>radius;</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin<sp/>margin<sp/>=<sp/>marginAt(next);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" kindref="member">is_visible</ref>(margin)<sp/>==<sp/>lowerVisible)<sp/>{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>a<sp/><sp/>=<sp/>next;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ya<sp/>=<sp/>oriented(margin);</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>b<sp/><sp/>=<sp/>next;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>yb<sp/>=<sp/>oriented(margin);</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>a<sp/>+<sp/>(b<sp/>-<sp/>a)<sp/>/<sp/>2.0;</highlight></codeline>
+<codeline lineno="120"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Margin,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>MarginFunction&gt;</highlight></codeline>
+<codeline lineno="138" refid="margin__rise__sets_8hpp_1a4a602fa3433ab11d6c588210edffb0f0" refkind="member"><highlight class="normal">std::optional&lt;MarginSample&lt;Margin&gt;&gt;<sp/><ref refid="margin__rise__sets_8hpp_1a4a602fa3433ab11d6c588210edffb0f0" kindref="member">find_brief_excursion</ref>(</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>MarginFunction&amp;<sp/>marginAt,</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>&amp;<sp/>previous,</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>&amp;<sp/>start,</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>&amp;<sp/>end,</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>&amp;<sp/>next,</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>tolerance</highlight></codeline>
+<codeline lineno="145"><highlight class="normal">)</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">mp_units;</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Orient<sp/>the<sp/>margin<sp/>so<sp/>it<sp/>is<sp/>non-negative<sp/>in<sp/>the<sp/>current<sp/>state<sp/>and<sp/>an<sp/>excursion<sp/>is<sp/>a<sp/>dip<sp/>below<sp/>zero</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>visible<sp/><sp/>=<sp/><ref refid="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" kindref="member">is_visible</ref>(start.<ref refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" kindref="member">margin</ref>);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>oriented<sp/>=<sp/>[visible](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin&amp;<sp/>margin)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>visible<sp/>?<sp/>margin<sp/>:<sp/>-margin;<sp/>};</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>flipped<sp/><sp/>=<sp/>[visible](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin&amp;<sp/>margin)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" kindref="member">is_visible</ref>(margin)<sp/>!=<sp/>visible;<sp/>};</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin<sp/>gPrevious<sp/>=<sp/>oriented(previous.<ref refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" kindref="member">margin</ref>);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin<sp/>gStart<sp/><sp/><sp/><sp/>=<sp/>oriented(start.<ref refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" kindref="member">margin</ref>);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin<sp/>gEnd<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>oriented(end.<ref refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" kindref="member">margin</ref>);</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin<sp/>gNext<sp/><sp/><sp/><sp/><sp/>=<sp/>oriented(next.<ref refid="structastrea_1_1trace_1_1MarginSample_1ab5b64f0274a3f243407f0f5577dfef15" kindref="member">margin</ref>);</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!isfinite(gPrevious)<sp/>||<sp/>!isfinite(gStart)<sp/>||<sp/>!isfinite(gEnd)<sp/>||<sp/>!isfinite(gNext))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::nullopt;<sp/>}</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>dip<sp/>can<sp/>only<sp/>be<sp/>inside<sp/>the<sp/>interval<sp/>if<sp/>the<sp/>margin<sp/>falls<sp/>into<sp/>it<sp/>and<sp/>rises<sp/>out<sp/>of<sp/>it</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>slopeIn<sp/><sp/>=<sp/>(gStart<sp/>-<sp/>gPrevious)<sp/>/<sp/>(start.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref><sp/>-<sp/>previous.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>slopeOut<sp/>=<sp/>(gNext<sp/>-<sp/>gEnd)<sp/>/<sp/>(next.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref><sp/>-<sp/>end.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!(slopeIn<sp/>&lt;<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(slopeIn)::zero()<sp/>&amp;&amp;<sp/>slopeOut<sp/>&gt;<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(slopeOut)::zero()))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::nullopt;<sp/>}</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Lowest<sp/>point<sp/>of<sp/>the<sp/>bound<sp/>formed<sp/>by<sp/>the<sp/>two<sp/>extended<sp/>secant<sp/>lines</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time<sp/>vertex<sp/>=<sp/>(gEnd<sp/>-<sp/>gStart<sp/>+<sp/>slopeIn<sp/>*<sp/>start.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref><sp/>-<sp/>slopeOut<sp/>*<sp/>end.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>)<sp/>/<sp/>(slopeIn<sp/>-<sp/>slopeOut);</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vertex<sp/>&lt;=<sp/>start.time<sp/>||<sp/>vertex<sp/>&gt;=<sp/>end.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::nullopt;<sp/>}</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin<sp/>bound<sp/>=<sp/>gStart<sp/>+<sp/>slopeIn<sp/>*<sp/>(vertex<sp/>-<sp/>start.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>);</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(bound<sp/>&gt;<sp/>Margin::zero())<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::nullopt;<sp/>}</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Try<sp/>the<sp/>bound&apos;s<sp/>vertex<sp/>directly,<sp/>then<sp/>golden-section<sp/>search<sp/>the<sp/>interval<sp/>for<sp/>its<sp/>minimum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Margin<sp/>vertexMargin<sp/>=<sp/>marginAt(vertex);</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(flipped(vertexMargin))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>{<sp/>vertex,<sp/>vertexMargin<sp/>};<sp/>}</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>GOLDEN_SECTION<sp/>=<sp/>2.0<sp/>-<sp/>std::numbers::phi;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/>lower<sp/><sp/><sp/><sp/>=<sp/>start.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>;</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/>upper<sp/><sp/><sp/><sp/>=<sp/>end.<ref refid="structastrea_1_1trace_1_1MarginSample_1a54e8aefea4f71649cf5386ea1e6f91a6" kindref="member">time</ref>;</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/>left<sp/><sp/><sp/><sp/><sp/>=<sp/>lower<sp/>+<sp/>GOLDEN_SECTION<sp/>*<sp/>(upper<sp/>-<sp/>lower);</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/>right<sp/><sp/><sp/><sp/>=<sp/>upper<sp/>-<sp/>GOLDEN_SECTION<sp/>*<sp/>(upper<sp/>-<sp/>lower);</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/>Margin<sp/>gLeft<sp/><sp/>=<sp/>marginAt(left);</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/>Margin<sp/>gRight<sp/>=<sp/>marginAt(right);</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">true</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(flipped(gLeft))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>{<sp/>left,<sp/>gLeft<sp/>};<sp/>}</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(flipped(gRight))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>{<sp/>right,<sp/>gRight<sp/>};<sp/>}</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(upper<sp/>-<sp/>lower<sp/>&lt;=<sp/>2.0<sp/>*<sp/>tolerance)<sp/>{<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(oriented(gLeft)<sp/>&lt;<sp/>oriented(gRight))<sp/>{</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>upper<sp/><sp/>=<sp/>right;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>right<sp/><sp/>=<sp/>left;</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>gRight<sp/>=<sp/>gLeft;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>left<sp/><sp/><sp/>=<sp/>lower<sp/>+<sp/>GOLDEN_SECTION<sp/>*<sp/>(upper<sp/>-<sp/>lower);</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>gLeft<sp/><sp/>=<sp/>marginAt(left);</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>lower<sp/><sp/>=<sp/>left;</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>left<sp/><sp/><sp/>=<sp/>right;</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>gLeft<sp/><sp/>=<sp/>gRight;</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>right<sp/><sp/>=<sp/>upper<sp/>-<sp/>GOLDEN_SECTION<sp/>*<sp/>(upper<sp/>-<sp/>lower);</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>gRight<sp/>=<sp/>marginAt(right);</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::nullopt;</highlight></codeline>
+<codeline lineno="204"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Margin,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>MarginFunction&gt;</highlight></codeline>
+<codeline lineno="220" refid="margin__rise__sets_8hpp_1add2df6e31c5f1781a211ea45eb29168f" refkind="member"><highlight class="normal"><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref><sp/><ref refid="margin__rise__sets_8hpp_1add2df6e31c5f1781a211ea45eb29168f" kindref="member">find_rise_sets</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;<ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample&lt;Margin&gt;</ref>&gt;&amp;<sp/>samples,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>MarginFunction&amp;<sp/>marginAt,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>tolerance)</highlight></codeline>
+<codeline lineno="221"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(samples.empty())<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{};<sp/>}</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"></highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;Time&gt;<sp/>transitions;</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(std::size_t<sp/>ii<sp/>=<sp/>0;<sp/>ii<sp/>+<sp/>1<sp/>&lt;<sp/>samples.size();<sp/>++ii)<sp/>{</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>start<sp/>=<sp/>samples[ii];</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>end<sp/><sp/><sp/>=<sp/>samples[ii<sp/>+<sp/>1];</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" kindref="member">is_visible</ref>(start.margin)<sp/>!=<sp/><ref refid="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" kindref="member">is_visible</ref>(end.margin))<sp/>{</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>transitions.push_back(<ref refid="margin__rise__sets_8hpp_1aa7b8751434df8b2995a7bf17016da6e4" kindref="member">find_transition</ref>(marginAt,<sp/>start,<sp/>end,<sp/>tolerance));</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ii<sp/>&gt;<sp/>0<sp/>&amp;&amp;<sp/>ii<sp/>+<sp/>2<sp/>&lt;<sp/>samples.size())<sp/>{</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>excursion<sp/>=<sp/><ref refid="margin__rise__sets_8hpp_1a4a602fa3433ab11d6c588210edffb0f0" kindref="member">find_brief_excursion</ref>(marginAt,<sp/>samples[ii<sp/>-<sp/>1],<sp/>start,<sp/>end,<sp/>samples[ii<sp/>+<sp/>2],<sp/>tolerance);</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(excursion)<sp/>{</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>transitions.push_back(<ref refid="margin__rise__sets_8hpp_1aa7b8751434df8b2995a7bf17016da6e4" kindref="member">find_transition</ref>(marginAt,<sp/>start,<sp/>*excursion,<sp/>tolerance));</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>transitions.push_back(<ref refid="margin__rise__sets_8hpp_1aa7b8751434df8b2995a7bf17016da6e4" kindref="member">find_transition</ref>(marginAt,<sp/>*excursion,<sp/>end,<sp/>tolerance));</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/>std::sort(transitions.begin(),<sp/>transitions.end());</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"></highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref><sp/>access;</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>visible<sp/>=<sp/><ref refid="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" kindref="member">is_visible</ref>(samples.front().margin);</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/>rise<sp/><sp/><sp/><sp/>=<sp/>samples.front().time;</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>transition<sp/>:<sp/>transitions)<sp/>{</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(visible<sp/>&amp;&amp;<sp/>rise<sp/>&lt;<sp/>transition)<sp/>{<sp/>access.<ref refid="classastrea_1_1trace_1_1RiseSetArray_1a10bf46e47e4c8254ce0cbdb276f5cd5f" kindref="member">append</ref>(rise,<sp/>transition);<sp/>}</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rise<sp/><sp/><sp/><sp/>=<sp/>transition;</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>visible<sp/>=<sp/>!visible;</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(visible<sp/>&amp;&amp;<sp/>rise<sp/>&lt;<sp/>samples.back().time)<sp/>{<sp/>access.<ref refid="classastrea_1_1trace_1_1RiseSetArray_1a10bf46e47e4c8254ce0cbdb276f5cd5f" kindref="member">append</ref>(rise,<sp/>samples.back().time);<sp/>}</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>access;</highlight></codeline>
+<codeline lineno="251"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight></codeline>
+<codeline lineno="253"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="254"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="astrea/trace/trace/risesets/margin_rise_sets.hpp"/>
+  </compounddef>
+</doxygen>

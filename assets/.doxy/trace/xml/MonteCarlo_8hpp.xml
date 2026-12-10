@@ -97,12 +97,10 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="40"><highlight class="normal"></highlight></codeline>
 <codeline lineno="73"><highlight class="normal">std::vector&lt;MonteCarloRun&gt;<sp/>expand_monte_carlo(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nlohmann::json&amp;<sp/>baseConfig);</highlight></codeline>
 <codeline lineno="74"><highlight class="normal"></highlight></codeline>
-<codeline lineno="85"><highlight class="normal">std::size_t<sp/>clear_previous_monte_carlo_results(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::filesystem::path&amp;<sp/>outdir);</highlight></codeline>
-<codeline lineno="86"><highlight class="normal"></highlight></codeline>
-<codeline lineno="93"><highlight class="normal">nlohmann::json<sp/>monte_carlo_manifest(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;MonteCarloRun&gt;&amp;<sp/>runs);</highlight></codeline>
-<codeline lineno="94"><highlight class="normal"></highlight></codeline>
-<codeline lineno="95"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="96"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal">std::size_t<sp/>clear_previous_monte_carlo_results(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::filesystem::path&amp;<sp/>outdir);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/trace/trace/analysis/MonteCarlo.hpp"/>
   </compounddef>

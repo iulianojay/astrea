@@ -10,13 +10,17 @@
 
 _Contains utilities for outputting access analysis info._ [More...](#detailed-description)
 
+* `#include <cstdlib>`
 * `#include <filesystem>`
 * `#include <fstream>`
 * `#include <iostream>`
 * `#include <numbers>`
 * `#include <optional>`
 * `#include <sstream>`
+* `#include <stdexcept>`
+* `#include <gtl/phmap.hpp>`
 * `#include <mp-units/systems/si/units.h>`
+* `#include <nlohmann/json.hpp>`
 * `#include <sqlite_orm/sqlite_orm.h>`
 * `#include <astro/frames/definitions.hpp>`
 * `#include <astro/platforms/space/Constellation.hpp>`
@@ -58,9 +62,11 @@ _Contains utilities for outputting access analysis info._ [More...](#detailed-de
 | struct | [**FoldsRecord**](structastrea_1_1trace_1_1FoldsRecord.md) <br> |
 | struct | [**GroundLocationRecord**](structastrea_1_1trace_1_1GroundLocationRecord.md) <br> |
 | struct | [**GroundTrackRecord**](structastrea_1_1trace_1_1GroundTrackRecord.md) <br> |
+| class | [**ObjectNames**](classastrea_1_1trace_1_1ObjectNames.md) <br>_Names of every satellite and ground object, by ID, for labelling database records._  |
 | struct | [**ReceiverRiseSetMetricsRecord**](structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord.md) <br> |
 | struct | [**RiseSetMetricsRecord**](structastrea_1_1trace_1_1RiseSetMetricsRecord.md) <br> |
 | struct | [**RiseSetRecord**](structastrea_1_1trace_1_1RiseSetRecord.md) <br> |
+| struct | [**RunRecord**](structastrea_1_1trace_1_1RunRecord.md) <br> |
 
 
 

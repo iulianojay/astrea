@@ -6,6 +6,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="44" column="1"/>
+    <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="48" column="1"/>
   </compounddef>
 </doxygen>

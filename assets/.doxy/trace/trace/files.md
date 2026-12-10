@@ -52,7 +52,6 @@ Here is a list of all files with brief descriptions:
                     * **dir** [**fov**](dir_303a66b90134ad3dff734d202c421315.md)     
                         * **file** [**CircularFieldOfView.cpp**](CircularFieldOfView_8cpp.md)     
                         * **file** [**CircularFieldOfView.hpp**](CircularFieldOfView_8hpp.md)     
-                        * **file** [**FieldOfView.cpp**](FieldOfView_8cpp.md)     
                         * **file** [**FieldOfView.hpp**](FieldOfView_8hpp.md) _Field of View (FoV) classes for representing different types of sensor fields of view._     
                         * **file** [**PolygonalFieldOfView.cpp**](PolygonalFieldOfView_8cpp.md)     
                         * **file** [**PolygonalFieldOfView.hpp**](PolygonalFieldOfView_8hpp.md)     
@@ -65,6 +64,7 @@ Here is a list of all files with brief descriptions:
                 * **file** [**AccessArray.hpp**](AccessArray_8hpp.md) _Contains the AccessArray class, which is a collection of RiseSetArrays indexed by sender and receiver IDs, and provides methods for manipulating and querying access times._     
                 * **file** [**RiseSetArray.cpp**](RiseSetArray_8cpp.md)     
                 * **file** [**RiseSetArray.hpp**](RiseSetArray_8hpp.md) _Contains the RiseSetArray class, which represents an array of rise and set times._     
+                * **file** [**margin\_rise\_sets.hpp**](margin__rise__sets_8hpp.md) _Builds rise/set windows from sampled visibility margins, refining each edge to a time tolerance._     
                 * **file** [**riseset\_utils.cpp**](riseset__utils_8cpp.md)     
                 * **file** [**riseset\_utils.hpp**](riseset__utils_8hpp.md) _Utility functions for manipulating RiseSetArray objects._     
             * **dir** [**types**](dir_99d9bc6205d35ba61d9e386839c646c4.md)     

@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1trace_1_1SensorFrameDirection" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::trace::SensorFrameDirection</compoundname>
+    <includes refid="FieldOfView_8hpp" local="no">FieldOfView.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1SensorFrameDirection_1ae49df584067b284b023f9852263e08a1" prot="public" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::trace::SensorFrameDirection::alongTrack</definition>
+        <argsstring></argsstring>
+        <name>alongTrack</name>
+        <qualifiedname>astrea::trace::SensorFrameDirection::alongTrack</qualifiedname>
+        <briefdescription>
+<para>Component along the along-track axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="44" column="14" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1SensorFrameDirection_1a4b90a7247a3193e3a29089259ba25bee" prot="public" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::trace::SensorFrameDirection::crossTrack</definition>
+        <argsstring></argsstring>
+        <name>crossTrack</name>
+        <qualifiedname>astrea::trace::SensorFrameDirection::crossTrack</qualifiedname>
+        <briefdescription>
+<para>Component along the cross-track axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="45" column="14" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1SensorFrameDirection_1a5f47b79a6b8672fe90078a817a753d38" prot="public" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::trace::SensorFrameDirection::boresight</definition>
+        <argsstring></argsstring>
+        <name>boresight</name>
+        <qualifiedname>astrea::trace::SensorFrameDirection::boresight</qualifiedname>
+        <briefdescription>
+<para>Component along the boresight. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="46" column="14" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Direction of a target in a sensor&apos;s own axes. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The components are the projections of the unit target direction onto the sensor&apos;s along-track axis, its cross-track axis (boresight x along-track) and its boresight. Being projections, they do not depend on the frame the sensor and target vectors were expressed in. </para>
+    </detaileddescription>
+    <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="43" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" bodystart="43" bodyend="47"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1trace_1_1SensorFrameDirection_1ae49df584067b284b023f9852263e08a1" prot="public" virt="non-virtual"><scope>astrea::trace::SensorFrameDirection</scope><name>alongTrack</name></member>
+      <member refid="structastrea_1_1trace_1_1SensorFrameDirection_1a5f47b79a6b8672fe90078a817a753d38" prot="public" virt="non-virtual"><scope>astrea::trace::SensorFrameDirection</scope><name>boresight</name></member>
+      <member refid="structastrea_1_1trace_1_1SensorFrameDirection_1a4b90a7247a3193e3a29089259ba25bee" prot="public" virt="non-virtual"><scope>astrea::trace::SensorFrameDirection</scope><name>crossTrack</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

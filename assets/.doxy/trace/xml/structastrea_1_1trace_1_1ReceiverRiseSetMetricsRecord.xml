@@ -15,7 +15,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="70" column="9" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="70" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="81" column="9" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1aeccae540d6a505fd624021a306f0d680" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int astrea::trace::ReceiverRiseSetMetricsRecord::run</definition>
+        <argsstring></argsstring>
+        <name>run</name>
+        <qualifiedname>astrea::trace::ReceiverRiseSetMetricsRecord::run</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/io/output.hpp" line="82" column="9" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a2b83c19de51fef671a892c6b8f64167f" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -29,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="71" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="71" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="83" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="83" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a607ebb87c7a4811cc6328dd90c9b4619" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -43,7 +57,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="72" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="72" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="84" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="84" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a8d3981988a184513862c0d2bd2aa2711" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -57,7 +71,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="73" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="73" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="85" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="85" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1aa9c61f52f50b79c612a35ce357dabc49" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -71,7 +85,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="74" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="74" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="86" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="86" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a06f42116b8fab3ef09f046f77fc5f333" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -85,7 +99,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="75" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="75" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="87" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a8fa9da1939e71467aee9f996f998629d" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -99,7 +113,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="76" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="76" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="88" column="12" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="88" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a7a1e02d8f3b01075b90304d334e3d48e" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -113,14 +127,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="77" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="77" bodyend="-1"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="89" column="17" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="89" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/trace/trace/io/output.hpp" line="69" column="1" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="69" bodyend="78"/>
+    <location file="astrea/trace/trace/io/output.hpp" line="80" column="1" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="80" bodyend="90"/>
     <listofallmembers>
       <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a06f42116b8fab3ef09f046f77fc5f333" prot="public" virt="non-virtual"><scope>astrea::trace::ReceiverRiseSetMetricsRecord</scope><name>avgTime</name></member>
       <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a993e378e34ab62b9400ee4887a43b33b" prot="public" virt="non-virtual"><scope>astrea::trace::ReceiverRiseSetMetricsRecord</scope><name>id</name></member>
@@ -129,6 +143,7 @@
       <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1aa9c61f52f50b79c612a35ce357dabc49" prot="public" virt="non-virtual"><scope>astrea::trace::ReceiverRiseSetMetricsRecord</scope><name>minTime</name></member>
       <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a2b83c19de51fef671a892c6b8f64167f" prot="public" virt="non-virtual"><scope>astrea::trace::ReceiverRiseSetMetricsRecord</scope><name>object</name></member>
       <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a7a1e02d8f3b01075b90304d334e3d48e" prot="public" virt="non-virtual"><scope>astrea::trace::ReceiverRiseSetMetricsRecord</scope><name>percentiles</name></member>
+      <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1aeccae540d6a505fd624021a306f0d680" prot="public" virt="non-virtual"><scope>astrea::trace::ReceiverRiseSetMetricsRecord</scope><name>run</name></member>
       <member refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord_1a8d3981988a184513862c0d2bd2aa2711" prot="public" virt="non-virtual"><scope>astrea::trace::ReceiverRiseSetMetricsRecord</scope><name>statType</name></member>
     </listofallmembers>
   </compounddef>

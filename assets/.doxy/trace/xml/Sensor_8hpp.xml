@@ -54,11 +54,17 @@
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
       <node id="7">
@@ -144,8 +150,14 @@
       <node id="20">
         <label>astro/frames.hpp</label>
       </node>
-      <node id="27">
+      <node id="28">
         <label>astro/frames/definitions/dynamic_frames/tags.hpp</label>
+      </node>
+      <node id="29">
+        <label>astro/frames/framework/CartesianVector.hpp</label>
+      </node>
+      <node id="30">
+        <label>astro/frames/framework/frame_concepts.hpp</label>
       </node>
       <node id="4">
         <label>astro/platforms/Payload.hpp</label>
@@ -170,6 +182,9 @@
       </node>
       <node id="2">
         <label>memory</label>
+      </node>
+      <node id="27">
+        <label>mp-units/math.h</label>
       </node>
       <node id="25">
         <label>numbers</label>

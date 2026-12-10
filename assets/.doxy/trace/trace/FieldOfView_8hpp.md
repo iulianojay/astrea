@@ -12,9 +12,12 @@ _Field of View (FoV) classes for representing different types of sensor fields o
 
 * `#include <numbers>`
 * `#include <unordered_map>`
+* `#include <mp-units/math.h>`
 * `#include <units/units.hpp>`
 * `#include <astro/astro.fwd.hpp>`
 * `#include <astro/frames/definitions/dynamic_frames/tags.hpp>`
+* `#include <astro/frames/framework/CartesianVector.hpp>`
+* `#include <astro/frames/framework/frame_concepts.hpp>`
 
 
 
@@ -41,6 +44,7 @@ _Field of View (FoV) classes for representing different types of sensor fields o
 | Type | Name |
 | ---: | :--- |
 | class | [**FieldOfView**](classastrea_1_1trace_1_1FieldOfView.md) <br>_Base class for Field of View (FoV) representations._  |
+| struct | [**SensorFrameDirection**](structastrea_1_1trace_1_1SensorFrameDirection.md) <br>_Direction of a target in a sensor's own axes._  |
 
 
 

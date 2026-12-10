@@ -12,6 +12,9 @@
 
 * `#include <trace/analysis/AccessAnalyzer.hpp>`
 * `#include <algorithm>`
+* `#include <array>`
+* `#include <iterator>`
+* `#include <limits>`
 * `#include <mutex>`
 * `#include <numeric>`
 * `#include <optional>`
@@ -32,6 +35,7 @@
 * `#include <trace/platforms/ground/GroundPoint.hpp>`
 * `#include <trace/platforms/ground/GroundStation.hpp>`
 * `#include <trace/platforms/vehicles/Viewer.hpp>`
+* `#include <trace/risesets/margin_rise_sets.hpp>`
 * `#include <trace/types/typedefs.hpp>`
 
 
@@ -62,7 +66,6 @@
 | Type | Name |
 | ---: | :--- |
 | struct | [**AccessInfo**](structastrea_1_1trace_1_1AccessInfo.md) <br> |
-| struct | [**PairResult**](structastrea_1_1trace_1_1PairResult.md) <br>_Per-viewer result for one (viewer, ground-point) work item._  |
 
 
 

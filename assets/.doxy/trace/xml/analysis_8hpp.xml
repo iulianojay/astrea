@@ -3,6 +3,7 @@
   <compounddef id="analysis_8hpp" kind="file" language="C++">
     <compoundname>analysis.hpp</compoundname>
     <includes local="no">filesystem</includes>
+    <includes local="no">nlohmann/json.hpp</includes>
     <includes refid="TraceConfig_8hpp" local="no">trace/analysis/TraceConfig.hpp</includes>
     <includes refid="AccessStats_8hpp" local="no">trace/analysis/stats/AccessStats.hpp</includes>
     <includes refid="FoldsOfCoverage_8hpp" local="no">trace/analysis/stats/FoldsOfCoverage.hpp</includes>
@@ -11,11 +12,9 @@
     <includedby refid="main_8cpp" local="no">astrea/trace/trace/drivers/main.cpp</includedby>
     <includedby refid="trace_8hpp" local="no">astrea/trace/trace/trace.hpp</includedby>
     <incdepgraph>
-      <node id="3">
+      <node id="4">
         <label>trace/analysis/TraceConfig.hpp</label>
         <link refid="TraceConfig_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
@@ -33,6 +32,8 @@
         <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
@@ -52,6 +53,8 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
         <childnode refid="28" relation="include">
         </childnode>
         <childnode refid="38" relation="include">
@@ -62,9 +65,9 @@
       <node id="28">
         <label>trace/analysis/stats/AccessStats.hpp</label>
         <link refid="AccessStats_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
         <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -88,7 +91,7 @@
       <node id="38">
         <label>trace/analysis/stats/FoldsOfCoverage.hpp</label>
         <link refid="FoldsOfCoverage_8hpp"/>
-        <childnode refid="11" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -102,9 +105,9 @@
       <node id="29">
         <label>trace/analysis/stats/HyperStats.hpp</label>
         <link refid="HyperStats_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
         <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -126,9 +129,9 @@
       <node id="30">
         <label>trace/analysis/stats/RiseSetStats.hpp</label>
         <link refid="RiseSetStats_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
         <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -146,13 +149,13 @@
         <link refid="Stats_8hpp"/>
         <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
         <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -164,13 +167,13 @@
       <node id="16">
         <label>trace/platforms/ground/GeoRegion.hpp</label>
         <link refid="GeoRegion_8hpp"/>
-        <childnode refid="10" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -190,7 +193,7 @@
       <node id="34">
         <label>trace/risesets/RiseSetArray.hpp</label>
         <link refid="RiseSetArray_8hpp"/>
-        <childnode refid="11" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -204,7 +207,7 @@
       <node id="35">
         <label>trace/risesets/riseset_utils.hpp</label>
         <link refid="riseset__utils_8hpp"/>
-        <childnode refid="10" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -230,7 +233,7 @@
         <link refid="enums_8hpp"/>
         <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -251,7 +254,7 @@
         <childnode refid="23" relation="include">
         </childnode>
       </node>
-      <node id="4">
+      <node id="5">
         <label>algorithm</label>
       </node>
       <node id="26">
@@ -272,10 +275,10 @@
       <node id="24">
         <label>astro/systems/system_concepts.hpp</label>
       </node>
-      <node id="5">
+      <node id="6">
         <label>cctype</label>
       </node>
-      <node id="6">
+      <node id="7">
         <label>cmath</label>
       </node>
       <node id="32">
@@ -296,22 +299,22 @@
       <node id="33">
         <label>mp-units/concepts.h</label>
       </node>
-      <node id="12">
+      <node id="13">
         <label>mp-units/systems/si.h</label>
       </node>
-      <node id="13">
+      <node id="3">
         <label>nlohmann/json.hpp</label>
       </node>
-      <node id="7">
+      <node id="8">
         <label>numbers</label>
       </node>
-      <node id="8">
+      <node id="9">
         <label>optional</label>
       </node>
-      <node id="9">
+      <node id="10">
         <label>stdexcept</label>
       </node>
-      <node id="10">
+      <node id="11">
         <label>string</label>
       </node>
       <node id="15">
@@ -320,7 +323,7 @@
       <node id="17">
         <label>utility</label>
       </node>
-      <node id="11">
+      <node id="12">
         <label>vector</label>
       </node>
     </incdepgraph>
@@ -337,6 +340,7 @@
       </node>
     </invincdepgraph>
     <innerclass refid="structastrea_1_1trace_1_1AnalysisResult" prot="public">astrea::trace::AnalysisResult</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1RunInfo" prot="public">astrea::trace::RunInfo</innerclass>
     <innernamespace refid="namespaceastrea">astrea</innernamespace>
     <innernamespace refid="namespaceastrea_1_1trace">astrea::trace</innernamespace>
     <briefdescription>
@@ -358,26 +362,35 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="20"><highlight class="normal"></highlight></codeline>
 <codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;filesystem&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="22"><highlight class="normal"></highlight></codeline>
-<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="TraceConfig_8hpp" kindref="compound">trace/analysis/TraceConfig.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="AccessStats_8hpp" kindref="compound">trace/analysis/stats/AccessStats.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="FoldsOfCoverage_8hpp" kindref="compound">trace/analysis/stats/FoldsOfCoverage.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="AccessArray_8hpp" kindref="compound">trace/risesets/AccessArray.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="27"><highlight class="normal"></highlight></codeline>
-<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astrea<sp/>{</highlight></codeline>
-<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">trace<sp/>{</highlight></codeline>
-<codeline lineno="30"><highlight class="normal"></highlight></codeline>
-<codeline lineno="34" refid="structastrea_1_1trace_1_1AnalysisResult" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1AnalysisResult" kindref="compound">AnalysisResult</ref><sp/>{</highlight></codeline>
-<codeline lineno="35" refid="structastrea_1_1trace_1_1AnalysisResult_1a1b5563659c9782eacd773938126ed84d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref><sp/><ref refid="structastrea_1_1trace_1_1AnalysisResult_1a1b5563659c9782eacd773938126ed84d" kindref="member">accesses</ref>;<sp/><sp/></highlight></codeline>
-<codeline lineno="36" refid="structastrea_1_1trace_1_1AnalysisResult_1a82a90bd4b191ce82f80e542bd33ff50a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AccessStats" kindref="compound">AccessStats</ref><sp/><ref refid="structastrea_1_1trace_1_1AnalysisResult_1a82a90bd4b191ce82f80e542bd33ff50a" kindref="member">stats</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="37" refid="structastrea_1_1trace_1_1AnalysisResult_1af22f6126e55ffe84b41c9cde091cc2b5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref><sp/><ref refid="structastrea_1_1trace_1_1AnalysisResult_1af22f6126e55ffe84b41c9cde091cc2b5" kindref="member">folds</ref>;<sp/></highlight></codeline>
-<codeline lineno="38"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="39"><highlight class="normal"></highlight></codeline>
-<codeline lineno="49"><highlight class="normal"><ref refid="structastrea_1_1trace_1_1AnalysisResult" kindref="compound">AnalysisResult</ref><sp/>run_trace_analysis(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1TraceConfig" kindref="compound">TraceConfig</ref>&amp;<sp/>config);</highlight></codeline>
-<codeline lineno="50"><highlight class="normal"></highlight></codeline>
-<codeline lineno="60"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>plot_monte_carlo_results(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::filesystem::path&amp;<sp/>sweepDir,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>printProgress);</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"></highlight></codeline>
-<codeline lineno="62"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="63"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nlohmann/json.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="TraceConfig_8hpp" kindref="compound">trace/analysis/TraceConfig.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="AccessStats_8hpp" kindref="compound">trace/analysis/stats/AccessStats.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="FoldsOfCoverage_8hpp" kindref="compound">trace/analysis/stats/FoldsOfCoverage.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="AccessArray_8hpp" kindref="compound">trace/risesets/AccessArray.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astrea<sp/>{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">trace<sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36" refid="structastrea_1_1trace_1_1AnalysisResult" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1AnalysisResult" kindref="compound">AnalysisResult</ref><sp/>{</highlight></codeline>
+<codeline lineno="37" refid="structastrea_1_1trace_1_1AnalysisResult_1a1b5563659c9782eacd773938126ed84d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1trace_1_1AccessArray" kindref="compound">AccessArray</ref><sp/><ref refid="structastrea_1_1trace_1_1AnalysisResult_1a1b5563659c9782eacd773938126ed84d" kindref="member">accesses</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="38" refid="structastrea_1_1trace_1_1AnalysisResult_1a82a90bd4b191ce82f80e542bd33ff50a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structastrea_1_1trace_1_1AccessStats" kindref="compound">AccessStats</ref><sp/><ref refid="structastrea_1_1trace_1_1AnalysisResult_1a82a90bd4b191ce82f80e542bd33ff50a" kindref="member">stats</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="39" refid="structastrea_1_1trace_1_1AnalysisResult_1af22f6126e55ffe84b41c9cde091cc2b5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1trace_1_1FoldsOfCoverage" kindref="compound">FoldsOfCoverage</ref><sp/><ref refid="structastrea_1_1trace_1_1AnalysisResult_1af22f6126e55ffe84b41c9cde091cc2b5" kindref="member">folds</ref>;<sp/></highlight></codeline>
+<codeline lineno="40"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45" refid="structastrea_1_1trace_1_1RunInfo" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1trace_1_1RunInfo" kindref="compound">RunInfo</ref><sp/>{</highlight></codeline>
+<codeline lineno="46" refid="structastrea_1_1trace_1_1RunInfo_1a6adfd9c2602b4fd101e291d8c3fc80a0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1RunInfo_1a6adfd9c2602b4fd101e291d8c3fc80a0" kindref="member">index</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="47" refid="structastrea_1_1trace_1_1RunInfo_1a8d5d034800eb3cce7b0d1bec1b0ad9a2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structastrea_1_1trace_1_1RunInfo_1a8d5d034800eb3cce7b0d1bec1b0ad9a2" kindref="member">parameters</ref><sp/>=<sp/>nlohmann::json::object();<sp/></highlight></codeline>
+<codeline lineno="48" refid="structastrea_1_1trace_1_1RunInfo_1a94978a1646fb136c97e9aaa166f16319" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>nlohmann::json<sp/><ref refid="structastrea_1_1trace_1_1RunInfo_1a94978a1646fb136c97e9aaa166f16319" kindref="member">config</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="49" refid="structastrea_1_1trace_1_1RunInfo_1a64640a709ab0594d8d05f86aaaecf813" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1RunInfo_1a64640a709ab0594d8d05f86aaaecf813" kindref="member">plotRun</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="50"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><ref refid="structastrea_1_1trace_1_1AnalysisResult" kindref="compound">AnalysisResult</ref><sp/>run_trace_analysis(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1TraceConfig" kindref="compound">TraceConfig</ref>&amp;<sp/>config,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1trace_1_1RunInfo" kindref="compound">RunInfo</ref>&amp;<sp/>run<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>plot_monte_carlo_results(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::filesystem::path&amp;<sp/>dbPath,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>printProgress);</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>trace</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/trace/trace/analysis/analysis.hpp"/>
   </compounddef>

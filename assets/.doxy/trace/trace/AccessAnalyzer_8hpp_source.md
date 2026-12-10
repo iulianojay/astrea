@@ -12,6 +12,7 @@
 #pragma once
 
 #include <memory>
+#include <stdexcept>
 #include <vector>
 
 #include <gtl/phmap.hpp>
@@ -20,6 +21,7 @@
 #include <astro/frames/definitions.hpp>
 #include <astro/frames/framework/CartesianVector.hpp>
 #include <astro/systems/celestial_bodies/Earth/Earth.hpp>
+#include <astro/systems/celestial_body_utilities.hpp>
 #include <astro/time/Date.hpp>
 #include <units/units.hpp>
 #include <utilities/ProgressBar.hpp>
@@ -53,12 +55,20 @@ concept IsPlatformContainer = HasSize<T> && HasSubscriptOperator<T>;
 class AccessAnalyzer {
 
   public:
-    AccessAnalyzer(const Time& resolution, const astro::Date& startDate, const astro::Date& endDate, const bool printProgress = false) :
+    AccessAnalyzer(
+        const Time& resolution,
+        const astro::Date& startDate,
+        const astro::Date& endDate,
+        const bool printProgress  = false,
+        const Time& edgeTolerance = 1.0 * mp_units::si::unit_symbols::ms
+    ) :
         _resolution(resolution),
+        _edgeTolerance(edgeTolerance),
         _startDate(startDate),
         _endDate(endDate),
         _printProgress(printProgress)
     {
+        if (edgeTolerance <= Time::zero()) { throw std::invalid_argument("Access edge tolerance must be positive."); }
         create_date_vector();
         build_frame_rotations();
     }
@@ -73,12 +83,16 @@ class AccessAnalyzer {
 
   private:
     Time _resolution;             
+    Time _edgeTolerance;          
     astro::Date _startDate;       
     astro::Date _endDate;         
     DateVector _dates;            
+    std::vector<Time> _times;     
     std::vector<EciToEcefDcm> _ecefFromEci; 
     PositionCache _positionCache; 
     bool _printProgress;          
+
+    Distance _blockingRadius = astrea::astro::get_crash_radius<astro::planets::Earth>();
 
     // This isn't doing anything currently, but I'm not convinced it's a terrible idea to speed up the pre-checks by
     // binning the ground points using the spatial index and only checking the corners for very dense grids.
@@ -88,10 +102,6 @@ class AccessAnalyzer {
 
     void build_frame_rotations();
 
-    bool is_central_body_occulting(const EcefRadiusVec& position1, const EcefRadiusVec& position2, const bool atmosphereBlocks) const;
-
-    bool can_objects_ever_access_each_other(const std::size_t& id1, const std::size_t& id2, const bool atmosphereBlocks) const;
-
     ViewerRefVec cache_viewers(ViewerConstellation& constel);
 
     GroundStationRefVec cache_ground_points(GroundArchitecture<astro::planets::Earth>& grounds);
@@ -100,18 +110,13 @@ class AccessAnalyzer {
 
     std::vector<AccessInfo> build_access_info(const std::size_t& id1, const std::size_t& id2) const;
 
-    std::vector<AccessInfo> build_ground_access_info(
-        const std::size_t& satId, const std::size_t& gpId,
-        const std::vector<std::pair<std::size_t, std::size_t>>& intervals
-    ) const;
+    std::vector<AccessInfo>
+        build_ground_access_info(const std::size_t& satIdx, const EcefRadiusVec& groundPos, const std::pair<std::size_t, std::size_t>& run) const;
 
     std::vector<std::vector<std::vector<std::pair<std::size_t, std::size_t>>>>
         compute_candidate_ground_points(const ViewerRefVec& viewers, const SpatialIndex& spatialIndex, const GroundPointRefVec& groundPoints) const;
 
     PointingTable compute_sensor_pointings(std::shared_ptr<astro::PayloadPlatform<Sensor>> platform) const;
-
-    RiseSetArray
-        find_sensor_accesses_precomputed(const std::vector<AccessInfo>& accessInfo, const std::vector<SensorPointing>& pointingEarthFixed, const FieldOfView* fov) const;
 };
 
 } // namespace trace

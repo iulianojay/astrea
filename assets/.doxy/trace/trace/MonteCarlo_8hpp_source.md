@@ -32,8 +32,6 @@ std::vector<MonteCarloRun> expand_monte_carlo(const nlohmann::json& baseConfig);
 
 std::size_t clear_previous_monte_carlo_results(const std::filesystem::path& outdir);
 
-nlohmann::json monte_carlo_manifest(const std::vector<MonteCarloRun>& runs);
-
 } // namespace trace
 } // namespace astrea
 ```

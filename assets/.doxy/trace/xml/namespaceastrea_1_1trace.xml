@@ -3,9 +3,9 @@
   <compounddef id="namespaceastrea_1_1trace" kind="namespace" language="C++">
     <compoundname>astrea::trace</compoundname>
     <innerclass refid="structastrea_1_1trace_1_1AccessInfo" prot="public">astrea::trace::AccessInfo</innerclass>
-    <innerclass refid="structastrea_1_1trace_1_1PairResult" prot="public">astrea::trace::PairResult</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1AccessAnalyzer" prot="public">astrea::trace::AccessAnalyzer</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1AnalysisResult" prot="public">astrea::trace::AnalysisResult</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1RunInfo" prot="public">astrea::trace::RunInfo</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1MonteCarloRun" prot="public">astrea::trace::MonteCarloRun</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1PositionCache" prot="public">astrea::trace::PositionCache</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1GeographicBin" prot="public">astrea::trace::GeographicBin</innerclass>
@@ -22,6 +22,7 @@
     <innerclass refid="structastrea_1_1trace_1_1GroundSettings" prot="public">astrea::trace::GroundSettings</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1OutputSettings" prot="public">astrea::trace::OutputSettings</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1TraceConfig" prot="public">astrea::trace::TraceConfig</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1RunRecord" prot="public">astrea::trace::RunRecord</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1RiseSetRecord" prot="public">astrea::trace::RiseSetRecord</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1RiseSetMetricsRecord" prot="public">astrea::trace::RiseSetMetricsRecord</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1ReceiverRiseSetMetricsRecord" prot="public">astrea::trace::ReceiverRiseSetMetricsRecord</innerclass>
@@ -29,6 +30,7 @@
     <innerclass refid="structastrea_1_1trace_1_1FoldsRecord" prot="public">astrea::trace::FoldsRecord</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1GroundLocationRecord" prot="public">astrea::trace::GroundLocationRecord</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1GroundTrackRecord" prot="public">astrea::trace::GroundTrackRecord</innerclass>
+    <innerclass refid="classastrea_1_1trace_1_1ObjectNames" prot="public">astrea::trace::ObjectNames</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1DatabaseOutputManager" prot="public">astrea::trace::DatabaseOutputManager</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1AccessObject" prot="public">astrea::trace::AccessObject</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1GeoRegion" prot="public">astrea::trace::GeoRegion</innerclass>
@@ -39,6 +41,7 @@
     <innerclass refid="classastrea_1_1trace_1_1AntennaParameters" prot="public">astrea::trace::AntennaParameters</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1Antenna" prot="public">astrea::trace::Antenna</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1CircularFieldOfView" prot="public">astrea::trace::CircularFieldOfView</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1SensorFrameDirection" prot="public">astrea::trace::SensorFrameDirection</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1FieldOfView" prot="public">astrea::trace::FieldOfView</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1PolygonalFieldOfView" prot="public">astrea::trace::PolygonalFieldOfView</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1RectangularFieldOfView" prot="public">astrea::trace::RectangularFieldOfView</innerclass>
@@ -46,6 +49,7 @@
     <innerclass refid="classastrea_1_1trace_1_1Sensor" prot="public">astrea::trace::Sensor</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1Viewer" prot="public">astrea::trace::Viewer</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1AccessArray" prot="public">astrea::trace::AccessArray</innerclass>
+    <innerclass refid="structastrea_1_1trace_1_1MarginSample" prot="public">astrea::trace::MarginSample</innerclass>
     <innerclass refid="classastrea_1_1trace_1_1RiseSetArray" prot="public">astrea::trace::RiseSetArray</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1IdPair" prot="public">astrea::trace::IdPair</innerclass>
     <innerclass refid="structastrea_1_1trace_1_1SensorPointing" prot="public">astrea::trace::SensorPointing</innerclass>
@@ -271,21 +275,6 @@
         </inbodydescription>
         <location file="astrea/trace/trace/analysis/PositionCache.hpp" line="34" column="1" bodyfile="astrea/trace/trace/analysis/PositionCache.hpp" bodystart="34" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="CircularFieldOfView_8cpp_1aac0ae879361ff03c9a8bed259449bf15" prot="public" static="no">
-        <type>astro::RadiusVector&lt; astro::frames::earth::icrf &gt;</type>
-        <definition>typedef astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; astrea::trace::EciRadiusVec =  astro::RadiusVector&lt;astro::frames::earth::icrf&gt;</definition>
-        <argsstring></argsstring>
-        <name>EciRadiusVec</name>
-        <qualifiedname>astrea::trace::EciRadiusVec</qualifiedname>
-        <briefdescription>
-<para>Type definition for ECI radius vectors. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.cpp" line="27" column="1" bodyfile="astrea/trace/trace/platforms/sensors/fov/CircularFieldOfView.cpp" bodystart="27" bodyend="-1"/>
-      </memberdef>
       <memberdef kind="typedef" id="Sensor_8hpp_1a4d70b3c8b277c94caa10a369c220cb45" prot="public" static="no">
         <type>astro::PayloadPlatform&lt; <ref refid="classastrea_1_1trace_1_1Sensor" kindref="compound">Sensor</ref> &gt;</type>
         <definition>using astrea::trace::SensorPlatform =  astro::PayloadPlatform&lt;Sensor&gt;</definition>
@@ -363,6 +352,21 @@
         <inbodydescription>
         </inbodydescription>
         <location file="astrea/trace/trace/types/typedefs.hpp" line="56" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="typedefs_8hpp_1a5e9be463c77532f2b0b296e06ae0d7af" prot="public" static="no">
+        <type>astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt;</type>
+        <definition>using astrea::trace::EciRadiusVec =  astro::CartesianVector&lt;Distance, astro::frames::earth::icrf&gt;</definition>
+        <argsstring></argsstring>
+        <name>EciRadiusVec</name>
+        <qualifiedname>astrea::trace::EciRadiusVec</qualifiedname>
+        <briefdescription>
+<para>Type definition for ECI radius vectors. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/types/typedefs.hpp" line="61" column="1" bodyfile="astrea/trace/trace/types/typedefs.hpp" bodystart="61" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="typedefs_8hpp_1aed62770c07c91d74dfb4aacb676f13e5" prot="public" static="no">
         <type>astro::DCM&lt; astro::frames::earth::icrf, astro::frames::earth::earth_fixed &gt;</type>
@@ -687,21 +691,26 @@
         </inbodydescription>
         <location file="astrea/trace/trace/analysis/analysis.cpp" line="73" column="5" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="73" bodyend="149"/>
       </memberdef>
-      <memberdef kind="function" id="analysis_8cpp_1a06af763838a86e16bcb5e87723f541ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="analysis_8cpp_1a5f03bce06d30e89f86363e2c2af3f42e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structastrea_1_1trace_1_1AnalysisResult" kindref="compound">AnalysisResult</ref></type>
         <definition>AnalysisResult astrea::trace::run_trace_analysis</definition>
-        <argsstring>(const TraceConfig &amp;config)</argsstring>
+        <argsstring>(const TraceConfig &amp;config, const RunInfo &amp;run={})</argsstring>
         <name>run_trace_analysis</name>
         <qualifiedname>astrea::trace::run_trace_analysis</qualifiedname>
         <param>
           <type>const <ref refid="structastrea_1_1trace_1_1TraceConfig" kindref="compound">TraceConfig</ref> &amp;</type>
           <declname>config</declname>
         </param>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1RunInfo" kindref="compound">RunInfo</ref> &amp;</type>
+          <declname>run</declname>
+          <defval>{}</defval>
+        </param>
         <briefdescription>
 <para>Run a full trace analysis (propagation + access + statistics) from a <ref refid="structastrea_1_1trace_1_1TraceConfig" kindref="compound">TraceConfig</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para>Builds the constellation, attaches sensors, builds the coverage grid, propagates with J2 mean-element dynamics, runs the access analyzer, and returns the aggregated statistics. Output (DB write, Python plotting) is the responsibility of the caller.</para>
+<para>Builds the constellation, attaches sensors, builds the coverage grid, propagates the satellites, runs the access analyzer, and returns the aggregated statistics. When the configuration saves results, they are written to its database as run <computeroutput>run.index</computeroutput>, replacing any earlier results of that run but leaving other runs in place, and the run&apos;s maps are plotted if enabled.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>config</parametername>
@@ -710,38 +719,46 @@
 <para>The <ref refid="structastrea_1_1trace_1_1TraceConfig" kindref="compound">TraceConfig</ref> containing all settings for the analysis. </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>run</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Which run this is, recorded with the results. </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/analysis.cpp" line="151" column="16" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="151" bodyend="252" declfile="astrea/trace/trace/analysis/analysis.hpp" declline="49" declcolumn="16"/>
+        <location file="astrea/trace/trace/analysis/analysis.cpp" line="151" column="16" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="151" bodyend="254" declfile="astrea/trace/trace/analysis/analysis.hpp" declline="63" declcolumn="16"/>
       </memberdef>
-      <memberdef kind="function" id="analysis_8cpp_1a5218a9fdda53a1c46274313395b1a81f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="analysis_8cpp_1a35258138c1e1e0de1178bfb5845002d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void astrea::trace::plot_monte_carlo_results</definition>
-        <argsstring>(const std::filesystem::path &amp;sweepDir, const bool printProgress)</argsstring>
+        <argsstring>(const std::filesystem::path &amp;dbPath, const bool printProgress)</argsstring>
         <name>plot_monte_carlo_results</name>
         <qualifiedname>astrea::trace::plot_monte_carlo_results</qualifiedname>
         <param>
           <type>const std::filesystem::path &amp;</type>
-          <declname>sweepDir</declname>
+          <declname>dbPath</declname>
         </param>
         <param>
           <type>const bool</type>
           <declname>printProgress</declname>
         </param>
         <briefdescription>
-<para>Plot summary metrics across a Monte Carlo sweep by running pytrace/monte_carlo.py on its output directory. </para>
+<para>Plot summary metrics across a Monte Carlo sweep by running pytrace/monte_carlo.py on its results database. </para>
         </briefdescription>
         <detaileddescription>
-<para>The directory must hold the manifest and run directories the driver writes for a sweep. Plots and a summary CSV are written to &quot;&lt;sweepDir&gt;/plots&quot;. Failures are reported to stderr rather than thrown.</para>
+<para>Plots and a summary CSV are written to a &quot;plots&quot; directory next to the database. Failures are reported to stderr rather than thrown.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>sweepDir</parametername>
+<parametername>dbPath</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The base output directory of the sweep. </para>
+<para>The results database holding every run of the sweep. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -757,7 +774,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/analysis.cpp" line="254" column="6" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="254" bodyend="266" declfile="astrea/trace/trace/analysis/analysis.hpp" declline="60" declcolumn="6"/>
+        <location file="astrea/trace/trace/analysis/analysis.cpp" line="256" column="6" bodyfile="astrea/trace/trace/analysis/analysis.cpp" bodystart="256" bodyend="268" declfile="astrea/trace/trace/analysis/analysis.hpp" declline="74" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="MonteCarlo_8cpp_1a454a1a867baced0cd4b6b5dd67615ff0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="structastrea_1_1trace_1_1MonteCarloRun" kindref="compound">MonteCarloRun</ref> &gt;</type>
@@ -782,7 +799,7 @@
 </verbatim></para>
 <para>Every combination is run (the Cartesian product, 9 runs above). Chain segments are separated by &apos;-&apos; and walk the config the same way the keys are nested. Through an array, a numeric segment selects that element (&quot;sensors-0-name&quot;); any other segment applies to every element that contains the rest of the path, so &quot;sensors-fov-half_cross_track_deg&quot; updates every rectangular sensor and skips circular ones.</para>
 <para>Every chain must match something in the base config, so a mistyped key is an error rather than a silently ignored sweep. The block is expanded once, as written: chains cannot reach into the block itself, and a swept value that happens to contain a &quot;monte_carlo&quot; key is inserted verbatim rather than expanded again. Combinations are ordered by chain (alphabetically) with the last chain varying fastest.</para>
-<para>When the block is absent or empty, a single run holding the unmodified config is returned. Otherwise each run&apos;s &quot;output.outdir&quot; becomes &quot;&lt;outdir&gt;/run_NNNN&quot; so runs never overwrite each other.</para>
+<para>When the block is absent or empty, a single run holding the unmodified config is returned. Runs keep the configured output directory and database, and are told apart by their index in the database&apos;s &quot;run&quot; column.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>baseConfig</parametername>
@@ -807,7 +824,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/MonteCarlo.cpp" line="138" column="13" bodyfile="astrea/trace/trace/analysis/MonteCarlo.cpp" bodystart="138" bodyend="201" declfile="astrea/trace/trace/analysis/MonteCarlo.hpp" declline="73" declcolumn="13"/>
+        <location file="astrea/trace/trace/analysis/MonteCarlo.cpp" line="131" column="13" bodyfile="astrea/trace/trace/analysis/MonteCarlo.cpp" bodystart="131" bodyend="190" declfile="astrea/trace/trace/analysis/MonteCarlo.hpp" declline="73" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="MonteCarlo_8cpp_1a3552c389531189c2eada9eeba9b82f37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -820,10 +837,10 @@
           <declname>outdir</declname>
         </param>
         <briefdescription>
-<para>Delete the output of a previous sweep so a smaller or failed sweep cannot be mixed with stale results. </para>
+<para>Delete the output of a sweep written in the earlier layout, with one directory and database per run. </para>
         </briefdescription>
         <detaileddescription>
-<para>Conservative by design: it reads &quot;&lt;outdir&gt;/monte_carlo_manifest.json&quot; and removes only the &quot;run_NNNN&quot; directories that manifest lists, plus the &quot;monte_carlo_*.png&quot; and &quot;monte_carlo_summary.csv&quot; files in &quot;&lt;outdir&gt;/plots&quot;. Anything else in the directory is left alone, and nothing is removed when there is no readable manifest.</para>
+<para>Conservative by design: it reads &quot;&lt;outdir&gt;/monte_carlo_manifest.json&quot; and removes only the &quot;run_NNNN&quot; directories that manifest lists, the manifest itself, and the &quot;monte_carlo_*.png&quot; and &quot;monte_carlo_summary.csv&quot; files in &quot;&lt;outdir&gt;/plots&quot;. Anything else in the directory is left alone, and nothing is removed when there is no readable manifest.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>outdir</parametername>
@@ -833,44 +850,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>std::size_t Number of run directories and plot files removed. </para>
+<simplesect kind="return"><para>std::size_t Number of run directories, manifests and plot files removed. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/analysis/MonteCarlo.cpp" line="203" column="13" bodyfile="astrea/trace/trace/analysis/MonteCarlo.cpp" bodystart="203" bodyend="235" declfile="astrea/trace/trace/analysis/MonteCarlo.hpp" declline="85" declcolumn="13"/>
-      </memberdef>
-      <memberdef kind="function" id="MonteCarlo_8cpp_1af5531691219d0f8e89b39f75991fb173" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>nlohmann::json</type>
-        <definition>nlohmann::json astrea::trace::monte_carlo_manifest</definition>
-        <argsstring>(const std::vector&lt; MonteCarloRun &gt; &amp;runs)</argsstring>
-        <name>monte_carlo_manifest</name>
-        <qualifiedname>astrea::trace::monte_carlo_manifest</qualifiedname>
-        <param>
-          <type>const std::vector&lt; <ref refid="structastrea_1_1trace_1_1MonteCarloRun" kindref="compound">MonteCarloRun</ref> &gt; &amp;</type>
-          <declname>runs</declname>
-        </param>
-        <briefdescription>
-<para>Summarize a sweep as JSON so each run&apos;s output directory can be traced back to its parameter values. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>runs</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The runs returned by expand_monte_carlo. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>nlohmann::json {&quot;runs&quot;: [{&quot;run&quot;: i, &quot;outdir&quot;: &quot;...&quot;, &quot;parameters&quot;: {chain: value, ...}}, ...]} </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/analysis/MonteCarlo.cpp" line="237" column="16" bodyfile="astrea/trace/trace/analysis/MonteCarlo.cpp" bodystart="237" bodyend="248" declfile="astrea/trace/trace/analysis/MonteCarlo.hpp" declline="93" declcolumn="16"/>
+        <location file="astrea/trace/trace/analysis/MonteCarlo.cpp" line="192" column="13" bodyfile="astrea/trace/trace/analysis/MonteCarlo.cpp" bodystart="192" bodyend="226" declfile="astrea/trace/trace/analysis/MonteCarlo.hpp" declline="86" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="output_8hpp_1ac3903f13ee71145329aeae88d4e04524" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -888,129 +874,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="113" column="13" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="113" bodyend="186"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="129" column="13" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="129" bodyend="225"/>
       </memberdef>
-      <memberdef kind="function" id="output_8hpp_1ab8f1484c3c3060a93c3bb00c1efb73a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-          <param>
-            <type>typename U</type>
-          </param>
-        </templateparamlist>
-        <type>std::string</type>
-        <definition>std::string astrea::trace::get_object_name_from_id</definition>
-        <argsstring>(std::size_t id, const astro::Constellation&lt; T &gt; &amp;satellites, const U &amp;grounds=U())</argsstring>
-        <name>get_object_name_from_id</name>
-        <qualifiedname>astrea::trace::get_object_name_from_id</qualifiedname>
+      <memberdef kind="function" id="output_8hpp_1af7af9fd6311779ad93568a5ca87889dd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double astrea::trace::parse_number</definition>
+        <argsstring>(const std::string &amp;text)</argsstring>
+        <name>parse_number</name>
+        <qualifiedname>astrea::trace::parse_number</qualifiedname>
         <param>
-          <type>std::size_t</type>
-          <declname>id</declname>
-        </param>
-        <param>
-          <type>const astro::Constellation&lt; T &gt; &amp;</type>
-          <declname>satellites</declname>
-        </param>
-        <param>
-          <type>const U &amp;</type>
-          <declname>grounds</declname>
-          <defval>U()</defval>
+          <type>const std::string &amp;</type>
+          <declname>text</declname>
         </param>
         <briefdescription>
+<para>Reads back a number formatted by a stats to_string_vector. </para>
         </briefdescription>
         <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/io/output.hpp" line="189" column="13" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="189" bodyend="205"/>
-      </memberdef>
-      <memberdef kind="function" id="FieldOfView_8cpp_1affa19a9aa828894a4617995076cfcb38" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>Angle</type>
-        <definition>Angle astrea::trace::calculate_angle_between_vectors</definition>
-        <argsstring>(const EciRadiusVec &amp;vector1, const EciRadiusVec &amp;vector2)</argsstring>
-        <name>calculate_angle_between_vectors</name>
-        <qualifiedname>astrea::trace::calculate_angle_between_vectors</qualifiedname>
-        <param>
-          <type>const EciRadiusVec &amp;</type>
-          <declname>vector1</declname>
-        </param>
-        <param>
-          <type>const EciRadiusVec &amp;</type>
-          <declname>vector2</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.cpp" line="32" column="7" bodyfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.cpp" bodystart="32" bodyend="42"/>
-      </memberdef>
-      <memberdef kind="function" id="FieldOfView_8hpp_1aab6ab444018491785782f8d25a3fbc07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>Angle</type>
-        <definition>Angle astrea::trace::calculate_angle_between_vectors</definition>
-        <argsstring>(const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;vector1, const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;vector2)</argsstring>
-        <name>calculate_angle_between_vectors</name>
-        <qualifiedname>astrea::trace::calculate_angle_between_vectors</qualifiedname>
-        <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
-          <declname>vector1</declname>
-        </param>
-        <param>
-          <type>const astro::CartesianVector&lt; Distance, astro::frames::earth::icrf &gt; &amp;</type>
-          <declname>vector2</declname>
-        </param>
-        <briefdescription>
-<para>Computes the angle between two radius vectors. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
+<para>Unlike std::stod, values that underflow to a subnormal (such as a near-zero time stored at full precision) are returned as parsed rather than thrown as out of range.</para>
+<para><parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername>vector1</parametername>
+<parametername>std::invalid_argument</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The first radius vector. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>vector2</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The second radius vector. </para>
+<para>If the text is not entirely a number. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Angle The angle between the two vectors. </para>
-</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" line="39" column="7" declfile="astrea/trace/trace/platforms/sensors/fov/FieldOfView.hpp" declline="39" declcolumn="7"/>
-      </memberdef>
-      <memberdef kind="function" id="PolygonalFieldOfView_8cpp_1a9d47cf5db0d02438604f6d4df5736f61" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::trace::point_in_polygon</definition>
-        <argsstring>(const std::pair&lt; Unitless, Unitless &gt; &amp;point, const std::vector&lt; std::pair&lt; Unitless, Unitless &gt; &gt; &amp;polygon)</argsstring>
-        <name>point_in_polygon</name>
-        <qualifiedname>astrea::trace::point_in_polygon</qualifiedname>
-        <param>
-          <type>const std::pair&lt; Unitless, Unitless &gt; &amp;</type>
-          <declname>point</declname>
-        </param>
-        <param>
-          <type>const std::vector&lt; std::pair&lt; Unitless, Unitless &gt; &gt; &amp;</type>
-          <declname>polygon</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" line="108" column="6" bodyfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.cpp" bodystart="108" bodyend="125" declfile="astrea/trace/trace/platforms/sensors/fov/PolygonalFieldOfView.hpp" declline="113" declcolumn="6"/>
+        <location file="astrea/trace/trace/io/output.hpp" line="235" column="15" bodyfile="astrea/trace/trace/io/output.hpp" bodystart="235" bodyend="242"/>
       </memberdef>
       <memberdef kind="function" id="AccessArray_8cpp_1a15c3b7d207a35f0197b778079a2d1872" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::ostream &amp;</type>
@@ -1055,6 +949,270 @@
         </inbodydescription>
         <location file="astrea/trace/trace/risesets/AccessArray.cpp" line="110" column="1" bodyfile="astrea/trace/trace/risesets/AccessArray.cpp" bodystart="110" bodyend="116"/>
       </memberdef>
+      <memberdef kind="function" id="margin__rise__sets_8hpp_1a6c8c966666b6b6a4696ba262cdfabf68" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Margin</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool astrea::trace::is_visible</definition>
+        <argsstring>(const Margin &amp;margin)</argsstring>
+        <name>is_visible</name>
+        <qualifiedname>astrea::trace::is_visible</qualifiedname>
+        <param>
+          <type>const Margin &amp;</type>
+          <declname>margin</declname>
+        </param>
+        <briefdescription>
+<para>Whether a margin represents a visible target. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/risesets/margin_rise_sets.hpp" line="54" column="6" bodyfile="astrea/trace/trace/risesets/margin_rise_sets.hpp" bodystart="54" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="margin__rise__sets_8hpp_1aa7b8751434df8b2995a7bf17016da6e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Margin</type>
+          </param>
+          <param>
+            <type>typename MarginFunction</type>
+          </param>
+        </templateparamlist>
+        <type>Time</type>
+        <definition>Time astrea::trace::find_transition</definition>
+        <argsstring>(const MarginFunction &amp;marginAt, const MarginSample&lt; Margin &gt; &amp;lower, const MarginSample&lt; Margin &gt; &amp;upper, const Time &amp;tolerance)</argsstring>
+        <name>find_transition</name>
+        <qualifiedname>astrea::trace::find_transition</qualifiedname>
+        <param>
+          <type>const MarginFunction &amp;</type>
+          <declname>marginAt</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample</ref>&lt; Margin &gt; &amp;</type>
+          <declname>lower</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample</ref>&lt; Margin &gt; &amp;</type>
+          <declname>upper</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>tolerance</declname>
+        </param>
+        <briefdescription>
+<para>Finds the time where the visibility margin changes sign between two samples of opposite visibility. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Uses the ITP method (Oliveira &amp; Takahashi, 2020), which keeps bisection&apos;s worst-case iteration count but converges superlinearly on smooth margins. Discontinuous margins still converge, at the bisection rate.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>marginAt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Callable returning the margin at an arbitrary time within the bracket. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lower</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Earlier sample. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>upper</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Later sample, whose visibility differs from lower. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>tolerance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Maximum distance between the returned time and the true transition. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Time Transition time. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/risesets/margin_rise_sets.hpp" line="72" column="6" bodyfile="astrea/trace/trace/risesets/margin_rise_sets.hpp" bodystart="72" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="margin__rise__sets_8hpp_1a4a602fa3433ab11d6c588210edffb0f0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Margin</type>
+          </param>
+          <param>
+            <type>typename MarginFunction</type>
+          </param>
+        </templateparamlist>
+        <type>std::optional&lt; <ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample</ref>&lt; Margin &gt; &gt;</type>
+        <definition>std::optional&lt; MarginSample&lt; Margin &gt; &gt; astrea::trace::find_brief_excursion</definition>
+        <argsstring>(const MarginFunction &amp;marginAt, const MarginSample&lt; Margin &gt; &amp;previous, const MarginSample&lt; Margin &gt; &amp;start, const MarginSample&lt; Margin &gt; &amp;end, const MarginSample&lt; Margin &gt; &amp;next, const Time &amp;tolerance)</argsstring>
+        <name>find_brief_excursion</name>
+        <qualifiedname>astrea::trace::find_brief_excursion</qualifiedname>
+        <param>
+          <type>const MarginFunction &amp;</type>
+          <declname>marginAt</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample</ref>&lt; Margin &gt; &amp;</type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample</ref>&lt; Margin &gt; &amp;</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample</ref>&lt; Margin &gt; &amp;</type>
+          <declname>end</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample</ref>&lt; Margin &gt; &amp;</type>
+          <declname>next</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>tolerance</declname>
+        </param>
+        <briefdescription>
+<para>Looks for a short excursion to the opposite visibility between two neighbouring same-visibility samples. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The secant lines through the neighbouring intervals, extended into the interval, bound the margin there whenever the margin is convex towards the boundary over the four samples. The search only runs when that bound reaches the boundary, so it finds every such excursion, including ones with kinks (e.g. from combining constraints with min/max).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>marginAt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Callable returning the margin at an arbitrary time within the samples. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>previous</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Sample before the interval. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Sample at the start of the interval. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>end</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Sample at the end of the interval, with the same visibility as start. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>next</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Sample after the interval. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>tolerance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Time tolerance at which to stop searching. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::optional&lt;MarginSample&lt;Margin&gt;&gt; A sample of opposite visibility within the interval, if found. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/risesets/margin_rise_sets.hpp" line="138" column="15" bodyfile="astrea/trace/trace/risesets/margin_rise_sets.hpp" bodystart="138" bodyend="204"/>
+      </memberdef>
+      <memberdef kind="function" id="margin__rise__sets_8hpp_1add2df6e31c5f1781a211ea45eb29168f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Margin</type>
+          </param>
+          <param>
+            <type>typename MarginFunction</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
+        <definition>RiseSetArray astrea::trace::find_rise_sets</definition>
+        <argsstring>(const std::vector&lt; MarginSample&lt; Margin &gt; &gt; &amp;samples, const MarginFunction &amp;marginAt, const Time &amp;tolerance)</argsstring>
+        <name>find_rise_sets</name>
+        <qualifiedname>astrea::trace::find_rise_sets</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="structastrea_1_1trace_1_1MarginSample" kindref="compound">MarginSample</ref>&lt; Margin &gt; &gt; &amp;</type>
+          <declname>samples</declname>
+        </param>
+        <param>
+          <type>const MarginFunction &amp;</type>
+          <declname>marginAt</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>tolerance</declname>
+        </param>
+        <briefdescription>
+<para>Builds rise/set windows from consecutive margin samples, refining every visibility change to a time tolerance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Each sign change between neighbouring samples is refined with find_transition. Brief accesses (and brief losses of access) that fall entirely between two samples, away from the first and last intervals, are recovered with find_brief_excursion. Windows open at the first sample or still open at the last sample are clipped to those sample times.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>samples</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Margin samples in ascending time order. Every pair of neighbouring samples is treated as adjacent. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>marginAt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Callable returning the margin at an arbitrary time between the first and last sample. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>tolerance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Time tolerance for each refined edge. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref> Visibility windows. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/trace/trace/risesets/margin_rise_sets.hpp" line="220" column="14" bodyfile="astrea/trace/trace/risesets/margin_rise_sets.hpp" bodystart="220" bodyend="251"/>
+      </memberdef>
       <memberdef kind="function" id="riseset__utils_8cpp_1a139c897cf0a8242c7db911a25cc3ed91" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string astrea::trace::to_formatted_string</definition>
@@ -1066,7 +1224,7 @@
           <declname>t</declname>
         </param>
         <briefdescription>
-<para>Converts a Time object to a formatted string. </para>
+<para>Converts a Time object to a string in seconds. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1078,13 +1236,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>std::string A formatted string representation of the Time object. </para>
+<simplesect kind="return"><para>std::string The time in seconds, as the shortest decimal that parses back to exactly the same value. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/riseset_utils.cpp" line="31" column="13" bodyfile="astrea/trace/trace/risesets/riseset_utils.cpp" bodystart="31" bodyend="37" declfile="astrea/trace/trace/risesets/riseset_utils.hpp" declline="36" declcolumn="13"/>
+        <location file="astrea/trace/trace/risesets/riseset_utils.cpp" line="32" column="13" bodyfile="astrea/trace/trace/risesets/riseset_utils.cpp" bodystart="32" bodyend="36" declfile="astrea/trace/trace/risesets/riseset_utils.hpp" declline="36" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="riseset__utils_8cpp_1a1434cfe236402da7bba2002a5f23120b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
@@ -1127,7 +1285,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/riseset_utils.cpp" line="39" column="14" bodyfile="astrea/trace/trace/risesets/riseset_utils.cpp" bodystart="39" bodyend="110" declfile="astrea/trace/trace/risesets/riseset_utils.hpp" declline="45" declcolumn="14"/>
+        <location file="astrea/trace/trace/risesets/riseset_utils.cpp" line="38" column="14" bodyfile="astrea/trace/trace/risesets/riseset_utils.cpp" bodystart="38" bodyend="109" declfile="astrea/trace/trace/risesets/riseset_utils.hpp" declline="45" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="riseset__utils_8cpp_1a4d9256918fa8ca855a0038272e1a5820" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
@@ -1170,7 +1328,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/riseset_utils.cpp" line="112" column="14" bodyfile="astrea/trace/trace/risesets/riseset_utils.cpp" bodystart="112" bodyend="152" declfile="astrea/trace/trace/risesets/riseset_utils.hpp" declline="54" declcolumn="14"/>
+        <location file="astrea/trace/trace/risesets/riseset_utils.cpp" line="111" column="14" bodyfile="astrea/trace/trace/risesets/riseset_utils.cpp" bodystart="111" bodyend="151" declfile="astrea/trace/trace/risesets/riseset_utils.hpp" declline="54" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="riseset__utils_8cpp_1a7cd188aabd3d2dd2bd78b147085e0a87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1trace_1_1RiseSetArray" kindref="compound">RiseSetArray</ref></type>
@@ -1213,7 +1371,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/riseset_utils.cpp" line="155" column="14" bodyfile="astrea/trace/trace/risesets/riseset_utils.cpp" bodystart="155" bodyend="276" declfile="astrea/trace/trace/risesets/riseset_utils.hpp" declline="63" declcolumn="14"/>
+        <location file="astrea/trace/trace/risesets/riseset_utils.cpp" line="154" column="14" bodyfile="astrea/trace/trace/risesets/riseset_utils.cpp" bodystart="154" bodyend="275" declfile="astrea/trace/trace/risesets/riseset_utils.hpp" declline="63" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="RiseSetArray_8cpp_1aa789a66bcde8642549ad9900cb43fe6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::ostream &amp;</type>
@@ -1235,13 +1393,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/trace/trace/risesets/RiseSetArray.cpp" line="306" column="1" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="306" bodyend="315"/>
+        <location file="astrea/trace/trace/risesets/RiseSetArray.cpp" line="306" column="1" bodyfile="astrea/trace/trace/risesets/RiseSetArray.cpp" bodystart="306" bodyend="316"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="53" column="1"/>
+    <location file="astrea/trace/trace/analysis/AccessAnalyzer.cpp" line="57" column="1"/>
   </compounddef>
 </doxygen>

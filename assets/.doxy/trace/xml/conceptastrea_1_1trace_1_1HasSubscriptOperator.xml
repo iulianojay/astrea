@@ -15,6 +15,6 @@ concept <ref refid="conceptastrea_1_1trace_1_1HasSubscriptOperator" kindref="com
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="52" column="1"/>
+    <location file="astrea/trace/trace/analysis/AccessAnalyzer.hpp" line="54" column="1"/>
   </compounddef>
 </doxygen>

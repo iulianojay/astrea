@@ -40,7 +40,7 @@
 |  Angle | [**anchorTrueAnomaly**](#variable-anchortrueanomaly)  <br>_True anomaly of the anchor satellite._  |
 |  Angle | [**inclination**](#variable-inclination)  <br>_Inclination of the constellation._  |
 |  std::size\_t | [**nPlanes**](#variable-nplanes)  <br>_Number of planes in the constellation._  |
-|  std::size\_t | [**nSats**](#variable-nsats)  <br>_Number of satellites per plane._  |
+|  std::size\_t | [**nSats**](#variable-nsats)  <br>_Total number of satellites (Walker T), a multiple of nPlanes._  |
 |  Unitless | [**phasing**](#variable-phasing)  <br>_Phasing parameter for walkers._  |
 
 
@@ -169,7 +169,7 @@ std::size_t astrea::trace::ConstellationSettings::nPlanes;
 
 ### variable nSats 
 
-_Number of satellites per plane._ 
+_Total number of satellites (Walker T), a multiple of nPlanes._ 
 ```C++
 std::size_t astrea::trace::ConstellationSettings::nSats;
 ```

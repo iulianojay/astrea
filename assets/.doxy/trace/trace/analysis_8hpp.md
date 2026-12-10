@@ -11,6 +11,7 @@
 _Header file for trace analysis functions in the astrea trace library._ [More...](#detailed-description)
 
 * `#include <filesystem>`
+* `#include <nlohmann/json.hpp>`
 * `#include <trace/analysis/TraceConfig.hpp>`
 * `#include <trace/analysis/stats/AccessStats.hpp>`
 * `#include <trace/analysis/stats/FoldsOfCoverage.hpp>`
@@ -41,6 +42,7 @@ _Header file for trace analysis functions in the astrea trace library._ [More...
 | Type | Name |
 | ---: | :--- |
 | struct | [**AnalysisResult**](structastrea_1_1trace_1_1AnalysisResult.md) <br>_Aggregated results returned by run\_trace\_analysis._  |
+| struct | [**RunInfo**](structastrea_1_1trace_1_1RunInfo.md) <br>_Identifies one run of an analysis in its results database._  |
 
 
 
