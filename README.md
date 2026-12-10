@@ -5,15 +5,16 @@
 <br>
 
 [![GitHub license](https://img.shields.io/github/license/iulianojay/astrea?cacheSeconds=3600&color=informational&label=License)](./LICENSE.LESSER)
-[![C++ Standard](https://img.shields.io/badge/C%2B%2B-23-blue)](https://en.cppreference.com/w/cpp/compiler_support#cpp23)
-[![Astrea CI](https://img.shields.io/github/actions/workflow/status/iulianojay/astrea/build-and-test.yml?branch=main&label=Astrea%20CI)](https://github.com/iulianojay/astrea/actions/workflows/build-and-test.yml)
+[![C++ Standard](https://img.shields.io/badge/C%2B%2B-26-blue)](https://en.cppreference.com/w/cpp/compiler_support#cpp26)
+[![GCC CI](https://img.shields.io/github/check-runs/iulianojay/astrea/main?nameFilter=Linux%20%E2%80%A2%20gcc-16&label=GCC%20CI)](https://github.com/iulianojay/astrea/actions/workflows/build-and-test.yml)
+[![Clang CI](https://img.shields.io/github/check-runs/iulianojay/astrea/main?nameFilter=Linux%20%E2%80%A2%20clang&label=Clang%20CI)](https://github.com/iulianojay/astrea/actions/workflows/build-and-test.yml)
 ![Code Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/iulianojay/238a4a61ca19471caa1e39376158d625/raw/coverage.json)
 
 <br>
 
 # Astrea: A Modern C++ Astrodynamics Library
 
-Astrea is a high-performance, type-safe astrodynamics library designed for mission design, analysis, and aerospace applications. Built with modern C++23 features, Astrea provides a strongly-typed foundation with compile-time unit checking and coordinate frame safety, enabling developers to build robust and efficient astrodynamics software.
+Astrea is a high-performance, type-safe astrodynamics library designed for mission design, analysis, and aerospace applications. Built with modern C++26 features, Astrea provides a strongly-typed foundation with compile-time unit checking and coordinate frame safety, enabling developers to build robust and efficient astrodynamics software.
 
 ## Overview
 

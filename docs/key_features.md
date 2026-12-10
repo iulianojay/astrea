@@ -176,26 +176,39 @@ Beyond the core principles of safety, performance was a necessary benchmark for 
 ```cpp
   // Setup
   const Time accessResolution = minutes(5.0);
-  const Date startDate = Date::now();
-  const Date endDate = startDate + months(3.0);
+  const Date startDate        = Date::now();
+  const Date endDate          = startDate + days(1.0);
 
-  // Build a walker ball
+  // Build a Walker constellation and propagate it over the analysis window
   const Distance semimajor = 7000.0 * km;
-  const Angle inclination = 98.0 * deg;
-  const std::size_t T = 30;
-  const std::size_t P = 6;
-  const double F = 1.0;
-  Constellation<Viewer> constelaltion(startDate, semimajor, inclination, T, P, F);
+  const Angle inclination  = 98.0 * deg;
+  const std::size_t T      = 30;
+  const std::size_t P      = 6;
+  const Unitless F         = 1.0 * one;
+  Constellation<Viewer> constellation(startDate, semimajor, inclination, T, P, F);
+  Integrator integrator;
+  constellation.propagate(endDate, integrator);
+
+  // Give every satellite a nadir-pointing sensor
+  CircularFieldOfView fov(45.0 * deg);
+  for (auto& shell : constellation.get_shells()) {
+      for (auto& plane : shell.get_planes()) {
+          for (auto& sat : plane.get_all_spacecraft()) {
+              sat.attach_payload(SensorParameters(&fov));
+          }
+      }
+  }
 
   // Ground station definition
-  GroundStation station{"Denver", 39.7392 * deg, -104.9903 * deg, 1655.0 * m};
-  
-  // Access analysis
-  AccessAnalyzer analyzer(accessResolution, startDate, endDate, sys, true);
-  auto accesses = analyzer.find_accesses(constellation, { station }, true);
-  
+  GroundStation<planets::Earth> station(39.7392 * deg, -104.9903 * deg, 1655.0 * m, "Denver");
+  GroundArchitecture<planets::Earth> grounds(std::vector{ station });
+
+  // Access analysis: geometry is sampled every accessResolution and each window edge is refined between samples
+  AccessAnalyzer analyzer(accessResolution, startDate, endDate);
+  const AccessArray accesses = analyzer.find_accesses(constellation, grounds);
+
   // Revisit statistics
-  const AccessStats stats(accesses); 
+  const AccessStats stats(accesses);
 ```
 ```cpp
   class MySpacecraft : public Vehicle {

@@ -17,6 +17,7 @@ from scipy.interpolate import griddata
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 from matplotlib.colors import Normalize as norm
+from results_db import default_plot_dir, find_database, read_run
 
 ASTREA_ROOT = os.getenv("ASTREA_ROOT")
 
@@ -112,15 +113,11 @@ def _interpolate_grid(
 
 
 class Tracer:
-    def __init__(self, resultsdir: str, outdir: str):
-        self.resultsdir = resultsdir
+    def __init__(self, results: str, outdir: str, run: int = 0):
+        """Plot one run of a results database, given as the database or the directory holding it."""
+        self.db_path = find_database(results)
         self.outdir = outdir
-
-        # Find the database file in the results directory
-        db_files = [f for f in os.listdir(resultsdir) if f.endswith(".db")]
-        if not db_files:
-            raise FileNotFoundError(f"No .db file found in {resultsdir}")
-        self.db_path = os.path.join(resultsdir, db_files[0])
+        self.run = run
 
         self.fontSize = 14
         self.fontWeight = "bold"
@@ -131,37 +128,30 @@ class Tracer:
 
         os.makedirs(self.outdir, exist_ok=True)
 
+    def _read(self, table: str, columns: str = "*", where: str = "") -> pd.DataFrame:
+        """Rows of this run from a results table."""
+        with closing(sqlite3.connect(self.db_path)) as conn:
+            return read_run(conn, table, self.run, columns, where)
+
     def read_folds_data(self) -> pd.DataFrame:
         """Read folds data from SQLite database."""
-        conn = sqlite3.connect(self.db_path)
-        query = "SELECT * FROM folds"
-        df = pd.read_sql_query(query, conn)
-        conn.close()
-        return df
+        return self._read("folds")
 
     def read_access_metrics_data(self) -> pd.DataFrame:
         """Read access metrics data from SQLite database."""
-        conn = sqlite3.connect(self.db_path)
-        query = "SELECT * FROM access_metrics"
-        df = pd.read_sql_query(query, conn)
-        conn.close()
-        return df
+        return self._read("access_metrics")
 
     def read_receiver_riseset_metrics(self) -> pd.DataFrame:
         """Read receiver-level access and gap statistics."""
-        with closing(sqlite3.connect(self.db_path)) as conn:
-            return pd.read_sql_query(
-                "SELECT object, percentiles FROM receiver_rise_set_metrics "
-                "WHERE metric_type = 'GAP' AND stat_type = 'BASIC'",
-                conn,
-            )
+        return self._read(
+            "receiver_rise_set_metrics",
+            "object, percentiles",
+            "metric_type = 'GAP' AND stat_type = 'BASIC'",
+        )
 
     def read_ground_locations_data(self) -> pd.DataFrame:
         """Read ground location coordinates from SQLite database."""
-        conn = sqlite3.connect(self.db_path)
-        df = pd.read_sql_query("SELECT * FROM ground_locations", conn)
-        conn.close()
-        return df
+        return self._read("ground_locations")
 
     def build_base_basemap(
         self,
@@ -474,14 +464,7 @@ class Tracer:
 
     def read_ground_track_data(self) -> pd.DataFrame:
         """Read ground track data from SQLite database."""
-        conn = sqlite3.connect(self.db_path)
-        try:
-            df = pd.read_sql_query("SELECT * FROM ground_track", conn)
-        except Exception:
-            df = pd.DataFrame()
-        finally:
-            conn.close()
-        return df
+        return self._read("ground_track")
 
     def plot_ground_track(self) -> None:
         """Plot satellite ground tracks on a world map."""
@@ -766,20 +749,31 @@ class Tracer:
 if __name__ == "__main__":
     argparser = argparse.ArgumentParser(description="Plot trace results.")
     argparser.add_argument(
-        "resultsdir", type=str, help="The directory containing the results."
+        "results",
+        type=str,
+        help="The results database, or the directory containing it.",
     )
     argparser.add_argument(
-        "--outdir", type=str, help="The output directory for the plots.", default=None
+        "--outdir",
+        type=str,
+        help=(
+            "The output directory for the plots (default: a plots directory beside the database, with a subfolder "
+            "named after the run's parameters for a run of a Monte Carlo sweep)."
+        ),
+        default=None,
+    )
+    argparser.add_argument(
+        "--run",
+        type=int,
+        default=0,
+        help="The run to plot, for a database holding a Monte Carlo sweep (default: %(default)s).",
     )
     args = argparser.parse_args()
 
-    resultsDir = args.resultsdir
-    if args.outdir is None:
-        outDir = os.path.join(resultsDir, "plots")
-    else:
-        outDir = args.outdir
+    dbPath = find_database(args.results)
+    outDir = args.outdir or default_plot_dir(dbPath, args.run)
 
-    tracer = Tracer(resultsDir, outDir)
+    tracer = Tracer(dbPath, outDir, args.run)
 
     metrics = [
         "MIN",

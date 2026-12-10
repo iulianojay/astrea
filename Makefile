@@ -12,7 +12,7 @@ cxx := g++
 cxx_std := 26
 cxx_name := $(shell echo $(cxx) | sed 's/clang++/clang/; s/g++/gcc/' | sed 's/-[0-9.]*$$//')
 cxx_ver := $(shell $(cxx) -dumpversion | cut -d. -f1)
-gcov_exec = $(shell dirname "$$(readlink -f "$$(command -v $(cxx))")")/gcov
+gcov_exec = $(shell d=$$(dirname "$$(readlink -f "$$(command -v $(cxx))")"); if [ -x "$$d/gcov-$(cxx_ver)" ]; then echo "$$d/gcov-$(cxx_ver)"; else echo "$$d/gcov"; fi)
 comp := $(cxx_name)-$(cxx_ver)-$(cxx_std)
 tests_path := tests
 uname_s := $(shell uname -s 2>/dev/null || echo Unknown)
@@ -53,6 +53,8 @@ build_type := Release
 build_type_lower := $(shell echo $(build_type) | tr A-Z a-z)
 build_path := $(abspath ./build/$(compiler)/$(comp)/$(build_type))
 install_path := $(abspath ./install/$(compiler)/$(comp)/$(build_type))
+# Where make install links the command-line tools (trace, snapshot) so they can be run by name; empty to skip
+link_dir := $(HOME)/.local/bin
 build_tests := OFF
 build_benchmarks := OFF
 build_examples := OFF
@@ -83,6 +85,9 @@ profile: profiling install
 .PHONY: install
 install: build
 	$(CMAKE) --build $(build_path) --target install -j$(jobs)
+	@if [ -n "$(link_dir)" ] && [ "$(compiler)" != "mingw" ] && [ "$(compiler)" != "msvc" ]; then \
+		bash ./scripts/link_executables.sh $(install_path) $(link_dir); \
+	fi
 
 .PHONY: conan-install
 
@@ -159,7 +164,7 @@ relwithdebinfo:
 define refresh_compiler_paths
 	$(eval cxx_name := $(shell echo $(cxx) | sed 's/clang++/clang/; s/g++/gcc/' | sed 's/-[0-9.]*$$//'))
 	$(eval cxx_ver := $(shell $(cxx) -dumpversion | cut -d. -f1))
-	$(eval gcov_exec = $(shell dirname "$$(readlink -f "$$(command -v $(cxx))")")/gcov)
+	$(eval gcov_exec = $(shell d=$$(dirname "$$(readlink -f "$$(command -v $(cxx))")"); if [ -x "$$d/gcov-$(cxx_ver)" ]; then echo "$$d/gcov-$(cxx_ver)"; else echo "$$d/gcov"; fi))
 	$(eval comp := $(cxx_name)-$(cxx_ver)-$(cxx_std))
 	$(eval build_path := $(abspath ./build/$(compiler)/$(comp)/$(build_type)))
 	$(eval install_path := $(abspath ./install/$(compiler)/$(comp)/$(build_type)))
@@ -246,6 +251,10 @@ rerun_tests:
 .PHONY: run_benchmarks
 run_benchmarks:
 	sh ./scripts/run_benchmarks.sh
+
+.PHONY: access_resolution_study
+access_resolution_study:
+	bash ./scripts/run_access_resolution_study.sh $(build_path)
 
 .PHONY: run_examples
 run_examples:

@@ -47,7 +47,8 @@ class OutputRegressionTest : public testing::Test {
 
     // FOV objects must outlive any Constellation that holds a SensorParameters
     // pointing at them — they are declared here to ensure test-lifetime duration.
-    CircularFieldOfView fov_30deg{ 30.0 * deg };
+    // Wider than the ~66 deg limb angle at this altitude, so access is bounded by the horizon rather than the cone
+    CircularFieldOfView wideFov{ 70.0 * deg };
 
     Integrator integrator;
 
@@ -76,7 +77,7 @@ class OutputRegressionTest : public testing::Test {
         Constellation<Viewer> constel;
         constel.add_spacecraft(sat);
 
-        SensorParameters cone(&fov_30deg);
+        SensorParameters cone(&wideFov);
         for (auto& shell : constel.get_shells())
             for (auto& plane : shell.get_planes())
                 for (auto& v : plane.get_all_spacecraft())
@@ -110,7 +111,7 @@ TEST_F(OutputRegressionTest, SaveResultsPopulatesGroundLocationsTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
@@ -135,13 +136,13 @@ TEST_F(OutputRegressionTest, SaveResultsPopulatesRiseSetsTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
 
-    // With a 30° half-angle cone and equatorial ground stations a 45° LEO
-    // satellite should have at least one access in 2 hours.
+    // A horizon-limited sensor on a 45° LEO satellite passes within view of the
+    // equatorial ground stations in 2 hours.
     const auto riseSets = mgr.get_storage().get_all<RiseSetRecord>();
     ASSERT_GT(riseSets.size(), 0) << "At least one rise/set record expected for this geometry";
 
@@ -160,7 +161,7 @@ TEST_F(OutputRegressionTest, SaveResultsPopulatesRiseSetMetricsTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
@@ -182,7 +183,7 @@ TEST_F(OutputRegressionTest, SaveResultsPopulatesAccessMetricsTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
@@ -243,7 +244,7 @@ TEST_F(OutputRegressionTest, DatabasePersistsAcrossManagerInstances)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     // Write with first manager instance.
     {
@@ -259,6 +260,38 @@ TEST_F(OutputRegressionTest, DatabasePersistsAcrossManagerInstances)
     EXPECT_GT(reader.get_storage().get_all<GroundTrackRecord>().size(), 0);
 }
 
+TEST_F(OutputRegressionTest, RunsShareOneDatabaseAndReplaceOnlyTheirOwnRows)
+{
+    auto constel = make_constellation();
+    auto grounds = make_grounds();
+
+    AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
+    const auto accesses = analyzer.find_accesses(constel, grounds);
+    const AccessStats stats(accesses);
+    const FoldsOfCoverage folds(accesses, propTime);
+
+    const auto save = [&](const int run, const double altitude) {
+        DatabaseOutputManager manager(dbPath, false, run);
+        manager.save_run({ { "constellation-altitude_km", altitude } }, { { "constellation", { { "altitude_km", altitude } } } });
+        manager.save_results(folds, stats, accesses, constel, grounds);
+    };
+    save(0, 550.0);
+    save(1, 560.0);
+    save(1, 570.0); // Saving a run again replaces its rows and leaves the other run alone
+
+    DatabaseOutputManager reader(dbPath, false);
+    auto& storage   = reader.get_storage();
+    const auto runs = storage.get_all<RunRecord>();
+    ASSERT_EQ(runs.size(), 2);
+    EXPECT_EQ(nlohmann::json::parse(runs[1].parameters).at("constellation-altitude_km"), 570.0);
+    EXPECT_EQ(nlohmann::json::parse(runs[1].config).at("constellation").at("altitude_km"), 570.0);
+
+    const auto rows = [&](const int run) { return storage.count<RiseSetRecord>(where(c(&RiseSetRecord::run) == run)); };
+    EXPECT_GT(rows(0), 0);
+    EXPECT_EQ(rows(0), rows(1));
+    EXPECT_EQ(storage.count<GroundLocationRecord>(where(c(&GroundLocationRecord::run) == 1)), grounds.size());
+}
+
 TEST_F(OutputRegressionTest, ClearAllTablesEmptiesEveryTable)
 {
     auto constel = make_constellation();
@@ -267,7 +300,7 @@ TEST_F(OutputRegressionTest, ClearAllTablesEmptiesEveryTable)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     DatabaseOutputManager mgr(dbPath, true);
     mgr.save_results(folds, stats, accesses, constel, grounds);
@@ -332,14 +365,20 @@ TEST_F(OutputRegressionTest, FoldsAreNonNegativeAndBoundedByConstellationSize)
 
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     const double nSats = static_cast<double>(constel.size());
-    for (const auto& [id, foldVec] : folds) {
-        for (double f : foldVec) {
-            EXPECT_GE(f, 0.0) << "Negative fold count at receiver " << id;
-            EXPECT_LE(f, nSats) << "Fold count exceeds constellation size at receiver " << id;
+    for (const auto& [id, timeAtFolds] : folds) {
+        EXPECT_LE(timeAtFolds.size(), constel.size() + 1) << "Fold count exceeds constellation size at receiver " << id;
+        Time total = Time::zero();
+        for (const Time& time : timeAtFolds) {
+            EXPECT_GE(time, Time::zero()) << "Negative time at a fold count at receiver " << id;
+            total += time;
         }
+        EXPECT_NEAR(total.numerical_value_in(s), propTime.numerical_value_in(s), 1.0e-6)
+            << "Fold times must cover the analysis window";
+        EXPECT_GE(folds.get_stats(id).min, 0.0);
+        EXPECT_LE(folds.get_stats(id).max, nSats);
     }
 }
 
@@ -421,7 +460,7 @@ TEST_F(OutputRegressionTest, RiseSetRecordCountMatchesNonEmptyAccessPairs)
     AccessAnalyzer analyzer(resolution, epoch, epoch + propTime);
     const auto accesses = analyzer.find_accesses(constel, grounds);
     const AccessStats stats(accesses);
-    const FoldsOfCoverage folds(accesses, resolution, propTime);
+    const FoldsOfCoverage folds(accesses, propTime);
 
     std::size_t nonEmptyPairs = 0;
     for (const auto& [idPair, risesets] : accesses)

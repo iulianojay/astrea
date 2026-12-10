@@ -162,3 +162,15 @@ TEST_F(OutputTest, ClearAllTablesRemovesGroundTrackRecords)
     manager.clear_all_tables();
     ASSERT_EQ(manager.get_storage().get_all<GroundTrackRecord>().size(), 0);
 }
+
+TEST(ParseNumberTest, ReadsBackEveryFormattedTime)
+{
+    using mp_units::si::unit_symbols::s;
+
+    // A near-zero statistic formats as a subnormal, which std::stod rejects as out of range
+    EXPECT_EQ(parse_number(to_formatted_string(1.0e-320 * s)), 1.0e-320);
+    EXPECT_EQ(parse_number(to_formatted_string(1766.3001234567 * s)), 1766.3001234567);
+    EXPECT_TRUE(std::isinf(parse_number(to_formatted_string(std::numeric_limits<double>::infinity() * s))));
+    EXPECT_THROW(parse_number(""), std::invalid_argument);
+    EXPECT_THROW(parse_number("1.5 s"), std::invalid_argument);
+}

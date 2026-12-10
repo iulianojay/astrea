@@ -148,7 +148,7 @@ static AccessArray
     return accesses;
 }
 
-AnalysisResult run_trace_analysis(const TraceConfig& config)
+AnalysisResult run_trace_analysis(const TraceConfig& config, const RunInfo& run)
 {
     // Unpack settings
     const auto analysisSettings      = config.analysisSettings;
@@ -213,7 +213,7 @@ AnalysisResult run_trace_analysis(const TraceConfig& config)
     const AccessArray accesses =
         propagate_and_run_access_analysis(constellation, grid, epoch, propTime, accessResolution, printProgress);
 
-    const AnalysisResult results{ accesses, AccessStats(accesses), FoldsOfCoverage(accesses, accessResolution, propTime) };
+    const AnalysisResult results{ accesses, AccessStats(accesses), FoldsOfCoverage(accesses, propTime) };
 
     // Save results
     if (outputSettings.saveResults) {
@@ -225,20 +225,22 @@ AnalysisResult run_trace_analysis(const TraceConfig& config)
         const std::filesystem::path dbPath = outdir / outputSettings.dbName;
         if (printProgress) { std::cout << "[trace] Saving results to: " << dbPath << std::endl; }
 
-        DatabaseOutputManager manager(dbPath, true);
+        DatabaseOutputManager manager(dbPath, false, run.index);
+        manager.save_run(run.parameters, run.config);
         manager.save_results(results.folds, results.stats, results.accesses, constellation, grid);
         manager.save_ground_track(constellation, epoch, epoch + propTime, accessResolution);
 
         if (printProgress) { std::cout << "[trace] Save Time: " << watch.measure() << std::endl; }
 
         // Call plotter
-        if (outputSettings.runPlotter) {
+        if (outputSettings.runPlotter && run.plotRun) {
             watch.reset();
             const auto plotter = std::filesystem::path(_TRACE_ROOT_) / "pytrace" / "tracer.py";
             const std::string cmd =
                 "uv run --no-project --python 3.13 --with basemap --with basemap-data-hires --with pandas "
                 "--with scipy --with matplotlib python " +
-                quote_shell_argument(plotter.string()) + " " + quote_shell_argument(outdir.string());
+                quote_shell_argument(plotter.string()) + " " + quote_shell_argument(dbPath.string()) + " --run " +
+                std::to_string(run.index);
             if (printProgress) { std::cout << "[trace] Plotting: " << cmd << std::endl; }
 
             const auto exitCode = std::system(cmd.c_str());
@@ -251,12 +253,12 @@ AnalysisResult run_trace_analysis(const TraceConfig& config)
     return results;
 }
 
-void plot_monte_carlo_results(const std::filesystem::path& sweepDir, const bool printProgress)
+void plot_monte_carlo_results(const std::filesystem::path& dbPath, const bool printProgress)
 {
     utilities::StopWatch watch;
     const auto plotter    = std::filesystem::path(_TRACE_ROOT_) / "pytrace" / "monte_carlo.py";
     const std::string cmd = "uv run --no-project --python 3.13 --with pandas --with matplotlib python " +
-                            quote_shell_argument(plotter.string()) + " " + quote_shell_argument(sweepDir.string());
+                            quote_shell_argument(plotter.string()) + " " + quote_shell_argument(dbPath.string());
     if (printProgress) { std::cout << "[trace] Plotting Monte Carlo summary: " << cmd << std::endl; }
 
     const auto exitCode = std::system(cmd.c_str());

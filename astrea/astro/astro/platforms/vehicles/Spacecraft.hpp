@@ -70,6 +70,8 @@ class Spacecraft : public ThrusterPlatform {
     /**
      * @brief Gets the inertial position of the spacecraft at a specific date.
      *
+     * Dates between stored states are interpolated rather than snapped to the nearest state.
+     *
      * @param date The date at which to retrieve the position.
      * @return RadiusVector<frames::primary> The inertial position of the spacecraft.
      */
@@ -77,6 +79,8 @@ class Spacecraft : public ThrusterPlatform {
 
     /**
      * @brief Gets the inertial velocity of the spacecraft at a specific date.
+     *
+     * Dates between stored states are interpolated rather than snapped to the nearest state.
      *
      * @param date The date at which to retrieve the velocity.
      * @return VelocityVector<frames::primary> The inertial velocity of the spacecraft.

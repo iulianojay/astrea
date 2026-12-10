@@ -19,6 +19,7 @@
 #pragma once
 
 #include <memory>
+#include <stdexcept>
 #include <vector>
 
 #include <gtl/phmap.hpp>
@@ -27,6 +28,7 @@
 #include <astro/frames/definitions.hpp>
 #include <astro/frames/framework/CartesianVector.hpp>
 #include <astro/systems/celestial_bodies/Earth/Earth.hpp>
+#include <astro/systems/celestial_body_utilities.hpp>
 #include <astro/time/Date.hpp>
 #include <units/units.hpp>
 #include <utilities/ProgressBar.hpp>
@@ -57,23 +59,68 @@ concept HasSubscriptOperator = requires(T t) {
 template <typename T>
 concept IsPlatformContainer = HasSize<T> && HasSubscriptOperator<T>;
 
+/**
+ * @brief Finds access windows between viewers, ground stations, and ground grids.
+ *
+ * Every visibility constraint (each field of view, and the Earth blocking the line of sight) reports a signed angular
+ * margin that is non-negative when the target is visible. The geometry is sampled every resolution step h; each
+ * visibility change is then located between samples by root finding on the margin, interpolating the sampled positions
+ * and sensor pointings with cubic Lagrange polynomials.
+ *
+ * Precision, with h the resolution and eps the edge tolerance:
+ * - Each reported edge is within eps of where the interpolated margin crosses zero. The interpolation error shrinks as
+ *   h^4 (metres for LEO at minute-scale steps); error in the propagated ephemeris itself adds to it.
+ * - An access (or loss of access) lasting at least h always contains a sample, so it is never missed.
+ * - A shorter one that falls entirely between two samples is found whenever the margin, oriented so that the current
+ *   state is positive, is convex over the surrounding four samples (e.g. a single pass across a field of view). The
+ *   secant lines of the neighbouring steps then bound the margin from below, so the search always runs; it then
+ *   golden-section searches the step down to a bracket of 2 eps, by which point a sample lies within about 0.76 eps of
+ *   the margin's peak. Under convexity, the longest access that can be missed is therefore about 1.5 eps.
+ * - Where the margin is not convex over those samples (it changes curvature within three steps, e.g. a target grazing
+ *   the corner of a rectangular field of view), an access shorter than h can be missed. The worst case is just under h,
+ *   so reduce the resolution to bound it.
+ * - Within the first and last steps of the analysis window, interpolated samples are added until the step without a
+ *   neighbour is shorter than eps, so the same bounds hold up to eps from either end.
+ * - For grids, the satellite footprint used to cull ground points is padded by half the largest ground-track motion per
+ *   step, so the sample nearest to any between-sample access is still evaluated.
+ *
+ * Choosing the resolution: the margin stays convex over three steps while h is short compared with the footprint
+ * crossing time T_c = R_E rho / v_g, where rho = asin(r / R_E sin(theta)) - theta is the footprint's Earth central angle
+ * for a nadir cone of half-angle theta at radius r, and v_g is the ground-track speed (use the narrowest footprint
+ * dimension for other sensors). In LEO benchmarks against brute-force truth, steps up to 2 T_c found essentially every
+ * access (misses were sub-second grazes) with millisecond-level edges; between 2 and 4 T_c, 70-98% of windows were
+ * found; beyond that, most accesses shorter than h were lost. See the Trace documentation for the measurements.
+ */
 class AccessAnalyzer {
 
   public:
     /**
      * @brief Constructor for AccessAnalyzer with specified resolution and date range.
      *
+     * Geometry is sampled every resolution step, and each access window edge is then refined between samples to within
+     * edgeTolerance, so a coarse resolution still yields precise windows. Accesses (and gaps) shorter than a step are
+     * also recovered wherever the visibility margin is convex around them over the neighbouring samples.
+     *
      * @param resolution The time resolution for access calculations.
      * @param startDate The start date for the analysis.
      * @param endDate The end date for the analysis.
      * @param printProgress Flag indicating whether to print progress during calculations.
+     * @param edgeTolerance Maximum error of each refined access window edge.
      */
-    AccessAnalyzer(const Time& resolution, const astro::Date& startDate, const astro::Date& endDate, const bool printProgress = false) :
+    AccessAnalyzer(
+        const Time& resolution,
+        const astro::Date& startDate,
+        const astro::Date& endDate,
+        const bool printProgress  = false,
+        const Time& edgeTolerance = 1.0 * mp_units::si::unit_symbols::ms
+    ) :
         _resolution(resolution),
+        _edgeTolerance(edgeTolerance),
         _startDate(startDate),
         _endDate(endDate),
         _printProgress(printProgress)
     {
+        if (edgeTolerance <= Time::zero()) { throw std::invalid_argument("Access edge tolerance must be positive."); }
         create_date_vector();
         build_frame_rotations();
     }
@@ -116,21 +163,26 @@ class AccessAnalyzer {
 
   private:
     Time _resolution;             //!< Time resolution for access calculations
+    Time _edgeTolerance;          //!< Maximum error of each refined access window edge
     astro::Date _startDate;       //!< Start date for access analysis
     astro::Date _endDate;         //!< End date for access analysis
     DateVector _dates;            //!< Vector of dates, created from startDate, endDate, and resolution
+    std::vector<Time> _times;     //!< Time of each date since startDate
     std::vector<EciToEcefDcm> _ecefFromEci; //!< ECI->ECEF rotation at each date; computed once because it is shared by every platform
     PositionCache _positionCache; //!< Optimized contiguous cache for platform positions
     bool _printProgress;          //!< Flag to indicate whether to print progress during calculations
+
+    /// Radius of the sphere that blocks lines of sight between platforms, including the atmosphere
+    Distance _blockingRadius = astrea::astro::get_crash_radius<astro::planets::Earth>();
 
     // This isn't doing anything currently, but I'm not convinced it's a terrible idea to speed up the pre-checks by
     // binning the ground points using the spatial index and only checking the corners for very dense grids.
     // SpatialIndex _spatialIndex; //!< Spatial index for ground points
 
     /**
-     * @brief Create a date vector from input start date, end date, and resolution.
+     * @brief Create the sample dates from the start date, end date, and resolution.
      *
-     * @return DateVector A vector of dates corresponding to the state history.
+     * Samples are spaced by the resolution, with the last step shortened to end exactly at the end date.
      */
     void create_date_vector();
 
@@ -141,28 +193,6 @@ class AccessAnalyzer {
      * converting a position to ECEF and depends only on the date, so it is evaluated once per date instead of once per platform.
      */
     void build_frame_rotations();
-
-    /**
-     * @brief Check if two states are occulting each other.
-     *
-     * @param state1 The first state to check.
-     * @param state2 The second state to check.
-     * @param atmosphereBlocks Flag indicating if the atmosphere should be considered as blocking access.
-     * @return true If the two states are occulting each other.
-     * @return false If the two states are not occulting each other.
-     */
-    bool is_central_body_occulting(const EcefRadiusVec& position1, const EcefRadiusVec& position2, const bool atmosphereBlocks) const;
-
-    /**
-     * @brief Check if a satellite can access a ground point based on Earth occulating.
-     *
-     * @param id1 The id of the first object.
-     * @param id2 The id of the second object.
-     * @param atmosphereBlocks Flag indicating if the atmosphere should be considered as blocking access.
-     * @return true If the objects can access each other.
-     * @return false If the objects never access each other.
-     */
-    bool can_objects_ever_access_each_other(const std::size_t& id1, const std::size_t& id2, const bool atmosphereBlocks) const;
 
     /**
      * @brief Cache the inertial positions of viewers in a constellation for all time steps.
@@ -190,21 +220,25 @@ class AccessAnalyzer {
     GroundPointRefVec cache_ground_points(Grid<astro::planets::Earth>& grid);
 
     /**
-     * @brief Build access information for a pair of objects based on their cached positions.
-     *        Uses the full is_central_body_occulting check; prefer build_ground_access_info
-     *        when id2 refers to a surface-fixed ground point.
+     * @brief Sample the geometry between two cached platforms in flight at every timestep.
+     *
+     * The line-of-sight margin treats the Earth, including its atmosphere, as a sphere of radius _blockingRadius, so
+     * links that graze the atmosphere are blocked.
      */
     std::vector<AccessInfo> build_access_info(const std::size_t& id1, const std::size_t& id2) const;
 
     /**
-     * @brief Fast-path access info builder for satellite-to-ground-point pairs.
-     *        Replaces the asin/acos occlusion test with a single dot-product elevation check,
-     *        valid because the ground position is fixed on Earth's surface.
+     * @brief Sample the geometry between a satellite and a surface-fixed point (grid point or ground station) over a
+     * contiguous run of timesteps.
+     *
+     * The line-of-sight margin is the satellite's elevation above the ground point's local horizontal.
+     *
+     * @param satIdx Position cache index of the satellite.
+     * @param groundPos Earth-fixed position of the ground point.
+     * @param run Inclusive range of timestep indices to sample.
      */
-    std::vector<AccessInfo> build_ground_access_info(
-        const std::size_t& satId, const std::size_t& gpId,
-        const std::vector<std::pair<std::size_t, std::size_t>>& intervals
-    ) const;
+    std::vector<AccessInfo>
+        build_ground_access_info(const std::size_t& satIdx, const EcefRadiusVec& groundPos, const std::pair<std::size_t, std::size_t>& run) const;
 
     /**
      * @brief Find consecutive candidate timestep intervals for each viewer and ground point.
@@ -212,7 +246,8 @@ class AccessAnalyzer {
      * @param viewers       The satellite platforms.
      * @param spatialIndex  Pre-built spatial index of the ground points.
      * @param groundPoints The indexed ground points.
-     * @return Per-viewer, per-ground-point vectors of inclusive timestep intervals.
+     * @return Per-viewer, per-ground-point vectors of inclusive timestep intervals. Each interval is padded by two
+     * timesteps on either side (where available) so the refinement has samples bracketing every visibility change.
      */
     std::vector<std::vector<std::vector<std::pair<std::size_t, std::size_t>>>>
         compute_candidate_ground_points(const ViewerRefVec& viewers, const SpatialIndex& spatialIndex, const GroundPointRefVec& groundPoints) const;
@@ -228,20 +263,6 @@ class AccessAnalyzer {
      * @return PointingTable pointings[sensor_idx][time_idx] in the Earth-fixed frame.
      */
     PointingTable compute_sensor_pointings(std::shared_ptr<astro::PayloadPlatform<Sensor>> platform) const;
-
-    /**
-     * @brief Find sensor accesses using a pre-computed Earth-fixed pointing table.
-     *
-     * Replaces the per-timestep sensor.contains() call (which rebuilds the RIC
-     * frame) with a direct fov->contains() using a pre-computed boresight and along-track vector, avoiding a per-pair frame rotation.
-     *
-     * @param accessInfo Per-timestep geometry and occlusion data.
-     * @param pointingEarthFixed Pre-computed Earth-fixed pointing for this sensor, indexed by time.
-     * @param fov Field of view to check against.
-     * @return RiseSetArray Access windows for this sensor.
-     */
-    RiseSetArray
-        find_sensor_accesses_precomputed(const std::vector<AccessInfo>& accessInfo, const std::vector<SensorPointing>& pointingEarthFixed, const FieldOfView* fov) const;
 };
 
 } // namespace trace

@@ -20,6 +20,8 @@
 
 #include <filesystem>
 
+#include <nlohmann/json.hpp>
+
 #include <trace/analysis/TraceConfig.hpp>
 #include <trace/analysis/stats/AccessStats.hpp>
 #include <trace/analysis/stats/FoldsOfCoverage.hpp>
@@ -38,26 +40,38 @@ struct AnalysisResult {
 };
 
 /**
- * @brief Run a full trace analysis (propagation + access + statistics) from a TraceConfig.
- *
- * Builds the constellation, attaches sensors, builds the coverage grid, propagates
- * with J2 mean-element dynamics, runs the access analyzer, and returns the aggregated
- * statistics.  Output (DB write, Python plotting) is the responsibility of the caller.
- *
- * @param config The TraceConfig containing all settings for the analysis.
+ * @brief Identifies one run of an analysis in its results database.
  */
-AnalysisResult run_trace_analysis(const TraceConfig& config);
+struct RunInfo {
+    int index                 = 0;                        //!< Run number; 0 for an analysis without a sweep
+    nlohmann::json parameters = nlohmann::json::object(); //!< Swept lookup chains and their values for this run
+    nlohmann::json config;                                //!< The complete configuration of the run, as given
+    bool plotRun = true;                                  //!< Whether to plot this run's maps when plotting is enabled
+};
 
 /**
- * @brief Plot summary metrics across a Monte Carlo sweep by running pytrace/monte_carlo.py on its output directory.
+ * @brief Run a full trace analysis (propagation + access + statistics) from a TraceConfig.
  *
- * The directory must hold the manifest and run directories the driver writes for a sweep. Plots and a summary CSV
- * are written to "<sweepDir>/plots". Failures are reported to stderr rather than thrown.
+ * Builds the constellation, attaches sensors, builds the coverage grid, propagates the satellites, runs the access
+ * analyzer, and returns the aggregated statistics. When the configuration saves results, they are written to its
+ * database as run `run.index`, replacing any earlier results of that run but leaving other runs in place, and the
+ * run's maps are plotted if enabled.
  *
- * @param sweepDir The base output directory of the sweep.
+ * @param config The TraceConfig containing all settings for the analysis.
+ * @param run Which run this is, recorded with the results.
+ */
+AnalysisResult run_trace_analysis(const TraceConfig& config, const RunInfo& run = {});
+
+/**
+ * @brief Plot summary metrics across a Monte Carlo sweep by running pytrace/monte_carlo.py on its results database.
+ *
+ * Plots and a summary CSV are written to a "plots" directory next to the database. Failures are reported to stderr
+ * rather than thrown.
+ *
+ * @param dbPath The results database holding every run of the sweep.
  * @param printProgress Whether to print the command and timing.
  */
-void plot_monte_carlo_results(const std::filesystem::path& sweepDir, const bool printProgress);
+void plot_monte_carlo_results(const std::filesystem::path& dbPath, const bool printProgress);
 
 } // namespace trace
 } // namespace astrea

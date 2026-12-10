@@ -124,6 +124,18 @@ TEST_F(FieldOfViewTest, SymmetricFieldsOfViewIgnoreTheAlongTrackAxis)
     EXPECT_FALSE(polygonal.contains(boresight, targetOutside, alongTrack));
 }
 
+TEST_F(FieldOfViewTest, AlongTrackAxisParallelToTheBoresightDefinesNoOrientation)
+{
+    // e.g. a forward-looking sensor, whose boresight is the parent's along-track direction
+    const RadiusVector<frames::earth::icrf> justOutside(1.0 * m, 1.01 * m, 0.0 * m);
+    EXPECT_EQ(circFov.margin(boresight, justOutside, boresight), circFov.margin(boresight, justOutside));
+    EXPECT_FALSE(circFov.contains(boresight, justOutside, boresight));
+    EXPECT_TRUE(circFov.contains(boresight, targetInside, -2.0 * boresight));
+
+    const RectangularFieldOfView rectFov(10.0 * mp_units::si::unit_symbols::deg, 5.0 * mp_units::si::unit_symbols::deg);
+    EXPECT_THROW(rectFov.contains(boresight, targetInside, boresight), std::logic_error);
+}
+
 class RectangularFieldOfViewTest : public FieldOfViewTest {
   public:
     // Target direction from a boresight along +x, displaced by the given angles toward +y and +z

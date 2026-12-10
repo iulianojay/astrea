@@ -20,10 +20,4 @@ In order to demonstrate and expand the core libraries in Astrea, a simple revisi
   <img src="../assets/images/avg-folds-of-coverage.png" alt="Average Folds of Coverage" width="45%"/>
 </center>
 
-These images are some of the outputs from a simple example run of Trace. Further capabilities, expanded examples, and more detailed documentation on how to use Trace will be added in the future.
-
-Trace also plots the 50th, 90th, 95th, and 99th percentiles of revisit gaps in hours. These are nearest-rank percentiles of the complete gaps between consecutive constellation accesses at each grid point; partial gaps at the beginning and end of the simulation are excluded. Points without a measured gap are shown as missing, not zero. The maps are smoothed for display, so interpolated colours are not exact grid-point values.
-
-The mean time to access map uses the same display smoothing and preserves missing-data regions. Smoothing does not change the stored results.
-
-When both `save_results` and `run_plotter` are enabled, Trace uses `uv` with Python 3.13 and the plotting dependencies in an isolated environment. Install `uv` and make it available on `PATH`; the first run may need to download Python and packages. Trace creates the results and plots directories if they do not exist.
+These images are some of the outputs from a simple example run of Trace. See the [Trace documentation](../tools/trace/index.md) for what the tool does, how to run it, its inputs and outputs, and how it computes access windows.
