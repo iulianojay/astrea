@@ -2,6 +2,9 @@
 
 #include <stdexcept>
 
+#include <astro/state/dynamics/CovarianceRate.hpp>
+#include <astro/state/dynamics/Jacobian.hpp>
+
 namespace astrea {
 namespace astro {
 

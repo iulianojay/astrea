@@ -454,44 +454,43 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
     ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the stm.
 };
 
-template <typename State_T, IsFrame auto _frame_>
-class StmBase
-    : public StmBaseImpl<StmBase<State_T, _frame_>, decltype(get_stm_element_matrix<typename State_T::ArrayType>())> {
+template <typename State_T>
+class StmBase : public StmBaseImpl<StmBase<State_T>, decltype(get_stm_element_matrix<typename State_T::ArrayType>())> {
 
   public:
-    static constexpr auto frame = _frame_;
-    using StmTag                = void;    //!< Tag type used by IsStmImpl concept detection.
-    using StateType             = State_T; //!< The underlying state type the stm is associated with.
+    static constexpr auto frame = State_T::frame; //!< The frame in which the stm is defined
+    using StmTag                = void;           //!< Tag type used by IsStmImpl concept detection.
+    using StateType             = State_T;        //!< The underlying state type the stm is associated with.
     using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
     using MatrixType = decltype(get_stm_element_matrix<StateArrayType>()); //!< The underlying array type representing the stm.
 
-    using Base = StmBaseImpl<StmBase<State_T, _frame_>, MatrixType>;
+    using Base = StmBaseImpl<StmBase<State_T>, MatrixType>;
     using Base::Base;
     using Base::operator=;
 
     static_assert(StateArrayType::n_row > 0 && StateArrayType::n_col == 1, "State_T::ArrayType must be a column vector with at least one row");
 };
 
-template <typename State_T, IsFrame auto _frame_>
+template <typename State_T>
 class StmRateBase
-    : public StmBaseImpl<StmRateBase<State_T, _frame_>, decltype(get_stm_rate_element_matrix<typename State_T::ArrayType>())> {
+    : public StmBaseImpl<StmRateBase<State_T>, decltype(get_stm_rate_element_matrix<typename State_T::ArrayType>())> {
 
   public:
-    static constexpr auto frame = _frame_;
+    static constexpr auto frame = State_T::frame;
     using StmTag                = void;    //!< Tag type used by IsStmImpl concept detection.
     using StateType             = State_T; //!< The underlying state type the stm is associated with.
     using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
     using MatrixType = decltype(get_stm_rate_element_matrix<StateArrayType>()); //!< The underlying array type representing the stm.
 
-    using Base = StmBaseImpl<StmRateBase<State_T, _frame_>, MatrixType>;
+    using Base = StmBaseImpl<StmRateBase<State_T>, MatrixType>;
     using Base::Base;
     using Base::operator=;
 
     static_assert(StateArrayType::n_row > 0 && StateArrayType::n_col == 1, "State_T::ArrayType must be a column vector with at least one row");
 };
 
-template <typename State_T, IsFrame auto _frame_>
-inline std::ostream& operator<<(std::ostream& os, const StmBase<State_T, _frame_>& stm)
+template <typename State_T>
+inline std::ostream& operator<<(std::ostream& os, const StmBase<State_T>& stm)
 {
     os << stm.force_to_element_matrix();
     return os;

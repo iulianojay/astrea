@@ -33,13 +33,13 @@ using mp_units::si::unit_symbols::s;
 // ---------------------------------------------------------------------------
 
 template <IsFrame auto _frame_>
-using TestCartesianJacobian = JacobianBase<Cartesian<_frame_>, _frame_>;
+using TestCartesianJacobian = JacobianBase<Cartesian<_frame_>>;
 
 template <IsFrame auto _frame_>
-using TestCartesianJacobian2 = JacobianBase<Cartesian<_frame_>, _frame_>;
+using TestCartesianJacobian2 = JacobianBase<Cartesian<_frame_>>;
 
 template <IsFrame auto _frame_>
-using TestKeplerianJacobian = JacobianBase<Keplerian<_frame_>, _frame_>;
+using TestKeplerianJacobian = JacobianBase<Keplerian<_frame_>>;
 
 // Convenient aliases
 using EarthCartesianJacobian  = TestCartesianJacobian<frames::earth::icrf>;

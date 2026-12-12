@@ -18,6 +18,7 @@
  */
 #pragma once
 
+#include "Jacobian.hpp"
 #include <iosfwd>
 #include <variant>
 
@@ -43,7 +44,7 @@ namespace astro {
  * @tparam _frame_ The frame in which the covariance matrix is defined.
  */
 template <IsFrame auto _frame_>
-using CartesianCovariance = CovarianceBase<Cartesian<_frame_>, _frame_>;
+using CartesianCovariance = CovarianceBase<Cartesian<_frame_>>;
 
 /**
  * @brief Type alias for a Keplerian covariance matrix in a given frame.
@@ -51,7 +52,7 @@ using CartesianCovariance = CovarianceBase<Cartesian<_frame_>, _frame_>;
  * @tparam _frame_ The frame in which the covariance matrix is defined.
  */
 template <IsFrame auto _frame_>
-using KeplerianCovariance = CovarianceBase<Keplerian<_frame_>, _frame_>;
+using KeplerianCovariance = CovarianceBase<Keplerian<_frame_>>;
 
 /**
  * @brief Type alias for an Equinoctial covariance matrix in a given frame.
@@ -59,7 +60,7 @@ using KeplerianCovariance = CovarianceBase<Keplerian<_frame_>, _frame_>;
  * @tparam _frame_ The frame in which the covariance matrix is defined.
  */
 template <IsFrame auto _frame_>
-using EquinoctialCovariance = CovarianceBase<Equinoctial<_frame_>, _frame_>;
+using EquinoctialCovariance = CovarianceBase<Equinoctial<_frame_>>;
 
 /**
  * @brief Type alias for a variant type that can hold any of the covariance matrix types.

@@ -108,13 +108,7 @@ StateTransitionMatrixRate& StateTransitionMatrixRate::operator/=(const Unitless&
 
 StateTransitionMatrix StateTransitionMatrixRate::operator*(const Time& dt) const
 {
-    return std::visit(
-        [&](const auto& x) -> StateTransitionMatrix {
-            using T = std::remove_cvref_t<decltype(x)>;
-            return { x * dt };
-        },
-        _stmRate
-    );
+    return std::visit([&](const auto& x) -> StateTransitionMatrix { return { x * dt }; }, _stmRate);
 }
 
 std::vector<double> StateTransitionMatrixRate::force_to_double_vector() const

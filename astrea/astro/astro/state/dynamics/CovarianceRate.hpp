@@ -43,7 +43,7 @@ namespace astro {
  * @tparam _frame_ The frame in which the covariance matrix is defined.
  */
 template <IsFrame auto _frame_>
-using CartesianCovarianceRate = CovarianceRateBase<Cartesian<_frame_>, _frame_>;
+using CartesianCovarianceRate = CovarianceRateBase<Cartesian<_frame_>>;
 
 /**
  * @brief Type alias for a Keplerian covariance matrix in a given frame.
@@ -51,7 +51,7 @@ using CartesianCovarianceRate = CovarianceRateBase<Cartesian<_frame_>, _frame_>;
  * @tparam _frame_ The frame in which the covariance matrix is defined.
  */
 template <IsFrame auto _frame_>
-using KeplerianCovarianceRate = CovarianceRateBase<Keplerian<_frame_>, _frame_>;
+using KeplerianCovarianceRate = CovarianceRateBase<Keplerian<_frame_>>;
 
 /**
  * @brief Type alias for an Equinoctial covariance matrix in a given frame.
@@ -59,7 +59,7 @@ using KeplerianCovarianceRate = CovarianceRateBase<Keplerian<_frame_>, _frame_>;
  * @tparam _frame_ The frame in which the covariance matrix is defined.
  */
 template <IsFrame auto _frame_>
-using EquinoctialCovarianceRate = CovarianceRateBase<Equinoctial<_frame_>, _frame_>;
+using EquinoctialCovarianceRate = CovarianceRateBase<Equinoctial<_frame_>>;
 
 /**
  * @brief Type alias for a variant type that can hold any of the covariance matrix types.

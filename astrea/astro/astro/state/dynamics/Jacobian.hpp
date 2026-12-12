@@ -43,7 +43,7 @@ namespace astro {
  * @tparam _frame_ The frame in which the Jacobian matrix is defined.
  */
 template <IsFrame auto _frame_>
-using CartesianJacobian = JacobianBase<Cartesian<_frame_>, _frame_>;
+using CartesianJacobian = JacobianBase<Cartesian<_frame_>>;
 
 /**
  * @brief Type alias for a Keplerian Jacobian matrix in a given frame.
@@ -51,7 +51,7 @@ using CartesianJacobian = JacobianBase<Cartesian<_frame_>, _frame_>;
  * @tparam _frame_ The frame in which the Jacobian matrix is defined.
  */
 template <IsFrame auto _frame_>
-using KeplerianJacobian = JacobianBase<Keplerian<_frame_>, _frame_>;
+using KeplerianJacobian = JacobianBase<Keplerian<_frame_>>;
 
 /**
  * @brief Type alias for an Equinoctial Jacobian matrix in a given frame.
@@ -59,7 +59,7 @@ using KeplerianJacobian = JacobianBase<Keplerian<_frame_>, _frame_>;
  * @tparam _frame_ The frame in which the Jacobian matrix is defined.
  */
 template <IsFrame auto _frame_>
-using EquinoctialJacobian = JacobianBase<Equinoctial<_frame_>, _frame_>;
+using EquinoctialJacobian = JacobianBase<Equinoctial<_frame_>>;
 
 /**
  * @brief Variant type for Jacobian matrices.
@@ -242,6 +242,13 @@ class Jacobian {
      * @return Resultant StateTransitionMatrixRate after multiplication.
      */
     StateTransitionMatrixRate operator*(const StateTransitionMatrix& stm) const;
+
+    /**
+     * @brief Transposes the Jacobian matrix.
+     *
+     * @return Transposed Jacobian matrix.
+     */
+    Jacobian transpose() const;
 
     /**
      * @brief Converts the Jacobian to a vector of double values.

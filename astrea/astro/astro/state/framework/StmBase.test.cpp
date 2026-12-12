@@ -33,13 +33,13 @@ using mp_units::si::unit_symbols::s;
 // ---------------------------------------------------------------------------
 
 template <IsFrame auto _frame_>
-using TestCartesianStm = StmBase<Cartesian<_frame_>, _frame_>;
+using TestCartesianStm = StmBase<Cartesian<_frame_>>;
 
 template <IsFrame auto _frame_>
-using TestCartesianStm2 = StmBase<Cartesian<_frame_>, _frame_>;
+using TestCartesianStm2 = StmBase<Cartesian<_frame_>>;
 
 template <IsFrame auto _frame_>
-using TestKeplerianStm = StmBase<Keplerian<_frame_>, _frame_>;
+using TestKeplerianStm = StmBase<Keplerian<_frame_>>;
 
 // Convenient aliases
 using EarthCartesianStm  = TestCartesianStm<frames::earth::icrf>;

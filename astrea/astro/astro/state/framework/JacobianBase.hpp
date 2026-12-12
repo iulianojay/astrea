@@ -454,25 +454,26 @@ struct JacobianBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>>
     ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the jacobian.
 };
 
-template <typename State_T, IsFrame auto _frame_>
+template <typename State_T>
 class JacobianBase
-    : public JacobianBaseImpl<JacobianBase<State_T, _frame_>, decltype(get_jacobian_partial_matrix<typename State_T::ArrayType>())> {
+    : public JacobianBaseImpl<JacobianBase<State_T>, decltype(get_jacobian_partial_matrix<typename State_T::ArrayType>())> {
 
   public:
-    static constexpr auto frame = _frame_;
-    using JacobianTag           = void;                        //!< Tag type used by IsJacobianImpl concept detection.
+    static constexpr auto frame = State_T::frame; //!< The frame in which the jacobian is defined
+    using JacobianTag           = void;           //!< Tag type used by IsJacobianImpl concept detection.
+    using StateType             = State_T;        //!< The underlying state type for which the Jacobian is defined.
     using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
     using MatrixType = decltype(get_jacobian_partial_matrix<StateArrayType>()); //!< The underlying array type representing the jacobian.
 
-    using Base = JacobianBaseImpl<JacobianBase<State_T, _frame_>, MatrixType>;
+    using Base = JacobianBaseImpl<JacobianBase<State_T>, MatrixType>;
     using Base::Base;
     using Base::operator=;
 
     static_assert(StateArrayType::n_row > 0 && StateArrayType::n_col == 1, "State_T::ArrayType must be a column vector with at least one row");
 };
 
-template <typename State_T, IsFrame auto _frame_>
-inline std::ostream& operator<<(std::ostream& os, const JacobianBase<State_T, _frame_>& jacobian)
+template <typename State_T>
+inline std::ostream& operator<<(std::ostream& os, const JacobianBase<State_T>& jacobian)
 {
     os << jacobian.force_to_element_matrix();
     return os;

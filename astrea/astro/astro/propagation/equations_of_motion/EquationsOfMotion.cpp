@@ -150,10 +150,45 @@ StatePartial EquationsOfMotion::operator()(const State& state, const Vehicle& ve
 
     std::optional<CovarianceRate> covRate = std::nullopt;
     if (state.has_covariance()) {
-        const auto& cov  = state.get_covariance().value();
-        const auto jac   = jacobian.has_value() ? jacobian.value() : compute_jacobian(state, vehicle);
-        const auto noise = compute_process_noise(state, vehicle);
-        covRate          = jac * cov + cov * jac.transpose() + noise;
+        const auto& covarianceContainer = state.get_covariance().value();
+        const auto jacobianContainer    = jacobian.has_value() ? jacobian.value() : compute_jacobian(state, vehicle);
+        const auto noise                = compute_process_noise(state, vehicle);
+
+        // We can't really hide this visit inside the multiplication operators because we need to compute the transpose of the Jacobian, which is not a Jacobian.
+        covRate = std::visit(
+            [&](const auto& jac, const auto& cov) -> CovarianceRate {
+                using JacobianT   = std::remove_cvref_t<decltype(jac)>;
+                using CovarianceT = std::remove_cvref_t<decltype(cov)>;
+                using JacStateT   = typename JacobianT::StateType;
+                using CovStateT   = typename CovarianceT::StateType;
+
+                static constexpr auto jacFrame = JacobianT::frame;
+                static constexpr auto covFrame = CovarianceT::frame;
+
+                static_assert(equivalent(jacFrame, covFrame), "Cannot multiply Jacobian and Covariance from different frames.");
+                static_assert(IsCompatibleOrbitalElements<JacStateT, CovStateT>, "Cannot multiply Jacobian and Covariance from different element sets.");
+
+                // Compute the covariance rate using the formula: dP/dt = J*P + P*J^T + Q, where J is the Jacobian, P is
+                // the covariance, and Q is the process noise. The downcasts to the element matrices are safe here
+                // because we have already checked that the types and frames match.
+                const auto jacMat = jac.force_to_element_matrix();
+                const auto covMat = cov.force_to_element_matrix();
+                const auto res    = jacMat * covMat + covMat * jacMat.transpose();
+
+                // Is there a cleaner way to do this part?
+                if constexpr (std::is_same_v<JacStateT, Cartesian<jacFrame>>) {
+                    return CartesianCovarianceRate<jacFrame>(res);
+                }
+                else if constexpr (std::is_same_v<JacStateT, Keplerian<jacFrame>>) {
+                    return KeplerianCovarianceRate<jacFrame>(res);
+                }
+                else if constexpr (std::is_same_v<JacStateT, Equinoctial<jacFrame>>) {
+                    return EquinoctialCovarianceRate<jacFrame>(res);
+                }
+            },
+            covarianceContainer.extract(),
+            jacobianContainer.extract()
+        ); // + noise; TODO: Add noise to covariance rate
     }
 
     return StatePartial(state.get_epoch(), dynamics, kinematics, udsPartial, stmRate, covRate);
@@ -228,10 +263,10 @@ Jacobian EquationsOfMotion::compute_jacobian(const State& state, const Vehicle& 
     );
 }
 
-Covariance EquationsOfMotion::compute_process_noise(const State& state, const Vehicle& vehicle) const
+CovarianceRate EquationsOfMotion::compute_process_noise(const State& state, const Vehicle& vehicle) const
 {
     // Compute the process noise matrix based on the current state and vehicle, somehow
-    return Covariance(); // Placeholder implementation, replace with actual computation
+    return CovarianceRate(); // Placeholder implementation, replace with actual computation
 }
 
 } // namespace astro

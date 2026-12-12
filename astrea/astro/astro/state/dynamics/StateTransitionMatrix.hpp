@@ -43,7 +43,7 @@ namespace astro {
  * @tparam _frame_ The frame in which the state transition matrix is defined.
  */
 template <IsFrame auto _frame_>
-using CartesianStm = StmBase<Cartesian<_frame_>, _frame_>;
+using CartesianStm = StmBase<Cartesian<_frame_>>;
 
 /**
  * @brief Type alias for a Keplerian state transition matrix in a given frame.
@@ -51,7 +51,7 @@ using CartesianStm = StmBase<Cartesian<_frame_>, _frame_>;
  * @tparam _frame_ The frame in which the state transition matrix is defined.
  */
 template <IsFrame auto _frame_>
-using KeplerianStm = StmBase<Keplerian<_frame_>, _frame_>;
+using KeplerianStm = StmBase<Keplerian<_frame_>>;
 
 /**
  * @brief Type alias for an Equinoctial state transition matrix in a given frame.
@@ -59,7 +59,7 @@ using KeplerianStm = StmBase<Keplerian<_frame_>, _frame_>;
  * @tparam _frame_ The frame in which the state transition matrix is defined.
  */
 template <IsFrame auto _frame_>
-using EquinoctialStm = StmBase<Equinoctial<_frame_>, _frame_>;
+using EquinoctialStm = StmBase<Equinoctial<_frame_>>;
 
 /**
  * @brief Type alias for a variant type that can hold any of the state transition matrix types.
