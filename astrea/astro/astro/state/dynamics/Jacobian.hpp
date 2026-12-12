@@ -244,13 +244,6 @@ class Jacobian {
     StateTransitionMatrixRate operator*(const StateTransitionMatrix& stm) const;
 
     /**
-     * @brief Transposes the Jacobian matrix.
-     *
-     * @return Transposed Jacobian matrix.
-     */
-    Jacobian transpose() const;
-
-    /**
      * @brief Converts the Jacobian to a vector of double values.
      *
      * @return std::vector<double> Vector containing the Jacobian matrix as double values.

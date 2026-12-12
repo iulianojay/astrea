@@ -7,6 +7,9 @@
 #include <astro/state/dynamics/CovarianceRate.hpp>
 #include <astro/state/dynamics/StateTransitionMatrix.hpp>
 #include <astro/state/dynamics/StateTransitionMatrixRate.hpp>
+#include <astro/state/orbital_elements/Cartesian.hpp>
+#include <astro/state/orbital_elements/Equinoctial.hpp>
+#include <astro/state/orbital_elements/Keplerian.hpp>
 
 namespace astrea {
 namespace astro {
@@ -110,37 +113,38 @@ Jacobian& Jacobian::operator/=(const Unitless& divisor)
     return *this;
 }
 
-StateTransitionMatrixRate Jacobian::operator*(const StateTransitionMatrix& stm) const
+StateTransitionMatrixRate Jacobian::operator*(const StateTransitionMatrix& stmContainer) const
 {
     return std::visit(
         [&](const auto& jac, const auto& stm) -> StateTransitionMatrixRate {
             using JacobianT = std::remove_cvref_t<decltype(jac)>;
             using StmT      = std::remove_cvref_t<decltype(stm)>;
-            using StateT    = typename JacobianT::StateType;
+            using JacStateT = typename JacobianT::StateType;
+            using StmStateT = typename StmT::StateType;
 
-            static constexpr auto frame = JacobianT::frame;
+            static constexpr auto jacFrame = JacobianT::frame;
+            static constexpr auto stmFrame = StmT::frame;
 
-            static_assert(equivalent(frame, StmT::frame), "Cannot multiply Jacobian and STM from different frames.");
-            static_assert(std::is_same_v<StateT, StmT::StateType>, "Cannot multiply Jacobian and STM from different element sets.");
-
-            if constexpr (std::is_same_v<StateT, Cartesian<frame>>) {
-                return CartesianJacobian<frame>(jac.force_to_element_matrix() * stm.force_to_element_matrix());
+            if constexpr (!equivalent(jacFrame, stmFrame)) {
+                throw std::runtime_error("Cannot multiply Jacobian and STM from different frames.");
             }
-            else if constexpr (std::is_same_v<StateT, Keplerian<frame>>) {
-                return KeplerianJacobian<frame>(jac.force_to_element_matrix() * stm.force_to_element_matrix());
+            if constexpr (!std::is_same_v<JacStateT, StmStateT>) {
+                throw std::runtime_error("Cannot multiply Jacobian and STM from different element sets.");
             }
-            else if constexpr (std::is_same_v<StateT, Equinoctial<frame>>) {
-                return EquinoctialJacobian<frame>(jac.force_to_element_matrix() * stm.force_to_element_matrix());
+
+            if constexpr (std::is_same_v<JacStateT, Cartesian<jacFrame>> && std::is_same_v<StmStateT, Cartesian<stmFrame>>) {
+                return CartesianStmRate<jacFrame>(jac.force_to_element_matrix() * stm.force_to_element_matrix());
+            }
+            else if constexpr (std::is_same_v<JacStateT, Keplerian<jacFrame>> && std::is_same_v<StmStateT, Keplerian<stmFrame>>) {
+                return KeplerianStmRate<jacFrame>(jac.force_to_element_matrix() * stm.force_to_element_matrix());
+            }
+            else if constexpr (std::is_same_v<JacStateT, Equinoctial<jacFrame>> && std::is_same_v<StmStateT, Equinoctial<stmFrame>>) {
+                return EquinoctialStmRate<jacFrame>(jac.force_to_element_matrix() * stm.force_to_element_matrix());
             }
         },
         _jacobian,
-        stm.extract()
+        stmContainer.extract()
     );
-}
-
-Jacobian transpose() const
-{
-    return std::visit([&](const auto& x) -> Jacobian { return x.transpose(); }, _jacobian);
 }
 
 std::vector<double> Jacobian::force_to_double_vector() const

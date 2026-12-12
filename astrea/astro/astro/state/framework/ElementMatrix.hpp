@@ -461,21 +461,16 @@ struct ElementMatrix {
         requires(_n_col_ == n_row_u)
     inline constexpr auto operator*(const ElementMatrix<n_row_u, n_col_u, elements_u...>& other) const
     {
-        const auto& [... a] = elements;
-        const auto& [... b] = other.elements;
-
-        // Compute one result element at flat index (= row * n_col_u + col)
-        // by summing over the k inner-dimension index.
-        auto dot = [&]<std::size_t flatIdx>(std::integral_constant<std::size_t, flatIdx>) {
-            return [&]<std::size_t... innerDimIdx>(std::index_sequence<innerDimIdx...>) {
-                return ((a...[flatIdx / n_col_u * _n_col_ + innerDimIdx] * b...[innerDimIdx * n_col_u + flatIdx % n_col_u]) + ...);
-            }(std::make_index_sequence<_n_col_>{});
-        };
-
         return [&]<std::size_t... resultIdx>(std::index_sequence<resultIdx...>) {
-            using result_type =
-                ElementMatrix<_n_row_, n_col_u, decltype(dot(std::integral_constant<std::size_t, resultIdx>{}))...>;
-            return result_type{ dot(std::integral_constant<std::size_t, resultIdx>{})... };
+            using rows = std::index_sequence<(resultIdx / n_col_u)...>;
+            using cols = std::index_sequence<(resultIdx % n_col_u)...>;
+
+            return [&]<std::size_t... rowIdx, std::size_t... colIdx>(std::index_sequence<rowIdx...>, std::index_sequence<colIdx...>) {
+                using ResultType =
+                    ElementMatrix<_n_row_, n_col_u, decltype(get_row<rowIdx>().dot(other.template get_col<colIdx>()))...>;
+
+                return ResultType{ (get_row<rowIdx>().dot(other.template get_col<colIdx>()))... };
+            }(rows{}, cols{});
         }(std::make_index_sequence<_n_row_ * n_col_u>{});
     }
 
@@ -692,9 +687,15 @@ struct ElementMatrix {
     {
         static_assert(_n_row_ == _n_col_, "Identity matrix is only defined for square matrices");
         return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-            return ElementMatrix<_n_row_, _n_col_, decltype((idx / _n_col_ == idx % _n_col_) ? 1 : 0)...>{
-                ((idx / _n_col_ == idx % _n_col_) ? 1 : 0)...
-            };
+            if constexpr (_is_quantity_array) {
+                return ElementMatrix{
+                    ((idx / _n_col_ == idx % _n_col_) ? 1.0 * std::tuple_element_t<idx, TupleType>::unit :
+                                                        0.0 * std::tuple_element_t<idx, TupleType>::unit)...
+                };
+            }
+            else {
+                return ElementMatrix{ ((idx / _n_col_ == idx % _n_col_) ? 1.0 : 0.0)... };
+            }
         }(std::make_index_sequence<size>{});
     }
 

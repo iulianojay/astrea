@@ -14,17 +14,18 @@ namespace astro {
 
 StateTransitionMatrix StateTransitionMatrix::identity(const State& state)
 {
-    std::visit(
+    return std::visit(
         [&](const auto& elements) -> StateTransitionMatrix {
-            using StateT = std::remove_cvref_t<decltype(elements)>;
-            if constexpr (std::is_same_v<StateT, Cartesian<StateT::frame>>) {
-                return StateTransitionMatrix(CartesianStm<StateT::frame>::identity());
+            using StateT         = std::remove_cvref_t<decltype(elements)>;
+            constexpr auto frame = StateT::frame;
+            if constexpr (std::is_same_v<StateT, Cartesian<frame>>) {
+                return StateTransitionMatrix(CartesianStm<frame>::identity());
             }
-            else if constexpr (std::is_same_v<StateT, Keplerian<StateT::frame>>) {
-                return StateTransitionMatrix(KeplerianStm<StateT::frame>::identity());
+            else if constexpr (std::is_same_v<StateT, Keplerian<frame>>) {
+                return StateTransitionMatrix(KeplerianStm<frame>::identity());
             }
-            else if constexpr (std::is_same_v<StateT, Equinoctial<StateT::frame>>) {
-                return StateTransitionMatrix(EquinoctialStm<StateT::frame>::identity());
+            else if constexpr (std::is_same_v<StateT, Equinoctial<frame>>) {
+                return StateTransitionMatrix(EquinoctialStm<frame>::identity());
             }
             else {
                 throw std::runtime_error("Unsupported state type for initializing StateTransitionMatrix.");
@@ -137,31 +138,33 @@ OrbitalElements StateTransitionMatrix::operator*(const OrbitalElements& deltaSta
 {
     return std::visit(
         [&](const auto& stm) -> OrbitalElements {
+            const auto& delta = deltaState.extract();
+
             using StmT = std::remove_cvref_t<decltype(stm)>;
 
             if constexpr (std::is_same_v<StmT, CartesianStm<StmT::frame>>) {
-                using ElemT = Cartesian<StmT::frame>;
-                if (!std::holds_alternative<ElemT>(deltaState.extract())) {
+                using ElementT = Cartesian<StmT::frame>;
+                if (!std::holds_alternative<ElementT>(delta)) {
                     throw std::runtime_error("Cannot multiply STM and state delta from different element sets.");
                 }
-                const auto& dx = std::get<ElemT>(deltaState.extract());
-                return ElemT(stm.force_to_element_matrix() * dx.force_to_element_array());
+                const auto& dx = std::get<ElementT>(delta);
+                return ElementT(stm.force_to_element_matrix() * dx.force_to_element_array());
             }
             else if constexpr (std::is_same_v<StmT, KeplerianStm<StmT::frame>>) {
-                using ElemT = Keplerian<StmT::frame>;
-                if (!std::holds_alternative<ElemT>(deltaState.extract())) {
+                using ElementT = Keplerian<StmT::frame>;
+                if (!std::holds_alternative<ElementT>(delta)) {
                     throw std::runtime_error("Cannot multiply STM and state delta from different element sets.");
                 }
-                const auto& dx = std::get<ElemT>(deltaState.extract());
-                return ElemT(stm.force_to_element_matrix() * dx.force_to_element_array());
+                const auto& dx = std::get<ElementT>(delta);
+                return ElementT(stm.force_to_element_matrix() * dx.force_to_element_array());
             }
             else {
-                using ElemT = Equinoctial<StmT::frame>;
-                if (!std::holds_alternative<ElemT>(deltaState.extract())) {
+                using ElementT = Equinoctial<StmT::frame>;
+                if (!std::holds_alternative<ElementT>(delta)) {
                     throw std::runtime_error("Cannot multiply STM and state delta from different element sets.");
                 }
-                const auto& dx = std::get<ElemT>(deltaState.extract());
-                return ElemT(stm.force_to_element_matrix() * dx.force_to_element_array());
+                const auto& dx = std::get<ElementT>(delta);
+                return ElementT(stm.force_to_element_matrix() * dx.force_to_element_array());
             }
         },
         _stm

@@ -140,7 +140,7 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
      *
      * @param elements The ElementMatrix to initialize the Stm with.
      */
-    static inline constexpr StmBaseImpl identity() { return StmBaseImpl(MatrixType::identity()); }
+    static inline constexpr Derived_T identity() { return Derived_T(MatrixType::identity()); }
 
     /**
      * @brief Inequality comparison between equivalent Derived_Ts.
@@ -462,9 +462,8 @@ class StmBase : public StmBaseImpl<StmBase<State_T>, decltype(get_stm_element_ma
     using StmTag                = void;           //!< Tag type used by IsStmImpl concept detection.
     using StateType             = State_T;        //!< The underlying state type the stm is associated with.
     using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
-    using MatrixType = decltype(get_stm_element_matrix<StateArrayType>()); //!< The underlying array type representing the stm.
 
-    using Base = StmBaseImpl<StmBase<State_T>, MatrixType>;
+    using Base = StmBaseImpl<StmBase<State_T>, decltype(get_stm_element_matrix<StateArrayType>())>;
     using Base::Base;
     using Base::operator=;
 
@@ -480,9 +479,8 @@ class StmRateBase
     using StmTag                = void;    //!< Tag type used by IsStmImpl concept detection.
     using StateType             = State_T; //!< The underlying state type the stm is associated with.
     using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
-    using MatrixType = decltype(get_stm_rate_element_matrix<StateArrayType>()); //!< The underlying array type representing the stm.
 
-    using Base = StmBaseImpl<StmRateBase<State_T>, MatrixType>;
+    using Base = StmBaseImpl<StmRateBase<State_T>, decltype(get_stm_rate_element_matrix<StateArrayType>())>;
     using Base::Base;
     using Base::operator=;
 

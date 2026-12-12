@@ -108,7 +108,26 @@ StateTransitionMatrixRate& StateTransitionMatrixRate::operator/=(const Unitless&
 
 StateTransitionMatrix StateTransitionMatrixRate::operator*(const Time& dt) const
 {
-    return std::visit([&](const auto& x) -> StateTransitionMatrix { return { x * dt }; }, _stmRate);
+    return std::visit(
+        [&](const auto& x) -> StateTransitionMatrix {
+            using StmRateType = std::remove_cvref_t<decltype(x)>;
+            using StateType   = typename StmRateType::StateType;
+
+            if constexpr (std::is_same_v<StateType, Cartesian<StmRateType::frame>>) {
+                return CartesianStm<StmRateType::frame>(x * dt);
+            }
+            else if constexpr (std::is_same_v<StateType, Keplerian<StmRateType::frame>>) {
+                return KeplerianStm<StmRateType::frame>(x * dt);
+            }
+            else if constexpr (std::is_same_v<StateType, Equinoctial<StmRateType::frame>>) {
+                return EquinoctialStm<StmRateType::frame>(x * dt);
+            }
+            else {
+                throw std::runtime_error("Unsupported state type for StateTransitionMatrixRate multiplication.");
+            }
+        },
+        _stmRate
+    );
 }
 
 std::vector<double> StateTransitionMatrixRate::force_to_double_vector() const

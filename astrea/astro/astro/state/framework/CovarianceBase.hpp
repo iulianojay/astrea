@@ -227,6 +227,8 @@ struct CovarianceBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...
         return { _elements - other._elements };
     }
 
+    inline constexpr Derived_T operator-() const { return { -_elements }; }
+
     template <typename Derived_U>
         requires(IsCompatibleCovariance<Derived_T, Derived_U>)
     inline constexpr Derived_T& operator-=(const Derived_U& other)
