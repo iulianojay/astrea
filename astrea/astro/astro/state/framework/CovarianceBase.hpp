@@ -82,8 +82,16 @@ concept IsCovarianceImpl = requires {
     requires IsFrameAware<T>;
 };
 
+template <typename T>
+concept IsCovarianceRateImpl = requires {
+    typename T::MatrixType;
+    typename T::CovarianceRateTag;
+    requires IsFrameAware<T>;
+};
+
 template <typename Derived_T, typename Derived_U>
-concept IsCompatibleCovariance = IsCovarianceImpl<Derived_U> && IsCovarianceImpl<Derived_T> &&
+concept IsCompatibleCovariance = ((IsCovarianceImpl<Derived_U> && IsCovarianceImpl<Derived_T>) ||
+                                  (IsCovarianceRateImpl<Derived_U> && IsCovarianceRateImpl<Derived_T>)) &&
                                  IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
                                  equivalent(Derived_T::frame, Derived_U::frame);
 
@@ -304,7 +312,7 @@ class CovarianceRateBase
 
   public:
     static constexpr auto frame = State_T::frame; //!< The frame in which the covariance rate matrix is defined
-    using CovarianceTag         = void;           //!< A tag type to identify covariance rate matrices
+    using CovarianceRateTag     = void;           //!< A tag type to identify covariance rate matrices
     using StateType             = State_T;        //!< The underlying state type the covariance rate is associated with
     using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state
     using MatrixType =

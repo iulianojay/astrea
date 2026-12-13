@@ -98,10 +98,18 @@ concept IsStmImpl = requires {
     requires IsFrameAware<T>;
 };
 
+template <typename T>
+concept IsStmRateImpl = requires {
+    typename T::MatrixType;
+    typename T::StmRateTag;
+    requires IsFrameAware<T>;
+};
+
 template <typename Derived_T, typename Derived_U>
-concept IsCompatibleStm = IsStmImpl<Derived_U> && IsStmImpl<Derived_T> &&
-                          IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
-                          equivalent(Derived_T::frame, Derived_U::frame);
+concept IsCompatibleStm =
+    ((IsStmImpl<Derived_U> && IsStmImpl<Derived_T>) || (IsStmRateImpl<Derived_U> && IsStmRateImpl<Derived_T>)) &&
+    IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
+    equivalent(Derived_T::frame, Derived_U::frame);
 
 template <typename Derived_T, typename Array_T>
 struct StmBaseImpl;
@@ -476,7 +484,7 @@ class StmRateBase
 
   public:
     static constexpr auto frame = State_T::frame;
-    using StmTag                = void;    //!< Tag type used by IsStmImpl concept detection.
+    using StmRateTag            = void;    //!< Tag type used by IsStmRateImpl concept detection.
     using StateType             = State_T; //!< The underlying state type the stm is associated with.
     using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
 
@@ -491,6 +499,13 @@ template <typename State_T>
 inline std::ostream& operator<<(std::ostream& os, const StmBase<State_T>& stm)
 {
     os << stm.force_to_element_matrix();
+    return os;
+}
+
+template <typename State_T>
+inline std::ostream& operator<<(std::ostream& os, const StmRateBase<State_T>& stmRate)
+{
+    os << stmRate.force_to_element_matrix();
     return os;
 }
 

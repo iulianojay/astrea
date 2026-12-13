@@ -64,6 +64,18 @@ using StmRateVariant = typename detail::tuple_to_variant<typename detail::multi_
     typename detail::apply_nttp_template<CartesianStmRate, detail::AllRegisteredFrames>::type,
     typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
 
+template <typename T>
+concept IsStmRate = requires(T) {
+    std::is_same<T, remove_cv_ref<T>>::value;
+    std::is_default_constructible<T>::value;
+    std::is_copy_constructible<T>::value;
+    std::is_move_constructible<T>::value;
+    std::is_destructible<T>::value;
+    requires !std::is_same<T, StateTransitionMatrixRate>::value;
+    requires IsFrameAware<T>;
+    typename T::StmRateTag;
+};
+
 class StateTransitionMatrixRate {
 
     using VariantType = StmRateVariant<KeplerianStmRate, EquinoctialStmRate>;
