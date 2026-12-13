@@ -48,6 +48,7 @@ class Equinoctial
 
   public:
     static constexpr auto frame = _frame_; //!< The reference frame of the Equinoctial state vector.
+
     template <IsFrame auto F>
     using Self = Equinoctial<F>; // For introspection
     using BaseType::BaseType;    // Inherit constructors from the base class

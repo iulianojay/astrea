@@ -485,11 +485,10 @@ struct ElementMatrix {
      */
     template <std::size_t n_row_u, std::size_t n_col_u, typename... elements_u>
         requires(
-            IsElementVector<_n_row_, _n_col_> &&                      // row or column vector
-            IsElementVector<n_row_u, n_col_u> &&                      //
-            (_n_row_ * _n_col_ == n_row_u * n_col_u) &&               // same size
-            IsUniform<Self> &&                                        // uniform element types
-            IsUniform<ElementMatrix<n_row_u, n_col_u, elements_u...>> //
+            IsElementVector<_n_row_, _n_col_> &&                                            // row or column vector
+            IsElementVector<n_row_u, n_col_u> &&                                            //
+            (_n_row_ * _n_col_ == n_row_u * n_col_u) &&                                     // same size
+            DotProductResultIsUniform<Self, ElementMatrix<n_row_u, n_col_u, elements_u...>> //
         )
     inline constexpr auto dot(const ElementMatrix<n_row_u, n_col_u, elements_u...>& other) const
     {
@@ -711,23 +710,58 @@ struct ElementMatrix {
         };
         auto const& [... a] = mat.elements;
 
+        auto display_width = [](std::string_view s) {
+            std::size_t width = 0;
+            for (std::size_t i = 0; i < s.size();) {
+                unsigned char c = static_cast<unsigned char>(s[i]);
+
+                if (c < 0x80) { // ASCII
+                    ++width;
+                    ++i;
+                }
+                else if (c == 0xC2 && i + 1 < s.size() && static_cast<unsigned char>(s[i + 1]) == 0xB2) {
+                    ++width; // ²
+                    i += 2;
+                }
+                else if (c == 0xC2 && i + 1 < s.size() && static_cast<unsigned char>(s[i + 1]) == 0xB3) {
+                    ++width; // ³
+                    i += 2;
+                }
+                else {
+                    // Skip the remaining bytes of a UTF-8 sequence.
+                    if ((c & 0xE0) == 0xC0)
+                        i += 2;
+                    else if ((c & 0xF0) == 0xE0)
+                        i += 3;
+                    else if ((c & 0xF8) == 0xF0)
+                        i += 4;
+                    else
+                        ++i; // Invalid UTF-8 byte
+                    ++width;
+                }
+            }
+
+            return width;
+        };
+
         std::size_t idx = 0;
         ((cells[idx++] = render(a)), ...);
 
         std::size_t width = 0;
         for (const auto& cell : cells) {
-            width = std::max(width, cell.size());
+            width = std::max(width, display_width(cell));
         }
 
         os << "|";
         for (std::size_t row = 0; row < cells.size(); ++row) {
-            os << std::left << std::setw(static_cast<int>(width)) << cells[row];
-            if ((row + 1) % n_col == 0) {
-                if (row + 1 < size) { os << "|\n|"; }
-                else {
-                    os << "|";
-                }
+            os << cells[row];
+
+            // Pad to the same visible width.
+            for (std::size_t pad = display_width(cells[row]); pad < width; ++pad) {
+                os << ' ';
             }
+
+            if ((row + 1) % n_col == 0) { os << "|" << (row + 1 < cells.size() ? "\n|" : ""); }
             else {
                 os << ", ";
             }

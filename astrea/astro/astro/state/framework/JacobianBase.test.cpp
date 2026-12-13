@@ -16,6 +16,7 @@
 #include <units/units.hpp>
 
 #include <astro/frames.hpp>
+#include <astro/state/framework/CovarianceBase.hpp>
 #include <astro/state/framework/JacobianBase.hpp>
 #include <astro/state/orbital_elements/Cartesian.hpp>
 
@@ -45,6 +46,10 @@ using TestKeplerianJacobian = JacobianBase<Keplerian<_frame_>>;
 using EarthCartesianJacobian  = TestCartesianJacobian<frames::earth::icrf>;
 using EarthCartesianJacobian2 = TestCartesianJacobian2<frames::earth::icrf>;
 using EarthKeplerianJacobian  = TestKeplerianJacobian<frames::earth::icrf>;
+
+template <IsFrame auto _frame_>
+using TestCartesianCovariance  = CovarianceBase<Cartesian<_frame_>>;
+using EarthCartesianCovariance = TestCartesianCovariance<frames::earth::icrf>;
 
 // ---------------------------------------------------------------------------
 // Test fixture
@@ -93,6 +98,48 @@ class JacobianBaseTest : public testing::Test {
             (start + 34.0) / s,
             (start + 35.0) / s,
             (start + 36.0) / s
+        );
+    }
+
+    static const EarthCartesianCovariance get_cartesian_covariance(const double& start = 0.0)
+    {
+        return EarthCartesianCovariance(
+            (start + 1.0) * pow<2>(km),
+            (start + 2.0) * pow<2>(km),
+            (start + 3.0) * pow<2>(km),
+            (start + 4.0) * pow<2>(km) / s,
+            (start + 5.0) * pow<2>(km) / s,
+            (start + 6.0) * pow<2>(km) / s,
+            (start + 7.0) * pow<2>(km),
+            (start + 8.0) * pow<2>(km),
+            (start + 9.0) * pow<2>(km),
+            (start + 10.0) * pow<2>(km) / s,
+            (start + 11.0) * pow<2>(km) / s,
+            (start + 12.0) * pow<2>(km) / s,
+            (start + 13.0) * pow<2>(km),
+            (start + 14.0) * pow<2>(km),
+            (start + 15.0) * pow<2>(km),
+            (start + 16.0) * pow<2>(km) / s,
+            (start + 17.0) * pow<2>(km) / s,
+            (start + 18.0) * pow<2>(km) / s,
+            (start + 19.0) * pow<2>(km) / s,
+            (start + 20.0) * pow<2>(km) / s,
+            (start + 21.0) * pow<2>(km) / s,
+            (start + 22.0) * pow<2>(km / s),
+            (start + 23.0) * pow<2>(km / s),
+            (start + 24.0) * pow<2>(km / s),
+            (start + 25.0) * pow<2>(km) / s,
+            (start + 26.0) * pow<2>(km) / s,
+            (start + 27.0) * pow<2>(km) / s,
+            (start + 28.0) * pow<2>(km / s),
+            (start + 29.0) * pow<2>(km / s),
+            (start + 30.0) * pow<2>(km / s),
+            (start + 31.0) * pow<2>(km) / s,
+            (start + 32.0) * pow<2>(km) / s,
+            (start + 33.0) * pow<2>(km) / s,
+            (start + 34.0) * pow<2>(km / s),
+            (start + 35.0) * pow<2>(km / s),
+            (start + 36.0) * pow<2>(km / s)
         );
     }
 };
@@ -339,4 +386,44 @@ TEST_F(JacobianBaseTest, Transpose)
 
         ASSERT_TRUE((((t == f) && ...)));
     }
+}
+
+// ---------------------------------------------------------------------------
+// Mulitply Jacobian by Covariance
+// ---------------------------------------------------------------------------
+
+TEST_F(JacobianBaseTest, MultiplyJacobianByCovariance)
+{
+    const EarthCartesianJacobian jacobian     = get_cartesian_jacobian();
+    const EarthCartesianCovariance covariance = get_cartesian_covariance();
+
+    auto result = jacobian.force_to_element_matrix() * covariance.force_to_element_matrix();
+
+    static_assert(decltype(result)::n_row == 6);
+    static_assert(decltype(result)::n_col == 6);
+}
+
+TEST_F(JacobianBaseTest, MultiplyCovarianceByJacobianTranspose)
+{
+    const EarthCartesianJacobian jacobian     = get_cartesian_jacobian();
+    const EarthCartesianCovariance covariance = get_cartesian_covariance();
+
+    auto result = covariance.force_to_element_matrix() * jacobian.force_to_element_matrix().transpose();
+
+    static_assert(decltype(result)::n_row == 6);
+    static_assert(decltype(result)::n_col == 6);
+}
+
+TEST_F(JacobianBaseTest, CovariancePropagation)
+{
+    const EarthCartesianJacobian jacobian     = get_cartesian_jacobian();
+    const EarthCartesianCovariance covariance = get_cartesian_covariance();
+
+    const auto jacMat = jacobian.force_to_element_matrix();
+    const auto covMat = covariance.force_to_element_matrix();
+
+    auto result = jacMat * covMat + covMat * jacMat.transpose();
+
+    static_assert(decltype(result)::n_row == 6);
+    static_assert(decltype(result)::n_col == 6);
 }

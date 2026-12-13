@@ -46,6 +46,7 @@ class Cartesian
 
   public:
     static constexpr auto frame = _frame_; //!< The reference frame of the Cartesian state vector.
+
     template <IsFrame auto F>
     using Self = Cartesian<F>; // For introspection
     using BaseType::BaseType;  // Inherit constructors from the base class

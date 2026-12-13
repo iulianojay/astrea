@@ -95,7 +95,7 @@ template <typename T>
 concept IsStmImpl = requires {
     typename T::MatrixType;
     typename T::StmTag;
-    requires IsFrame<std::remove_cvref_t<decltype(T::frame)>>;
+    requires IsFrameAware<T>;
 };
 
 template <typename Derived_T, typename Derived_U>

@@ -95,7 +95,7 @@ template <typename T>
 concept IsJacobianImpl = requires {
     typename T::MatrixType;
     typename T::JacobianTag;
-    requires IsFrame<std::remove_cvref_t<decltype(T::frame)>>;
+    requires IsFrameAware<T>;
 };
 
 template <typename Derived_T, typename Derived_U>

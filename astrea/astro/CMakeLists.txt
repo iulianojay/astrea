@@ -56,6 +56,7 @@ set(ASTRO_SOURCES
     ${ASTRO_BASE}/propagation/equations_of_motion/TwoBody.cpp
 
     ${ASTRO_BASE}/state/dynamics/Covariance.cpp
+    ${ASTRO_BASE}/state/dynamics/CovarianceRate.cpp
     ${ASTRO_BASE}/state/dynamics/Jacobian.cpp
     ${ASTRO_BASE}/state/dynamics/StateTransitionMatrix.cpp
     ${ASTRO_BASE}/state/dynamics/StateTransitionMatrixRate.cpp

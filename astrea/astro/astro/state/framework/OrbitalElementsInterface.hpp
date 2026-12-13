@@ -31,9 +31,9 @@ namespace astro {
 
 template <typename T>
 concept IsOrbitalElementsImpl = requires {
-    typename T::ArrayType;
-    typename T::OrbitalElementsTag;
-    requires IsFrame<std::remove_cvref_t<decltype(T::frame)>>;
+    typename T::OrbitalElementsTag; //!< Ensure we inherit from OrbitalElementsInterface
+    typename T::ArrayType;          //!< Ensure we have an underlying array type
+    requires IsFrameAware<T>;       //!< Check if T is frame-aware.
 };
 
 template <typename Derived_T, typename Derived_U>

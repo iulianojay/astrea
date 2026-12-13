@@ -43,6 +43,8 @@ class TestKeplerian : public OrbitalElementsInterface<TestKeplerian<_frame_>, Di
 
   public:
     static constexpr auto frame = _frame_;
+    template <IsFrame auto F>
+    using Self = TestKeplerian<F>;
     using BaseType::BaseType;
     using BaseType::operator=;
 
@@ -60,6 +62,8 @@ class TestKeplerian2 : public OrbitalElementsInterface<TestKeplerian2<_frame_>, 
 
   public:
     static constexpr auto frame = _frame_;
+    template <IsFrame auto F>
+    using Self = TestKeplerian2<F>;
     using BaseType::BaseType;
     using BaseType::operator=;
 
@@ -78,6 +82,8 @@ class TestUniform3 : public OrbitalElementsInterface<TestUniform3<_frame_>, doub
 
   public:
     static constexpr auto frame = _frame_;
+    template <IsFrame auto F>
+    using Self = TestUniform3<F>;
     using BaseType::BaseType;
     using BaseType::operator=;
 
@@ -89,6 +95,8 @@ using EarthKeplerian  = TestKeplerian<frames::earth::icrf>;
 using EarthKeplerian2 = TestKeplerian2<frames::earth::icrf>;
 using J2000Keplerian  = TestKeplerian<frames::earth::j2000>;
 using EarthUniform3   = TestUniform3<frames::earth::icrf>;
+
+static_assert(IsCompatibleOrbitalElements<EarthKeplerian, EarthKeplerian2>);
 
 // ---------------------------------------------------------------------------
 // Test fixture

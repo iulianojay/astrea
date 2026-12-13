@@ -155,7 +155,8 @@ StatePartial EquationsOfMotion::operator()(const State& state, const Vehicle& ve
     //     const auto noise                = compute_process_noise(state, vehicle);
 
     //     // We can't really hide this visit inside the multiplication operators because we need to compute the
-    //     transpose of the Jacobian, which is not a Jacobian. covRate = std::visit(
+    //     // transpose of the Jacobian, which is not a jacobian.
+    //     covRate = std::visit(
     //         [&](const auto& jac, const auto& cov) -> CovarianceRate {
     //             using JacobianT   = std::remove_cvref_t<decltype(jac)>;
     //             using CovarianceT = std::remove_cvref_t<decltype(cov)>;
@@ -166,24 +167,30 @@ StatePartial EquationsOfMotion::operator()(const State& state, const Vehicle& ve
     //             static constexpr auto covFrame = CovarianceT::frame;
 
     //             static_assert(equivalent(jacFrame, covFrame), "Cannot multiply Jacobian and Covariance from different frames.");
-    //             static_assert(IsCompatibleOrbitalElements<JacStateT, CovStateT>, "Cannot multiply Jacobian and Covariance from different element sets.");
 
-    //             // Compute the covariance rate using the formula: dP/dt = J*P + P*J^T + Q, where J is the Jacobian, P is
-    //             // the covariance, and Q is the process noise. The downcasts to the element matrices are safe here
-    //             // because we have already checked that the types and frames match.
-    //             const auto jacMat = jac.force_to_element_matrix();
-    //             const auto covMat = cov.force_to_element_matrix();
-    //             const auto res    = jacMat * covMat + covMat * jacMat.transpose();
-
-    //             // Is there a cleaner way to do this part?
-    //             if constexpr (std::is_same_v<JacStateT, Cartesian<jacFrame>>) {
-    //                 return CartesianCovarianceRate<jacFrame>(res);
+    //             // Compute the covariance rate using the formula: dP/dt = J*P + P*J^T + Q, where J is the Jacobian,
+    //             // P is the covariance, and Q is the process noise. The downcasts to the element matrices are safe
+    //             // here because we have already checked that the types and frames match.
+    //             if constexpr (IsCompatibleOrbitalElements<JacStateT, Cartesian<jacFrame>> &&
+    //                           IsCompatibleOrbitalElements<CovStateT, Cartesian<covFrame>>) {
+    //                 const auto jacMat = jac.force_to_element_matrix();
+    //                 const auto covMat = cov.force_to_element_matrix();
+    //                 return CartesianCovarianceRate<jacFrame>(jacMat * covMat + covMat * jacMat.transpose());
     //             }
-    //             else if constexpr (std::is_same_v<JacStateT, Keplerian<jacFrame>>) {
-    //                 return KeplerianCovarianceRate<jacFrame>(res);
+    //             else if constexpr (IsCompatibleOrbitalElements<JacStateT, Keplerian<jacFrame>> &&
+    //                                IsCompatibleOrbitalElements<CovStateT, Keplerian<covFrame>>) {
+    //                 const auto jacMat = jac.force_to_element_matrix();
+    //                 const auto covMat = cov.force_to_element_matrix();
+    //                 return KeplerianCovarianceRate<jacFrame>(jacMat * covMat + covMat * jacMat.transpose());
     //             }
-    //             else if constexpr (std::is_same_v<JacStateT, Equinoctial<jacFrame>>) {
-    //                 return EquinoctialCovarianceRate<jacFrame>(res);
+    //             else if constexpr (IsCompatibleOrbitalElements<JacStateT, Equinoctial<jacFrame>> &&
+    //                                IsCompatibleOrbitalElements<CovStateT, Equinoctial<covFrame>>) {
+    //                 const auto jacMat = jac.force_to_element_matrix();
+    //                 const auto covMat = cov.force_to_element_matrix();
+    //                 return EquinoctialCovarianceRate<jacFrame>(jacMat * covMat + covMat * jacMat.transpose());
+    //             }
+    //             else {
+    //                 throw std::runtime_error("Unsupported Jacobian state type for covariance rate computation.");
     //             }
     //         },
     //         covarianceContainer.extract(),

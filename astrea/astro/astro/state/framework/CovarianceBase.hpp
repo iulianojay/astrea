@@ -79,7 +79,7 @@ template <typename T>
 concept IsCovarianceImpl = requires {
     typename T::MatrixType;
     typename T::CovarianceTag;
-    requires IsFrame<std::remove_cvref_t<decltype(T::frame)>>;
+    requires IsFrameAware<T>;
 };
 
 template <typename Derived_T, typename Derived_U>
@@ -316,6 +316,20 @@ class CovarianceRateBase
 
     static_assert(StateArrayType::n_row > 0 && StateArrayType::n_col == 1, "State_T::ArrayType must be a column vector with at least one row");
 };
+
+template <typename State_T>
+inline std::ostream& operator<<(std::ostream& os, const CovarianceBase<State_T>& covariance)
+{
+    os << covariance.force_to_element_matrix();
+    return os;
+}
+
+template <typename State_T>
+inline std::ostream& operator<<(std::ostream& os, const CovarianceRateBase<State_T>& covarianceRate)
+{
+    os << covarianceRate.force_to_element_matrix();
+    return os;
+}
 
 } // namespace astro
 } // namespace astrea
