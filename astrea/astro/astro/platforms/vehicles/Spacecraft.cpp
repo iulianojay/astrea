@@ -140,13 +140,15 @@ void Spacecraft::set_name(const std::string& name) { _name = name; }
 
 RadiusVector<frames::primary> Spacecraft::get_position(const Date& date) const
 {
-    const Cartesian<frames::primary> elements = _stateHistory.get_state_at(date).in_element_set<Cartesian<frames::primary>>();
+    const Cartesian<frames::primary> elements =
+        _stateHistory.get_state_at(date, false).in_element_set<Cartesian<frames::primary>>();
     return elements.get_position();
 }
 
 VelocityVector<frames::primary> Spacecraft::get_velocity(const Date& date) const
 {
-    const Cartesian<frames::primary> elements = _stateHistory.get_state_at(date).in_element_set<Cartesian<frames::primary>>();
+    const Cartesian<frames::primary> elements =
+        _stateHistory.get_state_at(date, false).in_element_set<Cartesian<frames::primary>>();
     return elements.get_velocity();
 }
 

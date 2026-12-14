@@ -51,11 +51,10 @@ class AccessObject {
      */
     void add_access(const std::size_t& receiverId, const RiseSetArray& access)
     {
-        if (_accesses.contains({ get_id(), receiverId })) {
-            _accesses[get_id(), receiverId] = (_accesses[get_id(), receiverId] | access);
-        }
+        RiseSetArray& slot = _accesses[get_id(), receiverId];
+        if (slot.empty()) { slot = access; }
         else {
-            _accesses[get_id(), receiverId] = access;
+            slot |= access;
         }
     }
 

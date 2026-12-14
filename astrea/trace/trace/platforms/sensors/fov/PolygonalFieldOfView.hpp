@@ -65,6 +65,7 @@ class PolygonalFieldOfView : public FieldOfView {
         _points(points)
     {
         find_min_and_max_angles();
+        sort_vertices();
     }
 
     /**
@@ -72,28 +73,23 @@ class PolygonalFieldOfView : public FieldOfView {
      */
     ~PolygonalFieldOfView() = default;
 
-    /**
-     * @brief Checks if a target is within the polygonal field of view.
-     *
-     * @param boresight The boresight vector of the sensor.
-     * @param target The target vector to check.
-     * @return true If the target is within the polygonal field of view.
-     * @return false If the target is outside the polygonal field of view.
-     */
-    bool contains(
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& boresight,
-        const astro::CartesianVector<Distance, astro::frames::earth::icrf>& target
-    ) const override;
-
     Angle max_half_angle() const override { return _maxHalfAngle; }
 
+  protected:
+    /**
+     * @brief Boundary off-boresight angle at the target's azimuth minus the target's off-boresight angle.
+     *
+     * The boundary's off-boresight angle is interpolated linearly in azimuth between the neighbouring vertices. Without
+     * the sensor's orientation the azimuth is measured from an arbitrary axis, so only rotationally symmetric polygons
+     * give meaningful results.
+     */
+    Angle sensor_frame_margin(const SensorFrameDirection& direction, const bool isOriented) const override;
+
   private:
-    // TODO: These angle are actually defined w.r.t a frame so we need to figure out what that
-    // is and how to define it meaningfully.
-    // Probably will be some body-fixed frame aligned with the sensor boresight
-    // The key angle is the azimuthal angle around the boresight, and the value angle is the
-    // off-boresight angle at that azimuth
+    // The key angle is the azimuth around the boresight, measured from the sensor's along-track axis towards its
+    // cross-track axis, and the value angle is the off-boresight angle of the boundary at that azimuth
     gtl::flat_hash_map<Angle, Angle> _points;                    //!< Map of angles defining the polygonal field of view
+    std::vector<std::pair<Angle, Angle>> _vertices; //!< (azimuth in [0, 2pi), off-boresight angle), by azimuth
     Angle _minHalfAngle = 0.0 * mp_units::si::unit_symbols::rad; //!< Minimum off-boresight half angle
     Angle _maxHalfAngle = std::numeric_limits<Angle>::infinity(); //!< Maximum off-boresight half angle
 
@@ -103,14 +99,18 @@ class PolygonalFieldOfView : public FieldOfView {
     void find_min_and_max_angles();
 
     /**
-     * @brief Builds the polygon from the defined points.
-     *
-     * @return std::vector<std::pair<Unitless, Unitless>> The constructed polygon as a vector of (x, y) pairs.
+     * @brief Builds _vertices from _points, ordered by azimuth.
      */
-    std::vector<std::pair<Unitless, Unitless>> build_polygon() const;
-};
+    void sort_vertices();
 
-bool point_in_polygon(const std::pair<Unitless, Unitless>& point, const std::vector<std::pair<Unitless, Unitless>>& polygon);
+    /**
+     * @brief Off-boresight angle of the boundary at an azimuth.
+     *
+     * @param azimuth Azimuth around the boresight.
+     * @return Angle Boundary off-boresight angle, interpolated between the neighbouring vertices.
+     */
+    Angle boundary_angle(const Angle& azimuth) const;
+};
 
 } // namespace trace
 } // namespace astrea

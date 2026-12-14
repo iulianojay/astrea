@@ -50,7 +50,7 @@ set(SNAPSHOT_LIBS
 
 # Shared library
 add_library                (${PROJECT_NAME}_shared SHARED ${SNAPSHOT_SOURCES} ${SNAPSHOT_HEADERS})
-set_target_properties      (${PROJECT_NAME}_shared PROPERTIES VERSION ${PROJECT_VERSION} OUTPUT_NAME ${PROJECT_NAME} CLEAN_DIRECT_OUTPUT 1)
+set_target_properties      (${PROJECT_NAME}_shared PROPERTIES VERSION ${PROJECT_VERSION} OUTPUT_NAME ${PROJECT_NAME} CLEAN_DIRECT_OUTPUT 1 INSTALL_RPATH "$ORIGIN")
 target_link_libraries      (${PROJECT_NAME}_shared PUBLIC astro_shared utilities_shared ${SNAPSHOT_LIBS})
 target_include_directories (${PROJECT_NAME}_shared PUBLIC ${SNAPSHOT_DIRS})
 add_library                (astrea::snapshot ALIAS ${PROJECT_NAME}_shared)
@@ -87,7 +87,8 @@ endif()
 
 # Executable
 add_executable             (${PROJECT_NAME}_exe ${SNAPSHOT_BASE}/drivers/main.cpp)
-set_target_properties      (${PROJECT_NAME}_exe PROPERTIES VERSION ${PROJECT_VERSION} OUTPUT_NAME ${PROJECT_NAME} CLEAN_DIRECT_OUTPUT 1)
+# Installed in bin/snapshot/, so the libraries are two levels up in lib/
+set_target_properties      (${PROJECT_NAME}_exe PROPERTIES VERSION ${PROJECT_VERSION} OUTPUT_NAME ${PROJECT_NAME} CLEAN_DIRECT_OUTPUT 1 INSTALL_RPATH "\$ORIGIN/../../lib")
 target_include_directories (${PROJECT_NAME}_exe PUBLIC ${SNAPSHOT_DIRS})
 target_link_libraries      (${PROJECT_NAME}_exe PUBLIC ${PROJECT_NAME}_shared)
 target_compile_options     (${PROJECT_NAME}_exe PUBLIC -Wno-unused-local-typedefs)
@@ -95,7 +96,7 @@ target_compile_options     (${PROJECT_NAME}_exe PUBLIC -Wno-unused-local-typedef
 
 # Install executable
 install(TARGETS ${PROJECT_NAME}_exe
-    RUNTIME DESTINATION bin/snapshot
+    RUNTIME DESTINATION bin/${PROJECT_NAME}
 )
 
 file(MAKE_DIRECTORY ${CMAKE_INSTALL_PREFIX}/include)

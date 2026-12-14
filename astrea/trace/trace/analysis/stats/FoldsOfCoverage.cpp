@@ -13,6 +13,12 @@
 
 #include <trace/analysis/stats/FoldsOfCoverage.hpp>
 
+#include <algorithm>
+#include <cmath>
+#include <utility>
+
+#include <mp-units/framework.h>
+
 #include <trace/risesets/AccessArray.hpp>
 
 using mp_units::one;
@@ -20,39 +26,76 @@ using mp_units::one;
 namespace astrea {
 namespace trace {
 
-FoldsOfCoverage::FoldsOfCoverage(const AccessArray& access, const Time& resolution, const Time& end)
+namespace {
+
+/// Statistics over time of a number of folds, from the time spent at each number of folds.
+Stats<double> time_weighted_stats(const std::vector<Time>& timeAtFolds, const Time& total)
 {
-    // get all receiver ids
-    gtl::flat_hash_set<std::size_t> ids;
+    Stats<double> stats;
+    if (total <= Time::zero()) { return stats; }
+
+    std::size_t minFolds = timeAtFolds.size();
+    std::size_t maxFolds = 0;
+    Time weightedSum     = Time::zero();
+    for (std::size_t folds = 0; folds < timeAtFolds.size(); ++folds) {
+        if (timeAtFolds[folds] <= Time::zero()) { continue; }
+        minFolds = std::min(minFolds, folds);
+        maxFolds = folds;
+        weightedSum += static_cast<double>(folds) * timeAtFolds[folds];
+    }
+    stats.min = static_cast<double>(minFolds);
+    stats.max = static_cast<double>(maxFolds);
+    stats.avg = (weightedSum / total).numerical_value_in(one);
+
+    // Nearest rank weighted by time: the fewest folds held for at least the given fraction of the time
+    for (const auto& pct : DEFAULT_PERCENTILES) {
+        const Time rank   = pct.numerical_value_in(one) / 100.0 * total;
+        Time cumulative   = Time::zero();
+        std::size_t folds = minFolds;
+        for (; folds < maxFolds; ++folds) {
+            cumulative += timeAtFolds[folds];
+            if (cumulative >= rank) { break; }
+        }
+        stats.percentiles.push_back(static_cast<double>(folds));
+    }
+    return stats;
+}
+
+} // namespace
+
+FoldsOfCoverage::FoldsOfCoverage(const AccessArray& access, const Time& end)
+{
+    // Every rise adds a fold and every set removes one, so sweeping the events in time order gives the folds exactly.
+    // Events are grouped by receiver in one pass over the access array.
+    gtl::flat_hash_map<std::size_t, std::vector<std::pair<Time, int>>> events;
     for (const auto& [idPair, risesets] : access) {
         if (risesets.size() == 0) { continue; }
-        ids.insert(idPair.receiver);
-    }
-
-    const std::size_t nTimes = (end / resolution).numerical_value_in(one) + 1; // +1 to include end
-    for (const auto& id : ids) {
-        // collect all risesets for this receiver
-        std::vector<RiseSetArray> allRisesets;
-        for (const auto& [idPair, risesets] : access) {
-            if (risesets.size() == 0) { continue; }
-            if (idPair.receiver == id) { allRisesets.push_back(risesets); }
-        }
-
-        // loop over time
-        _folds[id] = std::vector<double>(nTimes, 0);
-        for (std::size_t iTime = 0; iTime < nTimes; ++iTime) {
-            const Time t = iTime * resolution;
-
-            // check every riseset if it has access at this time
-            for (const auto& riseset : allRisesets) {
-                if (riseset.has_access(t)) { ++_folds[id][iTime]; }
-            }
+        auto& receiverEvents = events[idPair.receiver];
+        for (std::size_t ii = 0; ii + 1 < risesets.size(); ii += 2) {
+            const Time rise = std::clamp(risesets[ii], Time::zero(), end);
+            const Time set  = std::clamp(risesets[ii + 1], Time::zero(), end);
+            if (rise >= set) { continue; }
+            receiverEvents.emplace_back(rise, 1);
+            receiverEvents.emplace_back(set, -1);
         }
     }
 
-    // Get stats
-    for (const auto& [id, foldsVector] : _folds) {
-        _stats[id] = Stats<double>(foldsVector);
+    for (auto& [id, receiverEvents] : events) {
+        std::sort(receiverEvents.begin(), receiverEvents.end());
+
+        auto& timeAtFolds = _timeAtFolds[id];
+        timeAtFolds.assign(1, Time::zero());
+        std::size_t folds = 0;
+        Time previous     = Time::zero();
+        for (const auto& [time, change] : receiverEvents) {
+            timeAtFolds[folds] += time - previous;
+            previous = time;
+            folds    = change > 0 ? folds + 1 : folds - 1;
+            if (folds >= timeAtFolds.size()) { timeAtFolds.resize(folds + 1, Time::zero()); }
+        }
+        timeAtFolds[folds] += end - previous;
+
+        _stats[id] = time_weighted_stats(timeAtFolds, end);
     }
 }
 

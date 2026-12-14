@@ -61,8 +61,9 @@ class SpatialIndex {
      * @brief Construct spatial index and populate with ground points
      *
      * @param groundPoints Vector of ground points to add to the index
+     * @param binSize Angular size of each bin
      */
-    SpatialIndex(const GroundPointRefVec& groundPoints);
+    SpatialIndex(const GroundPointRefVec& groundPoints, const Angle& binSize = 10.0 * mp_units::si::unit_symbols::deg);
 
     /**
      * @brief Add a ground point to the index
@@ -74,14 +75,27 @@ class SpatialIndex {
     void add_ground_point(std::size_t groundPointIdx, const Angle& lat, const Angle& lon);
 
     /**
-     * @brief Get ground points within a radius of a lat/lon position
+     * @brief Get a conservative set of ground points near a lat/lon position.
      *
      * @param lat Latitude of center point
      * @param lon Longitude of center point
      * @param radius Angular radius to search
-     * @return Set of ground point indices within radius
+     * @return Set containing all ground points within radius, possibly including extra points in overlapping bins.
      */
     std::unordered_set<std::size_t> get_nearby_ground_points(const Angle& lat, const Angle& lon, const Angle& radius) const;
+
+    /**
+     * @brief Append the indices returned by get_nearby_ground_points to a caller-owned buffer.
+     *
+     * Allocation-free once the buffer has grown, which matters in per-satellite, per-timestep loops.
+     * Each ground point lives in exactly one bin, so the appended indices are unique, but unordered.
+     *
+     * @param lat Latitude of center point
+     * @param lon Longitude of center point
+     * @param radius Angular radius to search
+     * @param[in,out] out Buffer the nearby ground point indices are appended to (not cleared).
+     */
+    void get_nearby_ground_points(const Angle& lat, const Angle& lon, const Angle& radius, std::vector<std::size_t>& out) const;
 
     /**
      * @brief Get all ground point indices

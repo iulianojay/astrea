@@ -19,6 +19,7 @@
 #pragma once
 
 #include <trace/analysis/AccessAnalyzer.hpp>
+#include <trace/analysis/MonteCarlo.hpp>
 #include <trace/analysis/PositionCache.hpp>
 #include <trace/analysis/SpatialIndex.hpp>
 #include <trace/analysis/TraceConfig.hpp>
@@ -32,6 +33,7 @@
 
 #include <trace/io/output.hpp>
 
+#include <trace/platforms/ground/GeoRegion.hpp>
 #include <trace/platforms/ground/Grid.hpp>
 #include <trace/platforms/ground/GroundArchitecture.hpp>
 #include <trace/platforms/ground/GroundPoint.hpp>
@@ -42,6 +44,7 @@
 #include <trace/platforms/sensors/fov/CircularFieldOfView.hpp>
 #include <trace/platforms/sensors/fov/FieldOfView.hpp>
 #include <trace/platforms/sensors/fov/PolygonalFieldOfView.hpp>
+#include <trace/platforms/sensors/fov/RectangularFieldOfView.hpp>
 
 #include <trace/platforms/vehicles/Viewer.hpp>
 

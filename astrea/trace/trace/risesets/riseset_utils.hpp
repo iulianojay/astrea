@@ -28,10 +28,10 @@ namespace astrea {
 namespace trace {
 
 /**
- * @brief Converts a Time object to a formatted string.
+ * @brief Converts a Time object to a string in seconds.
  *
  * @param t The Time object to convert.
- * @return std::string A formatted string representation of the Time object.
+ * @return std::string The time in seconds, as the shortest decimal that parses back to exactly the same value.
  */
 std::string to_formatted_string(Time t);
 

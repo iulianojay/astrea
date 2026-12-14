@@ -172,9 +172,12 @@ Perturbation OblatenessForce<_body_, _degree_, _order_>::compute_perturbation(co
     const Distance& equatorialR = get_equatorial_radius<_body_>();
 
     // Transform position to body-fixed frame
-    const Date date                                 = state.get_epoch();
-    const RadiusVector<frames::primary> rEci        = state.get_position();
-    const RadiusVector<frames::primary_fixed> rEcef = rEci.in_frame<frames::primary_fixed>(date);
+    const Date date                          = state.get_epoch();
+    const RadiusVector<frames::primary> rEci = state.get_position();
+    // Evaluating the inertial<->body-fixed rotation (precession, nutation, Earth rotation, polar motion) dominates the
+    // cost of this force, so it is computed once and its transpose is reused to bring the acceleration back.
+    const auto dcmToFixed                           = get_dcm<frames::primary, frames::primary_fixed>(date);
+    const RadiusVector<frames::primary_fixed> rEcef = dcmToFixed * rEci;
 
     // Position components in ECEF
     const Distance& x = rEcef[0];
@@ -281,7 +284,7 @@ Perturbation OblatenessForce<_body_, _degree_, _order_>::compute_perturbation(co
     const AccelerationVector<frames::primary_fixed> accelOblatenessEcef = { ax * muOverR2, ay * muOverR2, az * muOverR2 };
 
     // Transform back to inertial frame without aberrations - original values are in ecef, not w.r.t ecef
-    const auto accelOblatenessIcrf = frames::rotate_vector_into_frame<frames::primary>(accelOblatenessEcef, date);
+    const AccelerationVector<frames::primary> accelOblatenessIcrf = dcmToFixed.transpose() * accelOblatenessEcef;
     return { .force = (accelOblatenessIcrf * vehicle.get_mass(state)) };
 }
 

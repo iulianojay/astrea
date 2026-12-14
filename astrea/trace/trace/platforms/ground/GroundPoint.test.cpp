@@ -66,3 +66,18 @@ TEST_F(GroundPointTest, GetId)
     const auto ground2 = GroundPoint<astro::planets::Earth>(latitude, longitude, altitude);
     ASSERT_EQ(ground1.get_id() + 1, ground2.get_id());
 }
+
+TEST_F(GroundPointTest, AddAccessUnionsRepeatedAccessesToTheSameReceiver)
+{
+    using mp_units::si::unit_symbols::s;
+
+    const std::size_t receiverId = point.get_id() + 100;
+    point.add_access(receiverId, RiseSetArray({ 0.0 * s, 10.0 * s }));
+    point.add_access(receiverId, RiseSetArray({ 5.0 * s, 15.0 * s, 20.0 * s, 30.0 * s }));
+    point.add_access(receiverId + 1, RiseSetArray({ 1.0 * s, 2.0 * s }));
+
+    const auto& accesses = point.get_accesses();
+    ASSERT_EQ(accesses.size(), 2);
+    EXPECT_EQ(accesses.at(point.get_id(), receiverId), RiseSetArray({ 0.0 * s, 15.0 * s, 20.0 * s, 30.0 * s }));
+    EXPECT_EQ(accesses.at(point.get_id(), receiverId + 1), RiseSetArray({ 1.0 * s, 2.0 * s }));
+}

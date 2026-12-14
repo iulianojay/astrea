@@ -76,6 +76,8 @@ make
 
 This builds Astrea in Release configuration and installs it to the `install/` directory.
 
+Installing also links the command-line tools, `trace` and `snapshot`, into `~/.local/bin` so they can be run by name from anywhere; see [Running Trace](../tools/trace/running.md#installing). Pass `link_dir=<dir>` to link them somewhere else, or `link_dir=` to skip linking.
+
 When selecting compilers explicitly, use matching Conan profiles. Conan's recipe
 places generated files in `build/<compiler>/<compiler>-<major>-26/<build_type>`
 relative to the repository root; the Makefile configures CMake in that same directory.

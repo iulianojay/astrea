@@ -1,6 +1,7 @@
 import argparse
 import os
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import matplotlib.colors as mcolors
@@ -13,9 +14,80 @@ from typing import List, Any
 from risesets import riseset_difference
 from mpl_toolkits.basemap import Basemap
 from scipy.interpolate import griddata
+from scipy.ndimage import gaussian_filter
+from scipy.spatial import cKDTree
 from matplotlib.colors import Normalize as norm
+from results_db import default_plot_dir, find_database, read_run
 
 ASTREA_ROOT = os.getenv("ASTREA_ROOT")
+
+GAP_PERCENTILES = (1, 5, 10, 25, 50, 75, 90, 95, 99)
+
+
+def _gap_percentile_hours(raw, percentile: int) -> float:
+    """Read one nearest-rank gap percentile (seconds in the database) as hours."""
+    if pd.isna(raw) or not raw.strip():
+        return np.nan
+    values = [float(value) for value in raw.split(",")]
+    if len(values) != len(GAP_PERCENTILES):
+        raise ValueError(
+            f"Expected {len(GAP_PERCENTILES)} gap percentiles, got {len(values)}"
+        )
+    value = values[GAP_PERCENTILES.index(percentile)]
+    if value < 0:
+        raise ValueError("Revisit gaps cannot be negative")
+    return value / 3600.0 if np.isfinite(value) else np.nan
+
+
+def _smooth_metric_grid(
+    x: np.ndarray, y: np.ndarray, values: np.ndarray, xi: np.ndarray, yi: np.ndarray
+) -> np.ndarray:
+    """Smooth nearest-neighbour values without filling missing-data regions."""
+    nearest = griddata((x, y), values, (xi, yi), method="nearest")
+    valid = np.isfinite(nearest)
+    if not valid.any() or xi.shape[1] < 2 or yi.shape[0] < 2:
+        return nearest
+
+    dx = (xi[0, -1] - xi[0, 0]) / (xi.shape[1] - 1)
+    dy = (yi[-1, 0] - yi[0, 0]) / (yi.shape[0] - 1)
+    if dx <= 0 or dy <= 0:
+        raise ValueError("Plot grid must have positive spacing")
+    points = np.unique(np.column_stack((x / dx, y / dy)), axis=0)
+    if len(points) < 2:
+        return nearest
+    distances, _ = cKDTree(points).query(points, k=2)
+    sigma = 0.5 * float(np.median(distances[:, 1]))
+
+    # Normalize by valid weights so missing cells do not become zero or spread NaNs.
+    weighted = gaussian_filter(np.where(valid, nearest, 0.0), sigma, mode="nearest")
+    weights = gaussian_filter(valid.astype(float), sigma, mode="nearest")
+    smoothed = np.full(nearest.shape, np.nan)
+    np.divide(weighted, weights, out=smoothed, where=valid & (weights > 0))
+    return smoothed
+
+
+def _region_mask(
+    lons: np.ndarray,
+    lats: np.ndarray,
+    lon_grid: np.ndarray,
+    lat_grid: np.ndarray,
+) -> np.ndarray:
+    """True for plot cells within about one grid spacing of a ground point, in latitude/longitude degrees.
+
+    Interpolation fills the whole bounding box of the points, so a grid over a country or ocean would otherwise be
+    painted across neighbouring land, water, and concave gaps. Every cell inside a full rectangular grid is within
+    sqrt(2)/2 of a spacing of a point, so the mask leaves rectangular grids untouched.
+    """
+    points = np.unique(np.column_stack((lons, lats)), axis=0)
+    if len(points) < 2:
+        return np.ones(lon_grid.shape, dtype=bool)
+    tree = cKDTree(points)
+    spacing = float(np.median(tree.query(points, k=2)[0][:, 1]))
+    cells = np.column_stack((lon_grid.ravel(), lat_grid.ravel()))
+    finite = np.all(np.isfinite(cells), axis=1)
+    distance = np.full(len(cells), np.inf)
+    distance[finite] = tree.query(cells[finite])[0]
+    return (distance <= 0.75 * spacing).reshape(lon_grid.shape)
 
 
 def _interpolate_grid(
@@ -41,15 +113,11 @@ def _interpolate_grid(
 
 
 class Tracer:
-    def __init__(self, resultsdir: str, outdir: str):
-        self.resultsdir = resultsdir
+    def __init__(self, results: str, outdir: str, run: int = 0):
+        """Plot one run of a results database, given as the database or the directory holding it."""
+        self.db_path = find_database(results)
         self.outdir = outdir
-
-        # Find the database file in the results directory
-        db_files = [f for f in os.listdir(resultsdir) if f.endswith(".db")]
-        if not db_files:
-            raise FileNotFoundError(f"No .db file found in {resultsdir}")
-        self.db_path = os.path.join(resultsdir, db_files[0])
+        self.run = run
 
         self.fontSize = 14
         self.fontWeight = "bold"
@@ -58,31 +126,32 @@ class Tracer:
         self.nLats = 1000
         self.nLons = 1000
 
-        if not os.path.exists(self.outdir):
-            os.makedirs(self.outdir)
+        os.makedirs(self.outdir, exist_ok=True)
+
+    def _read(self, table: str, columns: str = "*", where: str = "") -> pd.DataFrame:
+        """Rows of this run from a results table."""
+        with closing(sqlite3.connect(self.db_path)) as conn:
+            return read_run(conn, table, self.run, columns, where)
 
     def read_folds_data(self) -> pd.DataFrame:
         """Read folds data from SQLite database."""
-        conn = sqlite3.connect(self.db_path)
-        query = "SELECT * FROM folds"
-        df = pd.read_sql_query(query, conn)
-        conn.close()
-        return df
+        return self._read("folds")
 
     def read_access_metrics_data(self) -> pd.DataFrame:
         """Read access metrics data from SQLite database."""
-        conn = sqlite3.connect(self.db_path)
-        query = "SELECT * FROM access_metrics"
-        df = pd.read_sql_query(query, conn)
-        conn.close()
-        return df
+        return self._read("access_metrics")
+
+    def read_receiver_riseset_metrics(self) -> pd.DataFrame:
+        """Read receiver-level access and gap statistics."""
+        return self._read(
+            "receiver_rise_set_metrics",
+            "object, percentiles",
+            "metric_type = 'GAP' AND stat_type = 'BASIC'",
+        )
 
     def read_ground_locations_data(self) -> pd.DataFrame:
         """Read ground location coordinates from SQLite database."""
-        conn = sqlite3.connect(self.db_path)
-        df = pd.read_sql_query("SELECT * FROM ground_locations", conn)
-        conn.close()
-        return df
+        return self._read("ground_locations")
 
     def build_base_basemap(
         self,
@@ -218,7 +287,18 @@ class Tracer:
         yi = np.linspace(y.min(), y.max(), self.nLats)
         xi, yi = np.meshgrid(xi, yi)
 
+        # Limit plotted values to the area the ground points actually cover
+        lon_grid, lat_grid = self.map(xi, yi, inverse=True)
+        self.grid_mask = _region_mask(lons, lats, np.asarray(lon_grid), np.asarray(lat_grid))
+
         return x, y, xi, yi
+
+    def apply_grid_mask(self, zi: np.ndarray) -> np.ndarray:
+        """Blank interpolated values outside the area covered by the ground points (see _region_mask)."""
+        mask = getattr(self, "grid_mask", None)
+        if mask is None or mask.shape != np.shape(zi):
+            return zi
+        return np.where(mask, zi, np.nan)
 
     def plot_contourf(
         self,
@@ -240,6 +320,7 @@ class Tracer:
         # otherwise compute it now.
         if zi is None:
             zi = _interpolate_grid(x, y, values, xi, yi, interpolation_method)
+        zi = self.apply_grid_mask(zi)
 
         # Build default levels anchored at zero when not provided by the caller.
         if levels is None:
@@ -383,14 +464,7 @@ class Tracer:
 
     def read_ground_track_data(self) -> pd.DataFrame:
         """Read ground track data from SQLite database."""
-        conn = sqlite3.connect(self.db_path)
-        try:
-            df = pd.read_sql_query("SELECT * FROM ground_track", conn)
-        except Exception:
-            df = pd.DataFrame()
-        finally:
-            conn.close()
-        return df
+        return self._read("ground_track")
 
     def plot_ground_track(self) -> None:
         """Plot satellite ground tracks on a world map."""
@@ -522,6 +596,7 @@ class Tracer:
         x, y, xi, yi = grid
         zi = _interpolate_grid(x, y, vals, xi, yi, "cubic")
         zi = np.clip(zi, 0.0, 1.0)
+        zi = self.apply_grid_mask(zi)
 
         plt.clf()
         fig = plt.figure(figsize=(12, 9))
@@ -551,6 +626,57 @@ class Tracer:
 
     def plot_mtta(self) -> None:
         self.plot_access_metric("MTTA", "Mean Time To Access", "Time (hrs)")
+
+    def plot_revisit_gap_percentiles(self, percentiles=(50, 90, 95, 99)) -> None:
+        """Plot percentiles of complete gaps between consecutive constellation accesses."""
+        invalid = set(percentiles) - set(GAP_PERCENTILES)
+        if invalid:
+            raise ValueError(f"Unavailable gap percentiles: {sorted(invalid)}")
+
+        gaps = self.read_receiver_riseset_metrics()
+        if gaps.empty:
+            print("No receiver gap statistics found in database.")
+            return
+        ground_locs = self.read_ground_locations_data().drop_duplicates(subset=["name"])
+        if ground_locs.empty:
+            print("No ground locations found for gap plotting.")
+            return
+
+        gaps = gaps.drop_duplicates(subset=["object", "percentiles"])
+        if gaps["object"].duplicated().any():
+            raise ValueError("Conflicting gap statistics for a ground point")
+        merged = ground_locs.merge(gaps, left_on="name", right_on="object", how="left")
+        grid = self.build_grid(ground_locs)
+        if grid is None:
+            return
+        x, y, xi, yi = grid
+        self.cmap = "turbo"
+
+        for percentile in percentiles:
+            values = (
+                merged["percentiles"]
+                .map(lambda raw: _gap_percentile_hours(raw, percentile))
+                .to_numpy()
+            )
+            if not np.isfinite(values).any():
+                print(f"No valid {percentile}th percentile revisit gaps to plot.")
+                continue
+            zi = _smooth_metric_grid(x, y, values, xi, yi)
+            if not np.isfinite(zi).any():
+                print(
+                    f"No finite grid values for the {percentile}th percentile revisit gap."
+                )
+                continue
+            fig = plt.figure(figsize=(12, 9))
+            ax = fig.add_subplot(111, facecolor="w", frame_on=False)
+            self.plot_basemap(ax)
+            title = f"{percentile}th Percentile Gap"
+            self.plot_contourf(ax, grid, values, "nearest", title, "Time (hrs)", zi=zi)
+            outfile = os.path.join(
+                self.outdir, f"{percentile}th_percentile_revisit_gap.png"
+            )
+            plt.savefig(outfile, format="png", dpi=300, bbox_inches="tight")
+            plt.close(fig)
 
     def plot_access_metric(self, metric: str, title: str, cbar_label: str) -> None:
         """Plot access metric. Skip if no ground location data available."""
@@ -585,8 +711,13 @@ class Tracer:
             earth_data, left_on="name", right_on="object", how="left"
         )
         default_value = 0.0 if metric != "MTTA" else np.inf
-        vals = merged["time_value"].fillna(default_value).to_numpy() / 3600.0  # convert to hours
+        vals = (
+            merged["time_value"].fillna(default_value).to_numpy() / 3600.0
+        )  # convert to hours
         vals[np.where(~np.isfinite(vals))] = np.nan
+        if metric == "MTTA" and not np.isfinite(vals).any():
+            print(f"Skipping {title}: No finite MTTA values available.")
+            return
 
         # Build figure
         plt.clf()
@@ -596,16 +727,18 @@ class Tracer:
         # Get basemap
         self.plot_basemap(ax)
 
-        # Set ineterpolation
+        # Set interpolation
         interpolation_method = "nearest" if metric == "MTTA" else "cubic"
+        zi = None
         if metric == "MTTA":
             self.cmap = "turbo"
+            zi = _smooth_metric_grid(*grid[:2], vals, *grid[2:])
         else:
             self.cmap = "turbo_r"
 
         # Plot contour
         self.plot_contourf(
-            ax, grid, vals, interpolation_method, title, cbar_label=cbar_label
+            ax, grid, vals, interpolation_method, title, cbar_label=cbar_label, zi=zi
         )
 
         # Save
@@ -616,20 +749,31 @@ class Tracer:
 if __name__ == "__main__":
     argparser = argparse.ArgumentParser(description="Plot trace results.")
     argparser.add_argument(
-        "resultsdir", type=str, help="The directory containing the results."
+        "results",
+        type=str,
+        help="The results database, or the directory containing it.",
     )
     argparser.add_argument(
-        "--outdir", type=str, help="The output directory for the plots.", default=None
+        "--outdir",
+        type=str,
+        help=(
+            "The output directory for the plots (default: a plots directory beside the database, with a subfolder "
+            "named after the run's parameters for a run of a Monte Carlo sweep)."
+        ),
+        default=None,
+    )
+    argparser.add_argument(
+        "--run",
+        type=int,
+        default=0,
+        help="The run to plot, for a database holding a Monte Carlo sweep (default: %(default)s).",
     )
     args = argparser.parse_args()
 
-    resultsDir = args.resultsdir
-    if args.outdir is None:
-        outDir = os.path.join(resultsDir, "plots")
-    else:
-        outDir = args.outdir
+    dbPath = find_database(args.results)
+    outDir = args.outdir or default_plot_dir(dbPath, args.run)
 
-    tracer = Tracer(resultsDir, outDir)
+    tracer = Tracer(dbPath, outDir, args.run)
 
     metrics = [
         "MIN",
@@ -651,6 +795,8 @@ if __name__ == "__main__":
     tracer.plot_avg_daily_vis()
     print("\t Plotting mean time to access...")
     tracer.plot_mtta()
+    print("\t Plotting gap percentiles...")
+    tracer.plot_revisit_gap_percentiles()
     print("\t Plotting ground track...")
     tracer.plot_ground_track()
     # print("\t Plotting relative access time...")

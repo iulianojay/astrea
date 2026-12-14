@@ -40,6 +40,7 @@ namespace astro {
  * @param epoch The date string to convert.
  * @param format The format of the date string, default is "%Y-%m-%d %H:%M:%S".
  * @return JulianDate The JulianDate representation of the input date.
+ * @throws std::invalid_argument If the epoch does not match the format or contains unparsed trailing characters.
  */
 JulianDate epoch_to_julian_date(const std::string& epoch, const std::string format = "%Y-%m-%d %H:%M:%S");
 
@@ -81,6 +82,7 @@ class Date {
      *
      * @param epoch The JulianDate to initialize the Date object.
      * @param format The format of the date string, default is "%Y-%m-%d %H:%M:%S".
+     * @throws std::invalid_argument If the epoch does not match the format or contains unparsed trailing characters.
      */
     Date(const std::string& epoch, const std::string& format = "%Y-%m-%d %H:%M:%S") :
         _julianDate(epoch_to_julian_date(epoch, format))
@@ -279,6 +281,9 @@ class Date {
     /**
      * @brief Get the Date in a specified clock format.
      *
+     * Clocks with floating-point durations receive the full-precision value. Clocks with integer durations are
+     * rounded to their own resolution.
+     *
      * @tparam Clock_T The clock type to convert to.
      * @return std::chrono::time_point<Clock_T> The Date in the specified clock format.
      */
@@ -286,7 +291,12 @@ class Date {
     std::chrono::time_point<Clock_T> in_clock() const
     {
         using namespace std::chrono;
-        return round<std::chrono::milliseconds>(clock_cast<Clock_T>(_julianDate));
+        using Duration       = typename Clock_T::duration;
+        const auto timePoint = clock_cast<Clock_T>(_julianDate);
+        if constexpr (treat_as_floating_point_v<typename Duration::rep>) { return time_point_cast<Duration>(timePoint); }
+        else {
+            return round<Duration>(timePoint);
+        }
     }
 
     /**

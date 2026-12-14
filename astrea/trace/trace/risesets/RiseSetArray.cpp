@@ -306,9 +306,10 @@ bool RiseSetArray::has_access(const Time& time) const
 std::ostream& operator<<(std::ostream& os, const RiseSetArray& risesets)
 {
     const auto& values = risesets._risesets;
-    os << "[" << values[0];
-    for (std::size_t ii = 1; ii < values.size(); ++ii) {
-        os << ", " << values[ii];
+    os << "[";
+    for (std::size_t ii = 0; ii < values.size(); ++ii) {
+        if (ii > 0) { os << ", "; }
+        os << values[ii];
     }
     os << "]";
     return os;

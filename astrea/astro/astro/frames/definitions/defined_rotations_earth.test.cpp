@@ -46,8 +46,11 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <cmath>
 #include <numbers>
 #include <stdexcept>
+#include <thread>
+#include <vector>
 
 #include <mp-units/systems/si.h>
 
@@ -173,6 +176,100 @@ TEST(GetNutationAngles, MatchesValladoExample)
     // Vallado quotes the angles to 1e-7 deg; the remaining difference is the TT-UTC offset.
     EXPECT_NEAR(dpsi.numerical_value_in(deg), -0.0034108, 2.0e-7);
     EXPECT_NEAR(deps.numerical_value_in(deg), 0.0020316, 2.0e-7);
+}
+
+// -------------------------------------------------------------------------------------------
+// get_nutation_angles_interpolated
+// -------------------------------------------------------------------------------------------
+
+namespace {
+
+constexpr double HOURS_PER_CENTURY = 36525.0 * 24.0;
+
+Unitless centuries_from_hours(const double hours) { return hours / HOURS_PER_CENTURY * one; }
+
+double max_angle_error_arcsec(const std::array<quantity<arcsec>, 3>& actual, const std::array<quantity<arcsec>, 3>& expected)
+{
+    double worst = 0.0;
+    for (std::size_t ii = 0; ii < actual.size(); ++ii) {
+        worst = std::max(worst, std::abs((actual[ii] - expected[ii]).numerical_value_in(arcsec)));
+    }
+    return worst;
+}
+
+} // namespace
+
+TEST(GetNutationAnglesInterpolated, StaysWithinTwentyFiveMicroarcsecondsOfTheFullSeries)
+{
+    // Off-grid times spread over +/- 30 years, deliberately in a jumbled order
+    double worst = 0.0;
+    for (int ii = 0; ii < 4000; ++ii) {
+        const double hours = std::fmod(ii * 7919.37, 2.0 * 30.0 * 8766.0) - 30.0 * 8766.0;
+        const Unitless T   = centuries_from_hours(hours);
+        worst = std::max(worst, max_angle_error_arcsec(get_nutation_angles_interpolated(T), get_nutation_angles(T)));
+    }
+    // Bound: sum over the short-period terms of A * (2 pi / P)^2 * h^2 / 8 with h = 1 hour, about 1.7e-5 arcsec
+    EXPECT_LT(worst, 2.5e-5) << "worst interpolation error: " << worst << " arcsec";
+    EXPECT_GT(worst, 0.0) << "off-grid times should not reproduce the series exactly";
+}
+
+TEST(GetNutationAnglesInterpolated, IsExactOnGridNodes)
+{
+    for (const double hours : { 0.0, 1.0, -1.0, 92040.0 }) {
+        const Unitless T = centuries_from_hours(hours);
+        EXPECT_EQ(max_angle_error_arcsec(get_nutation_angles_interpolated(T), get_nutation_angles(T)), 0.0) << hours;
+    }
+}
+
+TEST(GetNutationAnglesInterpolated, ResultDoesNotDependOnCallOrderOrThread)
+{
+    std::vector<Unitless> times;
+    for (int ii = 0; ii < 200; ++ii) {
+        times.push_back(centuries_from_hours(92000.0 + ii * 0.37));
+    }
+
+    std::vector<std::array<quantity<arcsec>, 3>> forward, backward(times.size()), threaded(times.size());
+    for (const auto& T : times) {
+        forward.push_back(get_nutation_angles_interpolated(T));
+    }
+    for (std::size_t ii = times.size(); ii-- > 0;) {
+        backward[ii] = get_nutation_angles_interpolated(times[ii]);
+    }
+    std::thread([&] {
+        for (std::size_t ii = 0; ii < times.size(); ii += 2) {
+            threaded[ii] = get_nutation_angles_interpolated(times[ii]);
+        }
+        for (std::size_t ii = 1; ii < times.size(); ii += 2) {
+            threaded[ii] = get_nutation_angles_interpolated(times[ii]);
+        }
+    }).join();
+
+    for (std::size_t ii = 0; ii < times.size(); ++ii) {
+        EXPECT_EQ(max_angle_error_arcsec(backward[ii], forward[ii]), 0.0) << ii;
+        EXPECT_EQ(max_angle_error_arcsec(threaded[ii], forward[ii]), 0.0) << ii;
+    }
+}
+
+TEST(GetDcmIcrfToEarthFixed, MatchesTheFullNutationSeriesToWithinInterpolationError)
+{
+    // Holds whether or not ASTREA_INTERPOLATE_NUTATION is enabled. 2.5e-5 arcsec is about 1.2e-10 rad, so rotated unit
+    // vectors may differ by at most that much.
+    const Date date          = TEST_DATE + 1234.5 * mp_units::si::unit_symbols::s;
+    const Unitless T         = (date - J2000) / astrea::units::unit_symbols::jc;
+    const auto exactNutation = get_nutation_angles(T);
+    const auto expected      = DCM<frames::earth::icrf, frames::earth::earth_fixed>{
+        astrea::astro::detail::cep_to_itrf(date, exactNutation) *
+        astrea::astro::detail::icrf_to_cep<frames::earth::icrf, frames::earth::cep>(T, exactNutation)
+    };
+    const auto actual = get_dcm<frames::earth::icrf, frames::earth::earth_fixed>(date);
+
+    double worst = 0.0;
+    for (const auto& axis : { RadiusVector<frames::earth::icrf>{ 1.0 * km, 0.0 * km, 0.0 * km },
+                              RadiusVector<frames::earth::icrf>{ 0.0 * km, 1.0 * km, 0.0 * km },
+                              RadiusVector<frames::earth::icrf>{ 0.0 * km, 0.0 * km, 1.0 * km } }) {
+        worst = std::max(worst, (actual * axis - expected * axis).norm().numerical_value_in(km));
+    }
+    EXPECT_LT(worst, 1.25e-10) << "worst rotated unit-vector difference: " << worst;
 }
 
 // -------------------------------------------------------------------------------------------
@@ -313,9 +410,11 @@ TEST(GetDcmIcrfToTeme, DiffersFromCepByTheEquationOfTheEquinoxesAboutThePole)
     // TEME is the true-of-date frame rotated about the pole by the equation of the equinoxes, dpsi * cos(eps)
     const auto [eps, dpsi, deps] = get_nutation_angles((TEST_DATE - J2000) / astrea::units::unit_symbols::jc);
     (void)deps;
-    const DCM<frames::earth::cep, frames::earth::teme> expected = DCM<frames::earth::cep, frames::earth::teme>::Z(-(dpsi * math::cos(eps)));
+    const DCM<frames::earth::cep, frames::earth::teme> expected =
+        DCM<frames::earth::cep, frames::earth::teme>::Z(-(dpsi * math::cos(eps)));
     const DCM<frames::earth::cep, frames::earth::teme> actual =
-        get_dcm<frames::earth::icrf, frames::earth::teme>(TEST_DATE) * get_dcm<frames::earth::icrf, frames::earth::cep>(TEST_DATE).transpose();
+        get_dcm<frames::earth::icrf, frames::earth::teme>(TEST_DATE) *
+        get_dcm<frames::earth::icrf, frames::earth::cep>(TEST_DATE).transpose();
     EXPECT_TRUE(nearly_equal(actual, expected, TIGHT_TOL, TIGHT_TOL)) << "Expected:\n"
                                                                       << expected << "\nActual:\n"
                                                                       << actual;
@@ -367,7 +466,8 @@ TEST(TemeFrame, ReproducesValladoItrfPositionThroughTeme)
 {
     // GCRF -> TEME -> ITRF must reproduce the same published ITRF position as the direct GCRF -> ITRF reduction
     const RadiusVector<frames::earth::icrf> inertialPosition{ 5102.508958 * km, 6123.011401 * km, 6378.136928 * km };
-    const auto itrfPosition = inertialPosition.in_frame<frames::earth::teme>(VALLADO_DATE).in_frame<frames::earth::itrf>(VALLADO_DATE);
+    const auto itrfPosition =
+        inertialPosition.in_frame<frames::earth::teme>(VALLADO_DATE).in_frame<frames::earth::itrf>(VALLADO_DATE);
 
     EXPECT_NEAR(itrfPosition.get_x().numerical_value_in(km), -1033.4793830, 0.002);
     EXPECT_NEAR(itrfPosition.get_y().numerical_value_in(km), 7901.2952754, 0.002);

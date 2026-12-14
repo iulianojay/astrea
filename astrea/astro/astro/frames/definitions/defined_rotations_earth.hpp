@@ -20,6 +20,10 @@
  */
 #pragma once
 
+#include <array>
+#include <cmath>
+#include <limits>
+
 #include <mp-units/systems/si/math.h>
 
 #include <math/trig.hpp>
@@ -297,7 +301,120 @@ inline std::array<mp_units::quantity<mp_units::si::unit_symbols::arcsec>, 2> get
     return { eopInterpolant.interpolate(&EopRow::PMx), eopInterpolant.interpolate(&EopRow::PMy) };
 }
 
+/**
+ * @brief Nutation angles linearly interpolated between nodes spaced one hour apart.
+ *
+ * The 106-term nutation series dominates the cost of every inertial <-> Earth-fixed rotation, but its shortest
+ * significant terms have periods of about 9 to 28 days, so an hourly linear interpolation stays within ~2e-5 arcsec of
+ * the full series (under a millimetre at LEO radius), roughly 50x below the IAU-1980 model's own accuracy. Each thread
+ * keeps the two nodes bracketing its last request, so steady forward or backward propagation evaluates the series about
+ * once per simulated hour. Nodes sit on an absolute hourly grid from J2000, so the result depends only on T, never on
+ * the order of calls or on which thread makes them.
+ *
+ * @param T The time in Julian centuries since J2000.
+ * @return std::array<mp_units::quantity<mp_units::si::unit_symbols::arcsec>, 3> The nutation angles [eps, dpsi, deps].
+ */
+inline std::array<mp_units::quantity<mp_units::si::unit_symbols::arcsec>, 3> get_nutation_angles_interpolated(const Unitless& T)
+{
+    using namespace mp_units;
+    using Angles = std::array<quantity<si::unit_symbols::arcsec>, 3>;
+
+    static constexpr double NODE_SPACING = 1.0 / (36525.0 * 24.0); // one hour, in Julian centuries
+
+    struct Bracket {
+        double index = std::numeric_limits<double>::quiet_NaN(); // NaN never matches, so the first call fills the cache
+        Angles lower{};
+        Angles upper{};
+    };
+    thread_local Bracket cache;
+
+    const double t     = T.numerical_value_in(one);
+    const double index = std::floor(t / NODE_SPACING);
+    if (index != cache.index) {
+        // Nodes are always evaluated at index * NODE_SPACING, so a node reused after stepping is bit-identical to a fresh one
+        const auto node_angles = [](const double nodeIndex) {
+            return get_nutation_angles(nodeIndex * NODE_SPACING * one);
+        };
+        if (index == cache.index + 1.0) { cache.lower = cache.upper; }
+        else if (index == cache.index - 1.0) {
+            cache.upper = cache.lower;
+            cache.lower = node_angles(index);
+        }
+        else {
+            cache.lower = node_angles(index);
+        }
+        if (index != cache.index - 1.0) { cache.upper = node_angles(index + 1.0); }
+        cache.index = index;
+    }
+
+    const double fraction = t / NODE_SPACING - index;
+    Angles angles;
+    for (std::size_t ii = 0; ii < angles.size(); ++ii) {
+        angles[ii] = cache.lower[ii] + fraction * (cache.upper[ii] - cache.lower[ii]);
+    }
+    return angles;
+}
+
+/**
+ * @brief Nutation angles used by the Earth rotations: interpolated when ASTREA_INTERPOLATE_NUTATION is defined (the
+ * default build), otherwise the full series. Constant evaluation always uses the full series.
+ *
+ * @param T The time in Julian centuries since J2000.
+ * @return std::array<mp_units::quantity<mp_units::si::unit_symbols::arcsec>, 3> The nutation angles [eps, dpsi, deps].
+ */
+inline constexpr std::array<mp_units::quantity<mp_units::si::unit_symbols::arcsec>, 3> get_rotation_nutation_angles(const Unitless& T)
+{
+#ifdef ASTREA_INTERPOLATE_NUTATION
+    if consteval { return get_nutation_angles(T); }
+    else {
+        return get_nutation_angles_interpolated(T);
+    }
+#else
+    return get_nutation_angles(T);
+#endif
+}
+
 } // namespace
+
+namespace detail {
+
+// The nutation series dominates the cost of every Earth DCM, and several of the rotations below need it, so callers
+// evaluate it once and hand the angles to these helpers.
+
+template <IsFrame auto in_frame, IsFrame auto out_frame>
+inline constexpr DirectionCosineMatrix<in_frame, out_frame> icrf_to_cep(const Unitless& T, const auto& nutation)
+{
+    // Precession matrix (icrf -> mean of date, applied first)
+    const auto [z, theta, zeta] = get_precession_angles(T);
+    const auto P                = DCM<in_frame, out_frame>::ZYZ(z, -theta, zeta);
+
+    // Nutation matrix (mean of date -> true of date, applied second)
+    const auto [eps, dpsi, deps] = nutation;
+    const auto N                 = DCM<out_frame, out_frame>::XZX(eps + deps, dpsi, -eps);
+
+    return DCM<in_frame, out_frame>{ N * P };
+}
+
+inline constexpr DirectionCosineMatrix<frames::earth::cep, frames::earth::itrf> cep_to_itrf(const Date& date, const auto& nutation)
+{
+    using math::cos;
+
+    // Diurnal rotation, using apparent sidereal time (GMST plus the equation of the equinoxes) since cep is true of
+    // date. Date::gmst() evaluates sidereal time at UT1.
+    const auto [eps, dpsi, deps] = nutation;
+    const Angle gst              = date.gmst() + dpsi * cos(eps);
+    const auto Rs                = DCM<frames::earth::cep, frames::earth::itrf>::Z(-gst);
+
+    // Polar motion
+    const auto [xp, yp] = get_polar_motion(date);
+    const auto RX       = DCM<frames::earth::itrf, frames::earth::itrf>::Y(xp);
+    const auto RY       = DCM<frames::earth::itrf, frames::earth::itrf>::X(yp);
+    const auto Rm       = RX * RY;
+
+    return Rm * Rs;
+}
+
+} // namespace detail
 
 /**
  * @brief DCM from any Earth-centred ICRF frame to frames::earth::cep (true equator and equinox of date).
@@ -320,16 +437,7 @@ inline constexpr DirectionCosineMatrix<in_frame, out_frame> get_dcm(const Date& 
     // These equations really should give the constants in terms of angular rates, accels, etc., but
     // it's easier to write them as unit-unaware polynomials and since everyone does that, we're just mimicking it here
     const Unitless T = (date - J2000) / jc;
-
-    // Precession matrix (icrf -> mean of date, applied first)
-    const auto [z, theta, zeta] = get_precession_angles(T);
-    const auto P                = DCM<in_frame, out_frame>::ZYZ(z, -theta, zeta);
-
-    // Nutation matrix (mean of date -> true of date, applied second)
-    const auto [eps, dpsi, deps] = get_nutation_angles(T);
-    const auto N                 = DCM<out_frame, out_frame>::XZX(eps + deps, dpsi, -eps);
-
-    return DCM<in_frame, out_frame>{ N * P };
+    return detail::icrf_to_cep<in_frame, out_frame>(T, get_rotation_nutation_angles(T));
 }
 
 /**
@@ -352,11 +460,12 @@ inline constexpr DirectionCosineMatrix<in_frame, out_frame> get_dcm(const Date& 
     using astrea::units::unit_symbols::jc;
     using math::cos;
 
-    const Unitless T             = (date - J2000) / jc;
-    const auto [eps, dpsi, deps] = get_nutation_angles(T);
+    const Unitless T                = (date - J2000) / jc;
+    const auto nutation             = get_rotation_nutation_angles(T);
+    const auto [eps, dpsi, deps]    = nutation;
     const Angle equationOfEquinoxes = dpsi * cos(eps);
 
-    const auto dcmIcrfToCep = get_dcm<in_frame, frames::earth::cep>(date);
+    const auto dcmIcrfToCep = detail::icrf_to_cep<in_frame, frames::earth::cep>(T, nutation);
     const auto dcmCepToTeme = DCM<frames::earth::cep, out_frame>::Z(-equationOfEquinoxes);
     return DCM<in_frame, out_frame>{ dcmCepToTeme * dcmIcrfToCep };
 }
@@ -374,22 +483,9 @@ inline constexpr DirectionCosineMatrix<frames::earth::cep, frames::earth::itrf>
     get_dcm<frames::earth::cep, frames::earth::itrf>(const Date& date)
 {
     using astrea::units::unit_symbols::jc;
-    using math::cos;
 
-    // Diurnal rotation, using apparent sidereal time (GMST plus the equation of the equinoxes) since cep is true of
-    // date. Date::gmst() evaluates sidereal time at UT1.
-    const Unitless T             = (date - J2000) / jc;
-    const auto [eps, dpsi, deps] = get_nutation_angles(T);
-    const Angle gst              = date.gmst() + dpsi * cos(eps);
-    const auto Rs                = DCM<frames::earth::cep, frames::earth::itrf>::Z(-gst);
-
-    // Polar motion
-    const auto [xp, yp] = get_polar_motion(date);
-    const auto RX       = DCM<frames::earth::itrf, frames::earth::itrf>::Y(xp);
-    const auto RY       = DCM<frames::earth::itrf, frames::earth::itrf>::X(yp);
-    const auto Rm       = RX * RY;
-
-    return Rm * Rs;
+    const Unitless T = (date - J2000) / jc;
+    return detail::cep_to_itrf(date, get_rotation_nutation_angles(T));
 }
 
 /**
@@ -408,8 +504,13 @@ template <IsFrame auto in_frame, IsFrame auto out_frame>
     )
 inline constexpr DirectionCosineMatrix<in_frame, out_frame> get_dcm(const Date& date)
 {
-    const auto dcmIcrfToCep = get_dcm<frames::earth::icrf, frames::earth::cep>(date); // rotation due to precession and nutation
-    const auto dcmCepToItrf = get_dcm<frames::earth::cep, frames::earth::itrf>(date); // rotation due to Earth rotation and polar motion
+    using astrea::units::unit_symbols::jc;
+
+    // Evaluate the nutation series once for both halves of the transform
+    const Unitless T    = (date - J2000) / jc;
+    const auto nutation = get_rotation_nutation_angles(T);
+    const auto dcmIcrfToCep = detail::icrf_to_cep<frames::earth::icrf, frames::earth::cep>(T, nutation); // precession and nutation
+    const auto dcmCepToItrf = detail::cep_to_itrf(date, nutation); // Earth rotation and polar motion
     return DCM<in_frame, out_frame>{ dcmCepToItrf * dcmIcrfToCep };
 }
 

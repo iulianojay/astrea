@@ -24,22 +24,16 @@ namespace trace {
 
 using namespace mp_units;
 using namespace mp_units::si;
-using EciRadiusVec = astro::RadiusVector<astro::frames::earth::icrf>;
 
 CircularFieldOfView::CircularFieldOfView(const Angle& halfConeAngle) :
-    _halfConeAngle(halfConeAngle),
-    _cosHalfConeAngle(cos(halfConeAngle))
+    _halfConeAngle(halfConeAngle)
 {
 }
 
-bool CircularFieldOfView::contains(const EciRadiusVec& boresight, const EciRadiusVec& target) const
+Angle CircularFieldOfView::sensor_frame_margin(const SensorFrameDirection& direction, const bool) const
 {
-    // Replace acos(dot/(|b||t|)) <= θ with the equivalent dot(b̂,t̂) >= cos(θ),
-    // using the pre-computed _cosHalfConeAngle to eliminate the inverse-trig call.
-    const Distance bMag = boresight.norm();
-    const Distance tMag = target.norm();
-    const auto ratio    = boresight.dot(target) / (bMag * tMag);
-    return ratio >= _cosHalfConeAngle;
+    const Unitless lateral = sqrt(direction.alongTrack * direction.alongTrack + direction.crossTrack * direction.crossTrack);
+    return _halfConeAngle - atan2(lateral, direction.boresight);
 }
 
 } // namespace trace

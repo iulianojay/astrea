@@ -20,4 +20,4 @@ In order to demonstrate and expand the core libraries in Astrea, a simple revisi
   <img src="../assets/images/avg-folds-of-coverage.png" alt="Average Folds of Coverage" width="45%"/>
 </center>
 
-These images are some of the outputs from a simple example run of Trace. Further capabilities, expanded examples, and more detailed documentation on how to use Trace will be added in the future. 
+These images are some of the outputs from a simple example run of Trace. See the [Trace documentation](../tools/trace/index.md) for what the tool does, how to run it, its inputs and outputs, and how it computes access windows.
