@@ -332,11 +332,14 @@ TEST_F(StmBaseTest, Transpose)
     static_assert(decltype(stmTranspose)::n_row == 6);
     static_assert(decltype(stmTranspose)::n_col == 6);
 
-    template for (constexpr std::size_t idx : { 0, 1, 2, 3, 4, 5 })
-    {
+    auto check_row = [&]<std::size_t idx> {
         const auto [... t] = stmTranspose.get_row<idx>().to_tuple();
         const auto [... f] = stm.get_col<idx>().to_tuple();
 
         ASSERT_TRUE((((t == f) && ...)));
-    }
+    };
+
+    [&]<std::size_t... Is>(std::index_sequence<Is...>) {
+        (check_row.template operator()<Is>(), ...);
+    }(std::make_index_sequence<6>{});
 }
