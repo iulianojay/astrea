@@ -16,6 +16,8 @@
 #include <math/operations.hpp>
 #include <units/units.hpp>
 
+#include <astro/state/dynamics/Covariance.hpp>
+#include <astro/state/dynamics/CovarianceRate.hpp>
 #include <astro/state/dynamics/Jacobian.hpp>
 
 using namespace astrea;
@@ -160,6 +162,177 @@ class JacobianTest : public testing::Test {
             (start + 34.0) * rad / s,
             (start + 35.0) * rad / s,
             (start + 36.0) / s
+        );
+    }
+
+    static const Covariance get_cartesian_covariance(const double& start = 0.0)
+    {
+        return CartesianCovariance<frames::earth::icrf>(
+            (start + 1.0) * pow<2>(km),
+            (start + 2.0) * pow<2>(km),
+            (start + 3.0) * pow<2>(km),
+            (start + 4.0) * pow<2>(km) / s,
+            (start + 5.0) * pow<2>(km) / s,
+            (start + 6.0) * pow<2>(km) / s,
+            (start + 7.0) * pow<2>(km),
+            (start + 8.0) * pow<2>(km),
+            (start + 9.0) * pow<2>(km),
+            (start + 10.0) * pow<2>(km) / s,
+            (start + 11.0) * pow<2>(km) / s,
+            (start + 12.0) * pow<2>(km) / s,
+            (start + 13.0) * pow<2>(km),
+            (start + 14.0) * pow<2>(km),
+            (start + 15.0) * pow<2>(km),
+            (start + 16.0) * pow<2>(km) / s,
+            (start + 17.0) * pow<2>(km) / s,
+            (start + 18.0) * pow<2>(km) / s,
+            (start + 19.0) * pow<2>(km) / s,
+            (start + 20.0) * pow<2>(km) / s,
+            (start + 21.0) * pow<2>(km) / s,
+            (start + 22.0) * pow<2>(km / s),
+            (start + 23.0) * pow<2>(km / s),
+            (start + 24.0) * pow<2>(km / s),
+            (start + 25.0) * pow<2>(km) / s,
+            (start + 26.0) * pow<2>(km) / s,
+            (start + 27.0) * pow<2>(km) / s,
+            (start + 28.0) * pow<2>(km / s),
+            (start + 29.0) * pow<2>(km / s),
+            (start + 30.0) * pow<2>(km / s),
+            (start + 31.0) * pow<2>(km) / s,
+            (start + 32.0) * pow<2>(km) / s,
+            (start + 33.0) * pow<2>(km) / s,
+            (start + 34.0) * pow<2>(km / s),
+            (start + 35.0) * pow<2>(km / s),
+            (start + 36.0) * pow<2>(km / s)
+        );
+    }
+
+    static const Covariance get_keplerian_covariance(const double& start = 0.0)
+    {
+        return KeplerianCovariance<frames::earth::icrf>(
+            (start + 1.0) * pow<2>(km),
+            (start + 2.0) * km,
+            (start + 3.0) * km * rad,
+            (start + 4.0) * km * rad,
+            (start + 5.0) * km * rad,
+            (start + 6.0) * km * rad,
+            (start + 7.0) * km,
+            (start + 8.0) * one,
+            (start + 9.0) * rad,
+            (start + 10.0) * rad,
+            (start + 11.0) * rad,
+            (start + 12.0) * rad,
+            (start + 13.0) * km * rad,
+            (start + 14.0) * rad,
+            (start + 15.0) * pow<2>(rad),
+            (start + 16.0) * pow<2>(rad),
+            (start + 17.0) * pow<2>(rad),
+            (start + 18.0) * pow<2>(rad),
+            (start + 19.0) * km * rad,
+            (start + 20.0) * rad,
+            (start + 21.0) * pow<2>(rad),
+            (start + 22.0) * pow<2>(rad),
+            (start + 23.0) * pow<2>(rad),
+            (start + 24.0) * pow<2>(rad),
+            (start + 25.0) * km * rad,
+            (start + 26.0) * rad,
+            (start + 27.0) * pow<2>(rad),
+            (start + 28.0) * pow<2>(rad),
+            (start + 29.0) * pow<2>(rad),
+            (start + 30.0) * pow<2>(rad),
+            (start + 31.0) * km * rad,
+            (start + 32.0) * rad,
+            (start + 33.0) * pow<2>(rad),
+            (start + 34.0) * pow<2>(rad),
+            (start + 35.0) * pow<2>(rad),
+            (start + 36.0) * pow<2>(rad)
+        );
+    }
+
+    static const Covariance get_equinoctial_covariance(const double& start = 0.0)
+    {
+        return EquinoctialCovariance<frames::earth::icrf>(
+            (start + 1.0) * pow<2>(km),
+            (start + 2.0) * km,
+            (start + 3.0) * km,
+            (start + 4.0) * km,
+            (start + 5.0) * km,
+            (start + 6.0) * km * rad,
+            (start + 7.0) * km,
+            (start + 8.0) * one,
+            (start + 9.0) * one,
+            (start + 10.0) * one,
+            (start + 11.0) * one,
+            (start + 12.0) * rad,
+            (start + 13.0) * km,
+            (start + 14.0) * one,
+            (start + 15.0) * one,
+            (start + 16.0) * one,
+            (start + 17.0) * one,
+            (start + 18.0) * rad,
+            (start + 19.0) * km,
+            (start + 20.0) * one,
+            (start + 21.0) * one,
+            (start + 22.0) * one,
+            (start + 23.0) * one,
+            (start + 24.0) * rad,
+            (start + 25.0) * km,
+            (start + 26.0) * one,
+            (start + 27.0) * one,
+            (start + 28.0) * one,
+            (start + 29.0) * one,
+            (start + 30.0) * rad,
+            (start + 31.0) * km * rad,
+            (start + 32.0) * rad,
+            (start + 33.0) * rad,
+            (start + 34.0) * rad,
+            (start + 35.0) * rad,
+            (start + 36.0) * pow<2>(rad)
+        );
+    }
+
+    const CovarianceRate calculate_covariance_rate(const Jacobian& jacobian, const Covariance& covariance)
+    {
+        return std::visit(
+            [&jacobian, &covariance](const auto& jac, const auto& cov) -> CovarianceRate {
+                using JacobianT   = std::remove_cvref_t<decltype(jac)>;
+                using CovarianceT = std::remove_cvref_t<decltype(cov)>;
+                using JacStateT   = typename JacobianT::StateType;
+                using CovStateT   = typename CovarianceT::StateType;
+
+                static constexpr auto jacFrame = JacobianT::frame;
+                static constexpr auto covFrame = CovarianceT::frame;
+
+                const auto jacMat = jac.force_to_element_matrix();
+                const auto covMat = cov.force_to_element_matrix();
+
+                if constexpr (IsSameDerivedType<JacStateT, Cartesian<jacFrame>> &&
+                              IsSameDerivedType<CovStateT, Cartesian<covFrame>>) {
+
+                    const auto result = jacMat * covMat + covMat * jacMat.transpose();
+
+                    return CartesianCovarianceRate<jacFrame>(result);
+                }
+                else if constexpr (IsSameDerivedType<JacStateT, Keplerian<jacFrame>> &&
+                                   IsSameDerivedType<CovStateT, Keplerian<covFrame>>) {
+
+                    const auto result = jacMat * covMat + covMat * jacMat.transpose();
+
+                    return KeplerianCovarianceRate<jacFrame>(result);
+                }
+                else if constexpr (IsSameDerivedType<JacStateT, Equinoctial<jacFrame>> &&
+                                   IsSameDerivedType<CovStateT, Equinoctial<covFrame>>) {
+
+                    const auto result = jacMat * covMat + covMat * jacMat.transpose();
+
+                    return EquinoctialCovarianceRate<jacFrame>(result);
+                }
+                else {
+                    throw std::runtime_error("Unsupported Jacobian state type for covariance rate computation.");
+                }
+            },
+            jacobian.extract(),
+            covariance.extract()
         );
     }
 
@@ -314,4 +487,22 @@ TEST_F(JacobianTest, Stream)
     exp.str("");
     exp << get_equinoctial_jacobian();
     ASSERT_EQ(ss.str(), exp.str());
+}
+
+TEST_F(JacobianTest, CovarianceRateComputation)
+{
+    Jacobian jacobian     = get_cartesian_jacobian();
+    Covariance covariance = get_cartesian_covariance();
+
+    CovarianceRate rate = calculate_covariance_rate(jacobian, covariance);
+
+    jacobian   = get_keplerian_jacobian();
+    covariance = get_keplerian_covariance();
+
+    rate = calculate_covariance_rate(jacobian, covariance);
+
+    jacobian   = get_equinoctial_jacobian();
+    covariance = get_equinoctial_covariance();
+
+    rate = calculate_covariance_rate(jacobian, covariance);
 }

@@ -124,6 +124,15 @@ class EquationsOfMotion {
     virtual Jacobian compute_jacobian(const State& state, const Vehicle& vehicle) const;
 
     /**
+     * @brief Computes the covariance rate given a Jacobian and a covariance matrix.
+     *
+     * @param jacobian The Jacobian matrix of the state dynamics.
+     * @param covariance The covariance matrix of the state.
+     * @return CovarianceRate The computed covariance rate matrix.
+     */
+    CovarianceRate compute_covariance_rate(const Jacobian& jacobian, const Covariance& covariance) const;
+
+    /**
      * @brief Computes the process noise matrix for the state dynamics.
      *
      * @param state The current state of the vehicle.
