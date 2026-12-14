@@ -236,14 +236,6 @@ class Attitude {
   private:
     BodyQuaternion _orientation;          //!< Variant holding the orientation
     BodyAngleVelocities _angularVelocity; //!< Variant holding the orientation partials
-
-    /**
-     * @brief Creates an Attitude object from a vector of Unitless values.
-     *
-     * @param vec The vector of Unitless values.
-     * @return Attitude The created Attitude object.
-     */
-    static Attitude from_double_vector(const std::vector<double>& vec);
 };
 
 /**

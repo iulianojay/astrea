@@ -139,5 +139,51 @@ concept HasGetName = requires(const T event) {
 template <typename T, typename U>
 concept IsSameUnderlyingType = std::is_same_v<std::remove_cvref_t<T>, std::remove_cvref_t<U>>;
 
+/**
+ * @brief Concept to check if a type is frame-aware.
+ *
+ * @tparam T The type to check.
+ */
+template <typename T>
+concept IsFrameAware = requires { T::frame; } && IsFrame<decltype(T::frame)>;
+
+/**
+ * @brief Concept to check if a type has a nested Self<U> type.
+ *
+ * @tparam T The type to check.
+ * @tparam U The template parameter for the Self type.
+ */
+template <typename T, auto frame>
+concept HasIntrospectionTag = requires {
+    typename T::template Self<frame>; // Check if T has a nested type Self<frame>
+};
+
+/**
+ * @brief Concept to check if two CTRP types have the same derived type for a given frame.
+ *
+ * @tparam T The first derived type to check.
+ * @tparam U The second derived type to check.
+ * @tparam frame The frame to check the derived types against.
+ */
+template <typename T, typename U, auto frame>
+concept IsSameDerivedTypeImpl = requires {
+    typename T::template Self<frame>;
+    typename U::template Self<frame>;
+    requires std::same_as<typename T::template Self<frame>, typename U::template Self<frame>>;
+};
+
+/**
+ * @brief Concept to check if two CTRP types have the same derived type.
+ *
+ * @tparam Derived_T The first derived type to check.
+ * @tparam Derived_U The second derived type to check.
+ */
+template <typename Derived_T, typename Derived_U>
+concept IsSameDerivedType = requires {
+    requires IsFrameAware<Derived_T> && IsFrameAware<Derived_U>;
+    requires HasIntrospectionTag<Derived_T, Derived_T::frame> && HasIntrospectionTag<Derived_U, Derived_U::frame>;
+    requires IsSameDerivedTypeImpl<Derived_T, Derived_U, Derived_T::frame>;
+};
+
 } // namespace astro
 } // namespace astrea

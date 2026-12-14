@@ -43,8 +43,6 @@ struct MyVehicleState {
     // comparing relative errors values during propagation.
     std::vector<double> force_to_double_vector() const { return { fuelMass.numerical_value_in(fuelMass.unit) }; }
 
-    static MyVehicleState from_double_vector(const std::vector<double>& vec) { return { vec.at(0) * kg }; }
-
     // The UDS requires basic arithmetic and comparison operations
     MyVehicleState operator+(const MyVehicleState& other) const { return { fuelMass + other.fuelMass }; }
     MyVehicleState& operator+=(const MyVehicleState& other)
@@ -96,8 +94,6 @@ struct MyVehicleStatePartial {
     {
         return { massFlowRate.numerical_value_in(massFlowRate.unit) };
     }
-
-    static MyVehicleStatePartial from_double_vector(const std::vector<double>& vec) { return { vec.at(0) * kg / s }; }
 
     MyVehicleStatePartial operator+(const MyVehicleStatePartial& other) const
     {

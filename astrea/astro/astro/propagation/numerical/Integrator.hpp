@@ -54,6 +54,7 @@ struct IntegratorSettings {
     Time initialTimeStep  = 1.0 * mp_units::si::unit_symbols::s;  //!< Initial timestep for the integrator
     bool useFixedStep     = false;                                //!< Flag to indicate whether to use a fixed timestep
     Time fixedTimeStep    = 30.0 * mp_units::si::unit_symbols::s; //!< Fixed timestep to use if useFixedStep is true
+    bool propagateStm     = false; //!< Flag to indicate whether to propagate the State Transition Matrix (STM)
 };
 
 /**
@@ -82,7 +83,8 @@ class Integrator {
         _timeStepInitial(settings.initialTimeStep),
         _stepMethod(settings.stepMethod),
         _useFixedStep(settings.useFixedStep),
-        _fixedTimeStep(settings.fixedTimeStep)
+        _fixedTimeStep(settings.fixedTimeStep),
+        _propagateStm(settings.propagateStm)
     {
     }
 
@@ -308,6 +310,9 @@ class Integrator {
     EventDetector _eventDetector;
     Schedule _schedule;
     std::vector<StepWatcher> _stepWatchers;
+
+    // Propagate STM
+    bool _propagateStm = false; //!< Flag to indicate if the state transition matrix (STM) should be propagated along with the state
 
     /**
      * @brief Propagate the state of a vehicle from its current epoch to a specified end epoch using the given equations of motion.

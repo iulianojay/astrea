@@ -24,6 +24,7 @@ using namespace astro;
 using namespace mp_units;
 using mp_units::si::unit_symbols::deg;
 using mp_units::si::unit_symbols::km;
+using mp_units::si::unit_symbols::m;
 using mp_units::si::unit_symbols::rad;
 using mp_units::si::unit_symbols::s;
 
@@ -448,4 +449,29 @@ TEST_F(ElementMatrixTest, CombineColumns)
     ASSERT_EQ(C.get<3>(), 3.0);
     ASSERT_EQ(C.get<4>(), 4.0);
     ASSERT_EQ(C.get<5>(), 6.0);
+}
+
+TEST_F(ElementMatrixTest, Stream)
+{
+    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+    std::ostringstream oss;
+    oss << A;
+    std::cout << A << std::endl;
+    ASSERT_EQ(oss.str(), "|1, 2|\n|3, 4|");
+
+    ElementMatrix<2, 3, Distance, Unitless, Angle, Angle, Angle, Angle> B{ Distance{ 1.0 * km }, Unitless{ 1.0 * one },
+                                                                           Angle(1.0 * rad),     Angle(2.0 * rad),
+                                                                           Angle(3.0 * rad),     Angle(4.0 * rad) };
+    std::ostringstream oss2;
+    oss2 << B;
+    std::cout << B << std::endl;
+    ASSERT_EQ(oss2.str(), "|1 km , 1    , 1 rad|\n|2 rad, 3 rad, 4 rad|");
+
+    ElementMatrix<2, 3, Distance, Unitless, Angle, Angle, Angle, Angle> C{ Distance{ 1.0 * m }, Unitless{ 1.0 * one },
+                                                                           Angle(1.0 * deg),    Angle(2.0 * deg),
+                                                                           Angle(3.0 * deg),    Angle(4.0 * deg) };
+    std::ostringstream oss3;
+    oss3 << C;
+    std::cout << C << std::endl;
+    ASSERT_EQ(oss3.str(), "|0.001 km     , 1            , 0.0174533 rad|\n|0.0349066 rad, 0.0523599 rad, 0.0698132 rad|");
 }

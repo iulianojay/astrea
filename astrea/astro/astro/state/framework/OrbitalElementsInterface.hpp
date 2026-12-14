@@ -31,9 +31,9 @@ namespace astro {
 
 template <typename T>
 concept IsOrbitalElementsImpl = requires {
-    typename T::ArrayType;
-    typename T::OrbitalElementsTag;
-    requires IsFrame<std::remove_cvref_t<decltype(T::frame)>>;
+    typename T::OrbitalElementsTag; //!< Ensure we inherit from OrbitalElementsInterface
+    typename T::ArrayType;          //!< Ensure we have an underlying array type
+    requires IsFrameAware<T>;       //!< Check if T is frame-aware.
 };
 
 template <typename Derived_T, typename Derived_U>
@@ -368,17 +368,6 @@ class OrbitalElementsInterface {
      * @return A std::vector<double> representing the flattened version of the original array.
      */
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
-
-    /**
-     * @brief Create a Derived_T from a std::vector of doubles.
-     *
-     * @param vec The std::vector<double> to convert.
-     * @return A new Derived_T representing the elements in the vector.
-     */
-    inline constexpr static Derived_T from_double_vector(const std::vector<double>& vec)
-    {
-        return Derived_T{ ArrayType::from_double_vector(vec) };
-    }
 
     /**
      * @brief Interpolates between two OrbitalElementsInterface states at a given time.

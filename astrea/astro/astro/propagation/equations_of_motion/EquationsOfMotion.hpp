@@ -115,14 +115,31 @@ class EquationsOfMotion {
     void set_user_defined_state_partial_function(const UdsPartialFunc& func) { udsPartialFunc = func; }
 
     /**
-     * @brief Computes the state transition matrix (STM).
+     * @brief Computes the continuous-time Jacobian of the state dynamics.
      *
-     * @param date The current date for which the STM is being computed.
      * @param state The current state of the vehicle.
-     * @param vehicle The vehicle for which the STM is being computed.
-     * @return StateTransitionMatrix The computed state transition matrix.
+     * @param vehicle The vehicle for which the Jacobian is being computed.
+     * @return Jacobian The computed state Jacobian matrix.
      */
-    virtual StateTransitionMatrix compute_stm(const State& state, const Vehicle& vehicle) const;
+    virtual Jacobian compute_jacobian(const State& state, const Vehicle& vehicle) const;
+
+    /**
+     * @brief Computes the covariance rate given a Jacobian and a covariance matrix.
+     *
+     * @param jacobian The Jacobian matrix of the state dynamics.
+     * @param covariance The covariance matrix of the state.
+     * @return CovarianceRate The computed covariance rate matrix.
+     */
+    CovarianceRate compute_covariance_rate(const Jacobian& jacobian, const Covariance& covariance) const;
+
+    /**
+     * @brief Computes the process noise matrix for the state dynamics.
+     *
+     * @param state The current state of the vehicle.
+     * @param vehicle The vehicle for which the process noise is being computed.
+     * @return Covariance The computed process noise matrix.
+     */
+    virtual CovarianceRate compute_process_noise(const State& state, const Vehicle& vehicle) const;
 
     /**
      * @brief Returns the expected set of orbital elements for this method.

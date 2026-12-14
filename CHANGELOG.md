@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- [FEATURE] (#60) covariance propagation ([#239](../../pull/239))
 - [IMPROVEMENT] Exact access windows and Trace performance, outputs and docs (#0) ([#238](../../pull/238))
 - [BUGFIX] Throw on failed Date string parsing (#0) ([#236](../../pull/236))
 - [CHORE]: Bump the all-deps group across 1 directory with 8 updates ([#237](../../pull/237))

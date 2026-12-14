@@ -11,6 +11,7 @@
  * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include "astro/astro.fwd.hpp"
 #include <gtest/gtest.h>
 
 #include <ostream>
@@ -21,11 +22,12 @@
 
 #include <astro/platforms/Vehicle.hpp>
 #include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>
-#include <astro/propagation/equations_of_motion/StateTransitionMatrix.hpp>
+#include <astro/propagation/equations_of_motion/TwoBody.hpp>
 #include <astro/propagation/force_models/ForceModel.hpp>
 #include <astro/propagation/force_models/Perturbation.hpp>
 #include <astro/state/State.hpp>
 #include <astro/state/attitude/Attitude.hpp>
+#include <astro/state/dynamics/StateTransitionMatrix.hpp>
 #include <astro/state/orbital_elements/Cartesian.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
 #include <astro/systems/system_utilities.hpp>
@@ -47,13 +49,6 @@ struct MockUserDefinedStatePartialPayload {
     std::vector<double> values{ 0.0, 0.0 };
 
     std::vector<double> force_to_double_vector() const { return values; }
-
-    static MockUserDefinedStatePartialPayload from_double_vector(const std::vector<double>& vec)
-    {
-        MockUserDefinedStatePartialPayload out;
-        out.values = vec;
-        return out;
-    }
 
     MockUserDefinedStatePartialPayload operator+(const MockUserDefinedStatePartialPayload& other) const
     {
@@ -97,13 +92,6 @@ struct MockUserDefinedStatePayload {
     std::vector<double> values{ 1.0, 2.0 };
 
     std::vector<double> force_to_double_vector() const { return values; }
-
-    static MockUserDefinedStatePayload from_double_vector(const std::vector<double>& vec)
-    {
-        MockUserDefinedStatePayload out;
-        out.values = vec;
-        return out;
-    }
 
     MockUserDefinedStatePayload operator+(const MockUserDefinedStatePayload& other) const
     {
@@ -205,6 +193,47 @@ class EquationsOfMotionTest : public testing::Test {
         // Set up test state with basic Cartesian<frames::primary> elements
         cart  = make_orbit_preset<Cartesian<frames::primary>>(OrbitPreset::LEO, get_mu<frames::primary.origin>());
         state = State(cart, epoch);
+
+        covariance = CartesianCovariance<frames::primary>(
+            1.0e-2 * pow<2>(km),
+            0.0 * pow<2>(km),
+            0.0 * pow<2>(km),
+            2.0e-6 * pow<2>(km) / s,
+            0.0 * pow<2>(km) / s,
+            0.0 * pow<2>(km) / s,
+            0.0 * pow<2>(km),
+            1.0e-2 * pow<2>(km),
+            0.0 * pow<2>(km),
+            0.0 * pow<2>(km) / s,
+            2.0e-6 * pow<2>(km) / s,
+            0.0 * pow<2>(km) / s,
+            0.0 * pow<2>(km),
+            0.0 * pow<2>(km),
+            1.0e-2 * pow<2>(km),
+            0.0 * pow<2>(km) / s,
+            0.0 * pow<2>(km) / s,
+            2.0e-6 * pow<2>(km) / s,
+            2.0e-6 * pow<2>(km) / s,
+            0.0 * pow<2>(km) / s,
+            0.0 * pow<2>(km) / s,
+            1.0e-8 * pow<2>(km / s),
+            0.0 * pow<2>(km / s),
+            0.0 * pow<2>(km / s),
+            0.0 * pow<2>(km) / s,
+            2.0e-6 * pow<2>(km) / s,
+            0.0 * pow<2>(km) / s,
+            0.0 * pow<2>(km / s),
+            1.0e-8 * pow<2>(km / s),
+            0.0 * pow<2>(km / s),
+            0.0 * pow<2>(km) / s,
+            0.0 * pow<2>(km) / s,
+            2.0e-6 * pow<2>(km) / s,
+            0.0 * pow<2>(km / s),
+            0.0 * pow<2>(km / s),
+            1.0e-8 * pow<2>(km / s)
+        );
+        stateWithCovariance = state;
+        stateWithCovariance.set_covariance(covariance);
     }
 
     const Unitless REL_TOL = 1.0e-6;
@@ -215,7 +244,9 @@ class EquationsOfMotionTest : public testing::Test {
     Vehicle vehicle;
     Date epoch;
     Cartesian<frames::primary> cart;
+    CartesianCovariance<frames::primary> covariance;
     State state;
+    State stateWithCovariance;
     MockEquationsOfMotion eomDefault;
     MockEquationsOfMotion eomWithForces{ forceModel };
 };
@@ -230,6 +261,13 @@ int main(int argc, char** argv)
 TEST_F(EquationsOfMotionTest, DefaultConstructor) { ASSERT_NO_THROW(MockEquationsOfMotion()); }
 
 TEST_F(EquationsOfMotionTest, ConstructorWithForceModel) { ASSERT_NO_THROW(MockEquationsOfMotion(forceModel)); }
+
+TEST_F(EquationsOfMotionTest, Clone)
+{
+    std::unique_ptr<EquationsOfMotion> clone = eomDefault.clone();
+    ASSERT_TRUE(clone != nullptr);
+    ASSERT_EQ(clone->get_expected_set_id(), eomDefault.get_expected_set_id());
+}
 
 // Test get_expected_set_id method
 TEST_F(EquationsOfMotionTest, GetExpectedSetId)
@@ -399,9 +437,28 @@ TEST_F(EquationsOfMotionTest, ComputeUserDefinedStatePartialsCanBeOverridden)
     EXPECT_DOUBLE_EQ(vectorResult[7], 7.0);
 }
 
-TEST_F(EquationsOfMotionTest, Clone)
+TEST_F(EquationsOfMotionTest, ComputeCovariancePartialWithoutStm)
 {
-    std::unique_ptr<EquationsOfMotion> clone = eomDefault.clone();
-    ASSERT_TRUE(clone != nullptr);
-    ASSERT_EQ(clone->get_expected_set_id(), eomDefault.get_expected_set_id());
+    StatePartial partial;
+    TwoBody eoms;
+    ASSERT_NO_THROW(partial = eoms(stateWithCovariance, vehicle));
+
+    const auto covPartial = partial.get_covariance_rate();
+
+    // TODO: We need to actually test these outputs somehow
+}
+
+TEST_F(EquationsOfMotionTest, ComputeCovariancePartialWithStm)
+{
+    stateWithCovariance.initialize_stm();
+
+    StatePartial partial;
+    TwoBody eoms;
+    ASSERT_NO_THROW(partial = eoms(stateWithCovariance, vehicle));
+
+    const auto covPartial = partial.get_covariance_rate();
+
+    const auto stmPartial = partial.get_stm_rate();
+
+    // TODO: We need to actually test these outputs somehow
 }

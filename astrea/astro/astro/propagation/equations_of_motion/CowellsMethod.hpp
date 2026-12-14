@@ -61,13 +61,13 @@ class CowellsMethod : public EquationsOfMotion {
     ) const override;
 
     /**
-     * @brief Computes the state transition matrix (STM) using Cowell's method.
+     * @brief Computes the continuous-time Jacobian using Cowell's method.
      *
      * @param state The current state of the vehicle.
-     * @param vehicle The vehicle for which the STM is being computed.
-     * @return StateTransitionMatrix The computed state transition matrix.
+     * @param vehicle The vehicle for which the Jacobian is being computed.
+     * @return Jacobian The computed dynamics Jacobian.
      */
-    StateTransitionMatrix compute_stm(const State& state, const Vehicle& vehicle) const override;
+    Jacobian compute_jacobian(const State& state, const Vehicle& vehicle) const override;
 
     /**
      * @brief Returns the expected set of orbital elements for this method.

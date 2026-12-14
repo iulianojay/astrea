@@ -13,16 +13,20 @@
 
 #include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>
 
+#include <cmath>
 #include <optional>
+#include <utility>
 
+#include <gcem.hpp>
+#include <mp-units/math.h>
 #include <mp-units/systems/si.h>
 
 #include <astro/platforms/Vehicle.hpp>
-#include <astro/propagation/equations_of_motion/StateTransitionMatrix.hpp>
 #include <astro/propagation/force_models/ForceModel.hpp>
 #include <astro/propagation/force_models/Perturbation.hpp>
 #include <astro/state/State.hpp>
 #include <astro/state/attitude/Attitude.hpp>
+#include <astro/state/dynamics.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <astro/types/typedefs.hpp>
@@ -35,6 +39,88 @@ using mp_units::si::unit_symbols::s;
 
 namespace astrea {
 namespace astro {
+
+namespace {
+
+// TODO: Clean up this malarky
+template <typename StateT>
+struct JacobianTypeFor;
+
+template <IsFrame auto frame>
+struct JacobianTypeFor<Cartesian<frame>> {
+    using type = CartesianJacobian<frame>;
+};
+
+template <IsFrame auto frame>
+struct JacobianTypeFor<Keplerian<frame>> {
+    using type = KeplerianJacobian<frame>;
+};
+
+template <IsFrame auto frame>
+struct JacobianTypeFor<Equinoctial<frame>> {
+    using type = EquinoctialJacobian<frame>;
+};
+
+template <typename StateT>
+struct PartialTypeFor;
+
+template <IsFrame auto frame>
+struct PartialTypeFor<Cartesian<frame>> {
+    using type = CartesianPartial<frame>;
+};
+
+template <IsFrame auto frame>
+struct PartialTypeFor<Keplerian<frame>> {
+    using type = KeplerianPartial<frame>;
+};
+
+template <IsFrame auto frame>
+struct PartialTypeFor<Equinoctial<frame>> {
+    using type = EquinoctialPartial<frame>;
+};
+
+/**
+ * @brief Fills a single column of the Jacobian matrix using finite differences.
+ *
+ * @tparam col The column index to fill.
+ * @tparam StateT The type of the orbital elements.
+ * @tparam JacobianT The type of the Jacobian matrix.
+ * @tparam EvalPartial A callable that evaluates the partial derivatives.
+ * @param elements0 The current orbital elements.
+ * @param jacobian The Jacobian matrix to fill.
+ * @param eval_partial A callable that evaluates the partial derivatives.
+ */
+template <std::size_t col, typename StateT, typename JacobianT, typename EvalPartial>
+void fill_jacobian_column(const StateT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial)
+{
+    static constexpr const double cbrtEps = gcem::pow(std::numeric_limits<double>::epsilon(), 1.0 / 3.0);
+
+    StateT elementsPlus  = elements0;
+    StateT elementsMinus = elements0;
+
+    using ElemenT      = std::remove_cvref_t<decltype(elements0.template get<col>())>;
+    const ElemenT x0   = elements0.template get<col>();
+    const ElemenT step = cbrtEps * max(1.0 * ElemenT::unit, abs(x0));
+    const auto twoStep = 2.0 * step;
+
+    elementsPlus.template get<col>() += step;
+    elementsMinus.template get<col>() -= step;
+
+    const auto fPlus  = eval_partial(elementsPlus);
+    const auto fMinus = eval_partial(elementsMinus);
+
+    [&]<std::size_t... row>(std::index_sequence<row...>) {
+        ((jacobian.template get<row, col>() = (fPlus.template get<row>() - fMinus.template get<row>()) / twoStep), ...);
+    }(std::make_index_sequence<JacobianT::size>{});
+}
+
+template <typename StateT, typename JacobianT, typename EvalPartial, std::size_t... col>
+void fill_jacobian(const StateT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial, std::index_sequence<col...>)
+{
+    (fill_jacobian_column<col>(elements0, jacobian, eval_partial), ...);
+}
+
+} // namespace
 
 EquationsOfMotion::EquationsOfMotion(const ForceModel& forces) :
     forces(forces)
@@ -64,7 +150,26 @@ StatePartial EquationsOfMotion::operator()(const State& state, const Vehicle& ve
             std::optional<UserDefinedStatePartial>(compute_user_defined_state_partials(state, vehicle, perts, control)) :
             std::nullopt;
 
-    return StatePartial(state.get_epoch(), dynamics, kinematics, udsPartial);
+    // STM and Covariance
+    std::optional<Jacobian> jacobian                 = std::nullopt;
+    std::optional<StateTransitionMatrixRate> stmRate = std::nullopt;
+    if (state.has_stm()) {
+        jacobian        = compute_jacobian(state, vehicle);
+        const auto& stm = state.get_stm().value();
+        stmRate         = jacobian.value() * stm;
+    }
+
+    std::optional<CovarianceRate> covRate = std::nullopt;
+    if (state.has_covariance()) {
+        const auto& covarianceContainer = state.get_covariance().value();
+        const auto jacobianContainer    = jacobian.has_value() ? jacobian.value() : compute_jacobian(state, vehicle);
+
+        const auto naturalCovRate = compute_covariance_rate(jacobianContainer, covarianceContainer);
+        const auto noise          = compute_process_noise(state, vehicle);
+        covRate                   = naturalCovRate + noise;
+    }
+
+    return StatePartial(state.get_epoch(), dynamics, kinematics, udsPartial, stmRate, covRate);
 }
 
 AttitudePartials EquationsOfMotion::compute_kinematics(
@@ -103,10 +208,91 @@ UserDefinedStatePartial
     }
 }
 
-StateTransitionMatrix EquationsOfMotion::compute_stm(const State& state, const Vehicle& vehicle) const
+Jacobian EquationsOfMotion::compute_jacobian(const State& state, const Vehicle& vehicle) const
 {
-    // Default to numerical STM using finite differences if not overridden by the specific equations of motion implementation
-    return StateTransitionMatrix(*this, state, vehicle);
+    return std::visit(
+        [&](const auto& elements) -> Jacobian {
+            using StateT = std::remove_cvref_t<decltype(elements)>;
+
+            using JacobianT = typename JacobianTypeFor<StateT>::type;
+            using PartialT  = typename PartialTypeFor<StateT>::type;
+
+            const auto eval_partial = [&](const StateT& perturbedElements) -> PartialT {
+                State perturbedState = state;
+                perturbedState.set_elements(perturbedElements);
+
+                const Perturbation perts   = forces.compute_perturbations(perturbedState, vehicle);
+                const Perturbation control = vehicle.get_control_authority(perturbedState);
+                const OrbitalElementPartials partials = compute_dynamics(perturbedState, vehicle, perts.force, control.force);
+
+                if (!std::holds_alternative<PartialT>(partials.extract())) {
+                    throw std::runtime_error("Dynamics partial type does not match the state element type.");
+                }
+                return std::get<PartialT>(partials.extract());
+            };
+
+            JacobianT jacobian;
+            fill_jacobian(elements, jacobian, eval_partial, std::make_index_sequence<JacobianT::size>{});
+            return jacobian;
+        },
+        state.get_elements().extract()
+    );
+}
+
+CovarianceRate EquationsOfMotion::compute_covariance_rate(const Jacobian& jacobian, const Covariance& covariance) const
+{
+    // We can't really hide this visit inside the multiplication operators because we need to compute the
+    // transpose of the Jacobian, which is not a jacobian.
+    return std::visit(
+        [&](const auto& jac, const auto& cov) -> CovarianceRate {
+            using JacobianT   = std::remove_cvref_t<decltype(jac)>;
+            using CovarianceT = std::remove_cvref_t<decltype(cov)>;
+            using JacStateT   = typename JacobianT::StateType;
+            using CovStateT   = typename CovarianceT::StateType;
+
+            static constexpr auto jacFrame = JacobianT::frame;
+            static constexpr auto covFrame = CovarianceT::frame;
+
+            static_assert(equivalent(jacFrame, covFrame), "Cannot multiply Jacobian and Covariance from different frames.");
+
+            // Compute the covariance rate using the formula: dP/dt = J*P + P*J^T + Q, where J is the Jacobian,
+            // P is the covariance, and Q is the process noise. The downcasts to the element matrices are safe
+            // here because we have already checked that the types and frames match.
+            const auto jacMat = jac.force_to_element_matrix();
+            const auto covMat = cov.force_to_element_matrix();
+            if constexpr (IsSameDerivedType<JacStateT, Cartesian<jacFrame>> && IsSameDerivedType<CovStateT, Cartesian<covFrame>>) {
+
+                const auto result = jacMat * covMat + covMat * jacMat.transpose();
+
+                return CartesianCovarianceRate<jacFrame>(result);
+            }
+            else if constexpr (IsSameDerivedType<JacStateT, Keplerian<jacFrame>> &&
+                               IsSameDerivedType<CovStateT, Keplerian<covFrame>>) {
+
+                const auto result = jacMat * covMat + covMat * jacMat.transpose();
+
+                return KeplerianCovarianceRate<jacFrame>(result);
+            }
+            else if constexpr (IsSameDerivedType<JacStateT, Equinoctial<jacFrame>> &&
+                               IsSameDerivedType<CovStateT, Equinoctial<covFrame>>) {
+
+                const auto result = jacMat * covMat + covMat * jacMat.transpose();
+
+                return EquinoctialCovarianceRate<jacFrame>(result);
+            }
+            else {
+                throw std::runtime_error("Unsupported Jacobian state type for covariance rate computation.");
+            }
+        },
+        jacobian.extract(),
+        covariance.extract()
+    );
+}
+
+CovarianceRate EquationsOfMotion::compute_process_noise(const State& state, const Vehicle& vehicle) const
+{
+    // Compute the process noise matrix based on the current state and vehicle, somehow
+    return CovarianceRate(); // Placeholder implementation, replace with actual computation
 }
 
 } // namespace astro

@@ -20,7 +20,6 @@
 
 #include <tuple>
 #include <type_traits>
-#include <utility>
 
 namespace astrea {
 namespace astro {
@@ -154,6 +153,37 @@ concept IsUniform = std::is_same_v<std::tuple<first, rest...>, std::tuple<rest..
  */
 template <std::size_t n_row, std::size_t n_col>
 concept IsElementVector = (n_row == 1 || n_col == 1);
+
+/**
+ * @brief Helper function to check if the dot products of two ElementMatrix types are uniform.
+ *
+ * @tparam T The first ElementMatrix type.
+ * @tparam U The second ElementMatrix type.
+ * @tparam idx The indices of the elements in the ElementMatrix types.
+ * @return true if the dot products are uniform, false otherwise.
+ */
+template <class T, class U, std::size_t... idx>
+consteval bool uniform_dot_products_impl(std::index_sequence<idx...>)
+{
+    using FirstProduct =
+        std::remove_cvref_t<decltype(std::declval<const T&>().template get<0>() * std::declval<const U&>().template get<0>())>;
+
+    return (
+        std::same_as<
+            FirstProduct,
+            std::remove_cvref_t<decltype(std::declval<const T&>().template get<idx>() * std::declval<const U&>().template get<idx>())>> &&
+        ...
+    );
+}
+
+/**
+ * @brief Concept to check if the dot products of two ElementMatrix types are uniform.
+ *
+ * @tparam T The first ElementMatrix type.
+ * @tparam U The second ElementMatrix type.
+ */
+template <class T, class U>
+concept DotProductResultIsUniform = (T::size > 0) && uniform_dot_products_impl<T, U>(std::make_index_sequence<T::size>{});
 
 } // namespace astro
 } // namespace astrea
