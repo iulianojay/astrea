@@ -14,10 +14,11 @@
 #include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>
 
 #include <cmath>
-#include <mp-units/math.h>
 #include <optional>
 #include <utility>
 
+#include <gcem.hpp>
+#include <mp-units/math.h>
 #include <mp-units/systems/si.h>
 
 #include <astro/platforms/Vehicle.hpp>
@@ -41,7 +42,8 @@ namespace astro {
 
 namespace {
 
-template <typename ElemT>
+// TODO: Clean up this malarky
+template <typename StateT>
 struct JacobianTypeFor;
 
 template <IsFrame auto frame>
@@ -59,7 +61,7 @@ struct JacobianTypeFor<Equinoctial<frame>> {
     using type = EquinoctialJacobian<frame>;
 };
 
-template <typename ElemT>
+template <typename StateT>
 struct PartialTypeFor;
 
 template <IsFrame auto frame>
@@ -77,34 +79,43 @@ struct PartialTypeFor<Equinoctial<frame>> {
     using type = EquinoctialPartial<frame>;
 };
 
-template <std::size_t col, typename ElemT, typename JacobianT, typename EvalPartial>
-void fill_jacobian_column(const ElemT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial)
+/**
+ * @brief Fills a single column of the Jacobian matrix using finite differences.
+ *
+ * @tparam col The column index to fill.
+ * @tparam StateT The type of the orbital elements.
+ * @tparam JacobianT The type of the Jacobian matrix.
+ * @tparam EvalPartial A callable that evaluates the partial derivatives.
+ * @param elements0 The current orbital elements.
+ * @param jacobian The Jacobian matrix to fill.
+ * @param eval_partial A callable that evaluates the partial derivatives.
+ */
+template <std::size_t col, typename StateT, typename JacobianT, typename EvalPartial>
+void fill_jacobian_column(const StateT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial)
 {
-    constexpr Unitless relPerturbation = 1.0e-8 * one;
+    static constexpr const double cbrtEps = gcem::pow(std::numeric_limits<double>::epsilon(), 1.0 / 3.0);
 
-    ElemT elementsPlus  = elements0;
-    ElemT elementsMinus = elements0;
+    StateT elementsPlus  = elements0;
+    StateT elementsMinus = elements0;
 
-    using ElemScalar         = std::remove_cvref_t<decltype(elements0.template get<col>())>;
-    const ElemScalar x0      = elements0.template get<col>();
-    const ElemScalar absStep = 1.0e-8 * ElemScalar::unit;
-    const ElemScalar dsi     = abs(x0) * relPerturbation + absStep;
+    using ElemenT      = std::remove_cvref_t<decltype(elements0.template get<col>())>;
+    const ElemenT x0   = elements0.template get<col>();
+    const ElemenT step = cbrtEps * max(1.0 * ElemenT::unit, abs(x0));
+    const auto twoStep = 2.0 * step;
 
-    elementsPlus.template get<col>() += dsi;
-    elementsMinus.template get<col>() -= dsi;
-
-    const auto twoDsi = elementsPlus.template get<col>() - elementsMinus.template get<col>();
+    elementsPlus.template get<col>() += step;
+    elementsMinus.template get<col>() -= step;
 
     const auto fPlus  = eval_partial(elementsPlus);
     const auto fMinus = eval_partial(elementsMinus);
 
     [&]<std::size_t... row>(std::index_sequence<row...>) {
-        ((jacobian.template get<row, col>() = (fPlus.template get<row>() - fMinus.template get<row>()) / twoDsi), ...);
+        ((jacobian.template get<row, col>() = (fPlus.template get<row>() - fMinus.template get<row>()) / twoStep), ...);
     }(std::make_index_sequence<JacobianT::size>{});
 }
 
-template <typename ElemT, typename JacobianT, typename EvalPartial, std::size_t... col>
-void fill_jacobian(const ElemT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial, std::index_sequence<col...>)
+template <typename StateT, typename JacobianT, typename EvalPartial, std::size_t... col>
+void fill_jacobian(const StateT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial, std::index_sequence<col...>)
 {
     (fill_jacobian_column<col>(elements0, jacobian, eval_partial), ...);
 }
@@ -201,19 +212,17 @@ Jacobian EquationsOfMotion::compute_jacobian(const State& state, const Vehicle& 
 {
     return std::visit(
         [&](const auto& elements) -> Jacobian {
-            using ElemT = std::remove_cvref_t<decltype(elements)>;
+            using StateT = std::remove_cvref_t<decltype(elements)>;
 
-            using JacobianT = typename JacobianTypeFor<ElemT>::type;
-            using PartialT  = typename PartialTypeFor<ElemT>::type;
+            using JacobianT = typename JacobianTypeFor<StateT>::type;
+            using PartialT  = typename PartialTypeFor<StateT>::type;
 
-            const auto eval_partial = [&](const ElemT& perturbedElements) -> PartialT {
+            const auto eval_partial = [&](const StateT& perturbedElements) -> PartialT {
                 State perturbedState = state;
                 perturbedState.set_elements(perturbedElements);
 
-                const Perturbation perts =
-                    (forces.size() > 0) ? forces.compute_perturbations(perturbedState, vehicle) : Perturbation();
+                const Perturbation perts   = forces.compute_perturbations(perturbedState, vehicle);
                 const Perturbation control = vehicle.get_control_authority(perturbedState);
-
                 const OrbitalElementPartials partials = compute_dynamics(perturbedState, vehicle, perts.force, control.force);
 
                 if (!std::holds_alternative<PartialT>(partials.extract())) {
@@ -224,7 +233,7 @@ Jacobian EquationsOfMotion::compute_jacobian(const State& state, const Vehicle& 
 
             JacobianT jacobian;
             fill_jacobian(elements, jacobian, eval_partial, std::make_index_sequence<JacobianT::size>{});
-            return Jacobian(jacobian);
+            return jacobian;
         },
         state.get_elements().extract()
     );

@@ -534,6 +534,44 @@ class StatePartial {
     const Date& get_epoch() const { return _epoch; }
 
     /**
+     * @brief Gets the orbital element partials of the state partial.
+     *
+     * @return const OrbitalElementPartials& Reference to the orbital element partials of the state partial.
+     */
+    const OrbitalElementPartials& get_element_partials() const { return _elementPartials; }
+
+    /**
+     * @brief Gets the attitude partial of the state partial.
+     *
+     * @return const std::optional<AttitudePartials>& The optional attitude partial of the state partial.
+     */
+    const std::optional<AttitudePartials>& get_attitude_partial() const { return _attitudePartial; }
+
+    /**
+     * @brief Gets the user-defined state partial of the state partial.
+     *
+     * @return const std::optional<UserDefinedStatePartial>& The optional user-defined state partial of the state partial.
+     */
+    const std::optional<UserDefinedStatePartial>& get_user_defined_state_partial() const
+    {
+        return _userDefinedStatePartial;
+    }
+
+    /**
+     * @brief Gets the state transition matrix rate (STM rate) of the state partial.
+     *
+     * @return const std::optional<StateTransitionMatrixRate>& The optional STM rate of the state partial.
+     */
+    const std::optional<StateTransitionMatrixRate>& get_stm_rate() const { return _stmRate; }
+
+    /**
+     * @brief Gets the covariance rate of the state partial.
+     *
+     * @return const std::optional<CovarianceRate>& The optional covariance rate of the state partial.
+     */
+    const std::optional<CovarianceRate>& get_covariance_rate() const { return _covarianceRate; }
+
+    /**
      * @brief Converts the State to a vector of Unitless values.
      *
      * @return std::vector<Unitless> Vector containing the orbital element partials and attitude partials as unitless values.
