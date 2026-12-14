@@ -205,25 +205,25 @@ TEST_F(CovarianceBaseTest, AdditionSubtraction)
 
     auto sum = covariance1 + covariance2;
 
-    template for (auto _ : { 0 })
-    {
+    auto body = [&]<auto _>() {
         const auto [... f1]  = covariance1.force_to_tuple();
         const auto [... f2]  = covariance2.force_to_tuple();
         const auto [... res] = sum.force_to_tuple();
 
         ASSERT_TRUE((((f1 + f2) == res) && ...));
-    }
+    };
+    body.template operator()<0>();
 
     auto diff = covariance1 - covariance2;
 
-    template for (auto _ : { 0 })
-    {
+    auto body2 = [&]<auto _>() {
         const auto [... f1]  = covariance1.force_to_tuple();
         const auto [... f2]  = covariance2.force_to_tuple();
         const auto [... res] = diff.force_to_tuple();
 
         ASSERT_TRUE((((f1 - f2) == res) && ...));
-    }
+    };
+    body2.template operator()<0>();
 
     covariance1 += covariance2;
     ASSERT_EQ(covariance1, sum);
@@ -239,13 +239,13 @@ TEST_F(CovarianceBaseTest, UnaryNegation)
 
     auto negated = -covariance;
 
-    template for (auto _ : { 0 })
-    {
+    auto body = [&]<auto _>() {
         const auto [... n] = negated.force_to_tuple();
         const auto [... f] = covariance.force_to_tuple();
 
         ASSERT_TRUE((((n == -f) && ...)));
-    }
+    };
+    body.template operator()<0>();
 }
 
 // ---------------------------------------------------------------------------
@@ -257,23 +257,23 @@ TEST_F(CovarianceBaseTest, MultiplicationDivisionByArithmeticScalar)
     EarthCartesianCovariance covariance = get_cartesian_covariance();
 
     auto scaled = covariance * 2.0;
-    template for (auto _ : { 0 })
-    {
+    auto body   = [&]<auto _>() {
         const auto [... s] = scaled.force_to_tuple();
         const auto [... f] = covariance.force_to_tuple();
 
         ASSERT_TRUE((((s == (f * 2.0)) && ...)));
-    }
+    };
+    body.template operator()<0>();
     // NOTE: scalar * state (free function) is not yet provided by Covariance.
 
     auto halved = covariance / 2.0;
-    template for (auto _ : { 0 })
-    {
+    auto body2  = [&]<auto _>() {
         const auto [... h] = halved.force_to_tuple();
         const auto [... f] = covariance.force_to_tuple();
 
         ASSERT_TRUE((((h == (f / 2.0)) && ...)));
-    }
+    };
+    body2.template operator()<0>();
 
     covariance *= 2.0;
     ASSERT_EQ(covariance, scaled);
@@ -289,23 +289,23 @@ TEST_F(CovarianceBaseTest, MultiplicationDivisionByUnitedScalar)
     Distance scale = 2.0 * km;
 
     auto scaledByDist = covariance * scale;
-    template for (auto _ : { 0 })
-    {
+    auto body         = [&]<auto _>() {
         const auto [... s] = scaledByDist.to_tuple(); // Output type is impossible to determine so it decomposes into an element matrix
         const auto [... f] = covariance.force_to_tuple();
 
         ASSERT_TRUE((((s == (f * scale)) && ...)));
-    }
+    };
+    body.template operator()<0>();
     // NOTE: scalar * state (free function) is not yet provided by Covariance.
 
     auto dividedByDist = covariance / scale;
-    template for (auto _ : { 0 })
-    {
+    auto body2         = [&]<auto _>() {
         const auto [... d] = dividedByDist.to_tuple(); // Output type is impossible to determine so it decomposes into an element matrix
         const auto [... f] = covariance.force_to_tuple();
 
         ASSERT_TRUE((((d == (f / scale)) && ...)));
-    }
+    };
+    body2.template operator()<0>();
 }
 
 // ---------------------------------------------------------------------------
