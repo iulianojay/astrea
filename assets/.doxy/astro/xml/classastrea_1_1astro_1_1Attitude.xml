@@ -621,46 +621,13 @@
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="234" column="14" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="108" bodyend="119"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Attitude_1a0d25f729fd1e78b90f95f97b4f9f61c6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classastrea_1_1astro_1_1Attitude_1a635d38fe977977cbeeb183650dd7c2a9" kindref="member">Attitude</ref></type>
-        <definition>Attitude astrea::astro::Attitude::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::Attitude::from_double_vector</qualifiedname>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-<para>Creates an <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> object from a vector of Unitless values. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>vec</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The vector of Unitless values. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> The created <ref refid="classastrea_1_1astro_1_1Attitude" kindref="compound">Attitude</ref> object. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="246" column="21" bodyfile="astrea/astro/astro/state/attitude/Attitude.cpp" bodystart="121" bodyend="129"/>
-      </memberdef>
-    </sectiondef>
     <briefdescription>
 <para>Class representing a set of orientation. </para>
     </briefdescription>
     <detaileddescription>
 <para>This class encapsulates different types of orientation (<ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>, <ref refid="classastrea_1_1astro_1_1EulerAngles" kindref="compound">EulerAngles</ref>, <ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>) and provides methods for conversion, interpolation, and mathematical operations. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="92" column="1" bodyfile="astrea/astro/astro/state/attitude/Attitude.hpp" bodystart="92" bodyend="247"/>
+    <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="92" column="1" bodyfile="astrea/astro/astro/state/attitude/Attitude.hpp" bodystart="92" bodyend="239"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1Attitude_1a2039e4e96e1ba8ed9c5a90717d942990" prot="private" virt="non-virtual"><scope>astrea::astro::Attitude</scope><name>_angularVelocity</name></member>
       <member refid="classastrea_1_1astro_1_1Attitude_1ab5733d37060b8745f9c50878012dfba1" prot="private" virt="non-virtual"><scope>astrea::astro::Attitude</scope><name>_orientation</name></member>
@@ -668,7 +635,6 @@
       <member refid="classastrea_1_1astro_1_1Attitude_1afd4354d1cda6091dd0b9bb3059f0da09" prot="public" virt="non-virtual"><scope>astrea::astro::Attitude</scope><name>Attitude</name></member>
       <member refid="classastrea_1_1astro_1_1Attitude_1a621bdad2419b916c47c570e43954a584" prot="public" virt="non-virtual"><scope>astrea::astro::Attitude</scope><name>Attitude</name></member>
       <member refid="classastrea_1_1astro_1_1Attitude_1af06b396d9e9ad73ddf9385053f477dd2" prot="public" virt="non-virtual"><scope>astrea::astro::Attitude</scope><name>force_to_double_vector</name></member>
-      <member refid="classastrea_1_1astro_1_1Attitude_1a0d25f729fd1e78b90f95f97b4f9f61c6" prot="private" virt="non-virtual"><scope>astrea::astro::Attitude</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1Attitude_1a0e66282ce78c6348e4b65490bb16bfce" prot="public" virt="non-virtual"><scope>astrea::astro::Attitude</scope><name>get_angular_velocity</name></member>
       <member refid="classastrea_1_1astro_1_1Attitude_1ad6d83e5972fcddbfbbe20cd61fa50598" prot="public" virt="non-virtual"><scope>astrea::astro::Attitude</scope><name>get_orientation</name></member>
       <member refid="classastrea_1_1astro_1_1Attitude_1ab0bc82f2ba849be72653ad7af9691036" prot="public" virt="non-virtual"><scope>astrea::astro::Attitude</scope><name>interpolate</name></member>

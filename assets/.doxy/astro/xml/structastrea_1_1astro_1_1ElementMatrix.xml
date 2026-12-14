@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="45" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="45" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="50" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="50" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" prot="public" static="no">
         <type>std::tuple&lt; Elements_T... &gt;</type>
@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="46" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="46" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="51" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="51" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structastrea_1_1astro_1_1ElementMatrix_1aca2c735f35c9dd0b6d03debb8cb236c0" prot="public" static="no">
         <templateparamlist>
@@ -72,7 +72,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="49" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="49" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1ElementMatrix_1a59f72028580eaec4a507d072d106e9e5" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>mp_units::Quantity</type>
+            <declname>Partial_T</declname>
+            <defname>Partial_T</defname>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; decltype(Elements_T{}/Partial_T{})... &gt;</type>
+        <definition>using astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::partial_in_tuple = 
+        std::tuple&lt;decltype(Elements_T{} / Partial_T{})...&gt;</definition>
+        <argsstring></argsstring>
+        <name>partial_in_tuple</name>
+        <qualifiedname>astrea::astro::ElementMatrix::partial_in_tuple</qualifiedname>
+        <briefdescription>
+<para>Tuple type representing partial of array w.r.t input quantity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="58" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="58" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -90,7 +113,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="52" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="52" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="61" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="61" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1a903abff659a5f96780ff72f0974e2d5f" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>std::size_t</type>
@@ -106,7 +129,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="53" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="53" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="62" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1a792e50486ce9b22fdb10cd8fef995f2f" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>std::size_t</type>
@@ -122,7 +145,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="54" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="54" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="63" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="63" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1ad1799c6463a77e9e85cee6d6c37c30b9" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>std::pair&lt; std::size_t, std::size_t &gt;</type>
@@ -138,7 +161,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="55" column="32" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="55" bodyend="55"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="64" column="32" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="64" bodyend="64"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1ElementMatrix_1a6324a4ce021555a51ca1833c727d1aec" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>bool</type>
@@ -154,7 +177,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="57" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="57" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="66" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="66" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -171,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="61" column="16" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="61" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="70" column="16" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="70" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -188,7 +211,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="66" column="5"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="75" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1af649fe1de89515e8e438cd946992c92e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -217,7 +240,44 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="73" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="73" bodyend="76"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="82" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="82" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1aa35220ae40930f1a29e202c4dbd473a7" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Elements_U</declname>
+            <defname>Elements_U</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::ElementMatrix</definition>
+        <argsstring>(Elements_U &amp;&amp;... elements)</argsstring>
+        <name>ElementMatrix</name>
+        <qualifiedname>astrea::astro::ElementMatrix::ElementMatrix</qualifiedname>
+        <param>
+          <type>Elements_U &amp;&amp;...</type>
+          <declname>elements</declname>
+        </param>
+    <requiresclause>(sizeof...(Elements_U) == sizeof...(Elements_T) &amp;&amp; std::conjunction_v&lt;std::is_convertible&lt;Elements_U, Elements_T&gt;...&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor for the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> that takes individual elements as rvalue references. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The individual elements to initialize the array with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="94" column="14" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="94" bodyend="97"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a4a6a7275603cac7a001d46134e8fb1d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -246,7 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="83" column="5"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="104" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a9f339bc33b1b7a176172ef624c3e1572" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -275,7 +335,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="90" column="5"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="111" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a4d623bc38fa00b8c76b16b898dd56e6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -290,7 +350,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="95" column="5"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="116" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a00e32e0735103ff5c3b0c92ea03469d2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
@@ -321,7 +381,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="103" column="19"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="124" column="19"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a42f1e7e6a61843c6e7e5d0c0d6afe16c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> &amp;</type>
@@ -352,7 +412,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="111" column="19"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="132" column="19"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ab0107f7322ec7ed6834b6f8e53e7e508" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -398,7 +458,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="121" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="121" bodyend="124"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="142" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="142" bodyend="145"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a029880de28b69836bf029e927eb61bb0" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -444,7 +504,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="134" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="134" bodyend="137"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="155" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="155" bodyend="158"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad1e97bf889af1a2732858cf3010c65fd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -492,7 +552,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="148" column="19" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="148" bodyend="152"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="169" column="19" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="169" bodyend="173"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a432a07991eacf8077b3201c351f86877" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -540,7 +600,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="163" column="19" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="163" bodyend="167"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="184" column="19" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="184" bodyend="188"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad725b38061da6b81147af1ee7ada9811" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -574,7 +634,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="176" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="176" bodyend="179"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="197" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="197" bodyend="200"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1af73dc79532c89502d554fab4fdbe7c74" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -608,7 +668,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="188" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="188" bodyend="191"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="209" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="209" bodyend="212"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a1cb9c356800c2d70be859f6fc6bcd9fa" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -655,7 +715,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="201" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="201" bodyend="206"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="222" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="222" bodyend="227"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a7f3a9861234b28a49c8853d4c6029ef0" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -702,7 +762,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="216" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="216" bodyend="221"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="237" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="237" bodyend="242"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a5845b76d68c5d03949398d599e00a4da" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -738,7 +798,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="232" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="232" bodyend="240"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="253" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="253" bodyend="261"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a08a44deb1fdd0d5d60ef1a77be2b209e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -774,7 +834,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="251" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="251" bodyend="259"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="272" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="272" bodyend="280"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a41d5e40d0133a1def529aaf4c7ee68a4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -849,7 +909,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="273" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="273" bodyend="283"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="294" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="294" bodyend="304"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a9e96a0c0d608db83678158c7ccf6d008" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -897,7 +957,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="294" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="294" bodyend="299"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="315" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="315" bodyend="320"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1aee900b889210a1bdbe53e3824f99f15c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -945,7 +1005,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="310" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="310" bodyend="313"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="331" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="331" bodyend="334"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a29ea4882da6b63315099b5c6b50b9cd6" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref></type>
@@ -963,7 +1023,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="320" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="320" bodyend="324"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="341" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="341" bodyend="345"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1aeb40688ea5789ba3d8ec06f77ac54e98" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1011,7 +1071,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="335" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="335" bodyend="340"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="356" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="356" bodyend="361"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad0ea9538d31a0ed1947885d608bcb9b3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1059,7 +1119,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="351" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="351" bodyend="354"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="372" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="372" bodyend="375"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a45707c2f2ec6645548a8b06cda5c4cab" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1107,7 +1167,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="365" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="365" bodyend="370"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="386" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="386" bodyend="391"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad5392c592d8d4617d2d6827f838fc0bf" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1153,7 +1213,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="381" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="381" bodyend="385"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="402" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="402" bodyend="406"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a9e5c65bedc84a5a6de561a8d44190961" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1199,7 +1259,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="396" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="396" bodyend="399"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="417" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="417" bodyend="420"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a72c4dcae72b078a340bcaad8c5020b60" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1245,7 +1305,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="410" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="410" bodyend="414"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="431" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="431" bodyend="435"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a32434689917f2fdf6a2b70b59fae6154" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1291,7 +1351,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="425" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="425" bodyend="428"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="446" column="36" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="446" bodyend="449"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ad91ca8033e99f8c602364b3969e1aaea" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1365,9 +1425,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="441" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="441" bodyend="459"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="462" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="462" bodyend="475"/>
       </memberdef>
-      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a22ba00aa7f1210a8dad7a7487db93c7e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a03e44b08abebc6798d13f8a11868d4a5" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>std::size_t</type>
@@ -1394,7 +1454,7 @@
           <type>const <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt; n_row_u, n_col_u, elements_u... &gt; &amp;</type>
           <declname>other</declname>
         </param>
-    <requiresclause>( IsElementVector&lt;_n_row_, _n_col_&gt; &amp;&amp; // row or column vector IsElementVector&lt;n_row_u, n_col_u&gt; &amp;&amp; // (_n_row_ * _n_col_ == n_row_u * n_col_u) &amp;&amp; // same <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a792e50486ce9b22fdb10cd8fef995f2f" kindref="member">size</ref> IsUniform&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>&gt; &amp;&amp; // uniform element types IsUniform&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;n_row_u, n_col_u, elements_u...&gt;&gt; // )    </requiresclause>
+    <requiresclause>( IsElementVector&lt;_n_row_, _n_col_&gt; &amp;&amp; // row or column vector IsElementVector&lt;n_row_u, n_col_u&gt; &amp;&amp; // (_n_row_ * _n_col_ == n_row_u * n_col_u) &amp;&amp; // same <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a792e50486ce9b22fdb10cd8fef995f2f" kindref="member">size</ref> DotProductResultIsUniform&lt;<ref refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" kindref="member">Self</ref>, <ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref>&lt;n_row_u, n_col_u, elements_u...&gt;&gt; // )    </requiresclause>
         <briefdescription>
 <para>Dot product between compatible ElementMatrixs. </para>
         </briefdescription>
@@ -1439,7 +1499,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="478" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="478" bodyend="485"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="493" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="493" bodyend="500"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a165ab65c9409dddb547a3c5ae81817b4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -1457,7 +1517,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="492" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="492" bodyend="500"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="507" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="507" bodyend="515"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a6324649fd27880d312c8fa2a534ec9d6" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -1477,7 +1537,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="509" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="509" bodyend="537"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="524" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="524" bodyend="552"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a44ff233dcb5a4863776ee3feb14dca67" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -1497,7 +1557,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="546" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="546" bodyend="555"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="561" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="561" bodyend="570"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a46409b3e10b33c0cde2e6f9457b6fefe" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -1517,7 +1577,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="564" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="564" bodyend="573"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="579" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="579" bodyend="588"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a81c1c9532b65f882c0abea473076c7cf" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1553,7 +1613,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="584" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="584" bodyend="593"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="599" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="599" bodyend="608"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a231b1acfb8c5ad99711d557977d893fd" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" kindref="member">TupleType</ref></type>
@@ -1571,7 +1631,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="600" column="32" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="600" bodyend="600"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="615" column="32" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="615" bodyend="615"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a032c4d1685d6dba0a43c75c84ac688ab" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -1589,7 +1649,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="607" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="607" bodyend="611"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="622" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="622" bodyend="626"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1ae8de051eddeb7f9fbcf6d5145d2e9845" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -1607,7 +1667,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="618" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="618" bodyend="627"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="633" column="27" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="633" bodyend="642"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a28749114481d5ac687f62cc7c5071f46" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1681,7 +1741,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="656" column="10" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="656" bodyend="661"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="655" column="10" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="655" bodyend="660"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a401df17df055c87c372333bfb0af5243" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1755,19 +1815,45 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="674" column="10" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="674" bodyend="677"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="673" column="10" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="673" bodyend="676"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a91625e8a3a51cfe77a8f17b2cf95607d" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref></type>
-        <definition>static constexpr ElementMatrix astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::ElementMatrix::from_double_vector</qualifiedname>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1ElementMatrix_1a26de876f05e50d75bbb7206ceadf0212" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>static constexpr auto astrea::astro::ElementMatrix&lt; _n_row_, _n_col_, Elements_T &gt;::identity</definition>
+        <argsstring>()</argsstring>
+        <name>identity</name>
+        <qualifiedname>astrea::astro::ElementMatrix::identity</qualifiedname>
+        <briefdescription>
+<para>Create an identity matrix of the same size as the current <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A new <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> representing the identity matrix.</para>
+</simplesect>
+<simplesect kind="note"><para>This function is only defined for square matrices (n_row == n_col). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="685" column="34" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="685" bodyend="699"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="structastrea_1_1astro_1_1ElementMatrix_1ab37153861e44d97162180ddbc8faba9a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, ElementMatrix const &amp;mat)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::ElementMatrix::operator&lt;&lt;</qualifiedname>
         <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" kindref="member">ElementMatrix</ref> const &amp;</type>
+          <declname>mat</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -1775,7 +1861,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="629" column="43" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="629" bodyend="643"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="702" column="12" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="702" bodyend="773"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1812,15 +1898,16 @@
 </simplesect>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="43" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="43" bodyend="678"/>
+    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="48" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="48" bodyend="774"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a6324a4ce021555a51ca1833c727d1aec" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>_is_quantity_array</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a401df17df055c87c372333bfb0af5243" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>combine_columns</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a28749114481d5ac687f62cc7c5071f46" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>combine_rows</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a6324649fd27880d312c8fa2a534ec9d6" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>determinant</name></member>
-      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a22ba00aa7f1210a8dad7a7487db93c7e" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>dot</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a03e44b08abebc6798d13f8a11868d4a5" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>dot</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a996514e5e3337549346a1ea914b55194" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1af649fe1de89515e8e438cd946992c92e" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1aa35220ae40930f1a29e202c4dbd473a7" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a4a6a7275603cac7a001d46134e8fb1d4" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a9f339bc33b1b7a176172ef624c3e1572" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1ab0107f7322ec7ed6834b6f8e53e7e508" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>ElementMatrix</name></member>
@@ -1828,7 +1915,6 @@
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a8b56c48b2c5ae46f47a3d346acc75a23" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>elements</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a032c4d1685d6dba0a43c75c84ac688ab" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>flatten</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1ae8de051eddeb7f9fbcf6d5145d2e9845" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>force_to_double_vector</name></member>
-      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a91625e8a3a51cfe77a8f17b2cf95607d" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>from_double_vector</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad725b38061da6b81147af1ee7ada9811" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1af73dc79532c89502d554fab4fdbe7c74" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a1cb9c356800c2d70be859f6fc6bcd9fa" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get</name></member>
@@ -1836,6 +1922,7 @@
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a08a44deb1fdd0d5d60ef1a77be2b209e" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get_col</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a5845b76d68c5d03949398d599e00a4da" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get_row</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a41d5e40d0133a1def529aaf4c7ee68a4" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>get_submatrix</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a26de876f05e50d75bbb7206ceadf0212" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>identity</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a903abff659a5f96780ff72f0974e2d5f" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>n_col</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a01e8a86cfacad49a4507f80aab32f4b0" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>n_row</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a46409b3e10b33c0cde2e6f9457b6fefe" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>norm</name></member>
@@ -1850,12 +1937,14 @@
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad0ea9538d31a0ed1947885d608bcb9b3" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator-=</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a72c4dcae72b078a340bcaad8c5020b60" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator/</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a32434689917f2fdf6a2b70b59fae6154" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator/=</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1ab37153861e44d97162180ddbc8faba9a" prot="private" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator&lt;&lt;</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a00e32e0735103ff5c3b0c92ea03469d2" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator=</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a42f1e7e6a61843c6e7e5d0c0d6afe16c" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator=</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad1e97bf889af1a2732858cf3010c65fd" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator=</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a432a07991eacf8077b3201c351f86877" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator=</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a45707c2f2ec6645548a8b06cda5c4cab" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>operator==</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1aca2c735f35c9dd0b6d03debb8cb236c0" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>partial_in</name></member>
+      <member refid="structastrea_1_1astro_1_1ElementMatrix_1a59f72028580eaec4a507d072d106e9e5" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>partial_in_tuple</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a3c8fdabf87819ac662791c1132ed0dff" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>Self</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1ad1799c6463a77e9e85cee6d6c37c30b9" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>shape</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrix_1a792e50486ce9b22fdb10cd8fef995f2f" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrix</scope><name>size</name></member>

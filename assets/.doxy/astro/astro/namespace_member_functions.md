@@ -84,6 +84,8 @@
 * **get\_celestial\_body\_parameters&lt; planets::Venus &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_celestial\_body\_parameters&lt; star::Sun &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_chebyshev\_table\_coefficients** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_covariance\_element\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_covariance\_rate\_element\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_crash\_radius** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_dcm** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_dcm&lt; frames::earth::cep, frames::earth::itrf &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -99,6 +101,7 @@
 * **get\_inclination\_rate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_j2** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_j3** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_jacobian\_partial\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_keplerian\_elements\_at** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_linear\_expansion\_coefficients** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_linear\_expansion\_coefficients&lt; planets::Jupiter &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -135,6 +138,8 @@
 * **get\_sequence\_numbers** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_sidereal\_period** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_sphere\_of\_influence** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_stm\_element\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_stm\_rate\_element\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_time\_since\_reference\_epoch** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_true\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_variant\_index** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -229,6 +234,11 @@
 * **transform\_vector\_into\_frame** ([**astrea::astro::frames**](namespaceastrea_1_1astro_1_1frames.md))
 * **translate\_vector\_into\_frame** ([**astrea::astro::frames**](namespaceastrea_1_1astro_1_1frames.md))
 * **throw\_mismatched\_types** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+
+
+## u
+
+* **uniform\_dot\_products\_impl** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 ## v

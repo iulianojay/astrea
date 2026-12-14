@@ -36,6 +36,6 @@ concept <ref refid="conceptastrea_1_1astro_1_1IsCompatibleElementMatrix" kindref
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="90" column="1"/>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="89" column="1"/>
   </compounddef>
 </doxygen>

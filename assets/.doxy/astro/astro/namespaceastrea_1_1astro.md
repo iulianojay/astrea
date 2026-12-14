@@ -72,6 +72,12 @@
 | struct | [**CelestialBodyTypePack**](structastrea_1_1astro_1_1CelestialBodyTypePack.md) &lt;typename...&gt;<br>_Type-list used to attach member bodies to a_ [_**Barycenter**_](structastrea_1_1astro_1_1Barycenter.md) _._ |
 | class | [**CircularRestrictedThreeBodyProblem**](classastrea_1_1astro_1_1CircularRestrictedThreeBodyProblem.md) <br>_Class implementing the Circular Restricted Three-Body Problem equations of motion._  |
 | class | [**Constellation**](classastrea_1_1astro_1_1Constellation.md) &lt;class Spacecraft\_T&gt;<br>_A_ [_**Constellation**_](classastrea_1_1astro_1_1Constellation.md) _is a collection of_[_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _, organized into Shells and/or Planes._ |
+| class | [**Covariance**](classastrea_1_1astro_1_1Covariance.md) <br>_Wrapper class representing a covariance matrix for orbital elements._  |
+| class | [**CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md) &lt;typename State\_T&gt;<br> |
+| struct | [**CovarianceBaseImpl**](structastrea_1_1astro_1_1CovarianceBaseImpl.md) &lt;typename Derived\_T, typename Array\_T&gt;<br> |
+| struct | [**CovarianceBaseImpl&lt; Derived\_T, ElementMatrix&lt; \_size\_, \_size\_, Elements\_T... &gt; &gt;**](structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda.md) &lt;typename Derived\_T, \_size\_, Elements\_T&gt;<br> |
+| class | [**CovarianceRate**](classastrea_1_1astro_1_1CovarianceRate.md) <br>_Wrapper class representing a covariance matrix for orbital elements._  |
+| class | [**CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md) &lt;typename State\_T&gt;<br> |
 | class | [**CowellsMethod**](classastrea_1_1astro_1_1CowellsMethod.md) <br>_Class implementing Cowell's method for equations of motion._  |
 | class | [**Cylindrical**](classastrea_1_1astro_1_1Cylindrical.md) &lt;\_body\_&gt;<br>_Class representing a_ [_**Cylindrical**_](classastrea_1_1astro_1_1Cylindrical.md) _state vector in astrodynamics._ |
 | class | [**Date**](classastrea_1_1astro_1_1Date.md) <br>_Class representing a date in the astrea astro library._  |
@@ -125,6 +131,10 @@
 | struct | [**IsElementMatrixT&lt; ElementMatrix&lt; R, C, Es... &gt; &gt;**](structastrea_1_1astro_1_1IsElementMatrixT_3_01ElementMatrix_3_01R_00_01C_00_01Es_8_8_8_01_4_01_4.md) &lt;R, C, Es&gt;<br>_Specialization of_ [_**IsElementMatrixT**_](structastrea_1_1astro_1_1IsElementMatrixT.md) _for_[_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _types._ |
 | class | [**J2MeanVop**](classastrea_1_1astro_1_1J2MeanVop.md) <br>_Class implementing the J2 Mean VOP equations of motion._  |
 | class | [**JacchiaRobertsAtmosphere**](classastrea_1_1astro_1_1JacchiaRobertsAtmosphere.md) <br>_The Jaccia-Roberts atmospheric model for Earth._  |
+| class | [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) <br>_Wrapper class representing a_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrix._ |
+| class | [**JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md) &lt;typename State\_T&gt;<br> |
+| struct | [**JacobianBaseImpl**](structastrea_1_1astro_1_1JacobianBaseImpl.md) &lt;typename Derived\_T, typename Array\_T&gt;<br> |
+| struct | [**JacobianBaseImpl&lt; Derived\_T, ElementMatrix&lt; \_size\_, \_size\_, Elements\_T... &gt; &gt;**](structastrea_1_1astro_1_1JacobianBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01__7102800b785b6121974294023b502ee5.md) &lt;typename Derived\_T, \_size\_, Elements\_T&gt;<br> |
 | struct | [**JplEphemerisTable**](structastrea_1_1astro_1_1JplEphemerisTable.md) <br>_Base class for any JPL_ [_**CelestialBody**_](structastrea_1_1astro_1_1CelestialBody.md) _table._ |
 | struct | [**JulianDateClock**](structastrea_1_1astro_1_1JulianDateClock.md) <br>_A clock implementation for Julian Dates._  |
 | class | [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) &lt;\_frame\_&gt;<br>_The_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _class represents the_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _orbital elements._ |
@@ -176,8 +186,13 @@
 | class | [**StateHistory**](classastrea_1_1astro_1_1StateHistory.md) <br>_Class to manage the history of states for an object over date._  |
 | class | [**StatePartial**](classastrea_1_1astro_1_1StatePartial.md) <br> |
 | struct | [**StateSpec**](structastrea_1_1astro_1_1StateSpec.md) &lt;typename OrbitalElements\_T, typename Attitude\_T, typename UserDefinedElements\_T&gt;<br> |
-| class | [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) <br> |
+| class | [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) <br>_Wrapper class representing a state transition matrix (STM)._  |
+| class | [**StateTransitionMatrixRate**](classastrea_1_1astro_1_1StateTransitionMatrixRate.md) <br> |
 | struct | [**StepWatcher**](structastrea_1_1astro_1_1StepWatcher.md) <br>_Function wrapper class for watching the state of the integrator at each step. This can be used for plotting or logging the state during propagation._  |
+| class | [**StmBase**](classastrea_1_1astro_1_1StmBase.md) &lt;typename State\_T&gt;<br> |
+| struct | [**StmBaseImpl**](structastrea_1_1astro_1_1StmBaseImpl.md) &lt;typename Derived\_T, typename Array\_T&gt;<br> |
+| struct | [**StmBaseImpl&lt; Derived\_T, ElementMatrix&lt; \_size\_, \_size\_, Elements\_T... &gt; &gt;**](structastrea_1_1astro_1_1StmBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01__size_4928c85075a9dc6657ee58df6adfd334.md) &lt;typename Derived\_T, \_size\_, Elements\_T&gt;<br> |
+| class | [**StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md) &lt;typename State\_T&gt;<br> |
 | struct | [**SynodicAxis**](structastrea_1_1astro_1_1SynodicAxis.md) &lt;\_primary\_, \_secondary\_&gt;<br>[_**Axis**_](structastrea_1_1astro_1_1Axis.md) _defined by the line connecting two celestial bodies and the plane of motion of the secondary around the primary._ |
 | struct | [**SynodicFrame**](structastrea_1_1astro_1_1SynodicFrame.md) &lt;\_name\_, \_origin\_, \_primary\_, \_secondary\_&gt;<br>_Synodic frame defined by the line connecting two celestial bodies and the plane of motion of the secondary around the primary._  |
 | struct | [**TerrestrialTimeClock**](structastrea_1_1astro_1_1TerrestrialTimeClock.md) <br>_A clock implementation for Terrestrial Time (TT)._  |
@@ -215,9 +230,16 @@
 | typedef [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; [**frames::dynamic::body**](structastrea_1_1astro_1_1frames_1_1dynamic_1_1body.md), [**frames::earth::icrf**](structastrea_1_1astro_1_1frames_1_1earth_1_1icrf.md) &gt; | [**BodyQuaternion**](#typedef-bodyquaternion)  <br>_Type alias for a ICRF-&gt;body quaternion._  |
 | typedef [**QuaternionPartial**](classastrea_1_1astro_1_1QuaternionPartial.md)&lt; [**frames::dynamic::body**](structastrea_1_1astro_1_1frames_1_1dynamic_1_1body.md), [**frames::earth::icrf**](structastrea_1_1astro_1_1frames_1_1earth_1_1icrf.md) &gt; | [**BodyQuaternionRate**](#typedef-bodyquaternionrate)  <br>_Type alias for a ICRF-&gt;body quaternion derivative._  |
 | typedef [**CircularRestrictedThreeBodyProblem**](classastrea_1_1astro_1_1CircularRestrictedThreeBodyProblem.md) | [**CR3BP**](#typedef-cr3bp)  <br> |
+| typedef [**CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md)&lt; [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; &gt; | [**CartesianCovariance**](#typedef-cartesiancovariance)  <br>_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _covariance matrix in a given frame._ |
+| typedef [**CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md)&lt; [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; &gt; | [**CartesianCovarianceRate**](#typedef-cartesiancovariancerate)  <br>_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _covariance matrix in a given frame._ |
+| typedef [**JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md)&lt; [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; &gt; | [**CartesianJacobian**](#typedef-cartesianjacobian)  <br>_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) __[_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrix in a given frame._ |
+| typedef [**StmBase**](classastrea_1_1astro_1_1StmBase.md)&lt; [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; &gt; | [**CartesianStm**](#typedef-cartesianstm)  <br>_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state transition matrix in a given frame._ |
+| typedef [**StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md)&lt; [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; &gt; | [**CartesianStmRate**](#typedef-cartesianstmrate)  <br>_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state transition matrix in a given frame._ |
 | enum [**EnumType**](namespaceastrea_1_1astro.md#typedef-enumtype) | [**CelestialBodyType**](#enum-celestialbodytype)  <br>_Celestial body types._  |
 | typedef std::tuple&lt; mp\_units::quantity&lt; mp\_units::si::unit\_symbols::rad/(astrea::units::unit\_symbols::jc \*astrea::units::unit\_symbols::jc)&gt;, mp\_units::quantity&lt; mp\_units::si::unit\_symbols::rad &gt;, mp\_units::quantity&lt; mp\_units::si::unit\_symbols::rad &gt;, mp\_units::quantity&lt; mp\_units::si::unit\_symbols::rad/astrea::units::unit\_symbols::jc &gt; &gt; | [**CoefficientPack**](#typedef-coefficientpack)  <br>_Type alias for a tuple of linear expansion coefficients._  |
 | enum  | [**Coordinate**](#enum-coordinate)  <br> |
+| typedef typename [**detail::tuple\_to\_variant**](structastrea_1_1astro_1_1detail_1_1tuple__to__variant.md)&lt; typename [**detail::multi\_tuple\_cat**](structastrea_1_1astro_1_1detail_1_1multi__tuple__cat.md)&lt; typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; [**CartesianCovarianceRate**](namespaceastrea_1_1astro.md#typedef-cartesiancovariancerate), [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type, typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; FrameIndexedTypes, [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type... &gt;::type &gt;::type | [**CovarianceRateVariant**](#typedef-covarianceratevariant)  <br>_Type alias for a variant type that can hold any of the covariance matrix types._  |
+| typedef typename [**detail::tuple\_to\_variant**](structastrea_1_1astro_1_1detail_1_1tuple__to__variant.md)&lt; typename [**detail::multi\_tuple\_cat**](structastrea_1_1astro_1_1detail_1_1multi__tuple__cat.md)&lt; typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; [**CartesianCovariance**](namespaceastrea_1_1astro.md#typedef-cartesiancovariance), [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type, typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; FrameIndexedTypes, [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type... &gt;::type &gt;::type | [**CovarianceVariant**](#typedef-covariancevariant)  <br>_Type alias for a variant type that can hold any of the covariance matrix types._  |
 | typedef [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; \_in\_frame\_, \_out\_frame\_ &gt; | [**DCM**](#typedef-dcm)  <br>_Alias for_ [_**DirectionCosineMatrix**_](structastrea_1_1astro_1_1DirectionCosineMatrix.md) _with a specific output frame type._ |
 | typedef [**DirectionCosineMatrixAccel**](structastrea_1_1astro_1_1DirectionCosineMatrixAccel.md)&lt; \_in\_frame\_, \_out\_frame\_ &gt; | [**DcmAccel**](#typedef-dcmaccel)  <br>_Alias for_ [_**DirectionCosineMatrixAccel**_](structastrea_1_1astro_1_1DirectionCosineMatrixAccel.md) _with a specific output frame type._ |
 | typedef [**DirectionCosineMatrixRate**](structastrea_1_1astro_1_1DirectionCosineMatrixRate.md)&lt; \_in\_frame\_, \_out\_frame\_ &gt; | [**DcmRate**](#typedef-dcmrate)  <br>_Alias for_ [_**DirectionCosineMatrixRate**_](structastrea_1_1astro_1_1DirectionCosineMatrixRate.md) _with a specific output frame type._ |
@@ -225,13 +247,24 @@
 | enum  | [**EarthAtmosphereModel**](#enum-earthatmospheremodel)  <br>_Enumeration of supported Earth atmosphere models._  |
 | typedef [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md)&lt; size, 1, Elements\_T... &gt; | [**ElementArray**](#typedef-elementarray)  <br>_Type representing a column vector of elements._  |
 | typedef uint32\_t | [**EnumType**](#typedef-enumtype)  <br>_Type definition for enumeration types._  |
+| typedef [**CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md)&lt; [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; &gt; | [**EquinoctialCovariance**](#typedef-equinoctialcovariance)  <br>_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _covariance matrix in a given frame._ |
+| typedef [**CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md)&lt; [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; &gt; | [**EquinoctialCovarianceRate**](#typedef-equinoctialcovariancerate)  <br>_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _covariance matrix in a given frame._ |
+| typedef [**JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md)&lt; [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; &gt; | [**EquinoctialJacobian**](#typedef-equinoctialjacobian)  <br>_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) __[_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrix in a given frame._ |
+| typedef [**StmBase**](classastrea_1_1astro_1_1StmBase.md)&lt; [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; &gt; | [**EquinoctialStm**](#typedef-equinoctialstm)  <br>_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _state transition matrix in a given frame._ |
+| typedef [**StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md)&lt; [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; &gt; | [**EquinoctialStmRate**](#typedef-equinoctialstmrate)  <br>_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _state transition matrix in a given frame._ |
 | enum  | [**EventDirection**](#enum-eventdirection)  <br> |
 | typedef [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Force, frame &gt; | [**ForceVector**](#typedef-forcevector)  <br>_Type alias for a vector representing force vectors in 3D space._  |
 | enum [**EnumType**](namespaceastrea_1_1astro.md#typedef-enumtype) | [**FrameAxis**](#enum-frameaxis)  <br>_Reference frames axes._  |
 | typedef std::chrono::time\_point&lt; [**GeocentricCoordinateTimeClock**](structastrea_1_1astro_1_1GeocentricCoordinateTimeClock.md), Duration &gt; | [**GeocentricCoordinateDateTime**](#typedef-geocentriccoordinatedatetime)  <br>_A time point type for_ [_**Geocentric**_](classastrea_1_1astro_1_1Geocentric.md) _Coordinate Time, using the_[_**GeocentricCoordinateTimeClock**_](structastrea_1_1astro_1_1GeocentricCoordinateTimeClock.md) _._ |
 | typedef [**GeocentricCoordinateTimeClock::time\_point**](structastrea_1_1astro_1_1GeocentricCoordinateTimeClock.md#typedef-time_point) | [**GeocentricCoordinateTime**](#typedef-geocentriccoordinatetime)  <br>_A type alias for_ [_**Geocentric**_](classastrea_1_1astro_1_1Geocentric.md) _Coordinate Time time points._ |
+| typedef typename [**detail::tuple\_to\_variant**](structastrea_1_1astro_1_1detail_1_1tuple__to__variant.md)&lt; typename [**detail::multi\_tuple\_cat**](structastrea_1_1astro_1_1detail_1_1multi__tuple__cat.md)&lt; typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; [**CartesianJacobian**](namespaceastrea_1_1astro.md#typedef-cartesianjacobian), [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type, typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; FrameIndexedTypes, [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type... &gt;::type &gt;::type | [**JacobianVariant**](#typedef-jacobianvariant)  <br>_Variant type for_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrices._ |
 | typedef [**JulianDateClock::time\_point**](structastrea_1_1astro_1_1JulianDateClock.md#typedef-time_point) | [**JulianDate**](#typedef-juliandate)  <br>_A type alias for Julian_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _time points._ |
 | typedef std::chrono::time\_point&lt; [**JulianDateClock**](structastrea_1_1astro_1_1JulianDateClock.md), Duration &gt; | [**JulianDateTime**](#typedef-juliandatetime)  <br>_A time point type for Julian Dates, using the_ [_**JulianDateClock**_](structastrea_1_1astro_1_1JulianDateClock.md) _._ |
+| typedef [**CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md)&lt; [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; &gt; | [**KeplerianCovariance**](#typedef-kepleriancovariance)  <br>_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _covariance matrix in a given frame._ |
+| typedef [**CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md)&lt; [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; &gt; | [**KeplerianCovarianceRate**](#typedef-kepleriancovariancerate)  <br>_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _covariance matrix in a given frame._ |
+| typedef [**JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md)&lt; [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; &gt; | [**KeplerianJacobian**](#typedef-keplerianjacobian)  <br>_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) __[_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrix in a given frame._ |
+| typedef [**StmBase**](classastrea_1_1astro_1_1StmBase.md)&lt; [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; &gt; | [**KeplerianStm**](#typedef-keplerianstm)  <br>_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state transition matrix in a given frame._ |
+| typedef [**StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md)&lt; [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; &gt; | [**KeplerianStmRate**](#typedef-keplerianstmrate)  <br>_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state transition matrix in a given frame._ |
 | enum [**EnumType**](namespaceastrea_1_1astro.md#typedef-enumtype) | [**MeanElementTheory**](#enum-meanelementtheory)  <br>_Mean element theories, i.e. the analytical averaging theory used to derive a set of mean orbital elements._  |
 | enum std::uint8\_t | [**MeasurementType**](#enum-measurementtype)  <br>_Enumeration for the type of space weather measurement._  |
 | typedef typename [**detail::tuple\_to\_variant**](structastrea_1_1astro_1_1detail_1_1tuple__to__variant.md)&lt; typename [**detail::multi\_tuple\_cat**](structastrea_1_1astro_1_1detail_1_1multi__tuple__cat.md)&lt; typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; [**CartesianPartial**](classastrea_1_1astro_1_1CartesianPartial.md), [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type, typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; FrameIndexedTypes, [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type... &gt;::type &gt;::type | [**OrbitalElementPartialVariant**](#typedef-orbitalelementpartialvariant)  <br> |
@@ -242,6 +275,8 @@
 | enum  | [**RotationType**](#enum-rotationtype)  <br>_Enum representing whether the rotation sequence is intrinsic or extrinsic._  |
 | typedef [**PrimaryFrameSelection**](structastrea_1_1astro_1_1PrimaryFrameSelection.md)&lt;&gt; | [**SelectedPrimaryFrame**](#typedef-selectedprimaryframe)  <br> |
 | enum [**EnumType**](namespaceastrea_1_1astro.md#typedef-enumtype) | [**StepMethod**](#enum-stepmethod)  <br>_Enumeration for different Runge-Kutta stepper methods._  |
+| typedef typename [**detail::tuple\_to\_variant**](structastrea_1_1astro_1_1detail_1_1tuple__to__variant.md)&lt; typename [**detail::multi\_tuple\_cat**](structastrea_1_1astro_1_1detail_1_1multi__tuple__cat.md)&lt; typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; [**CartesianStmRate**](namespaceastrea_1_1astro.md#typedef-cartesianstmrate), [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type, typename [**detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; FrameIndexedTypes, [**detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type... &gt;::type &gt;::type | [**StmRateVariant**](#typedef-stmratevariant)  <br>_Variant type for the_ [_**StateTransitionMatrixRate**_](classastrea_1_1astro_1_1StateTransitionMatrixRate.md) _class._ |
+| typedef typename [**detail::tuple\_to\_variant**](structastrea_1_1astro_1_1detail_1_1tuple__to__variant.md)&lt; typename [**detail::multi\_tuple\_cat**](structastrea_1_1astro_1_1detail_1_1multi__tuple__cat.md)&lt; typename [**astrea::astro::detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; [**CartesianStm**](namespaceastrea_1_1astro.md#typedef-cartesianstm), [**astrea::astro::detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type, typename [**astrea::astro::detail::apply\_nttp\_template**](structastrea_1_1astro_1_1detail_1_1apply__nttp__template.md)&lt; FrameIndexedTypes, [**astrea::astro::detail::AllRegisteredFrames**](namespaceastrea_1_1astro_1_1detail.md#typedef-allregisteredframes) &gt;::type... &gt;::type &gt;::type | [**StmVariant**](#typedef-stmvariant)  <br>_Type alias for a variant type that can hold any of the state transition matrix types._  |
 | enum [**EnumType**](namespaceastrea_1_1astro.md#typedef-enumtype) | [**SystemCenter**](#enum-systemcenter)  <br>_System center types._  |
 | typedef std::chrono::time\_point&lt; [**TerrestrialTimeClock**](structastrea_1_1astro_1_1TerrestrialTimeClock.md), Duration &gt; | [**TerrestrialDateTime**](#typedef-terrestrialdatetime)  <br>_A time point type for Terrestrial Time, using the_ [_**TerrestrialTimeClock**_](structastrea_1_1astro_1_1TerrestrialTimeClock.md) _._ |
 | typedef [**TerrestrialTimeClock::time\_point**](structastrea_1_1astro_1_1TerrestrialTimeClock.md#typedef-time_point) | [**TerrestrialTime**](#typedef-terrestrialtime)  <br>_A type alias for Terrestrial Time time points._  |
@@ -252,6 +287,7 @@
 | typedef [**UT1Clock::time\_point**](structastrea_1_1astro_1_1UT1Clock.md#typedef-time_point) | [**UniversalTime**](#typedef-universaltime)  <br>_A type alias for UT1 time points._  |
 | typedef [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Velocity, frame &gt; | [**VelocityVector**](#typedef-velocityvector)  <br>_Type alias for a vector representing velocity in 3D space._  |
 | typedef std::remove\_cv\_t&lt; std::remove\_reference\_t&lt; T &gt; &gt; | [**remove\_cv\_ref**](#typedef-remove_cv_ref)  <br> |
+| typedef decltype(std::tuple\_cat(std::declval&lt; Tuples &gt;()...)) | [**tuple\_cat\_type\_t**](#typedef-tuple_cat_type_t)  <br> |
 
 
 
@@ -358,6 +394,8 @@
 |  [**CelestialBodyParameters**](structastrea_1_1astro_1_1CelestialBodyParameters.md) | [**get\_celestial\_body\_parameters&lt; planets::Venus &gt;**](#function-get_celestial_body_parameters-planets::venus) () <br> |
 |  [**CelestialBodyParameters**](structastrea_1_1astro_1_1CelestialBodyParameters.md) | [**get\_celestial\_body\_parameters&lt; star::Sun &gt;**](#function-get_celestial_body_parameters-star::sun) () <br> |
 |  auto | [**get\_chebyshev\_table\_coefficients**](#function-get_chebyshev_table_coefficients) ([**Date**](classastrea_1_1astro_1_1Date.md) date) <br>_Get the Chebyshev polynomial coefficients for the celestial body at a specific date._  |
+|  auto | [**get\_covariance\_element\_matrix**](#function-get_covariance_element_matrix) () <br> |
+|  auto | [**get\_covariance\_rate\_element\_matrix**](#function-get_covariance_rate_element_matrix) () <br> |
 |  Distance | [**get\_crash\_radius**](#function-get_crash_radius) () <br>_Get the crash radius of the celestial body._  |
 |  [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; frame, frame\_u &gt; | [**get\_dcm**](#function-get_dcm) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Get the_ [_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _) for the J2000 to ICRF at a given date._ |
 |  [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; in\_frame, out\_frame &gt; | [**get\_dcm**](#function-get_dcm) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Get the_ [_**Direction**_](namespaceastrea_1_1astro.md#typedef-direction) _Cosine Matrix (_[_**DCM**_](namespaceastrea_1_1astro.md#typedef-dcm) _) for the body-fixed frame at a given date._ |
@@ -381,6 +419,7 @@
 |  BodyAngularVelocity | [**get\_inclination\_rate**](#function-get_inclination_rate) () <br>_Get the inclination rate of the celestial body._  |
 |  Unitless | [**get\_j2**](#function-get_j2) () <br>_Get the J2 gravitational coefficient of the celestial body._  |
 |  Unitless | [**get\_j3**](#function-get_j3) () <br>_Get the J3 gravitational coefficient of the celestial body._  |
+|  auto | [**get\_jacobian\_partial\_matrix**](#function-get_jacobian_partial_matrix) () <br> |
 |  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; get\_parent\_frame(\_body\_, [**axes::icrf**](structastrea_1_1astro_1_1axes_1_1icrf.md))&gt; | [**get\_keplerian\_elements\_at**](#function-get_keplerian_elements_at) ([**Date**](classastrea_1_1astro_1_1Date.md) date) <br>_Get the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements of a celestial body at a specific date using a linear approximation._ |
 |  [**CoefficientPack**](namespaceastrea_1_1astro.md#typedef-coefficientpack) | [**get\_linear\_expansion\_coefficients**](#function-get_linear_expansion_coefficients) () <br>_Get the linear expansion coefficients for the celestial body's mean anomaly correction._  |
 |  [**CoefficientPack**](namespaceastrea_1_1astro.md#typedef-coefficientpack) | [**get\_linear\_expansion\_coefficients&lt; planets::Jupiter &gt;**](#function-get_linear_expansion_coefficients-planets::jupiter) () <br>_Get the linear expansion coefficients for Jupiter's orbital elements._  |
@@ -418,6 +457,8 @@
 |  std::array&lt; int, 3 &gt; | [**get\_sequence\_numbers**](#function-get_sequence_numbers) ([**RotationSequence**](namespaceastrea_1_1astro.md#enum-rotationsequence) sequence) <br> |
 |  Time | [**get\_sidereal\_period**](#function-get_sidereal_period) () <br>_Get the sidereal period of the celestial body._  |
 |  Distance | [**get\_sphere\_of\_influence**](#function-get_sphere_of_influence) () <br>_Get the sphere of influence of the celestial body._  |
+|  auto | [**get\_stm\_element\_matrix**](#function-get_stm_element_matrix) () <br> |
+|  auto | [**get\_stm\_rate\_element\_matrix**](#function-get_stm_rate_element_matrix) () <br> |
 |  auto | [**get\_time\_since\_reference\_epoch**](#function-get_time_since_reference_epoch) ([**Date**](classastrea_1_1astro_1_1Date.md) date) <br> |
 |  Angle | [**get\_true\_anomaly**](#function-get_true_anomaly) ([**Date**](classastrea_1_1astro_1_1Date.md) date) <br>_Get the true anomaly of the celestial body._  |
 |  std::size\_t | [**get\_variant\_index**](#function-get_variant_index) () <br> |
@@ -456,42 +497,51 @@
 |  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; decltype(Value\_U{} \*AngularAcceleration{}), in\_frame &gt; | [**operator\***](#function-operator_3) (const Value\_U & scalar, const [**AngularAccelerations**](classastrea_1_1astro_1_1AngularAccelerations.md)&lt; in\_frame, ref\_frame &gt; & accel) <br>_Scalar multiplication operator for a quantity multiplied by_ [_**AngularAccelerations**_](classastrea_1_1astro_1_1AngularAccelerations.md) _, resulting in a_[_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
 |  [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md)&lt; in\_frame, ref\_frame &gt; | [**operator\***](#function-operator_4) (const Time & time, const [**AngularAccelerations**](classastrea_1_1astro_1_1AngularAccelerations.md)&lt; in\_frame, ref\_frame &gt; & accel) <br>_Scalar multiplication operator for Time multiplied by_ [_**AngularAccelerations**_](classastrea_1_1astro_1_1AngularAccelerations.md) _, resulting in an_[_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
 |  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator\***](#function-operator_5) (const Unitless & scalar, const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & vec) <br>_Scalar multiplication operator for EulerAngless._  |
-|  auto | [**operator\***](#function-operator_6) (const T & scalar, const [**astrea::astro::ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md)&lt; \_n\_row\_, \_n\_col\_, Elements\_T... &gt; & arr) <br>_Scalar multiplication between a scalar and an_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
-|  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; decltype(Value\_T{} \*Value\_U{}), frame &gt; | [**operator/**](#function-operator_7) (const Value\_U & scalar, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & vec) <br>_Scalar division operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator/**](#function-operator_8) (const Unitless & scalar, const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & vec) <br>_Scalar division operator for EulerAngless._  |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_9) (std::ostream & os, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & state) <br>_Overload the output stream operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_10) (std::ostream & os, const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md)&lt; in\_frame, ref\_frame &gt; & angleSequenceRate) <br>_Output stream operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_11) (std::ostream & os, const [**AngularAccelerations**](classastrea_1_1astro_1_1AngularAccelerations.md)&lt; in\_frame, ref\_frame &gt; & angleSequenceAccel) <br>_Output stream operator for_ [_**AngularAccelerations**_](classastrea_1_1astro_1_1AngularAccelerations.md) _._ |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_12) (std::ostream & os, const [**Attitude**](classastrea_1_1astro_1_1Attitude.md) & attitude) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_13) (std::ostream & os, const [**AttitudePartials**](classastrea_1_1astro_1_1AttitudePartials.md) & attitude) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_14) (std::ostream & os, const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & angleSequence) <br>_Output stream operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_15) (std::ostream & os, const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & quaternion) <br>_Stream insertion operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class, allowing for easy printing of quaternion components._ |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_16) (std::ostream & os, const [**QuaternionPartial**](classastrea_1_1astro_1_1QuaternionPartial.md)&lt; in\_frame, out\_frame &gt; & quaternion) <br>_Stream insertion operator for the_ [_**QuaternionPartial**_](classastrea_1_1astro_1_1QuaternionPartial.md) _class, allowing for easy printing of quaternion derivative components._ |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_17) (std::ostream & os, [**MeanDelaunay**](classastrea_1_1astro_1_1MeanDelaunay.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_18) (std::ostream & os, [**MeanDsstEquinoctial**](classastrea_1_1astro_1_1MeanDsstEquinoctial.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_19) (std::ostream & os, [**MeanEquinoctial**](classastrea_1_1astro_1_1MeanEquinoctial.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_20) (std::ostream & os, [**MeanKeplerian**](classastrea_1_1astro_1_1MeanKeplerian.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_21) (std::ostream & os, [**MeanMotionKeplerian**](classastrea_1_1astro_1_1MeanMotionKeplerian.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_22) (std::ostream & os, [**MeanNonsingular**](classastrea_1_1astro_1_1MeanNonsingular.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_23) (std::ostream & os, [**MeanPoincare**](classastrea_1_1astro_1_1MeanPoincare.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_24) (std::ostream & os, const std::optional&lt; T &gt; & opt) <br>_Overloaded output stream operator for an optional type._  |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_25) (std::ostream & os, const [**GeneralPerturbations**](structastrea_1_1astro_1_1GeneralPerturbations.md) & gp) <br>_Overloaded output stream operator for_ [_**GeneralPerturbations**_](structastrea_1_1astro_1_1GeneralPerturbations.md) _._ |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_26) (std::ostream & os, [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_27) (std::ostream & os, [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_28) (std::ostream & os, [**CartesianPartial**](classastrea_1_1astro_1_1CartesianPartial.md)&lt; \_frame\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_29) (std::ostream & os, [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_30) (std::ostream & os, [**EquinoctialPartial**](classastrea_1_1astro_1_1EquinoctialPartial.md)&lt; \_frame\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_31) (std::ostream & os, [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_32) (std::ostream & os, [**KeplerianPartial**](classastrea_1_1astro_1_1KeplerianPartial.md)&lt; \_frame\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_33) (std::ostream & os, const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_34) (std::ostream & os, const [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_35) (std::ostream & os, const [**State**](classastrea_1_1astro_1_1State.md) & state) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_36) (std::ostream & os, const [**Date**](classastrea_1_1astro_1_1Date.md) & obj) <br> |
+|  [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) | [**operator\***](#function-operator_6) (const Time & dt, const [**StateTransitionMatrixRate**](classastrea_1_1astro_1_1StateTransitionMatrixRate.md) & stmRate) <br> |
+|  auto | [**operator\***](#function-operator_7) (const T & scalar, const [**astrea::astro::ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md)&lt; \_n\_row\_, \_n\_col\_, Elements\_T... &gt; & arr) <br>_Scalar multiplication between a scalar and an_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|  [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; decltype(Value\_T{} \*Value\_U{}), frame &gt; | [**operator/**](#function-operator_8) (const Value\_U & scalar, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & vec) <br>_Scalar division operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
+|  [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; | [**operator/**](#function-operator_9) (const Unitless & scalar, const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & vec) <br>_Scalar division operator for EulerAngless._  |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_10) (std::ostream & os, const [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Value\_T, frame &gt; & state) <br>_Overload the output stream operator for_ [_**CartesianVector**_](structastrea_1_1astro_1_1CartesianVector.md) _._ |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_11) (std::ostream & os, const [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md)&lt; in\_frame, ref\_frame &gt; & angleSequenceRate) <br>_Output stream operator for_ [_**AngularVelocities**_](classastrea_1_1astro_1_1AngularVelocities.md) _._ |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_12) (std::ostream & os, const [**AngularAccelerations**](classastrea_1_1astro_1_1AngularAccelerations.md)&lt; in\_frame, ref\_frame &gt; & angleSequenceAccel) <br>_Output stream operator for_ [_**AngularAccelerations**_](classastrea_1_1astro_1_1AngularAccelerations.md) _._ |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_13) (std::ostream & os, const [**Attitude**](classastrea_1_1astro_1_1Attitude.md) & attitude) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_14) (std::ostream & os, const [**AttitudePartials**](classastrea_1_1astro_1_1AttitudePartials.md) & attitude) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_15) (std::ostream & os, const [**EulerAngles**](classastrea_1_1astro_1_1EulerAngles.md)&lt; sequence, rotation\_type, \_in\_frame\_, \_out\_frame\_ &gt; & angleSequence) <br>_Output stream operator for_ [_**EulerAngles**_](classastrea_1_1astro_1_1EulerAngles.md) _._ |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_16) (std::ostream & os, const [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md)&lt; in\_frame, out\_frame &gt; & quaternion) <br>_Stream insertion operator for the_ [_**Quaternion**_](classastrea_1_1astro_1_1Quaternion.md) _class, allowing for easy printing of quaternion components._ |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_17) (std::ostream & os, const [**QuaternionPartial**](classastrea_1_1astro_1_1QuaternionPartial.md)&lt; in\_frame, out\_frame &gt; & quaternion) <br>_Stream insertion operator for the_ [_**QuaternionPartial**_](classastrea_1_1astro_1_1QuaternionPartial.md) _class, allowing for easy printing of quaternion derivative components._ |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_18) (std::ostream & os, const [**Covariance**](classastrea_1_1astro_1_1Covariance.md) & covariance) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_19) (std::ostream & os, const [**CovarianceRate**](classastrea_1_1astro_1_1CovarianceRate.md) & covariance) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_20) (std::ostream & os, const [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) & jacobian) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_21) (std::ostream & os, const [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) & stm) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_22) (std::ostream & os, const [**StateTransitionMatrixRate**](classastrea_1_1astro_1_1StateTransitionMatrixRate.md) & stmRate) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_23) (std::ostream & os, const [**CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md)&lt; State\_T &gt; & covariance) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_24) (std::ostream & os, const [**CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md)&lt; State\_T &gt; & covarianceRate) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_25) (std::ostream & os, const [**JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md)&lt; State\_T &gt; & jacobian) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_26) (std::ostream & os, const [**StmBase**](classastrea_1_1astro_1_1StmBase.md)&lt; State\_T &gt; & stm) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_27) (std::ostream & os, const [**StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md)&lt; State\_T &gt; & stmRate) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_28) (std::ostream & os, [**MeanDelaunay**](classastrea_1_1astro_1_1MeanDelaunay.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_29) (std::ostream & os, [**MeanDsstEquinoctial**](classastrea_1_1astro_1_1MeanDsstEquinoctial.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_30) (std::ostream & os, [**MeanEquinoctial**](classastrea_1_1astro_1_1MeanEquinoctial.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_31) (std::ostream & os, [**MeanKeplerian**](classastrea_1_1astro_1_1MeanKeplerian.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_32) (std::ostream & os, [**MeanMotionKeplerian**](classastrea_1_1astro_1_1MeanMotionKeplerian.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_33) (std::ostream & os, [**MeanNonsingular**](classastrea_1_1astro_1_1MeanNonsingular.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_34) (std::ostream & os, [**MeanPoincare**](classastrea_1_1astro_1_1MeanPoincare.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_35) (std::ostream & os, const std::optional&lt; T &gt; & opt) <br>_Overloaded output stream operator for an optional type._  |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_36) (std::ostream & os, const [**GeneralPerturbations**](structastrea_1_1astro_1_1GeneralPerturbations.md) & gp) <br>_Overloaded output stream operator for_ [_**GeneralPerturbations**_](structastrea_1_1astro_1_1GeneralPerturbations.md) _._ |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_37) (std::ostream & os, [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_38) (std::ostream & os, [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_39) (std::ostream & os, [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_40) (std::ostream & os, [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_41) (std::ostream & os, const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_42) (std::ostream & os, const [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_43) (std::ostream & os, const [**State**](classastrea_1_1astro_1_1State.md) & state) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_44) (std::ostream & os, const [**Date**](classastrea_1_1astro_1_1Date.md) & obj) <br> |
 |  bool | [**planes\_are\_nearly\_equal**](#function-planes_are_nearly_equal) (const [**State**](classastrea_1_1astro_1_1State.md) & elem1, const [**State**](classastrea_1_1astro_1_1State.md) & elem2, const Unitless & relTol) <br> |
 |  auto | [**quantity\_list\_to\_fixed\_string**](#function-quantity_list_to_fixed_string) () <br>_Helper function to convert a list of quantities to a comma-separated fixed string at compile time. This is used for generating frame names that include multiple offset values._  |
 |  auto | [**quantity\_to\_fixed\_string**](#function-quantity_to_fixed_string) () <br>_Helper function to convert a quantity to a fixed string at compile time, including its numerical value and unit symbol. This is used for generating frame names that include the offset values._  |
 |  std::vector&lt; [**SpaceWeatherParameters**](structastrea_1_1astro_1_1SpaceWeatherParameters.md) &gt; | [**read\_space\_weather\_file**](#function-read_space_weather_file) (const std::filesystem::path & filePath, std::optional&lt; [**Date**](classastrea_1_1astro_1_1Date.md) &gt; startDate=std::nullopt, std::optional&lt; [**Date**](classastrea_1_1astro_1_1Date.md) &gt; endDate=std::nullopt) <br>_Reads space weather data from a file and returns it as a_ [_**SpaceWeatherData**_](classastrea_1_1astro_1_1SpaceWeatherData.md) _object._ |
 |  void | [**throw\_mismatched\_types**](#function-throw_mismatched_types) () <br>_Throws an exception for mismatched types in orbital elements._  |
+|  bool | [**uniform\_dot\_products\_impl**](#function-uniform_dot_products_impl) (std::index\_sequence&lt; idx... &gt;) <br>_Helper function to check if the dot products of two_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _types are uniform._ |
 |  bool | [**variant\_contains**](#function-variant_contains) () <br>_Checks whether type T is one of the alternatives in VariantType._  |
 |  Angle | [**wrap\_angle**](#function-wrap_angle) (const Angle & angle) noexcept<br>_Sanitize an angle to ensure it is within the range [0, 2π)._  |
 |  Angle | [**wrap\_angle\_to\_pi**](#function-wrap_angle_to_pi) (const Angle & angle) noexcept<br>_Sanitize an angle to ensure it is within the range [0, π)._  |
@@ -736,6 +786,131 @@ using astrea::astro::CR3BP =  CircularRestrictedThreeBodyProblem;
 
 
 
+### typedef CartesianCovariance 
+
+_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _covariance matrix in a given frame._
+```C++
+using astrea::astro::CartesianCovariance =  CovarianceBase<Cartesian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the covariance matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef CartesianCovarianceRate 
+
+_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _covariance matrix in a given frame._
+```C++
+using astrea::astro::CartesianCovarianceRate =  CovarianceRateBase<Cartesian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the covariance matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef CartesianJacobian 
+
+_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) __[_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrix in a given frame._
+```C++
+using astrea::astro::CartesianJacobian =  JacobianBase<Cartesian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef CartesianStm 
+
+_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state transition matrix in a given frame._
+```C++
+using astrea::astro::CartesianStm =  StmBase<Cartesian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the state transition matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef CartesianStmRate 
+
+_Type alias for a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state transition matrix in a given frame._
+```C++
+using astrea::astro::CartesianStmRate =  StmRateBase<Cartesian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the state transition matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
 ### enum CelestialBodyType 
 
 _Celestial body types._ 
@@ -789,6 +964,60 @@ enum astrea::astro::Coordinate {
 
 
 
+
+<hr>
+
+
+
+### typedef CovarianceRateVariant 
+
+_Type alias for a variant type that can hold any of the covariance matrix types._ 
+```C++
+using astrea::astro::CovarianceRateVariant =  typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
+    typename detail::apply_nttp_template<CartesianCovarianceRate, detail::AllRegisteredFrames>::type,
+    typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `FrameIndexedTypes` Additional frame-indexed covariance types to include in the variant. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef CovarianceVariant 
+
+_Type alias for a variant type that can hold any of the covariance matrix types._ 
+```C++
+using astrea::astro::CovarianceVariant =  typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
+    typename detail::apply_nttp_template<CartesianCovariance, detail::AllRegisteredFrames>::type,
+    typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `FrameIndexedTypes` Additional frame-indexed covariance types to include in the variant. 
+
+
+
+
+        
 
 <hr>
 
@@ -942,6 +1171,131 @@ using astrea::astro::EnumType =  uint32_t;
 
 
 
+### typedef EquinoctialCovariance 
+
+_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _covariance matrix in a given frame._
+```C++
+using astrea::astro::EquinoctialCovariance =  CovarianceBase<Equinoctial<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the covariance matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef EquinoctialCovarianceRate 
+
+_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _covariance matrix in a given frame._
+```C++
+using astrea::astro::EquinoctialCovarianceRate =  CovarianceRateBase<Equinoctial<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the covariance matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef EquinoctialJacobian 
+
+_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) __[_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrix in a given frame._
+```C++
+using astrea::astro::EquinoctialJacobian =  JacobianBase<Equinoctial<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef EquinoctialStm 
+
+_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _state transition matrix in a given frame._
+```C++
+using astrea::astro::EquinoctialStm =  StmBase<Equinoctial<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the state transition matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef EquinoctialStmRate 
+
+_Type alias for an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _state transition matrix in a given frame._
+```C++
+using astrea::astro::EquinoctialStmRate =  StmRateBase<Equinoctial<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the state transition matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
 ### enum EventDirection 
 
 ```C++
@@ -1043,6 +1397,36 @@ This is a convenience type alias for TCG time points using the [**GeocentricCoor
 
 
 
+### typedef JacobianVariant 
+
+_Variant type for_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrices._
+```C++
+using astrea::astro::JacobianVariant =  typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
+    typename detail::apply_nttp_template<CartesianJacobian, detail::AllRegisteredFrames>::type,
+    typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
+```
+
+
+
+This variant can hold any of the [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) matrix types ([**Cartesian**](classastrea_1_1astro_1_1Cartesian.md), [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md), [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)) expanded over all registered frames. Additional frame-indexed [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) types can be added via the FrameIndexedTypes template parameter.
+
+
+
+
+**Template parameters:**
+
+
+* `FrameIndexedTypes` Additional frame-indexed [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) types to include in the variant. 
+
+
+
+
+        
+
+<hr>
+
+
+
 ### typedef JulianDate 
 
 _A type alias for Julian_ [_**Date**_](classastrea_1_1astro_1_1Date.md) _time points._
@@ -1076,6 +1460,131 @@ using astrea::astro::JulianDateTime =  std::chrono::time_point<JulianDateClock, 
 
 
 * `Duration` The duration type to use for the time point. This should be a duration type that is compatible with [**JulianDateClock**](structastrea_1_1astro_1_1JulianDateClock.md). 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef KeplerianCovariance 
+
+_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _covariance matrix in a given frame._
+```C++
+using astrea::astro::KeplerianCovariance =  CovarianceBase<Keplerian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the covariance matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef KeplerianCovarianceRate 
+
+_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _covariance matrix in a given frame._
+```C++
+using astrea::astro::KeplerianCovarianceRate =  CovarianceRateBase<Keplerian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the covariance matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef KeplerianJacobian 
+
+_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) __[_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrix in a given frame._
+```C++
+using astrea::astro::KeplerianJacobian =  JacobianBase<Keplerian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef KeplerianStm 
+
+_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state transition matrix in a given frame._
+```C++
+using astrea::astro::KeplerianStm =  StmBase<Keplerian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the state transition matrix is defined. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef KeplerianStmRate 
+
+_Type alias for a_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _state transition matrix in a given frame._
+```C++
+using astrea::astro::KeplerianStmRate =  StmRateBase<Keplerian<_frame_>>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `_frame_` The frame in which the state transition matrix is defined. 
 
 
 
@@ -1281,6 +1790,49 @@ enum astrea::astro::StepMethod {
 
 
 
+### typedef StmRateVariant 
+
+_Variant type for the_ [_**StateTransitionMatrixRate**_](classastrea_1_1astro_1_1StateTransitionMatrixRate.md) _class._
+```C++
+using astrea::astro::StmRateVariant =  typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
+    typename detail::apply_nttp_template<CartesianStmRate, detail::AllRegisteredFrames>::type,
+    typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef StmVariant 
+
+_Type alias for a variant type that can hold any of the state transition matrix types._ 
+```C++
+using astrea::astro::StmVariant =  typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
+    typename astrea::astro::detail::apply_nttp_template<CartesianStm, astrea::astro::detail::AllRegisteredFrames>::type,
+    typename astrea::astro::detail::apply_nttp_template<FrameIndexedTypes, astrea::astro::detail::AllRegisteredFrames>::type...>::type>::type;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `FrameIndexedTypes` Additional frame-indexed state transition matrix types to include in the variant. 
+
+
+
+
+        
+
+<hr>
+
+
+
 ### enum SystemCenter 
 
 _System center types._ 
@@ -1449,6 +2001,19 @@ using astrea::astro::VelocityVector =  CartesianVector<Velocity, frame>;
 
 ```C++
 using astrea::astro::remove_cv_ref =  std::remove_cv_t<std::remove_reference_t<T>>;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef tuple\_cat\_type\_t 
+
+```C++
+using astrea::astro::tuple_cat_type_t =  decltype(std::tuple_cat(std::declval<Tuples>()...));
 ```
 
 
@@ -3155,6 +3720,34 @@ A tuple containing references to the x, y, and z Chebyshev coefficient vectors.
 
 
 
+### function get\_covariance\_element\_matrix 
+
+```C++
+template<typename StateArrayType>
+inline auto astrea::astro::get_covariance_element_matrix () 
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_covariance\_rate\_element\_matrix 
+
+```C++
+template<typename StateArrayType>
+inline auto astrea::astro::get_covariance_rate_element_matrix () 
+```
+
+
+
+
+<hr>
+
+
+
 ### function get\_crash\_radius 
 
 _Get the crash radius of the celestial body._ 
@@ -4010,6 +4603,20 @@ Unitless Reference to the J3 coefficient of the celestial body.
 
 
         
+
+<hr>
+
+
+
+### function get\_jacobian\_partial\_matrix 
+
+```C++
+template<typename StateArrayType>
+inline auto astrea::astro::get_jacobian_partial_matrix () 
+```
+
+
+
 
 <hr>
 
@@ -5040,6 +5647,34 @@ Distance Reference to the sphere of influence of the celestial body.
 
 
         
+
+<hr>
+
+
+
+### function get\_stm\_element\_matrix 
+
+```C++
+template<typename StateArrayType>
+inline auto astrea::astro::get_stm_element_matrix () 
+```
+
+
+
+
+<hr>
+
+
+
+### function get\_stm\_rate\_element\_matrix 
+
+```C++
+template<typename StateArrayType>
+inline auto astrea::astro::get_stm_rate_element_matrix () 
+```
+
+
+
 
 <hr>
 
@@ -6340,6 +6975,22 @@ EulerAngles < sequence, rotation_type, _in_frame_, _out_frame_ > astrea::astro::
 
 ### function operator\* 
 
+```C++
+StateTransitionMatrix astrea::astro::operator* (
+    const Time & dt,
+    const StateTransitionMatrixRate & stmRate
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator\* 
+
 _Scalar multiplication between a scalar and an_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._
 ```C++
 template<typename T, std::size_t _n_row_, std::size_t _n_col_, typename... Elements_T>
@@ -6786,6 +7437,171 @@ A reference to the output stream after inserting the quaternion derivative.
 ### function operator&lt;&lt; 
 
 ```C++
+std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const Covariance & covariance
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
+std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const CovarianceRate & covariance
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
+std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const Jacobian & jacobian
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
+std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const StateTransitionMatrix & stm
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
+std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const StateTransitionMatrixRate & stmRate
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
+template<typename State_T>
+inline std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const CovarianceBase < State_T > & covariance
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
+template<typename State_T>
+inline std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const CovarianceRateBase < State_T > & covarianceRate
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
+template<typename State_T>
+inline std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const JacobianBase < State_T > & jacobian
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
+template<typename State_T>
+inline std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const StmBase < State_T > & stm
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
+template<typename State_T>
+inline std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const StmRateBase < State_T > & stmRate
+) 
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+```C++
 template<IsFrame auto _frame_, MeanElementTheory _theory_>
 std::ostream & astrea::astro::operator<< (
     std::ostream & os,
@@ -7020,23 +7836,6 @@ std::ostream & astrea::astro::operator<< (
 template<IsFrame auto _frame_>
 std::ostream & astrea::astro::operator<< (
     std::ostream & os,
-    CartesianPartial < _frame_ > const & elements
-) 
-```
-
-
-
-
-<hr>
-
-
-
-### function operator&lt;&lt; 
-
-```C++
-template<IsFrame auto _frame_>
-std::ostream & astrea::astro::operator<< (
-    std::ostream & os,
     Equinoctial < _frame_ > const & elements
 ) 
 ```
@@ -7054,41 +7853,7 @@ std::ostream & astrea::astro::operator<< (
 template<IsFrame auto _frame_>
 std::ostream & astrea::astro::operator<< (
     std::ostream & os,
-    EquinoctialPartial < _frame_ > const & elements
-) 
-```
-
-
-
-
-<hr>
-
-
-
-### function operator&lt;&lt; 
-
-```C++
-template<IsFrame auto _frame_>
-std::ostream & astrea::astro::operator<< (
-    std::ostream & os,
     Keplerian < _frame_ > const & elements
-) 
-```
-
-
-
-
-<hr>
-
-
-
-### function operator&lt;&lt; 
-
-```C++
-template<IsFrame auto _frame_>
-std::ostream & astrea::astro::operator<< (
-    std::ostream & os,
-    KeplerianPartial < _frame_ > const & elements
 ) 
 ```
 
@@ -7300,6 +8065,43 @@ This function is used to throw an exception when the types of two orbital elemen
 
 
 * `std::runtime_error` with a message indicating the mismatch. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function uniform\_dot\_products\_impl 
+
+_Helper function to check if the dot products of two_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _types are uniform._
+```C++
+template<class T, class U, std::size_t... idx>
+bool astrea::astro::uniform_dot_products_impl (
+    std::index_sequence< idx... >
+) 
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `T` The first [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md) type. 
+* `U` The second [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md) type. 
+* `idx` The indices of the elements in the [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md) types. 
+
+
+
+**Returns:**
+
+true if the dot products are uniform, false otherwise. 
+
 
 
 

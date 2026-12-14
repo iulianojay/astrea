@@ -16,9 +16,9 @@
 * `#include <mp-units/systems/si/math.h>`
 * `#include <units/units.hpp>`
 * `#include <astro/platforms/Vehicle.hpp>`
-* `#include <astro/propagation/equations_of_motion/StateTransitionMatrix.hpp>`
 * `#include <astro/propagation/equations_of_motion/TwoBody.hpp>`
 * `#include <astro/state/State.hpp>`
+* `#include <astro/state/dynamics/StateTransitionMatrix.hpp>`
 * `#include <astro/state/orbital_elements/Cartesian.hpp>`
 
 

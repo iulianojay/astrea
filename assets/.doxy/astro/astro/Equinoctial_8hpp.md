@@ -43,7 +43,6 @@ _This file defines the Equinoctial class and its associated methods._ [More...](
 | Type | Name |
 | ---: | :--- |
 | class | [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md) &lt;\_frame\_&gt;<br>_The_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _class represents the equinoctial orbital elements._ |
-| class | [**EquinoctialPartial**](classastrea_1_1astro_1_1EquinoctialPartial.md) &lt;\_frame\_&gt;<br>_Class representing a partial derivative of an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _state vector._ |
 
 
 

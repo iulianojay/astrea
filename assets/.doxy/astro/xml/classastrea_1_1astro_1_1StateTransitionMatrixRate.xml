@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1StateTransitionMatrixRate" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::StateTransitionMatrixRate</compoundname>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a870129c2aaa01eb0c797c9c3bcce4b2a" prot="private" static="no">
+        <type><ref refid="StateTransitionMatrixRate_8hpp_1a835b3d93dfae1c5a87ae56e9898e2da3" kindref="member">StmRateVariant</ref>&lt; <ref refid="astro_8fwd_8hpp_1ab219bce29898ba8e2bdcc992dc280868" kindref="member">KeplerianStmRate</ref>, <ref refid="astro_8fwd_8hpp_1af190db0f7ea27589fd7fee3253bce0cb" kindref="member">EquinoctialStmRate</ref> &gt;</type>
+        <definition>using astrea::astro::StateTransitionMatrixRate::VariantType =  StmRateVariant&lt;KeplerianStmRate, EquinoctialStmRate&gt;</definition>
+        <argsstring></argsstring>
+        <name>VariantType</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::VariantType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="81" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a7d63d3df12252d3ac46e6f631ca5ee4a" prot="private" static="no" mutable="no">
+        <type>VariantType</type>
+        <definition>VariantType astrea::astro::StateTransitionMatrixRate::_stmRate</definition>
+        <argsstring></argsstring>
+        <name>_stmRate</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::_stmRate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="135" column="17" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" bodystart="135" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1ac0f6c6eb3665717ae4f183037665edbd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const StateTransitionMatrixRate &amp;stmRate)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const StateTransitionMatrixRate &amp;</type>
+          <declname>stmRate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="83" column="12" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="10" bodyend="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a7740a2e0d2f5706dfed54223e9e3818b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::StateTransitionMatrixRate::StateTransitionMatrixRate</definition>
+        <argsstring>()</argsstring>
+        <name>StateTransitionMatrixRate</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::StateTransitionMatrixRate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="86" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" bodystart="86" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a48f6277aac7d9415bbb972f23e8580db" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::StateTransitionMatrixRate::StateTransitionMatrixRate</definition>
+        <argsstring>(CartesianStmRate&lt; frame &gt; stmRate)</argsstring>
+        <name>StateTransitionMatrixRate</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::StateTransitionMatrixRate</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1a873be0ddb8d2095ff1cf809f6a858835" kindref="member">CartesianStmRate</ref>&lt; frame &gt;</type>
+          <declname>stmRate</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="93" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" bodystart="93" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1aeba59010fbd2ab13006f5342c8b43ffa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::StateTransitionMatrixRate::StateTransitionMatrixRate</definition>
+        <argsstring>(KeplerianStmRate&lt; frame &gt; stmRate)</argsstring>
+        <name>StateTransitionMatrixRate</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::StateTransitionMatrixRate</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1ab219bce29898ba8e2bdcc992dc280868" kindref="member">KeplerianStmRate</ref>&lt; frame &gt;</type>
+          <declname>stmRate</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="100" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" bodystart="100" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a1a827bf159b7fb00aaac32e4dd7c2da5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::StateTransitionMatrixRate::StateTransitionMatrixRate</definition>
+        <argsstring>(EquinoctialStmRate&lt; frame &gt; stmRate)</argsstring>
+        <name>StateTransitionMatrixRate</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::StateTransitionMatrixRate</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1af190db0f7ea27589fd7fee3253bce0cb" kindref="member">EquinoctialStmRate</ref>&lt; frame &gt;</type>
+          <declname>stmRate</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="107" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" bodystart="107" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a2c2dbc5d357eed69c1b4c4fa49c3fa72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::StateTransitionMatrixRate::~StateTransitionMatrixRate</definition>
+        <argsstring>()=default</argsstring>
+        <name>~StateTransitionMatrixRate</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::~StateTransitionMatrixRate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="112" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a2d98e3bd7bcbb675391bb4adeb57a93a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::StateTransitionMatrixRate::operator==</definition>
+        <argsstring>(const StateTransitionMatrixRate &amp;other) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator==</qualifiedname>
+        <param>
+          <type>const StateTransitionMatrixRate &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="114" column="10" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="16" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1ade7c4674b5241e1186c92140cc1ca1d6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>StateTransitionMatrixRate</type>
+        <definition>StateTransitionMatrixRate astrea::astro::StateTransitionMatrixRate::operator+</definition>
+        <argsstring>(const StateTransitionMatrixRate &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator+</qualifiedname>
+        <param>
+          <type>const StateTransitionMatrixRate &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="115" column="31" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="29" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a00dfd3e95bcfba87097608033251e225" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>StateTransitionMatrixRate &amp;</type>
+        <definition>StateTransitionMatrixRate &amp; astrea::astro::StateTransitionMatrixRate::operator+=</definition>
+        <argsstring>(const StateTransitionMatrixRate &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator+=</qualifiedname>
+        <param>
+          <type>const StateTransitionMatrixRate &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="116" column="31" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="43" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a9fa0ecbee696f0217a500a1dad21b88c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>StateTransitionMatrixRate</type>
+        <definition>StateTransitionMatrixRate astrea::astro::StateTransitionMatrixRate::operator-</definition>
+        <argsstring>(const StateTransitionMatrixRate &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator-</qualifiedname>
+        <param>
+          <type>const StateTransitionMatrixRate &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="117" column="31" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="58" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a12846f3ae0c39090e2b5a87e98ecc026" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>StateTransitionMatrixRate &amp;</type>
+        <definition>StateTransitionMatrixRate &amp; astrea::astro::StateTransitionMatrixRate::operator-=</definition>
+        <argsstring>(const StateTransitionMatrixRate &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator-=</qualifiedname>
+        <param>
+          <type>const StateTransitionMatrixRate &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="118" column="31" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="72" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1ae786df8fe2693a26bbd13654cb1a0db4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>StateTransitionMatrixRate</type>
+        <definition>StateTransitionMatrixRate astrea::astro::StateTransitionMatrixRate::operator*</definition>
+        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator*</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>multiplier</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="120" column="31" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="87" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a17509d9c95db397c681f2ba798bda296" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>StateTransitionMatrixRate &amp;</type>
+        <definition>StateTransitionMatrixRate &amp; astrea::astro::StateTransitionMatrixRate::operator*=</definition>
+        <argsstring>(const Unitless &amp;multiplier)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator*=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>multiplier</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="121" column="31" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="92" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1abc2c474ebee3d9294e9ee725695552df" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>StateTransitionMatrixRate</type>
+        <definition>StateTransitionMatrixRate astrea::astro::StateTransitionMatrixRate::operator/</definition>
+        <argsstring>(const Unitless &amp;divisor) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator/</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="122" column="31" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="98" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a612d795415155d6519f4193d170e1efc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>StateTransitionMatrixRate &amp;</type>
+        <definition>StateTransitionMatrixRate &amp; astrea::astro::StateTransitionMatrixRate::operator/=</definition>
+        <argsstring>(const Unitless &amp;divisor)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator/=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="123" column="31" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="103" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1afa12584a75da08fe9bcfb80719657045" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref></type>
+        <definition>StateTransitionMatrix astrea::astro::StateTransitionMatrixRate::operator*</definition>
+        <argsstring>(const Time &amp;dt) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::operator*</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>dt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="125" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="109" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a800df04c961d64074a7dd0ef73499372" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; astrea::astro::StateTransitionMatrixRate::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::force_to_double_vector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="127" column="17" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="133" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1ac5acfa0cd712dbe6637ba55406f46e7d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const VariantType &amp;</type>
+        <definition>const StateTransitionMatrixRate::VariantType &amp; astrea::astro::StateTransitionMatrixRate::extract</definition>
+        <argsstring>() const</argsstring>
+        <name>extract</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::extract</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="129" column="23" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="138" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a465f2c5ada071bca6d0c9bd03f4edc42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>VariantType &amp;</type>
+        <definition>StateTransitionMatrixRate::VariantType &amp; astrea::astro::StateTransitionMatrixRate::extract</definition>
+        <argsstring>()</argsstring>
+        <name>extract</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::extract</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="130" column="17" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="140" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a77a0a66a90fbee3f5479a09a4df495b3" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::StateTransitionMatrixRate::index</definition>
+        <argsstring>() const</argsstring>
+        <name>index</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrixRate::index</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="132" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" bodystart="132" bodyend="132"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="79" column="1" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" bodystart="79" bodyend="136"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a7d63d3df12252d3ac46e6f631ca5ee4a" prot="private" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>_stmRate</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1ac5acfa0cd712dbe6637ba55406f46e7d" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>extract</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a465f2c5ada071bca6d0c9bd03f4edc42" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>extract</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a800df04c961d64074a7dd0ef73499372" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a77a0a66a90fbee3f5479a09a4df495b3" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>index</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1ae786df8fe2693a26bbd13654cb1a0db4" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1afa12584a75da08fe9bcfb80719657045" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a17509d9c95db397c681f2ba798bda296" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1ade7c4674b5241e1186c92140cc1ca1d6" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a00dfd3e95bcfba87097608033251e225" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a9fa0ecbee696f0217a500a1dad21b88c" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a12846f3ae0c39090e2b5a87e98ecc026" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1abc2c474ebee3d9294e9ee725695552df" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a612d795415155d6519f4193d170e1efc" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1ac0f6c6eb3665717ae4f183037665edbd" prot="private" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a2d98e3bd7bcbb675391bb4adeb57a93a" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a7740a2e0d2f5706dfed54223e9e3818b" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>StateTransitionMatrixRate</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a48f6277aac7d9415bbb972f23e8580db" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>StateTransitionMatrixRate</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1aeba59010fbd2ab13006f5342c8b43ffa" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>StateTransitionMatrixRate</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a1a827bf159b7fb00aaac32e4dd7c2da5" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>StateTransitionMatrixRate</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a870129c2aaa01eb0c797c9c3bcce4b2a" prot="private" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>VariantType</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a2c2dbc5d357eed69c1b4c4fa49c3fa72" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrixRate</scope><name>~StateTransitionMatrixRate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

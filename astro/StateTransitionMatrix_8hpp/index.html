@@ -6554,14 +6554,23 @@ You're not viewing the latest version.
 
 
 <h1 id="file-statetransitionmatrixhpp">File StateTransitionMatrix.hpp<a class="headerlink" href="#file-statetransitionmatrixhpp" title="Permanent link">&para;</a></h1>
-<p><a href="../files/"><strong>FileList</strong></a> <strong>&gt;</strong> <a href="../dir_b5324400686b7cece921533bb760c87a/"><strong>astrea</strong></a> <strong>&gt;</strong> <a href="../dir_1d4dcf10fc541574a93624f5c09a3d6f/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="../dir_84db6e3c60e44147f5214c05dc45afc2/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="../dir_55ae0edd352c6621ebfa1115f28a0fff/"><strong>propagation</strong></a> <strong>&gt;</strong> <a href="../dir_0a1395a4617b025941a2198784f446c5/"><strong>equations_of_motion</strong></a> <strong>&gt;</strong> <a href="./"><strong>StateTransitionMatrix.hpp</strong></a></p>
+<p><a href="../files/"><strong>FileList</strong></a> <strong>&gt;</strong> <a href="../dir_b5324400686b7cece921533bb760c87a/"><strong>astrea</strong></a> <strong>&gt;</strong> <a href="../dir_1d4dcf10fc541574a93624f5c09a3d6f/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="../dir_84db6e3c60e44147f5214c05dc45afc2/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="../dir_cf1a4d8122645f8636e977da512a043c/"><strong>state</strong></a> <strong>&gt;</strong> <a href="../dir_4e88cb67f7603239f452bda8b6a29bc7/"><strong>dynamics</strong></a> <strong>&gt;</strong> <a href="./"><strong>StateTransitionMatrix.hpp</strong></a></p>
 <p><a href="../StateTransitionMatrix_8hpp_source/">Go to the source code of this file</a></p>
 <p><em>Header file for the StateTransitionMatrix class.</em> <a href="#detailed-description">More...</a></p>
 <ul>
+<li><code>#include &lt;iosfwd&gt;</code></li>
 <li><code>#include &lt;variant&gt;</code></li>
-<li><code>#include &lt;mp-units/concepts.h&gt;</code></li>
 <li><code>#include &lt;units/units.hpp&gt;</code></li>
 <li><code>#include &lt;astro/astro.fwd.hpp&gt;</code></li>
+<li><code>#include &lt;astro/frames/definitions/frame_registry.hpp&gt;</code></li>
+<li><code>#include &lt;astro/frames/framework/frame_concepts.hpp&gt;</code></li>
+<li><code>#include &lt;astro/state/framework/StmBase.hpp&gt;</code></li>
+<li><code>#include &lt;astro/state/orbital_elements/Cartesian.hpp&gt;</code></li>
+<li><code>#include &lt;astro/state/orbital_elements/Equinoctial.hpp&gt;</code></li>
+<li><code>#include &lt;astro/state/orbital_elements/Keplerian.hpp&gt;</code></li>
+<li><code>#include &lt;astro/types/concepts.hpp&gt;</code></li>
+<li><code>#include &lt;astro/types/type_traits.hpp&gt;</code></li>
+<li><code>#include &lt;astro/types/variant_util.hpp&gt;</code></li>
 </ul>
 <h2 id="namespaces">Namespaces<a class="headerlink" href="#namespaces" title="Permanent link">&para;</a></h2>
 <table>
@@ -6593,7 +6602,7 @@ You're not viewing the latest version.
 <tbody>
 <tr>
 <td style="text-align: right;">class</td>
-<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1StateTransitionMatrix/"><strong>StateTransitionMatrix</strong></a> <br></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1StateTransitionMatrix/"><strong>StateTransitionMatrix</strong></a> <br><em>Wrapper class representing a state transition matrix (STM).</em></td>
 </tr>
 </tbody>
 </table>
@@ -6607,7 +6616,7 @@ You're not viewing the latest version.
 <p>The GNU Lesser General Public License (LGPL)</p>
 <p>This file is part of Astrea. Astrea is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. Astrea is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. You should have received a copy of the GNU General Public License along with Astrea. If not, see <a href="https://www.gnu.org/licenses/">https://www.gnu.org/licenses/</a>. </p>
 <hr />
-<p>The documentation for this class was generated from the following file <code>astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp</code></p>
+<p>The documentation for this class was generated from the following file <code>astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp</code></p>
 
 
 

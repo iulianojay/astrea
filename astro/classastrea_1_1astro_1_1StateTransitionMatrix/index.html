@@ -6555,6 +6555,10 @@ You're not viewing the latest version.
 
 <h1 id="class-astreaastrostatetransitionmatrix">Class astrea::astro::StateTransitionMatrix<a class="headerlink" href="#class-astreaastrostatetransitionmatrix" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceastrea/"><strong>astrea</strong></a> <strong>&gt;</strong> <a href="../namespaceastrea_1_1astro/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="./"><strong>StateTransitionMatrix</strong></a></p>
+<p><em>Wrapper class representing a state transition matrix (STM).</em> <a href="#detailed-description">More...</a></p>
+<ul>
+<li><code>#include &lt;StateTransitionMatrix.hpp&gt;</code></li>
+</ul>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -6566,19 +6570,75 @@ You're not viewing the latest version.
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-statetransitionmatrix-12"><strong>StateTransitionMatrix</strong></a> () = default<br><em>Default constructor for</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> () <br><em>Default constructor for</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>initializing to</em><a href="../namespaceastrea_1_1astro/#typedef-cartesianstm"><em><strong>CartesianStm&lt;frames::primary&gt;</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-statetransitionmatrix-22"><strong>StateTransitionMatrix</strong></a> (const <a href="../classastrea_1_1astro_1_1EquationsOfMotion/"><strong>EquationsOfMotion</strong></a> &amp; eom, const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle) <br><em>Constructor for</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>. Uses the provided equations of motion and state to initialize the STM numerically.</em></td>
+<td style="text-align: left;"><a href="#function-statetransitionmatrix-24"><strong>StateTransitionMatrix</strong></a> (<a href="../namespaceastrea_1_1astro/#typedef-cartesianstm"><strong>CartesianStm</strong></a>&lt; frame &gt; stm) <br><em>Constructor initializing with a specific STM type.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-statetransitionmatrix-34"><strong>StateTransitionMatrix</strong></a> (<a href="../namespaceastrea_1_1astro/#typedef-keplerianstm"><strong>KeplerianStm</strong></a>&lt; frame &gt; stm) <br><em>Constructor initializing with a specific STM type.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-statetransitionmatrix-44"><strong>StateTransitionMatrix</strong></a> (<a href="../namespaceastrea_1_1astro/#typedef-equinoctialstm"><strong>EquinoctialStm</strong></a>&lt; frame &gt; stm) <br><em>Constructor initializing with a specific STM type.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const VariantType &amp;</td>
+<td style="text-align: left;"><a href="#function-extract-12"><strong>extract</strong></a> () const<br><em>Extracts the underlying state transition matrix as a variant.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">VariantType &amp;</td>
+<td style="text-align: left;"><a href="#function-extract-22"><strong>extract</strong></a> () <br><em>Extracts the underlying state transition matrix as a variant.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; double &gt;</td>
-<td style="text-align: left;"><a href="#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Convert the STM to a vector of unitless quantities.</em></td>
+<td style="text-align: left;"><a href="#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Converts the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>to a vector of double.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-set"><strong>set</strong></a> (const Value_T &amp; value) <br><em>Set the STM element at (ii, jj) to the provided value.</em></td>
+<td style="text-align: right;">std::size_t</td>
+<td style="text-align: left;"><a href="#function-index"><strong>index</strong></a> () const<br><em>Returns the index of the current state transition matrix in the variant.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a></td>
+<td style="text-align: left;"><a href="#function-operator"><strong>operator*</strong></a> (const Unitless &amp; multiplier) const<br><em>Multiplies the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1OrbitalElements/"><strong>OrbitalElements</strong></a></td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator*</strong></a> (const <a href="../classastrea_1_1astro_1_1OrbitalElements/"><strong>OrbitalElements</strong></a> &amp; deltaState) const<br><em>Multiplies the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a</em><a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_2"><strong>operator*=</strong></a> (const Unitless &amp; multiplier) <br><em>Multiplies the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a></td>
+<td style="text-align: left;"><a href="#function-operator_3"><strong>operator+</strong></a> (const <a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> &amp; other) const<br><em>Adds two</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>objects.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_4"><strong>operator+=</strong></a> (const <a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> &amp; other) <br><em>Adds another</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>object to the current one.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a></td>
+<td style="text-align: left;"><a href="#function-operator-"><strong>operator-</strong></a> (const <a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> &amp; other) const<br><em>Subtracts another</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>object from the current one.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator-_1"><strong>operator-=</strong></a> (const <a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> &amp; other) <br><em>Subtracts another</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>object from the current one.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a></td>
+<td style="text-align: left;"><a href="#function-operator_5"><strong>operator/</strong></a> (const Unitless &amp; divisor) const<br><em>Divides the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_6"><strong>operator/=</strong></a> (const Unitless &amp; divisor) <br><em>Divides the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a scalar.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-operator_7"><strong>operator==</strong></a> (const <a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a> &amp; other) const<br><em>Compares two</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>objects for equality.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -6586,66 +6646,294 @@ You're not viewing the latest version.
 </tr>
 </tbody>
 </table>
+<h2 id="public-static-functions">Public Static Functions<a class="headerlink" href="#public-static-functions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">std::size_t</td>
+<td style="text-align: left;"><a href="#function-get_set_id"><strong>get_set_id</strong></a> () <br><em>Returns the set ID for a specific type of state transition matrix.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-statetransitionmatrix-14"><strong>StateTransitionMatrix</strong></a></td>
+<td style="text-align: left;"><a href="#function-identity"><strong>identity</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state) <br><em>Initializes a</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>from a given state as an identity matrix of the same type as the state elements.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
+<p>This class encapsulates a state transition matrix, which can be of different types (<a href="../classastrea_1_1astro_1_1Cartesian/"><strong>Cartesian</strong></a>, <a href="../classastrea_1_1astro_1_1Keplerian/"><strong>Keplerian</strong></a>, <a href="../classastrea_1_1astro_1_1Equinoctial/"><strong>Equinoctial</strong></a>) and can be defined in different frames. The underlying type is stored as a variant, allowing for flexible handling of different STM types. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-statetransitionmatrix-12">function StateTransitionMatrix [1/2]<a class="headerlink" href="#function-statetransitionmatrix-12" title="Permanent link">&para;</a></h3>
-<p><em>Default constructor for</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<h3 id="function-statetransitionmatrix-14">function StateTransitionMatrix [1/4]<a class="headerlink" href="#function-statetransitionmatrix-14" title="Permanent link">&para;</a></h3>
+<p><em>Default constructor for</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>initializing to</em><a href="../namespaceastrea_1_1astro/#typedef-cartesianstm"><em><strong>CartesianStm&lt;frames::primary&gt;</strong></em></a> <em>.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <hr>
 
-<h3 id="function-statetransitionmatrix-22">function StateTransitionMatrix [2/2]<a class="headerlink" href="#function-statetransitionmatrix-22" title="Permanent link">&para;</a></h3>
-<p><em>Constructor for</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>. Uses the provided equations of motion and state to initialize the STM numerically.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EquationsOfMotion</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">eom</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state</span><span class="p">,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Vehicle</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vehicle</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span><span class="w"> </span>
+<h3 id="function-statetransitionmatrix-24">function StateTransitionMatrix [2/4]<a class="headerlink" href="#function-statetransitionmatrix-24" title="Permanent link">&para;</a></h3>
+<p><em>Constructor initializing with a specific STM type.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">frame</span><span class="o">&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">CartesianStm</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">stm</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>frame</code> The frame in which the STM is defined. </li>
+</ul>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>eom</code> Equations of motion object </li>
-<li><code>date</code> Current date </li>
-<li><code>state</code> Current orbital elements state vector </li>
-<li><code>vehicle</code> <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> object </li>
+<li><code>stm</code> The state transition matrix to initialize with. </li>
 </ul>
 <hr>
 
-<h3 id="function-force_to_double_vector">function force_to_double_vector<a class="headerlink" href="#function-force_to_double_vector" title="Permanent link">&para;</a></h3>
-<p><em>Convert the STM to a vector of unitless quantities.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">force_to_double_vector</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-statetransitionmatrix-34">function StateTransitionMatrix [3/4]<a class="headerlink" href="#function-statetransitionmatrix-34" title="Permanent link">&para;</a></h3>
+<p><em>Constructor initializing with a specific STM type.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">frame</span><span class="o">&gt;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">KeplerianStm</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">stm</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
-<p><strong>Returns:</strong></p>
-<p>std::vector&lt;Unitless&gt; Vector representation of the STM. </p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>frame</code> The frame in which the STM is defined. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>stm</code> The state transition matrix to initialize with. </li>
+</ul>
 <hr>
 
-<h3 id="function-set">function set<a class="headerlink" href="#function-set" title="Permanent link">&para;</a></h3>
-<p><em>Set the STM element at (ii, jj) to the provided value.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">jj</span><span class="p">,</span><span class="w"> </span><span class="n">mp_units</span><span class="o">::</span><span class="n">Quantity</span><span class="w"> </span><span class="n">Value_T</span><span class="o">&gt;</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">set</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Value_T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">value</span>
+<h3 id="function-statetransitionmatrix-44">function StateTransitionMatrix [4/4]<a class="headerlink" href="#function-statetransitionmatrix-44" title="Permanent link">&para;</a></h3>
+<p><em>Constructor initializing with a specific STM type.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">IsFrame</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">frame</span><span class="o">&gt;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">EquinoctialStm</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">stm</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
-<li><code>ii</code> Row index </li>
-<li><code>jj</code> Column index </li>
+<li><code>frame</code> The frame in which the STM is defined. </li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>value</code> Value to set</li>
+<li><code>stm</code> The state transition matrix to initialize with. </li>
 </ul>
-<p><strong>Note:</strong></p>
-<p>The value's unit will be forced to a unitless representation inside the STM. It is on the user to ensure that the correct units are used for the STM elements. I'm sorry. </p>
+<hr>
+
+<h3 id="function-extract-12">function extract [1/2]<a class="headerlink" href="#function-extract-12" title="Permanent link">&para;</a></h3>
+<p><em>Extracts the underlying state transition matrix as a variant.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">const</span><span class="w"> </span><span class="n">VariantType</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">extract</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const VariantType&amp; Reference to the underlying state transition matrix variant. </p>
+<hr>
+
+<h3 id="function-extract-22">function extract [2/2]<a class="headerlink" href="#function-extract-22" title="Permanent link">&para;</a></h3>
+<p><em>Extracts the underlying state transition matrix as a variant.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">VariantType</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">extract</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>VariantType&amp; Reference to the underlying state transition matrix variant. </p>
+<hr>
+
+<h3 id="function-force_to_double_vector">function force_to_double_vector<a class="headerlink" href="#function-force_to_double_vector" title="Permanent link">&para;</a></h3>
+<p><em>Converts the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>to a vector of double.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">force_to_double_vector</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>std::vector&lt;double&gt; Vector containing the STM as double values. </p>
+<hr>
+
+<h3 id="function-index">function index<a class="headerlink" href="#function-index" title="Permanent link">&para;</a></h3>
+<p><em>Returns the index of the current state transition matrix in the variant.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">index</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>std::size_t The index of the current state transition matrix in the variant. </p>
+<hr>
+
+<h3 id="function-operator">function operator*<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
+<p><em>Multiplies the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a scalar.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">multiplier</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>multiplier</code> Scalar value to multiply with </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Resultant <a href="./"><strong>StateTransitionMatrix</strong></a> after multiplication. </p>
+<hr>
+
+<h3 id="function-operator_1">function operator*<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
+<p><em>Multiplies the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a</em><a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">OrbitalElements</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">OrbitalElements</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">deltaState</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>deltaState</code> Another <a href="./"><strong>StateTransitionMatrix</strong></a> object to multiply with </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Resultant <a href="./"><strong>StateTransitionMatrix</strong></a> after multiplication. </p>
+<hr>
+
+<h3 id="function-operator_2">function operator*=<a class="headerlink" href="#function-operator_2" title="Permanent link">&para;</a></h3>
+<p><em>Multiplies the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a scalar.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">*=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">multiplier</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>multiplier</code> Scalar value to multiply with </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the current <a href="./"><strong>StateTransitionMatrix</strong></a> object after multiplication. </p>
+<hr>
+
+<h3 id="function-operator_3">function operator+<a class="headerlink" href="#function-operator_3" title="Permanent link">&para;</a></h3>
+<p><em>Adds two</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>objects.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">+</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> Another <a href="./"><strong>StateTransitionMatrix</strong></a> object to add. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Resultant <a href="./"><strong>StateTransitionMatrix</strong></a> after addition. </p>
+<hr>
+
+<h3 id="function-operator_4">function operator+=<a class="headerlink" href="#function-operator_4" title="Permanent link">&para;</a></h3>
+<p><em>Adds another</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>object to the current one.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">+=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> Another <a href="./"><strong>StateTransitionMatrix</strong></a> object to add. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the current <a href="./"><strong>StateTransitionMatrix</strong></a> object after addition. </p>
+<hr>
+
+<h3 id="function-operator-">function operator-<a class="headerlink" href="#function-operator-" title="Permanent link">&para;</a></h3>
+<p><em>Subtracts another</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>object from the current one.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> Another <a href="./"><strong>StateTransitionMatrix</strong></a> object to subtract. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Resultant <a href="./"><strong>StateTransitionMatrix</strong></a> after subtraction. </p>
+<hr>
+
+<h3 id="function-operator-_1">function operator-=<a class="headerlink" href="#function-operator-_1" title="Permanent link">&para;</a></h3>
+<p><em>Subtracts another</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>object from the current one.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">-=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> Another <a href="./"><strong>StateTransitionMatrix</strong></a> object to subtract. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the current <a href="./"><strong>StateTransitionMatrix</strong></a> object after subtraction. </p>
+<hr>
+
+<h3 id="function-operator_5">function operator/<a class="headerlink" href="#function-operator_5" title="Permanent link">&para;</a></h3>
+<p><em>Divides the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a scalar.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">/</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">divisor</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>divisor</code> Scalar value to divide with </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Resultant <a href="./"><strong>StateTransitionMatrix</strong></a> after division. </p>
+<hr>
+
+<h3 id="function-operator_6">function operator/=<a class="headerlink" href="#function-operator_6" title="Permanent link">&para;</a></h3>
+<p><em>Divides the</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>by a scalar.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">/=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">divisor</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>divisor</code> Scalar value to divide with </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the current <a href="./"><strong>StateTransitionMatrix</strong></a> object after division. </p>
+<hr>
+
+<h3 id="function-operator_7">function operator==<a class="headerlink" href="#function-operator_7" title="Permanent link">&para;</a></h3>
+<p><em>Compares two</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>objects for equality.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> Another <a href="./"><strong>StateTransitionMatrix</strong></a> object to compare with. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>true if the two <a href="./"><strong>StateTransitionMatrix</strong></a> objects are equal </p>
+<p><strong>Returns:</strong></p>
+<p>false if the two <a href="./"><strong>StateTransitionMatrix</strong></a> objects are not equal </p>
 <hr>
 
 <h3 id="function-statetransitionmatrix">function ~StateTransitionMatrix<a class="headerlink" href="#function-statetransitionmatrix" title="Permanent link">&para;</a></h3>
 <p><em>Default destructor for</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::~</span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::~</span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
+<hr>
+<h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-get_set_id">function get_set_id<a class="headerlink" href="#function-get_set_id" title="Permanent link">&para;</a></h3>
+<p><em>Returns the set ID for a specific type of state transition matrix.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">get_set_id</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> The type of state transition matrix. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>std::size_t The set ID for the specified type. </p>
+<hr>
+
+<h3 id="function-identity">function identity<a class="headerlink" href="#function-identity" title="Permanent link">&para;</a></h3>
+<p><em>Initializes a</em> <a href="./"><em><strong>StateTransitionMatrix</strong></em></a> <em>from a given state as an identity matrix of the same type as the state elements.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">static</span><span class="w"> </span><span class="n">StateTransitionMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StateTransitionMatrix</span><span class="o">::</span><span class="n">identity</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>state</code> The state from which to initialize the STM. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p><a href="./"><strong>StateTransitionMatrix</strong></a> The initialized state transition matrix. </p>
 <hr>
 
 <hr />
-<p>The documentation for this class was generated from the following file <code>astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp</code></p>
+<p>The documentation for this class was generated from the following file <code>astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp</code></p>
 
 
 

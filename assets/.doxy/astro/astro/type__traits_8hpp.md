@@ -10,6 +10,7 @@
 
 _Type traits for astrea astro library._ [More...](#detailed-description)
 
+* `#include <tuple>`
 * `#include <type_traits>`
 
 

@@ -16,6 +16,7 @@ _Header file for the state module._ [More...](#detailed-description)
 * `#include <astro/state/UserDefinedStatePartial.hpp>`
 * `#include <astro/state/angular_elements.hpp>`
 * `#include <astro/state/attitude.hpp>`
+* `#include <astro/state/dynamics.hpp>`
 * `#include <astro/state/mean_elements.hpp>`
 * `#include <astro/state/orbital_data_formats.hpp>`
 * `#include <astro/state/orbital_elements.hpp>`

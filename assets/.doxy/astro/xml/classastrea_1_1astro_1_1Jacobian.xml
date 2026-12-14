@@ -1,0 +1,684 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1Jacobian" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::Jacobian</compoundname>
+    <includes refid="Jacobian_8hpp" local="no">Jacobian.hpp</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1Jacobian_1a61849ac6d3471cd3ac42d372eaccdca7" prot="private" static="no">
+        <type><ref refid="Jacobian_8hpp_1afc83d2a660d45a8439177409487a9ba0" kindref="member">JacobianVariant</ref>&lt; <ref refid="astro_8fwd_8hpp_1a064f2a902e1dd57ea8551bc47b35c779" kindref="member">KeplerianJacobian</ref>, <ref refid="astro_8fwd_8hpp_1a36eee9a9599d77412439953bf0752825" kindref="member">EquinoctialJacobian</ref> &gt;</type>
+        <definition>using astrea::astro::Jacobian::VariantType =  JacobianVariant&lt;KeplerianJacobian, EquinoctialJacobian&gt;</definition>
+        <argsstring></argsstring>
+        <name>VariantType</name>
+        <qualifiedname>astrea::astro::Jacobian::VariantType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="108" column="5" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="108" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1Jacobian_1ad4ddd0913573802b77da2aba9c8233b8" prot="private" static="no" mutable="no">
+        <type>VariantType</type>
+        <definition>VariantType astrea::astro::Jacobian::_jacobian</definition>
+        <argsstring></argsstring>
+        <name>_jacobian</name>
+        <qualifiedname>astrea::astro::Jacobian::_jacobian</qualifiedname>
+        <briefdescription>
+<para>The underlying variant representing the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="287" column="17" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="287" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1Jacobian_1ae1b70de004933cc695d9ae57eb409f11" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const Jacobian &amp;jacobian)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::Jacobian::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+          <declname>jacobian</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="110" column="12" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="17" bodyend="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::Jacobian::Jacobian</definition>
+        <argsstring>()</argsstring>
+        <name>Jacobian</name>
+        <qualifiedname>astrea::astro::Jacobian::Jacobian</qualifiedname>
+        <briefdescription>
+<para>Default constructor initializing to <ref refid="astro_8fwd_8hpp_1a6d07cb9b269a5fd1a5211f139b45f2b6" kindref="member">CartesianJacobian&lt;frames::primary&gt;</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="116" column="5" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="116" bodyend="119"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a09c2245133ba5af192bafb9b3d273296" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::Jacobian::Jacobian</definition>
+        <argsstring>(CartesianJacobian&lt; frame &gt; jacobian)</argsstring>
+        <name>Jacobian</name>
+        <qualifiedname>astrea::astro::Jacobian::Jacobian</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1a6d07cb9b269a5fd1a5211f139b45f2b6" kindref="member">CartesianJacobian</ref>&lt; frame &gt;</type>
+          <declname>jacobian</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor initializing with <ref refid="astro_8fwd_8hpp_1a6d07cb9b269a5fd1a5211f139b45f2b6" kindref="member">CartesianJacobian&lt;frame&gt;</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>jacobian</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix to initialize with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="129" column="5" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="129" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1ad5276a4056e6c607e5c0233738b14514" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::Jacobian::Jacobian</definition>
+        <argsstring>(KeplerianJacobian&lt; frame &gt; jacobian)</argsstring>
+        <name>Jacobian</name>
+        <qualifiedname>astrea::astro::Jacobian::Jacobian</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1a064f2a902e1dd57ea8551bc47b35c779" kindref="member">KeplerianJacobian</ref>&lt; frame &gt;</type>
+          <declname>jacobian</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor initializing with <ref refid="astro_8fwd_8hpp_1a064f2a902e1dd57ea8551bc47b35c779" kindref="member">KeplerianJacobian&lt;frame&gt;</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>jacobian</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix to initialize with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="142" column="5" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="142" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a6556374bce46ee3ff287f4aa6ca9e8ab" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::Jacobian::Jacobian</definition>
+        <argsstring>(EquinoctialJacobian&lt; frame &gt; jacobian)</argsstring>
+        <name>Jacobian</name>
+        <qualifiedname>astrea::astro::Jacobian::Jacobian</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1a36eee9a9599d77412439953bf0752825" kindref="member">EquinoctialJacobian</ref>&lt; frame &gt;</type>
+          <declname>jacobian</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor initializing with <ref refid="astro_8fwd_8hpp_1a36eee9a9599d77412439953bf0752825" kindref="member">EquinoctialJacobian&lt;frame&gt;</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>jacobian</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix to initialize with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="155" column="5" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="155" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a1af830e6722a6982cca89f7e5e6fbbfc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::Jacobian::~Jacobian</definition>
+        <argsstring>()=default</argsstring>
+        <name>~Jacobian</name>
+        <qualifiedname>astrea::astro::Jacobian::~Jacobian</qualifiedname>
+        <briefdescription>
+<para>Default destructor for <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="163" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1ae5710efb182187ff14477f144ae427dd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::Jacobian::operator==</definition>
+        <argsstring>(const Jacobian &amp;other) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::Jacobian::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Compares two <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> objects for equality. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object to compare with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> objects are equal </para>
+</simplesect>
+<simplesect kind="return"><para>false if the two <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> objects are not equal </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="172" column="10" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="23" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1aaed732fd2d3d0467a3acfd40e6c18d41" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref></type>
+        <definition>Jacobian astrea::astro::Jacobian::operator+</definition>
+        <argsstring>(const Jacobian &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::Jacobian::operator+</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Adds two <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> objects. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> sum. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="180" column="14" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="36" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a614058bf001b02a92a98a4c0af138e6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+        <definition>Jacobian &amp; astrea::astro::Jacobian::operator+=</definition>
+        <argsstring>(const Jacobian &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::Jacobian::operator+=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Adds another <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object to the current one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="188" column="14" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="50" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1adf5c48c3d5521a00fb9780aa56ff16fe" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref></type>
+        <definition>Jacobian astrea::astro::Jacobian::operator-</definition>
+        <argsstring>(const Jacobian &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::Jacobian::operator-</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object from the current one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> difference. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="196" column="14" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="65" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a38a1c4074f2fd5c997e87ca447958538" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+        <definition>Jacobian &amp; astrea::astro::Jacobian::operator-=</definition>
+        <argsstring>(const Jacobian &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::Jacobian::operator-=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts another <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object from the current one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object after subtraction. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="204" column="14" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="79" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a474ebe034cb5a378b7dc33299770c8e1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref></type>
+        <definition>Jacobian astrea::astro::Jacobian::operator*</definition>
+        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::Jacobian::operator*</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>multiplier</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>multiplier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to multiply with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="212" column="14" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="94" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1ac87bc2d9683847779b6c9781a1b6fb33" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+        <definition>Jacobian &amp; astrea::astro::Jacobian::operator*=</definition>
+        <argsstring>(const Unitless &amp;multiplier)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::Jacobian::operator*=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>multiplier</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>multiplier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to multiply with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="220" column="14" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="99" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a8602405ffdda9e6d50d6c60dd3dea9b5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref></type>
+        <definition>Jacobian astrea::astro::Jacobian::operator/</definition>
+        <argsstring>(const Unitless &amp;divisor) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::Jacobian::operator/</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+<para>Divides the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>divisor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to divide with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="228" column="14" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="105" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a3220655db952cfb5f4c080503472e3e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" kindref="member">Jacobian</ref> &amp;</type>
+        <definition>Jacobian &amp; astrea::astro::Jacobian::operator/=</definition>
+        <argsstring>(const Unitless &amp;divisor)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::Jacobian::operator/=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+<para>Divides the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>divisor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to divide with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> object after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="236" column="14" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="110" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1ad5d2fa4be7589d1dec19dcbcac5659cc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrixRate" kindref="compound">StateTransitionMatrixRate</ref></type>
+        <definition>StateTransitionMatrixRate astrea::astro::Jacobian::operator*</definition>
+        <argsstring>(const StateTransitionMatrix &amp;stm) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::Jacobian::operator*</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> &amp;</type>
+          <declname>stm</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> by a <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> to multiply with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1StateTransitionMatrixRate" kindref="compound">StateTransitionMatrixRate</ref> after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="244" column="31" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="116" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1aedef5e4d890bacc1db6be9ed6da56183" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; astrea::astro::Jacobian::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::Jacobian::force_to_double_vector</qualifiedname>
+        <briefdescription>
+<para>Converts the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> to a vector of double values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>std::vector&lt;double&gt; Vector containing the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix as double values. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="251" column="17" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="150" bodyend="153"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a07a3bf9cd395b54bb784602704ad062f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const VariantType &amp;</type>
+        <definition>const Jacobian::VariantType &amp; astrea::astro::Jacobian::extract</definition>
+        <argsstring>() const</argsstring>
+        <name>extract</name>
+        <qualifiedname>astrea::astro::Jacobian::extract</qualifiedname>
+        <briefdescription>
+<para>Extracts the underlying <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> as a variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const VariantType&amp; Reference to the underlying <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> variant. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="258" column="23" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="155" bodyend="155"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a2a05530b2117e5807c0bd374e235ce63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>VariantType &amp;</type>
+        <definition>Jacobian::VariantType &amp; astrea::astro::Jacobian::extract</definition>
+        <argsstring>()</argsstring>
+        <name>extract</name>
+        <qualifiedname>astrea::astro::Jacobian::extract</qualifiedname>
+        <briefdescription>
+<para>Extracts the underlying <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> as a variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>VariantType&amp; Reference to the underlying <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> variant. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="265" column="17" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="157" bodyend="157"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1a81514185271ccae60004e7c2f9d50df5" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::Jacobian::index</definition>
+        <argsstring>() const</argsstring>
+        <name>index</name>
+        <qualifiedname>astrea::astro::Jacobian::index</qualifiedname>
+        <briefdescription>
+<para>Returns the index of the current <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> in the variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>std::size_t The index of the current <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> in the variant. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="272" column="27" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="272" bodyend="272"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Jacobian_1abd3030dba17686f8075f05b78553ad88" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::size_t</type>
+        <definition>static constexpr std::size_t astrea::astro::Jacobian::get_set_id</definition>
+        <argsstring>()</argsstring>
+        <name>get_set_id</name>
+        <qualifiedname>astrea::astro::Jacobian::get_set_id</qualifiedname>
+        <briefdescription>
+<para>Returns the set ID for a specific type of <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::size_t The set ID for the specified type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="281" column="34" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="281" bodyend="284"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Wrapper class representing a <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This class encapsulates a <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix, which can be of different types (<ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>, <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>, <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>) and can be defined in different frames. The underlying type is stored as a variant, allowing for flexible handling of different <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> types. </para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="106" column="1" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="106" bodyend="288"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1ad4ddd0913573802b77da2aba9c8233b8" prot="private" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>_jacobian</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a07a3bf9cd395b54bb784602704ad062f" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>extract</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a2a05530b2117e5807c0bd374e235ce63" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>extract</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1aedef5e4d890bacc1db6be9ed6da56183" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1abd3030dba17686f8075f05b78553ad88" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>get_set_id</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a81514185271ccae60004e7c2f9d50df5" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>index</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a99c1678a5906ad63ac78ad9bf0459f71" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>Jacobian</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a09c2245133ba5af192bafb9b3d273296" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>Jacobian</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1ad5276a4056e6c607e5c0233738b14514" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>Jacobian</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a6556374bce46ee3ff287f4aa6ca9e8ab" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>Jacobian</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a474ebe034cb5a378b7dc33299770c8e1" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1ad5d2fa4be7589d1dec19dcbcac5659cc" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1ac87bc2d9683847779b6c9781a1b6fb33" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1aaed732fd2d3d0467a3acfd40e6c18d41" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a614058bf001b02a92a98a4c0af138e6b" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1adf5c48c3d5521a00fb9780aa56ff16fe" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a38a1c4074f2fd5c997e87ca447958538" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a8602405ffdda9e6d50d6c60dd3dea9b5" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a3220655db952cfb5f4c080503472e3e6" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1ae1b70de004933cc695d9ae57eb409f11" prot="private" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1ae5710efb182187ff14477f144ae427dd" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a61849ac6d3471cd3ac42d372eaccdca7" prot="private" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>VariantType</name></member>
+      <member refid="classastrea_1_1astro_1_1Jacobian_1a1af830e6722a6982cca89f7e5e6fbbfc" prot="public" virt="non-virtual"><scope>astrea::astro::Jacobian</scope><name>~Jacobian</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

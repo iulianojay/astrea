@@ -101,13 +101,13 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="56" column="28" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.cpp" bodystart="42" bodyend="61"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1a095f73c5d8e627479475c083bae367f1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref></type>
-        <definition>StateTransitionMatrix astrea::astro::CowellsMethod::compute_stm</definition>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1a6ec470aed5581d07a760c628af6bc1e5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref></type>
+        <definition>Jacobian astrea::astro::CowellsMethod::compute_jacobian</definition>
         <argsstring>(const State &amp;state, const Vehicle &amp;vehicle) const override</argsstring>
-        <name>compute_stm</name>
-        <qualifiedname>astrea::astro::CowellsMethod::compute_stm</qualifiedname>
-        <reimplements refid="classastrea_1_1astro_1_1EquationsOfMotion_1a6ce5bf0e6d75ba1061654281151ad604">compute_stm</reimplements>
+        <name>compute_jacobian</name>
+        <qualifiedname>astrea::astro::CowellsMethod::compute_jacobian</qualifiedname>
+        <reimplements refid="classastrea_1_1astro_1_1EquationsOfMotion_1a86aab919ec34da8321ea05dcab174a1b">compute_jacobian</reimplements>
         <param>
           <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
           <declname>state</declname>
@@ -117,7 +117,7 @@
           <declname>vehicle</declname>
         </param>
         <briefdescription>
-<para>Computes the state transition matrix (STM) using Cowell&apos;s method. </para>
+<para>Computes the continuous-time <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> using Cowell&apos;s method. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -133,17 +133,17 @@
 <parametername>vehicle</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The vehicle for which the STM is being computed. </para>
+<para>The vehicle for which the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> is being computed. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> The computed state transition matrix. </para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> The computed dynamics <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="70" column="27" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.cpp" bodystart="64" bodyend="72"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="70" column="14" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.cpp" bodystart="64" bodyend="72"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1a26fa70c22aac99bc9227c715a71676aa" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>std::size_t</type>
@@ -223,9 +223,11 @@
     <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="34" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" bodystart="34" bodyend="88"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1CowellsMethod_1aa63597804b57bb809ae011d5d34f77c3" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>clone</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a80c0970d93c2e7bbfb246acce2c4b60e" prot="public" virt="non-virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_covariance_rate</name></member>
       <member refid="classastrea_1_1astro_1_1CowellsMethod_1a796dd2eb6fc6588c65c3749aa5b8d908" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_dynamics</name></member>
+      <member refid="classastrea_1_1astro_1_1CowellsMethod_1a6ec470aed5581d07a760c628af6bc1e5" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_jacobian</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1afe9c17968d211df71622538a6773198b" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_kinematics</name></member>
-      <member refid="classastrea_1_1astro_1_1CowellsMethod_1a095f73c5d8e627479475c083bae367f1" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a06faacc3f825b470a47d06c0f392b148" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_process_noise</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_user_defined_state_partials</name></member>
       <member refid="classastrea_1_1astro_1_1CowellsMethod_1a3d7c3579e9c9bf7cd9a3dc4e98055912" prot="public" virt="non-virtual"><scope>astrea::astro::CowellsMethod</scope><name>CowellsMethod</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" prot="public" virt="non-virtual"><scope>astrea::astro::CowellsMethod</scope><name>EquationsOfMotion</name></member>

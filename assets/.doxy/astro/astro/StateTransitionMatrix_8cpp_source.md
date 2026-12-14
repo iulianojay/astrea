@@ -2,70 +2,193 @@
 
 # File StateTransitionMatrix.cpp
 
-[**File List**](files.md) **>** [**astrea**](dir_b5324400686b7cece921533bb760c87a.md) **>** [**astro**](dir_1d4dcf10fc541574a93624f5c09a3d6f.md) **>** [**astro**](dir_84db6e3c60e44147f5214c05dc45afc2.md) **>** [**propagation**](dir_55ae0edd352c6621ebfa1115f28a0fff.md) **>** [**equations\_of\_motion**](dir_0a1395a4617b025941a2198784f446c5.md) **>** [**StateTransitionMatrix.cpp**](StateTransitionMatrix_8cpp.md)
+[**File List**](files.md) **>** [**astrea**](dir_b5324400686b7cece921533bb760c87a.md) **>** [**astro**](dir_1d4dcf10fc541574a93624f5c09a3d6f.md) **>** [**astro**](dir_84db6e3c60e44147f5214c05dc45afc2.md) **>** [**state**](dir_cf1a4d8122645f8636e977da512a043c.md) **>** [**dynamics**](dir_4e88cb67f7603239f452bda8b6a29bc7.md) **>** [**StateTransitionMatrix.cpp**](StateTransitionMatrix_8cpp.md)
 
 [Go to the documentation of this file](StateTransitionMatrix_8cpp.md)
 
 
 ```C++
-#include <astro/propagation/equations_of_motion/StateTransitionMatrix.hpp>
+#include <astro/state/dynamics/StateTransitionMatrix.hpp>
 
+#include <stdexcept>
+
+#include <astro/frames/definitions/primary_frame.hpp>
+#include <astro/platforms/Vehicle.hpp>
 #include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>
 #include <astro/state/State.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
-
-using namespace mp_units;
+#include <type_traits>
 
 namespace astrea {
 namespace astro {
 
-
-StateTransitionMatrix::StateTransitionMatrix(const EquationsOfMotion& eom, const State& state, const Vehicle& vehicle)
+StateTransitionMatrix StateTransitionMatrix::identity(const State& state)
 {
-
-    const std::vector<double> s0 = state.force_to_double_vector();
-    const std::size_t typeIdx    = state.get_elements().index();
-    const std::vector<double> f0 = eom.compute_dynamics(state, vehicle, {}, {}).force_to_double_vector();
-
-    // The size of dsi will have different sensitivity based on the element type so we use a relative perturbation
-    const double relPerturbation = 1.0e-8;
-    for (std::size_t ii = 0; ii < 6; ++ii) {
-        const auto& si   = s0[ii];
-        const double dsi = si * relPerturbation;
-
-        for (std::size_t jj = 0; jj < 6; ++jj) {
-            // Perturb state
-            std::vector<double> sPlusDs  = s0;
-            std::vector<double> sMinusDs = s0;
-            sPlusDs[ii] += dsi;
-            sMinusDs[ii] -= dsi;
-
-            // Convert back to OrbitalElements
-            const State statePlus  = state.from_double_vector(sPlusDs, typeIdx);
-            const State stateMinus = state.from_double_vector(sMinusDs, typeIdx);
-
-            // Compute f(s + dsi)
-            const std::vector<double> fPerturbedPlus = eom.compute_dynamics(statePlus, vehicle, {}, {}).force_to_double_vector();
-            const std::vector<double> fPerturbedMinus =
-                eom.compute_dynamics(stateMinus, vehicle, {}, {}).force_to_double_vector();
-
-            // Compute partial derivative
-            _stm[jj][ii] = (fPerturbedPlus[jj] - fPerturbedMinus[jj]) / (2 * dsi);
-        }
-    }
+    return std::visit(
+        [&](const auto& elements) -> StateTransitionMatrix {
+            using StateT         = std::remove_cvref_t<decltype(elements)>;
+            constexpr auto frame = StateT::frame;
+            if constexpr (std::is_same_v<StateT, Cartesian<frame>>) {
+                return StateTransitionMatrix(CartesianStm<frame>::identity());
+            }
+            else if constexpr (std::is_same_v<StateT, Keplerian<frame>>) {
+                return StateTransitionMatrix(KeplerianStm<frame>::identity());
+            }
+            else if constexpr (std::is_same_v<StateT, Equinoctial<frame>>) {
+                return StateTransitionMatrix(EquinoctialStm<frame>::identity());
+            }
+            else {
+                throw std::runtime_error("Unsupported state type for initializing StateTransitionMatrix.");
+            }
+        },
+        state.get_elements().extract()
+    );
 }
 
+std::ostream& operator<<(std::ostream& os, const StateTransitionMatrix& stm)
+{
+    std::visit([&os](const auto& x) { os << x; }, stm._stm);
+    return os;
+}
+
+bool StateTransitionMatrix::operator==(const StateTransitionMatrix& other) const
+{
+    if (_stm.index() != other._stm.index()) [[unlikely]] { return false; }
+    return std::visit(
+        [&](const auto& x) -> bool {
+            using T       = std::remove_cvref_t<decltype(x)>;
+            const auto& y = std::get<T>(other._stm);
+            return x == y;
+        },
+        _stm
+    );
+}
+
+StateTransitionMatrix StateTransitionMatrix::operator+(const StateTransitionMatrix& other) const
+{
+    return std::visit(
+        [&](const auto& x) -> StateTransitionMatrix {
+            using T = std::remove_cvref_t<decltype(x)>;
+            if (!std::holds_alternative<T>(other._stm)) {
+                throw std::runtime_error("Cannot perform operations on STMs from different element sets.");
+            }
+            return x + std::get<T>(other._stm);
+        },
+        _stm
+    );
+}
+
+StateTransitionMatrix& StateTransitionMatrix::operator+=(const StateTransitionMatrix& other)
+{
+    std::visit(
+        [&](auto& x) {
+            using T = std::remove_cvref_t<decltype(x)>;
+            if (!std::holds_alternative<T>(other._stm)) {
+                throw std::runtime_error("Cannot perform operations on STMs from different element sets.");
+            }
+            x += std::get<T>(other._stm);
+        },
+        _stm
+    );
+    return *this;
+}
+
+StateTransitionMatrix StateTransitionMatrix::operator-(const StateTransitionMatrix& other) const
+{
+    return std::visit(
+        [&](const auto& x) -> StateTransitionMatrix {
+            using T = std::remove_cvref_t<decltype(x)>;
+            if (!std::holds_alternative<T>(other._stm)) {
+                throw std::runtime_error("Cannot perform operations on STMs from different element sets.");
+            }
+            return x - std::get<T>(other._stm);
+        },
+        _stm
+    );
+}
+
+StateTransitionMatrix& StateTransitionMatrix::operator-=(const StateTransitionMatrix& other)
+{
+    std::visit(
+        [&](auto& x) {
+            using T = std::remove_cvref_t<decltype(x)>;
+            if (!std::holds_alternative<T>(other._stm)) {
+                throw std::runtime_error("Cannot perform operations on STMs from different element sets.");
+            }
+            x -= std::get<T>(other._stm);
+        },
+        _stm
+    );
+    return *this;
+}
+
+StateTransitionMatrix StateTransitionMatrix::operator*(const Unitless& multiplier) const
+{
+    return std::visit([&](const auto& x) -> StateTransitionMatrix { return x * multiplier; }, _stm);
+}
+
+StateTransitionMatrix& StateTransitionMatrix::operator*=(const Unitless& multiplier)
+{
+    std::visit([&](auto& x) { x *= multiplier; }, _stm);
+    return *this;
+}
+
+StateTransitionMatrix StateTransitionMatrix::operator/(const Unitless& divisor) const
+{
+    return std::visit([&](const auto& x) -> StateTransitionMatrix { return x / divisor; }, _stm);
+}
+
+StateTransitionMatrix& StateTransitionMatrix::operator/=(const Unitless& divisor)
+{
+    std::visit([&](auto& x) { x /= divisor; }, _stm);
+    return *this;
+}
+
+OrbitalElements StateTransitionMatrix::operator*(const OrbitalElements& deltaState) const
+{
+    return std::visit(
+        [&](const auto& stm) -> OrbitalElements {
+            const auto& delta = deltaState.extract();
+
+            using StmT = std::remove_cvref_t<decltype(stm)>;
+
+            if constexpr (std::is_same_v<StmT, CartesianStm<StmT::frame>>) {
+                using ElementT = Cartesian<StmT::frame>;
+                if (!std::holds_alternative<ElementT>(delta)) {
+                    throw std::runtime_error("Cannot multiply STM and state delta from different element sets.");
+                }
+                const auto& dx = std::get<ElementT>(delta);
+                return ElementT(stm.force_to_element_matrix() * dx.force_to_element_array());
+            }
+            else if constexpr (std::is_same_v<StmT, KeplerianStm<StmT::frame>>) {
+                using ElementT = Keplerian<StmT::frame>;
+                if (!std::holds_alternative<ElementT>(delta)) {
+                    throw std::runtime_error("Cannot multiply STM and state delta from different element sets.");
+                }
+                const auto& dx = std::get<ElementT>(delta);
+                return ElementT(stm.force_to_element_matrix() * dx.force_to_element_array());
+            }
+            else {
+                using ElementT = Equinoctial<StmT::frame>;
+                if (!std::holds_alternative<ElementT>(delta)) {
+                    throw std::runtime_error("Cannot multiply STM and state delta from different element sets.");
+                }
+                const auto& dx = std::get<ElementT>(delta);
+                return ElementT(stm.force_to_element_matrix() * dx.force_to_element_array());
+            }
+        },
+        _stm
+    );
+}
 
 std::vector<double> StateTransitionMatrix::force_to_double_vector() const
 {
-    std::vector<double> stmVector(36);
-    for (std::size_t ii = 0; ii < 6; ++ii) {
-        for (std::size_t jj = 0; jj < 6; ++jj) {
-            stmVector[ii * 6 + jj] = _stm[ii][jj];
-        }
-    }
-    return stmVector;
+    return std::visit([&](const auto& x) -> std::vector<double> { return x.force_to_double_vector(); }, _stm);
 }
+
+const StateTransitionMatrix::VariantType& StateTransitionMatrix::extract() const { return _stm; }
+
+StateTransitionMatrix::VariantType& StateTransitionMatrix::extract() { return _stm; }
 
 } // namespace astro
 } // namespace astrea

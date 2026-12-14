@@ -44,7 +44,7 @@ Here is a list of all files with brief descriptions:
                     * **file** [**frame\_concepts.hpp**](frame__concepts_8hpp.md) _Definitions for frame concepts and other compile-time utilities._     
                     * **file** [**frame\_utilities.hpp**](frame__utilities_8hpp.md) _Definition for frame utilities in astrea._     
                 * **file** [**definitions.hpp**](definitions_8hpp.md) 
-                * **file** [**framework.hpp**](framework_8hpp.md) 
+                * **file** [**framework.hpp**](frames_2framework_8hpp.md) 
             * **dir** [**platforms**](dir_2552b27872b33d254ad75ac21654b66a.md)     
                 * **file** [**InertiaTensor.hpp**](InertiaTensor_8hpp.md) _A class representing an inertia matrix in the astrea astro platform._     
                 * **file** [**Payload.hpp**](Payload_8hpp.md) _Payload class definition for astrea access platform._     
@@ -83,8 +83,6 @@ Here is a list of all files with brief descriptions:
                     * **file** [**J2MeanVop.hpp**](J2MeanVop_8hpp.md) _Header file for the J2 Mean VOP equations of motion class._     
                     * **file** [**KeplerianVop.cpp**](KeplerianVop_8cpp.md)     
                     * **file** [**KeplerianVop.hpp**](KeplerianVop_8hpp.md) _Header file for the Keplerian VOP equations of motion class._     
-                    * **file** [**StateTransitionMatrix.cpp**](StateTransitionMatrix_8cpp.md)     
-                    * **file** [**StateTransitionMatrix.hpp**](StateTransitionMatrix_8hpp.md) _Header file for the StateTransitionMatrix class._     
                     * **file** [**TwoBody.cpp**](TwoBody_8cpp.md)     
                     * **file** [**TwoBody.hpp**](TwoBody_8hpp.md) _Header file for the Two Body equations of motion class._     
                 * **dir** [**event\_detection**](dir_283e5a6c8e70b5075f630fb83b6454d7.md)     
@@ -160,12 +158,26 @@ Here is a list of all files with brief descriptions:
                     * **file** [**EulerAngles.hpp**](EulerAngles_8hpp.md) _Class representing a sequence of angles (either Euler or Tait-Bryan) for attitude transformations between state/frames._     
                     * **file** [**EulerAngles.ipp**](EulerAngles_8ipp.md) _Class representing a sequence of angles (either Euler or Tait-Bryan) for attitude transformations between state/frames._     
                     * **file** [**Quaternion.hpp**](Quaternion_8hpp.md) _Class representing a quaternion for attitude transformations between state/frames._     
+                * **dir** [**dynamics**](dir_4e88cb67f7603239f452bda8b6a29bc7.md)     
+                    * **file** [**Covariance.cpp**](Covariance_8cpp.md)     
+                    * **file** [**Covariance.hpp**](Covariance_8hpp.md) _Header file for the Covariance class._     
+                    * **file** [**CovarianceRate.cpp**](CovarianceRate_8cpp.md)     
+                    * **file** [**CovarianceRate.hpp**](CovarianceRate_8hpp.md) _Header file for the CovarianceRate class._     
+                    * **file** [**Jacobian.cpp**](Jacobian_8cpp.md)     
+                    * **file** [**Jacobian.hpp**](Jacobian_8hpp.md) _Header file for the Jacobian class._     
+                    * **file** [**StateTransitionMatrix.cpp**](StateTransitionMatrix_8cpp.md)     
+                    * **file** [**StateTransitionMatrix.hpp**](StateTransitionMatrix_8hpp.md) _Header file for the StateTransitionMatrix class._     
+                    * **file** [**StateTransitionMatrixRate.cpp**](StateTransitionMatrixRate_8cpp.md)     
+                    * **file** [**StateTransitionMatrixRate.hpp**](StateTransitionMatrixRate_8hpp.md) _Header file for the StateTransitionMatrixRate class._     
                 * **dir** [**framework**](dir_ea9aed3cba2b3a23cdf23ac27b695596.md)     
                     * **file** [**AngularElementsInterface.hpp**](AngularElementsInterface_8hpp.md) _This file defines the AngularElementsInterface class and its associated methods._     
+                    * **file** [**CovarianceBase.hpp**](CovarianceBase_8hpp.md) _This file defines the CovarianceBase class and its associated methods._     
                     * **file** [**ElementMatrix.hpp**](ElementMatrix_8hpp.md) _Header file for the ElementMatrix module._     
+                    * **file** [**JacobianBase.hpp**](JacobianBase_8hpp.md) _This file defines the JacobianBase class and its associated methods._     
                     * **file** [**MeanElementsInterface.hpp**](MeanElementsInterface_8hpp.md) _This file defines the MeanElementsInterface class and its associated methods._     
                     * **file** [**OrbitalElementsInterface.hpp**](OrbitalElementsInterface_8hpp.md) _This file defines the OrbitalElementsInterface class and its associated methods._     
                     * **file** [**StateSpec.hpp**](StateSpec_8hpp.md) _This file defines the StateSpec class and its associated methods._     
+                    * **file** [**StmBase.hpp**](StmBase_8hpp.md) _This file defines the StmBase class and its associated methods._     
                     * **file** [**element\_matrix\_concepts.hpp**](element__matrix__concepts_8hpp.md) _Header file for the ElementMatrix concepts._     
                 * **dir** [**mean\_elements**](dir_5d9152e416ade7e7963a7f26c70cbc13.md)     
                     * **file** [**MeanDelaunay.hpp**](MeanDelaunay_8hpp.md) _This file defines the MeanDelaunay class and its associated methods._     
@@ -198,7 +210,14 @@ Here is a list of all files with brief descriptions:
                     * **file** [**Keplerian.ipp**](Keplerian_8ipp.md)     
                     * **file** [**OrbitalElements.cpp**](OrbitalElements_8cpp.md)     
                     * **file** [**OrbitalElements.hpp**](OrbitalElements_8hpp.md) _This file defines the OrbitalElements class and its associated methods._     
+                    * **dir** [**partials**](dir_6f6b40a278ff4f9abf28192f767d3b6f.md)     
+                        * **file** [**CartesianPartial.hpp**](CartesianPartial_8hpp.md) _This file defines the CartesianPartial class and its associated methods._     
+                        * **file** [**EquinoctialPartial.hpp**](EquinoctialPartial_8hpp.md) _This file defines the EquinoctialPartial class and its associated methods._     
+                        * **file** [**KeplerianPartial.hpp**](KeplerianPartial_8hpp.md) _This file defines the KeplerianPartial class and its associated methods._     
+                    * **file** [**partials.hpp**](partials_8hpp.md) _Header file for the partials module._ 
                 * **file** [**attitude.hpp**](attitude_8hpp.md) _Header file for the attitude module._ 
+                * **file** [**dynamics.hpp**](dynamics_8hpp.md) _Header file for the dynamics module._ 
+                * **file** [**framework.hpp**](state_2framework_8hpp.md) _Header file for the state framework module._ 
                 * **file** [**mean\_elements.hpp**](mean__elements_8hpp.md) _Utility header to include all mean element headers._ 
                 * **file** [**orbital\_data\_formats.hpp**](orbital__data__formats_8hpp.md) _Utility header to include all orbital data format headers._ 
                 * **file** [**orbital\_elements.hpp**](orbital__elements_8hpp.md) _Utility header to include all orbital element headers._ 

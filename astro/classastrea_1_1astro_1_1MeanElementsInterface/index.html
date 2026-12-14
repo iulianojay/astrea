@@ -6681,21 +6681,6 @@ You're not viewing the latest version.
 </tr>
 </tbody>
 </table>
-<h2 id="public-static-functions">Public Static Functions<a class="headerlink" href="#public-static-functions" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">Type</th>
-<th style="text-align: left;">Name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">Derived_T</td>
-<td style="text-align: left;"><a href="#function-from_double_vector"><strong>from_double_vector</strong></a> (const std::vector&lt; double &gt; &amp; vec) <br><em>Create mean elements from a std::vector of doubles.</em></td>
-</tr>
-</tbody>
-</table>
 <h2 id="protected-attributes">Protected Attributes<a class="headerlink" href="#protected-attributes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -6960,33 +6945,19 @@ You're not viewing the latest version.
 <p><strong>Returns:</strong></p>
 <p>A reference to the modified elements. </p>
 <hr>
-<h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-from_double_vector">function from_double_vector<a class="headerlink" href="#function-from_double_vector" title="Permanent link">&para;</a></h3>
-<p><em>Create mean elements from a std::vector of doubles.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">Derived_T</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">MeanElementsInterface</span><span class="o">::</span><span class="n">from_double_vector</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vec</span>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>vec</code> The std::vector&lt;double&gt; to convert. </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>The mean elements represented by the vector. </p>
-<hr>
 <h2 id="protected-attributes-documentation">Protected Attributes Documentation<a class="headerlink" href="#protected-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-_elements">variable _elements<a class="headerlink" href="#variable-_elements" title="Permanent link">&para;</a></h3>
 <p><em>The underlying array of mean elements.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">ArrayType</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">MeanElementsInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Derived_T</span><span class="p">,</span><span class="w"> </span><span class="n">_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_theory_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">_elements</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">ArrayType</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">MeanElementsInterface</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Derived_T</span><span class="p">,</span><span class="w"> </span><span class="n">_frame_</span><span class="p">,</span><span class="w"> </span><span class="n">_theory_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">_elements</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="friends-documentation">Friends Documentation<a class="headerlink" href="#friends-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="friend-operator">friend operator==<a class="headerlink" href="#friend-operator" title="Permanent link">&para;</a></h3>
 <p><em>Equality comparison.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">MeanElementsInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Derived_T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">lhs</span><span class="p">,</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Derived_T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">rhs</span>
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">MeanElementsInterface</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Derived_T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">lhs</span><span class="p">,</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Derived_T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">rhs</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p>Use a hidden-friend non-member to avoid C++20 rewritten-member ambiguity warnings with <code>x == y</code>. </p>
 <hr>

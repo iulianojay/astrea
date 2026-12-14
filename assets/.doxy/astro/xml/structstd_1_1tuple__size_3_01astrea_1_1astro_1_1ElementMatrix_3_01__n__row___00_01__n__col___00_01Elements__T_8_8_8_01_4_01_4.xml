@@ -74,7 +74,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="727" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="728" bodyend="728"/>
+    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="823" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="824" bodyend="824"/>
     <listofallmembers>
     </listofallmembers>
   </compounddef>

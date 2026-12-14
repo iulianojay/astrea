@@ -28,6 +28,6 @@ concept <ref refid="conceptastrea_1_1astro_1_1IsGenericallyConstructableUserDefi
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="285" column="1"/>
+    <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="239" column="1"/>
   </compounddef>
 </doxygen>

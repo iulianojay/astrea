@@ -11,6 +11,8 @@
 
 #pragma once
 
+#include <iomanip>
+#include <iostream>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -18,7 +20,10 @@
 #include <mp-units/framework/quantity_concepts.h>
 #include <mp-units/math.h>
 
+#include <units/units.hpp>
+
 #include <astro/state/framework/element_matrix_concepts.hpp>
+#include <astro/types/type_traits.hpp>
 
 namespace astrea {
 namespace astro {
@@ -32,6 +37,10 @@ struct ElementMatrix {
     template <mp_units::Quantity Partial_T>
     using partial_in =
         ElementMatrix<_n_row_, _n_col_, decltype(Elements_T{} / Partial_T{})...>; 
+
+    template <mp_units::Quantity Partial_T>
+    using partial_in_tuple =
+        std::tuple<decltype(Elements_T{} / Partial_T{})...>; 
 
     static constexpr std::size_t n_row = _n_row_;               
     static constexpr std::size_t n_col = _n_col_;               
@@ -48,6 +57,13 @@ struct ElementMatrix {
 
     ElementMatrix(const Elements_T&... elements) :
         elements(elements...)
+    {
+    }
+
+    template <typename... Elements_U>
+        requires(sizeof...(Elements_U) == sizeof...(Elements_T) && std::conjunction_v<std::is_convertible<Elements_U, Elements_T>...>)
+    explicit ElementMatrix(Elements_U&&... elements) :
+        elements(std::forward<Elements_U>(elements)...)
     {
     }
 
@@ -235,31 +251,25 @@ struct ElementMatrix {
         requires(_n_col_ == n_row_u)
     inline constexpr auto operator*(const ElementMatrix<n_row_u, n_col_u, elements_u...>& other) const
     {
-        const auto& [... a] = elements;
-        const auto& [... b] = other.elements;
-
-        // Compute one result element at flat index (= row * n_col_u + col)
-        // by summing over the k inner-dimension index.
-        auto dot = [&]<std::size_t flatIdx>(std::integral_constant<std::size_t, flatIdx>) {
-            return [&]<std::size_t... innerDimIdx>(std::index_sequence<innerDimIdx...>) {
-                return ((a...[flatIdx / n_col_u * _n_col_ + innerDimIdx] * b...[innerDimIdx * n_col_u + flatIdx % n_col_u]) + ...);
-            }(std::make_index_sequence<_n_col_>{});
-        };
-
         return [&]<std::size_t... resultIdx>(std::index_sequence<resultIdx...>) {
-            using result_type =
-                ElementMatrix<_n_row_, n_col_u, decltype(dot(std::integral_constant<std::size_t, resultIdx>{}))...>;
-            return result_type{ dot(std::integral_constant<std::size_t, resultIdx>{})... };
+            using rows = std::index_sequence<(resultIdx / n_col_u)...>;
+            using cols = std::index_sequence<(resultIdx % n_col_u)...>;
+
+            return [&]<std::size_t... rowIdx, std::size_t... colIdx>(std::index_sequence<rowIdx...>, std::index_sequence<colIdx...>) {
+                using ResultType =
+                    ElementMatrix<_n_row_, n_col_u, decltype(get_row<rowIdx>().dot(other.template get_col<colIdx>()))...>;
+
+                return ResultType{ (get_row<rowIdx>().dot(other.template get_col<colIdx>()))... };
+            }(rows{}, cols{});
         }(std::make_index_sequence<_n_row_ * n_col_u>{});
     }
 
     template <std::size_t n_row_u, std::size_t n_col_u, typename... elements_u>
         requires(
-            IsElementVector<_n_row_, _n_col_> &&                      // row or column vector
-            IsElementVector<n_row_u, n_col_u> &&                      //
-            (_n_row_ * _n_col_ == n_row_u * n_col_u) &&               // same size
-            IsUniform<Self> &&                                        // uniform element types
-            IsUniform<ElementMatrix<n_row_u, n_col_u, elements_u...>> //
+            IsElementVector<_n_row_, _n_col_> &&                                            // row or column vector
+            IsElementVector<n_row_u, n_col_u> &&                                            //
+            (_n_row_ * _n_col_ == n_row_u * n_col_u) &&                                     // same size
+            DotProductResultIsUniform<Self, ElementMatrix<n_row_u, n_col_u, elements_u...>> //
         )
     inline constexpr auto dot(const ElementMatrix<n_row_u, n_col_u, elements_u...>& other) const
     {
@@ -275,7 +285,7 @@ struct ElementMatrix {
         const auto& [... a] = elements;
         return [&]<std::size_t... resultIdx>(std::index_sequence<resultIdx...>) {
             using result_type =
-                ElementMatrix<_n_col_, _n_row_, decltype(a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_])...>;
+                ElementMatrix<_n_col_, _n_row_, remove_cv_ref<decltype(a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_])>...>;
             return result_type{ a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_]... };
         }(std::make_index_sequence<size>{});
     }
@@ -363,22 +373,6 @@ struct ElementMatrix {
         }
     }
 
-    static inline constexpr ElementMatrix from_double_vector(const std::vector<double>& vec)
-    {
-        if (vec.size() != size) { throw std::invalid_argument("Input vector size must match ElementMatrix size"); }
-
-        if constexpr (_is_quantity_array) {
-            return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-                return ElementMatrix{ Elements_T{ vec[idx] * Elements_T{}.unit }... };
-            }(std::make_index_sequence<size>{});
-        }
-        else {
-            return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-                return ElementMatrix{ vec[idx]... };
-            }(std::make_index_sequence<size>{});
-        }
-    }
-
     template <std::size_t _n_row_u_, std::size_t _n_col_u_, typename... Elements_T_U>
         requires(_n_col_ == _n_col_u_)
     auto combine_rows(const ElementMatrix<_n_row_u_, _n_col_u_, Elements_T_U...>& other) const
@@ -393,6 +387,96 @@ struct ElementMatrix {
     auto combine_columns(const ElementMatrix<_n_row_u_, _n_col_u_, Elements_T_U...>& other) const
     {
         return this->transpose().combine_rows(other.transpose()).transpose();
+    }
+
+    static inline constexpr auto identity()
+    {
+        static_assert(_n_row_ == _n_col_, "Identity matrix is only defined for square matrices");
+        return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+            if constexpr (_is_quantity_array) {
+                return ElementMatrix{
+                    ((idx / _n_col_ == idx % _n_col_) ? 1.0 * std::tuple_element_t<idx, TupleType>::unit :
+                                                        0.0 * std::tuple_element_t<idx, TupleType>::unit)...
+                };
+            }
+            else {
+                return ElementMatrix{ ((idx / _n_col_ == idx % _n_col_) ? 1.0 : 0.0)... };
+            }
+        }(std::make_index_sequence<size>{});
+    }
+
+  private:
+    friend std::ostream& operator<<(std::ostream& os, ElementMatrix const& mat)
+    {
+        std::array<std::string, size> cells;
+
+        auto render = [](const auto& value) {
+            std::ostringstream ss;
+            ss << value;
+            return ss.str();
+        };
+        auto const& [... a] = mat.elements;
+
+        auto display_width = [](std::string_view s) {
+            std::size_t width = 0;
+            for (std::size_t i = 0; i < s.size();) {
+                unsigned char c = static_cast<unsigned char>(s[i]);
+
+                if (c < 0x80) { // ASCII
+                    ++width;
+                    ++i;
+                }
+                else if (c == 0xC2 && i + 1 < s.size() && static_cast<unsigned char>(s[i + 1]) == 0xB2) {
+                    ++width; // ²
+                    i += 2;
+                }
+                else if (c == 0xC2 && i + 1 < s.size() && static_cast<unsigned char>(s[i + 1]) == 0xB3) {
+                    ++width; // ³
+                    i += 2;
+                }
+                else {
+                    // Skip the remaining bytes of a UTF-8 sequence.
+                    if ((c & 0xE0) == 0xC0)
+                        i += 2;
+                    else if ((c & 0xF0) == 0xE0)
+                        i += 3;
+                    else if ((c & 0xF8) == 0xF0)
+                        i += 4;
+                    else
+                        ++i; // Invalid UTF-8 byte
+                    ++width;
+                }
+            }
+
+            return width;
+        };
+
+        std::size_t idx = 0;
+        ((cells[idx++] = render(a)), ...);
+
+        std::size_t width = 0;
+        for (const auto& cell : cells) {
+            width = std::max(width, display_width(cell));
+        }
+
+        os << "|";
+        for (std::size_t row = 0; row < cells.size(); ++row) {
+            os << cells[row];
+
+            // Pad to the same visible width.
+            for (std::size_t pad = display_width(cells[row]); pad < width; ++pad) {
+                os << ' ';
+            }
+
+            if ((row + 1) % n_col == 0) { os << "|" << (row + 1 < cells.size() ? "\n|" : ""); }
+            else {
+                os << ", ";
+            }
+        }
+
+        // ((os << a << (++idx % n_col == 0 ? (idx < size ? "|\n|" : "|") : ", ")), ...);
+
+        return os;
     }
 };
 

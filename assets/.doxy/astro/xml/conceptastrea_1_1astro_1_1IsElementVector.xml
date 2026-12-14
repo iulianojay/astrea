@@ -40,6 +40,6 @@ concept <ref refid="conceptastrea_1_1astro_1_1IsElementVector" kindref="compound
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="156" column="1"/>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="155" column="1"/>
   </compounddef>
 </doxygen>

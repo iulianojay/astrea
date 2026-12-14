@@ -4,7 +4,7 @@
     <compoundname>MeanElementsInterface.hpp</compoundname>
     <includes local="no">type_traits</includes>
     <includes local="no">vector</includes>
-    <includes refid="framework_8hpp" local="no">astro/frames/framework.hpp</includes>
+    <includes refid="frames_2framework_8hpp" local="no">astro/frames/framework.hpp</includes>
     <includes refid="ElementMatrix_8hpp" local="no">astro/state/framework/ElementMatrix.hpp</includes>
     <includes refid="concepts_8hpp" local="no">astro/types/concepts.hpp</includes>
     <includes refid="enums_8hpp" local="no">astro/types/enums.hpp</includes>
@@ -30,7 +30,7 @@
       </node>
       <node id="4">
         <label>astro/frames/framework.hpp</label>
-        <link refid="framework_8hpp_source"/>
+        <link refid="frames_2framework_8hpp_source"/>
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
@@ -319,15 +319,23 @@
         <link refid="ElementMatrix_8hpp"/>
         <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="2" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="54" relation="include">
         </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
         <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
         </childnode>
         <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="56" relation="include">
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -341,19 +349,17 @@
         </childnode>
         <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+        <childnode refid="59" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="56">
+      <node id="57">
         <label>astro/state/framework/element_matrix_concepts.hpp</label>
         <link refid="element__matrix__concepts_8hpp"/>
-        <childnode refid="53" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="54" relation="include">
         </childnode>
       </node>
       <node id="13">
@@ -454,7 +460,7 @@
         <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="57">
+      <node id="59">
         <label>astro/types/concepts.hpp</label>
         <link refid="concepts_8hpp"/>
         <childnode refid="9" relation="include">
@@ -475,6 +481,8 @@
       <node id="58">
         <label>astro/types/type_traits.hpp</label>
         <link refid="type__traits_8hpp"/>
+        <childnode refid="54" relation="include">
+        </childnode>
         <childnode refid="2" relation="include">
         </childnode>
       </node>
@@ -498,6 +506,9 @@
       <node id="9">
         <label>concepts</label>
       </node>
+      <node id="53">
+        <label>iomanip</label>
+      </node>
       <node id="36">
         <label>iosfwd</label>
       </node>
@@ -513,7 +524,7 @@
       <node id="17">
         <label>mp-units/framework.h</label>
       </node>
-      <node id="55">
+      <node id="56">
         <label>mp-units/framework/quantity_concepts.h</label>
       </node>
       <node id="6">
@@ -543,7 +554,7 @@
       <node id="33">
         <label>string</label>
       </node>
-      <node id="53">
+      <node id="54">
         <label>tuple</label>
       </node>
       <node id="2">
@@ -558,7 +569,7 @@
       <node id="28">
         <label>utilities/string_util.hpp</label>
       </node>
-      <node id="54">
+      <node id="55">
         <label>utility</label>
       </node>
       <node id="3">
@@ -768,73 +779,77 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref>.template<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1aaa1c93fc54134eea52e9aaf7f423ca2d" kindref="member">get&lt;idx&gt;</ref>();</highlight></codeline>
 <codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="112"><highlight class="normal"></highlight></codeline>
-<codeline lineno="119" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" kindref="member">operator+</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>other)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>+<sp/>other._elements<sp/>};<sp/>}</highlight></codeline>
-<codeline lineno="120"><highlight class="normal"></highlight></codeline>
-<codeline lineno="127" refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" kindref="member">operator+=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>other)</highlight></codeline>
-<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>+=<sp/>other._elements;</highlight></codeline>
-<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">Derived_T&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this);</highlight></codeline>
-<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="132"><highlight class="normal"></highlight></codeline>
-<codeline lineno="138" refid="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" kindref="member">operator-</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/>-<ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>};<sp/>}</highlight></codeline>
-<codeline lineno="139"><highlight class="normal"></highlight></codeline>
-<codeline lineno="146" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" kindref="member">operator-</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>other)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>-<sp/>other._elements<sp/>};<sp/>}</highlight></codeline>
-<codeline lineno="147"><highlight class="normal"></highlight></codeline>
-<codeline lineno="154" refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" kindref="member">operator-=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>other)</highlight></codeline>
-<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>-=<sp/>other._elements;</highlight></codeline>
-<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">Derived_T&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this);</highlight></codeline>
-<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="159"><highlight class="normal"></highlight></codeline>
-<codeline lineno="165" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b9e0484a608a28a3446ff48dd5390a7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b9e0484a608a28a3446ff48dd5390a7" kindref="member">operator==</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>lhs,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>rhs)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>lhs._elements<sp/>==<sp/>rhs._elements;<sp/>}</highlight></codeline>
-<codeline lineno="166"><highlight class="normal"></highlight></codeline>
-<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
-<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanMultiply" kindref="compound">IsScalarThatCanMultiply</ref>&lt;T,<sp/>Elements_T...&gt;<sp/>&amp;&amp;<sp/>(std::is_arithmetic_v&lt;T&gt;<sp/>||<sp/>std::is_same_v&lt;T,<sp/>Unitless&gt;))</highlight></codeline>
-<codeline lineno="175" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a42f849004f2df866bdc784fa2dda3d06" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal">*(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;<sp/>scalar)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>*<sp/>scalar<sp/>};</highlight></codeline>
-<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="179"><highlight class="normal"></highlight></codeline>
-<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
-<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanMultiply" kindref="compound">IsScalarThatCanMultiply</ref>&lt;T,<sp/>Elements_T...&gt;<sp/>&amp;&amp;<sp/>(std::is_arithmetic_v&lt;T&gt;<sp/>||<sp/>std::is_same_v&lt;T,<sp/>Unitless&gt;))</highlight></codeline>
-<codeline lineno="188" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a0c49d371268aaa5f11076badb93ab860" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal">*=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;<sp/>scalar)</highlight></codeline>
-<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>*=<sp/>scalar;</highlight></codeline>
-<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">Derived_T&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this);</highlight></codeline>
-<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="193"><highlight class="normal"></highlight></codeline>
-<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
-<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanDivide" kindref="compound">IsScalarThatCanDivide</ref>&lt;T,<sp/>Elements_T...&gt;<sp/>&amp;&amp;<sp/>(std::is_arithmetic_v&lt;T&gt;<sp/>||<sp/>std::is_same_v&lt;T,<sp/>Unitless&gt;))</highlight></codeline>
-<codeline lineno="202" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a50c94d9452c2fc2d7c53a6057f0237d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal">/(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;<sp/>scalar)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>/<sp/>scalar<sp/>};</highlight></codeline>
-<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="206"><highlight class="normal"></highlight></codeline>
-<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
-<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanDivide" kindref="compound">IsScalarThatCanDivide</ref>&lt;T,<sp/>Elements_T...&gt;<sp/>&amp;&amp;<sp/>(std::is_arithmetic_v&lt;T&gt;<sp/>||<sp/>std::is_same_v&lt;T,<sp/>Unitless&gt;))</highlight></codeline>
-<codeline lineno="215" refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab3b0521cb7468b18a417d24d50674426" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal">/=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;<sp/>scalar)</highlight></codeline>
-<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>/=<sp/>scalar;</highlight></codeline>
-<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">Derived_T&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this);</highlight></codeline>
-<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="220"><highlight class="normal"></highlight></codeline>
-<codeline lineno="226" refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" kindref="member">force_to_element_array</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref>;<sp/>}</highlight></codeline>
-<codeline lineno="227"><highlight class="normal"></highlight></codeline>
-<codeline lineno="233" refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" kindref="member">ArrayType::TupleType</ref><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" kindref="member">force_to_tuple</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref>.to_tuple();<sp/>}</highlight></codeline>
-<codeline lineno="234"><highlight class="normal"></highlight></codeline>
-<codeline lineno="240" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" kindref="member">force_to_double_vector</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref>.force_to_double_vector();<sp/>}</highlight></codeline>
-<codeline lineno="241"><highlight class="normal"></highlight></codeline>
-<codeline lineno="248" refid="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>Derived_T<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" kindref="member">from_double_vector</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;double&gt;&amp;<sp/>vec)</highlight></codeline>
-<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/>ArrayType::from_double_vector(vec)<sp/>};</highlight></codeline>
-<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="252"><highlight class="normal"></highlight></codeline>
-<codeline lineno="253"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="254" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" kindref="member">ArrayType</ref><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref>;<sp/></highlight></codeline>
-<codeline lineno="255"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="256"><highlight class="normal"></highlight></codeline>
-<codeline lineno="257"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="258"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a73d94d2a1f66ac69ac1c72e8fa01f679" kindref="member">operator+</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>other)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="120"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>+<sp/>other._elements<sp/>};</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight></codeline>
+<codeline lineno="130" refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" kindref="member">operator+=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>other)</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>+=<sp/>other._elements;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">Derived_T&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141" refid="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" kindref="member">operator-</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/>-<ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>};<sp/>}</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" kindref="member">operator-</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>other)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="150"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>-<sp/>other._elements<sp/>};</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160" refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" kindref="member">operator-=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>other)</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>-=<sp/>other._elements;</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">Derived_T&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b9e0484a608a28a3446ff48dd5390a7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b9e0484a608a28a3446ff48dd5390a7" kindref="member">operator==</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>lhs,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/>rhs)</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>lhs._elements<sp/>==<sp/>rhs._elements;</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"></highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanMultiply" kindref="compound">IsScalarThatCanMultiply</ref>&lt;T,<sp/>Elements_T...&gt;<sp/>&amp;&amp;<sp/>(std::is_arithmetic_v&lt;T&gt;<sp/>||<sp/>std::is_same_v&lt;T,<sp/>Unitless&gt;))</highlight></codeline>
+<codeline lineno="184" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a42f849004f2df866bdc784fa2dda3d06" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal">*(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;<sp/>scalar)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>*<sp/>scalar<sp/>};</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanMultiply" kindref="compound">IsScalarThatCanMultiply</ref>&lt;T,<sp/>Elements_T...&gt;<sp/>&amp;&amp;<sp/>(std::is_arithmetic_v&lt;T&gt;<sp/>||<sp/>std::is_same_v&lt;T,<sp/>Unitless&gt;))</highlight></codeline>
+<codeline lineno="197" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a0c49d371268aaa5f11076badb93ab860" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal">*=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;<sp/>scalar)</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>*=<sp/>scalar;</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">Derived_T&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this);</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"></highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanDivide" kindref="compound">IsScalarThatCanDivide</ref>&lt;T,<sp/>Elements_T...&gt;<sp/>&amp;&amp;<sp/>(std::is_arithmetic_v&lt;T&gt;<sp/>||<sp/>std::is_same_v&lt;T,<sp/>Unitless&gt;))</highlight></codeline>
+<codeline lineno="211" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a50c94d9452c2fc2d7c53a6057f0237d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T<sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal">/(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;<sp/>scalar)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Derived_T{<sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>/<sp/>scalar<sp/>};</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanDivide" kindref="compound">IsScalarThatCanDivide</ref>&lt;T,<sp/>Elements_T...&gt;<sp/>&amp;&amp;<sp/>(std::is_arithmetic_v&lt;T&gt;<sp/>||<sp/>std::is_same_v&lt;T,<sp/>Unitless&gt;))</highlight></codeline>
+<codeline lineno="224" refid="classastrea_1_1astro_1_1MeanElementsInterface_1ab3b0521cb7468b18a417d24d50674426" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Derived_T&amp;<sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal">/=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;<sp/>scalar)</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref><sp/>/=<sp/>scalar;</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">Derived_T&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this);</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235" refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" kindref="member">force_to_element_array</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="242" refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" kindref="member">ArrayType::TupleType</ref><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" kindref="member">force_to_tuple</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref>.to_tuple();<sp/>}</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"></highlight></codeline>
+<codeline lineno="249" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" kindref="member">force_to_double_vector</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref>.force_to_double_vector();<sp/>}</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"></highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="252" refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" kindref="member">ArrayType</ref><sp/><ref refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" kindref="member">_elements</ref>;<sp/></highlight></codeline>
+<codeline lineno="253"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"></highlight></codeline>
+<codeline lineno="255"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="256"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp"/>
   </compounddef>

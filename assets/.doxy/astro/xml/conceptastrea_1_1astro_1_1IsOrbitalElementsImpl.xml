@@ -9,9 +9,9 @@
     </templateparamlist>
     <initializer>template&lt;typename T&gt;
 concept <ref refid="conceptastrea_1_1astro_1_1IsOrbitalElementsImpl" kindref="compound">astrea::astro::IsOrbitalElementsImpl</ref> =  requires {
-    typename T::ArrayType;
-    typename T::OrbitalElementsTag;
-    requires IsFrame&lt;std::remove_cvref_t&lt;decltype(T::frame)&gt;&gt;;
+    typename T::OrbitalElementsTag; 
+    typename T::ArrayType;          
+    requires IsFrameAware&lt;T&gt;;       
 }    </initializer>
     <briefdescription>
     </briefdescription>

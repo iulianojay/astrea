@@ -165,7 +165,7 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
       </node>
       <node id="28">
@@ -173,25 +173,31 @@
         <link refid="ElementMatrix_8hpp"/>
         <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
         <childnode refid="32" relation="include">
         </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
       </node>
-      <node id="32">
+      <node id="33">
         <label>astro/state/framework/element_matrix_concepts.hpp</label>
         <link refid="element__matrix__concepts_8hpp"/>
-        <childnode refid="29" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
         </childnode>
       </node>
       <node id="7">
@@ -206,10 +212,18 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="33">
+      <node id="34">
+        <label>astro/types/type_traits.hpp</label>
+        <link refid="type__traits_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
         <label>astro/utilities/conversions.hpp</label>
         <link refid="conversions_8hpp"/>
-        <childnode refid="34" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
@@ -227,6 +241,9 @@
       <node id="5">
         <label>concepts</label>
       </node>
+      <node id="29">
+        <label>iomanip</label>
+      </node>
       <node id="22">
         <label>iostream</label>
       </node>
@@ -239,7 +256,7 @@
       <node id="13">
         <label>mp-units/framework.h</label>
       </node>
-      <node id="31">
+      <node id="32">
         <label>mp-units/framework/quantity_concepts.h</label>
       </node>
       <node id="17">
@@ -254,13 +271,13 @@
       <node id="24">
         <label>mp-units/systems/si/math.h</label>
       </node>
-      <node id="34">
+      <node id="36">
         <label>numbers</label>
       </node>
       <node id="9">
         <label>stdint.h</label>
       </node>
-      <node id="29">
+      <node id="30">
         <label>tuple</label>
       </node>
       <node id="16">
@@ -275,7 +292,7 @@
       <node id="26">
         <label>utilities/string_util.hpp</label>
       </node>
-      <node id="30">
+      <node id="31">
         <label>utility</label>
       </node>
     </incdepgraph>

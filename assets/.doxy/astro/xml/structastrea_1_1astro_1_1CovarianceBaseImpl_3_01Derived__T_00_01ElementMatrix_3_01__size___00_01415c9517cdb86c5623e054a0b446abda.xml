@@ -1,0 +1,793 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</compoundname>
+    <templateparamlist>
+      <param>
+        <type>typename Derived_T</type>
+      </param>
+      <param>
+        <type>std::size_t</type>
+        <declname>_size_</declname>
+        <defname>_size_</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Elements_T</declname>
+        <defname>Elements_T</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1aa11de4b779d31e9dd825ad146c144426" prot="public" static="no">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>&lt; _size_, _size_, Elements_T... &gt;</type>
+        <definition>using astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::MatrixType =  ElementMatrix&lt;_size_, _size_, Elements_T...&gt;</definition>
+        <argsstring></argsstring>
+        <name>MatrixType</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::MatrixType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="105" column="5" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a4c2c5cde02c831e04d06b0e3821be6a8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::size</qualifiedname>
+        <initializer>= _size_</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="104" column="34" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="104" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ad90b80936dcd1974c03dab42e64342fe" prot="protected" static="no" mutable="no">
+        <type><ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref>&lt; _size_, _size_, Elements_T... &gt;</type>
+        <definition>ElementMatrix&lt;_size_, _size_, Elements_T...&gt; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::_elements</definition>
+        <argsstring></argsstring>
+        <name>_elements</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::_elements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="288" column="19" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="288" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1acc3fa1f1b66b679cb418f55024560d7c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::CovarianceBaseImpl</definition>
+        <argsstring>()=default</argsstring>
+        <name>CovarianceBaseImpl</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::CovarianceBaseImpl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="107" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ac6d0189210f0b0bf23e1de17fe00d077" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>constexpr</type>
+        <definition>virtual constexpr astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::~CovarianceBaseImpl</definition>
+        <argsstring>()=default</argsstring>
+        <name>~CovarianceBaseImpl</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::~CovarianceBaseImpl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="108" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a7ab27cc562712a6080a1ed73fcc46ff0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::CovarianceBaseImpl</definition>
+        <argsstring>(const Elements_T &amp;... elements)</argsstring>
+        <name>CovarianceBaseImpl</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::CovarianceBaseImpl</qualifiedname>
+        <param>
+          <type>const Elements_T &amp;...</type>
+          <declname>elements</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="110" column="22" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="110" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a38fcd0c760df1024b34dbe8a25a8cedc" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::CovarianceBaseImpl</definition>
+        <argsstring>(const MatrixType &amp;elements)</argsstring>
+        <name>CovarianceBaseImpl</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::CovarianceBaseImpl</qualifiedname>
+        <param>
+          <type>const MatrixType &amp;</type>
+          <declname>elements</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="115" column="22" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="115" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a58dac7f392bc2798a359cf67f164be65" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator*</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator*</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="122" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="122" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a134e5ead4d95701aa68ee738aea468e2" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator*</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator*</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt; &amp;&amp; !std::is_arithmetic_v&lt;T&gt; &amp;&amp; !std::is_same_v&lt;T, Unitless&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="129" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="129" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a40c8cf4eed2145a33c0018c729de1571" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator*=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator*=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanMultiply&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="136" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="136" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a138a1be31ef1e0ae0502e217fe51428a" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator/</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator/</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="144" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="144" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a0b3981e6551efe8d38f39d589df8ff86" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator/</definition>
+        <argsstring>(const T &amp;scalar) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator/</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt; &amp;&amp; !std::is_arithmetic_v&lt;T&gt; &amp;&amp; !std::is_same_v&lt;T, Unitless&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="151" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="151" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1adeb3c31f6a4c907d1d64f935a56fcf1a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator/=</definition>
+        <argsstring>(const T &amp;scalar)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator/=</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>scalar</declname>
+        </param>
+    <requiresclause>(IsScalarThatCanDivide&lt;T, Elements_T...&gt; &amp;&amp; (std::is_arithmetic_v&lt;T&gt; || std::is_same_v&lt;T, Unitless&gt;))    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="158" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="158" bodyend="162"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a7542b40039ffb9ce116b3953448d1238" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator=</definition>
+        <argsstring>(const Derived_T &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator=</qualifiedname>
+        <param>
+          <type>const Derived_T &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="164" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="164" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1af5b463f077ea617c1446d72b1fa3fe00" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator=</definition>
+        <argsstring>(Derived_T &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator=</qualifiedname>
+        <param>
+          <type>Derived_T &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="170" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="170" bodyend="174"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1adf971d4cad3e4a6ad2b484d576be1717" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleCovariance&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="178" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="178" bodyend="182"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ab9ec5600a73785e0a68790b6f8c5c3ba" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator=</definition>
+        <argsstring>(Derived_U &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator=</qualifiedname>
+        <param>
+          <type>Derived_U &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleCovariance&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="186" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="186" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1acc321f9275e0f7f4f9926219fb73469a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>idx</declname>
+            <defname>idx</defname>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get</definition>
+        <argsstring>()</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="193" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="193" bodyend="196"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1adbe88c54c8d90c29a88c9fea528f8679" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>idx</declname>
+            <defname>idx</defname>
+          </param>
+        </templateparamlist>
+        <type>const auto &amp;</type>
+        <definition>const auto &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get</definition>
+        <argsstring>() const</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="199" column="33" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="199" bodyend="202"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a90466770bc46b108764548eb8fdea0a0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>row</declname>
+            <defname>row</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>col</declname>
+            <defname>col</defname>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get</definition>
+        <argsstring>()</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="205" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="205" bodyend="208"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a2012d973b082839ca4fd6b86da9f3335" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>row</declname>
+            <defname>row</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>col</declname>
+            <defname>col</defname>
+          </param>
+        </templateparamlist>
+        <type>const auto &amp;</type>
+        <definition>const auto &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get</definition>
+        <argsstring>() const</argsstring>
+        <name>get</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="211" column="33" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="211" bodyend="214"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a19246ff4041640a0750203e0a2402df3" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator+</definition>
+        <argsstring>(const Derived_U &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator+</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleCovariance&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="218" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="218" bodyend="221"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ae281d72f04b8e0e870247821308b9062" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator+=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator+=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleCovariance&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="225" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="225" bodyend="229"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ad66488bfc8ce4f73f2d9d86680f86968" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator-</definition>
+        <argsstring>(const Derived_U &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator-</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleCovariance&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="233" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="233" bodyend="236"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a7f0c7559d0ddfc677165cbcf158656ee" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived_T</type>
+        <definition>Derived_T astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator-</definition>
+        <argsstring>() const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator-</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="238" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="238" bodyend="238"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a5981013b0b626c52f53c5c52f887edc1" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>Derived_T &amp;</type>
+        <definition>Derived_T &amp; astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator-=</definition>
+        <argsstring>(const Derived_U &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator-=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleCovariance&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="242" column="32" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="242" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ab6987ee6210b2125a7ca95dd08762c8a" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator==</definition>
+        <argsstring>(const Derived_U &amp;other) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator==</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleCovariance&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="250" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="250" bodyend="253"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a1566313ed1f15375686a1da33836e17c" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Derived_U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator!=</definition>
+        <argsstring>(const Derived_U &amp;other) const</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator!=</qualifiedname>
+        <param>
+          <type>const Derived_U &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCompatibleCovariance&lt;Derived_T, Derived_U&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="257" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="257" bodyend="260"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a6c45f557e8743b4e035a916ed1b234e0" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename OtherMatrix</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator*</definition>
+        <argsstring>(const OtherMatrix &amp;other) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::operator*</qualifiedname>
+        <param>
+          <type>const OtherMatrix &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(IsCovarianceImpl&lt;OtherMatrix&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="264" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="264" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a5a6da54ebb696552b48a4cbfa655cfd8" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>row</declname>
+            <defname>row</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get_row</definition>
+        <argsstring>() const</argsstring>
+        <name>get_row</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get_row</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="270" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="270" bodyend="273"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1aba46fa7df39fd1e139affa6ba9347932" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>col</declname>
+            <defname>col</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get_col</definition>
+        <argsstring>() const</argsstring>
+        <name>get_col</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::get_col</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="276" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="276" bodyend="279"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a104a43efe604c64d7ac8a0c19d492e85" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::transpose</definition>
+        <argsstring>() const</argsstring>
+        <name>transpose</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::transpose</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="281" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="281" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a929b9f26fe62550274d454c3da5f25ba" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::force_to_element_matrix</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_element_matrix</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::force_to_element_matrix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="283" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="283" bodyend="283"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1af696aaeb6d65e9a2a8865e10ab2d9dd6" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::force_to_tuple</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_tuple</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::force_to_tuple</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="284" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="284" bodyend="284"/>
+      </memberdef>
+      <memberdef kind="function" id="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a15fad8387bcb3bcc4c9249d90e7c6a67" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;::force_to_double_vector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="285" column="27" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="285" bodyend="285"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</label>
+        <link refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>_elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::ElementMatrix&lt; _size_, _size_, Elements_T... &gt;</label>
+        <link refid="structastrea_1_1astro_1_1ElementMatrix"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="102" column="1" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="102" bodyend="289"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ad90b80936dcd1974c03dab42e64342fe" prot="protected" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>_elements</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1acc3fa1f1b66b679cb418f55024560d7c" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>CovarianceBaseImpl</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a7ab27cc562712a6080a1ed73fcc46ff0" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>CovarianceBaseImpl</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a38fcd0c760df1024b34dbe8a25a8cedc" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>CovarianceBaseImpl</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a15fad8387bcb3bcc4c9249d90e7c6a67" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>force_to_double_vector</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a929b9f26fe62550274d454c3da5f25ba" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>force_to_element_matrix</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1af696aaeb6d65e9a2a8865e10ab2d9dd6" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>force_to_tuple</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1acc321f9275e0f7f4f9926219fb73469a" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>get</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1adbe88c54c8d90c29a88c9fea528f8679" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>get</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a90466770bc46b108764548eb8fdea0a0" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>get</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a2012d973b082839ca4fd6b86da9f3335" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>get</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1aba46fa7df39fd1e139affa6ba9347932" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>get_col</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a5a6da54ebb696552b48a4cbfa655cfd8" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>get_row</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1aa11de4b779d31e9dd825ad146c144426" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>MatrixType</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a1566313ed1f15375686a1da33836e17c" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator!=</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a58dac7f392bc2798a359cf67f164be65" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator*</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a134e5ead4d95701aa68ee738aea468e2" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator*</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a6c45f557e8743b4e035a916ed1b234e0" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator*</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a40c8cf4eed2145a33c0018c729de1571" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator*=</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a19246ff4041640a0750203e0a2402df3" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator+</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ae281d72f04b8e0e870247821308b9062" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator+=</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ad66488bfc8ce4f73f2d9d86680f86968" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator-</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a7f0c7559d0ddfc677165cbcf158656ee" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator-</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a5981013b0b626c52f53c5c52f887edc1" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator-=</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a138a1be31ef1e0ae0502e217fe51428a" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator/</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a0b3981e6551efe8d38f39d589df8ff86" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator/</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1adeb3c31f6a4c907d1d64f935a56fcf1a" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator/=</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a7542b40039ffb9ce116b3953448d1238" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1af5b463f077ea617c1446d72b1fa3fe00" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1adf971d4cad3e4a6ad2b484d576be1717" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ab9ec5600a73785e0a68790b6f8c5c3ba" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator=</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ab6987ee6210b2125a7ca95dd08762c8a" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>operator==</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a4c2c5cde02c831e04d06b0e3821be6a8" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>size</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1a104a43efe604c64d7ac8a0c19d492e85" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>transpose</name></member>
+      <member refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda_1ac6d0189210f0b0bf23e1de17fe00d077" prot="public" virt="virtual"><scope>astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</scope><name>~CovarianceBaseImpl</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

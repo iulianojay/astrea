@@ -56,9 +56,11 @@ Inherited by the following classes: [astrea::astro::CircularRestrictedThreeBodyP
 |   | [**EquationsOfMotion**](#function-equationsofmotion-12) () = default<br>_Default constructor for the Equations of Motion class._  |
 |   | [**EquationsOfMotion**](#function-equationsofmotion-22) (const [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) & forces) <br>_Constructor for the Equations of Motion class that takes a_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
 | virtual std::unique\_ptr&lt; [**EquationsOfMotion**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-equationsofmotion-12) &gt; | [**clone**](#function-clone) () const = 0<br>_Creates a clone of the current_ [_**EquationsOfMotion**_](classastrea_1_1astro_1_1EquationsOfMotion.md) _object._ |
+|  [**CovarianceRate**](classastrea_1_1astro_1_1CovarianceRate.md) | [**compute\_covariance\_rate**](#function-compute_covariance_rate) (const [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) & jacobian, const [**Covariance**](classastrea_1_1astro_1_1Covariance.md) & covariance) const<br>_Computes the covariance rate given a_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _and a covariance matrix._ |
 | virtual [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) | [**compute\_dynamics**](#function-compute_dynamics) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle, const [**ForceVector**](namespaceastrea_1_1astro.md#typedef-forcevector)&lt; frames::primary &gt; & perts, const [**ForceVector**](namespaceastrea_1_1astro.md#typedef-forcevector)&lt; frames::primary &gt; & control) const = 0<br>_Computes the partial derivatives of the orbital elements._  |
+| virtual [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) | [**compute\_jacobian**](#function-compute_jacobian) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Computes the continuous-time_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _of the state dynamics._ |
 | virtual [**AttitudePartials**](classastrea_1_1astro_1_1AttitudePartials.md) | [**compute\_kinematics**](#function-compute_kinematics) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle, const [**TorqueVector**](namespaceastrea_1_1astro.md#typedef-torquevector)&lt; frames::primary &gt; & perts, const [**TorqueVector**](namespaceastrea_1_1astro.md#typedef-torquevector)&lt; frames::primary &gt; & control) const<br>_Computes the kinematic partial derivatives of the attitude._  |
-| virtual [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) | [**compute\_stm**](#function-compute_stm) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Computes the state transition matrix (STM)._  |
+| virtual [**CovarianceRate**](classastrea_1_1astro_1_1CovarianceRate.md) | [**compute\_process\_noise**](#function-compute_process_noise) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Computes the process noise matrix for the state dynamics._  |
 | virtual [**UserDefinedStatePartial**](classastrea_1_1astro_1_1UserDefinedStatePartial.md) | [**compute\_user\_defined\_state\_partials**](#function-compute_user_defined_state_partials) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle, const [**Perturbation**](structastrea_1_1astro_1_1Perturbation.md) & perts, const [**Perturbation**](structastrea_1_1astro_1_1Perturbation.md) & control) const<br>_Computes the user-defined state partials._  |
 | virtual std::size\_t | [**get\_expected\_set\_id**](#function-get_expected_set_id) () const = 0<br>_Returns the expected set of orbital elements for this method._  |
 |  [**StatePartial**](classastrea_1_1astro_1_1StatePartial.md) | [**operator()**](#function-operator) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Computes the partial derivatives of the state._  |
@@ -169,6 +171,42 @@ std::unique\_ptr&lt;EquationsOfMotion&gt; A unique pointer to the cloned [**Equa
 
 
 
+### function compute\_covariance\_rate 
+
+_Computes the covariance rate given a_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _and a covariance matrix._
+```C++
+CovarianceRate astrea::astro::EquationsOfMotion::compute_covariance_rate (
+    const Jacobian & jacobian,
+    const Covariance & covariance
+) const
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `jacobian` The [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) matrix of the state dynamics. 
+* `covariance` The covariance matrix of the state. 
+
+
+
+**Returns:**
+
+[**CovarianceRate**](classastrea_1_1astro_1_1CovarianceRate.md) The computed covariance rate matrix. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function compute\_dynamics 
 
 _Computes the partial derivatives of the orbital elements._ 
@@ -199,6 +237,42 @@ virtual OrbitalElementPartials astrea::astro::EquationsOfMotion::compute_dynamic
 **Returns:**
 
 [**StatePartial**](classastrea_1_1astro_1_1StatePartial.md) The computed partial derivatives of the orbital elements. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function compute\_jacobian 
+
+_Computes the continuous-time_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _of the state dynamics._
+```C++
+virtual Jacobian astrea::astro::EquationsOfMotion::compute_jacobian (
+    const State & state,
+    const Vehicle & vehicle
+) const
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `state` The current state of the vehicle. 
+* `vehicle` The vehicle for which the [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) is being computed. 
+
+
+
+**Returns:**
+
+[**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) The computed state [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) matrix. 
 
 
 
@@ -250,11 +324,11 @@ virtual AttitudePartials astrea::astro::EquationsOfMotion::compute_kinematics (
 
 
 
-### function compute\_stm 
+### function compute\_process\_noise 
 
-_Computes the state transition matrix (STM)._ 
+_Computes the process noise matrix for the state dynamics._ 
 ```C++
-virtual StateTransitionMatrix astrea::astro::EquationsOfMotion::compute_stm (
+virtual CovarianceRate astrea::astro::EquationsOfMotion::compute_process_noise (
     const State & state,
     const Vehicle & vehicle
 ) const
@@ -267,15 +341,14 @@ virtual StateTransitionMatrix astrea::astro::EquationsOfMotion::compute_stm (
 **Parameters:**
 
 
-* `date` The current date for which the STM is being computed. 
 * `state` The current state of the vehicle. 
-* `vehicle` The vehicle for which the STM is being computed. 
+* `vehicle` The vehicle for which the process noise is being computed. 
 
 
 
 **Returns:**
 
-[**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) The computed state transition matrix. 
+[**Covariance**](classastrea_1_1astro_1_1Covariance.md) The computed process noise matrix. 
 
 
 

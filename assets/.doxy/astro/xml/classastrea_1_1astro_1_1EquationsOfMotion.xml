@@ -40,7 +40,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="142" column="16" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" bodystart="142" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="159" column="16" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" bodystart="159" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1EquationsOfMotion_1aaea4322ced8fa258eba1fdad56c95594" prot="protected" static="no" mutable="no">
         <type>UdsPartialFunc</type>
@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="143" column="20" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" bodystart="143" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="160" column="20" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" bodystart="160" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -101,7 +101,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="49" column="5" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="39" bodyend="42"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="49" column="5" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="125" bodyend="128"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1ad66256a4c474903ebdb258eb9c2b94dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -159,7 +159,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="63" column="18" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="44" bodyend="68"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="63" column="18" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="130" bodyend="173"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1ab67532d179cbb6702762357fbfac1d2b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classastrea_1_1astro_1_1OrbitalElementPartials" kindref="compound">OrbitalElementPartials</ref></type>
@@ -307,7 +307,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="91" column="30" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="70" bodyend="95"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="91" column="30" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="175" bodyend="200"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref></type>
@@ -374,7 +374,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="108" column="9" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="98" bodyend="104"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="108" column="9" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="203" bodyend="209"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1a45301935dda9567580f784a696a68202" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -405,14 +405,14 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="115" column="10" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" bodystart="115" bodyend="115"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1a6ce5bf0e6d75ba1061654281151ad604" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref></type>
-        <definition>StateTransitionMatrix astrea::astro::EquationsOfMotion::compute_stm</definition>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1a86aab919ec34da8321ea05dcab174a1b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref></type>
+        <definition>Jacobian astrea::astro::EquationsOfMotion::compute_jacobian</definition>
         <argsstring>(const State &amp;state, const Vehicle &amp;vehicle) const</argsstring>
-        <name>compute_stm</name>
-        <qualifiedname>astrea::astro::EquationsOfMotion::compute_stm</qualifiedname>
-        <reimplementedby refid="classastrea_1_1astro_1_1CowellsMethod_1a095f73c5d8e627479475c083bae367f1">compute_stm</reimplementedby>
-        <reimplementedby refid="classastrea_1_1astro_1_1TwoBody_1adcd62d0f924b24b8b110fd603480600a">compute_stm</reimplementedby>
+        <name>compute_jacobian</name>
+        <qualifiedname>astrea::astro::EquationsOfMotion::compute_jacobian</qualifiedname>
+        <reimplementedby refid="classastrea_1_1astro_1_1CowellsMethod_1a6ec470aed5581d07a760c628af6bc1e5">compute_jacobian</reimplementedby>
+        <reimplementedby refid="classastrea_1_1astro_1_1TwoBody_1a12cd43ce2e27dac3463dc376b82662f0">compute_jacobian</reimplementedby>
         <param>
           <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
           <declname>state</declname>
@@ -422,18 +422,10 @@
           <declname>vehicle</declname>
         </param>
         <briefdescription>
-<para>Computes the state transition matrix (STM). </para>
+<para>Computes the continuous-time <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> of the state dynamics. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current date for which the STM is being computed. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
 <parameternamelist>
 <parametername>state</parametername>
 </parameternamelist>
@@ -446,17 +438,103 @@
 <parametername>vehicle</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The vehicle for which the STM is being computed. </para>
+<para>The vehicle for which the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> is being computed. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> The computed state transition matrix. </para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> The computed state <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="125" column="35" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="106" bodyend="110"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="124" column="22" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="211" bodyend="240"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1a80c0970d93c2e7bbfb246acce2c4b60e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref></type>
+        <definition>CovarianceRate astrea::astro::EquationsOfMotion::compute_covariance_rate</definition>
+        <argsstring>(const Jacobian &amp;jacobian, const Covariance &amp;covariance) const</argsstring>
+        <name>compute_covariance_rate</name>
+        <qualifiedname>astrea::astro::EquationsOfMotion::compute_covariance_rate</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> &amp;</type>
+          <declname>jacobian</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Covariance" kindref="compound">Covariance</ref> &amp;</type>
+          <declname>covariance</declname>
+        </param>
+        <briefdescription>
+<para>Computes the covariance rate given a <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> and a covariance matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>jacobian</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix of the state dynamics. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>covariance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The covariance matrix of the state. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> The computed covariance rate matrix. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="133" column="20" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="242" bodyend="290"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1a06faacc3f825b470a47d06c0f392b148" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref></type>
+        <definition>CovarianceRate astrea::astro::EquationsOfMotion::compute_process_noise</definition>
+        <argsstring>(const State &amp;state, const Vehicle &amp;vehicle) const</argsstring>
+        <name>compute_process_noise</name>
+        <qualifiedname>astrea::astro::EquationsOfMotion::compute_process_noise</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Computes the process noise matrix for the state dynamics. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current state of the vehicle. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle for which the process noise is being computed. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Covariance" kindref="compound">Covariance</ref> The computed process noise matrix. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="142" column="28" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.cpp" bodystart="292" bodyend="296"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1a4ee1d978dd765bbc2cccbcc3e015a22f" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::size_t</type>
@@ -480,7 +558,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="132" column="35"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="149" column="35"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1EquationsOfMotion_1ad5dc873c125475e764c2ef09c520db5b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" kindref="member">EquationsOfMotion</ref> &gt;</type>
@@ -503,7 +581,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="139" column="29"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="156" column="29"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -566,12 +644,14 @@
         <link refid="classastrea_1_1astro_1_1ForceModel"/>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="33" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" bodystart="33" bodyend="144"/>
+    <location file="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" line="33" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp" bodystart="33" bodyend="161"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ad5dc873c125475e764c2ef09c520db5b" prot="public" virt="pure-virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>clone</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a80c0970d93c2e7bbfb246acce2c4b60e" prot="public" virt="non-virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>compute_covariance_rate</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1ab67532d179cbb6702762357fbfac1d2b" prot="public" virt="pure-virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>compute_dynamics</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a86aab919ec34da8321ea05dcab174a1b" prot="public" virt="virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>compute_jacobian</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1afe9c17968d211df71622538a6773198b" prot="public" virt="virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>compute_kinematics</name></member>
-      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a6ce5bf0e6d75ba1061654281151ad604" prot="public" virt="virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>compute_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a06faacc3f825b470a47d06c0f392b148" prot="public" virt="virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>compute_process_noise</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" virt="virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>compute_user_defined_state_partials</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" prot="public" virt="non-virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a4eec33fb06db4d14c79cdfb0926cf3f4" prot="public" virt="non-virtual"><scope>astrea::astro::EquationsOfMotion</scope><name>EquationsOfMotion</name></member>

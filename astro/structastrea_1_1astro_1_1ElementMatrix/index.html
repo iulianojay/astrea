@@ -6570,7 +6570,7 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">typedef <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, Elements_T... &gt;</td>
+<td style="text-align: right;">typedef <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, Elements_T... &gt;</td>
 <td style="text-align: left;"><a href="#typedef-self"><strong>Self</strong></a>  <br><em>The base type of the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>for introspection.</em></td>
 </tr>
 <tr>
@@ -6578,8 +6578,12 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#typedef-tupletype"><strong>TupleType</strong></a>  <br><em>The underlying tuple type of the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">typedef <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, decltype(Elements_T{}/Partial_T{})... &gt;</td>
+<td style="text-align: right;">typedef <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, decltype(Elements_T{}/Partial_T{})... &gt;</td>
 <td style="text-align: left;"><a href="#typedef-partial_in"><strong>partial_in</strong></a>  <br><em>Type representing partial of array w.r.t input quantity.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef std::tuple&lt; decltype(Elements_T{}/Partial_T{})... &gt;</td>
+<td style="text-align: left;"><a href="#typedef-partial_in_tuple"><strong>partial_in_tuple</strong></a>  <br><em>Tuple type representing partial of array w.r.t input quantity.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6640,35 +6644,39 @@ You're not viewing the latest version.
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-elementmatrix-16"><strong>ElementMatrix</strong></a> () = default<br><em>Default constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-elementmatrix-17"><strong>ElementMatrix</strong></a> () = default<br><em>Default constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-elementmatrix-26"><strong>ElementMatrix</strong></a> (const Elements_T &amp;... elements) <br><em>Constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>that takes individual elements as arguments.</em></td>
+<td style="text-align: left;"><a href="#function-elementmatrix-27"><strong>ElementMatrix</strong></a> (const Elements_T &amp;... elements) <br><em>Constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>that takes individual elements as arguments.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-elementmatrix-36"><strong>ElementMatrix</strong></a> (const ElementMatrix &amp; other) = default<br><em>Copy constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-elementmatrix-37"><strong>ElementMatrix</strong></a> (Elements_U &amp;&amp;... elements) <br><em>Constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>that takes individual elements as rvalue references.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-elementmatrix-46"><strong>ElementMatrix</strong></a> (ElementMatrix &amp;&amp; other) noexcept<br><em>Move constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-elementmatrix-47"><strong>ElementMatrix</strong></a> (const ElementMatrix &amp; other) = default<br><em>Copy constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-elementmatrix-56"><strong>ElementMatrix</strong></a> (const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) <br><em>Copy constructor for compatible ElementMatrixs.</em></td>
+<td style="text-align: left;"><a href="#function-elementmatrix-57"><strong>ElementMatrix</strong></a> (ElementMatrix &amp;&amp; other) noexcept<br><em>Move constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-elementmatrix-66"><strong>ElementMatrix</strong></a> (ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;&amp; other) noexcept<br><em>Move constructor for compatible ElementMatrixs.</em></td>
+<td style="text-align: left;"><a href="#function-elementmatrix-67"><strong>ElementMatrix</strong></a> (const ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) <br><em>Copy constructor for compatible ElementMatrixs.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-elementmatrix-77"><strong>ElementMatrix</strong></a> (ElementMatrix&lt; _n_row_, _n_col_, elements_u... &gt; &amp;&amp; other) noexcept<br><em>Move constructor for compatible ElementMatrixs.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">auto</td>
-<td style="text-align: left;"><a href="#function-combine_columns"><strong>combine_columns</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_u_, _n_col_u_, Elements_T_U... &gt; &amp; other) const<br><em>Combine two</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>objects with the same number of rows into a new</em><a href="./"><em><strong>ElementMatrix</strong></em></a> <em>with the columns of both arrays.</em></td>
+<td style="text-align: left;"><a href="#function-combine_columns"><strong>combine_columns</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_u_, _n_col_u_, Elements_T_U... &gt; &amp; other) const<br><em>Combine two</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>objects with the same number of rows into a new</em><a href="./"><em><strong>ElementMatrix</strong></em></a> <em>with the columns of both arrays.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">auto</td>
-<td style="text-align: left;"><a href="#function-combine_rows"><strong>combine_rows</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_u_, _n_col_u_, Elements_T_U... &gt; &amp; other) const<br><em>Combine two</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>objects with the same number of columns into a new</em><a href="./"><em><strong>ElementMatrix</strong></em></a> <em>with the rows of both arrays.</em></td>
+<td style="text-align: left;"><a href="#function-combine_rows"><strong>combine_rows</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_u_, _n_col_u_, Elements_T_U... &gt; &amp; other) const<br><em>Combine two</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>objects with the same number of columns into a new</em><a href="./"><em><strong>ElementMatrix</strong></em></a> <em>with the rows of both arrays.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">auto</td>
@@ -6676,7 +6684,7 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">auto</td>
-<td style="text-align: left;"><a href="#function-dot"><strong>dot</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; n_row_u, n_col_u, elements_u... &gt; &amp; other) const<br><em>Dot product between compatible ElementMatrixs.</em></td>
+<td style="text-align: left;"><a href="#function-dot"><strong>dot</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; n_row_u, n_col_u, elements_u... &gt; &amp; other) const<br><em>Dot product between compatible ElementMatrixs.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">auto</td>
@@ -6728,59 +6736,59 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">auto</td>
-<td style="text-align: left;"><a href="#function-operator_1"><strong>operator*</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; n_row_u, n_col_u, elements_u... &gt; &amp; other) const<br><em>Matrix multiplication between compatible ElementMatrixs.</em></td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator*</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; n_row_u, n_col_u, elements_u... &gt; &amp; other) const<br><em>Matrix multiplication between compatible ElementMatrixs.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp;</td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="#function-operator_2"><strong>operator*=</strong></a> (const T &amp; scalar) <br><em>Multiplication assignment by a scalar.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator_3"><strong>operator+</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) const<br><em>Addition between equivalent ElementMatrixs.</em></td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a></td>
+<td style="text-align: left;"><a href="#function-operator_3"><strong>operator+</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) const<br><em>Addition between equivalent ElementMatrixs.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_4"><strong>operator+=</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) <br><em>Addition assignment between equivalent ElementMatrixs.</em></td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_4"><strong>operator+=</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) <br><em>Addition assignment between equivalent ElementMatrixs.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a></td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a></td>
 <td style="text-align: left;"><a href="#function-operator-"><strong>operator-</strong></a> () const<br><em>Unary negation of the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a></td>
-<td style="text-align: left;"><a href="#function-operator-_1"><strong>operator-</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) const<br><em>Subtraction between equivalent ElementMatrixs.</em></td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a></td>
+<td style="text-align: left;"><a href="#function-operator-_1"><strong>operator-</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) const<br><em>Subtraction between equivalent ElementMatrixs.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator-_2"><strong>operator-=</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) <br><em>Subtraction assignment between equivalent ElementMatrixs.</em></td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator-_2"><strong>operator-=</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) <br><em>Subtraction assignment between equivalent ElementMatrixs.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">auto</td>
 <td style="text-align: left;"><a href="#function-operator_5"><strong>operator/</strong></a> (const T &amp; scalar) const<br><em>Division by a scalar.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp;</td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="#function-operator_6"><strong>operator/=</strong></a> (const T &amp; scalar) <br><em>Division assignment by a scalar.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_7"><strong>operator=</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp; other) = default<br><em>Copy assignment operator for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_7"><strong>operator=</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp; other) = default<br><em>Copy assignment operator for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_8"><strong>operator=</strong></a> (<a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp;&amp; other) noexcept<br><em>Move assignment operator for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_8"><strong>operator=</strong></a> (<a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp;&amp; other) noexcept<br><em>Move assignment operator for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_9"><strong>operator=</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) <br><em>Copy assignment operator for compatible ElementMatrixs.</em></td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_9"><strong>operator=</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) <br><em>Copy assignment operator for compatible ElementMatrixs.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator_10"><strong>operator=</strong></a> (<a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp;&amp; other) noexcept<br><em>Move assignment operator for compatible ElementMatrixs.</em></td>
+<td style="text-align: right;"><a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_10"><strong>operator=</strong></a> (<a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp;&amp; other) noexcept<br><em>Move assignment operator for compatible ElementMatrixs.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-operator_11"><strong>operator==</strong></a> (const <a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) const<br><em>Equality comparison between equivalent ElementMatrixs.</em></td>
+<td style="text-align: left;"><a href="#function-operator_11"><strong>operator==</strong></a> (const <a href="./#function-elementmatrix-17"><strong>ElementMatrix</strong></a>&lt; _n_row_, _n_col_, elements_u... &gt; &amp; other) const<br><em>Equality comparison between equivalent ElementMatrixs.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="./#typedef-tupletype"><strong>TupleType</strong></a></td>
@@ -6810,8 +6818,8 @@ You're not viewing the latest version.
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"><a href="./#function-elementmatrix-16"><strong>ElementMatrix</strong></a></td>
-<td style="text-align: left;"><a href="#function-from_double_vector"><strong>from_double_vector</strong></a> (const std::vector&lt; double &gt; &amp; vec) <br></td>
+<td style="text-align: right;">auto</td>
+<td style="text-align: left;"><a href="#function-identity"><strong>identity</strong></a> () <br><em>Create an identity matrix of the same size as the current</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -6844,54 +6852,61 @@ You're not viewing the latest version.
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">        </span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Elements_T</span><span class="p">{}</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Partial_T</span><span class="p">{})...</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
+
+<h3 id="typedef-partial_in_tuple">typedef partial_in_tuple<a class="headerlink" href="#typedef-partial_in_tuple" title="Permanent link">&para;</a></h3>
+<p><em>Tuple type representing partial of array w.r.t input quantity.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">using</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">partial_in_tuple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">Elements_T</span><span class="p">{}</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Partial_T</span><span class="p">{})...</span><span class="o">&gt;</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-elements">variable elements<a class="headerlink" href="#variable-elements" title="Permanent link">&para;</a></h3>
 <p><em>The underlying tuple of elements in the array.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="n">Elements_T</span><span class="p">...</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">elements</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">std</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="n">Elements_T</span><span class="p">...</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">elements</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-_is_quantity_array">variable _is_quantity_array<a class="headerlink" href="#variable-_is_quantity_array" title="Permanent link">&para;</a></h3>
 <p><em>Whether the array is a quantity array (all elements are quantities).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">_is_quantity_array</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">_is_quantity_array</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-n_col">variable n_col<a class="headerlink" href="#variable-n_col" title="Permanent link">&para;</a></h3>
 <p><em>The number of columns in the array.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">n_col</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">n_col</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-n_row">variable n_row<a class="headerlink" href="#variable-n_row" title="Permanent link">&para;</a></h3>
 <p><em>The number of rows in the array.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">n_row</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">n_row</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-shape">variable shape<a class="headerlink" href="#variable-shape" title="Permanent link">&para;</a></h3>
 <p><em>The shape of the array as a pair of (n_row, n_col).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">shape</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">shape</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-size">variable size<a class="headerlink" href="#variable-size" title="Permanent link">&para;</a></h3>
 <p><em>The total number of elements in the array.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">size</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">size</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-elementmatrix-16">function ElementMatrix [1/6]<a class="headerlink" href="#function-elementmatrix-16" title="Permanent link">&para;</a></h3>
+<h3 id="function-elementmatrix-17">function ElementMatrix [1/7]<a class="headerlink" href="#function-elementmatrix-17" title="Permanent link">&para;</a></h3>
 <p><em>Default constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 
-<h3 id="function-elementmatrix-26">function ElementMatrix [2/6]<a class="headerlink" href="#function-elementmatrix-26" title="Permanent link">&para;</a></h3>
+<h3 id="function-elementmatrix-27">function ElementMatrix [2/7]<a class="headerlink" href="#function-elementmatrix-27" title="Permanent link">&para;</a></h3>
 <p><em>Constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>that takes individual elements as arguments.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">elements</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Elements_T</span><span class="w"> </span><span class="o">&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">elements</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6899,11 +6914,24 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
-<h3 id="function-elementmatrix-36">function ElementMatrix [3/6]<a class="headerlink" href="#function-elementmatrix-36" title="Permanent link">&para;</a></h3>
+<h3 id="function-elementmatrix-37">function ElementMatrix [3/7]<a class="headerlink" href="#function-elementmatrix-37" title="Permanent link">&para;</a></h3>
+<p><em>Constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>that takes individual elements as rvalue references.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Elements_U</span><span class="o">&gt;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">explicit</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="n">Elements_U</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">elements</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>elements</code> The individual elements to initialize the array with. </li>
+</ul>
+<hr>
+
+<h3 id="function-elementmatrix-47">function ElementMatrix [4/7]<a class="headerlink" href="#function-elementmatrix-47" title="Permanent link">&para;</a></h3>
 <p><em>Copy constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6911,11 +6939,11 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
-<h3 id="function-elementmatrix-46">function ElementMatrix [4/6]<a class="headerlink" href="#function-elementmatrix-46" title="Permanent link">&para;</a></h3>
+<h3 id="function-elementmatrix-57">function ElementMatrix [5/7]<a class="headerlink" href="#function-elementmatrix-57" title="Permanent link">&para;</a></h3>
 <p><em>Move constructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6923,12 +6951,12 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
-<h3 id="function-elementmatrix-56">function ElementMatrix [5/6]<a class="headerlink" href="#function-elementmatrix-56" title="Permanent link">&para;</a></h3>
+<h3 id="function-elementmatrix-67">function ElementMatrix [6/7]<a class="headerlink" href="#function-elementmatrix-67" title="Permanent link">&para;</a></h3>
 <p><em>Copy constructor for compatible ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -6940,12 +6968,12 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
-<h3 id="function-elementmatrix-66">function ElementMatrix [6/6]<a class="headerlink" href="#function-elementmatrix-66" title="Permanent link">&para;</a></h3>
+<h3 id="function-elementmatrix-77">function ElementMatrix [7/7]<a class="headerlink" href="#function-elementmatrix-77" title="Permanent link">&para;</a></h3>
 <p><em>Move constructor for compatible ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="n">ElementMatrix</span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -6959,10 +6987,10 @@ You're not viewing the latest version.
 
 <h3 id="function-combine_columns">function combine_columns<a class="headerlink" href="#function-combine_columns" title="Permanent link">&para;</a></h3>
 <p><em>Combine two</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>objects with the same number of rows into a new</em><a href="./"><em><strong>ElementMatrix</strong></em></a> <em>with the columns of both arrays.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">_n_row_u_</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">_n_col_u_</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Elements_T_U</span><span class="o">&gt;</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">combine_columns</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_u_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_u_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T_U</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">_n_row_u_</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">_n_col_u_</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Elements_T_U</span><span class="o">&gt;</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">combine_columns</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_u_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_u_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T_U</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -6980,10 +7008,10 @@ You're not viewing the latest version.
 
 <h3 id="function-combine_rows">function combine_rows<a class="headerlink" href="#function-combine_rows" title="Permanent link">&para;</a></h3>
 <p><em>Combine two</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>objects with the same number of columns into a new</em><a href="./"><em><strong>ElementMatrix</strong></em></a> <em>with the rows of both arrays.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">_n_row_u_</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">_n_col_u_</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Elements_T_U</span><span class="o">&gt;</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">combine_rows</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_u_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_u_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T_U</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">_n_row_u_</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">_n_col_u_</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Elements_T_U</span><span class="o">&gt;</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">combine_rows</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_u_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_u_</span><span class="p">,</span><span class="w"> </span><span class="n">Elements_T_U</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7001,7 +7029,7 @@ You're not viewing the latest version.
 
 <h3 id="function-determinant">function determinant<a class="headerlink" href="#function-determinant" title="Permanent link">&para;</a></h3>
 <p><em>Determinant of the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">determinant</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">determinant</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>The determinant of the array.</p>
@@ -7011,10 +7039,10 @@ You're not viewing the latest version.
 
 <h3 id="function-dot">function dot<a class="headerlink" href="#function-dot" title="Permanent link">&para;</a></h3>
 <p><em>Dot product between compatible ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n_row_u</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n_col_u</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">dot</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n_row_u</span><span class="p">,</span><span class="w"> </span><span class="n">n_col_u</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n_row_u</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n_col_u</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">dot</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n_row_u</span><span class="p">,</span><span class="w"> </span><span class="n">n_col_u</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7032,7 +7060,7 @@ You're not viewing the latest version.
 
 <h3 id="function-flatten">function flatten<a class="headerlink" href="#function-flatten" title="Permanent link">&para;</a></h3>
 <p><em>Flatten the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>to a 1D array.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">flatten</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">flatten</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>A new <a href="./"><strong>ElementMatrix</strong></a> representing the flattened version of the original array. </p>
@@ -7040,7 +7068,7 @@ You're not viewing the latest version.
 
 <h3 id="function-force_to_double_vector">function force_to_double_vector<a class="headerlink" href="#function-force_to_double_vector" title="Permanent link">&para;</a></h3>
 <p><em>Flatten the Derived_T to a 1D vector of doubles.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">force_to_double_vector</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">force_to_double_vector</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>A std::vector&lt;double&gt; representing the flattened version of the original array. </p>
@@ -7048,8 +7076,8 @@ You're not viewing the latest version.
 
 <h3 id="function-get-14">function get [1/4]<a class="headerlink" href="#function-get-14" title="Permanent link">&para;</a></h3>
 <p><em>Access an element of the array by its flat index.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">idx</span><span class="o">&gt;</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">idx</span><span class="o">&gt;</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7061,8 +7089,8 @@ You're not viewing the latest version.
 
 <h3 id="function-get-24">function get [2/4]<a class="headerlink" href="#function-get-24" title="Permanent link">&para;</a></h3>
 <p><em>Access an element of the array by its flat index (const version).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">idx</span><span class="o">&gt;</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">idx</span><span class="o">&gt;</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7074,8 +7102,8 @@ You're not viewing the latest version.
 
 <h3 id="function-get-34">function get [3/4]<a class="headerlink" href="#function-get-34" title="Permanent link">&para;</a></h3>
 <p><em>Access an element of the array by its row and column indices.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col</span><span class="o">&gt;</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col</span><span class="o">&gt;</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7088,8 +7116,8 @@ You're not viewing the latest version.
 
 <h3 id="function-get-44">function get [4/4]<a class="headerlink" href="#function-get-44" title="Permanent link">&para;</a></h3>
 <p><em>Access an element of the array by its row and column indices (const version).</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col</span><span class="o">&gt;</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col</span><span class="o">&gt;</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7102,8 +7130,8 @@ You're not viewing the latest version.
 
 <h3 id="function-get_col">function get_col<a class="headerlink" href="#function-get_col" title="Permanent link">&para;</a></h3>
 <p><em>Get a specific column of the array as a new</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col</span><span class="o">&gt;</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get_col</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col</span><span class="o">&gt;</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get_col</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7117,8 +7145,8 @@ You're not viewing the latest version.
 
 <h3 id="function-get_row">function get_row<a class="headerlink" href="#function-get_row" title="Permanent link">&para;</a></h3>
 <p><em>Get a specific row of the array as a new</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row</span><span class="o">&gt;</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get_row</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row</span><span class="o">&gt;</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get_row</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7132,8 +7160,8 @@ You're not viewing the latest version.
 
 <h3 id="function-get_submatrix">function get_submatrix<a class="headerlink" href="#function-get_submatrix" title="Permanent link">&para;</a></h3>
 <p><em>Get a submatrix of the array as a new</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row0</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">rowf</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col0</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">colf</span><span class="o">&gt;</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get_submatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">row0</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">rowf</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">col0</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">colf</span><span class="o">&gt;</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">get_submatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7150,7 +7178,7 @@ You're not viewing the latest version.
 
 <h3 id="function-norm-12">function norm [1/2]<a class="headerlink" href="#function-norm-12" title="Permanent link">&para;</a></h3>
 <p><em>Norm of the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>(Euclidean norm).</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">norm</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">norm</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>The Euclidean norm of the array.</p>
@@ -7160,8 +7188,8 @@ You're not viewing the latest version.
 
 <h3 id="function-norm-22">function norm [2/2]<a class="headerlink" href="#function-norm-22" title="Permanent link">&para;</a></h3>
 <p><em>Norm of the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>raised to a power p.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">p</span><span class="o">&gt;</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">norm</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">p</span><span class="o">&gt;</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">norm</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7175,10 +7203,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator">function operator*<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
 <p><em>Inequality comparison between equivalent ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7194,10 +7222,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_1">function operator*<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
 <p><em>Matrix multiplication between compatible ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n_row_u</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n_col_u</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n_row_u</span><span class="p">,</span><span class="w"> </span><span class="n">n_col_u</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n_row_u</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n_col_u</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n_row_u</span><span class="p">,</span><span class="w"> </span><span class="n">n_col_u</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7215,10 +7243,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_2">function operator*=<a class="headerlink" href="#function-operator_2" title="Permanent link">&para;</a></h3>
 <p><em>Multiplication assignment by a scalar.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">*=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
-</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">*=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7234,10 +7262,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_3">function operator+<a class="headerlink" href="#function-operator_3" title="Permanent link">&para;</a></h3>
 <p><em>Addition between equivalent ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">+</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">+</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7253,10 +7281,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_4">function operator+=<a class="headerlink" href="#function-operator_4" title="Permanent link">&para;</a></h3>
 <p><em>Addition assignment between equivalent ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">+=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">+=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7272,7 +7300,7 @@ You're not viewing the latest version.
 
 <h3 id="function-operator-">function operator-<a class="headerlink" href="#function-operator-" title="Permanent link">&para;</a></h3>
 <p><em>Unary negation of the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>A new <a href="./"><strong>ElementMatrix</strong></a> with all elements negated. </p>
@@ -7280,10 +7308,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator-_1">function operator-<a class="headerlink" href="#function-operator-_1" title="Permanent link">&para;</a></h3>
 <p><em>Subtraction between equivalent ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">-</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7299,10 +7327,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator-_2">function operator-=<a class="headerlink" href="#function-operator-_2" title="Permanent link">&para;</a></h3>
 <p><em>Subtraction assignment between equivalent ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">-=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">-=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7318,10 +7346,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_5">function operator/<a class="headerlink" href="#function-operator_5" title="Permanent link">&para;</a></h3>
 <p><em>Division by a scalar.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">/</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
-</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">/</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7337,10 +7365,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_6">function operator/=<a class="headerlink" href="#function-operator_6" title="Permanent link">&para;</a></h3>
 <p><em>Division assignment by a scalar.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">/=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
-</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">/=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">scalar</span>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7356,9 +7384,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_7">function operator=<a class="headerlink" href="#function-operator_7" title="Permanent link">&para;</a></h3>
 <p><em>Copy assignment operator for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -7370,9 +7398,9 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_8">function operator=<a class="headerlink" href="#function-operator_8" title="Permanent link">&para;</a></h3>
 <p><em>Move assignment operator for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">    </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">    </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -7384,10 +7412,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_9">function operator=<a class="headerlink" href="#function-operator_9" title="Permanent link">&para;</a></h3>
 <p><em>Copy assignment operator for compatible ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7403,10 +7431,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_10">function operator=<a class="headerlink" href="#function-operator_10" title="Permanent link">&para;</a></h3>
 <p><em>Move assignment operator for compatible ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="w">    </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="w">    </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7422,10 +7450,10 @@ You're not viewing the latest version.
 
 <h3 id="function-operator_11">function operator==<a class="headerlink" href="#function-operator_11" title="Permanent link">&para;</a></h3>
 <p><em>Equality comparison between equivalent ElementMatrixs.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
-</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">elements_u</span><span class="o">&gt;</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="k">operator</span><span class="o">==</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">_n_row_</span><span class="p">,</span><span class="w"> </span><span class="n">_n_col_</span><span class="p">,</span><span class="w"> </span><span class="n">elements_u</span><span class="p">...</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-46-4"><a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Template parameters:</strong></p>
 <ul>
@@ -7441,7 +7469,7 @@ You're not viewing the latest version.
 
 <h3 id="function-to_tuple">function to_tuple<a class="headerlink" href="#function-to_tuple" title="Permanent link">&para;</a></h3>
 <p><em>Convert the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>to a tuple.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">TupleType</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">to_tuple</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">TupleType</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">to_tuple</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>A tuple containing the elements of the array. </p>
@@ -7449,7 +7477,7 @@ You're not viewing the latest version.
 
 <h3 id="function-trace">function trace<a class="headerlink" href="#function-trace" title="Permanent link">&para;</a></h3>
 <p><em>Trace of the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">trace</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">trace</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>The trace of the array (sum of diagonal elements).</p>
@@ -7459,7 +7487,7 @@ You're not viewing the latest version.
 
 <h3 id="function-transpose">function transpose<a class="headerlink" href="#function-transpose" title="Permanent link">&para;</a></h3>
 <p><em>Transpose of the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">transpose</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">transpose</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>A new <a href="./"><strong>ElementMatrix</strong></a> representing the transpose of the original array. </p>
@@ -7467,15 +7495,18 @@ You're not viewing the latest version.
 
 <h3 id="function-elementmatrix">function ~ElementMatrix<a class="headerlink" href="#function-elementmatrix" title="Permanent link">&para;</a></h3>
 <p><em>Virtual destructor for the</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::~</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::~</span><span class="n">ElementMatrix</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 <h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-from_double_vector">function from_double_vector<a class="headerlink" href="#function-from_double_vector" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">ElementMatrix</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">from_double_vector</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vec</span>
-</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div>
+<h3 id="function-identity">function identity<a class="headerlink" href="#function-identity" title="Permanent link">&para;</a></h3>
+<p><em>Create an identity matrix of the same size as the current</em> <a href="./"><em><strong>ElementMatrix</strong></em></a> <em>.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">ElementMatrix</span><span class="o">::</span><span class="n">identity</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>A new <a href="./"><strong>ElementMatrix</strong></a> representing the identity matrix.</p>
+<p><strong>Note:</strong></p>
+<p>This function is only defined for square matrices (n_row == n_col). </p>
 <hr>
 
 <hr />

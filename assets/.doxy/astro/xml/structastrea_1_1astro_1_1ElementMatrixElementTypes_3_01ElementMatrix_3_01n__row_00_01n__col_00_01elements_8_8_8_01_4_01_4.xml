@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="48" column="5" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="48" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="47" column="5" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="47" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -49,14 +49,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="47" column="27" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="47" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="46" column="27" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="46" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="46" column="1" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="46" bodyend="49"/>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="45" column="1" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="45" bodyend="48"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1ElementMatrixElementTypes_3_01ElementMatrix_3_01n__row_00_01n__col_00_01elements_8_8_8_01_4_01_4_1ab3236e075215a1ac72200783388ab96e" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrixElementTypes&lt; ElementMatrix&lt; n_row, n_col, elements... &gt; &gt;</scope><name>is_element_matrix</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrixElementTypes_3_01ElementMatrix_3_01n__row_00_01n__col_00_01elements_8_8_8_01_4_01_4_1ae4bd8e21558ca0f96b3cc7f23cfa3577" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrixElementTypes&lt; ElementMatrix&lt; n_row, n_col, elements... &gt; &gt;</scope><name>type</name></member>

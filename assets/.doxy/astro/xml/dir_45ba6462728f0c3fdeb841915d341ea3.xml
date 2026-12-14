@@ -5,7 +5,7 @@
     <innerdir refid="dir_0fbce91be2e6463cb25c5b2d70c0c29c">astrea/astro/astro/frames/definitions</innerdir>
     <innerdir refid="dir_aa3952657448f7008c08b8ed45c303ac">astrea/astro/astro/frames/framework</innerdir>
     <innerfile refid="definitions_8hpp">definitions.hpp</innerfile>
-    <innerfile refid="framework_8hpp">framework.hpp</innerfile>
+    <innerfile refid="frames_2framework_8hpp">framework.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

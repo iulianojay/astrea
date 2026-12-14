@@ -236,11 +236,6 @@ class AngularElementsInterface {
 
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
 
-    inline constexpr static Derived_T from_double_vector(const std::vector<double>& vec)
-    {
-        return Derived_T{ ArrayType::from_double_vector(vec) };
-    }
-
     inline constexpr Derived_T interpolate(const Time& thisTime, const Time& otherTime, const Derived_T& other, const Time& targetTime) const
     {
         const std::array<Time, 2> times = { thisTime, otherTime };

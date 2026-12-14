@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsCompatibleJacobian" kind="concept">
+    <compoundname>astrea::astro::IsCompatibleJacobian</compoundname>
+    <templateparamlist>
+      <param>
+        <type>typename Derived_T</type>
+      </param>
+      <param>
+        <type>typename Derived_U</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename Derived_T, typename Derived_U&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsCompatibleJacobian" kindref="compound">astrea::astro::IsCompatibleJacobian</ref> =  IsJacobianImpl&lt;Derived_U&gt; &amp;&amp; IsJacobianImpl&lt;Derived_T&gt; &amp;&amp;
+                               IsCompatibleElementMatrix&lt;typename Derived_T::MatrixType, typename Derived_U::MatrixType&gt; &amp;&amp;
+                               equivalent(Derived_T::frame, Derived_U::frame)    </initializer>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/JacobianBase.hpp" line="102" column="1"/>
+  </compounddef>
+</doxygen>

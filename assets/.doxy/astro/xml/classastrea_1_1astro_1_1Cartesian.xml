@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="50" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="50" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="51" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="51" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -112,7 +112,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="67" column="5"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="68" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a4ee0dfb603118b2ee26f73f6c7490dcb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -153,7 +153,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="75" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="75" bodyend="78"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="76" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="76" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a0ab515eb03e679dd1cc0e6b736ad96d4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -194,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="86" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="86" bodyend="89"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="87" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="87" bodyend="90"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a190f34d71f3267f3ccf990ed06dcafb6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -235,7 +235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="97" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="43" bodyend="99"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="98" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="43" bodyend="99"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1afe4981d90bcd21b84a6e5dfe639c5e9e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -276,7 +276,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="105" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="102" bodyend="152"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="106" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="102" bodyend="152"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a99912d196b21bbca2481aa25569c9425" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -291,7 +291,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="110" column="5"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="111" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ac5bf5bf703e5162a717e722ea7a2d484" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref></type>
@@ -322,7 +322,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="118" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="156" bodyend="159"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="119" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="156" bodyend="159"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a5bb18126cd23e4e65135b8357b995cad" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref></type>
@@ -353,7 +353,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="126" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="171" bodyend="174"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="127" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="171" bodyend="174"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1aff089cf988431ee46c9ba26b715edc16" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref> &amp;</type>
@@ -384,7 +384,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="134" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="162" bodyend="168"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="135" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="162" bodyend="168"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a66100e1e5a4ab2771682c90745ada68a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref> &amp;</type>
@@ -415,7 +415,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="142" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="177" bodyend="183"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="143" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="177" bodyend="183"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a68e666a564674caca64978b4c3ec6042" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref></type>
@@ -446,7 +446,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="150" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="186" bodyend="189"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="151" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="186" bodyend="189"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1afe8498c4556a50f3f96f64213daa1745" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref></type>
@@ -477,7 +477,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="158" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="201" bodyend="204"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="159" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="201" bodyend="204"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a3ac919a63552c8d1024df2b3cc1c327d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref> &amp;</type>
@@ -508,7 +508,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="166" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="192" bodyend="198"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="167" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="192" bodyend="198"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ad208bd87bcb90591709c1acbd509e12d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref> &amp;</type>
@@ -539,7 +539,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="174" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="207" bodyend="213"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="175" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="207" bodyend="213"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a958a95740afbef7cc5b66f5eced581e6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -600,7 +600,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="189" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="189" bodyend="200"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="190" column="15" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="190" bodyend="201"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a7c25982860f3ec2ea7061f12d625f609" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" kindref="member">RadiusVector</ref>&lt; _frame_ &gt;</type>
@@ -618,7 +618,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="207" column="18" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="207" bodyend="207"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="208" column="18" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="208" bodyend="208"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a63194c2e8520896237291988e5bf0fa7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="typedefs_8hpp_1a8e63d7026f55ecbedcd3cedc6b2bc8b1" kindref="member">VelocityVector</ref>&lt; _frame_ &gt;</type>
@@ -636,7 +636,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="214" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="214" bodyend="214"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="215" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="215" bodyend="215"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a787e240c100090fde9c19e0073a4b5e7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Distance &amp;</type>
@@ -654,7 +654,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="221" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="221" bodyend="221"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="222" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="222" bodyend="222"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1af3bbb9d234e267439fe52e36564729e9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Distance &amp;</type>
@@ -672,7 +672,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="228" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="228" bodyend="228"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="229" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="229" bodyend="229"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a48abb27212ab7be5127edb1e5f5b3004" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Distance &amp;</type>
@@ -690,7 +690,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="235" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="235" bodyend="235"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="236" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="236" bodyend="236"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a6ded177c48135213928499c3aea5387b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Distance &amp;</type>
@@ -708,7 +708,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="242" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="242" bodyend="242"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="243" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="243" bodyend="243"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a9b81de62d0fdcc4a0ee39aaaf738fbcc" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Distance &amp;</type>
@@ -726,7 +726,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="249" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="249" bodyend="249"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="250" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="250" bodyend="250"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ae3db6e3f47978f5204e81e44e3d9aa77" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Distance &amp;</type>
@@ -744,7 +744,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="256" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="256" bodyend="256"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="257" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="257" bodyend="257"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1adcbf78a446a863ddf5a6cb147caca362" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Velocity &amp;</type>
@@ -762,7 +762,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="263" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="263" bodyend="263"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="264" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="264" bodyend="264"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1aa1d3f54e3164509137817a7c5862490e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Velocity &amp;</type>
@@ -780,7 +780,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="270" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="270" bodyend="270"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="271" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="271" bodyend="271"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a6d0b414d6dd61cb9c3eb86748089fb78" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Velocity &amp;</type>
@@ -798,7 +798,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="277" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="277" bodyend="277"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="278" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="278" bodyend="278"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a117c16369510274fc61a04bd086ce9b9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Velocity &amp;</type>
@@ -816,7 +816,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="284" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="284" bodyend="284"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="285" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="285" bodyend="285"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a3846a918c28016bd5450c1980c4102a0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Velocity &amp;</type>
@@ -834,7 +834,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="291" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="291" bodyend="291"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="292" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="292" bodyend="292"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ac36298de2d46f57bbad6420055076799" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Velocity &amp;</type>
@@ -852,7 +852,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="298" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="298" bodyend="298"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="299" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="299" bodyend="299"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a9456655ecb169410b47d8dd3fab68ce4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
@@ -883,7 +883,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="98" bodyend="102"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="53" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="98" bodyend="102"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a876b09f19afd01983e4086db2faff82f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
@@ -914,7 +914,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="110" bodyend="114"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="53" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="110" bodyend="114"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a86e06ca280b1111590ac7ed22ebd24d0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
@@ -954,7 +954,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="125" bodyend="129"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="53" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="125" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a224c3fba34f08b7832d8902b88ea48ee" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
@@ -994,7 +994,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="140" bodyend="144"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="53" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="140" bodyend="144"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ae1fad7fcc9cefbf23f3d1100118a8b9f" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
@@ -1034,7 +1034,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="53" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="179" bodyend="182"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="179" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a71ad61326da897e4a216118741cd4e47" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
@@ -1052,7 +1052,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="204" bodyend="204"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="204" bodyend="204"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1afb0c4d134ab8c7d5810b8f110f6210ae" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
@@ -1092,7 +1092,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="215" bodyend="218"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="215" bodyend="218"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1ac077bdd575d5c5a19520ba4de60b41b9" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
@@ -1132,7 +1132,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="266" bodyend="269"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="56" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="266" bodyend="269"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a1933ae52ef572d6f16edfa4614d85224" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt;</type>
@@ -1172,7 +1172,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="56" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="302" bodyend="305"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="57" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="302" bodyend="305"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1abc11801dcb1845cfc797aae8ab53c57f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
@@ -1212,7 +1212,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="57" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="193" bodyend="197"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="58" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="193" bodyend="197"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a2c49ee59d10ca2e11f316d664d6a1617" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
@@ -1252,7 +1252,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="58" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="229" bodyend="233"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="59" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="229" bodyend="233"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1a4c3fb7f1897f9fa1f02699774d57efa4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
@@ -1292,7 +1292,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="59" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="287" bodyend="291"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="60" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="287" bodyend="291"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Cartesian_1aed6e2a97b0a8a4243405649b32d9e1c2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Cartesian_1a4dbf15e9c65c4d26dbaaab11d6864461" kindref="member">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
@@ -1332,7 +1332,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="60" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="323" bodyend="327"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="61" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="323" bodyend="327"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1365,7 +1365,7 @@
         <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="39" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="40" bodyend="299"/>
+    <location file="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" line="39" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.hpp" bodystart="40" bodyend="300"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ab3ef3325507b334245c21810322c4900" prot="protected" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>_elements</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ade07ac140f0423628115f9dd239f10a3" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>ArrayType</name></member>
@@ -1380,7 +1380,6 @@
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1add3164a042276e0c7ae0247e6503eaec" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0dd56910a8fb22554df3c550fc4e133f" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a00cdee5ef841bc0a8a7c57cac3f9d5dc" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af3a2d7595b06cd3ce474cb45b075deab" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1Cartesian_1a7c25982860f3ec2ea7061f12d625f609" prot="public" virt="non-virtual"><scope>astrea::astro::Cartesian</scope><name>get_position</name></member>

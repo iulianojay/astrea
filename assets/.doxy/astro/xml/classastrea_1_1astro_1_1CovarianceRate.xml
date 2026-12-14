@@ -1,0 +1,652 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1CovarianceRate" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::CovarianceRate</compoundname>
+    <includes refid="CovarianceRate_8hpp" local="no">CovarianceRate.hpp</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1CovarianceRate_1aaff5c0a411a9686e009309add8339659" prot="private" static="no">
+        <type><ref refid="CovarianceRate_8hpp_1aecb30c9f8d80af15e909ab885be058e3" kindref="member">CovarianceRateVariant</ref>&lt; <ref refid="astro_8fwd_8hpp_1a294f6d6b0854ffaf3765cf38f1363772" kindref="member">KeplerianCovarianceRate</ref>, <ref refid="astro_8fwd_8hpp_1afaebedc3c98bf202a2f4bbe075cccf20" kindref="member">EquinoctialCovarianceRate</ref> &gt;</type>
+        <definition>using astrea::astro::CovarianceRate::VariantType =  CovarianceRateVariant&lt;KeplerianCovarianceRate, EquinoctialCovarianceRate&gt;</definition>
+        <argsstring></argsstring>
+        <name>VariantType</name>
+        <qualifiedname>astrea::astro::CovarianceRate::VariantType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="103" column="5" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1CovarianceRate_1a005beb835ca50856ee7f84b88ffdc465" prot="private" static="no" mutable="no">
+        <type>VariantType</type>
+        <definition>VariantType astrea::astro::CovarianceRate::_covarianceRate</definition>
+        <argsstring></argsstring>
+        <name>_covarianceRate</name>
+        <qualifiedname>astrea::astro::CovarianceRate::_covarianceRate</qualifiedname>
+        <briefdescription>
+<para>The underlying variant representing the covariance matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="274" column="17" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="274" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1CovarianceRate_1a0c6264e14766da65f7db6cf763951e2c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const CovarianceRate &amp;covariance)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+          <declname>covariance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="105" column="12" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="8" bodyend="12"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::CovarianceRate::CovarianceRate</definition>
+        <argsstring>()</argsstring>
+        <name>CovarianceRate</name>
+        <qualifiedname>astrea::astro::CovarianceRate::CovarianceRate</qualifiedname>
+        <briefdescription>
+<para>Default constructor initializing to <ref refid="astro_8fwd_8hpp_1ad5be68f19c02483cc8efbe7a77c355a4" kindref="member">CartesianCovarianceRate&lt;frames::primary&gt;</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="111" column="5" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="111" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1ac076a1cb77e35d3efc429fdd59d63f77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::CovarianceRate::CovarianceRate</definition>
+        <argsstring>(CartesianCovarianceRate&lt; frame &gt; covariance)</argsstring>
+        <name>CovarianceRate</name>
+        <qualifiedname>astrea::astro::CovarianceRate::CovarianceRate</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1ad5be68f19c02483cc8efbe7a77c355a4" kindref="member">CartesianCovarianceRate</ref>&lt; frame &gt;</type>
+          <declname>covariance</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor initializing with <ref refid="astro_8fwd_8hpp_1ad5be68f19c02483cc8efbe7a77c355a4" kindref="member">CartesianCovarianceRate&lt;frame&gt;</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the covariance matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>covariance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The covariance matrix to initialize with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="124" column="5" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="124" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a0d589335327be8214ee30b9d103d632a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::CovarianceRate::CovarianceRate</definition>
+        <argsstring>(KeplerianCovarianceRate&lt; frame &gt; covariance)</argsstring>
+        <name>CovarianceRate</name>
+        <qualifiedname>astrea::astro::CovarianceRate::CovarianceRate</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1a294f6d6b0854ffaf3765cf38f1363772" kindref="member">KeplerianCovarianceRate</ref>&lt; frame &gt;</type>
+          <declname>covariance</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor initializing with <ref refid="astro_8fwd_8hpp_1a294f6d6b0854ffaf3765cf38f1363772" kindref="member">KeplerianCovarianceRate&lt;frame&gt;</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the covariance matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>covariance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The covariance matrix to initialize with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="137" column="5" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="137" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a3a7d961d2ab807c2de76ebeb49e61410" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::CovarianceRate::CovarianceRate</definition>
+        <argsstring>(EquinoctialCovarianceRate&lt; frame &gt; covariance)</argsstring>
+        <name>CovarianceRate</name>
+        <qualifiedname>astrea::astro::CovarianceRate::CovarianceRate</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1afaebedc3c98bf202a2f4bbe075cccf20" kindref="member">EquinoctialCovarianceRate</ref>&lt; frame &gt;</type>
+          <declname>covariance</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor initializing with <ref refid="astro_8fwd_8hpp_1afaebedc3c98bf202a2f4bbe075cccf20" kindref="member">EquinoctialCovarianceRate&lt;frame&gt;</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the covariance matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>covariance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The covariance matrix to initialize with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="150" column="5" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="150" bodyend="153"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1adac50d3c330de776681bec6f854e0777" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::CovarianceRate::~CovarianceRate</definition>
+        <argsstring>()=default</argsstring>
+        <name>~CovarianceRate</name>
+        <qualifiedname>astrea::astro::CovarianceRate::~CovarianceRate</qualifiedname>
+        <briefdescription>
+<para>Default destructor for <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="158" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a9835ab9b26e2b49752a3bad8995a03db" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::CovarianceRate::operator==</definition>
+        <argsstring>(const CovarianceRate &amp;other) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Compares two <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> objects for equality. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object to compare with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> objects are equal </para>
+</simplesect>
+<simplesect kind="return"><para>false if the two <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> objects are not equal </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="167" column="10" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="14" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a78b553e7614a096e211f52b3cb8b46ad" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref></type>
+        <definition>CovarianceRate astrea::astro::CovarianceRate::operator+</definition>
+        <argsstring>(const CovarianceRate &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator+</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Adds two <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> objects. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> sum. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="175" column="20" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="27" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a8bf4bb01e355d39986383e2700264ce4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+        <definition>CovarianceRate &amp; astrea::astro::CovarianceRate::operator+=</definition>
+        <argsstring>(const CovarianceRate &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator+=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Adds another <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object to the current one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="183" column="20" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="41" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a99e03476df7f16401b109a7aef123982" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref></type>
+        <definition>CovarianceRate astrea::astro::CovarianceRate::operator-</definition>
+        <argsstring>(const CovarianceRate &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator-</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts another <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object from the current one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> difference. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="191" column="20" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="56" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a11bb5a83326a1c564d9cfaf06f33d4c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+        <definition>CovarianceRate &amp; astrea::astro::CovarianceRate::operator-=</definition>
+        <argsstring>(const CovarianceRate &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator-=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts another <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object from the current one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object after subtraction. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="199" column="20" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="70" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a916c98752d552629d3425c70871702e0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref></type>
+        <definition>CovarianceRate astrea::astro::CovarianceRate::operator*</definition>
+        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator*</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>multiplier</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>multiplier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to multiply with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="207" column="20" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="85" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a83f2a7ea99bed585d11574738dede9a7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+        <definition>CovarianceRate &amp; astrea::astro::CovarianceRate::operator*=</definition>
+        <argsstring>(const Unitless &amp;multiplier)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator*=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>multiplier</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>multiplier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to multiply with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="215" column="20" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="90" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a73971d47124522be5746d27401a8323e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref></type>
+        <definition>CovarianceRate astrea::astro::CovarianceRate::operator/</definition>
+        <argsstring>(const Unitless &amp;divisor) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator/</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+<para>Divides the <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>divisor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to divide with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="223" column="20" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="96" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a4de77ca1b9310ebffc782919d5f5244d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" kindref="member">CovarianceRate</ref> &amp;</type>
+        <definition>CovarianceRate &amp; astrea::astro::CovarianceRate::operator/=</definition>
+        <argsstring>(const Unitless &amp;divisor)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::CovarianceRate::operator/=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+<para>Divides the <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>divisor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to divide with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> object after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="231" column="20" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="101" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1ad2bc3924a5cd4979984cd761958ad6bd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; astrea::astro::CovarianceRate::force_to_double_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>force_to_double_vector</name>
+        <qualifiedname>astrea::astro::CovarianceRate::force_to_double_vector</qualifiedname>
+        <briefdescription>
+<para>Converts the <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> to a vector of double values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>std::vector&lt;double&gt; Vector containing the covariance matrix as double values. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="238" column="17" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="107" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1afc3f9e9de9dd48dc57c6eef584e8d666" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const VariantType &amp;</type>
+        <definition>const CovarianceRate::VariantType &amp; astrea::astro::CovarianceRate::extract</definition>
+        <argsstring>() const</argsstring>
+        <name>extract</name>
+        <qualifiedname>astrea::astro::CovarianceRate::extract</qualifiedname>
+        <briefdescription>
+<para>Extracts the underlying covariance matrix as a variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const VariantType&amp; Reference to the underlying covariance matrix variant. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="245" column="23" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="112" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a94b700aefd1f8035f9f5f2677aecf567" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>VariantType &amp;</type>
+        <definition>CovarianceRate::VariantType &amp; astrea::astro::CovarianceRate::extract</definition>
+        <argsstring>()</argsstring>
+        <name>extract</name>
+        <qualifiedname>astrea::astro::CovarianceRate::extract</qualifiedname>
+        <briefdescription>
+<para>Extracts the underlying covariance matrix as a variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>VariantType&amp; Reference to the underlying covariance matrix variant. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="252" column="17" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="114" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a5f633f517d65a597816be5179ae4d54b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::CovarianceRate::index</definition>
+        <argsstring>() const</argsstring>
+        <name>index</name>
+        <qualifiedname>astrea::astro::CovarianceRate::index</qualifiedname>
+        <briefdescription>
+<para>Returns the index of the current covariance matrix in the variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>std::size_t The index of the current covariance matrix in the variant. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="259" column="27" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="259" bodyend="259"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CovarianceRate_1a668b44f523f8a29a5669911a335bb5c4" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::size_t</type>
+        <definition>static constexpr std::size_t astrea::astro::CovarianceRate::get_set_id</definition>
+        <argsstring>()</argsstring>
+        <name>get_set_id</name>
+        <qualifiedname>astrea::astro::CovarianceRate::get_set_id</qualifiedname>
+        <briefdescription>
+<para>Returns the set ID for a specific type of covariance matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of covariance matrix. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::size_t The set ID for the specified type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="268" column="34" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="268" bodyend="271"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Wrapper class representing a covariance matrix for orbital elements. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This class encapsulates the covariance matrix associated with orbital elements, allowing for operations such as addition, subtraction, and scaling by a scalar. </para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="101" column="1" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="101" bodyend="275"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a005beb835ca50856ee7f84b88ffdc465" prot="private" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>_covarianceRate</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a62aa247bc9066a405379c05d9a68040c" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>CovarianceRate</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1ac076a1cb77e35d3efc429fdd59d63f77" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>CovarianceRate</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a0d589335327be8214ee30b9d103d632a" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>CovarianceRate</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a3a7d961d2ab807c2de76ebeb49e61410" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>CovarianceRate</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1afc3f9e9de9dd48dc57c6eef584e8d666" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>extract</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a94b700aefd1f8035f9f5f2677aecf567" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>extract</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1ad2bc3924a5cd4979984cd761958ad6bd" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>force_to_double_vector</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a668b44f523f8a29a5669911a335bb5c4" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>get_set_id</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a5f633f517d65a597816be5179ae4d54b" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>index</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a916c98752d552629d3425c70871702e0" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a83f2a7ea99bed585d11574738dede9a7" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a78b553e7614a096e211f52b3cb8b46ad" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a8bf4bb01e355d39986383e2700264ce4" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a99e03476df7f16401b109a7aef123982" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a11bb5a83326a1c564d9cfaf06f33d4c8" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a73971d47124522be5746d27401a8323e" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a4de77ca1b9310ebffc782919d5f5244d" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a0c6264e14766da65f7db6cf763951e2c" prot="private" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1a9835ab9b26e2b49752a3bad8995a03db" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1aaff5c0a411a9686e009309add8339659" prot="private" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>VariantType</name></member>
+      <member refid="classastrea_1_1astro_1_1CovarianceRate_1adac50d3c330de776681bec6f854e0777" prot="public" virt="non-virtual"><scope>astrea::astro::CovarianceRate</scope><name>~CovarianceRate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

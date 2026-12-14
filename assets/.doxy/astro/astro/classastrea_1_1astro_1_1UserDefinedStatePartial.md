@@ -59,7 +59,6 @@ _Type-erased wrapper for user-defined state partial extensions._
 |  const T \* | [**extract**](#function-extract) () noexcept const<br>_Extracts a pointer to the underlying user-defined state partial of type T._  |
 |  T \* | [**extract\_mutable\_reference**](#function-extract_mutable_reference) () noexcept<br>_Extracts a mutable pointer to the underlying user-defined state partial of type T._  |
 |  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Forces the user-defined state partial to a vector of double values._  |
-|  [**UserDefinedStatePartial**](classastrea_1_1astro_1_1UserDefinedStatePartial.md#function-userdefinedstatepartial-15) & | [**from\_double\_vector**](#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Mutates the user-defined state partial from a vector of double values._  |
 |  std::string | [**get\_name**](#function-get_name) () const<br>_Gets the name of the user-defined state partial type._  |
 |  const void \* | [**get\_ptr**](#function-get_ptr-12) () const<br>_Gets a pointer to the underlying user-defined state partial._  |
 |  void \* | [**get\_ptr**](#function-get_ptr-22) () <br>_Gets a mutable pointer to the underlying user-defined state partial._  |
@@ -292,40 +291,6 @@ inline std::vector< double > astrea::astro::UserDefinedStatePartial::force_to_do
 **Returns:**
 
 std::vector&lt;double&gt; Vector containing the user-defined state partial as double values. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function from\_double\_vector 
-
-_Mutates the user-defined state partial from a vector of double values._ 
-```C++
-inline UserDefinedStatePartial & astrea::astro::UserDefinedStatePartial::from_double_vector (
-    const std::vector< double > & vec
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `vec` The vector of double values to set the user-defined state partial from. 
-
-
-
-**Returns:**
-
-[**UserDefinedStatePartial**](classastrea_1_1astro_1_1UserDefinedStatePartial.md)& Reference to the current instance after mutation. 
 
 
 

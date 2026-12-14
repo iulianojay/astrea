@@ -53,7 +53,6 @@ _A null implementation of a user-defined state, used as a default._
 | Type | Name |
 | ---: | :--- |
 |  std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br> |
-|  void | [**from\_double\_vector**](#function-from_double_vector) (const std::vector&lt; double &gt; &) <br> |
 |  std::string | [**get\_name**](#function-get_name) () const<br> |
 |  [**NullUserDefinedState**](structastrea_1_1astro_1_1detail_1_1NullUserDefinedState.md) | [**operator\***](#function-operator) (const Unitless &) const<br> |
 |  [**NullUserDefinedState**](structastrea_1_1astro_1_1detail_1_1NullUserDefinedState.md) & | [**operator\*=**](#function-operator_1) (const Unitless &) <br> |
@@ -101,21 +100,6 @@ _A null implementation of a user-defined state, used as a default._
 
 ```C++
 inline std::vector< double > astrea::astro::detail::NullUserDefinedState::force_to_double_vector () const
-```
-
-
-
-
-<hr>
-
-
-
-### function from\_double\_vector 
-
-```C++
-inline void astrea::astro::detail::NullUserDefinedState::from_double_vector (
-    const std::vector< double > &
-) 
 ```
 
 

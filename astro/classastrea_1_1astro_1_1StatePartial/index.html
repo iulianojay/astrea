@@ -6570,15 +6570,35 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-statepartial-22"><strong>StatePartial</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; epoch, const <a href="../classastrea_1_1astro_1_1OrbitalElementPartials/"><strong>OrbitalElementPartials</strong></a> &amp; elementPartials, const std::optional&lt; <a href="../classastrea_1_1astro_1_1AttitudePartials/"><strong>AttitudePartials</strong></a> &gt; &amp; attitudePartial=std::nullopt, const std::optional&lt; <a href="../classastrea_1_1astro_1_1UserDefinedStatePartial/"><strong>UserDefinedStatePartial</strong></a> &gt; &amp; userDefinedStatePartial=std::nullopt) <br><em>Constructs a</em> <a href="./"><em><strong>StatePartial</strong></em></a> <em>with given orbital element partials and astrodynamics system.</em></td>
+<td style="text-align: left;"><a href="#function-statepartial-22"><strong>StatePartial</strong></a> (const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp; epoch, const <a href="../classastrea_1_1astro_1_1OrbitalElementPartials/"><strong>OrbitalElementPartials</strong></a> &amp; elementPartials, const std::optional&lt; <a href="../classastrea_1_1astro_1_1AttitudePartials/"><strong>AttitudePartials</strong></a> &gt; &amp; attitudePartial=std::nullopt, const std::optional&lt; <a href="../classastrea_1_1astro_1_1UserDefinedStatePartial/"><strong>UserDefinedStatePartial</strong></a> &gt; &amp; userDefinedStatePartial=std::nullopt, const std::optional&lt; <a href="../classastrea_1_1astro_1_1StateTransitionMatrixRate/"><strong>StateTransitionMatrixRate</strong></a> &gt; &amp; stmRate=std::nullopt, const std::optional&lt; <a href="../classastrea_1_1astro_1_1CovarianceRate/"><strong>CovarianceRate</strong></a> &gt; &amp; covarianceRate=std::nullopt) <br><em>Constructs a</em> <a href="./"><em><strong>StatePartial</strong></em></a> <em>with given orbital element partials and astrodynamics system.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; double &gt;</td>
 <td style="text-align: left;"><a href="#function-force_to_double_vector"><strong>force_to_double_vector</strong></a> () const<br><em>Converts the</em> <a href="../classastrea_1_1astro_1_1State/"><em><strong>State</strong></em></a> <em>to a vector of Unitless values.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">const std::optional&lt; <a href="../classastrea_1_1astro_1_1AttitudePartials/"><strong>AttitudePartials</strong></a> &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-get_attitude_partial"><strong>get_attitude_partial</strong></a> () const<br><em>Gets the attitude partial of the state partial.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const std::optional&lt; <a href="../classastrea_1_1astro_1_1CovarianceRate/"><strong>CovarianceRate</strong></a> &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-get_covariance_rate"><strong>get_covariance_rate</strong></a> () const<br><em>Gets the covariance rate of the state partial.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const <a href="../classastrea_1_1astro_1_1OrbitalElementPartials/"><strong>OrbitalElementPartials</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-get_element_partials"><strong>get_element_partials</strong></a> () const<br><em>Gets the orbital element partials of the state partial.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="#function-get_epoch"><strong>get_epoch</strong></a> () const<br><em>Gets the epoch of the state partial.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const std::optional&lt; <a href="../classastrea_1_1astro_1_1StateTransitionMatrixRate/"><strong>StateTransitionMatrixRate</strong></a> &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-get_stm_rate"><strong>get_stm_rate</strong></a> () const<br><em>Gets the state transition matrix rate (STM rate) of the state partial.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const std::optional&lt; <a href="../classastrea_1_1astro_1_1UserDefinedStatePartial/"><strong>UserDefinedStatePartial</strong></a> &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-get_user_defined_state_partial"><strong>get_user_defined_state_partial</strong></a> () const<br><em>Gets the user-defined state partial of the state partial.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a></td>
@@ -6599,8 +6619,10 @@ You're not viewing the latest version.
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">epoch</span><span class="p">,</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">OrbitalElementPartials</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">elementPartials</span><span class="p">,</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">AttitudePartials</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">attitudePartial</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">,</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">UserDefinedStatePartial</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">userDefinedStatePartial</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span><span class="w"> </span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">UserDefinedStatePartial</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">userDefinedStatePartial</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">StateTransitionMatrixRate</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">stmRate</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">CovarianceRate</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">covarianceRate</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6620,19 +6642,59 @@ You're not viewing the latest version.
 <p>std::vector&lt;Unitless&gt; Vector containing the orbital element partials and attitude partials as unitless values. </p>
 <hr>
 
+<h3 id="function-get_attitude_partial">function get_attitude_partial<a class="headerlink" href="#function-get_attitude_partial" title="Permanent link">&para;</a></h3>
+<p><em>Gets the attitude partial of the state partial.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">AttitudePartials</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StatePartial</span><span class="o">::</span><span class="n">get_attitude_partial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const std::optional&lt;AttitudePartials&gt;&amp; The optional attitude partial of the state partial. </p>
+<hr>
+
+<h3 id="function-get_covariance_rate">function get_covariance_rate<a class="headerlink" href="#function-get_covariance_rate" title="Permanent link">&para;</a></h3>
+<p><em>Gets the covariance rate of the state partial.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">CovarianceRate</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StatePartial</span><span class="o">::</span><span class="n">get_covariance_rate</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const std::optional&lt;CovarianceRate&gt;&amp; The optional covariance rate of the state partial. </p>
+<hr>
+
+<h3 id="function-get_element_partials">function get_element_partials<a class="headerlink" href="#function-get_element_partials" title="Permanent link">&para;</a></h3>
+<p><em>Gets the orbital element partials of the state partial.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">OrbitalElementPartials</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StatePartial</span><span class="o">::</span><span class="n">get_element_partials</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const <a href="../classastrea_1_1astro_1_1OrbitalElementPartials/"><strong>OrbitalElementPartials</strong></a>&amp; Reference to the orbital element partials of the state partial. </p>
+<hr>
+
 <h3 id="function-get_epoch">function get_epoch<a class="headerlink" href="#function-get_epoch" title="Permanent link">&para;</a></h3>
 <p><em>Gets the epoch of the state partial.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StatePartial</span><span class="o">::</span><span class="n">get_epoch</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StatePartial</span><span class="o">::</span><span class="n">get_epoch</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>const <a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a>&amp; Reference to the epoch of the state partial. </p>
 <hr>
 
+<h3 id="function-get_stm_rate">function get_stm_rate<a class="headerlink" href="#function-get_stm_rate" title="Permanent link">&para;</a></h3>
+<p><em>Gets the state transition matrix rate (STM rate) of the state partial.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">StateTransitionMatrixRate</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StatePartial</span><span class="o">::</span><span class="n">get_stm_rate</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const std::optional&lt;StateTransitionMatrixRate&gt;&amp; The optional STM rate of the state partial. </p>
+<hr>
+
+<h3 id="function-get_user_defined_state_partial">function get_user_defined_state_partial<a class="headerlink" href="#function-get_user_defined_state_partial" title="Permanent link">&para;</a></h3>
+<p><em>Gets the user-defined state partial of the state partial.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">UserDefinedStatePartial</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StatePartial</span><span class="o">::</span><span class="n">get_user_defined_state_partial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>const std::optional&lt;UserDefinedStatePartial&gt;&amp; The optional user-defined state partial of the state partial. </p>
+<hr>
+
 <h3 id="function-operator">function operator*<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
 <p><em>Multiplies the</em> <a href="./"><em><strong>StatePartial</strong></em></a> <em>by a time to get a</em><a href="../classastrea_1_1astro_1_1State/"><em><strong>State</strong></em></a> <em>.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">State</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StatePartial</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">time</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">State</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">StatePartial</span><span class="o">::</span><span class="k">operator</span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">time</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>

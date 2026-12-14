@@ -44,6 +44,7 @@ struct IntegratorSettings {
     Time initialTimeStep  = 1.0 * mp_units::si::unit_symbols::s;  
     bool useFixedStep     = false;                                
     Time fixedTimeStep    = 30.0 * mp_units::si::unit_symbols::s; 
+    bool propagateStm     = false; 
 };
 
 class Integrator {
@@ -58,7 +59,8 @@ class Integrator {
         _timeStepInitial(settings.initialTimeStep),
         _stepMethod(settings.stepMethod),
         _useFixedStep(settings.useFixedStep),
-        _fixedTimeStep(settings.fixedTimeStep)
+        _fixedTimeStep(settings.fixedTimeStep),
+        _propagateStm(settings.propagateStm)
     {
     }
 
@@ -167,6 +169,9 @@ class Integrator {
     EventDetector _eventDetector;
     Schedule _schedule;
     std::vector<StepWatcher> _stepWatchers;
+
+    // Propagate STM
+    bool _propagateStm = false; 
 
     StateHistory propagate_impl(const State& state0, const Time& propTime, Vehicle vehicle);
 

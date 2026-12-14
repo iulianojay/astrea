@@ -77,7 +77,7 @@
       </node>
       <node id="13">
         <label>astro/frames/framework.hpp</label>
-        <link refid="framework_8hpp_source"/>
+        <link refid="frames_2framework_8hpp_source"/>
         <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
@@ -366,15 +366,23 @@
         <link refid="ElementMatrix_8hpp"/>
         <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="55" relation="include">
         </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
         <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
         </childnode>
       </node>
       <node id="10">
@@ -388,36 +396,34 @@
         </childnode>
         <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
       </node>
-      <node id="67">
+      <node id="68">
         <label>astro/state/framework/OrbitalElementsInterface.hpp</label>
         <link refid="OrbitalElementsInterface_8hpp"/>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="68" relation="include">
+        <childnode refid="69" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
       </node>
-      <node id="57">
+      <node id="58">
         <label>astro/state/framework/element_matrix_concepts.hpp</label>
         <link refid="element__matrix__concepts_8hpp"/>
-        <childnode refid="54" relation="include">
+        <childnode refid="55" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
       </node>
-      <node id="60">
+      <node id="61">
         <label>astro/state/mean_elements/MeanKeplerian.hpp</label>
         <link refid="MeanKeplerian_8hpp"/>
         <childnode refid="2" relation="include">
@@ -428,16 +434,16 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="48" relation="include">
         </childnode>
-        <childnode refid="62" relation="include">
+        <childnode refid="63" relation="include">
         </childnode>
       </node>
-      <node id="62">
+      <node id="63">
         <label>astro/state/mean_elements/MeanKeplerian.ipp</label>
         <link refid="MeanKeplerian_8ipp_source"/>
         <childnode refid="26" relation="include">
@@ -448,9 +454,9 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="63" relation="include">
+        <childnode refid="64" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="67" relation="include">
         </childnode>
         <childnode refid="81" relation="include">
         </childnode>
@@ -466,7 +472,7 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="60" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
         <childnode refid="48" relation="include">
         </childnode>
@@ -484,19 +490,19 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
         <childnode refid="81" relation="include">
         </childnode>
       </node>
-      <node id="63">
+      <node id="64">
         <label>astro/state/mean_elements/mean_element_conversions.hpp</label>
         <link refid="mean__element__conversions_8hpp"/>
-        <childnode refid="64" relation="include">
+        <childnode refid="65" relation="include">
         </childnode>
         <childnode refid="43" relation="include">
         </childnode>
-        <childnode refid="65" relation="include">
+        <childnode refid="66" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -508,14 +514,14 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="67" relation="include">
         </childnode>
         <childnode refid="80" relation="include">
         </childnode>
         <childnode refid="81" relation="include">
         </childnode>
       </node>
-      <node id="61">
+      <node id="62">
         <label>astro/state/mean_elements/mean_element_utilities.hpp</label>
         <link refid="mean__element__utilities_8hpp"/>
         <childnode refid="8" relation="include">
@@ -532,7 +538,7 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="67" relation="include">
+        <childnode refid="68" relation="include">
         </childnode>
         <childnode refid="48" relation="include">
         </childnode>
@@ -542,7 +548,7 @@
       <node id="116">
         <label>astro/state/orbital_elements/Cartesian.ipp</label>
         <link refid="Cartesian_8ipp_source"/>
-        <childnode refid="70" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -552,13 +558,13 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="68" relation="include">
+        <childnode refid="69" relation="include">
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
         <childnode refid="117" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="67" relation="include">
         </childnode>
         <childnode refid="108" relation="include">
         </childnode>
@@ -574,9 +580,9 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="67" relation="include">
+        <childnode refid="68" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
         <childnode refid="48" relation="include">
         </childnode>
@@ -586,7 +592,7 @@
       <node id="118">
         <label>astro/state/orbital_elements/Equinoctial.ipp</label>
         <link refid="Equinoctial_8ipp_source"/>
-        <childnode refid="70" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -596,11 +602,11 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="68" relation="include">
+        <childnode refid="69" relation="include">
         </childnode>
         <childnode refid="72" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="67" relation="include">
         </childnode>
         <childnode refid="108" relation="include">
         </childnode>
@@ -609,7 +615,7 @@
         <childnode refid="81" relation="include">
         </childnode>
       </node>
-      <node id="66">
+      <node id="67">
         <label>astro/state/orbital_elements/Keplerian.hpp</label>
         <link refid="Keplerian_8hpp"/>
         <childnode refid="2" relation="include">
@@ -622,23 +628,23 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="67" relation="include">
+        <childnode refid="68" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
         <childnode refid="48" relation="include">
         </childnode>
-        <childnode refid="69" relation="include">
+        <childnode refid="70" relation="include">
         </childnode>
       </node>
-      <node id="69">
+      <node id="70">
         <label>astro/state/orbital_elements/Keplerian.ipp</label>
         <link refid="Keplerian_8ipp_source"/>
-        <childnode refid="70" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="68" relation="include">
+        <childnode refid="69" relation="include">
         </childnode>
         <childnode refid="71" relation="include">
         </childnode>
@@ -1094,7 +1100,7 @@
         </childnode>
         <childnode refid="115" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="67" relation="include">
         </childnode>
         <childnode refid="80" relation="include">
         </childnode>
@@ -1225,7 +1231,7 @@
         <childnode refid="41" relation="include">
         </childnode>
       </node>
-      <node id="58">
+      <node id="60">
         <label>astro/types/concepts.hpp</label>
         <link refid="concepts_8hpp"/>
         <childnode refid="5" relation="include">
@@ -1246,6 +1252,8 @@
       <node id="59">
         <label>astro/types/type_traits.hpp</label>
         <link refid="type__traits_8hpp"/>
+        <childnode refid="55" relation="include">
+        </childnode>
         <childnode refid="11" relation="include">
         </childnode>
       </node>
@@ -1284,7 +1292,7 @@
       <node id="112">
         <label>gtl/phmap.hpp</label>
       </node>
-      <node id="70">
+      <node id="54">
         <label>iomanip</label>
       </node>
       <node id="2">
@@ -1293,7 +1301,7 @@
       <node id="26">
         <label>iostream</label>
       </node>
-      <node id="64">
+      <node id="65">
         <label>limits</label>
       </node>
       <node id="93">
@@ -1302,7 +1310,7 @@
       <node id="82">
         <label>math/chebyshev_util.hpp</label>
       </node>
-      <node id="68">
+      <node id="69">
         <label>math/interpolation.hpp</label>
       </node>
       <node id="71">
@@ -1320,7 +1328,7 @@
       <node id="22">
         <label>mp-units/framework.h</label>
       </node>
-      <node id="56">
+      <node id="57">
         <label>mp-units/framework/quantity_concepts.h</label>
       </node>
       <node id="15">
@@ -1350,7 +1358,7 @@
       <node id="41">
         <label>ratio</label>
       </node>
-      <node id="65">
+      <node id="66">
         <label>stdexcept</label>
       </node>
       <node id="9">
@@ -1359,7 +1367,7 @@
       <node id="35">
         <label>string</label>
       </node>
-      <node id="54">
+      <node id="55">
         <label>tuple</label>
       </node>
       <node id="11">
@@ -1377,7 +1385,7 @@
       <node id="30">
         <label>utilities/string_util.hpp</label>
       </node>
-      <node id="55">
+      <node id="56">
         <label>utility</label>
       </node>
       <node id="12">

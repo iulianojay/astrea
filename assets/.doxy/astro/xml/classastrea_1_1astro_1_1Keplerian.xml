@@ -1136,7 +1136,6 @@
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1add3164a042276e0c7ae0247e6503eaec" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0dd56910a8fb22554df3c550fc4e133f" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1aabca3ae36ec7a6224aeaa676b6ffefd9" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af3a2d7595b06cd3ce474cb45b075deab" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1Keplerian_1a6456c64d2343ebbfdc2bf24fa4ca212e" prot="public" virt="non-virtual"><scope>astrea::astro::Keplerian</scope><name>get_argument_of_perigee</name></member>

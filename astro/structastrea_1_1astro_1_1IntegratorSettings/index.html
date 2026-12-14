@@ -6581,6 +6581,10 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#variable-itmax"><strong>itMax</strong></a>   = <code>10000</code><br><em>Maximum number of iterations for the integrator.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#variable-propagatestm"><strong>propagateStm</strong></a>   = <code>false</code><br><em>Flag to indicate whether to propagate the</em> <a href="../classastrea_1_1astro_1_1State/"><em><strong>State</strong></em></a> <em>Transition Matrix (STM).</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">Unitless</td>
 <td style="text-align: left;"><a href="#variable-reltol"><strong>relTol</strong></a>   = <code>1.0e-13</code><br><em>Relative tolerance for the integrator.</em></td>
 </tr>
@@ -6619,21 +6623,27 @@ You're not viewing the latest version.
 </span></code></pre></div></p>
 <hr>
 
+<h3 id="variable-propagatestm">variable propagateStm<a class="headerlink" href="#variable-propagatestm" title="Permanent link">&para;</a></h3>
+<p><em>Flag to indicate whether to propagate the</em> <a href="../classastrea_1_1astro_1_1State/"><em><strong>State</strong></em></a> <em>Transition Matrix (STM).</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">IntegratorSettings</span><span class="o">::</span><span class="n">propagateStm</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
+
 <h3 id="variable-reltol">variable relTol<a class="headerlink" href="#variable-reltol" title="Permanent link">&para;</a></h3>
 <p><em>Relative tolerance for the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">IntegratorSettings</span><span class="o">::</span><span class="n">relTol</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Unitless</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">IntegratorSettings</span><span class="o">::</span><span class="n">relTol</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-stepmethod">variable stepMethod<a class="headerlink" href="#variable-stepmethod" title="Permanent link">&para;</a></h3>
 <p><em>Step method for the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">StepMethod</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">IntegratorSettings</span><span class="o">::</span><span class="n">stepMethod</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">StepMethod</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">IntegratorSettings</span><span class="o">::</span><span class="n">stepMethod</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="variable-usefixedstep">variable useFixedStep<a class="headerlink" href="#variable-usefixedstep" title="Permanent link">&para;</a></h3>
 <p><em>Flag to indicate whether to use a fixed timestep.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">IntegratorSettings</span><span class="o">::</span><span class="n">useFixedStep</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">IntegratorSettings</span><span class="o">::</span><span class="n">useFixedStep</span><span class="p">;</span>
 </span></code></pre></div></p>
 <hr>
 

@@ -12,7 +12,7 @@
 
 _Class representing a partial derivative of a_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _state vector._[More...](#detailed-description)
 
-* `#include <Cartesian.hpp>`
+* `#include <CartesianPartial.hpp>`
 
 
 
@@ -139,13 +139,6 @@ See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalEle
 
 
 
-## Public Static Functions inherited from astrea::astro::OrbitalElementsInterface
-
-See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
-
-| Type | Name |
-| ---: | :--- |
-|  Derived\_T | [**from\_double\_vector**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create a Derived\_T from a std::vector of doubles._  |
 
 
 
@@ -498,5 +491,5 @@ Velocity The vz component of the [**CartesianPartial**](classastrea_1_1astro_1_1
 <hr>
 
 ------------------------------
-The documentation for this class was generated from the following file `astrea/astro/astro/state/orbital_elements/Cartesian.hpp`
+The documentation for this class was generated from the following file `astrea/astro/astro/state/orbital_elements/partials/CartesianPartial.hpp`
 

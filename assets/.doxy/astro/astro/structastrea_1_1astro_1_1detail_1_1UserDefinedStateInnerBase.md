@@ -59,7 +59,6 @@ Inherited by the following classes: [astrea::astro::detail::UserDefinedStateInne
 | virtual [**UserDefinedStatePartial**](classastrea_1_1astro_1_1UserDefinedStatePartial.md) | [**divide\_by\_time**](#function-divide_by_time) (const Time & divisor) const = 0<br> |
 | virtual bool | [**equals**](#function-equals) (const [**UserDefinedStateInnerBase**](structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase.md) & other) const = 0<br> |
 | virtual std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const = 0<br> |
-| virtual void | [**from\_double\_vector**](#function-from_double_vector) (const std::vector&lt; double &gt; & vec) = 0<br> |
 | virtual std::string | [**get\_name**](#function-get_name) () const = 0<br> |
 | virtual const void \* | [**get\_ptr**](#function-get_ptr-12) () const = 0<br> |
 | virtual void \* | [**get\_ptr**](#function-get_ptr-22) () = 0<br> |
@@ -182,21 +181,6 @@ virtual bool astrea::astro::detail::UserDefinedStateInnerBase::equals (
 
 ```C++
 virtual std::vector< double > astrea::astro::detail::UserDefinedStateInnerBase::force_to_double_vector () const = 0
-```
-
-
-
-
-<hr>
-
-
-
-### function from\_double\_vector 
-
-```C++
-virtual void astrea::astro::detail::UserDefinedStateInnerBase::from_double_vector (
-    const std::vector< double > & vec
-) = 0
 ```
 
 

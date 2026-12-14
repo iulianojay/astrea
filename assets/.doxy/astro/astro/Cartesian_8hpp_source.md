@@ -34,6 +34,7 @@ class Cartesian
 
   public:
     static constexpr auto frame = _frame_; 
+
     template <IsFrame auto F>
     using Self = Cartesian<F>; // For introspection
     using BaseType::BaseType;  // Inherit constructors from the base class
@@ -122,46 +123,6 @@ class Cartesian
     const Velocity& get_vy() const { return this->template get<4>(); }
 
     const Velocity& get_vz() const { return this->template get<5>(); }
-};
-
-template <IsFrame auto _frame_>
-class CartesianPartial
-    : public OrbitalElementsInterface<CartesianPartial<_frame_>, Velocity, Velocity, Velocity, Acceleration, Acceleration, Acceleration> {
-
-    using BaseType =
-        OrbitalElementsInterface<CartesianPartial<_frame_>, Velocity, Velocity, Velocity, Acceleration, Acceleration, Acceleration>;
-
-    template <IsFrame auto frame>
-    friend std::ostream& operator<<(std::ostream&, CartesianPartial<frame> const&);
-
-  public:
-    static constexpr auto frame = _frame_; 
-    using BaseType::BaseType;
-
-    CartesianPartial() = default;
-
-    CartesianPartial(const VelocityVector<_frame_>& v, const AccelerationVector<_frame_>& a) :
-        BaseType(v[0], v[1], v[2], a[0], a[1], a[2])
-    {
-    }
-
-    Velocity get_vx() const { return this->template get<0>(); }
-
-    Velocity get_vy() const { return this->template get<1>(); }
-
-    Velocity get_vz() const { return this->template get<2>(); }
-
-    const Acceleration& get_ax() const { return this->template get<3>(); }
-
-    const Acceleration& get_ay() const { return this->template get<4>(); }
-
-    const Acceleration& get_az() const { return this->template get<5>(); }
-
-    Acceleration& get_ax() { return this->template get<3>(); }
-
-    Acceleration& get_ay() { return this->template get<4>(); }
-
-    Acceleration& get_az() { return this->template get<5>(); }
 };
 
 } // namespace astro

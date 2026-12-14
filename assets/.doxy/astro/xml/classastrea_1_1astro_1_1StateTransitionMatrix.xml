@@ -2,37 +2,217 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1StateTransitionMatrix" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::StateTransitionMatrix</compoundname>
+    <includes refid="StateTransitionMatrix_8hpp" local="no">StateTransitionMatrix.hpp</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a72a7fd56cefa17964d894eb55f0c4ecb" prot="private" static="no">
+        <type><ref refid="StateTransitionMatrix_8hpp_1a74cfb0b6d761030a7a9bfd86289f92bc" kindref="member">StmVariant</ref>&lt; <ref refid="astro_8fwd_8hpp_1adb25fc2773c6710702e666423503b8b2" kindref="member">KeplerianStm</ref>, <ref refid="astro_8fwd_8hpp_1ae11a0ef5f9a8511ee005a126ff9b8500" kindref="member">EquinoctialStm</ref> &gt;</type>
+        <definition>using astrea::astro::StateTransitionMatrix::VariantType =  StmVariant&lt;KeplerianStm, EquinoctialStm&gt;</definition>
+        <argsstring></argsstring>
+        <name>VariantType</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::VariantType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="104" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="104" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a4d18d9064c7e4e00bdcba3ee51d930e4" prot="private" static="no" mutable="no">
-        <type>std::array&lt; std::array&lt; double, 6 &gt;, 6 &gt;</type>
-        <definition>std::array&lt;std::array&lt;double, 6&gt;, 6&gt; astrea::astro::StateTransitionMatrix::_stm</definition>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a679d1df7ecd2c78707336a9c4ad7002b" prot="private" static="no" mutable="no">
+        <type>VariantType</type>
+        <definition>VariantType astrea::astro::StateTransitionMatrix::_stm</definition>
         <argsstring></argsstring>
         <name>_stm</name>
         <qualifiedname>astrea::astro::StateTransitionMatrix::_stm</qualifiedname>
         <briefdescription>
+<para>The underlying variant representing the STM. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" line="79" column="16" bodyfile="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" bodystart="79" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="291" column="17" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="291" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a3e49ba3d7a2e99bc715ded045459db28" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const StateTransitionMatrix &amp;stm)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+          <declname>stm</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="106" column="12" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="38" bodyend="42"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a29c0bd90a12c66a7dfb452e2a1df900a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>StateTransitionMatrix</name>
         <qualifiedname>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</qualifiedname>
         <briefdescription>
-<para>Default constructor for <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref>. </para>
+<para>Default constructor for <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> initializing to <ref refid="astro_8fwd_8hpp_1a212422f8feb9e11d4cff65025a219d74" kindref="member">CartesianStm&lt;frames::primary&gt;</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" line="37" column="5"/>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="112" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="112" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1aeee40f62f348ad44be2a59401a92ab8e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</definition>
+        <argsstring>(CartesianStm&lt; frame &gt; stm)</argsstring>
+        <name>StateTransitionMatrix</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1a212422f8feb9e11d4cff65025a219d74" kindref="member">CartesianStm</ref>&lt; frame &gt;</type>
+          <declname>stm</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor initializing with a specific STM type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the STM is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The state transition matrix to initialize with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="125" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="125" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a09da7497b401a3757d52e1c403f2f467" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</definition>
+        <argsstring>(KeplerianStm&lt; frame &gt; stm)</argsstring>
+        <name>StateTransitionMatrix</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1adb25fc2773c6710702e666423503b8b2" kindref="member">KeplerianStm</ref>&lt; frame &gt;</type>
+          <declname>stm</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor initializing with a specific STM type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the STM is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The state transition matrix to initialize with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="138" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="138" bodyend="141"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a0c0789f9b1d1ea52c151d65f435b2f04" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</definition>
+        <argsstring>(EquinoctialStm&lt; frame &gt; stm)</argsstring>
+        <name>StateTransitionMatrix</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</qualifiedname>
+        <param>
+          <type><ref refid="astro_8fwd_8hpp_1ae11a0ef5f9a8511ee005a126ff9b8500" kindref="member">EquinoctialStm</ref>&lt; frame &gt;</type>
+          <declname>stm</declname>
+        </param>
+    <requiresclause>(IsRegisteredFrame&lt;frame&gt;)    </requiresclause>
+        <briefdescription>
+<para>Constructor initializing with a specific STM type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the STM is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The state transition matrix to initialize with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="151" column="5" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="151" bodyend="154"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1afe38b2a3fd46ffb8d1a22e95b9cb62d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -47,137 +227,319 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" line="42" column="5"/>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="159" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a9db62e445b1f4c98f9eba317321dd5dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</definition>
-        <argsstring>(const EquationsOfMotion &amp;eom, const State &amp;state, const Vehicle &amp;vehicle)</argsstring>
-        <name>StateTransitionMatrix</name>
-        <qualifiedname>astrea::astro::StateTransitionMatrix::StateTransitionMatrix</qualifiedname>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a48cd3b4146872ad1665ecbf77a440acc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::StateTransitionMatrix::operator==</definition>
+        <argsstring>(const StateTransitionMatrix &amp;other) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator==</qualifiedname>
         <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1EquationsOfMotion" kindref="compound">EquationsOfMotion</ref> &amp;</type>
-          <declname>eom</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
-          <declname>state</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
-          <declname>vehicle</declname>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+          <declname>other</declname>
         </param>
         <briefdescription>
-<para>Constructor for <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref>. Uses the provided equations of motion and state to initialize the STM numerically. </para>
+<para>Compares two <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> objects for equality. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>eom</parametername>
+<parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Equations of motion object </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>date</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Current date </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>state</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Current orbital elements state vector </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>vehicle</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> object </para>
+<para>Another <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object to compare with. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-<para>f(s) = [f0(s), f1(s), ..., fn(s)] where fi is the ith component of the equations of motion</para>
-<para>df/ds = |df0/ds0, df0/ds1, ..., df0/dsn| where dfi/ds is the partial derivative of the ith component with respect to the state vector |df1/ds0, df1/ds1, ..., df1/dsn| | ... | |dfn/ds0, dfn/ds1, ..., dfn/dsn|</para>
-<para>df/dsi = f(s + dsi) - f(s) / dsi units = (OEP - OEP)/OEi = OEP/OEi -&gt; i.e. [da/dt]/[a], [de/dt]/[a], [di/dt]/[a], [dOmega/dt]/[a], [domega/dt]/[a], [dM/dt]/[a]</para>
-<para>It might be possible to use fancy metaprogramming to deduce the units of each element based on the element type but that seems like a huge headache. For now, we force the elements into unitless quantities, converted using their underlying units, and then force a conversion back. This makes this function implicitly unsafe from a unit perspective.</para>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" line="53" column="5" bodyfile="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.cpp" bodystart="13" bodyend="61"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1afe1cd0d1fb45a1ad503ae1c48c8e51cc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>std::size_t</type>
-            <declname>ii</declname>
-            <defname>ii</defname>
-          </param>
-          <param>
-            <type>std::size_t</type>
-            <declname>jj</declname>
-            <defname>jj</defname>
-          </param>
-          <param>
-            <type>mp_units::Quantity</type>
-            <declname>Value_T</declname>
-            <defname>Value_T</defname>
-          </param>
-        </templateparamlist>
-        <type>void</type>
-        <definition>void astrea::astro::StateTransitionMatrix::set</definition>
-        <argsstring>(const Value_T &amp;value)</argsstring>
-        <name>set</name>
-        <qualifiedname>astrea::astro::StateTransitionMatrix::set</qualifiedname>
-        <param>
-          <type>const Value_T &amp;</type>
-          <declname>value</declname>
-        </param>
-        <briefdescription>
-<para>Set the STM element at (ii, jj) to the provided value. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>ii</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Row index </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>jj</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Column index </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>value</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Value to set</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="note"><para>The value&apos;s unit will be forced to a unitless representation inside the STM. It is on the user to ensure that the correct units are used for the STM elements. I&apos;m sorry. </para>
+<simplesect kind="return"><para>true if the two <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> objects are equal </para>
+</simplesect>
+<simplesect kind="return"><para>false if the two <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> objects are not equal </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" line="66" column="10" bodyfile="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" bodystart="66" bodyend="69"/>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="176" column="10" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="44" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a1c2c4bc930cbfcdb26421020fbe6df5d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref></type>
+        <definition>StateTransitionMatrix astrea::astro::StateTransitionMatrix::operator+</definition>
+        <argsstring>(const StateTransitionMatrix &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator+</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Adds two <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> objects. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="184" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="57" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1af50a6af17ed3a1af0a9e69301a809201" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+        <definition>StateTransitionMatrix &amp; astrea::astro::StateTransitionMatrix::operator+=</definition>
+        <argsstring>(const StateTransitionMatrix &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator+=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Adds another <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object to the current one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object after addition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="192" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="71" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a0b265b3f4d8f97d9077971cf2256b1c5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref></type>
+        <definition>StateTransitionMatrix astrea::astro::StateTransitionMatrix::operator-</definition>
+        <argsstring>(const StateTransitionMatrix &amp;other) const</argsstring>
+        <name>operator-</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator-</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts another <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object from the current one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> after subtraction. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="200" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="86" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1aa6cd7509a165fbb531ad2d677c2878bd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+        <definition>StateTransitionMatrix &amp; astrea::astro::StateTransitionMatrix::operator-=</definition>
+        <argsstring>(const StateTransitionMatrix &amp;other)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator-=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts another <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object from the current one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object to subtract. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object after subtraction. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="208" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="100" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1ad865083e01069ad0459ddcf14a79656c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref></type>
+        <definition>StateTransitionMatrix astrea::astro::StateTransitionMatrix::operator*</definition>
+        <argsstring>(const Unitless &amp;multiplier) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator*</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>multiplier</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>multiplier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to multiply with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="216" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="115" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a0582f3347a5619ce4f71964c02fe07e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+        <definition>StateTransitionMatrix &amp; astrea::astro::StateTransitionMatrix::operator*=</definition>
+        <argsstring>(const Unitless &amp;multiplier)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator*=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>multiplier</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>multiplier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to multiply with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="224" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="120" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a7afcd5401db6b1f77f45514f2502b439" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref></type>
+        <definition>StateTransitionMatrix astrea::astro::StateTransitionMatrix::operator/</definition>
+        <argsstring>(const Unitless &amp;divisor) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator/</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+<para>Divides the <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>divisor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to divide with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="232" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="126" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a6b87573dcdf5308671cc98414c3d4d71" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref> &amp;</type>
+        <definition>StateTransitionMatrix &amp; astrea::astro::StateTransitionMatrix::operator/=</definition>
+        <argsstring>(const Unitless &amp;divisor)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator/=</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <briefdescription>
+<para>Divides the <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> by a scalar. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>divisor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar value to divide with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the current <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object after division. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="240" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="131" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a08c026b2456e419c4d5546bcca16c24b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref></type>
+        <definition>OrbitalElements astrea::astro::StateTransitionMatrix::operator*</definition>
+        <argsstring>(const OrbitalElements &amp;deltaState) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::operator*</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElements" kindref="compound">OrbitalElements</ref> &amp;</type>
+          <declname>deltaState</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies the <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> by a <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>deltaState</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Another <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> object to multiply with </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resultant <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> after multiplication. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="248" column="21" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="137" bodyend="172"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a8d4f0be2e427f8c8831b26e2c46d6abc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -186,29 +548,168 @@
         <name>force_to_double_vector</name>
         <qualifiedname>astrea::astro::StateTransitionMatrix::force_to_double_vector</qualifiedname>
         <briefdescription>
-<para>Convert the STM to a vector of unitless quantities. </para>
+<para>Converts the <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> to a vector of double. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>std::vector&lt;Unitless&gt; Vector representation of the STM. </para>
+<para><simplesect kind="return"><para>std::vector&lt;double&gt; Vector containing the STM as double values. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" line="76" column="17" bodyfile="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.cpp" bodystart="64" bodyend="73"/>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="255" column="17" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="174" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a7fdd8b599a9a33cafe4154dae055e871" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const VariantType &amp;</type>
+        <definition>const StateTransitionMatrix::VariantType &amp; astrea::astro::StateTransitionMatrix::extract</definition>
+        <argsstring>() const</argsstring>
+        <name>extract</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::extract</qualifiedname>
+        <briefdescription>
+<para>Extracts the underlying state transition matrix as a variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const VariantType&amp; Reference to the underlying state transition matrix variant. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="262" column="23" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="179" bodyend="179"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a214c4be3cda2482966c81cdceb812ac2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>VariantType &amp;</type>
+        <definition>StateTransitionMatrix::VariantType &amp; astrea::astro::StateTransitionMatrix::extract</definition>
+        <argsstring>()</argsstring>
+        <name>extract</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::extract</qualifiedname>
+        <briefdescription>
+<para>Extracts the underlying state transition matrix as a variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>VariantType&amp; Reference to the underlying state transition matrix variant. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="269" column="17" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="181" bodyend="181"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a14c2a20b5ba5854af41aeafccb2a3fb1" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::StateTransitionMatrix::index</definition>
+        <argsstring>() const</argsstring>
+        <name>index</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::index</qualifiedname>
+        <briefdescription>
+<para>Returns the index of the current state transition matrix in the variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>std::size_t The index of the current state transition matrix in the variant. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="276" column="27" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="276" bodyend="276"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1a1fd596701dba05fe0dc47f295e3973b6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" kindref="member">StateTransitionMatrix</ref></type>
+        <definition>StateTransitionMatrix astrea::astro::StateTransitionMatrix::identity</definition>
+        <argsstring>(const State &amp;state)</argsstring>
+        <name>identity</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::identity</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+<para>Initializes a <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> from a given state as an identity matrix of the same type as the state elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The state from which to initialize the STM. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> The initialized state transition matrix. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="167" column="34" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="15" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1StateTransitionMatrix_1ab319f8e52318982af2394db76efce7f1" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::size_t</type>
+        <definition>static constexpr std::size_t astrea::astro::StateTransitionMatrix::get_set_id</definition>
+        <argsstring>()</argsstring>
+        <name>get_set_id</name>
+        <qualifiedname>astrea::astro::StateTransitionMatrix::get_set_id</qualifiedname>
+        <briefdescription>
+<para>Returns the set ID for a specific type of state transition matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of state transition matrix. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::size_t The set ID for the specified type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="285" column="34" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="285" bodyend="288"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>Wrapper class representing a state transition matrix (STM). </para>
     </briefdescription>
     <detaileddescription>
+<para>This class encapsulates a state transition matrix, which can be of different types (<ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>, <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>, <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>) and can be defined in different frames. The underlying type is stored as a variant, allowing for flexible handling of different STM types. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" line="32" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp" bodystart="32" bodyend="80"/>
+    <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="102" column="1" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="102" bodyend="292"/>
     <listofallmembers>
-      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a4d18d9064c7e4e00bdcba3ee51d930e4" prot="private" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a679d1df7ecd2c78707336a9c4ad7002b" prot="private" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a7fdd8b599a9a33cafe4154dae055e871" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>extract</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a214c4be3cda2482966c81cdceb812ac2" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>extract</name></member>
       <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a8d4f0be2e427f8c8831b26e2c46d6abc" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>force_to_double_vector</name></member>
-      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1afe1cd0d1fb45a1ad503ae1c48c8e51cc" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>set</name></member>
-      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a29c0bd90a12c66a7dfb452e2a1df900a" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>StateTransitionMatrix</name></member>
-      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a9db62e445b1f4c98f9eba317321dd5dd" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>StateTransitionMatrix</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1ab319f8e52318982af2394db76efce7f1" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>get_set_id</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a1fd596701dba05fe0dc47f295e3973b6" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>identity</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a14c2a20b5ba5854af41aeafccb2a3fb1" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>index</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1ad865083e01069ad0459ddcf14a79656c" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a08c026b2456e419c4d5546bcca16c24b" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a0582f3347a5619ce4f71964c02fe07e1" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator*=</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a1c2c4bc930cbfcdb26421020fbe6df5d" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1af50a6af17ed3a1af0a9e69301a809201" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a0b265b3f4d8f97d9077971cf2256b1c5" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator-</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa6cd7509a165fbb531ad2d677c2878bd" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator-=</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a7afcd5401db6b1f77f45514f2502b439" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a6b87573dcdf5308671cc98414c3d4d71" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator/=</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a3e49ba3d7a2e99bc715ded045459db28" prot="private" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a48cd3b4146872ad1665ecbf77a440acc" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aa23fc01c806f36b396c751e9d276cc27" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>StateTransitionMatrix</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1aeee40f62f348ad44be2a59401a92ab8e" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>StateTransitionMatrix</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a09da7497b401a3757d52e1c403f2f467" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>StateTransitionMatrix</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a0c0789f9b1d1ea52c151d65f435b2f04" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>StateTransitionMatrix</name></member>
+      <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1a72a7fd56cefa17964d894eb55f0c4ecb" prot="private" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>VariantType</name></member>
       <member refid="classastrea_1_1astro_1_1StateTransitionMatrix_1afe38b2a3fd46ffb8d1a22e95b9cb62d0" prot="public" virt="non-virtual"><scope>astrea::astro::StateTransitionMatrix</scope><name>~StateTransitionMatrix</name></member>
     </listofallmembers>
   </compounddef>

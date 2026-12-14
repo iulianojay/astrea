@@ -39,6 +39,6 @@ concept <ref refid="conceptastrea_1_1astro_1_1IsOrbitalElements" kindref="compou
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="73" column="1"/>
+    <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="71" column="1"/>
   </compounddef>
 </doxygen>

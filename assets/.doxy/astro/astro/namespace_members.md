@@ -39,9 +39,16 @@
 * **CENTER** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **COSINE\_EXPONENT** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **CR3BP** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **CartesianCovariance** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **CartesianCovarianceRate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **CartesianJacobian** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **CartesianStm** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **CartesianStmRate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **CelestialBodyType** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **CoefficientPack** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **Coordinate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **CovarianceRateVariant** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **CovarianceVariant** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **c** ([**astrea::astro::DOP45**](namespaceastrea_1_1astro_1_1DOP45.md), [**astrea::astro::DOP78**](namespaceastrea_1_1astro_1_1DOP78.md), [**astrea::astro::RK45**](namespaceastrea_1_1astro_1_1RK45.md), [**astrea::astro::RKF45**](namespaceastrea_1_1astro_1_1RKF45.md), [**astrea::astro::RKF78**](namespaceastrea_1_1astro_1_1RKF78.md))
 * **cep** ([**astrea::astro::axes**](namespaceastrea_1_1astro_1_1axes.md), [**astrea::astro::frames::earth**](namespaceastrea_1_1astro_1_1frames_1_1earth.md))
 * **cep\_to\_itrf** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
@@ -78,6 +85,11 @@
 * **EarthAtmosphereModel** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **ElementArray** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **EnumType** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **EquinoctialCovariance** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **EquinoctialCovarianceRate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **EquinoctialJacobian** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **EquinoctialStm** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **EquinoctialStmRate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **EventDirection** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **EarthMoonBarycenter** ([**astrea::astro::barycenters**](namespaceastrea_1_1astro_1_1barycenters.md))
 * **EarthSunBarycenter** ([**astrea::astro::barycenters**](namespaceastrea_1_1astro_1_1barycenters.md))
@@ -150,6 +162,8 @@
 * **get\_celestial\_body\_parameters&lt; planets::Venus &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_celestial\_body\_parameters&lt; star::Sun &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_chebyshev\_table\_coefficients** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_covariance\_element\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_covariance\_rate\_element\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_crash\_radius** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_dcm** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_dcm&lt; frames::earth::cep, frames::earth::itrf &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -165,6 +179,7 @@
 * **get\_inclination\_rate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_j2** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_j3** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_jacobian\_partial\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_keplerian\_elements\_at** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_linear\_expansion\_coefficients** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_linear\_expansion\_coefficients&lt; planets::Jupiter &gt;** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -201,6 +216,8 @@
 * **get\_sequence\_numbers** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_sidereal\_period** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_sphere\_of\_influence** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_stm\_element\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **get\_stm\_rate\_element\_matrix** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_time\_since\_reference\_epoch** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_true\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **get\_variant\_index** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -251,6 +268,7 @@
 * **J2000** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **J2K** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **JACCHIA\_ROBERTS\_ATMOSPHERE** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **JacobianVariant** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **JulianDate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **JulianDateTime** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **j2000** ([**astrea::astro::axes**](namespaceastrea_1_1astro_1_1axes.md), [**astrea::astro::frames::callisto**](namespaceastrea_1_1astro_1_1frames_1_1callisto.md), [**astrea::astro::frames::deimos**](namespaceastrea_1_1astro_1_1frames_1_1deimos.md), [**astrea::astro::frames::earth**](namespaceastrea_1_1astro_1_1frames_1_1earth.md), [**astrea::astro::frames::earth\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1earth__barycenter.md), [**astrea::astro::frames::europa**](namespaceastrea_1_1astro_1_1frames_1_1europa.md), [**astrea::astro::frames::ganymede**](namespaceastrea_1_1astro_1_1frames_1_1ganymede.md), [**astrea::astro::frames::iapetus**](namespaceastrea_1_1astro_1_1frames_1_1iapetus.md), [**astrea::astro::frames::io**](namespaceastrea_1_1astro_1_1frames_1_1io.md), [**astrea::astro::frames::jupiter**](namespaceastrea_1_1astro_1_1frames_1_1jupiter.md), [**astrea::astro::frames::jupiter\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1jupiter__barycenter.md), [**astrea::astro::frames::mars**](namespaceastrea_1_1astro_1_1frames_1_1mars.md), [**astrea::astro::frames::mars\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1mars__barycenter.md), [**astrea::astro::frames::mercury**](namespaceastrea_1_1astro_1_1frames_1_1mercury.md), [**astrea::astro::frames::mercury\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1mercury__barycenter.md), [**astrea::astro::frames::moon**](namespaceastrea_1_1astro_1_1frames_1_1moon.md), [**astrea::astro::frames::neptune**](namespaceastrea_1_1astro_1_1frames_1_1neptune.md), [**astrea::astro::frames::neptune\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1neptune__barycenter.md), [**astrea::astro::frames::oberon**](namespaceastrea_1_1astro_1_1frames_1_1oberon.md), [**astrea::astro::frames::phobos**](namespaceastrea_1_1astro_1_1frames_1_1phobos.md), [**astrea::astro::frames::rhea**](namespaceastrea_1_1astro_1_1frames_1_1rhea.md), [**astrea::astro::frames::saturn**](namespaceastrea_1_1astro_1_1frames_1_1saturn.md), [**astrea::astro::frames::saturn\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1saturn__barycenter.md), [**astrea::astro::frames::solar\_system\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1solar__system__barycenter.md), [**astrea::astro::frames::sun**](namespaceastrea_1_1astro_1_1frames_1_1sun.md), [**astrea::astro::frames::titan**](namespaceastrea_1_1astro_1_1frames_1_1titan.md), [**astrea::astro::frames::titania**](namespaceastrea_1_1astro_1_1frames_1_1titania.md), [**astrea::astro::frames::triton**](namespaceastrea_1_1astro_1_1frames_1_1triton.md), [**astrea::astro::frames::uranus**](namespaceastrea_1_1astro_1_1frames_1_1uranus.md), [**astrea::astro::frames::uranus\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1uranus__barycenter.md), [**astrea::astro::frames::venus**](namespaceastrea_1_1astro_1_1frames_1_1venus.md), [**astrea::astro::frames::venus\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1venus__barycenter.md))
@@ -260,6 +278,15 @@
 * **Jupiter** ([**astrea::astro::planets**](namespaceastrea_1_1astro_1_1planets.md))
 * **julian\_date\_to\_body\_sidereal\_time** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **julian\_date\_to\_sidereal\_time** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+
+
+## k
+
+* **KeplerianCovariance** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **KeplerianCovarianceRate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **KeplerianJacobian** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **KeplerianStm** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **KeplerianStmRate** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 ## l
@@ -375,6 +402,8 @@
 
 * **SelectedPrimaryFrame** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **StepMethod** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **StmRateVariant** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **StmVariant** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **SystemCenter** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **SaturnSunBarycenter** ([**astrea::astro::barycenters**](namespaceastrea_1_1astro_1_1barycenters.md))
 * **SolarSystemBarycenter** ([**astrea::astro::barycenters**](namespaceastrea_1_1astro_1_1barycenters.md))
@@ -407,6 +436,7 @@
 * **Triton** ([**astrea::astro::moons**](namespaceastrea_1_1astro_1_1moons.md))
 * **TemperatureType** ([**astrea::astro::planets**](namespaceastrea_1_1astro_1_1planets.md))
 * **throw\_mismatched\_types** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **tuple\_cat\_type\_t** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 ## u
@@ -418,6 +448,7 @@
 * **uranus\_fixed** ([**astrea::astro::frames::uranus**](namespaceastrea_1_1astro_1_1frames_1_1uranus.md))
 * **uss** ([**astrea::astro::frames::uranus\_sun\_barycenter**](namespaceastrea_1_1astro_1_1frames_1_1uranus__sun__barycenter.md))
 * **Uranus** ([**astrea::astro::planets**](namespaceastrea_1_1astro_1_1planets.md))
+* **uniform\_dot\_products\_impl** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 
 
 ## v

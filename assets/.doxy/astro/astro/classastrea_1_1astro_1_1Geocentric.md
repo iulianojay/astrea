@@ -163,13 +163,6 @@ See [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularEle
 |  std::tuple&lt; Angle, Angle, Distance &gt; | [**from\_body\_fixed**](#function-from_body_fixed) (const [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; frame &gt; & rEcef) <br>_Convertfrom geocentric coordinates to LLA._  |
 
 
-## Public Static Functions inherited from astrea::astro::AngularElementsInterface
-
-See [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularElementsInterface.md)
-
-| Type | Name |
-| ---: | :--- |
-|  Derived\_T | [**from\_double\_vector**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create a Derived\_T from a std::vector of doubles._  |
 
 
 

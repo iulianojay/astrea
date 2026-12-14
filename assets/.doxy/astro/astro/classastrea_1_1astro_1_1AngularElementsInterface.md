@@ -101,11 +101,6 @@
 | virtual constexpr | [**~AngularElementsInterface**](#function-angularelementsinterface) () = default<br>_Virtual destructor for AngularElements._  |
 
 
-## Public Static Functions
-
-| Type | Name |
-| ---: | :--- |
-|  Derived\_T | [**from\_double\_vector**](#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create a Derived\_T from a std::vector of doubles._  |
 
 
 
@@ -1257,42 +1252,6 @@ inline virtual constexpr astrea::astro::AngularElementsInterface::~AngularElemen
 
 
 
-
-<hr>
-## Public Static Functions Documentation
-
-
-
-
-### function from\_double\_vector 
-
-_Create a Derived\_T from a std::vector of doubles._ 
-```C++
-static inline Derived_T astrea::astro::AngularElementsInterface::from_double_vector (
-    const std::vector< double > & vec
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `vec` The std::vector&lt;double&gt; to convert. 
-
-
-
-**Returns:**
-
-A new Derived\_T representing the elements in the vector. 
-
-
-
-
-
-        
 
 <hr>
 ## Protected Attributes Documentation

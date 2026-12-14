@@ -419,7 +419,6 @@
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanNonsingular</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" prot="public" virt="non-virtual"><scope>astrea::astro::MeanNonsingular</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" prot="public" virt="non-virtual"><scope>astrea::astro::MeanNonsingular</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanNonsingular</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aaa1c93fc54134eea52e9aaf7f423ca2d" prot="public" virt="non-virtual"><scope>astrea::astro::MeanNonsingular</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae813e775a4aef4109cdcb5ca3cce03ba" prot="public" virt="non-virtual"><scope>astrea::astro::MeanNonsingular</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1MeanNonsingular_1a8b257bbac9e3ae42b5bbdb545dd78e99" prot="public" virt="non-virtual"><scope>astrea::astro::MeanNonsingular</scope><name>get_argument_of_latitude</name></member>

@@ -12,7 +12,6 @@ _Header file for the ElementMatrix concepts._ [More...](#detailed-description)
 
 * `#include <tuple>`
 * `#include <type_traits>`
-* `#include <utility>`
 
 
 

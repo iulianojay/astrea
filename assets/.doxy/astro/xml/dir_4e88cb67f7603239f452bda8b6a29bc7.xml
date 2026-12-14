@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_4e88cb67f7603239f452bda8b6a29bc7" kind="dir">
+    <compoundname>astrea/astro/astro/state/dynamics</compoundname>
+    <innerfile refid="Covariance_8cpp">Covariance.cpp</innerfile>
+    <innerfile refid="Covariance_8hpp">Covariance.hpp</innerfile>
+    <innerfile refid="CovarianceRate_8cpp">CovarianceRate.cpp</innerfile>
+    <innerfile refid="CovarianceRate_8hpp">CovarianceRate.hpp</innerfile>
+    <innerfile refid="Jacobian_8cpp">Jacobian.cpp</innerfile>
+    <innerfile refid="Jacobian_8hpp">Jacobian.hpp</innerfile>
+    <innerfile refid="StateTransitionMatrix_8cpp">StateTransitionMatrix.cpp</innerfile>
+    <innerfile refid="StateTransitionMatrix_8hpp">StateTransitionMatrix.hpp</innerfile>
+    <innerfile refid="StateTransitionMatrixRate_8cpp">StateTransitionMatrixRate.cpp</innerfile>
+    <innerfile refid="StateTransitionMatrixRate_8hpp">StateTransitionMatrixRate.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/dynamics/"/>
+  </compounddef>
+</doxygen>

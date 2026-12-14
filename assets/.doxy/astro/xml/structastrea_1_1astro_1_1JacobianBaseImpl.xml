@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1JacobianBaseImpl" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::JacobianBaseImpl</compoundname>
+    <derivedcompoundref refid="classastrea_1_1astro_1_1JacobianBase" prot="public" virt="non-virtual">astrea::astro::JacobianBase&lt; Cartesian&lt; _frame_ &gt; &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classastrea_1_1astro_1_1JacobianBase" prot="public" virt="non-virtual">astrea::astro::JacobianBase&lt; Keplerian&lt; _frame_ &gt; &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classastrea_1_1astro_1_1JacobianBase" prot="public" virt="non-virtual">astrea::astro::JacobianBase&lt; Equinoctial&lt; _frame_ &gt; &gt;</derivedcompoundref>
+    <templateparamlist>
+      <param>
+        <type>typename Derived_T</type>
+      </param>
+      <param>
+        <type>typename Array_T</type>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>astrea::astro::JacobianBase&lt; Cartesian&lt; _frame_ &gt; &gt;</label>
+        <link refid="classastrea_1_1astro_1_1JacobianBase"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>astrea::astro::JacobianBase&lt; Equinoctial&lt; _frame_ &gt; &gt;</label>
+        <link refid="classastrea_1_1astro_1_1JacobianBase"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>astrea::astro::JacobianBase&lt; Keplerian&lt; _frame_ &gt; &gt;</label>
+        <link refid="classastrea_1_1astro_1_1JacobianBase"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>astrea::astro::JacobianBaseImpl&lt; Derived_T, Array_T &gt;</label>
+        <link refid="structastrea_1_1astro_1_1JacobianBaseImpl"/>
+      </node>
+    </inheritancegraph>
+    <location file="astrea/astro/astro/state/framework/JacobianBase.hpp" line="107" column="1" bodyfile="astrea/astro/astro/state/framework/JacobianBase.hpp" bodystart="107" bodyend="-1"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -22,10 +22,13 @@
 | Type | Name |
 | ---: | :--- |
 | file | [**AngularElementsInterface.hpp**](AngularElementsInterface_8hpp.md) <br>_This file defines the AngularElementsInterface class and its associated methods._  |
+| file | [**CovarianceBase.hpp**](CovarianceBase_8hpp.md) <br>_This file defines the CovarianceBase class and its associated methods._  |
 | file | [**ElementMatrix.hpp**](ElementMatrix_8hpp.md) <br>_Header file for the ElementMatrix module._  |
+| file | [**JacobianBase.hpp**](JacobianBase_8hpp.md) <br>_This file defines the JacobianBase class and its associated methods._  |
 | file | [**MeanElementsInterface.hpp**](MeanElementsInterface_8hpp.md) <br>_This file defines the MeanElementsInterface class and its associated methods._  |
 | file | [**OrbitalElementsInterface.hpp**](OrbitalElementsInterface_8hpp.md) <br>_This file defines the OrbitalElementsInterface class and its associated methods._  |
 | file | [**StateSpec.hpp**](StateSpec_8hpp.md) <br>_This file defines the StateSpec class and its associated methods._  |
+| file | [**StmBase.hpp**](StmBase_8hpp.md) <br>_This file defines the StmBase class and its associated methods._  |
 | file | [**element\_matrix\_concepts.hpp**](element__matrix__concepts_8hpp.md) <br>_Header file for the ElementMatrix concepts._  |
 
 

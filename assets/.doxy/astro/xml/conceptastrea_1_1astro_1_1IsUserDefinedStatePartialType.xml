@@ -36,6 +36,6 @@ concept <ref refid="conceptastrea_1_1astro_1_1IsUserDefinedStatePartialType" kin
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="76" column="1"/>
+    <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="55" column="1"/>
   </compounddef>
 </doxygen>

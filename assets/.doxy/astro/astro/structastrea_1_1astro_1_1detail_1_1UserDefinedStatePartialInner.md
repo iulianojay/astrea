@@ -91,7 +91,6 @@ Inherits the following classes: [astrea::astro::detail::UserDefinedStatePartialI
 | virtual std::unique\_ptr&lt; [**UserDefinedStatePartialInnerBase**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md) &gt; | [**divide**](#function-divide) (const Unitless & scalar) const<br> |
 | virtual bool | [**equals**](#function-equals) (const [**UserDefinedStatePartialInnerBase**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md) & other) const<br> |
 | virtual std::vector&lt; double &gt; | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br> |
-| virtual void | [**from\_double\_vector**](#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br> |
 | virtual std::string | [**get\_name**](#function-get_name) () const<br> |
 | virtual const void \* | [**get\_ptr**](#function-get_ptr-12) () const<br> |
 | virtual void \* | [**get\_ptr**](#function-get_ptr-22) () <br> |
@@ -119,7 +118,6 @@ See [astrea::astro::detail::UserDefinedStatePartialInnerBase](structastrea_1_1as
 | virtual std::unique\_ptr&lt; [**UserDefinedStatePartialInnerBase**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md) &gt; | [**divide**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md#function-divide) (const Unitless & scalar) const = 0<br> |
 | virtual bool | [**equals**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md#function-equals) (const [**UserDefinedStatePartialInnerBase**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md) & other) const = 0<br> |
 | virtual std::vector&lt; double &gt; | [**force\_to\_double\_vector**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md#function-force_to_double_vector) () const = 0<br> |
-| virtual void | [**from\_double\_vector**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md#function-from_double_vector) (const std::vector&lt; double &gt; & vec) = 0<br> |
 | virtual std::string | [**get\_name**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md#function-get_name) () const = 0<br> |
 | virtual const void \* | [**get\_ptr**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md#function-get_ptr-12) () const = 0<br> |
 | virtual void \* | [**get\_ptr**](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md#function-get_ptr-22) () = 0<br> |
@@ -139,9 +137,6 @@ See [astrea::astro::detail::UserDefinedStatePartialInnerBase](structastrea_1_1as
 
 | Type | Name |
 | ---: | :--- |
-|  void | [**from\_double\_vector\_impl**](#function-from_double_vector_impl-13) (U & value, const std::vector&lt; double &gt; & vec) <br> |
-|  void | [**from\_double\_vector\_impl**](#function-from_double_vector_impl-23) (U & value, const std::vector&lt; double &gt; & vec) <br> |
-|  void | [**from\_double\_vector\_impl**](#function-from_double_vector_impl-33) (U & value, const std::vector&lt; double &gt; & vec) <br> |
 |  std::string | [**get\_name\_impl**](#function-get_name_impl-12) (const U &) <br> |
 |  std::string | [**get\_name\_impl**](#function-get_name_impl-22) (const U & value) <br> |
 |  [**UserDefinedState**](classastrea_1_1astro_1_1UserDefinedState.md) | [**multiply\_by\_time\_impl**](#function-multiply_by_time_impl-12) (const U & value, const Time & time) <br> |
@@ -401,23 +396,6 @@ Implements [*astrea::astro::detail::UserDefinedStatePartialInnerBase::force\_to\
 
 
 
-### function from\_double\_vector 
-
-```C++
-inline virtual void astrea::astro::detail::UserDefinedStatePartialInner::from_double_vector (
-    const std::vector< double > & vec
-) 
-```
-
-
-
-Implements [*astrea::astro::detail::UserDefinedStatePartialInnerBase::from\_double\_vector*](structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase.md#function-from_double_vector)
-
-
-<hr>
-
-
-
 ### function get\_name 
 
 ```C++
@@ -643,57 +621,6 @@ Implements [*astrea::astro::detail::UserDefinedStatePartialInnerBase::type*](str
 <hr>
 ## Public Static Functions Documentation
 
-
-
-
-### function from\_double\_vector\_impl [1/3]
-
-```C++
-template<typename U>
-static inline void astrea::astro::detail::UserDefinedStatePartialInner::from_double_vector_impl (
-    U & value,
-    const std::vector< double > & vec
-) 
-```
-
-
-
-
-<hr>
-
-
-
-### function from\_double\_vector\_impl [2/3]
-
-```C++
-template<typename U>
-static inline void astrea::astro::detail::UserDefinedStatePartialInner::from_double_vector_impl (
-    U & value,
-    const std::vector< double > & vec
-) 
-```
-
-
-
-
-<hr>
-
-
-
-### function from\_double\_vector\_impl [3/3]
-
-```C++
-template<typename U>
-static inline void astrea::astro::detail::UserDefinedStatePartialInner::from_double_vector_impl (
-    U & value,
-    const std::vector< double > & vec
-) 
-```
-
-
-
-
-<hr>
 
 
 

@@ -214,9 +214,11 @@
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a3d592a71a7e6407e9e058984543dc64c" prot="private" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>checkTol</name></member>
       <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a7b16e6f04768e49135ef2713dcffb181" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>clone</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a80c0970d93c2e7bbfb246acce2c4b60e" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_covariance_rate</name></member>
       <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a0461ca48063861fe8af119b969551b8a" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_dynamics</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a86aab919ec34da8321ea05dcab174a1b" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_jacobian</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1afe9c17968d211df71622538a6773198b" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_kinematics</name></member>
-      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a6ce5bf0e6d75ba1061654281151ad604" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a06faacc3f825b470a47d06c0f392b148" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_process_noise</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" virt="virtual"><scope>astrea::astro::EquinoctialVop</scope><name>compute_user_defined_state_partials</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a4eec33fb06db4d14c79cdfb0926cf3f4" prot="public" virt="non-virtual"><scope>astrea::astro::EquinoctialVop</scope><name>EquationsOfMotion</name></member>

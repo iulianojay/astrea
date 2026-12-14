@@ -215,9 +215,11 @@
     <location file="astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.hpp" line="34" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.hpp" bodystart="34" bodyend="83"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1J2MeanVop_1aba9933bbfc53dc726f84812502c38b8d" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>clone</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a80c0970d93c2e7bbfb246acce2c4b60e" prot="public" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_covariance_rate</name></member>
       <member refid="classastrea_1_1astro_1_1J2MeanVop_1a0b532006b9e6ffc3ba715574b0fe40cd" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_dynamics</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a86aab919ec34da8321ea05dcab174a1b" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_jacobian</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1afe9c17968d211df71622538a6773198b" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_kinematics</name></member>
-      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a6ce5bf0e6d75ba1061654281151ad604" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_stm</name></member>
+      <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a06faacc3f825b470a47d06c0f392b148" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_process_noise</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" virt="virtual"><scope>astrea::astro::J2MeanVop</scope><name>compute_user_defined_state_partials</name></member>
       <member refid="classastrea_1_1astro_1_1J2MeanVop_1a6452f9a436a0a6d220722461569419af" prot="private" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>eccTol</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" prot="public" virt="non-virtual"><scope>astrea::astro::J2MeanVop</scope><name>EquationsOfMotion</name></member>

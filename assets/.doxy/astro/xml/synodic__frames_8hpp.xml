@@ -799,9 +799,9 @@
         </childnode>
         <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="54" relation="include">
+        <childnode refid="55" relation="include">
         </childnode>
-        <childnode refid="56" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
       </node>
       <node id="41">
@@ -1218,6 +1218,10 @@
         <childnode refid="45" relation="include">
         </childnode>
       </node>
+      <node id="54">
+        <label>astrea/astro/astro/state/framework.hpp</label>
+        <link refid="state_2framework_8hpp"/>
+      </node>
       <node id="53">
         <label>astrea/astro/astro/state/framework/AngularElementsInterface.hpp</label>
         <link refid="AngularElementsInterface_8hpp"/>
@@ -1229,25 +1233,27 @@
         </childnode>
         <childnode refid="52" relation="include">
         </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
       </node>
-      <node id="55">
+      <node id="56">
         <label>astrea/astro/astro/state/orbital_data_formats.hpp</label>
         <link refid="orbital__data__formats_8hpp"/>
         <childnode refid="37" relation="include">
         </childnode>
       </node>
-      <node id="54">
+      <node id="55">
         <label>astrea/astro/astro/state/orbital_data_formats/GeneralPerturbations.hpp</label>
         <link refid="GeneralPerturbations_8hpp"/>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
       </node>
-      <node id="56">
+      <node id="57">
         <label>astrea/astro/astro/state/orbital_data_formats/TwoLineElements.hpp</label>
         <link refid="TwoLineElements_8hpp"/>
-        <childnode refid="55" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
       </node>
     </invincdepgraph>

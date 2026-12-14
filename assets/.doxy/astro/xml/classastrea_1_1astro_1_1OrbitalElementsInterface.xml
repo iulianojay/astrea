@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" line="415" column="15" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="415" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" line="404" column="15" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="404" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1034,7 +1034,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" line="392" column="32" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="392" bodyend="412"/>
+        <location file="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" line="381" column="32" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="381" bodyend="401"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -1093,39 +1093,6 @@
         <location file="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" line="252" column="34" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="252" bodyend="255"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Derived_T</type>
-        <definition>static constexpr Derived_T astrea::astro::OrbitalElementsInterface&lt; Derived_T, Elements_T &gt;::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::OrbitalElementsInterface::from_double_vector</qualifiedname>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-<para>Create a Derived_T from a std::vector of doubles. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>vec</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The std::vector&lt;double&gt; to convert. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>A new Derived_T representing the elements in the vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" line="378" column="39" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="378" bodyend="381"/>
-      </memberdef>
-    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
@@ -1143,7 +1110,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" line="45" column="1" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="45" bodyend="416"/>
+    <location file="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" line="45" column="1" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="45" bodyend="405"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ab3ef3325507b334245c21810322c4900" prot="protected" virt="non-virtual"><scope>astrea::astro::OrbitalElementsInterface</scope><name>_elements</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ade07ac140f0423628115f9dd239f10a3" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElementsInterface</scope><name>ArrayType</name></member>
@@ -1151,7 +1118,6 @@
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a599d3ba3c64173bb0d10e8176a83a137" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElementsInterface</scope><name>force_to_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1add3164a042276e0c7ae0247e6503eaec" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElementsInterface</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0dd56910a8fb22554df3c550fc4e133f" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElementsInterface</scope><name>force_to_tuple</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElementsInterface</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElementsInterface</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af3a2d7595b06cd3ce474cb45b075deab" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElementsInterface</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3834ac20ea1b672132e8f47a82bda2c3" prot="public" virt="non-virtual"><scope>astrea::astro::OrbitalElementsInterface</scope><name>interpolate</name></member>

@@ -13,11 +13,14 @@
 ## b
 
 * **BaseType** ([**astrea::astro::Cartesian**](classastrea_1_1astro_1_1Cartesian.md), [**astrea::astro::CartesianPartial**](classastrea_1_1astro_1_1CartesianPartial.md), [**astrea::astro::Cylindrical**](classastrea_1_1astro_1_1Cylindrical.md), [**astrea::astro::Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md), [**astrea::astro::EquinoctialPartial**](classastrea_1_1astro_1_1EquinoctialPartial.md), [**astrea::astro::Geocentric**](classastrea_1_1astro_1_1Geocentric.md), [**astrea::astro::Geodetic**](classastrea_1_1astro_1_1Geodetic.md), [**astrea::astro::Keplerian**](classastrea_1_1astro_1_1Keplerian.md), [**astrea::astro::KeplerianPartial**](classastrea_1_1astro_1_1KeplerianPartial.md), [**astrea::astro::MeanDelaunay**](classastrea_1_1astro_1_1MeanDelaunay.md), [**astrea::astro::MeanDsstEquinoctial**](classastrea_1_1astro_1_1MeanDsstEquinoctial.md), [**astrea::astro::MeanEquinoctial**](classastrea_1_1astro_1_1MeanEquinoctial.md), [**astrea::astro::MeanEquinoctialPartial**](classastrea_1_1astro_1_1MeanEquinoctialPartial.md), [**astrea::astro::MeanKeplerian**](classastrea_1_1astro_1_1MeanKeplerian.md), [**astrea::astro::MeanKeplerianPartial**](classastrea_1_1astro_1_1MeanKeplerianPartial.md), [**astrea::astro::MeanMotionKeplerian**](classastrea_1_1astro_1_1MeanMotionKeplerian.md), [**astrea::astro::MeanNonsingular**](classastrea_1_1astro_1_1MeanNonsingular.md), [**astrea::astro::MeanPoincare**](classastrea_1_1astro_1_1MeanPoincare.md), [**astrea::astro::Spherical**](classastrea_1_1astro_1_1Spherical.md))
+* **Base** ([**astrea::astro::CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md), [**astrea::astro::CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md), [**astrea::astro::JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md), [**astrea::astro::StmBase**](classastrea_1_1astro_1_1StmBase.md), [**astrea::astro::StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md))
 
 
 ## c
 
 * **const\_iterator** ([**astrea::astro::Constellation**](classastrea_1_1astro_1_1Constellation.md), [**astrea::astro::Plane**](classastrea_1_1astro_1_1Plane.md), [**astrea::astro::Shell**](classastrea_1_1astro_1_1Shell.md), [**astrea::astro::StateHistory**](classastrea_1_1astro_1_1StateHistory.md))
+* **CovarianceTag** ([**astrea::astro::CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md))
+* **CovarianceRateTag** ([**astrea::astro::CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md))
 
 
 ## d
@@ -39,8 +42,14 @@
 * **iterator** ([**astrea::astro::Constellation**](classastrea_1_1astro_1_1Constellation.md), [**astrea::astro::Plane**](classastrea_1_1astro_1_1Plane.md), [**astrea::astro::Shell**](classastrea_1_1astro_1_1Shell.md), [**astrea::astro::StateHistory**](classastrea_1_1astro_1_1StateHistory.md))
 
 
+## j
+
+* **JacobianTag** ([**astrea::astro::JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md))
+
+
 ## m
 
+* **MatrixType** ([**astrea::astro::CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md), [**astrea::astro::CovarianceBaseImpl&lt; Derived\_T, ElementMatrix&lt; \_size\_, \_size\_, Elements\_T... &gt; &gt;**](structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda.md), [**astrea::astro::CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md), [**astrea::astro::JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md), [**astrea::astro::JacobianBaseImpl&lt; Derived\_T, ElementMatrix&lt; \_size\_, \_size\_, Elements\_T... &gt; &gt;**](structastrea_1_1astro_1_1JacobianBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01__7102800b785b6121974294023b502ee5.md), [**astrea::astro::StmBaseImpl&lt; Derived\_T, ElementMatrix&lt; \_size\_, \_size\_, Elements\_T... &gt; &gt;**](structastrea_1_1astro_1_1StmBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01__size_4928c85075a9dc6657ee58df6adfd334.md))
 * **MeanElementsTag** ([**astrea::astro::MeanElementsInterface**](classastrea_1_1astro_1_1MeanElementsInterface.md))
 
 
@@ -55,6 +64,7 @@
 * **period** ([**astrea::astro::BarycentricCoordinateTimeClock**](structastrea_1_1astro_1_1BarycentricCoordinateTimeClock.md), [**astrea::astro::BarycentricDynamicalTimeClock**](structastrea_1_1astro_1_1BarycentricDynamicalTimeClock.md), [**astrea::astro::GeocentricCoordinateTimeClock**](structastrea_1_1astro_1_1GeocentricCoordinateTimeClock.md), [**astrea::astro::JulianDateClock**](structastrea_1_1astro_1_1JulianDateClock.md), [**astrea::astro::TerrestrialTimeClock**](structastrea_1_1astro_1_1TerrestrialTimeClock.md), [**astrea::astro::UT1Clock**](structastrea_1_1astro_1_1UT1Clock.md))
 * **pointer** ([**astrea::astro::Constellation::sat\_iterator**](classastrea_1_1astro_1_1Constellation_1_1sat__iterator.md), [**astrea::astro::Shell::sat\_iterator**](classastrea_1_1astro_1_1Shell_1_1sat__iterator.md))
 * **partial\_in** ([**astrea::astro::ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md))
+* **partial\_in\_tuple** ([**astrea::astro::ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md))
 * **PartialVariant** ([**astrea::astro::OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md))
 * **PayloadParameters\_T** ([**astrea::astro::PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md))
 
@@ -68,6 +78,10 @@
 ## s
 
 * **Self** ([**astrea::astro::Cartesian**](classastrea_1_1astro_1_1Cartesian.md), [**astrea::astro::Cylindrical**](classastrea_1_1astro_1_1Cylindrical.md), [**astrea::astro::ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md), [**astrea::astro::Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md), [**astrea::astro::Geocentric**](classastrea_1_1astro_1_1Geocentric.md), [**astrea::astro::Geodetic**](classastrea_1_1astro_1_1Geodetic.md), [**astrea::astro::Keplerian**](classastrea_1_1astro_1_1Keplerian.md), [**astrea::astro::Spherical**](classastrea_1_1astro_1_1Spherical.md))
+* **StateArrayType** ([**astrea::astro::CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md), [**astrea::astro::CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md), [**astrea::astro::JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md), [**astrea::astro::StmBase**](classastrea_1_1astro_1_1StmBase.md), [**astrea::astro::StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md))
+* **StateType** ([**astrea::astro::CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md), [**astrea::astro::CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md), [**astrea::astro::JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md), [**astrea::astro::StmBase**](classastrea_1_1astro_1_1StmBase.md), [**astrea::astro::StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md))
+* **StmTag** ([**astrea::astro::StmBase**](classastrea_1_1astro_1_1StmBase.md))
+* **StmRateTag** ([**astrea::astro::StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md))
 
 
 ## t
@@ -87,6 +101,7 @@
 ## v
 
 * **value\_type** ([**astrea::astro::Constellation::sat\_iterator**](classastrea_1_1astro_1_1Constellation_1_1sat__iterator.md), [**astrea::astro::Shell::sat\_iterator**](classastrea_1_1astro_1_1Shell_1_1sat__iterator.md))
+* **VariantType** ([**astrea::astro::Covariance**](classastrea_1_1astro_1_1Covariance.md), [**astrea::astro::CovarianceRate**](classastrea_1_1astro_1_1CovarianceRate.md), [**astrea::astro::Jacobian**](classastrea_1_1astro_1_1Jacobian.md), [**astrea::astro::StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md), [**astrea::astro::StateTransitionMatrixRate**](classastrea_1_1astro_1_1StateTransitionMatrixRate.md))
 
 
 

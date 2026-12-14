@@ -609,7 +609,6 @@
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1accf3fddceb90218bd73fa9567ac35fd4" prot="public" virt="non-virtual"><scope>astrea::astro::Geocentric</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac9e8a6235706ee12ef7d80a4829bd4d5" prot="public" virt="non-virtual"><scope>astrea::astro::Geocentric</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1Geocentric_1ae4357476483c09ce22dac033e72665f4" prot="public" virt="non-virtual"><scope>astrea::astro::Geocentric</scope><name>from_body_fixed</name></member>
-      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad6c4bb70dcac55a2bc444e5d27eb72d8" prot="public" virt="non-virtual"><scope>astrea::astro::Geocentric</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1Geocentric_1a9654a39534c660532c6d4f30076995b5" prot="public" virt="non-virtual"><scope>astrea::astro::Geocentric</scope><name>Geocentric</name></member>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a124e3c53e1f0250cbb7f6a95c0310ad5" prot="public" virt="non-virtual"><scope>astrea::astro::Geocentric</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad44458896c6ba5e62f59d551c9519a42" prot="public" virt="non-virtual"><scope>astrea::astro::Geocentric</scope><name>get</name></member>

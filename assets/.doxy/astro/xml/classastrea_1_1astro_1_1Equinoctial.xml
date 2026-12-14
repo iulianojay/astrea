@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="52" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="52" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="53" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="53" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -111,7 +111,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="59" column="5"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="60" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ad910849957b7f38b6785be3e4f88e1ca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -152,7 +152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="67" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="67" bodyend="70"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="68" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="68" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1aef381290e5826071f16bbe595aec4889" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -193,7 +193,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="78" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="33" bodyend="58"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="79" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="33" bodyend="58"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a545ad3df72e6acd628234ea5bc80aaa8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -252,7 +252,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="91" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp" bodystart="83" bodyend="86"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="92" column="5" bodyfile="astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp" bodystart="83" bodyend="86"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ab70b754f0a23f6c97951d8cd4bf5d2f7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -293,7 +293,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="99" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="99" bodyend="102"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="100" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="100" bodyend="103"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a0a4b0ed573b7e2c081654f813a79cf05" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -308,7 +308,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="107" column="5"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="108" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a8da8eccd5c185bedc497a7327545b8ef" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Distance &amp;</type>
@@ -326,7 +326,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="114" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="114" bodyend="114"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="115" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="115" bodyend="115"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a7014ae77ebc41f15dc70c73757098d77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Unitless &amp;</type>
@@ -344,7 +344,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="121" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="121" bodyend="121"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="122" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="122" bodyend="122"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a4364ab96087f4de81f5d6127d2656b5c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Unitless &amp;</type>
@@ -362,7 +362,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="128" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="128" bodyend="128"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="129" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="129" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a0c75ff2879ed963a05065251aa4ef098" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Unitless &amp;</type>
@@ -380,7 +380,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="135" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="135" bodyend="135"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="136" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="136" bodyend="136"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1add7540190685ba28c921cf61e975cf28" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Unitless &amp;</type>
@@ -398,7 +398,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="142" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="142" bodyend="142"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="143" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="143" bodyend="143"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1abf0984d999880ab922008d51db96fd08" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Angle &amp;</type>
@@ -416,7 +416,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="149" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="149" bodyend="149"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="150" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="150" bodyend="150"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a6c15c19826648a7106994a8cd18a7eee" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Distance &amp;</type>
@@ -434,7 +434,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="156" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="156" bodyend="156"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="157" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="157" bodyend="157"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a1643ddd1131d1eafde089b52e2b83086" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Unitless &amp;</type>
@@ -452,7 +452,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="163" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="163" bodyend="163"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="164" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="164" bodyend="164"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1aae1e1dba56ca7577c13a1534af89b35b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Unitless &amp;</type>
@@ -470,7 +470,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="170" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="170" bodyend="170"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="171" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="171" bodyend="171"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a709ae07d33621b013c7a6ec78dc7176e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Unitless &amp;</type>
@@ -488,7 +488,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="177" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="177" bodyend="177"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="178" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="178" bodyend="178"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1add8ce41d82f1d99718c8f886253dd15b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Unitless &amp;</type>
@@ -506,7 +506,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="184" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="184" bodyend="184"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="185" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="185" bodyend="185"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a1362d84675e2f69c22313134c603b230" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Angle &amp;</type>
@@ -524,7 +524,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="191" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="191" bodyend="191"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="192" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="192" bodyend="192"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -584,7 +584,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="205" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="205" bodyend="212"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="206" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="206" bodyend="213"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a2ba8be190e77f5ac6c4d9176cdabdc58" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
@@ -615,7 +615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="98" bodyend="102"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="98" bodyend="102"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a0c6a701309c536cd7dcddcb6390cbfdc" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
@@ -646,7 +646,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="110" bodyend="114"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="110" bodyend="114"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a83af669b824e9fc885b00a04ae9b1487" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
@@ -686,7 +686,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="125" bodyend="129"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="125" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Equinoctial_1a83c5adbd8a374555b4c833208eb40b4d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>&lt; _frame_ &gt; &amp;</type>
@@ -726,7 +726,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="54" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="140" bodyend="144"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="55" column="5" bodyfile="astrea/astro/astro/state/framework/OrbitalElementsInterface.hpp" bodystart="140" bodyend="144"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -759,7 +759,7 @@
         <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="41" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="42" bodyend="213"/>
+    <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" line="41" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp" bodystart="42" bodyend="214"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ab3ef3325507b334245c21810322c4900" prot="protected" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>_elements</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ade07ac140f0423628115f9dd239f10a3" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>ArrayType</name></member>
@@ -774,7 +774,6 @@
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1add3164a042276e0c7ae0247e6503eaec" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0dd56910a8fb22554df3c550fc4e133f" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af3a2d7595b06cd3ce474cb45b075deab" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1Equinoctial_1a7014ae77ebc41f15dc70c73757098d77" prot="public" virt="non-virtual"><scope>astrea::astro::Equinoctial</scope><name>get_f</name></member>

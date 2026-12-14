@@ -40,6 +40,6 @@ concept <ref refid="conceptastrea_1_1astro_1_1IsScalarThatCanMultiply" kindref="
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="125" column="1"/>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="124" column="1"/>
   </compounddef>
 </doxygen>

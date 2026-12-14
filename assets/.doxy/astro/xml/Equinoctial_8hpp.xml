@@ -10,6 +10,11 @@
     <includes refid="typedefs_8hpp" local="no">astro/types/typedefs.hpp</includes>
     <includes refid="Equinoctial_8ipp" local="no">astro/state/orbital_elements/Equinoctial.ipp</includes>
     <includedby refid="EquinoctialVop_8cpp" local="no">astrea/astro/astro/propagation/equations_of_motion/EquinoctialVop.cpp</includedby>
+    <includedby refid="Covariance_8hpp" local="no">astrea/astro/astro/state/dynamics/Covariance.hpp</includedby>
+    <includedby refid="CovarianceRate_8hpp" local="no">astrea/astro/astro/state/dynamics/CovarianceRate.hpp</includedby>
+    <includedby refid="Jacobian_8cpp" local="no">astrea/astro/astro/state/dynamics/Jacobian.cpp</includedby>
+    <includedby refid="Jacobian_8hpp" local="no">astrea/astro/astro/state/dynamics/Jacobian.hpp</includedby>
+    <includedby refid="StateTransitionMatrix_8hpp" local="no">astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp</includedby>
     <includedby refid="MeanEquinoctial_8ipp" local="no">astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp</includedby>
     <includedby refid="orbital__elements_8hpp" local="no">astrea/astro/astro/state/orbital_elements.hpp</includedby>
     <includedby refid="Cartesian_8ipp" local="no">astrea/astro/astro/state/orbital_elements/Cartesian.ipp</includedby>
@@ -82,7 +87,7 @@
       </node>
       <node id="13">
         <label>astro/frames/framework.hpp</label>
-        <link refid="framework_8hpp_source"/>
+        <link refid="frames_2framework_8hpp_source"/>
         <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
@@ -371,15 +376,23 @@
         <link refid="ElementMatrix_8hpp"/>
         <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="55" relation="include">
         </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
         <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
         </childnode>
       </node>
       <node id="10">
@@ -393,20 +406,18 @@
         </childnode>
         <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
       </node>
-      <node id="57">
+      <node id="58">
         <label>astro/state/framework/element_matrix_concepts.hpp</label>
         <link refid="element__matrix__concepts_8hpp"/>
-        <childnode refid="54" relation="include">
+        <childnode refid="55" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
       </node>
-      <node id="60">
+      <node id="61">
         <label>astro/state/mean_elements/mean_element_utilities.hpp</label>
         <link refid="mean__element__utilities_8hpp"/>
         <childnode refid="8" relation="include">
@@ -433,7 +444,7 @@
       <node id="108">
         <label>astro/state/orbital_elements/Cartesian.ipp</label>
         <link refid="Cartesian_8ipp_source"/>
-        <childnode refid="62" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -467,17 +478,17 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="60" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
         <childnode refid="48" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
       </node>
-      <node id="61">
+      <node id="62">
         <label>astro/state/orbital_elements/Equinoctial.ipp</label>
         <link refid="Equinoctial_8ipp_source"/>
-        <childnode refid="62" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -515,7 +526,7 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="60" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
         <childnode refid="48" relation="include">
         </childnode>
@@ -525,7 +536,7 @@
       <node id="110">
         <label>astro/state/orbital_elements/Keplerian.ipp</label>
         <link refid="Keplerian_8ipp_source"/>
-        <childnode refid="62" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -1116,7 +1127,7 @@
         <childnode refid="41" relation="include">
         </childnode>
       </node>
-      <node id="58">
+      <node id="60">
         <label>astro/types/concepts.hpp</label>
         <link refid="concepts_8hpp"/>
         <childnode refid="5" relation="include">
@@ -1137,6 +1148,8 @@
       <node id="59">
         <label>astro/types/type_traits.hpp</label>
         <link refid="type__traits_8hpp"/>
+        <childnode refid="55" relation="include">
+        </childnode>
         <childnode refid="11" relation="include">
         </childnode>
       </node>
@@ -1175,7 +1188,7 @@
       <node id="104">
         <label>gtl/phmap.hpp</label>
       </node>
-      <node id="62">
+      <node id="54">
         <label>iomanip</label>
       </node>
       <node id="2">
@@ -1208,7 +1221,7 @@
       <node id="22">
         <label>mp-units/framework.h</label>
       </node>
-      <node id="56">
+      <node id="57">
         <label>mp-units/framework/quantity_concepts.h</label>
       </node>
       <node id="15">
@@ -1244,7 +1257,7 @@
       <node id="35">
         <label>string</label>
       </node>
-      <node id="54">
+      <node id="55">
         <label>tuple</label>
       </node>
       <node id="11">
@@ -1262,7 +1275,7 @@
       <node id="30">
         <label>utilities/string_util.hpp</label>
       </node>
-      <node id="55">
+      <node id="56">
         <label>utility</label>
       </node>
       <node id="103">
@@ -1270,662 +1283,728 @@
       </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="6">
+      <node id="5">
         <label>astrea/astro/astro/astro.hpp</label>
         <link refid="astro_8hpp"/>
       </node>
-      <node id="19">
+      <node id="41">
         <label>astrea/astro/astro/frames.hpp</label>
         <link refid="frames_8hpp_source"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="18">
-        <label>astrea/astro/astro/frames/definitions.hpp</label>
-        <link refid="definitions_8hpp_source"/>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="54" relation="include">
-        </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
-      </node>
-      <node id="83">
-        <label>astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp</label>
-        <link refid="defined__rotations__earth_8hpp"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-      </node>
-      <node id="17">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames.hpp</label>
-        <link refid="dynamic__frames_8hpp"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-      </node>
-      <node id="16">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/EastNorthUp.hpp</label>
-        <link refid="EastNorthUp_8hpp"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
-      </node>
-      <node id="57">
-        <label>astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp</label>
-        <link refid="tags_8hpp"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="59" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-      </node>
-      <node id="85">
-        <label>astrea/astro/astro/frames/definitions/frame_registry.hpp</label>
-        <link refid="frame__registry_8hpp"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
-        <childnode refid="76" relation="include">
-        </childnode>
-      </node>
-      <node id="84">
-        <label>astrea/astro/astro/frames/definitions/transformations.hpp</label>
-        <link refid="transformations_8hpp"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="85" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="75" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-      </node>
-      <node id="60">
-        <label>astrea/astro/astro/frames/framework/TopocentricFrame.hpp</label>
-        <link refid="TopocentricFrame_8hpp"/>
-      </node>
-      <node id="22">
-        <label>astrea/astro/astro/platforms.hpp</label>
-        <link refid="platforms_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="58">
-        <label>astrea/astro/astro/platforms/InertiaTensor.hpp</label>
-        <link refid="InertiaTensor_8hpp"/>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="59" relation="include">
-        </childnode>
-      </node>
-      <node id="20">
-        <label>astrea/astro/astro/platforms/Payload.hpp</label>
-        <link refid="Payload_8hpp"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-      </node>
-      <node id="27">
-        <label>astrea/astro/astro/platforms/Vehicle.hpp</label>
-        <link refid="Vehicle_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-        <childnode refid="33" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-      </node>
-      <node id="26">
-        <label>astrea/astro/astro/platforms/space/Constellation.hpp</label>
-        <link refid="Constellation_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
-      <node id="24">
-        <label>astrea/astro/astro/platforms/space/Plane.hpp</label>
-        <link refid="Plane_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="25">
-        <label>astrea/astro/astro/platforms/space/Shell.hpp</label>
-        <link refid="Shell_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
-      </node>
-      <node id="21">
-        <label>astrea/astro/astro/platforms/thrusters/Thruster.hpp</label>
-        <link refid="Thruster_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-      </node>
-      <node id="23">
-        <label>astrea/astro/astro/platforms/vehicles/Spacecraft.hpp</label>
-        <link refid="Spacecraft_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-      </node>
-      <node id="13">
-        <label>astrea/astro/astro/propagation.hpp</label>
-        <link refid="propagation_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="34">
-        <label>astrea/astro/astro/propagation/analytic/LambertSolver.hpp</label>
-        <link refid="LambertSolver_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="36">
-        <label>astrea/astro/astro/propagation/equations_of_motion/CircularRestrictedThreeBodyProblem.hpp</label>
-        <link refid="CircularRestrictedThreeBodyProblem_8hpp"/>
-      </node>
-      <node id="37">
-        <label>astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp</label>
-        <link refid="CowellsMethod_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="35">
-        <label>astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp</label>
-        <link refid="EquationsOfMotion_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="38">
-        <label>astrea/astro/astro/propagation/equations_of_motion/EquinoctialVop.hpp</label>
-        <link refid="EquinoctialVop_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="39">
-        <label>astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.hpp</label>
-        <link refid="J2MeanVop_8hpp"/>
-        <childnode refid="13" relation="include">
+        <childnode refid="5" relation="include">
         </childnode>
       </node>
       <node id="40">
-        <label>astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp</label>
-        <link refid="KeplerianVop_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="41">
-        <label>astrea/astro/astro/propagation/equations_of_motion/TwoBody.hpp</label>
-        <link refid="TwoBody_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="28">
-        <label>astrea/astro/astro/propagation/event_detection/Event.hpp</label>
-        <link refid="Event_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-      </node>
-      <node id="29">
-        <label>astrea/astro/astro/propagation/event_detection/EventDetector.hpp</label>
-        <link refid="EventDetector_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="31">
-        <label>astrea/astro/astro/propagation/event_detection/Schedule.hpp</label>
-        <link refid="Schedule_8hpp"/>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="32">
-        <label>astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp</label>
-        <link refid="ImpulsiveBurn_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="44">
-        <label>astrea/astro/astro/propagation/force_models/AtmosphericForce.hpp</label>
-        <link refid="AtmosphericForce_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="45">
-        <label>astrea/astro/astro/propagation/force_models/ForceModel.hpp</label>
-        <link refid="ForceModel_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
+        <label>astrea/astro/astro/frames/definitions.hpp</label>
+        <link refid="definitions_8hpp_source"/>
         <childnode refid="41" relation="include">
         </childnode>
-      </node>
-      <node id="81">
-        <label>astrea/astro/astro/propagation/force_models/LegendreCache.hpp</label>
-        <link refid="LegendreCache_8hpp"/>
-        <childnode refid="12" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
-      </node>
-      <node id="80">
-        <label>astrea/astro/astro/propagation/force_models/LegendreCache.ipp</label>
-        <link refid="LegendreCache_8ipp_source"/>
-        <childnode refid="81" relation="include">
-        </childnode>
-      </node>
-      <node id="33">
-        <label>astrea/astro/astro/propagation/force_models/NBodyForce.hpp</label>
-        <link refid="NBodyForce_8hpp_source"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="12">
-        <label>astrea/astro/astro/propagation/force_models/OblatenessForce.hpp</label>
-        <link refid="OblatenessForce_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="11">
-        <label>astrea/astro/astro/propagation/force_models/OblatenessForce.ipp</label>
-        <link refid="OblatenessForce_8ipp_source"/>
-        <childnode refid="12" relation="include">
-        </childnode>
-      </node>
-      <node id="42">
-        <label>astrea/astro/astro/propagation/force_models/Perturbation.hpp</label>
-        <link refid="Perturbation_8hpp_source"/>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="43" relation="include">
-        </childnode>
-      </node>
-      <node id="43">
-        <label>astrea/astro/astro/propagation/force_models/PerturbingForce.hpp</label>
-        <link refid="PerturbingForce_8hpp"/>
-        <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="44" relation="include">
         </childnode>
         <childnode refid="45" relation="include">
         </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
         <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="59" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
-        </childnode>
-      </node>
-      <node id="46">
-        <label>astrea/astro/astro/propagation/force_models/SolarRadiationPressure.hpp</label>
-        <link refid="SolarRadiationPressure_8hpp_source"/>
-        <childnode refid="13" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
       </node>
-      <node id="51">
-        <label>astrea/astro/astro/propagation/force_models/space_weather.hpp</label>
-        <link refid="space__weather_8hpp"/>
-        <childnode refid="13" relation="include">
+      <node id="89">
+        <label>astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp</label>
+        <link refid="defined__rotations__earth_8hpp"/>
+        <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="50">
-        <label>astrea/astro/astro/propagation/force_models/space_weather/atmosphere.hpp</label>
-        <link refid="atmosphere_8hpp_source"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
+      <node id="39">
+        <label>astrea/astro/astro/frames/definitions/dynamic_frames.hpp</label>
+        <link refid="dynamic__frames_8hpp"/>
+        <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="30">
-        <label>astrea/astro/astro/propagation/numerical/Integrator.hpp</label>
-        <link refid="Integrator_8hpp"/>
-        <childnode refid="26" relation="include">
+      <node id="38">
+        <label>astrea/astro/astro/frames/definitions/dynamic_frames/EastNorthUp.hpp</label>
+        <link refid="EastNorthUp_8hpp"/>
+        <childnode refid="39" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
       </node>
-      <node id="5">
-        <label>astrea/astro/astro/state.hpp</label>
-        <link refid="state_8hpp"/>
+      <node id="62">
+        <label>astrea/astro/astro/frames/definitions/dynamic_frames/tags.hpp</label>
+        <link refid="tags_8hpp"/>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
       </node>
-      <node id="49">
-        <label>astrea/astro/astro/state/State.hpp</label>
-        <link refid="State_8hpp"/>
+      <node id="91">
+        <label>astrea/astro/astro/frames/definitions/frame_registry.hpp</label>
+        <link refid="frame__registry_8hpp"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
         <childnode refid="27" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="92" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
       </node>
-      <node id="52">
-        <label>astrea/astro/astro/state/StateHistory.hpp</label>
-        <link refid="StateHistory_8hpp"/>
-        <childnode refid="23" relation="include">
+      <node id="90">
+        <label>astrea/astro/astro/frames/definitions/transformations.hpp</label>
+        <link refid="transformations_8hpp"/>
+        <childnode refid="40" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
-      </node>
-      <node id="10">
-        <label>astrea/astro/astro/state/angular_elements.hpp</label>
-        <link refid="angular__elements_8hpp"/>
-        <childnode refid="11" relation="include">
+        <childnode refid="91" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
-      </node>
-      <node id="9">
-        <label>astrea/astro/astro/state/angular_elements/Cylindrical.hpp</label>
-        <link refid="Cylindrical_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="14">
-        <label>astrea/astro/astro/state/angular_elements/Geocentric.hpp</label>
-        <link refid="Geocentric_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="15">
-        <label>astrea/astro/astro/state/angular_elements/Geodetic.hpp</label>
-        <link refid="Geodetic_8hpp"/>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="47">
-        <label>astrea/astro/astro/state/angular_elements/Spherical.hpp</label>
-        <link refid="Spherical_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="53">
-        <label>astrea/astro/astro/state/attitude.hpp</label>
-        <link refid="attitude_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="59">
-        <label>astrea/astro/astro/state/attitude/AngularVelocities.hpp</label>
-        <link refid="AngularVelocities_8hpp"/>
-        <childnode refid="53" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-      </node>
-      <node id="48">
-        <label>astrea/astro/astro/state/attitude/Attitude.hpp</label>
-        <link refid="Attitude_8hpp"/>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="53" relation="include">
-        </childnode>
-      </node>
-      <node id="8">
-        <label>astrea/astro/astro/state/framework/AngularElementsInterface.hpp</label>
-        <link refid="AngularElementsInterface_8hpp"/>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>astrea/astro/astro/state/mean_elements.hpp</label>
-        <link refid="mean__elements_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="67">
-        <label>astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp</label>
-        <link refid="MeanDelaunay_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="68" relation="include">
-        </childnode>
-      </node>
-      <node id="70">
-        <label>astrea/astro/astro/state/mean_elements/MeanDsstEquinoctial.hpp</label>
-        <link refid="MeanDsstEquinoctial_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp</label>
-        <link refid="MeanEquinoctial_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp</label>
-        <link refid="MeanEquinoctial_8ipp_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
-      <node id="66">
-        <label>astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp</label>
-        <link refid="MeanKeplerian_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="67" relation="include">
-        </childnode>
-        <childnode refid="70" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="71" relation="include">
-        </childnode>
-        <childnode refid="72" relation="include">
+        <childnode refid="81" relation="include">
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
       </node>
       <node id="65">
-        <label>astrea/astro/astro/state/mean_elements/MeanKeplerian.ipp</label>
-        <link refid="MeanKeplerian_8ipp_source"/>
-        <childnode refid="66" relation="include">
+        <label>astrea/astro/astro/frames/framework/TopocentricFrame.hpp</label>
+        <link refid="TopocentricFrame_8hpp"/>
+      </node>
+      <node id="8">
+        <label>astrea/astro/astro/platforms.hpp</label>
+        <link refid="platforms_8hpp"/>
+        <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="71">
-        <label>astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp</label>
-        <link refid="MeanMotionKeplerian_8hpp"/>
-        <childnode refid="4" relation="include">
+      <node id="63">
+        <label>astrea/astro/astro/platforms/InertiaTensor.hpp</label>
+        <link refid="InertiaTensor_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>astrea/astro/astro/platforms/Payload.hpp</label>
+        <link refid="Payload_8hpp"/>
+        <childnode refid="43" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>astrea/astro/astro/platforms/Vehicle.hpp</label>
+        <link refid="Vehicle_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>astrea/astro/astro/platforms/space/Constellation.hpp</label>
+        <link refid="Constellation_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>astrea/astro/astro/platforms/space/Plane.hpp</label>
+        <link refid="Plane_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>astrea/astro/astro/platforms/space/Shell.hpp</label>
+        <link refid="Shell_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>astrea/astro/astro/platforms/thrusters/Thruster.hpp</label>
+        <link refid="Thruster_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>astrea/astro/astro/platforms/vehicles/Spacecraft.hpp</label>
+        <link refid="Spacecraft_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>astrea/astro/astro/propagation.hpp</label>
+        <link refid="propagation_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="44">
+        <label>astrea/astro/astro/propagation/analytic/LambertSolver.hpp</label>
+        <link refid="LambertSolver_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>astrea/astro/astro/propagation/equations_of_motion/CircularRestrictedThreeBodyProblem.hpp</label>
+        <link refid="CircularRestrictedThreeBodyProblem_8hpp"/>
+      </node>
+      <node id="47">
+        <label>astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp</label>
+        <link refid="CowellsMethod_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>astrea/astro/astro/propagation/equations_of_motion/EquationsOfMotion.hpp</label>
+        <link refid="EquationsOfMotion_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>astrea/astro/astro/propagation/equations_of_motion/EquinoctialVop.hpp</label>
+        <link refid="EquinoctialVop_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="49">
+        <label>astrea/astro/astro/propagation/equations_of_motion/J2MeanVop.hpp</label>
+        <link refid="J2MeanVop_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="50">
+        <label>astrea/astro/astro/propagation/equations_of_motion/KeplerianVop.hpp</label>
+        <link refid="KeplerianVop_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>astrea/astro/astro/propagation/equations_of_motion/TwoBody.hpp</label>
+        <link refid="TwoBody_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>astrea/astro/astro/propagation/event_detection/Event.hpp</label>
+        <link refid="Event_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>astrea/astro/astro/propagation/event_detection/EventDetector.hpp</label>
+        <link refid="EventDetector_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>astrea/astro/astro/propagation/event_detection/Schedule.hpp</label>
+        <link refid="Schedule_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>astrea/astro/astro/propagation/event_detection/events/ImpulsiveBurn.hpp</label>
+        <link refid="ImpulsiveBurn_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>astrea/astro/astro/propagation/force_models/AtmosphericForce.hpp</label>
+        <link refid="AtmosphericForce_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="54">
+        <label>astrea/astro/astro/propagation/force_models/ForceModel.hpp</label>
+        <link refid="ForceModel_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+      </node>
+      <node id="87">
+        <label>astrea/astro/astro/propagation/force_models/LegendreCache.hpp</label>
+        <link refid="LegendreCache_8hpp"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="86">
+        <label>astrea/astro/astro/propagation/force_models/LegendreCache.ipp</label>
+        <link refid="LegendreCache_8ipp_source"/>
+        <childnode refid="87" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>astrea/astro/astro/propagation/force_models/NBodyForce.hpp</label>
+        <link refid="NBodyForce_8hpp_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>astrea/astro/astro/propagation/force_models/OblatenessForce.hpp</label>
+        <link refid="OblatenessForce_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>astrea/astro/astro/propagation/force_models/OblatenessForce.ipp</label>
+        <link refid="OblatenessForce_8ipp_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>astrea/astro/astro/propagation/force_models/Perturbation.hpp</label>
+        <link refid="Perturbation_8hpp_source"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+      </node>
+      <node id="53">
+        <label>astrea/astro/astro/propagation/force_models/PerturbingForce.hpp</label>
+        <link refid="PerturbingForce_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="54" relation="include">
         </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+      </node>
+      <node id="55">
+        <label>astrea/astro/astro/propagation/force_models/SolarRadiationPressure.hpp</label>
+        <link refid="SolarRadiationPressure_8hpp_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>astrea/astro/astro/propagation/force_models/space_weather.hpp</label>
+        <link refid="space__weather_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>astrea/astro/astro/propagation/force_models/space_weather/atmosphere.hpp</label>
+        <link refid="atmosphere_8hpp_source"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>astrea/astro/astro/propagation/numerical/Integrator.hpp</label>
+        <link refid="Integrator_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>astrea/astro/astro/state.hpp</label>
+        <link refid="state_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>astrea/astro/astro/state/State.hpp</label>
+        <link refid="State_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>astrea/astro/astro/state/StateHistory.hpp</label>
+        <link refid="StateHistory_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
+        <label>astrea/astro/astro/state/angular_elements.hpp</label>
+        <link refid="angular__elements_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>astrea/astro/astro/state/angular_elements/Cylindrical.hpp</label>
+        <link refid="Cylindrical_8hpp"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>astrea/astro/astro/state/angular_elements/Geocentric.hpp</label>
+        <link refid="Geocentric_8hpp"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>astrea/astro/astro/state/angular_elements/Geodetic.hpp</label>
+        <link refid="Geodetic_8hpp"/>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="56">
+        <label>astrea/astro/astro/state/angular_elements/Spherical.hpp</label>
+        <link refid="Spherical_8hpp"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>astrea/astro/astro/state/attitude.hpp</label>
+        <link refid="attitude_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>astrea/astro/astro/state/attitude/AngularVelocities.hpp</label>
+        <link refid="AngularVelocities_8hpp"/>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+      </node>
+      <node id="57">
+        <label>astrea/astro/astro/state/attitude/Attitude.hpp</label>
+        <link refid="Attitude_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>astrea/astro/astro/state/dynamics.hpp</label>
+        <link refid="dynamics_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea/astro/astro/state/dynamics/Covariance.hpp</label>
+        <link refid="Covariance_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>astrea/astro/astro/state/dynamics/CovarianceRate.hpp</label>
+        <link refid="CovarianceRate_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>astrea/astro/astro/state/dynamics/Jacobian.hpp</label>
+        <link refid="Jacobian_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp</label>
+        <link refid="StateTransitionMatrix_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="92">
+        <label>astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp</label>
+        <link refid="StateTransitionMatrixRate_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>astrea/astro/astro/state/framework.hpp</label>
+        <link refid="state_2framework_8hpp"/>
+      </node>
+      <node id="33">
+        <label>astrea/astro/astro/state/framework/AngularElementsInterface.hpp</label>
+        <link refid="AngularElementsInterface_8hpp"/>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
         <childnode refid="56" relation="include">
         </childnode>
-      </node>
-      <node id="74">
-        <label>astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.ipp</label>
-        <link refid="MeanMotionKeplerian_8ipp_source"/>
-        <childnode refid="71" relation="include">
+        <childnode refid="66" relation="include">
         </childnode>
       </node>
-      <node id="72">
-        <label>astrea/astro/astro/state/mean_elements/MeanNonsingular.hpp</label>
-        <link refid="MeanNonsingular_8hpp"/>
+      <node id="31">
+        <label>astrea/astro/astro/state/mean_elements.hpp</label>
+        <link refid="mean__elements_8hpp"/>
         <childnode refid="4" relation="include">
-        </childnode>
-      </node>
-      <node id="69">
-        <label>astrea/astro/astro/state/mean_elements/MeanPoincare.hpp</label>
-        <link refid="MeanPoincare_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-      </node>
-      <node id="68">
-        <label>astrea/astro/astro/state/mean_elements/MeanPoincare.ipp</label>
-        <link refid="MeanPoincare_8ipp_source"/>
-        <childnode refid="69" relation="include">
         </childnode>
       </node>
       <node id="73">
-        <label>astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp</label>
-        <link refid="mean__element__conversions_8hpp"/>
-        <childnode refid="65" relation="include">
+        <label>astrea/astro/astro/state/mean_elements/MeanDelaunay.hpp</label>
+        <link refid="MeanDelaunay_8hpp"/>
+        <childnode refid="31" relation="include">
         </childnode>
         <childnode refid="74" relation="include">
         </childnode>
       </node>
-      <node id="55">
-        <label>astrea/astro/astro/state/orbital_data_formats.hpp</label>
-        <link refid="orbital__data__formats_8hpp"/>
-        <childnode refid="5" relation="include">
+      <node id="76">
+        <label>astrea/astro/astro/state/mean_elements/MeanDsstEquinoctial.hpp</label>
+        <link refid="MeanDsstEquinoctial_8hpp"/>
+        <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="54">
-        <label>astrea/astro/astro/state/orbital_data_formats/GeneralPerturbations.hpp</label>
-        <link refid="GeneralPerturbations_8hpp"/>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
+      <node id="30">
+        <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.hpp</label>
+        <link refid="MeanEquinoctial_8hpp"/>
+        <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="56">
-        <label>astrea/astro/astro/state/orbital_data_formats/TwoLineElements.hpp</label>
-        <link refid="TwoLineElements_8hpp"/>
-        <childnode refid="55" relation="include">
+      <node id="29">
+        <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp</label>
+        <link refid="MeanEquinoctial_8ipp_source"/>
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
-      <node id="7">
-        <label>astrea/astro/astro/state/orbital_elements.hpp</label>
-        <link refid="orbital__elements_8hpp"/>
-        <childnode refid="5" relation="include">
+      <node id="72">
+        <label>astrea/astro/astro/state/mean_elements/MeanKeplerian.hpp</label>
+        <link refid="MeanKeplerian_8hpp"/>
+        <childnode refid="31" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="62">
-        <label>astrea/astro/astro/state/orbital_elements/Cartesian.hpp</label>
-        <link refid="Cartesian_8hpp"/>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
+        <childnode refid="73" relation="include">
         </childnode>
         <childnode refid="76" relation="include">
         </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>astrea/astro/astro/state/mean_elements/MeanKeplerian.ipp</label>
+        <link refid="MeanKeplerian_8ipp_source"/>
+        <childnode refid="72" relation="include">
+        </childnode>
+      </node>
+      <node id="77">
+        <label>astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.hpp</label>
+        <link refid="MeanMotionKeplerian_8hpp"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="80">
+        <label>astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.ipp</label>
+        <link refid="MeanMotionKeplerian_8ipp_source"/>
         <childnode refid="77" relation="include">
         </childnode>
       </node>
+      <node id="78">
+        <label>astrea/astro/astro/state/mean_elements/MeanNonsingular.hpp</label>
+        <link refid="MeanNonsingular_8hpp"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="75">
+        <label>astrea/astro/astro/state/mean_elements/MeanPoincare.hpp</label>
+        <link refid="MeanPoincare_8hpp"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="74">
+        <label>astrea/astro/astro/state/mean_elements/MeanPoincare.ipp</label>
+        <link refid="MeanPoincare_8ipp_source"/>
+        <childnode refid="75" relation="include">
+        </childnode>
+      </node>
+      <node id="79">
+        <label>astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp</label>
+        <link refid="mean__element__conversions_8hpp"/>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+      </node>
+      <node id="60">
+        <label>astrea/astro/astro/state/orbital_data_formats.hpp</label>
+        <link refid="orbital__data__formats_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="59">
+        <label>astrea/astro/astro/state/orbital_data_formats/GeneralPerturbations.hpp</label>
+        <link refid="GeneralPerturbations_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+      </node>
       <node id="61">
+        <label>astrea/astro/astro/state/orbital_data_formats/TwoLineElements.hpp</label>
+        <link refid="TwoLineElements_8hpp"/>
+        <childnode refid="60" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>astrea/astro/astro/state/orbital_elements.hpp</label>
+        <link refid="orbital__elements_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="68">
+        <label>astrea/astro/astro/state/orbital_elements/Cartesian.hpp</label>
+        <link refid="Cartesian_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
+        </childnode>
+      </node>
+      <node id="67">
         <label>astrea/astro/astro/state/orbital_elements/Cartesian.ipp</label>
         <link refid="Cartesian_8ipp_source"/>
-        <childnode refid="62" relation="include">
+        <childnode refid="68" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -1933,140 +2012,155 @@
         <link refid="Equinoctial_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="63" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="76" relation="include">
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
         </childnode>
       </node>
-      <node id="75">
+      <node id="81">
         <label>astrea/astro/astro/state/orbital_elements/Equinoctial.ipp</label>
         <link refid="Equinoctial_8ipp_source"/>
         <childnode refid="1" relation="include">
         </childnode>
       </node>
-      <node id="64">
+      <node id="70">
         <label>astrea/astro/astro/state/orbital_elements/Keplerian.hpp</label>
         <link refid="Keplerian_8hpp"/>
-        <childnode refid="25" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="65" relation="include">
+        <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="73" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="56" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
         </childnode>
         <childnode refid="61" relation="include">
         </childnode>
-        <childnode refid="75" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="76" relation="include">
+        <childnode refid="67" relation="include">
         </childnode>
-        <childnode refid="77" relation="include">
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
         </childnode>
       </node>
-      <node id="63">
+      <node id="69">
         <label>astrea/astro/astro/state/orbital_elements/Keplerian.ipp</label>
         <link refid="Keplerian_8ipp_source"/>
-        <childnode refid="64" relation="include">
+        <childnode refid="70" relation="include">
         </childnode>
       </node>
-      <node id="76">
+      <node id="82">
         <label>astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp</label>
         <link refid="OrbitalElements_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
         <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="38" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
+      </node>
+      <node id="84">
+        <label>astrea/astro/astro/systems.hpp</label>
+        <link refid="systems_8hpp"/>
+        <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
       </node>
-      <node id="78">
-        <label>astrea/astro/astro/systems.hpp</label>
-        <link refid="systems_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="79">
+      <node id="85">
         <label>astrea/astro/astro/systems/celestial_bodies.hpp</label>
         <link refid="celestial__bodies_8hpp"/>
-        <childnode refid="80" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="78" relation="include">
-        </childnode>
-        <childnode refid="82" relation="include">
-        </childnode>
-      </node>
-      <node id="77">
-        <label>astrea/astro/astro/systems/default_celestial_body_orbits.hpp</label>
-        <link refid="default__celestial__body__orbits_8hpp"/>
-        <childnode refid="78" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-      </node>
-      <node id="82">
-        <label>astrea/astro/astro/systems/system_utilities.hpp</label>
-        <link refid="system__utilities_8hpp_source"/>
-        <childnode refid="83" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="84" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="88" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+      </node>
+      <node id="83">
+        <label>astrea/astro/astro/systems/default_celestial_body_orbits.hpp</label>
+        <link refid="default__celestial__body__orbits_8hpp"/>
+        <childnode refid="84" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="85" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+      </node>
+      <node id="88">
+        <label>astrea/astro/astro/systems/system_utilities.hpp</label>
+        <link refid="system__utilities_8hpp_source"/>
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="75" relation="include">
+        <childnode refid="34" relation="include">
         </childnode>
-        <childnode refid="78" relation="include">
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
     <innerclass refid="classastrea_1_1astro_1_1Equinoctial" prot="public">astrea::astro::Equinoctial</innerclass>
-    <innerclass refid="classastrea_1_1astro_1_1EquinoctialPartial" prot="public">astrea::astro::EquinoctialPartial</innerclass>
     <innernamespace refid="namespaceastrea">astrea</innernamespace>
     <innernamespace refid="namespaceastrea_1_1astro">astrea::astro</innernamespace>
     <briefdescription>
@@ -2109,87 +2203,71 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="48"><highlight class="normal"></highlight></codeline>
 <codeline lineno="49"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="50" refid="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" kindref="member">frame</ref><sp/>=<sp/>_frame_;<sp/></highlight></codeline>
-<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFrame<sp/>auto<sp/>F&gt;</highlight></codeline>
-<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Self<sp/>=<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial&lt;F&gt;</ref>;<sp/></highlight><highlight class="comment">//<sp/>For<sp/>introspection</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">BaseType::BaseType;<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Inherit<sp/>constructors<sp/>from<sp/>the<sp/>base<sp/>class</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">BaseType::operator=;<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Inherit<sp/>assignment<sp/>operator<sp/>from<sp/>the<sp/>base<sp/>class</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="55"><highlight class="normal"></highlight></codeline>
-<codeline lineno="59" refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="60"><highlight class="normal"></highlight></codeline>
-<codeline lineno="67" refid="classastrea_1_1astro_1_1Equinoctial_1ad910849957b7f38b6785be3e4f88e1ca" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ad910849957b7f38b6785be3e4f88e1ca" kindref="member">Equinoctial</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial&lt;_frame_&gt;</ref>&amp;<sp/>elements,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu)<sp/>:</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>(elements)</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"></highlight></codeline>
-<codeline lineno="78" refid="classastrea_1_1astro_1_1Equinoctial_1aef381290e5826071f16bbe595aec4889" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1aef381290e5826071f16bbe595aec4889" kindref="member">Equinoctial</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian&lt;_frame_&gt;</ref>&amp;<sp/>elements,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu);</highlight></codeline>
-<codeline lineno="79"><highlight class="normal"></highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;MeanElementTheory<sp/>theory&gt;</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="mean__element__utilities_8hpp_1a6eaee836493883ea58bbb1368f3c52a3" kindref="member">has_osculating_conversion</ref>(theory))</highlight></codeline>
-<codeline lineno="91" refid="classastrea_1_1astro_1_1Equinoctial_1a545ad3df72e6acd628234ea5bc80aaa8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a545ad3df72e6acd628234ea5bc80aaa8" kindref="member">Equinoctial</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanEquinoctial" kindref="compound">MeanEquinoctial&lt;_frame_, theory&gt;</ref>&amp;<sp/>elements,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu);</highlight></codeline>
-<codeline lineno="92"><highlight class="normal"></highlight></codeline>
-<codeline lineno="99" refid="classastrea_1_1astro_1_1Equinoctial_1ab70b754f0a23f6c97951d8cd4bf5d2f7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab70b754f0a23f6c97951d8cd4bf5d2f7" kindref="member">Equinoctial</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;_frame_&gt;</ref>&amp;<sp/>elements,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu)<sp/>:</highlight></codeline>
-<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>(<ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt;_frame_&gt;(elements,<sp/>mu),<sp/>mu)</highlight></codeline>
-<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="103"><highlight class="normal"></highlight></codeline>
-<codeline lineno="107" refid="classastrea_1_1astro_1_1Equinoctial_1a0a4b0ed573b7e2c081654f813a79cf05" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a0a4b0ed573b7e2c081654f813a79cf05" kindref="member">~Equinoctial</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="108"><highlight class="normal"></highlight></codeline>
-<codeline lineno="114" refid="classastrea_1_1astro_1_1Equinoctial_1a8da8eccd5c185bedc497a7327545b8ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Distance&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a8da8eccd5c185bedc497a7327545b8ef" kindref="member">get_semilatus</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;0&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="115"><highlight class="normal"></highlight></codeline>
-<codeline lineno="121" refid="classastrea_1_1astro_1_1Equinoctial_1a7014ae77ebc41f15dc70c73757098d77" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a7014ae77ebc41f15dc70c73757098d77" kindref="member">get_f</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;1&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="122"><highlight class="normal"></highlight></codeline>
-<codeline lineno="128" refid="classastrea_1_1astro_1_1Equinoctial_1a4364ab96087f4de81f5d6127d2656b5c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a4364ab96087f4de81f5d6127d2656b5c" kindref="member">get_g</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;2&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="129"><highlight class="normal"></highlight></codeline>
-<codeline lineno="135" refid="classastrea_1_1astro_1_1Equinoctial_1a0c75ff2879ed963a05065251aa4ef098" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a0c75ff2879ed963a05065251aa4ef098" kindref="member">get_h</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;3&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="136"><highlight class="normal"></highlight></codeline>
-<codeline lineno="142" refid="classastrea_1_1astro_1_1Equinoctial_1add7540190685ba28c921cf61e975cf28" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1add7540190685ba28c921cf61e975cf28" kindref="member">get_k</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;4&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="143"><highlight class="normal"></highlight></codeline>
-<codeline lineno="149" refid="classastrea_1_1astro_1_1Equinoctial_1abf0984d999880ab922008d51db96fd08" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1abf0984d999880ab922008d51db96fd08" kindref="member">get_true_longitude</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;5&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="150"><highlight class="normal"></highlight></codeline>
-<codeline lineno="156" refid="classastrea_1_1astro_1_1Equinoctial_1a6c15c19826648a7106994a8cd18a7eee" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Distance&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a6c15c19826648a7106994a8cd18a7eee" kindref="member">get_semilatus</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;0&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="157"><highlight class="normal"></highlight></codeline>
-<codeline lineno="163" refid="classastrea_1_1astro_1_1Equinoctial_1a1643ddd1131d1eafde089b52e2b83086" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a1643ddd1131d1eafde089b52e2b83086" kindref="member">get_f</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;1&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="164"><highlight class="normal"></highlight></codeline>
-<codeline lineno="170" refid="classastrea_1_1astro_1_1Equinoctial_1aae1e1dba56ca7577c13a1534af89b35b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1aae1e1dba56ca7577c13a1534af89b35b" kindref="member">get_g</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;2&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="171"><highlight class="normal"></highlight></codeline>
-<codeline lineno="177" refid="classastrea_1_1astro_1_1Equinoctial_1a709ae07d33621b013c7a6ec78dc7176e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a709ae07d33621b013c7a6ec78dc7176e" kindref="member">get_h</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;3&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="178"><highlight class="normal"></highlight></codeline>
-<codeline lineno="184" refid="classastrea_1_1astro_1_1Equinoctial_1add8ce41d82f1d99718c8f886253dd15b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1add8ce41d82f1d99718c8f886253dd15b" kindref="member">get_k</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;4&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="185"><highlight class="normal"></highlight></codeline>
-<codeline lineno="191" refid="classastrea_1_1astro_1_1Equinoctial_1a1362d84675e2f69c22313134c603b230" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Angle&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a1362d84675e2f69c22313134c603b230" kindref="member">get_true_longitude</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;5&gt;</ref>();<sp/>}</highlight></codeline>
-<codeline lineno="192"><highlight class="normal"></highlight></codeline>
-<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFrame<sp/>auto<sp/>target_frame&gt;</highlight></codeline>
-<codeline lineno="205" refid="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial&lt;target_frame&gt;</ref><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" kindref="member">in_frame</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp;<sp/>epoch,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
-<codeline lineno="206"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(equivalent(<ref refid="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" kindref="member">frame</ref>,<sp/>target_frame))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
-<codeline lineno="208"><highlight class="normal"></highlight></codeline>
-<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;frame&gt;</ref><sp/>cartInThisFrame(*</highlight><highlight class="keyword">this</highlight><highlight class="normal">,<sp/>mu);</highlight></codeline>
-<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;target_frame&gt;</ref><sp/>cartInTargetFrame<sp/>=<sp/>cartInThisFrame.template<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" kindref="member">in_frame&lt;target_frame&gt;</ref>(epoch);</highlight></codeline>
-<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial&lt;target_frame&gt;</ref>(cartInTargetFrame,<sp/>mu);</highlight></codeline>
-<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="213"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="214"><highlight class="normal"></highlight></codeline>
-<codeline lineno="219"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFrame<sp/>auto<sp/>_frame_&gt;</highlight></codeline>
-<codeline lineno="220" refid="classastrea_1_1astro_1_1EquinoctialPartial" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1astro_1_1EquinoctialPartial_1a27a81a3975bcdb2e9a7a1c08831f1c80" kindref="member">EquinoctialPartial</ref></highlight></codeline>
-<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" kindref="member">OrbitalElementsInterface&lt;EquinoctialPartial&lt;_frame_&gt;</ref>,<sp/>Velocity,<sp/>UnitlessPerTime,<sp/>UnitlessPerTime,<sp/>UnitlessPerTime,<sp/>UnitlessPerTime,<sp/>AngularVelocity&gt;<sp/>{</highlight></codeline>
-<codeline lineno="222"><highlight class="normal"></highlight></codeline>
-<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">BaseType<sp/>=</highlight></codeline>
-<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a2bad955a27381030696fb275fb33bcf3" kindref="member">OrbitalElementsInterface&lt;EquinoctialPartial&lt;_frame_&gt;</ref>,<sp/>Velocity,<sp/>UnitlessPerTime,<sp/>UnitlessPerTime,<sp/>UnitlessPerTime,<sp/>UnitlessPerTime,<sp/>AngularVelocity&gt;;</highlight></codeline>
-<codeline lineno="225"><highlight class="normal"></highlight></codeline>
-<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFrame<sp/>auto<sp/>frame&gt;</highlight></codeline>
-<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/>std::ostream&amp;<sp/>operator&lt;&lt;(std::ostream&amp;,<sp/><ref refid="classastrea_1_1astro_1_1EquinoctialPartial_1a27a81a3975bcdb2e9a7a1c08831f1c80" kindref="member">EquinoctialPartial&lt;frame&gt;</ref><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">&amp;);</highlight></codeline>
-<codeline lineno="228"><highlight class="normal"></highlight></codeline>
-<codeline lineno="229"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="230" refid="classastrea_1_1astro_1_1EquinoctialPartial_1a9825b2f059dc13688f18779c06122346" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1EquinoctialPartial_1a9825b2f059dc13688f18779c06122346" kindref="member">frame</ref><sp/>=<sp/>_frame_;<sp/></highlight></codeline>
-<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">BaseType::BaseType;</highlight></codeline>
-<codeline lineno="232"><highlight class="normal"></highlight></codeline>
-<codeline lineno="238" refid="classastrea_1_1astro_1_1EquinoctialPartial_1a27a81a3975bcdb2e9a7a1c08831f1c80" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1EquinoctialPartial_1a27a81a3975bcdb2e9a7a1c08831f1c80" kindref="member">EquinoctialPartial</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="239"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="240"><highlight class="normal"></highlight></codeline>
-<codeline lineno="241"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="242"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="243"><highlight class="normal"></highlight></codeline>
-<codeline lineno="244"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;astro/state/orbital_elements/Equinoctial.ipp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFrame<sp/>auto<sp/>F&gt;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Self<sp/>=<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial&lt;F&gt;</ref>;<sp/></highlight><highlight class="comment">//<sp/>For<sp/>introspection</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">BaseType::BaseType;<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Inherit<sp/>constructors<sp/>from<sp/>the<sp/>base<sp/>class</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">BaseType::operator=;<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Inherit<sp/>assignment<sp/>operator<sp/>from<sp/>the<sp/>base<sp/>class</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60" refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68" refid="classastrea_1_1astro_1_1Equinoctial_1ad910849957b7f38b6785be3e4f88e1ca" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ad910849957b7f38b6785be3e4f88e1ca" kindref="member">Equinoctial</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial&lt;_frame_&gt;</ref>&amp;<sp/>elements,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu)<sp/>:</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>(elements)</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79" refid="classastrea_1_1astro_1_1Equinoctial_1aef381290e5826071f16bbe595aec4889" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1aef381290e5826071f16bbe595aec4889" kindref="member">Equinoctial</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian&lt;_frame_&gt;</ref>&amp;<sp/>elements,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;MeanElementTheory<sp/>theory&gt;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<ref refid="mean__element__utilities_8hpp_1a6eaee836493883ea58bbb1368f3c52a3" kindref="member">has_osculating_conversion</ref>(theory))</highlight></codeline>
+<codeline lineno="92" refid="classastrea_1_1astro_1_1Equinoctial_1a545ad3df72e6acd628234ea5bc80aaa8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a545ad3df72e6acd628234ea5bc80aaa8" kindref="member">Equinoctial</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1MeanEquinoctial" kindref="compound">MeanEquinoctial&lt;_frame_, theory&gt;</ref>&amp;<sp/>elements,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100" refid="classastrea_1_1astro_1_1Equinoctial_1ab70b754f0a23f6c97951d8cd4bf5d2f7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab70b754f0a23f6c97951d8cd4bf5d2f7" kindref="member">Equinoctial</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;_frame_&gt;</ref>&amp;<sp/>elements,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu)<sp/>:</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial</ref>(<ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt;_frame_&gt;(elements,<sp/>mu),<sp/>mu)</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108" refid="classastrea_1_1astro_1_1Equinoctial_1a0a4b0ed573b7e2c081654f813a79cf05" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a0a4b0ed573b7e2c081654f813a79cf05" kindref="member">~Equinoctial</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115" refid="classastrea_1_1astro_1_1Equinoctial_1a8da8eccd5c185bedc497a7327545b8ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Distance&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a8da8eccd5c185bedc497a7327545b8ef" kindref="member">get_semilatus</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;0&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122" refid="classastrea_1_1astro_1_1Equinoctial_1a7014ae77ebc41f15dc70c73757098d77" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a7014ae77ebc41f15dc70c73757098d77" kindref="member">get_f</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;1&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129" refid="classastrea_1_1astro_1_1Equinoctial_1a4364ab96087f4de81f5d6127d2656b5c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a4364ab96087f4de81f5d6127d2656b5c" kindref="member">get_g</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;2&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136" refid="classastrea_1_1astro_1_1Equinoctial_1a0c75ff2879ed963a05065251aa4ef098" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a0c75ff2879ed963a05065251aa4ef098" kindref="member">get_h</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;3&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="143" refid="classastrea_1_1astro_1_1Equinoctial_1add7540190685ba28c921cf61e975cf28" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1add7540190685ba28c921cf61e975cf28" kindref="member">get_k</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;4&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"></highlight></codeline>
+<codeline lineno="150" refid="classastrea_1_1astro_1_1Equinoctial_1abf0984d999880ab922008d51db96fd08" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Angle&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1abf0984d999880ab922008d51db96fd08" kindref="member">get_true_longitude</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;5&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="157" refid="classastrea_1_1astro_1_1Equinoctial_1a6c15c19826648a7106994a8cd18a7eee" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Distance&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a6c15c19826648a7106994a8cd18a7eee" kindref="member">get_semilatus</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;0&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164" refid="classastrea_1_1astro_1_1Equinoctial_1a1643ddd1131d1eafde089b52e2b83086" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a1643ddd1131d1eafde089b52e2b83086" kindref="member">get_f</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;1&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171" refid="classastrea_1_1astro_1_1Equinoctial_1aae1e1dba56ca7577c13a1534af89b35b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1aae1e1dba56ca7577c13a1534af89b35b" kindref="member">get_g</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;2&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178" refid="classastrea_1_1astro_1_1Equinoctial_1a709ae07d33621b013c7a6ec78dc7176e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a709ae07d33621b013c7a6ec78dc7176e" kindref="member">get_h</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;3&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185" refid="classastrea_1_1astro_1_1Equinoctial_1add8ce41d82f1d99718c8f886253dd15b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1add8ce41d82f1d99718c8f886253dd15b" kindref="member">get_k</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;4&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192" refid="classastrea_1_1astro_1_1Equinoctial_1a1362d84675e2f69c22313134c603b230" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Angle&amp;<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1a1362d84675e2f69c22313134c603b230" kindref="member">get_true_longitude</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" kindref="member">get&lt;5&gt;</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;IsFrame<sp/>auto<sp/>target_frame&gt;</highlight></codeline>
+<codeline lineno="206" refid="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial&lt;target_frame&gt;</ref><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" kindref="member">in_frame</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp;<sp/>epoch,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>GravParam&amp;<sp/>mu)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="207"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(equivalent(<ref refid="classastrea_1_1astro_1_1Equinoctial_1aeae87e2451ad6aad63ba600558a1145c" kindref="member">frame</ref>,<sp/>target_frame))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"></highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;frame&gt;</ref><sp/>cartInThisFrame(*</highlight><highlight class="keyword">this</highlight><highlight class="normal">,<sp/>mu);</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian&lt;target_frame&gt;</ref><sp/>cartInTargetFrame<sp/>=<sp/>cartInThisFrame.template<sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ae2ea6b3b8491bce2838aef4f9a9fdde9" kindref="member">in_frame&lt;target_frame&gt;</ref>(epoch);</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1Equinoctial_1ab2e9174fd650fdba67db5f94176994a1" kindref="member">Equinoctial&lt;target_frame&gt;</ref>(cartInTargetFrame,<sp/>mu);</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="214"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="217"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;astro/state/orbital_elements/Equinoctial.ipp&gt;</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.hpp"/>
   </compounddef>

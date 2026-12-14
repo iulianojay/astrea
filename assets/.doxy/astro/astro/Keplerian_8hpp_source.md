@@ -121,23 +121,6 @@ class Keplerian : public OrbitalElementsInterface<Keplerian<_frame_>, Distance, 
     Angle interpolate_angle(const std::array<Time, 2>& times, const std::array<Angle, 2>& angles, const Time& targetTime) const;
 };
 
-template <IsFrame auto _frame_>
-class KeplerianPartial
-    : public OrbitalElementsInterface<KeplerianPartial<_frame_>, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity> {
-
-    using BaseType =
-        OrbitalElementsInterface<KeplerianPartial<_frame_>, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity>;
-
-    template <IsFrame auto frame>
-    friend std::ostream& operator<<(std::ostream&, KeplerianPartial<frame> const&);
-
-  public:
-    static constexpr auto frame = _frame_; 
-    using BaseType::BaseType;
-
-    KeplerianPartial() = default;
-};
-
 } // namespace astro
 } // namespace astrea
 

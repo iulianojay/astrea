@@ -38,6 +38,6 @@ concept <ref refid="conceptastrea_1_1astro_1_1IsUniform" kindref="compound">astr
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="147" column="1"/>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="146" column="1"/>
   </compounddef>
 </doxygen>

@@ -23,6 +23,7 @@
 #include <astro/state/orbital_elements/Cartesian.hpp>
 #include <astro/state/orbital_elements/Equinoctial.hpp>
 #include <astro/state/orbital_elements/Keplerian.hpp>
+#include <astro/state/orbital_elements/partials.hpp>
 #include <astro/types/concepts.hpp>
 #include <astro/types/variant_util.hpp>
 
@@ -32,9 +33,6 @@ template <template <auto> class... FrameIndexedTypes>
 using OrbitalElementVariant = typename detail::tuple_to_variant<typename detail::multi_tuple_cat<
     typename detail::apply_nttp_template<Cartesian, detail::AllRegisteredFrames>::type,
     typename detail::apply_nttp_template<FrameIndexedTypes, detail::AllRegisteredFrames>::type...>::type>::type;
-
-template <typename T>
-concept IsFrameAware = requires { T::frame; };
 
 template <typename T>
 concept IsOrbitalElements = requires(T) {
@@ -173,8 +171,6 @@ class OrbitalElements {
     ElementVariant _elements; 
 
     OrbitalElements convert_to_set_impl(const std::size_t idx, const Date& epoch, const GravParam& mu) const;
-
-    static OrbitalElements from_double_vector(const std::vector<double>& vec, const std::size_t idx);
 };
 
 template <template <auto> class... FrameIndexedTypes>

@@ -30,14 +30,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="707" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="707" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="803" column="5" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="803" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="706" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="706" bodyend="708"/>
+    <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="802" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="802" bodyend="804"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1uniform__element__array__impl_3_01size_00_01Element__T_00_01std_1_1inde505323003a2db73f98650448953019ea_1ab2c765243fe35248edab65749a170493" prot="public" virt="non-virtual"><scope>astrea::astro::uniform_element_array_impl&lt; size, Element_T, std::index_sequence&lt; I... &gt; &gt;</scope><name>type</name></member>
     </listofallmembers>

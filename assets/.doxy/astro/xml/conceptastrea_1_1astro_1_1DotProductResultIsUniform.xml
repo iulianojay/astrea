@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1DotProductResultIsUniform" kind="concept">
+    <compoundname>astrea::astro::DotProductResultIsUniform</compoundname>
+    <includes refid="element__matrix__concepts_8hpp" local="no">element_matrix_concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>class T</type>
+      </param>
+      <param>
+        <type>class U</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;class T, class U&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1DotProductResultIsUniform" kindref="compound">astrea::astro::DotProductResultIsUniform</ref> =  (T::size &gt; 0) &amp;&amp; <ref refid="element__matrix__concepts_8hpp_1ad0ddec5f7ee603e1d013fce1262401f1" kindref="member">uniform_dot_products_impl</ref>&lt;T, U&gt;(std::make_index_sequence&lt;T::size&gt;{})    </initializer>
+    <briefdescription>
+<para>Concept to check if the dot products of two ElementMatrix types are uniform. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first ElementMatrix type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second ElementMatrix type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="186" column="1"/>
+  </compounddef>
+</doxygen>

@@ -31,6 +31,12 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**CircularRestrictedThreeBodyProblem**](classastrea_1_1astro_1_1CircularRestrictedThreeBodyProblem.md) _Class implementing the Circular Restricted Three-Body Problem equations of motion._     
         * **class** [**Constellation**](classastrea_1_1astro_1_1Constellation.md) _A_ [_**Constellation**_](classastrea_1_1astro_1_1Constellation.md) _is a collection of_[_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _, organized into Shells and/or Planes._    
             * **class** [**sat\_iterator**](classastrea_1_1astro_1_1Constellation_1_1sat__iterator.md) _Iterator class for iterating over all_ [_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _in the_[_**Constellation**_](classastrea_1_1astro_1_1Constellation.md) _._    
+        * **class** [**Covariance**](classastrea_1_1astro_1_1Covariance.md) _Wrapper class representing a covariance matrix for orbital elements._     
+        * **class** [**CovarianceBase**](classastrea_1_1astro_1_1CovarianceBase.md)     
+        * **struct** [**CovarianceBaseImpl**](structastrea_1_1astro_1_1CovarianceBaseImpl.md) 
+        * **struct** [**CovarianceBaseImpl&lt; Derived\_T, ElementMatrix&lt; \_size\_, \_size\_, Elements\_T... &gt; &gt;**](structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda.md)     
+        * **class** [**CovarianceRate**](classastrea_1_1astro_1_1CovarianceRate.md) _Wrapper class representing a covariance matrix for orbital elements._     
+        * **class** [**CovarianceRateBase**](classastrea_1_1astro_1_1CovarianceRateBase.md)     
         * **class** [**CowellsMethod**](classastrea_1_1astro_1_1CowellsMethod.md) _Class implementing Cowell's method for equations of motion._     
         * **class** [**Cylindrical**](classastrea_1_1astro_1_1Cylindrical.md) _Class representing a_ [_**Cylindrical**_](classastrea_1_1astro_1_1Cylindrical.md) _state vector in astrodynamics._    
         * **namespace** [**DOP45**](namespaceastrea_1_1astro_1_1DOP45.md)     
@@ -88,6 +94,10 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**IsElementMatrixT&lt; ElementMatrix&lt; R, C, Es... &gt; &gt;**](structastrea_1_1astro_1_1IsElementMatrixT_3_01ElementMatrix_3_01R_00_01C_00_01Es_8_8_8_01_4_01_4.md) _Specialization of_ [_**IsElementMatrixT**_](structastrea_1_1astro_1_1IsElementMatrixT.md) _for_[_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _types._
         * **class** [**J2MeanVop**](classastrea_1_1astro_1_1J2MeanVop.md) _Class implementing the J2 Mean VOP equations of motion._     
         * **class** [**JacchiaRobertsAtmosphere**](classastrea_1_1astro_1_1JacchiaRobertsAtmosphere.md) _The Jaccia-Roberts atmospheric model for Earth._     
+        * **class** [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) _Wrapper class representing a_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _matrix._    
+        * **class** [**JacobianBase**](classastrea_1_1astro_1_1JacobianBase.md)     
+        * **struct** [**JacobianBaseImpl**](structastrea_1_1astro_1_1JacobianBaseImpl.md) 
+        * **struct** [**JacobianBaseImpl&lt; Derived\_T, ElementMatrix&lt; \_size\_, \_size\_, Elements\_T... &gt; &gt;**](structastrea_1_1astro_1_1JacobianBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01__7102800b785b6121974294023b502ee5.md)     
         * **struct** [**JplEphemerisTable**](structastrea_1_1astro_1_1JplEphemerisTable.md) _Base class for any JPL_ [_**CelestialBody**_](structastrea_1_1astro_1_1CelestialBody.md) _table._    
         * **struct** [**JulianDateClock**](structastrea_1_1astro_1_1JulianDateClock.md) _A clock implementation for Julian Dates._     
         * **class** [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) _The_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _class represents the_[_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _orbital elements._    
@@ -144,8 +154,13 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**StateHistory**](classastrea_1_1astro_1_1StateHistory.md) _Class to manage the history of states for an object over date._     
         * **class** [**StatePartial**](classastrea_1_1astro_1_1StatePartial.md)     
         * **struct** [**StateSpec**](structastrea_1_1astro_1_1StateSpec.md)     
-        * **class** [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md)     
+        * **class** [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) _Wrapper class representing a state transition matrix (STM)._     
+        * **class** [**StateTransitionMatrixRate**](classastrea_1_1astro_1_1StateTransitionMatrixRate.md)     
         * **struct** [**StepWatcher**](structastrea_1_1astro_1_1StepWatcher.md) _Function wrapper class for watching the state of the integrator at each step. This can be used for plotting or logging the state during propagation._     
+        * **class** [**StmBase**](classastrea_1_1astro_1_1StmBase.md)     
+        * **struct** [**StmBaseImpl**](structastrea_1_1astro_1_1StmBaseImpl.md) 
+        * **struct** [**StmBaseImpl&lt; Derived\_T, ElementMatrix&lt; \_size\_, \_size\_, Elements\_T... &gt; &gt;**](structastrea_1_1astro_1_1StmBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01__size_4928c85075a9dc6657ee58df6adfd334.md)     
+        * **class** [**StmRateBase**](classastrea_1_1astro_1_1StmRateBase.md)     
         * **struct** [**SynodicAxis**](structastrea_1_1astro_1_1SynodicAxis.md) [_**Axis**_](structastrea_1_1astro_1_1Axis.md) _defined by the line connecting two celestial bodies and the plane of motion of the secondary around the primary._    
         * **struct** [**SynodicFrame**](structastrea_1_1astro_1_1SynodicFrame.md) _Synodic frame defined by the line connecting two celestial bodies and the plane of motion of the secondary around the primary._ 
         * **struct** [**TerrestrialTimeClock**](structastrea_1_1astro_1_1TerrestrialTimeClock.md) _A clock implementation for Terrestrial Time (TT)._     
@@ -393,8 +408,12 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**uniform\_element\_array\_impl**](structastrea_1_1astro_1_1uniform__element__array__impl.md) 
         * **struct** [**uniform\_element\_array\_impl&lt; size, Element\_T, std::index\_sequence&lt; I... &gt; &gt;**](structastrea_1_1astro_1_1uniform__element__array__impl_3_01size_00_01Element__T_00_01std_1_1inde505323003a2db73f98650448953019ea.md)     
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d047343301364030045025070063173323237036151104241.md) 
+* **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d116147274336110325030022144226355067272273354017.md) 
+* **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d134125171056151241175377316256332246067316261147.md) 
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d154042270235375240064334147011165106351126136315.md)     
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d232272367257201275234175356230343245027156045217.md) 
+* **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d265053262150310355217254241320122317276142354360.md) 
+* **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d273125312322063044053201356200102357352261274265.md) 
 * **struct** [**EventTracker**](structastrea_1_1astro_1_1EventDetector_1_1EventTracker.md) _A struct for tracking events._     
 * **namespace** [**frames**](namespaceastrea_1_1astro_1_1frames_1_1_0d165141356215255227164010220306044244164211024047.md) 
 * **namespace** [**plotting**](namespaceastrea_1_1astro_1_1plotting_1_1_0d117027363376045012176105265077315364326126041143.md) 

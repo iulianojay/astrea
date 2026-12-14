@@ -53,7 +53,11 @@ class EquationsOfMotion {
 
     void set_user_defined_state_partial_function(const UdsPartialFunc& func) { udsPartialFunc = func; }
 
-    virtual StateTransitionMatrix compute_stm(const State& state, const Vehicle& vehicle) const;
+    virtual Jacobian compute_jacobian(const State& state, const Vehicle& vehicle) const;
+
+    CovarianceRate compute_covariance_rate(const Jacobian& jacobian, const Covariance& covariance) const;
+
+    virtual CovarianceRate compute_process_noise(const State& state, const Vehicle& vehicle) const;
 
     virtual constexpr std::size_t get_expected_set_id() const = 0;
 

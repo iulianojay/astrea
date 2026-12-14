@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1StmBase" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::StmBase</compoundname>
+    <basecompoundref refid="structastrea_1_1astro_1_1StmBaseImpl" prot="public" virt="non-virtual">astrea::astro::StmBaseImpl&lt; StmBase&lt; State_T &gt;, decltype(get_stm_element_matrix&lt; State_T::ArrayType &gt;())&gt;</basecompoundref>
+    <templateparamlist>
+      <param>
+        <type>typename State_T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1StmBase_1a66936278bf3a37b81cdce4ebfc9f6e9e" prot="public" static="no">
+        <type>void</type>
+        <definition>using astrea::astro::StmBase&lt; State_T &gt;::StmTag =  void</definition>
+        <argsstring></argsstring>
+        <name>StmTag</name>
+        <qualifiedname>astrea::astro::StmBase::StmTag</qualifiedname>
+        <briefdescription>
+<para>Tag type used by <ref refid="conceptastrea_1_1astro_1_1IsStmImpl" kindref="compound">IsStmImpl</ref> concept detection. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="470" column="5" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="470" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1StmBase_1a0695e72ac3479cca74b82750cc1baeb5" prot="public" static="no">
+        <type>State_T</type>
+        <definition>using astrea::astro::StmBase&lt; State_T &gt;::StateType =  State_T</definition>
+        <argsstring></argsstring>
+        <name>StateType</name>
+        <qualifiedname>astrea::astro::StmBase::StateType</qualifiedname>
+        <briefdescription>
+<para>The underlying state type the stm is associated with. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="471" column="5" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="471" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1StmBase_1a2cb6561f3cd1cc0133b83dcde3b892d0" prot="public" static="no">
+        <type>typename State_T::ArrayType</type>
+        <definition>using astrea::astro::StmBase&lt; State_T &gt;::StateArrayType =  typename State_T::ArrayType</definition>
+        <argsstring></argsstring>
+        <name>StateArrayType</name>
+        <qualifiedname>astrea::astro::StmBase::StateArrayType</qualifiedname>
+        <briefdescription>
+<para>The underlying array type representing the state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="472" column="5" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="472" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classastrea_1_1astro_1_1StmBase_1a766f7a4c27f6e26a6672e68bd1587b24" prot="public" static="no">
+        <type><ref refid="structastrea_1_1astro_1_1StmBaseImpl" kindref="compound">StmBaseImpl</ref>&lt; <ref refid="classastrea_1_1astro_1_1StmBase" kindref="compound">StmBase</ref>&lt; State_T &gt;, decltype(<ref refid="StmBase_8hpp_1a5229be40fdb73a0a3866ad281ec96097" kindref="member">get_stm_element_matrix</ref>&lt; <ref refid="classastrea_1_1astro_1_1StmBase_1a2cb6561f3cd1cc0133b83dcde3b892d0" kindref="member">StateArrayType</ref> &gt;())&gt;</type>
+        <definition>using astrea::astro::StmBase&lt; State_T &gt;::Base =  StmBaseImpl&lt;StmBase&lt;State_T&gt;, decltype(get_stm_element_matrix&lt;StateArrayType&gt;())&gt;</definition>
+        <argsstring></argsstring>
+        <name>Base</name>
+        <qualifiedname>astrea::astro::StmBase::Base</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="474" column="5" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="474" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1StmBase_1ae1fa7d4440016623f97beed747098994" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::StmBase&lt; State_T &gt;::frame</definition>
+        <argsstring></argsstring>
+        <name>frame</name>
+        <qualifiedname>astrea::astro::StmBase::frame</qualifiedname>
+        <initializer>= State_T::frame</initializer>
+        <briefdescription>
+<para>The frame in which the stm is defined. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="469" column="27" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="469" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::StmBase&lt; State_T &gt;</label>
+        <link refid="classastrea_1_1astro_1_1StmBase"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::StmBaseImpl&lt; StmBase&lt; State_T &gt;, decltype(get_stm_element_matrix&lt; State_T::ArrayType &gt;())&gt;</label>
+        <link refid="structastrea_1_1astro_1_1StmBaseImpl"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>astrea::astro::StmBase&lt; State_T &gt;</label>
+        <link refid="classastrea_1_1astro_1_1StmBase"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::StmBaseImpl&lt; StmBase&lt; State_T &gt;, decltype(get_stm_element_matrix&lt; State_T::ArrayType &gt;())&gt;</label>
+        <link refid="structastrea_1_1astro_1_1StmBaseImpl"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="466" column="1" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="466" bodyend="479"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1StmBase_1a766f7a4c27f6e26a6672e68bd1587b24" prot="public" virt="non-virtual"><scope>astrea::astro::StmBase</scope><name>Base</name></member>
+      <member refid="classastrea_1_1astro_1_1StmBase_1ae1fa7d4440016623f97beed747098994" prot="public" virt="non-virtual"><scope>astrea::astro::StmBase</scope><name>frame</name></member>
+      <member refid="classastrea_1_1astro_1_1StmBase_1a2cb6561f3cd1cc0133b83dcde3b892d0" prot="public" virt="non-virtual"><scope>astrea::astro::StmBase</scope><name>StateArrayType</name></member>
+      <member refid="classastrea_1_1astro_1_1StmBase_1a0695e72ac3479cca74b82750cc1baeb5" prot="public" virt="non-virtual"><scope>astrea::astro::StmBase</scope><name>StateType</name></member>
+      <member refid="classastrea_1_1astro_1_1StmBase_1a66936278bf3a37b81cdce4ebfc9f6e9e" prot="public" virt="non-virtual"><scope>astrea::astro::StmBase</scope><name>StmTag</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

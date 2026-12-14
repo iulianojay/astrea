@@ -156,13 +156,6 @@ See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalEle
 
 
 
-## Public Static Functions inherited from astrea::astro::OrbitalElementsInterface
-
-See [astrea::astro::OrbitalElementsInterface](classastrea_1_1astro_1_1OrbitalElementsInterface.md)
-
-| Type | Name |
-| ---: | :--- |
-|  Derived\_T | [**from\_double\_vector**](classastrea_1_1astro_1_1OrbitalElementsInterface.md#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create a Derived\_T from a std::vector of doubles._  |
 
 
 

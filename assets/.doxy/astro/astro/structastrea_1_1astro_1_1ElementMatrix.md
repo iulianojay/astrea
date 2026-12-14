@@ -34,9 +34,10 @@ _Forward declaration of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1Elem
 
 | Type | Name |
 | ---: | :--- |
-| typedef [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_, \_n\_col\_, Elements\_T... &gt; | [**Self**](#typedef-self)  <br>_The base type of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _for introspection._ |
+| typedef [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_, \_n\_col\_, Elements\_T... &gt; | [**Self**](#typedef-self)  <br>_The base type of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _for introspection._ |
 | typedef std::tuple&lt; Elements\_T... &gt; | [**TupleType**](#typedef-tupletype)  <br>_The underlying tuple type of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
-| typedef [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_, \_n\_col\_, decltype(Elements\_T{}/Partial\_T{})... &gt; | [**partial\_in**](#typedef-partial_in)  <br>_Type representing partial of array w.r.t input quantity._  |
+| typedef [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_, \_n\_col\_, decltype(Elements\_T{}/Partial\_T{})... &gt; | [**partial\_in**](#typedef-partial_in)  <br>_Type representing partial of array w.r.t input quantity._  |
+| typedef std::tuple&lt; decltype(Elements\_T{}/Partial\_T{})... &gt; | [**partial\_in\_tuple**](#typedef-partial_in_tuple)  <br>_Tuple type representing partial of array w.r.t input quantity._  |
 
 
 
@@ -75,16 +76,17 @@ _Forward declaration of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1Elem
 
 | Type | Name |
 | ---: | :--- |
-|   | [**ElementMatrix**](#function-elementmatrix-16) () = default<br>_Default constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
-|   | [**ElementMatrix**](#function-elementmatrix-26) (const Elements\_T &... elements) <br>_Constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _that takes individual elements as arguments._ |
-|   | [**ElementMatrix**](#function-elementmatrix-36) (const ElementMatrix & other) = default<br>_Copy constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
-|   | [**ElementMatrix**](#function-elementmatrix-46) (ElementMatrix && other) noexcept<br>_Move constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
-|   | [**ElementMatrix**](#function-elementmatrix-56) (const ElementMatrix&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) <br>_Copy constructor for compatible ElementMatrixs._  |
-|   | [**ElementMatrix**](#function-elementmatrix-66) (ElementMatrix&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; && other) noexcept<br>_Move constructor for compatible ElementMatrixs._  |
-|  auto | [**combine\_columns**](#function-combine_columns) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_u\_, \_n\_col\_u\_, Elements\_T\_U... &gt; & other) const<br>_Combine two_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _objects with the same number of rows into a new_[_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _with the columns of both arrays._ |
-|  auto | [**combine\_rows**](#function-combine_rows) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_u\_, \_n\_col\_u\_, Elements\_T\_U... &gt; & other) const<br>_Combine two_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _objects with the same number of columns into a new_[_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _with the rows of both arrays._ |
+|   | [**ElementMatrix**](#function-elementmatrix-17) () = default<br>_Default constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|   | [**ElementMatrix**](#function-elementmatrix-27) (const Elements\_T &... elements) <br>_Constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _that takes individual elements as arguments._ |
+|   | [**ElementMatrix**](#function-elementmatrix-37) (Elements\_U &&... elements) <br>_Constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _that takes individual elements as rvalue references._ |
+|   | [**ElementMatrix**](#function-elementmatrix-47) (const ElementMatrix & other) = default<br>_Copy constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|   | [**ElementMatrix**](#function-elementmatrix-57) (ElementMatrix && other) noexcept<br>_Move constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|   | [**ElementMatrix**](#function-elementmatrix-67) (const ElementMatrix&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) <br>_Copy constructor for compatible ElementMatrixs._  |
+|   | [**ElementMatrix**](#function-elementmatrix-77) (ElementMatrix&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; && other) noexcept<br>_Move constructor for compatible ElementMatrixs._  |
+|  auto | [**combine\_columns**](#function-combine_columns) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_u\_, \_n\_col\_u\_, Elements\_T\_U... &gt; & other) const<br>_Combine two_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _objects with the same number of rows into a new_[_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _with the columns of both arrays._ |
+|  auto | [**combine\_rows**](#function-combine_rows) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_u\_, \_n\_col\_u\_, Elements\_T\_U... &gt; & other) const<br>_Combine two_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _objects with the same number of columns into a new_[_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _with the rows of both arrays._ |
 |  auto | [**determinant**](#function-determinant) () const<br>_Determinant of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
-|  auto | [**dot**](#function-dot) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; n\_row\_u, n\_col\_u, elements\_u... &gt; & other) const<br>_Dot product between compatible ElementMatrixs._  |
+|  auto | [**dot**](#function-dot) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; n\_row\_u, n\_col\_u, elements\_u... &gt; & other) const<br>_Dot product between compatible ElementMatrixs._  |
 |  auto | [**flatten**](#function-flatten) () const<br>_Flatten the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _to a 1D array._ |
 |  auto | [**force\_to\_double\_vector**](#function-force_to_double_vector) () const<br>_Flatten the Derived\_T to a 1D vector of doubles._  |
 |  auto & | [**get**](#function-get-14) () <br>_Access an element of the array by its flat index._  |
@@ -97,20 +99,20 @@ _Forward declaration of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1Elem
 |  auto | [**norm**](#function-norm-12) () const<br>_Norm of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _(Euclidean norm)._ |
 |  auto | [**norm**](#function-norm-22) () const<br>_Norm of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _raised to a power p._ |
 |  auto | [**operator\***](#function-operator) (const T & scalar) const<br>_Inequality comparison between equivalent ElementMatrixs._  |
-|  auto | [**operator\***](#function-operator_1) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; n\_row\_u, n\_col\_u, elements\_u... &gt; & other) const<br>_Matrix multiplication between compatible ElementMatrixs._  |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) & | [**operator\*=**](#function-operator_2) (const T & scalar) <br>_Multiplication assignment by a scalar._  |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) | [**operator+**](#function-operator_3) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) const<br>_Addition between equivalent ElementMatrixs._  |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) & | [**operator+=**](#function-operator_4) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) <br>_Addition assignment between equivalent ElementMatrixs._  |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) | [**operator-**](#function-operator-) () const<br>_Unary negation of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) | [**operator-**](#function-operator-_1) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) const<br>_Subtraction between equivalent ElementMatrixs._  |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) & | [**operator-=**](#function-operator-_2) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) <br>_Subtraction assignment between equivalent ElementMatrixs._  |
+|  auto | [**operator\***](#function-operator_1) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; n\_row\_u, n\_col\_u, elements\_u... &gt; & other) const<br>_Matrix multiplication between compatible ElementMatrixs._  |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) & | [**operator\*=**](#function-operator_2) (const T & scalar) <br>_Multiplication assignment by a scalar._  |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) | [**operator+**](#function-operator_3) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) const<br>_Addition between equivalent ElementMatrixs._  |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) & | [**operator+=**](#function-operator_4) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) <br>_Addition assignment between equivalent ElementMatrixs._  |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) | [**operator-**](#function-operator-) () const<br>_Unary negation of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) | [**operator-**](#function-operator-_1) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) const<br>_Subtraction between equivalent ElementMatrixs._  |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) & | [**operator-=**](#function-operator-_2) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) <br>_Subtraction assignment between equivalent ElementMatrixs._  |
 |  auto | [**operator/**](#function-operator_5) (const T & scalar) const<br>_Division by a scalar._  |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) & | [**operator/=**](#function-operator_6) (const T & scalar) <br>_Division assignment by a scalar._  |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) & | [**operator=**](#function-operator_7) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) & other) = default<br>_Copy assignment operator for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) & | [**operator=**](#function-operator_8) ([**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) && other) noexcept<br>_Move assignment operator for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) & | [**operator=**](#function-operator_9) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) <br>_Copy assignment operator for compatible ElementMatrixs._  |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) & | [**operator=**](#function-operator_10) ([**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; && other) noexcept<br>_Move assignment operator for compatible ElementMatrixs._  |
-|  bool | [**operator==**](#function-operator_11) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) const<br>_Equality comparison between equivalent ElementMatrixs._  |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) & | [**operator/=**](#function-operator_6) (const T & scalar) <br>_Division assignment by a scalar._  |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) & | [**operator=**](#function-operator_7) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) & other) = default<br>_Copy assignment operator for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) & | [**operator=**](#function-operator_8) ([**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) && other) noexcept<br>_Move assignment operator for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) & | [**operator=**](#function-operator_9) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) <br>_Copy assignment operator for compatible ElementMatrixs._  |
+|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17) & | [**operator=**](#function-operator_10) ([**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; && other) noexcept<br>_Move assignment operator for compatible ElementMatrixs._  |
+|  bool | [**operator==**](#function-operator_11) (const [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-17)&lt; \_n\_row\_, \_n\_col\_, elements\_u... &gt; & other) const<br>_Equality comparison between equivalent ElementMatrixs._  |
 |  [**TupleType**](structastrea_1_1astro_1_1ElementMatrix.md#typedef-tupletype) | [**to\_tuple**](#function-to_tuple) () const<br>_Convert the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _to a tuple._ |
 |  auto | [**trace**](#function-trace) () const<br>_Trace of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
 |  auto | [**transpose**](#function-transpose) () const<br>_Transpose of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
@@ -121,7 +123,7 @@ _Forward declaration of the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1Elem
 
 | Type | Name |
 | ---: | :--- |
-|  [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md#function-elementmatrix-16) | [**from\_double\_vector**](#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br> |
+|  auto | [**identity**](#function-identity) () <br>_Create an identity matrix of the same size as the current_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._ |
 
 
 
@@ -213,6 +215,21 @@ _Type representing partial of array w.r.t input quantity._
 ```C++
 using astrea::astro::ElementMatrix< _n_row_, _n_col_, Elements_T >::partial_in = 
         ElementMatrix<_n_row_, _n_col_, decltype(Elements_T{} / Partial_T{})...>;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef partial\_in\_tuple 
+
+_Tuple type representing partial of array w.r.t input quantity._ 
+```C++
+using astrea::astro::ElementMatrix< _n_row_, _n_col_, Elements_T >::partial_in_tuple = 
+        std::tuple<decltype(Elements_T{} / Partial_T{})...>;
 ```
 
 
@@ -312,7 +329,7 @@ std::size_t astrea::astro::ElementMatrix< _n_row_, _n_col_, Elements_T >::size;
 
 
 
-### function ElementMatrix [1/6]
+### function ElementMatrix [1/7]
 
 _Default constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._
 ```C++
@@ -326,7 +343,7 @@ astrea::astro::ElementMatrix::ElementMatrix () = default
 
 
 
-### function ElementMatrix [2/6]
+### function ElementMatrix [2/7]
 
 _Constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _that takes individual elements as arguments._
 ```C++
@@ -353,7 +370,35 @@ inline astrea::astro::ElementMatrix::ElementMatrix (
 
 
 
-### function ElementMatrix [3/6]
+### function ElementMatrix [3/7]
+
+_Constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _that takes individual elements as rvalue references._
+```C++
+template<typename... Elements_U>
+inline explicit astrea::astro::ElementMatrix::ElementMatrix (
+    Elements_U &&... elements
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `elements` The individual elements to initialize the array with. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function ElementMatrix [4/7]
 
 _Copy constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._
 ```C++
@@ -380,7 +425,7 @@ astrea::astro::ElementMatrix::ElementMatrix (
 
 
 
-### function ElementMatrix [4/6]
+### function ElementMatrix [5/7]
 
 _Move constructor for the_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._
 ```C++
@@ -407,7 +452,7 @@ astrea::astro::ElementMatrix::ElementMatrix (
 
 
 
-### function ElementMatrix [5/6]
+### function ElementMatrix [6/7]
 
 _Copy constructor for compatible ElementMatrixs._ 
 ```C++
@@ -442,7 +487,7 @@ inline astrea::astro::ElementMatrix::ElementMatrix (
 
 
 
-### function ElementMatrix [6/6]
+### function ElementMatrix [7/7]
 
 _Move constructor for compatible ElementMatrixs._ 
 ```C++
@@ -1717,16 +1762,33 @@ astrea::astro::ElementMatrix::~ElementMatrix () = default
 
 
 
-### function from\_double\_vector 
+### function identity 
 
+_Create an identity matrix of the same size as the current_ [_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _._
 ```C++
-static inline ElementMatrix astrea::astro::ElementMatrix::from_double_vector (
-    const std::vector< double > & vec
-) 
+static inline auto astrea::astro::ElementMatrix::identity () 
 ```
 
 
 
+
+
+**Returns:**
+
+A new [**ElementMatrix**](structastrea_1_1astro_1_1ElementMatrix.md) representing the identity matrix.
+
+
+
+
+**Note:**
+
+This function is only defined for square matrices (n\_row == n\_col). 
+
+
+
+
+
+        
 
 <hr>
 

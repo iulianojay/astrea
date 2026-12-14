@@ -6554,13 +6554,17 @@ You're not viewing the latest version.
 
 
 <h1 id="file-statetransitionmatrixcpp">File StateTransitionMatrix.cpp<a class="headerlink" href="#file-statetransitionmatrixcpp" title="Permanent link">&para;</a></h1>
-<p><a href="../files/"><strong>FileList</strong></a> <strong>&gt;</strong> <a href="../dir_b5324400686b7cece921533bb760c87a/"><strong>astrea</strong></a> <strong>&gt;</strong> <a href="../dir_1d4dcf10fc541574a93624f5c09a3d6f/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="../dir_84db6e3c60e44147f5214c05dc45afc2/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="../dir_55ae0edd352c6621ebfa1115f28a0fff/"><strong>propagation</strong></a> <strong>&gt;</strong> <a href="../dir_0a1395a4617b025941a2198784f446c5/"><strong>equations_of_motion</strong></a> <strong>&gt;</strong> <a href="./"><strong>StateTransitionMatrix.cpp</strong></a></p>
+<p><a href="../files/"><strong>FileList</strong></a> <strong>&gt;</strong> <a href="../dir_b5324400686b7cece921533bb760c87a/"><strong>astrea</strong></a> <strong>&gt;</strong> <a href="../dir_1d4dcf10fc541574a93624f5c09a3d6f/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="../dir_84db6e3c60e44147f5214c05dc45afc2/"><strong>astro</strong></a> <strong>&gt;</strong> <a href="../dir_cf1a4d8122645f8636e977da512a043c/"><strong>state</strong></a> <strong>&gt;</strong> <a href="../dir_4e88cb67f7603239f452bda8b6a29bc7/"><strong>dynamics</strong></a> <strong>&gt;</strong> <a href="./"><strong>StateTransitionMatrix.cpp</strong></a></p>
 <p><a href="../StateTransitionMatrix_8cpp_source/">Go to the source code of this file</a></p>
 <ul>
-<li><code>#include &lt;astro/propagation/equations_of_motion/StateTransitionMatrix.hpp&gt;</code></li>
+<li><code>#include &lt;astro/state/dynamics/StateTransitionMatrix.hpp&gt;</code></li>
+<li><code>#include &lt;stdexcept&gt;</code></li>
+<li><code>#include &lt;astro/frames/definitions/primary_frame.hpp&gt;</code></li>
+<li><code>#include &lt;astro/platforms/Vehicle.hpp&gt;</code></li>
 <li><code>#include &lt;astro/propagation/equations_of_motion/EquationsOfMotion.hpp&gt;</code></li>
 <li><code>#include &lt;astro/state/State.hpp&gt;</code></li>
 <li><code>#include &lt;astro/state/orbital_elements/OrbitalElements.hpp&gt;</code></li>
+<li><code>#include &lt;type_traits&gt;</code></li>
 </ul>
 <h2 id="namespaces">Namespaces<a class="headerlink" href="#namespaces" title="Permanent link">&para;</a></h2>
 <table>
@@ -6582,7 +6586,7 @@ You're not viewing the latest version.
 </tbody>
 </table>
 <hr />
-<p>The documentation for this class was generated from the following file <code>astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.cpp</code></p>
+<p>The documentation for this class was generated from the following file <code>astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp</code></p>
 
 
 

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsStm" kind="concept">
+    <compoundname>astrea::astro::IsStm</compoundname>
+    <includes refid="StateTransitionMatrix_8hpp" local="no">StateTransitionMatrix.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsStm" kindref="compound">astrea::astro::IsStm</ref> =  requires(T) {
+    std::is_same&lt;T, remove_cv_ref&lt;T&gt;&gt;::value;
+    std::is_default_constructible&lt;T&gt;::value;
+    std::is_copy_constructible&lt;T&gt;::value;
+    std::is_move_constructible&lt;T&gt;::value;
+    std::is_destructible&lt;T&gt;::value;
+    requires !std::is_same&lt;T, <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref>&gt;::value;
+    requires IsFrameAware&lt;T&gt;;
+    typename T::StmTag;
+}    </initializer>
+    <briefdescription>
+<para>Concept to check if a type is a state transition matrix type. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This concept checks if a type is a valid state transition matrix type, ensuring it meets the requirements for being default constructible, copyable, movable, destructible, and frame-aware.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="84" column="1"/>
+  </compounddef>
+</doxygen>

@@ -27,6 +27,6 @@ concept <ref refid="conceptastrea_1_1astro_1_1HasOutputStreamOperator" kindref="
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="67" column="1"/>
+    <location file="astrea/astro/astro/state/UserDefinedState.hpp" line="46" column="1"/>
   </compounddef>
 </doxygen>

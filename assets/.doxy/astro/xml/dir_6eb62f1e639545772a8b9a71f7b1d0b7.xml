@@ -2,6 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_6eb62f1e639545772a8b9a71f7b1d0b7" kind="dir">
     <compoundname>astrea/astro/astro/state/orbital_elements</compoundname>
+    <innerdir refid="dir_6f6b40a278ff4f9abf28192f767d3b6f">astrea/astro/astro/state/orbital_elements/partials</innerdir>
     <innerfile refid="Cartesian_8hpp">Cartesian.hpp</innerfile>
     <innerfile refid="Cartesian_8ipp">Cartesian.ipp</innerfile>
     <innerfile refid="Equinoctial_8hpp">Equinoctial.hpp</innerfile>
@@ -10,6 +11,7 @@
     <innerfile refid="Keplerian_8ipp">Keplerian.ipp</innerfile>
     <innerfile refid="OrbitalElements_8cpp">OrbitalElements.cpp</innerfile>
     <innerfile refid="OrbitalElements_8hpp">OrbitalElements.hpp</innerfile>
+    <innerfile refid="partials_8hpp">partials.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

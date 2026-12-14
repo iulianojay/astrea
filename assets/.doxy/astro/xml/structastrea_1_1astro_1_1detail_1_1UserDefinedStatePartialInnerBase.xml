@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="95" column="13" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="95" bodyend="95"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="74" column="13" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="74" bodyend="74"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a34a5b75aa0218a38ca0d992006512340" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -32,26 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="97" column="25"/>
-      </memberdef>
-      <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a8528595839db4a3841917311385e86cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>void</type>
-        <definition>virtual void astrea::astro::detail::UserDefinedStatePartialInnerBase::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)=0</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::detail::UserDefinedStatePartialInnerBase::from_double_vector</qualifiedname>
-        <reimplementedby refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInner_1ad04aeab2ea6b66119a4a58fc00a81e53">from_double_vector</reimplementedby>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="98" column="18"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="76" column="25"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1ab72081204c59f287517a58903f802330" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">UserDefinedStatePartialInnerBase</ref> &gt;</type>
@@ -70,7 +51,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="99" column="29"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="77" column="29"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a93d3025056c261863bd8f47e116ed449" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">UserDefinedStatePartialInnerBase</ref> &gt;</type>
@@ -89,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="100" column="29"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="78" column="29"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a655b70fc503d74f41c2652e58d5520df" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">UserDefinedStatePartialInnerBase</ref> &gt;</type>
@@ -108,7 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="101" column="29"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="79" column="29"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a79f7fe62c91f12487e9339e324a481e8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">UserDefinedStatePartialInnerBase</ref> &gt;</type>
@@ -127,7 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="102" column="29"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="80" column="29"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a438b126efa2cc422bb570517165a5b56" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -146,7 +127,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="103" column="18"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="81" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a5719ea24faabb0e91e7bab8ca2e806ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -165,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="104" column="18"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="82" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1aaff5e0b7dd9cb1d84aa26f5ad62cd8d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -184,7 +165,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="105" column="18"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="83" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a883124fedab02c0d9e7bf36a955af90d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -203,7 +184,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="106" column="18"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="84" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a79e847534b4ca088fb06ecfc113e0862" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -222,7 +203,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="107" column="18"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="85" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a25cad1b8003f3024ad5f63555ebc9cc1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unique_ptr&lt; <ref refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase" kindref="compound">UserDefinedStatePartialInnerBase</ref> &gt;</type>
@@ -237,7 +218,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="108" column="29"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="86" column="29"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1ada53d60a11fcd149a70ecbcca8a3b2b1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>const void *</type>
@@ -252,7 +233,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="109" column="24"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="87" column="24"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1aa4fab1d6c9d2c923addae39af21c16b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void *</type>
@@ -267,7 +248,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="110" column="18"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="88" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a7b2b661c972a0683105d3fc484fc83db" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>const std::type_info &amp;</type>
@@ -282,7 +263,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="111" column="34"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="89" column="34"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a2b2fc7e6548e7d30c0b2e0d924b2376e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
@@ -297,7 +278,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="112" column="25"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="90" column="25"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1aecfafbdd370a2df1b9d9a9b79c4e6a7a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::ostream &amp;</type>
@@ -316,7 +297,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="113" column="26"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="91" column="26"/>
       </memberdef>
       <memberdef kind="function" id="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a25f8bcc67551873e14de3afe1d33c0e2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classastrea_1_1astro_1_1UserDefinedState" kindref="compound">UserDefinedState</ref></type>
@@ -335,7 +316,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="114" column="30"/>
+        <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="92" column="30"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -355,14 +336,13 @@
         <link refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase"/>
       </node>
     </inheritancegraph>
-    <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="94" column="1" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="94" bodyend="115"/>
+    <location file="astrea/astro/astro/state/UserDefinedStatePartial.hpp" line="73" column="1" bodyfile="astrea/astro/astro/state/UserDefinedStatePartial.hpp" bodystart="73" bodyend="93"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1ab72081204c59f287517a58903f802330" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::UserDefinedStatePartialInnerBase</scope><name>add</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a25cad1b8003f3024ad5f63555ebc9cc1" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::UserDefinedStatePartialInnerBase</scope><name>clone</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a79f7fe62c91f12487e9339e324a481e8" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::UserDefinedStatePartialInnerBase</scope><name>divide</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a79e847534b4ca088fb06ecfc113e0862" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::UserDefinedStatePartialInnerBase</scope><name>equals</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a34a5b75aa0218a38ca0d992006512340" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::UserDefinedStatePartialInnerBase</scope><name>force_to_double_vector</name></member>
-      <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a8528595839db4a3841917311385e86cb" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::UserDefinedStatePartialInnerBase</scope><name>from_double_vector</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1a2b2fc7e6548e7d30c0b2e0d924b2376e" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::UserDefinedStatePartialInnerBase</scope><name>get_name</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1ada53d60a11fcd149a70ecbcca8a3b2b1" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::UserDefinedStatePartialInnerBase</scope><name>get_ptr</name></member>
       <member refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStatePartialInnerBase_1aa4fab1d6c9d2c923addae39af21c16b0" prot="public" virt="pure-virtual"><scope>astrea::astro::detail::UserDefinedStatePartialInnerBase</scope><name>get_ptr</name></member>

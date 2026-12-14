@@ -113,7 +113,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="471" column="15" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="471" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="460" column="15" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="460" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1269,7 +1269,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="455" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="455" bodyend="468"/>
+        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="444" column="32" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="444" bodyend="457"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -1328,39 +1328,6 @@
         <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="315" column="34" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="315" bodyend="318"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1AngularElementsInterface_1ad6c4bb70dcac55a2bc444e5d27eb72d8" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Derived_T</type>
-        <definition>static constexpr Derived_T astrea::astro::AngularElementsInterface&lt; Derived_T, _body_, Elements_T &gt;::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::AngularElementsInterface::from_double_vector</qualifiedname>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-<para>Create a Derived_T from a std::vector of doubles. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>vec</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The std::vector&lt;double&gt; to convert. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>A new Derived_T representing the elements in the vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="441" column="39" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="441" bodyend="444"/>
-      </memberdef>
-    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
@@ -1378,7 +1345,7 @@
         <link refid="structastrea_1_1astro_1_1ElementMatrix"/>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="47" column="1" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="47" bodyend="472"/>
+    <location file="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" line="47" column="1" bodyfile="astrea/astro/astro/state/framework/AngularElementsInterface.hpp" bodystart="47" bodyend="461"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1acc0b7fca6efac3c5e1e4269a1487af82" prot="protected" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>_elements</name></member>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ae38bf03c0621b537e0c92cce3c1c6636" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>_fixed_frame_</name></member>
@@ -1397,7 +1364,6 @@
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a88ff39655437fe2e9c618588249753f7" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>force_to_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1accf3fddceb90218bd73fa9567ac35fd4" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ac9e8a6235706ee12ef7d80a4829bd4d5" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>force_to_tuple</name></member>
-      <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad6c4bb70dcac55a2bc444e5d27eb72d8" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a124e3c53e1f0250cbb7f6a95c0310ad5" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1ad44458896c6ba5e62f59d551c9519a42" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1AngularElementsInterface_1a9061820e7b315a8d69804e6296fffc30" prot="public" virt="non-virtual"><scope>astrea::astro::AngularElementsInterface</scope><name>get_position</name></member>

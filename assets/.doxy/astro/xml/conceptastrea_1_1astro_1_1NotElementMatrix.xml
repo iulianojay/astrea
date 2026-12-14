@@ -25,6 +25,6 @@ concept <ref refid="conceptastrea_1_1astro_1_1NotElementMatrix" kindref="compoun
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="116" column="1"/>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="115" column="1"/>
   </compounddef>
 </doxygen>

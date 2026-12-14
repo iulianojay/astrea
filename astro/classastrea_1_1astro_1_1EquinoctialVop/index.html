@@ -6614,16 +6614,24 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-clone"><strong>clone</strong></a> () const = 0<br><em>Creates a clone of the current</em> <a href="../classastrea_1_1astro_1_1EquationsOfMotion/"><em><strong>EquationsOfMotion</strong></em></a> <em>object.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1CovarianceRate/"><strong>CovarianceRate</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-compute_covariance_rate"><strong>compute_covariance_rate</strong></a> (const <a href="../classastrea_1_1astro_1_1Jacobian/"><strong>Jacobian</strong></a> &amp; jacobian, const <a href="../classastrea_1_1astro_1_1Covariance/"><strong>Covariance</strong></a> &amp; covariance) const<br><em>Computes the covariance rate given a</em> <a href="../classastrea_1_1astro_1_1Jacobian/"><em><strong>Jacobian</strong></em></a> <em>and a covariance matrix.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">virtual <a href="../classastrea_1_1astro_1_1OrbitalElementPartials/"><strong>OrbitalElementPartials</strong></a></td>
 <td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-compute_dynamics"><strong>compute_dynamics</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle, const <a href="../namespaceastrea_1_1astro/#typedef-forcevector"><strong>ForceVector</strong></a>&lt; frames::primary &gt; &amp; perts, const <a href="../namespaceastrea_1_1astro/#typedef-forcevector"><strong>ForceVector</strong></a>&lt; frames::primary &gt; &amp; control) const = 0<br><em>Computes the partial derivatives of the orbital elements.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual <a href="../classastrea_1_1astro_1_1Jacobian/"><strong>Jacobian</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-compute_jacobian"><strong>compute_jacobian</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle) const<br><em>Computes the continuous-time</em> <a href="../classastrea_1_1astro_1_1Jacobian/"><em><strong>Jacobian</strong></em></a> <em>of the state dynamics.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../classastrea_1_1astro_1_1AttitudePartials/"><strong>AttitudePartials</strong></a></td>
 <td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-compute_kinematics"><strong>compute_kinematics</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle, const <a href="../namespaceastrea_1_1astro/#typedef-torquevector"><strong>TorqueVector</strong></a>&lt; frames::primary &gt; &amp; perts, const <a href="../namespaceastrea_1_1astro/#typedef-torquevector"><strong>TorqueVector</strong></a>&lt; frames::primary &gt; &amp; control) const<br><em>Computes the kinematic partial derivatives of the attitude.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classastrea_1_1astro_1_1StateTransitionMatrix/"><strong>StateTransitionMatrix</strong></a></td>
-<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-compute_stm"><strong>compute_stm</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle) const<br><em>Computes the state transition matrix (STM).</em></td>
+<td style="text-align: right;">virtual <a href="../classastrea_1_1astro_1_1CovarianceRate/"><strong>CovarianceRate</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-compute_process_noise"><strong>compute_process_noise</strong></a> (const <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> &amp; state, const <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle) const<br><em>Computes the process noise matrix for the state dynamics.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../classastrea_1_1astro_1_1UserDefinedStatePartial/"><strong>UserDefinedStatePartial</strong></a></td>

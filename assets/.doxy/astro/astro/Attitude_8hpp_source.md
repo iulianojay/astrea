@@ -101,8 +101,6 @@ class Attitude {
   private:
     BodyQuaternion _orientation;          
     BodyAngleVelocities _angularVelocity; 
-
-    static Attitude from_double_vector(const std::vector<double>& vec);
 };
 
 class AttitudePartials {

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_6f6b40a278ff4f9abf28192f767d3b6f" kind="dir">
+    <compoundname>astrea/astro/astro/state/orbital_elements/partials</compoundname>
+    <innerfile refid="CartesianPartial_8hpp">CartesianPartial.hpp</innerfile>
+    <innerfile refid="EquinoctialPartial_8hpp">EquinoctialPartial.hpp</innerfile>
+    <innerfile refid="KeplerianPartial_8hpp">KeplerianPartial.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/orbital_elements/partials/"/>
+  </compounddef>
+</doxygen>

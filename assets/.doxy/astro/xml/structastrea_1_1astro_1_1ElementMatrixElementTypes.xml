@@ -21,7 +21,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="42" column="5" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="42" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="41" column="5" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="41" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -38,7 +38,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="41" column="27" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="41" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="40" column="27" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="40" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -47,7 +47,7 @@
     <detaileddescription>
 <para>For non-ElementMatrix types, is_element_matrix is false. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="40" column="1" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="40" bodyend="43"/>
+    <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="39" column="1" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="39" bodyend="42"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1ElementMatrixElementTypes_1a1432a0417c3504ecbe5b8e75752d88aa" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrixElementTypes</scope><name>is_element_matrix</name></member>
       <member refid="structastrea_1_1astro_1_1ElementMatrixElementTypes_1a1a6be7cc6b78278ac6b8105e2a3cfae0" prot="public" virt="non-virtual"><scope>astrea::astro::ElementMatrixElementTypes</scope><name>type</name></member>

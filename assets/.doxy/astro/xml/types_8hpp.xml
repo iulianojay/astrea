@@ -10,25 +10,25 @@
     <includes refid="variant__util_8hpp" local="no">astro/types/variant_util.hpp</includes>
     <includedby refid="astro_8hpp" local="no">astrea/astro/astro/astro.hpp</includedby>
     <incdepgraph>
-      <node id="10">
+      <node id="11">
         <label>astro/astro.fwd.hpp</label>
         <link refid="astro_8fwd_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
         <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="11">
+      <node id="12">
         <label>astro/frames/framework/frame_concepts.hpp</label>
         <link refid="frame__concepts_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="12">
+      <node id="13">
         <label>astro/systems/system_concepts.hpp</label>
         <link refid="system__concepts_8hpp"/>
         <childnode refid="3" relation="include">
@@ -41,11 +41,11 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
+        <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -59,7 +59,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
+        <childnode refid="9" relation="include">
         </childnode>
       </node>
       <node id="4">
@@ -68,10 +68,10 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="14">
         <label>astro/types/tuple_hash.hpp</label>
         <link refid="tuple__hash_8hpp"/>
-        <childnode refid="14" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
       </node>
       <node id="6">
@@ -79,13 +79,15 @@
         <link refid="type__traits_8hpp"/>
         <childnode refid="7" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
       </node>
-      <node id="8">
+      <node id="9">
         <label>astro/types/typedefs.hpp</label>
         <link refid="typedefs_8hpp"/>
-        <childnode refid="9" relation="include">
-        </childnode>
         <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
         </childnode>
       </node>
       <node id="15">
@@ -100,13 +102,13 @@
       <node id="5">
         <label>stdint.h</label>
       </node>
-      <node id="14">
+      <node id="7">
         <label>tuple</label>
       </node>
-      <node id="7">
+      <node id="8">
         <label>type_traits</label>
       </node>
-      <node id="9">
+      <node id="10">
         <label>units/units.hpp</label>
       </node>
       <node id="16">

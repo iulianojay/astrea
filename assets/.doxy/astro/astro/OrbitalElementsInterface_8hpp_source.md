@@ -24,9 +24,9 @@ namespace astro {
 
 template <typename T>
 concept IsOrbitalElementsImpl = requires {
-    typename T::ArrayType;
-    typename T::OrbitalElementsTag;
-    requires IsFrame<std::remove_cvref_t<decltype(T::frame)>>;
+    typename T::OrbitalElementsTag; 
+    typename T::ArrayType;          
+    requires IsFrameAware<T>;       
 };
 
 template <typename Derived_T, typename Derived_U>
@@ -200,11 +200,6 @@ class OrbitalElementsInterface {
     inline constexpr typename ArrayType::TupleType force_to_tuple() const { return _elements.to_tuple(); }
 
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
-
-    inline constexpr static Derived_T from_double_vector(const std::vector<double>& vec)
-    {
-        return Derived_T{ ArrayType::from_double_vector(vec) };
-    }
 
     inline constexpr Derived_T interpolate(const Time& thisTime, const Time& otherTime, const Derived_T& other, const Time& targetTime) const
     {

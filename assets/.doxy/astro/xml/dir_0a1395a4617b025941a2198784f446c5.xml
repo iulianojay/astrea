@@ -14,8 +14,6 @@
     <innerfile refid="J2MeanVop_8hpp">J2MeanVop.hpp</innerfile>
     <innerfile refid="KeplerianVop_8cpp">KeplerianVop.cpp</innerfile>
     <innerfile refid="KeplerianVop_8hpp">KeplerianVop.hpp</innerfile>
-    <innerfile refid="StateTransitionMatrix_8cpp">StateTransitionMatrix.cpp</innerfile>
-    <innerfile refid="StateTransitionMatrix_8hpp">StateTransitionMatrix.hpp</innerfile>
     <innerfile refid="TwoBody_8cpp">TwoBody.cpp</innerfile>
     <innerfile refid="TwoBody_8hpp">TwoBody.hpp</innerfile>
     <briefdescription>

@@ -13,7 +13,6 @@
 
 #include <tuple>
 #include <type_traits>
-#include <utility>
 
 namespace astrea {
 namespace astro {
@@ -73,6 +72,23 @@ concept IsUniform = std::is_same_v<std::tuple<first, rest...>, std::tuple<rest..
 
 template <std::size_t n_row, std::size_t n_col>
 concept IsElementVector = (n_row == 1 || n_col == 1);
+
+template <class T, class U, std::size_t... idx>
+consteval bool uniform_dot_products_impl(std::index_sequence<idx...>)
+{
+    using FirstProduct =
+        std::remove_cvref_t<decltype(std::declval<const T&>().template get<0>() * std::declval<const U&>().template get<0>())>;
+
+    return (
+        std::same_as<
+            FirstProduct,
+            std::remove_cvref_t<decltype(std::declval<const T&>().template get<idx>() * std::declval<const U&>().template get<idx>())>> &&
+        ...
+    );
+}
+
+template <class T, class U>
+concept DotProductResultIsUniform = (T::size > 0) && uniform_dot_products_impl<T, U>(std::make_index_sequence<T::size>{});
 
 } // namespace astro
 } // namespace astrea

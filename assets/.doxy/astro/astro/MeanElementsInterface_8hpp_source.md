@@ -60,7 +60,10 @@ class MeanElementsInterface {
         return _elements.template get<idx>();
     }
 
-    inline constexpr Derived_T operator+(const Derived_T& other) const { return Derived_T{ _elements + other._elements }; }
+    inline constexpr Derived_T operator+(const Derived_T& other) const
+    {
+        return Derived_T{ _elements + other._elements };
+    }
 
     inline constexpr Derived_T& operator+=(const Derived_T& other)
     {
@@ -70,7 +73,10 @@ class MeanElementsInterface {
 
     inline constexpr Derived_T operator-() const { return Derived_T{ -_elements }; }
 
-    inline constexpr Derived_T operator-(const Derived_T& other) const { return Derived_T{ _elements - other._elements }; }
+    inline constexpr Derived_T operator-(const Derived_T& other) const
+    {
+        return Derived_T{ _elements - other._elements };
+    }
 
     inline constexpr Derived_T& operator-=(const Derived_T& other)
     {
@@ -78,7 +84,10 @@ class MeanElementsInterface {
         return static_cast<Derived_T&>(*this);
     }
 
-    friend inline constexpr bool operator==(const Derived_T& lhs, const Derived_T& rhs) { return lhs._elements == rhs._elements; }
+    friend inline constexpr bool operator==(const Derived_T& lhs, const Derived_T& rhs)
+    {
+        return lhs._elements == rhs._elements;
+    }
 
     template <typename T>
         requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
@@ -115,11 +124,6 @@ class MeanElementsInterface {
     inline constexpr typename ArrayType::TupleType force_to_tuple() const { return _elements.to_tuple(); }
 
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
-
-    inline constexpr static Derived_T from_double_vector(const std::vector<double>& vec)
-    {
-        return Derived_T{ ArrayType::from_double_vector(vec) };
-    }
 
   protected:
     ArrayType _elements; 

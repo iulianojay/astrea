@@ -10,12 +10,14 @@
 
 _Class representing the state of an astronomical object._ [More...](#detailed-description)
 
+* `#include "dynamics/StateTransitionMatrix.hpp"`
 * `#include <iosfwd>`
 * `#include <optional>`
 * `#include <astro/frames/definitions/dynamic_frames/tags.hpp>`
 * `#include <astro/state/UserDefinedState.hpp>`
 * `#include <astro/state/attitude/Attitude.hpp>`
 * `#include <astro/state/attitude/Quaternion.hpp>`
+* `#include <astro/state/dynamics.hpp>`
 * `#include <astro/state/orbital_elements/OrbitalElements.hpp>`
 * `#include <astro/systems/celestial_body_utilities.hpp>`
 * `#include <astro/systems/system_utilities.hpp>`

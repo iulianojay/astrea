@@ -103,7 +103,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="254" column="15" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="254" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="252" column="15" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="252" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -306,7 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="119" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="119" bodyend="119"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="119" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="119" bodyend="122"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ab4c6da69969d332a4b4568477688287a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Derived_T &amp;</type>
@@ -337,7 +337,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="127" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="127" bodyend="131"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="130" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="130" bodyend="134"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1aa4a3b8ae29601e5d3b79c5a332647bf5" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Derived_T</type>
@@ -355,7 +355,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="138" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="138" bodyend="138"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="141" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="141" bodyend="141"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a9c984a5611ca351872fad883eab099da" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Derived_T</type>
@@ -386,7 +386,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="146" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="146" bodyend="146"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="149" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="149" bodyend="152"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ae92d1c27f09ea9fcc124ada3ac5ec19e" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Derived_T &amp;</type>
@@ -417,7 +417,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="154" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="154" bodyend="158"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="160" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="160" bodyend="164"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a42f849004f2df866bdc784fa2dda3d06" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -454,7 +454,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="175" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="175" bodyend="178"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="184" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="184" bodyend="187"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a0c49d371268aaa5f11076badb93ab860" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -491,7 +491,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="188" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="188" bodyend="192"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="197" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="197" bodyend="201"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a50c94d9452c2fc2d7c53a6057f0237d1" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -528,7 +528,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="202" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="202" bodyend="205"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="211" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="211" bodyend="214"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ab3b0521cb7468b18a417d24d50674426" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -565,7 +565,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="215" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="215" bodyend="219"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="224" column="32" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="224" bodyend="228"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -583,7 +583,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="226" column="27" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="226" bodyend="226"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="235" column="27" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="235" bodyend="235"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="structastrea_1_1astro_1_1ElementMatrix_1a4f97c50d984ed2250d978116a9725744" kindref="member">ArrayType::TupleType</ref></type>
@@ -601,7 +601,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="233" column="52" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="233" bodyend="233"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="242" column="52" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="242" bodyend="242"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1a621a83b48cef27faba2c1b83ad29799f" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -619,7 +619,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="240" column="27" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="240" bodyend="240"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="249" column="27" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="249" bodyend="249"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -645,40 +645,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="165" column="34" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="165" bodyend="165"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Derived_T</type>
-        <definition>static constexpr Derived_T astrea::astro::MeanElementsInterface&lt; Derived_T, _frame_, _theory_, Elements_T &gt;::from_double_vector</definition>
-        <argsstring>(const std::vector&lt; double &gt; &amp;vec)</argsstring>
-        <name>from_double_vector</name>
-        <qualifiedname>astrea::astro::MeanElementsInterface::from_double_vector</qualifiedname>
-        <param>
-          <type>const std::vector&lt; double &gt; &amp;</type>
-          <declname>vec</declname>
-        </param>
-        <briefdescription>
-<para>Create mean elements from a std::vector of doubles. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>vec</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The std::vector&lt;double&gt; to convert. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The mean elements represented by the vector. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="248" column="39" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="248" bodyend="251"/>
+        <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="171" column="34" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="171" bodyend="174"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -734,7 +701,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="46" column="1" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="46" bodyend="255"/>
+    <location file="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" line="46" column="1" bodyfile="astrea/astro/astro/state/framework/MeanElementsInterface.hpp" bodystart="46" bodyend="253"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a23a15169caca5f257ab5ace38a391e63" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>_elements</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a9992c6df674900dff51db79f4ac91ec8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>ArrayType</name></member>
@@ -742,7 +709,6 @@
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aacb6d640a3988bd2e77546509542c8b8" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad8828813cacbb7f515941b7d07d405ae" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad0490d17be50d03992a19f76d0ac92c2" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ac2bfad3a44a5e4a034eb26c4544de17b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1aaa1c93fc54134eea52e9aaf7f423ca2d" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ae813e775a4aef4109cdcb5ca3cce03ba" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1ad2634feaff3d1eab3e5b6fe291aa1d4c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementsInterface</scope><name>MeanElementsInterface</name></member>

@@ -18,6 +18,11 @@
     <innerclass refid="classastrea_1_1astro_1_1KeplerianPartial" prot="public">astrea::astro::KeplerianPartial</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1EquinoctialPartial" prot="public">astrea::astro::EquinoctialPartial</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Geodetic" prot="public">astrea::astro::Geodetic</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1StmBase" prot="public">astrea::astro::StmBase</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1StmRateBase" prot="public">astrea::astro::StmRateBase</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1JacobianBase" prot="public">astrea::astro::JacobianBase</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1CovarianceBase" prot="public">astrea::astro::CovarianceBase</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1CovarianceRateBase" prot="public">astrea::astro::CovarianceRateBase</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Quaternion" prot="public">astrea::astro::Quaternion</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1QuaternionPartial" prot="public">astrea::astro::QuaternionPartial</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1EulerAngles" prot="public">astrea::astro::EulerAngles</innerclass>
@@ -76,7 +81,6 @@
     <innerclass refid="classastrea_1_1astro_1_1EquinoctialVop" prot="public">astrea::astro::EquinoctialVop</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1J2MeanVop" prot="public">astrea::astro::J2MeanVop</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1KeplerianVop" prot="public">astrea::astro::KeplerianVop</innerclass>
-    <innerclass refid="classastrea_1_1astro_1_1StateTransitionMatrix" prot="public">astrea::astro::StateTransitionMatrix</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1TwoBody" prot="public">astrea::astro::TwoBody</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Event" prot="public">astrea::astro::Event</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1EventDetectionResult" prot="public">astrea::astro::EventDetectionResult</innerclass>
@@ -110,7 +114,14 @@
     <innerclass refid="classastrea_1_1astro_1_1Spherical" prot="public">astrea::astro::Spherical</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Attitude" prot="public">astrea::astro::Attitude</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1AttitudePartials" prot="public">astrea::astro::AttitudePartials</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1Covariance" prot="public">astrea::astro::Covariance</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1CovarianceRate" prot="public">astrea::astro::CovarianceRate</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1Jacobian" prot="public">astrea::astro::Jacobian</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1StateTransitionMatrix" prot="public">astrea::astro::StateTransitionMatrix</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1StateTransitionMatrixRate" prot="public">astrea::astro::StateTransitionMatrixRate</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1AngularElementsInterface" prot="public">astrea::astro::AngularElementsInterface</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1CovarianceBaseImpl" prot="public">astrea::astro::CovarianceBaseImpl</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1CovarianceBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01415c9517cdb86c5623e054a0b446abda" prot="public">astrea::astro::CovarianceBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1ElementMatrix" prot="public">astrea::astro::ElementMatrix</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1ElementMatrixElementTypes" prot="public">astrea::astro::ElementMatrixElementTypes</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1ElementMatrixElementTypes_3_01ElementMatrix_3_01n__row_00_01n__col_00_01elements_8_8_8_01_4_01_4" prot="public">astrea::astro::ElementMatrixElementTypes&lt; ElementMatrix&lt; n_row, n_col, elements... &gt; &gt;</innerclass>
@@ -120,9 +131,13 @@
     <innerclass refid="structastrea_1_1astro_1_1IsElementMatrixT_3_01ElementMatrix_3_01R_00_01C_00_01Es_8_8_8_01_4_01_4" prot="public">astrea::astro::IsElementMatrixT&lt; ElementMatrix&lt; R, C, Es... &gt; &gt;</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1uniform__element__array__impl" prot="public">astrea::astro::uniform_element_array_impl</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1uniform__element__array__impl_3_01size_00_01Element__T_00_01std_1_1inde505323003a2db73f98650448953019ea" prot="public">astrea::astro::uniform_element_array_impl&lt; size, Element_T, std::index_sequence&lt; I... &gt; &gt;</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1JacobianBaseImpl" prot="public">astrea::astro::JacobianBaseImpl</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1JacobianBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01__7102800b785b6121974294023b502ee5" prot="public">astrea::astro::JacobianBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1MeanElementsInterface" prot="public">astrea::astro::MeanElementsInterface</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1OrbitalElementsInterface" prot="public">astrea::astro::OrbitalElementsInterface</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1StateSpec" prot="public">astrea::astro::StateSpec</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1StmBaseImpl" prot="public">astrea::astro::StmBaseImpl</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1StmBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01__size_4928c85075a9dc6657ee58df6adfd334" prot="public">astrea::astro::StmBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1GeneralPerturbations" prot="public">astrea::astro::GeneralPerturbations</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1TwoLineElements" prot="public">astrea::astro::TwoLineElements</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1BadConversionRequest" prot="public">astrea::astro::BadConversionRequest</innerclass>
@@ -194,8 +209,16 @@
     <innerconcept refid="conceptastrea_1_1astro_1_1IsSameEulerAngles">astrea::astro::IsSameEulerAngles</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsEquivalentEulerAngles">astrea::astro::IsEquivalentEulerAngles</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsCompatibleEulerAngles">astrea::astro::IsCompatibleEulerAngles</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsCovariance">astrea::astro::IsCovariance</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsCovarianceRate">astrea::astro::IsCovarianceRate</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsJacobian">astrea::astro::IsJacobian</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsStm">astrea::astro::IsStm</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsStmRate">astrea::astro::IsStmRate</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsAngularElementsImpl">astrea::astro::IsAngularElementsImpl</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsCompatibleAngularElements">astrea::astro::IsCompatibleAngularElements</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsCovarianceImpl">astrea::astro::IsCovarianceImpl</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsCovarianceRateImpl">astrea::astro::IsCovarianceRateImpl</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsCompatibleCovariance">astrea::astro::IsCompatibleCovariance</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsSameElementMatrix">astrea::astro::IsSameElementMatrix</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsCompatibleElementMatrix">astrea::astro::IsCompatibleElementMatrix</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1NotElementMatrix">astrea::astro::NotElementMatrix</innerconcept>
@@ -203,17 +226,18 @@
     <innerconcept refid="conceptastrea_1_1astro_1_1IsScalarThatCanDivide">astrea::astro::IsScalarThatCanDivide</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsUniform">astrea::astro::IsUniform</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsElementVector">astrea::astro::IsElementVector</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1DotProductResultIsUniform">astrea::astro::DotProductResultIsUniform</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsJacobianImpl">astrea::astro::IsJacobianImpl</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsCompatibleJacobian">astrea::astro::IsCompatibleJacobian</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsOrbitalElementsImpl">astrea::astro::IsOrbitalElementsImpl</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsCompatibleOrbitalElements">astrea::astro::IsCompatibleOrbitalElements</innerconcept>
-    <innerconcept refid="conceptastrea_1_1astro_1_1IsFrameAware">astrea::astro::IsFrameAware</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsStmImpl">astrea::astro::IsStmImpl</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsStmRateImpl">astrea::astro::IsStmRateImpl</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsCompatibleStm">astrea::astro::IsCompatibleStm</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsOrbitalElements">astrea::astro::IsOrbitalElements</innerconcept>
-    <innerconcept refid="conceptastrea_1_1astro_1_1HasStaticFromDoubleVector">astrea::astro::HasStaticFromDoubleVector</innerconcept>
-    <innerconcept refid="conceptastrea_1_1astro_1_1HasMutatingFromDoubleVector">astrea::astro::HasMutatingFromDoubleVector</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1HasOutputStreamOperator">astrea::astro::HasOutputStreamOperator</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsUserDefinedStateType">astrea::astro::IsUserDefinedStateType</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsGenericallyConstructableUserDefinedState">astrea::astro::IsGenericallyConstructableUserDefinedState</innerconcept>
-    <innerconcept refid="conceptastrea_1_1astro_1_1HasStaticFromDoubleVectorPartial">astrea::astro::HasStaticFromDoubleVectorPartial</innerconcept>
-    <innerconcept refid="conceptastrea_1_1astro_1_1HasMutatingFromDoubleVectorPartial">astrea::astro::HasMutatingFromDoubleVectorPartial</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1HasOutputStreamOperatorPartial">astrea::astro::HasOutputStreamOperatorPartial</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsUserDefinedStatePartialType">astrea::astro::IsUserDefinedStatePartialType</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsGenericallyConstructableUserDefinedStatePartial">astrea::astro::IsGenericallyConstructableUserDefinedStatePartial</innerconcept>
@@ -230,6 +254,10 @@
     <innerconcept refid="conceptastrea_1_1astro_1_1HasInPlaceMathOperators">astrea::astro::HasInPlaceMathOperators</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1HasGetName">astrea::astro::HasGetName</innerconcept>
     <innerconcept refid="conceptastrea_1_1astro_1_1IsSameUnderlyingType">astrea::astro::IsSameUnderlyingType</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsFrameAware">astrea::astro::IsFrameAware</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1HasIntrospectionTag">astrea::astro::HasIntrospectionTag</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsSameDerivedTypeImpl">astrea::astro::IsSameDerivedTypeImpl</innerconcept>
+    <innerconcept refid="conceptastrea_1_1astro_1_1IsSameDerivedType">astrea::astro::IsSameDerivedType</innerconcept>
     <innernamespace refid="namespaceastrea_1_1astro_1_1frames">astrea::astro::frames</innernamespace>
     <innernamespace refid="namespaceastrea_1_1astro_1_1space__weather">astrea::astro::space_weather</innernamespace>
     <innernamespace refid="namespaceastrea_1_1astro_1_1axes">astrea::astro::axes</innernamespace>
@@ -763,6 +791,486 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1a212422f8feb9e11d4cff65025a219d74" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1StmBase" kindref="compound">StmBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::CartesianStm =  StmBase&lt;Cartesian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>CartesianStm</name>
+        <qualifiedname>astrea::astro::CartesianStm</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state transition matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the state transition matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="99" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1adb25fc2773c6710702e666423503b8b2" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1StmBase" kindref="compound">StmBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::KeplerianStm =  StmBase&lt;Keplerian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>KeplerianStm</name>
+        <qualifiedname>astrea::astro::KeplerianStm</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state transition matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the state transition matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="101" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1ae11a0ef5f9a8511ee005a126ff9b8500" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1StmBase" kindref="compound">StmBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::EquinoctialStm =  StmBase&lt;Equinoctial&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>EquinoctialStm</name>
+        <qualifiedname>astrea::astro::EquinoctialStm</qualifiedname>
+        <briefdescription>
+<para>Type alias for an <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state transition matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the state transition matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="103" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1a873be0ddb8d2095ff1cf809f6a858835" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1StmRateBase" kindref="compound">StmRateBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::CartesianStmRate =  StmRateBase&lt;Cartesian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>CartesianStmRate</name>
+        <qualifiedname>astrea::astro::CartesianStmRate</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state transition matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the state transition matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="109" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1ab219bce29898ba8e2bdcc992dc280868" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1StmRateBase" kindref="compound">StmRateBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::KeplerianStmRate =  StmRateBase&lt;Keplerian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>KeplerianStmRate</name>
+        <qualifiedname>astrea::astro::KeplerianStmRate</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> state transition matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the state transition matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="111" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1af190db0f7ea27589fd7fee3253bce0cb" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1StmRateBase" kindref="compound">StmRateBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::EquinoctialStmRate =  StmRateBase&lt;Equinoctial&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>EquinoctialStmRate</name>
+        <qualifiedname>astrea::astro::EquinoctialStmRate</qualifiedname>
+        <briefdescription>
+<para>Type alias for an <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> state transition matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the state transition matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="113" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1a6d07cb9b269a5fd1a5211f139b45f2b6" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1JacobianBase" kindref="compound">JacobianBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::CartesianJacobian =  JacobianBase&lt;Cartesian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>CartesianJacobian</name>
+        <qualifiedname>astrea::astro::CartesianJacobian</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="119" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1a064f2a902e1dd57ea8551bc47b35c779" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1JacobianBase" kindref="compound">JacobianBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::KeplerianJacobian =  JacobianBase&lt;Keplerian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>KeplerianJacobian</name>
+        <qualifiedname>astrea::astro::KeplerianJacobian</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="121" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1a36eee9a9599d77412439953bf0752825" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1JacobianBase" kindref="compound">JacobianBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::EquinoctialJacobian =  JacobianBase&lt;Equinoctial&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>EquinoctialJacobian</name>
+        <qualifiedname>astrea::astro::EquinoctialJacobian</qualifiedname>
+        <briefdescription>
+<para>Type alias for an <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="123" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1a3c71aba689ef1af91ce8f12420560b08" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceBase" kindref="compound">CovarianceBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::CartesianCovariance =  CovarianceBase&lt;Cartesian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>CartesianCovariance</name>
+        <qualifiedname>astrea::astro::CartesianCovariance</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> covariance matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the covariance matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="129" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1a248892aacb29d699315e823047483e7b" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceBase" kindref="compound">CovarianceBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::KeplerianCovariance =  CovarianceBase&lt;Keplerian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>KeplerianCovariance</name>
+        <qualifiedname>astrea::astro::KeplerianCovariance</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> covariance matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the covariance matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="131" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="131" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1a968ba96050b1aa392701d37f1895bb89" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceBase" kindref="compound">CovarianceBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::EquinoctialCovariance =  CovarianceBase&lt;Equinoctial&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>EquinoctialCovariance</name>
+        <qualifiedname>astrea::astro::EquinoctialCovariance</qualifiedname>
+        <briefdescription>
+<para>Type alias for an <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> covariance matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the covariance matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="133" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1ad5be68f19c02483cc8efbe7a77c355a4" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRateBase" kindref="compound">CovarianceRateBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::CartesianCovarianceRate =  CovarianceRateBase&lt;Cartesian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>CartesianCovarianceRate</name>
+        <qualifiedname>astrea::astro::CartesianCovarianceRate</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> covariance matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the covariance matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="139" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1a294f6d6b0854ffaf3765cf38f1363772" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRateBase" kindref="compound">CovarianceRateBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::KeplerianCovarianceRate =  CovarianceRateBase&lt;Keplerian&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>KeplerianCovarianceRate</name>
+        <qualifiedname>astrea::astro::KeplerianCovarianceRate</qualifiedname>
+        <briefdescription>
+<para>Type alias for a <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref> covariance matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the covariance matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="141" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="astro_8fwd_8hpp_1afaebedc3c98bf202a2f4bbe075cccf20" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>_frame_</declname>
+            <defname>_frame_</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classastrea_1_1astro_1_1CovarianceRateBase" kindref="compound">CovarianceRateBase</ref>&lt; <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>&lt; _frame_ &gt; &gt;</type>
+        <definition>using astrea::astro::EquinoctialCovarianceRate =  CovarianceRateBase&lt;Equinoctial&lt;_frame_&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>EquinoctialCovarianceRate</name>
+        <qualifiedname>astrea::astro::EquinoctialCovarianceRate</qualifiedname>
+        <briefdescription>
+<para>Type alias for an <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref> covariance matrix in a given frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame in which the covariance matrix is defined. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="143" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="143" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="typedef" id="frame__registry_8hpp_1a17c09ea90fd8528efdaa442534402ba4" prot="public" static="no">
         <type>std::tuple&lt; std::decay_t&lt; decltype(frames::primary)&gt; &gt;</type>
         <definition>using astrea::astro::AutomaticallyRegisteredFrames =  std::tuple&lt;std::decay_t&lt;decltype(frames::primary)&gt;&gt;</definition>
@@ -1011,6 +1519,167 @@
         </inbodydescription>
         <location file="astrea/astro/astro/state/attitude/Attitude.hpp" line="63" column="1" bodyfile="astrea/astro/astro/state/attitude/Attitude.hpp" bodystart="63" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="typedef" id="Covariance_8hpp_1a7759cde4c5a8f7a9099010dd7eaa097c" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>template&lt; auto &gt; class...</type>
+            <declname>FrameIndexedTypes</declname>
+            <defname>FrameIndexedTypes</defname>
+          </param>
+        </templateparamlist>
+        <type>typename <ref refid="structastrea_1_1astro_1_1detail_1_1tuple__to__variant" kindref="compound">detail::tuple_to_variant</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat" kindref="compound">detail::multi_tuple_cat</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">detail::apply_nttp_template</ref>&lt; <ref refid="astro_8fwd_8hpp_1a3c71aba689ef1af91ce8f12420560b08" kindref="member">CartesianCovariance</ref>, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">detail::AllRegisteredFrames</ref> &gt;::type, typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">detail::apply_nttp_template</ref>&lt; FrameIndexedTypes, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">detail::AllRegisteredFrames</ref> &gt;::type... &gt;::type &gt;::type</type>
+        <definition>using astrea::astro::CovarianceVariant =  typename detail::tuple_to_variant&lt;typename detail::multi_tuple_cat&lt;
+    typename detail::apply_nttp_template&lt;CartesianCovariance, detail::AllRegisteredFrames&gt;::type,
+    typename detail::apply_nttp_template&lt;FrameIndexedTypes, detail::AllRegisteredFrames&gt;::type...&gt;::type&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>CovarianceVariant</name>
+        <qualifiedname>astrea::astro::CovarianceVariant</qualifiedname>
+        <briefdescription>
+<para>Type alias for a variant type that can hold any of the covariance matrix types. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>FrameIndexedTypes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Additional frame-indexed covariance types to include in the variant. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Covariance.hpp" line="71" column="1" bodyfile="astrea/astro/astro/state/dynamics/Covariance.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="CovarianceRate_8hpp_1aecb30c9f8d80af15e909ab885be058e3" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>template&lt; auto &gt; class...</type>
+            <declname>FrameIndexedTypes</declname>
+            <defname>FrameIndexedTypes</defname>
+          </param>
+        </templateparamlist>
+        <type>typename <ref refid="structastrea_1_1astro_1_1detail_1_1tuple__to__variant" kindref="compound">detail::tuple_to_variant</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat" kindref="compound">detail::multi_tuple_cat</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">detail::apply_nttp_template</ref>&lt; <ref refid="astro_8fwd_8hpp_1ad5be68f19c02483cc8efbe7a77c355a4" kindref="member">CartesianCovarianceRate</ref>, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">detail::AllRegisteredFrames</ref> &gt;::type, typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">detail::apply_nttp_template</ref>&lt; FrameIndexedTypes, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">detail::AllRegisteredFrames</ref> &gt;::type... &gt;::type &gt;::type</type>
+        <definition>using astrea::astro::CovarianceRateVariant =  typename detail::tuple_to_variant&lt;typename detail::multi_tuple_cat&lt;
+    typename detail::apply_nttp_template&lt;CartesianCovarianceRate, detail::AllRegisteredFrames&gt;::type,
+    typename detail::apply_nttp_template&lt;FrameIndexedTypes, detail::AllRegisteredFrames&gt;::type...&gt;::type&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>CovarianceRateVariant</name>
+        <qualifiedname>astrea::astro::CovarianceRateVariant</qualifiedname>
+        <briefdescription>
+<para>Type alias for a variant type that can hold any of the covariance matrix types. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>FrameIndexedTypes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Additional frame-indexed covariance types to include in the variant. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" line="70" column="1" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="Jacobian_8hpp_1afc83d2a660d45a8439177409487a9ba0" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>template&lt; auto &gt; class...</type>
+            <declname>FrameIndexedTypes</declname>
+            <defname>FrameIndexedTypes</defname>
+          </param>
+        </templateparamlist>
+        <type>typename <ref refid="structastrea_1_1astro_1_1detail_1_1tuple__to__variant" kindref="compound">detail::tuple_to_variant</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat" kindref="compound">detail::multi_tuple_cat</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">detail::apply_nttp_template</ref>&lt; <ref refid="astro_8fwd_8hpp_1a6d07cb9b269a5fd1a5211f139b45f2b6" kindref="member">CartesianJacobian</ref>, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">detail::AllRegisteredFrames</ref> &gt;::type, typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">detail::apply_nttp_template</ref>&lt; FrameIndexedTypes, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">detail::AllRegisteredFrames</ref> &gt;::type... &gt;::type &gt;::type</type>
+        <definition>using astrea::astro::JacobianVariant =  typename detail::tuple_to_variant&lt;typename detail::multi_tuple_cat&lt;
+    typename detail::apply_nttp_template&lt;CartesianJacobian, detail::AllRegisteredFrames&gt;::type,
+    typename detail::apply_nttp_template&lt;FrameIndexedTypes, detail::AllRegisteredFrames&gt;::type...&gt;::type&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>JacobianVariant</name>
+        <qualifiedname>astrea::astro::JacobianVariant</qualifiedname>
+        <briefdescription>
+<para>Variant type for <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrices. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This variant can hold any of the <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> matrix types (<ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>, <ref refid="classastrea_1_1astro_1_1Keplerian" kindref="compound">Keplerian</ref>, <ref refid="classastrea_1_1astro_1_1Equinoctial" kindref="compound">Equinoctial</ref>) expanded over all registered frames. Additional frame-indexed <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> types can be added via the FrameIndexedTypes template parameter.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>FrameIndexedTypes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Additional frame-indexed <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> types to include in the variant. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.hpp" line="74" column="1" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="StateTransitionMatrix_8hpp_1a74cfb0b6d761030a7a9bfd86289f92bc" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>template&lt; auto &gt; class...</type>
+            <declname>FrameIndexedTypes</declname>
+            <defname>FrameIndexedTypes</defname>
+          </param>
+        </templateparamlist>
+        <type>typename <ref refid="structastrea_1_1astro_1_1detail_1_1tuple__to__variant" kindref="compound">detail::tuple_to_variant</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat" kindref="compound">detail::multi_tuple_cat</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">astrea::astro::detail::apply_nttp_template</ref>&lt; <ref refid="astro_8fwd_8hpp_1a212422f8feb9e11d4cff65025a219d74" kindref="member">CartesianStm</ref>, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">astrea::astro::detail::AllRegisteredFrames</ref> &gt;::type, typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">astrea::astro::detail::apply_nttp_template</ref>&lt; FrameIndexedTypes, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">astrea::astro::detail::AllRegisteredFrames</ref> &gt;::type... &gt;::type &gt;::type</type>
+        <definition>using astrea::astro::StmVariant =  typename detail::tuple_to_variant&lt;typename detail::multi_tuple_cat&lt;
+    typename astrea::astro::detail::apply_nttp_template&lt;CartesianStm, astrea::astro::detail::AllRegisteredFrames&gt;::type,
+    typename astrea::astro::detail::apply_nttp_template&lt;FrameIndexedTypes, astrea::astro::detail::AllRegisteredFrames&gt;::type...&gt;::type&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>StmVariant</name>
+        <qualifiedname>astrea::astro::StmVariant</qualifiedname>
+        <briefdescription>
+<para>Type alias for a variant type that can hold any of the state transition matrix types. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>FrameIndexedTypes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Additional frame-indexed state transition matrix types to include in the variant. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" line="70" column="1" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="StateTransitionMatrixRate_8hpp_1a835b3d93dfae1c5a87ae56e9898e2da3" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>template&lt; auto &gt; class...</type>
+            <declname>FrameIndexedTypes</declname>
+            <defname>FrameIndexedTypes</defname>
+          </param>
+        </templateparamlist>
+        <type>typename <ref refid="structastrea_1_1astro_1_1detail_1_1tuple__to__variant" kindref="compound">detail::tuple_to_variant</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1multi__tuple__cat" kindref="compound">detail::multi_tuple_cat</ref>&lt; typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">detail::apply_nttp_template</ref>&lt; <ref refid="astro_8fwd_8hpp_1a873be0ddb8d2095ff1cf809f6a858835" kindref="member">CartesianStmRate</ref>, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">detail::AllRegisteredFrames</ref> &gt;::type, typename <ref refid="structastrea_1_1astro_1_1detail_1_1apply__nttp__template" kindref="compound">detail::apply_nttp_template</ref>&lt; FrameIndexedTypes, <ref refid="frame__registry_8hpp_1a157b5613e68aa42f35f9525a6ad09c74" kindref="member">detail::AllRegisteredFrames</ref> &gt;::type... &gt;::type &gt;::type</type>
+        <definition>using astrea::astro::StmRateVariant =  typename detail::tuple_to_variant&lt;typename detail::multi_tuple_cat&lt;
+    typename detail::apply_nttp_template&lt;CartesianStmRate, detail::AllRegisteredFrames&gt;::type,
+    typename detail::apply_nttp_template&lt;FrameIndexedTypes, detail::AllRegisteredFrames&gt;::type...&gt;::type&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>StmRateVariant</name>
+        <qualifiedname>astrea::astro::StmRateVariant</qualifiedname>
+        <briefdescription>
+<para>Variant type for the <ref refid="classastrea_1_1astro_1_1StateTransitionMatrixRate" kindref="compound">StateTransitionMatrixRate</ref> class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" line="63" column="1" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="typedef" id="ElementMatrix_8hpp_1a2394e8d795928d7d5c8fd338fe09f113" prot="public" static="no">
         <templateparamlist>
           <param>
@@ -1036,7 +1705,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="699" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="699" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="795" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="795" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="ElementMatrix_8hpp_1adf17d6c7da9e5a1c6c6959014149533b" prot="public" static="no">
         <templateparamlist>
@@ -1062,7 +1731,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="711" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="711" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="807" column="1" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="807" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="MeanPoincare_8hpp_1a289fd3d6d5317baa40eff7ce7456ed07" prot="public" static="no">
         <type>decltype(mp_units::sqrt(std::declval&lt; SpecificAngularMomentum &gt;()))</type>
@@ -1106,7 +1775,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="56" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="56" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="57" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="57" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="OrbitalElements_8hpp_1a181e815172b8d2527c6f0a6cb2ca9187" prot="public" static="no">
         <templateparamlist>
@@ -1129,7 +1798,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="396" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="396" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="385" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="385" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="celestial__body__utilities_8hpp_1abc1664906ef8fe988225e94bdadc4e0a" prot="public" static="no">
         <type>std::tuple&lt; mp_units::quantity&lt; mp_units::si::unit_symbols::rad/(astrea::units::unit_symbols::jc *astrea::units::unit_symbols::jc)&gt;, mp_units::quantity&lt; mp_units::si::unit_symbols::rad &gt;, mp_units::quantity&lt; mp_units::si::unit_symbols::rad &gt;, mp_units::quantity&lt; mp_units::si::unit_symbols::rad/astrea::units::unit_symbols::jc &gt; &gt;</type>
@@ -1459,7 +2128,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/types/type_traits.hpp" line="27" column="1" bodyfile="astrea/astro/astro/types/type_traits.hpp" bodystart="27" bodyend="-1"/>
+        <location file="astrea/astro/astro/types/type_traits.hpp" line="29" column="1" bodyfile="astrea/astro/astro/types/type_traits.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="type__traits_8hpp_1a18515369b7041e1d5e9376c55c0533cb" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Tuples</declname>
+            <defname>Tuples</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(std::tuple_cat(std::declval&lt; Tuples &gt;()...))</type>
+        <definition>using astrea::astro::tuple_cat_type_t =  decltype(std::tuple_cat(std::declval&lt;Tuples&gt;()...))</definition>
+        <argsstring></argsstring>
+        <name>tuple_cat_type_t</name>
+        <qualifiedname>astrea::astro::tuple_cat_type_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/types/type_traits.hpp" line="32" column="1" bodyfile="astrea/astro/astro/types/type_traits.hpp" bodystart="32" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="typedefs_8hpp_1a2bf786476935f6704a4a4d09847a0057" prot="public" static="no">
         <templateparamlist>
@@ -5996,6 +6686,289 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </inbodydescription>
         <location file="astrea/astro/astro/state/attitude/Quaternion.hpp" line="740" column="1" bodyfile="astrea/astro/astro/state/attitude/Quaternion.hpp" bodystart="740" bodyend="746"/>
       </memberdef>
+      <memberdef kind="function" id="Covariance_8cpp_1a52f4c206a4a818e6a034e10b3aff22a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const Covariance &amp;covariance)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Covariance" kindref="compound">Covariance</ref> &amp;</type>
+          <declname>covariance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Covariance.cpp" line="11" column="1" bodyfile="astrea/astro/astro/state/dynamics/Covariance.cpp" bodystart="11" bodyend="15"/>
+      </memberdef>
+      <memberdef kind="function" id="CovarianceRate_8cpp_1a9f112378f6e0d328448a9d8431bb64e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const CovarianceRate &amp;covariance)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> &amp;</type>
+          <declname>covariance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" line="8" column="1" bodyfile="astrea/astro/astro/state/dynamics/CovarianceRate.cpp" bodystart="8" bodyend="12"/>
+      </memberdef>
+      <memberdef kind="function" id="Jacobian_8cpp_1aee2cd3172bfb0275ad1a70a4a8be87ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const Jacobian &amp;jacobian)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref> &amp;</type>
+          <declname>jacobian</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/Jacobian.cpp" line="17" column="1" bodyfile="astrea/astro/astro/state/dynamics/Jacobian.cpp" bodystart="17" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="function" id="StateTransitionMatrix_8cpp_1ad9f92ae5ca0dcb6edfd298c26d6cd914" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const StateTransitionMatrix &amp;stm)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref> &amp;</type>
+          <declname>stm</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" line="38" column="1" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrix.cpp" bodystart="38" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="StateTransitionMatrixRate_8cpp_1aedb889b55251b7bb669f35b382bf6b5f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const StateTransitionMatrixRate &amp;stmRate)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrixRate" kindref="compound">StateTransitionMatrixRate</ref> &amp;</type>
+          <declname>stmRate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" line="10" column="1" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="10" bodyend="14"/>
+      </memberdef>
+      <memberdef kind="function" id="StateTransitionMatrixRate_8cpp_1a5e13f23b2f37c8f0045868885dbf63e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1StateTransitionMatrix" kindref="compound">StateTransitionMatrix</ref></type>
+        <definition>StateTransitionMatrix astrea::astro::operator*</definition>
+        <argsstring>(const Time &amp;dt, const StateTransitionMatrixRate &amp;stmRate)</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::operator*</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>dt</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StateTransitionMatrixRate" kindref="compound">StateTransitionMatrixRate</ref> &amp;</type>
+          <declname>stmRate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" line="142" column="23" bodyfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.cpp" bodystart="142" bodyend="142" declfile="astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp" declline="138" declcolumn="23"/>
+      </memberdef>
+      <memberdef kind="function" id="CovarianceBase_8hpp_1a4c5ba32d29557a5d52947fdf2856b53d" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename StateArrayType</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::get_covariance_element_matrix</definition>
+        <argsstring>()</argsstring>
+        <name>get_covariance_element_matrix</name>
+        <qualifiedname>astrea::astro::get_covariance_element_matrix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="56" column="23" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="56" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="CovarianceBase_8hpp_1a0b8327771711c0df587289c52ea7f30d" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename StateArrayType</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::get_covariance_rate_element_matrix</definition>
+        <argsstring>()</argsstring>
+        <name>get_covariance_rate_element_matrix</name>
+        <qualifiedname>astrea::astro::get_covariance_rate_element_matrix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="73" column="23" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="73" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="CovarianceBase_8hpp_1abb8e80968e5441147e29dc11ad1e86a9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename State_T</type>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const CovarianceBase&lt; State_T &gt; &amp;covariance)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1CovarianceBase" kindref="compound">CovarianceBase</ref>&lt; State_T &gt; &amp;</type>
+          <declname>covariance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="329" column="8" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="329" bodyend="333"/>
+      </memberdef>
+      <memberdef kind="function" id="CovarianceBase_8hpp_1a23e08b5d01226593d8591811b3d7fb04" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename State_T</type>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const CovarianceRateBase&lt; State_T &gt; &amp;covarianceRate)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1CovarianceRateBase" kindref="compound">CovarianceRateBase</ref>&lt; State_T &gt; &amp;</type>
+          <declname>covarianceRate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/CovarianceBase.hpp" line="336" column="8" bodyfile="astrea/astro/astro/state/framework/CovarianceBase.hpp" bodystart="336" bodyend="340"/>
+      </memberdef>
+      <memberdef kind="function" id="element__matrix__concepts_8hpp_1ad0ddec5f7ee603e1d013fce1262401f1" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+          <param>
+            <type>std::size_t...</type>
+            <declname>idx</declname>
+            <defname>idx</defname>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool astrea::astro::uniform_dot_products_impl</definition>
+        <argsstring>(std::index_sequence&lt; idx... &gt;)</argsstring>
+        <name>uniform_dot_products_impl</name>
+        <qualifiedname>astrea::astro::uniform_dot_products_impl</qualifiedname>
+        <param>
+          <type>std::index_sequence&lt; idx... &gt;</type>
+        </param>
+        <briefdescription>
+<para>Helper function to check if the dot products of two <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> types are uniform. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The indices of the elements in the <ref refid="structastrea_1_1astro_1_1ElementMatrix" kindref="compound">ElementMatrix</ref> types. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the dot products are uniform, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" line="166" column="16" bodyfile="astrea/astro/astro/state/framework/element_matrix_concepts.hpp" bodystart="166" bodyend="177"/>
+      </memberdef>
       <memberdef kind="function" id="ElementMatrix_8hpp_1af7bb336351a9d4e56498fd4f06ed737e" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
@@ -6091,7 +7064,55 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="693" column="23" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="693" bodyend="696"/>
+        <location file="astrea/astro/astro/state/framework/ElementMatrix.hpp" line="789" column="23" bodyfile="astrea/astro/astro/state/framework/ElementMatrix.hpp" bodystart="789" bodyend="792"/>
+      </memberdef>
+      <memberdef kind="function" id="JacobianBase_8hpp_1a8dc07b58793b59f408ca222f5baf4986" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename StateArrayType</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::get_jacobian_partial_matrix</definition>
+        <argsstring>()</argsstring>
+        <name>get_jacobian_partial_matrix</name>
+        <qualifiedname>astrea::astro::get_jacobian_partial_matrix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para>f(s) = [f0(s), f1(s), ..., fn(s)] where fi is the ith component of the equations of motion (i.e. the partial of some state representation)</para>
+<para>df/ds = |df0/ds0, df0/ds1, ..., df0/dsn| where dfi/ds is the partial derivative of the ith component with respect to the state vector |df1/ds0, df1/ds1, ..., df1/dsn| so each column follows the pattern (dsi/dt)/dsj | ... | |dfn/ds0, dfn/ds1, ..., dfn/dsn|</para>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/JacobianBase.hpp" line="47" column="23" bodyfile="astrea/astro/astro/state/framework/JacobianBase.hpp" bodystart="47" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="JacobianBase_8hpp_1adabed169b6329a04ed7d6d1839cc7b7e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename State_T</type>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const JacobianBase&lt; State_T &gt; &amp;jacobian)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1JacobianBase" kindref="compound">JacobianBase</ref>&lt; State_T &gt; &amp;</type>
+          <declname>jacobian</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/JacobianBase.hpp" line="476" column="8" bodyfile="astrea/astro/astro/state/framework/JacobianBase.hpp" bodystart="476" bodyend="480"/>
       </memberdef>
       <memberdef kind="function" id="StateSpec_8hpp_1a000c4711360b0063bc54a5b621caf228" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>unsigned</type>
@@ -6106,6 +7127,100 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         <inbodydescription>
         </inbodydescription>
         <location file="astrea/astro/astro/state/framework/StateSpec.hpp" line="26" column="20" bodyfile="astrea/astro/astro/state/framework/StateSpec.hpp" bodystart="26" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="StmBase_8hpp_1a5229be40fdb73a0a3866ad281ec96097" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename StateArrayType</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::get_stm_element_matrix</definition>
+        <argsstring>()</argsstring>
+        <name>get_stm_element_matrix</name>
+        <qualifiedname>astrea::astro::get_stm_element_matrix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para>s = [s0, s1, ..., sn] where si is the ith component of the state vector</para>
+<para>ds/ds0 = |ds0/ds00, ds0/ds01, ..., ds0/ds0n| where dsi/ds0j is the partial derivative of the ith component with |ds1/ds00, ds1/ds01, ..., ds1/ds0n| respect to the state vector so each column follows the pattern | ... | (dsi/dt)/ds0j |dsn/ds00, dsn/ds01, ..., dsn/ds0n|</para>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="47" column="23" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="47" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="StmBase_8hpp_1a5fe878de540c453c22c36142baf994ab" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename StateArrayType</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto astrea::astro::get_stm_rate_element_matrix</definition>
+        <argsstring>()</argsstring>
+        <name>get_stm_rate_element_matrix</name>
+        <qualifiedname>astrea::astro::get_stm_rate_element_matrix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="89" column="23" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="89" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="StmBase_8hpp_1ad5a459b36d8517177715af185eb8245d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename State_T</type>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const StmBase&lt; State_T &gt; &amp;stm)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StmBase" kindref="compound">StmBase</ref>&lt; State_T &gt; &amp;</type>
+          <declname>stm</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="499" column="8" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="499" bodyend="503"/>
+      </memberdef>
+      <memberdef kind="function" id="StmBase_8hpp_1ab5270a981b79f3448e1e568e090f0e94" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename State_T</type>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const StmRateBase&lt; State_T &gt; &amp;stmRate)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1StmRateBase" kindref="compound">StmRateBase</ref>&lt; State_T &gt; &amp;</type>
+          <declname>stmRate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="506" column="8" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="506" bodyend="510"/>
       </memberdef>
       <memberdef kind="function" id="mean__element__utilities_8hpp_1a6eaee836493883ea58bbb1368f3c52a3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -6614,35 +7729,6 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </inbodydescription>
         <location file="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" line="216" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="216" bodyend="227"/>
       </memberdef>
-      <memberdef kind="function" id="Cartesian_8ipp_1a94483b3b986c09df7971bd336906fbf6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>_frame_</declname>
-            <defname>_frame_</defname>
-          </param>
-        </templateparamlist>
-        <type>std::ostream &amp;</type>
-        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
-        <argsstring>(std::ostream &amp;os, CartesianPartial&lt; _frame_ &gt; const &amp;elements)</argsstring>
-        <name>operator&lt;&lt;</name>
-        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
-        <param>
-          <type>std::ostream &amp;</type>
-          <declname>os</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1CartesianPartial" kindref="compound">CartesianPartial</ref>&lt; _frame_ &gt; const &amp;</type>
-          <declname>elements</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" line="230" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Cartesian.ipp" bodystart="230" bodyend="241"/>
-      </memberdef>
       <memberdef kind="function" id="Equinoctial_8ipp_1a764e412b765d3fea869d53f99cc85a93" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
@@ -6672,35 +7758,6 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </inbodydescription>
         <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" line="61" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="61" bodyend="72"/>
       </memberdef>
-      <memberdef kind="function" id="Equinoctial_8ipp_1a8c8ea0393beb24e8061cf5a713da63c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>_frame_</declname>
-            <defname>_frame_</defname>
-          </param>
-        </templateparamlist>
-        <type>std::ostream &amp;</type>
-        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
-        <argsstring>(std::ostream &amp;os, EquinoctialPartial&lt; _frame_ &gt; const &amp;elements)</argsstring>
-        <name>operator&lt;&lt;</name>
-        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
-        <param>
-          <type>std::ostream &amp;</type>
-          <declname>os</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1EquinoctialPartial" kindref="compound">EquinoctialPartial</ref>&lt; _frame_ &gt; const &amp;</type>
-          <declname>elements</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" line="75" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="75" bodyend="86"/>
-      </memberdef>
       <memberdef kind="function" id="Keplerian_8ipp_1a5251673c909ea5694ef70ef8b99bb817" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
@@ -6729,35 +7786,6 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         <inbodydescription>
         </inbodydescription>
         <location file="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" line="270" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="270" bodyend="281"/>
-      </memberdef>
-      <memberdef kind="function" id="Keplerian_8ipp_1aeb92a97e5cb9effb428b0640b71f72a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>_frame_</declname>
-            <defname>_frame_</defname>
-          </param>
-        </templateparamlist>
-        <type>std::ostream &amp;</type>
-        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
-        <argsstring>(std::ostream &amp;os, KeplerianPartial&lt; _frame_ &gt; const &amp;elements)</argsstring>
-        <name>operator&lt;&lt;</name>
-        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
-        <param>
-          <type>std::ostream &amp;</type>
-          <declname>os</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1KeplerianPartial" kindref="compound">KeplerianPartial</ref>&lt; _frame_ &gt; const &amp;</type>
-          <declname>elements</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" line="284" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.ipp" bodystart="284" bodyend="295"/>
       </memberdef>
       <memberdef kind="function" id="OrbitalElements_8cpp_1a9193d2edd2ee163b7d939e9bfec9dfae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::ostream &amp;</type>
@@ -6801,7 +7829,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" line="218" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="218" bodyend="222"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" line="206" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="206" bodyend="210"/>
       </memberdef>
       <memberdef kind="function" id="OrbitalElements_8cpp_1acc7df027f9a87c1883ed238640219f74" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -6826,7 +7854,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" line="233" column="6" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="233" bodyend="239" declfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" declline="516" declcolumn="6"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" line="221" column="6" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="221" bodyend="227" declfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" declline="505" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="State_8cpp_1a6264365e7fca8e49a15cc62e3ae378e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::ostream &amp;</type>
@@ -6848,7 +7876,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.cpp" line="23" column="1" bodyfile="astrea/astro/astro/state/State.cpp" bodystart="23" bodyend="29"/>
+        <location file="astrea/astro/astro/state/State.cpp" line="23" column="1" bodyfile="astrea/astro/astro/state/State.cpp" bodystart="23" bodyend="30"/>
       </memberdef>
       <memberdef kind="function" id="Earth_8hpp_1ad6b511132a5dff6691bc8a6ac40a9727" prot="public" static="no" consteval="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>

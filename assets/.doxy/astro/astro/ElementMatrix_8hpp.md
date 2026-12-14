@@ -10,12 +10,16 @@
 
 _Header file for the ElementMatrix module._ [More...](#detailed-description)
 
+* `#include <iomanip>`
+* `#include <iostream>`
 * `#include <tuple>`
 * `#include <type_traits>`
 * `#include <utility>`
 * `#include <mp-units/framework/quantity_concepts.h>`
 * `#include <mp-units/math.h>`
+* `#include <units/units.hpp>`
 * `#include <astro/state/framework/element_matrix_concepts.hpp>`
+* `#include <astro/types/type_traits.hpp>`
 
 
 

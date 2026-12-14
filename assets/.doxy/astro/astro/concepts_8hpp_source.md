@@ -77,6 +77,28 @@ concept HasGetName = requires(const T event) {
 template <typename T, typename U>
 concept IsSameUnderlyingType = std::is_same_v<std::remove_cvref_t<T>, std::remove_cvref_t<U>>;
 
+template <typename T>
+concept IsFrameAware = requires { T::frame; } && IsFrame<decltype(T::frame)>;
+
+template <typename T, auto frame>
+concept HasIntrospectionTag = requires {
+    typename T::template Self<frame>; // Check if T has a nested type Self<frame>
+};
+
+template <typename T, typename U, auto frame>
+concept IsSameDerivedTypeImpl = requires {
+    typename T::template Self<frame>;
+    typename U::template Self<frame>;
+    requires std::same_as<typename T::template Self<frame>, typename U::template Self<frame>>;
+};
+
+template <typename Derived_T, typename Derived_U>
+concept IsSameDerivedType = requires {
+    requires IsFrameAware<Derived_T> && IsFrameAware<Derived_U>;
+    requires HasIntrospectionTag<Derived_T, Derived_T::frame> && HasIntrospectionTag<Derived_U, Derived_U::frame>;
+    requires IsSameDerivedTypeImpl<Derived_T, Derived_U, Derived_T::frame>;
+};
+
 } // namespace astro
 } // namespace astrea
 ```

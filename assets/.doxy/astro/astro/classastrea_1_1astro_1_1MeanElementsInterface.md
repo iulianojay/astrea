@@ -86,11 +86,6 @@ _Base class for mean orbital element sets._ [More...](#detailed-description)
 |  Derived\_T & | [**operator/=**](#function-operator_5) (const T & scalar) <br>_Division assignment by a scalar._  |
 
 
-## Public Static Functions
-
-| Type | Name |
-| ---: | :--- |
-|  Derived\_T | [**from\_double\_vector**](#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create mean elements from a std::vector of doubles._  |
 
 
 
@@ -733,42 +728,6 @@ inline Derived_T & astrea::astro::MeanElementsInterface::operator/= (
 **Returns:**
 
 A reference to the modified elements. 
-
-
-
-
-
-        
-
-<hr>
-## Public Static Functions Documentation
-
-
-
-
-### function from\_double\_vector 
-
-_Create mean elements from a std::vector of doubles._ 
-```C++
-static inline Derived_T astrea::astro::MeanElementsInterface::from_double_vector (
-    const std::vector< double > & vec
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `vec` The std::vector&lt;double&gt; to convert. 
-
-
-
-**Returns:**
-
-The mean elements represented by the vector. 
 
 
 

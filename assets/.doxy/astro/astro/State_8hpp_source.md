@@ -11,6 +11,7 @@
 
 #pragma once
 
+#include "dynamics/StateTransitionMatrix.hpp"
 #include <iosfwd>
 #include <optional>
 
@@ -18,6 +19,7 @@
 #include <astro/state/UserDefinedState.hpp>
 #include <astro/state/attitude/Attitude.hpp>
 #include <astro/state/attitude/Quaternion.hpp>
+#include <astro/state/dynamics.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
 #include <astro/systems/celestial_body_utilities.hpp>
 #include <astro/systems/system_utilities.hpp>
@@ -40,12 +42,14 @@ class State {
         const OrbitalElements& elements,
         const Date& epoch,
         const std::optional<Attitude>& attitude                 = std::nullopt,
-        const std::optional<UserDefinedState>& userDefinedState = std::nullopt
+        const std::optional<UserDefinedState>& userDefinedState = std::nullopt,
+        const std::optional<Covariance>& covariance             = std::nullopt
     ) :
         _elements(elements),
         _epoch(epoch),
         _attitude(attitude),
-        _userDefinedState(userDefinedState)
+        _userDefinedState(userDefinedState),
+        _covariance(covariance)
     {
     }
 
@@ -54,12 +58,14 @@ class State {
         const T& elements,
         const Date& epoch,
         const std::optional<Attitude>& attitude                 = std::nullopt,
-        const std::optional<UserDefinedState>& userDefinedState = std::nullopt
+        const std::optional<UserDefinedState>& userDefinedState = std::nullopt,
+        const std::optional<Covariance>& covariance             = std::nullopt
     ) :
         _elements(elements.template in_frame<frames::primary>(epoch, astrea::astro::get_mu<T::frame.origin>())),
         _epoch(epoch),
         _attitude(attitude),
-        _userDefinedState(userDefinedState)
+        _userDefinedState(userDefinedState),
+        _covariance(covariance)
     {
     }
 
@@ -74,6 +80,10 @@ class State {
     const Date& get_epoch() const { return _epoch; }
 
     const std::optional<UserDefinedState>& get_user_defined_state() const { return _userDefinedState; }
+
+    const std::optional<StateTransitionMatrix>& get_stm() const { return _stm; }
+
+    const std::optional<Covariance>& get_covariance() const { return _covariance; }
 
     GravParam get_mu() const
     {
@@ -159,17 +169,29 @@ class State {
 
     void set_user_defined_state(const UserDefinedState& userDefinedState) { _userDefinedState = userDefinedState; }
 
+    void set_stm(const StateTransitionMatrix& stm) { _stm = stm; }
+
+    void set_covariance(const Covariance& covariance) { _covariance = covariance; }
+
     bool has_attitude() const { return _attitude.has_value(); }
 
     bool has_user_defined_state() const { return _userDefinedState.has_value(); }
 
+    bool has_stm() const { return _stm.has_value(); }
+
+    bool has_covariance() const { return _covariance.has_value(); }
+
     State interpolate(const Time& thisTime, const Time& otherTime, const State& other, const Time& targetTime) const;
+
+    void initialize_stm() { _stm = StateTransitionMatrix::identity(*this); }
 
   private:
     OrbitalElements _elements; 
     Date _epoch; 
     std::optional<Attitude> _attitude;                 
     std::optional<UserDefinedState> _userDefinedState; 
+    std::optional<Covariance> _covariance;             
+    std::optional<StateTransitionMatrix> _stm;         
 
     std::vector<double> force_to_double_vector() const
     {
@@ -182,10 +204,12 @@ class State {
             const auto& userDefinedVector = _userDefinedState->force_to_double_vector();
             retval.insert(retval.end(), userDefinedVector.begin(), userDefinedVector.end());
         }
+        if (_covariance.has_value()) {
+            const auto& covarianceVector = _covariance->force_to_double_vector();
+            retval.insert(retval.end(), covarianceVector.begin(), covarianceVector.end());
+        }
         return retval;
     }
-
-    State from_double_vector(const std::vector<double>& vec, const std::size_t idx) const;
 
     State operator+(const State& other) const;
 
@@ -215,18 +239,35 @@ class StatePartial {
         const Date& epoch,
         const OrbitalElementPartials& elementPartials,
         const std::optional<AttitudePartials>& attitudePartial                = std::nullopt,
-        const std::optional<UserDefinedStatePartial>& userDefinedStatePartial = std::nullopt
+        const std::optional<UserDefinedStatePartial>& userDefinedStatePartial = std::nullopt,
+        const std::optional<StateTransitionMatrixRate>& stmRate               = std::nullopt,
+        const std::optional<CovarianceRate>& covarianceRate                   = std::nullopt
     ) :
         _epoch(epoch),
         _elementPartials(elementPartials),
         _attitudePartial(attitudePartial),
-        _userDefinedStatePartial(userDefinedStatePartial)
+        _userDefinedStatePartial(userDefinedStatePartial),
+        _stmRate(stmRate),
+        _covarianceRate(covarianceRate)
     {
     }
 
     State operator*(const Time& time) const;
 
     const Date& get_epoch() const { return _epoch; }
+
+    const OrbitalElementPartials& get_element_partials() const { return _elementPartials; }
+
+    const std::optional<AttitudePartials>& get_attitude_partial() const { return _attitudePartial; }
+
+    const std::optional<UserDefinedStatePartial>& get_user_defined_state_partial() const
+    {
+        return _userDefinedStatePartial;
+    }
+
+    const std::optional<StateTransitionMatrixRate>& get_stm_rate() const { return _stmRate; }
+
+    const std::optional<CovarianceRate>& get_covariance_rate() const { return _covarianceRate; }
 
     std::vector<double> force_to_double_vector() const
     {
@@ -239,6 +280,14 @@ class StatePartial {
             const auto& userDefinedVector = _userDefinedStatePartial->force_to_double_vector();
             retval.insert(retval.end(), userDefinedVector.begin(), userDefinedVector.end());
         }
+        if (_stmRate.has_value()) {
+            const auto& stmRateVector = _stmRate->force_to_double_vector();
+            retval.insert(retval.end(), stmRateVector.begin(), stmRateVector.end());
+        }
+        if (_covarianceRate.has_value()) {
+            const auto& covarianceRateVector = _covarianceRate->force_to_double_vector();
+            retval.insert(retval.end(), covarianceRateVector.begin(), covarianceRateVector.end());
+        }
         return retval;
     }
 
@@ -247,6 +296,8 @@ class StatePartial {
     OrbitalElementPartials _elementPartials; 
     std::optional<AttitudePartials> _attitudePartial; 
     std::optional<UserDefinedStatePartial> _userDefinedStatePartial; 
+    std::optional<StateTransitionMatrixRate> _stmRate; 
+    std::optional<CovarianceRate> _covarianceRate; 
 };
 
 } // namespace astro

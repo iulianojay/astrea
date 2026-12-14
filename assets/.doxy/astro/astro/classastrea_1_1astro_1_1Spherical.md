@@ -162,13 +162,6 @@ See [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularEle
 |  [**RadiusVector**](namespaceastrea_1_1astro.md#typedef-radiusvector)&lt; \_frame\_ &gt; | [**to\_body\_fixed**](#function-to_body_fixed) (const Distance & range, const Angle & inclination, const Angle & azimuth) <br>_Convert spherical coordinates to a body-fixed radius vector._  |
 
 
-## Public Static Functions inherited from astrea::astro::AngularElementsInterface
-
-See [astrea::astro::AngularElementsInterface](classastrea_1_1astro_1_1AngularElementsInterface.md)
-
-| Type | Name |
-| ---: | :--- |
-|  Derived\_T | [**from\_double\_vector**](classastrea_1_1astro_1_1AngularElementsInterface.md#function-from_double_vector) (const std::vector&lt; double &gt; & vec) <br>_Create a Derived\_T from a std::vector of doubles._  |
 
 
 

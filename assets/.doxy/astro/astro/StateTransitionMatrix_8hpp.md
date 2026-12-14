@@ -4,16 +4,25 @@
 
 
 
-[**FileList**](files.md) **>** [**astrea**](dir_b5324400686b7cece921533bb760c87a.md) **>** [**astro**](dir_1d4dcf10fc541574a93624f5c09a3d6f.md) **>** [**astro**](dir_84db6e3c60e44147f5214c05dc45afc2.md) **>** [**propagation**](dir_55ae0edd352c6621ebfa1115f28a0fff.md) **>** [**equations\_of\_motion**](dir_0a1395a4617b025941a2198784f446c5.md) **>** [**StateTransitionMatrix.hpp**](StateTransitionMatrix_8hpp.md)
+[**FileList**](files.md) **>** [**astrea**](dir_b5324400686b7cece921533bb760c87a.md) **>** [**astro**](dir_1d4dcf10fc541574a93624f5c09a3d6f.md) **>** [**astro**](dir_84db6e3c60e44147f5214c05dc45afc2.md) **>** [**state**](dir_cf1a4d8122645f8636e977da512a043c.md) **>** [**dynamics**](dir_4e88cb67f7603239f452bda8b6a29bc7.md) **>** [**StateTransitionMatrix.hpp**](StateTransitionMatrix_8hpp.md)
 
 [Go to the source code of this file](StateTransitionMatrix_8hpp_source.md)
 
 _Header file for the StateTransitionMatrix class._ [More...](#detailed-description)
 
+* `#include <iosfwd>`
 * `#include <variant>`
-* `#include <mp-units/concepts.h>`
 * `#include <units/units.hpp>`
 * `#include <astro/astro.fwd.hpp>`
+* `#include <astro/frames/definitions/frame_registry.hpp>`
+* `#include <astro/frames/framework/frame_concepts.hpp>`
+* `#include <astro/state/framework/StmBase.hpp>`
+* `#include <astro/state/orbital_elements/Cartesian.hpp>`
+* `#include <astro/state/orbital_elements/Equinoctial.hpp>`
+* `#include <astro/state/orbital_elements/Keplerian.hpp>`
+* `#include <astro/types/concepts.hpp>`
+* `#include <astro/types/type_traits.hpp>`
+* `#include <astro/types/variant_util.hpp>`
 
 
 
@@ -39,7 +48,7 @@ _Header file for the StateTransitionMatrix class._ [More...](#detailed-descripti
 
 | Type | Name |
 | ---: | :--- |
-| class | [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) <br> |
+| class | [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) <br>_Wrapper class representing a state transition matrix (STM)._  |
 
 
 
@@ -123,5 +132,5 @@ This file is part of Astrea. Astrea is free software: you can redistribute it an
     
 
 ------------------------------
-The documentation for this class was generated from the following file `astrea/astro/astro/propagation/equations_of_motion/StateTransitionMatrix.hpp`
+The documentation for this class was generated from the following file `astrea/astro/astro/state/dynamics/StateTransitionMatrix.hpp`
 

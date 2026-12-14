@@ -3,7 +3,7 @@
   <compounddef id="classastrea_1_1astro_1_1KeplerianPartial" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::KeplerianPartial</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1OrbitalElementsInterface" prot="public" virt="non-virtual">astrea::astro::OrbitalElementsInterface&lt; KeplerianPartial&lt; _frame_ &gt;, Velocity, UnitlessPerTime, AngularVelocity, AngularVelocity, AngularVelocity, AngularVelocity &gt;</basecompoundref>
-    <includes refid="Keplerian_8hpp" local="no">Keplerian.hpp</includes>
+    <includes refid="KeplerianPartial_8hpp" local="no">KeplerianPartial.hpp</includes>
     <templateparamlist>
       <param>
         <type>IsFrame auto</type>
@@ -25,7 +25,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="321" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="321" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/partials/KeplerianPartial.hpp" line="44" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/partials/KeplerianPartial.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -43,28 +43,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="328" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="328" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/partials/KeplerianPartial.hpp" line="61" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/partials/KeplerianPartial.hpp" bodystart="61" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
-      <memberdef kind="friend" id="classastrea_1_1astro_1_1KeplerianPartial_1a2a5692561d60cda0438647f732be24ab" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>IsFrame auto</type>
-            <declname>frame</declname>
-            <defname>frame</defname>
-          </param>
-        </templateparamlist>
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1KeplerianPartial_1add8f0685730a5573b0da8b6578a4b2c9" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::ostream &amp;</type>
         <definition>std::ostream &amp; operator&lt;&lt;</definition>
-        <argsstring>(std::ostream &amp;, KeplerianPartial&lt; frame &gt; const &amp;)</argsstring>
+        <argsstring>(std::ostream &amp;os, KeplerianPartial const &amp;elements)</argsstring>
         <name>operator&lt;&lt;</name>
         <qualifiedname>astrea::astro::KeplerianPartial::operator&lt;&lt;</qualifiedname>
         <param>
           <type>std::ostream &amp;</type>
+          <declname>os</declname>
         </param>
         <param>
-          <type><ref refid="classastrea_1_1astro_1_1KeplerianPartial_1ac118c5bf5a107248bec64e6fa4c37165" kindref="member">KeplerianPartial</ref>&lt; <ref refid="classastrea_1_1astro_1_1KeplerianPartial_1a815973acd7d27190ec59ccf272a66bda" kindref="member">frame</ref> &gt; const &amp;</type>
+          <type><ref refid="classastrea_1_1astro_1_1KeplerianPartial_1ac118c5bf5a107248bec64e6fa4c37165" kindref="member">KeplerianPartial</ref> const &amp;</type>
+          <declname>elements</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -72,7 +67,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="325" column="12"/>
+        <location file="astrea/astro/astro/state/orbital_elements/partials/KeplerianPartial.hpp" line="47" column="12" bodyfile="astrea/astro/astro/state/orbital_elements/partials/KeplerianPartial.hpp" bodystart="47" bodyend="58"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -90,7 +85,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="336" column="5"/>
+        <location file="astrea/astro/astro/state/orbital_elements/partials/KeplerianPartial.hpp" line="69" column="5"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -126,7 +121,7 @@
         <link refid="classastrea_1_1astro_1_1OrbitalElementsInterface"/>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" line="318" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Keplerian.hpp" bodystart="319" bodyend="337"/>
+    <location file="astrea/astro/astro/state/orbital_elements/partials/KeplerianPartial.hpp" line="41" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/partials/KeplerianPartial.hpp" bodystart="42" bodyend="70"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ab3ef3325507b334245c21810322c4900" prot="protected" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>_elements</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ade07ac140f0423628115f9dd239f10a3" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>ArrayType</name></member>
@@ -136,7 +131,6 @@
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1add3164a042276e0c7ae0247e6503eaec" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>force_to_element_array</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0dd56910a8fb22554df3c550fc4e133f" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>force_to_tuple</name></member>
       <member refid="classastrea_1_1astro_1_1KeplerianPartial_1a815973acd7d27190ec59ccf272a66bda" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>frame</name></member>
-      <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a0291b27fb804232f2ed889fb84745a95" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>from_double_vector</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1ae9a95174d5a37868fe4d4bfbcf7961e9" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1af3a2d7595b06cd3ce474cb45b075deab" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>get</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3834ac20ea1b672132e8f47a82bda2c3" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>interpolate</name></member>
@@ -152,7 +146,7 @@
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a96f4fdab9465c9cad3e498874805b13a" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>operator/</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a42c24b6337c6becdf2342fff8daa419c" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>operator/</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a6d88b727236db2bbd6cb1d286efa4d21" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>operator/=</name></member>
-      <member refid="classastrea_1_1astro_1_1KeplerianPartial_1a2a5692561d60cda0438647f732be24ab" prot="private" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1KeplerianPartial_1add8f0685730a5573b0da8b6578a4b2c9" prot="private" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>operator&lt;&lt;</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a3571e49a244b03792fca3f913e4e303a" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>operator=</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a135c8fa3c247b3f750577ffb29c1f78e" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>operator=</name></member>
       <member refid="classastrea_1_1astro_1_1OrbitalElementsInterface_1a8a2566f5e62207b0e91227020bcd0bec" prot="public" virt="non-virtual"><scope>astrea::astro::KeplerianPartial</scope><name>operator=</name></member>

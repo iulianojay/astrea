@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="conceptastrea_1_1astro_1_1IsSameDerivedType" kind="concept">
+    <compoundname>astrea::astro::IsSameDerivedType</compoundname>
+    <includes refid="concepts_8hpp" local="no">concepts.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Derived_T</type>
+      </param>
+      <param>
+        <type>typename Derived_U</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename Derived_T, typename Derived_U&gt;
+concept <ref refid="conceptastrea_1_1astro_1_1IsSameDerivedType" kindref="compound">astrea::astro::IsSameDerivedType</ref> =  requires {
+    requires IsFrameAware&lt;Derived_T&gt; &amp;&amp; IsFrameAware&lt;Derived_U&gt;;
+    requires HasIntrospectionTag&lt;Derived_T, Derived_T::frame&gt; &amp;&amp; HasIntrospectionTag&lt;Derived_U, Derived_U::frame&gt;;
+    requires IsSameDerivedTypeImpl&lt;Derived_T, Derived_U, Derived_T::frame&gt;;
+}    </initializer>
+    <briefdescription>
+<para>Concept to check if two CTRP types have the same derived type. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Derived_T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first derived type to check. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Derived_U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second derived type to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/types/concepts.hpp" line="182" column="1"/>
+  </compounddef>
+</doxygen>

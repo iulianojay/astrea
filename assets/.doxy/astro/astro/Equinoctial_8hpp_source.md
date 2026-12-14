@@ -34,6 +34,7 @@ class Equinoctial
 
   public:
     static constexpr auto frame = _frame_; 
+
     template <IsFrame auto F>
     using Self = Equinoctial<F>; // For introspection
     using BaseType::BaseType;    // Inherit constructors from the base class
@@ -92,23 +93,6 @@ class Equinoctial
         const Cartesian<target_frame> cartInTargetFrame = cartInThisFrame.template in_frame<target_frame>(epoch);
         return Equinoctial<target_frame>(cartInTargetFrame, mu);
     }
-};
-
-template <IsFrame auto _frame_>
-class EquinoctialPartial
-    : public OrbitalElementsInterface<EquinoctialPartial<_frame_>, Velocity, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, AngularVelocity> {
-
-    using BaseType =
-        OrbitalElementsInterface<EquinoctialPartial<_frame_>, Velocity, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, AngularVelocity>;
-
-    template <IsFrame auto frame>
-    friend std::ostream& operator<<(std::ostream&, EquinoctialPartial<frame> const&);
-
-  public:
-    static constexpr auto frame = _frame_; 
-    using BaseType::BaseType;
-
-    EquinoctialPartial() = default;
 };
 
 } // namespace astro

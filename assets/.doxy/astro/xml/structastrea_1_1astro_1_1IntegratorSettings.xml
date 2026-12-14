@@ -115,17 +115,34 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="56" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="56" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1IntegratorSettings_1ac8d108b361f3fbad5496ac43ed69b549" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::IntegratorSettings::propagateStm</definition>
+        <argsstring></argsstring>
+        <name>propagateStm</name>
+        <qualifiedname>astrea::astro::IntegratorSettings::propagateStm</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>Flag to indicate whether to propagate the <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> Transition Matrix (STM). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="57" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="49" column="1" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="49" bodyend="57"/>
+    <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="49" column="1" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="49" bodyend="58"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1IntegratorSettings_1ac02b0c02be043e623d377d1557e68619" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>absTol</name></member>
       <member refid="structastrea_1_1astro_1_1IntegratorSettings_1abc0bffb36815f76e4d015f1029a39064" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>fixedTimeStep</name></member>
       <member refid="structastrea_1_1astro_1_1IntegratorSettings_1a7eb6862ecd10744226b670bde028049b" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>initialTimeStep</name></member>
       <member refid="structastrea_1_1astro_1_1IntegratorSettings_1abb88c247d40d6f4d5925b4b30ec4cf7c" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>itMax</name></member>
+      <member refid="structastrea_1_1astro_1_1IntegratorSettings_1ac8d108b361f3fbad5496ac43ed69b549" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>propagateStm</name></member>
       <member refid="structastrea_1_1astro_1_1IntegratorSettings_1aea6aad66db642340ad08ea16d3517612" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>relTol</name></member>
       <member refid="structastrea_1_1astro_1_1IntegratorSettings_1afd98ce9f4592de116b2a546df214d165" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>stepMethod</name></member>
       <member refid="structastrea_1_1astro_1_1IntegratorSettings_1a46b2b297cfa41da339ea5de23541ebd5" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>useFixedStep</name></member>
