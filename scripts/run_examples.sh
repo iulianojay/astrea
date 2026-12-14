@@ -1,6 +1,6 @@
 #!/bin/bash
 
-example_files=$(find ./astrea -type f -path "**/examples/**/bin/*")
+example_files=$(find ./examples -type f -path "**/bin/*")
 
 for filepath in $example_files; do
     file=$(basename "$filepath")

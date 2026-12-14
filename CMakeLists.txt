@@ -45,6 +45,10 @@ include(cmake/standard_project_settings.cmake)
 # Get code
 add_subdirectory(astrea)
 
+if(${BUILD_EXAMPLES})
+    add_subdirectory(examples)
+endif()
+
 # Package config
 include(CMakePackageConfigHelpers)
 configure_package_config_file(
