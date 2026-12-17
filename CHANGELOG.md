@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- [CHORE]: Bump pymdown-extensions from 13.1.2 to 14.0 in the all-deps group ([#241](../../pull/241))
 - [FEATURE] (#60) covariance propagation ([#239](../../pull/239))
 - [IMPROVEMENT] Exact access windows and Trace performance, outputs and docs (#0) ([#238](../../pull/238))
 - [BUGFIX] Throw on failed Date string parsing (#0) ([#236](../../pull/236))
