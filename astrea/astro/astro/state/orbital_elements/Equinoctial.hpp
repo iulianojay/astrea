@@ -97,10 +97,7 @@ class Equinoctial
      * @param elements The Cartesian elements to convert.
      * @param sys The astrodynamics system context for conversion.
      */
-    Equinoctial(const Cartesian<_frame_>& elements, const GravParam& mu) :
-        Equinoctial(Keplerian<_frame_>(elements, mu), mu)
-    {
-    }
+    Equinoctial(const Cartesian<_frame_>& elements, const GravParam& mu);
 
     /**
      * @brief Default destructor for Equinoctial.
