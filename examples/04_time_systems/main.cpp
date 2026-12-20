@@ -26,8 +26,8 @@ using mp_units::si::unit_symbols::s;
 
 int main()
 {
-    // Astrea handles time by piggbacking ontop of mp-units time systems
-    // combined with a modified version of Howard Hinnant's julian date clock.
+    // Astrea handles time by piggybacking on top of mp-units time systems
+    // combined with a slightly modified version of Howard Hinnant's julian date clock.
 
     // The default Date is J2000
     const Date date;
@@ -57,7 +57,7 @@ int main()
     // Users can also convert to other clock types manually
     auto highResClockTime = date.in_clock<std::chrono::high_resolution_clock>();
 
-    // The Date class also seemlessly integrates with mp-units time quantities and std::chrono duration shortcuts.
+    // The Date class also seamlessly integrates with mp-units time quantities and std::chrono duration shortcuts.
     std::cout << "One day after J2000: " << date + 1.0 * day << std::endl;
     std::cout << "3 minutes and 7 seconds before J2000: " << date - 7.0 * s - minutes(3.0) << std::endl;
 

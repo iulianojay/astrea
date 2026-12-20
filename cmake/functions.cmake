@@ -101,7 +101,7 @@ function(build_benchmarks CURRENT_PROJECT BENCHMARK_FILES HELPER_HDRS HELPER_SRC
 endfunction()
 
 # Example build function
-function(build_examples CURRENT_PROJECT EXAMPLE_FILES)
+function(build_examples EXAMPLE_FILES)
 
     foreach(EXAMPLE_FILE ${EXAMPLE_FILES})
 
@@ -115,7 +115,7 @@ function(build_examples CURRENT_PROJECT EXAMPLE_FILES)
         if (NOT MSVC)
             target_compile_options (${EXAMPLE_NAME} PUBLIC -Wno-parentheses -Wno-unused-but-set-variable -Wno-unused-variable -Wno-unused-local-typedefs)
         endif()
-        target_link_libraries  (${EXAMPLE_NAME} PUBLIC ${CURRENT_PROJECT}_shared)
+        target_link_libraries  (${EXAMPLE_NAME} PUBLIC astrea::astrea)
 
     endforeach(EXAMPLE_FILE ${EXAMPLE_FILES})
 
