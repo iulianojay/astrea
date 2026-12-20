@@ -31,6 +31,7 @@
 #include <math/interpolation.hpp>
 
 #include <astro/frames/definitions/transformations.hpp>
+#include <astro/state/orbital_elements/Cartesian.hpp>
 #include <astro/state/orbital_elements/Keplerian.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <astro/types/typedefs.hpp>
@@ -40,10 +41,52 @@ namespace astrea {
 namespace astro {
 
 template <IsFrame auto _frame_>
+Equinoctial<_frame_>::Equinoctial(const Cartesian<_frame_>& elements, const GravParam& mu)
+{
+    // Walker, M. J. H., B. Ireland, and J. Owens, “A Set of Modified Equinoctial Orbit Elements,” Celestial Mechanics, 36(4), 409–419 (1985)
+
+    using namespace mp_units;
+    using namespace mp_units::si;
+
+    const auto r = elements.get_position();
+    const auto v = elements.get_velocity();
+
+    const auto h      = r.cross(v);
+    const auto hHat   = h.direction();
+    const auto eccVec = v.cross(h) / mu - r.direction();
+
+    // Semilatus rectum
+    get_semilatus() = pow<2>(h.norm()) / mu;
+
+    // Non-dimensionalized parameters
+    const auto hHatX = hHat.get_x();
+    const auto hHatY = hHat.get_y();
+    const auto hHatZ = hHat.get_z();
+
+    get_k() = hHatX / (1.0 * one + hHatZ);
+    get_h() = -hHatY / (1.0 * one + hHatZ);
+
+    const auto sFactor = 1.0 * one + pow<2>(get_h()) + pow<2>(get_k());
+
+    const auto fx   = 1.0 * one - pow<2>(get_k()) + pow<2>(get_h());
+    const auto fy   = 2.0 * get_h() * get_k();
+    const auto fz   = -2.0 * get_k();
+    const auto fHat = Direction<_frame_>(fx, fy, fz) / sFactor;
+
+    const auto gx   = 2.0 * get_h() * get_k();
+    const auto gy   = 1.0 * one + pow<2>(get_k()) - pow<2>(get_h());
+    const auto gz   = 2.0 * get_h();
+    const auto gHat = Direction<_frame_>(gx, gy, gz) / sFactor;
+
+    get_f()              = eccVec.dot(fHat);
+    get_g()              = eccVec.dot(gHat);
+    get_true_longitude() = wrap_angle(atan2(r.dot(gHat), r.dot(fHat)));
+}
+
+template <IsFrame auto _frame_>
 Equinoctial<_frame_>::Equinoctial(const Keplerian<_frame_>& elements, const GravParam& mu)
 {
     using namespace mp_units;
-    using namespace mp_units::si;
     using namespace mp_units::si;
 
     // Get r and v

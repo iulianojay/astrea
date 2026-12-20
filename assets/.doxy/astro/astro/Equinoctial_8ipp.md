@@ -17,6 +17,7 @@
 * `#include <mp-units/systems/si/math.h>`
 * `#include <math/interpolation.hpp>`
 * `#include <astro/frames/definitions/transformations.hpp>`
+* `#include <astro/state/orbital_elements/Cartesian.hpp>`
 * `#include <astro/state/orbital_elements/Keplerian.hpp>`
 * `#include <astro/systems/system_utilities.hpp>`
 * `#include <astro/types/typedefs.hpp>`

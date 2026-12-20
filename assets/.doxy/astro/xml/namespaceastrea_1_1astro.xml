@@ -7756,7 +7756,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" line="61" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="61" bodyend="72"/>
+        <location file="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" line="104" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/Equinoctial.ipp" bodystart="104" bodyend="115"/>
       </memberdef>
       <memberdef kind="function" id="Keplerian_8ipp_1a5251673c909ea5694ef70ef8b99bb817" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>

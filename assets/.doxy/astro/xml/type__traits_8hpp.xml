@@ -159,9 +159,9 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="92" relation="include">
-        </childnode>
         <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
         </childnode>
       </node>
       <node id="71">
@@ -729,9 +729,9 @@
         </childnode>
         <childnode refid="84" relation="include">
         </childnode>
-        <childnode refid="93" relation="include">
-        </childnode>
         <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
         </childnode>
         <childnode refid="105" relation="include">
         </childnode>
@@ -776,7 +776,7 @@
         <childnode refid="75" relation="include">
         </childnode>
       </node>
-      <node id="94">
+      <node id="88">
         <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp</label>
         <link refid="MeanEquinoctial_8ipp_source"/>
         <childnode refid="79" relation="include">
@@ -800,7 +800,7 @@
         <childnode refid="77" relation="include">
         </childnode>
       </node>
-      <node id="88">
+      <node id="92">
         <label>astrea/astro/astro/state/mean_elements/MeanKeplerian.ipp</label>
         <link refid="MeanKeplerian_8ipp_source"/>
         <childnode refid="80" relation="include">
@@ -816,7 +816,7 @@
         <childnode refid="68" relation="include">
         </childnode>
       </node>
-      <node id="90">
+      <node id="94">
         <label>astrea/astro/astro/state/mean_elements/MeanMotionKeplerian.ipp</label>
         <link refid="MeanMotionKeplerian_8ipp_source"/>
         <childnode refid="81" relation="include">
@@ -840,12 +840,12 @@
         <childnode refid="77" relation="include">
         </childnode>
       </node>
-      <node id="89">
+      <node id="93">
         <label>astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp</label>
         <link refid="mean__element__conversions_8hpp"/>
-        <childnode refid="88" relation="include">
+        <childnode refid="92" relation="include">
         </childnode>
-        <childnode refid="90" relation="include">
+        <childnode refid="94" relation="include">
         </childnode>
       </node>
       <node id="67">
@@ -893,18 +893,20 @@
         </childnode>
         <childnode refid="86" relation="include">
         </childnode>
+        <childnode refid="90" relation="include">
+        </childnode>
         <childnode refid="95" relation="include">
         </childnode>
         <childnode refid="96" relation="include">
         </childnode>
       </node>
-      <node id="91">
+      <node id="89">
         <label>astrea/astro/astro/state/orbital_elements/Cartesian.ipp</label>
         <link refid="Cartesian_8ipp_source"/>
         <childnode refid="84" relation="include">
         </childnode>
       </node>
-      <node id="93">
+      <node id="87">
         <label>astrea/astro/astro/state/orbital_elements/Equinoctial.hpp</label>
         <link refid="Equinoctial_8hpp"/>
         <childnode refid="31" relation="include">
@@ -915,24 +917,24 @@
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
-        <childnode refid="94" relation="include">
+        <childnode refid="88" relation="include">
         </childnode>
         <childnode refid="85" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="86" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
         <childnode refid="95" relation="include">
         </childnode>
       </node>
-      <node id="92">
+      <node id="86">
         <label>astrea/astro/astro/state/orbital_elements/Equinoctial.ipp</label>
         <link refid="Equinoctial_8ipp_source"/>
-        <childnode refid="93" relation="include">
+        <childnode refid="87" relation="include">
         </childnode>
       </node>
-      <node id="87">
+      <node id="91">
         <label>astrea/astro/astro/state/orbital_elements/Keplerian.hpp</label>
         <link refid="Keplerian_8hpp"/>
         <childnode refid="9" relation="include">
@@ -945,27 +947,27 @@
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
-        <childnode refid="88" relation="include">
+        <childnode refid="92" relation="include">
         </childnode>
-        <childnode refid="89" relation="include">
+        <childnode refid="93" relation="include">
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
         <childnode refid="85" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="92" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
         <childnode refid="95" relation="include">
         </childnode>
         <childnode refid="96" relation="include">
         </childnode>
       </node>
-      <node id="86">
+      <node id="90">
         <label>astrea/astro/astro/state/orbital_elements/Keplerian.ipp</label>
         <link refid="Keplerian_8ipp_source"/>
-        <childnode refid="87" relation="include">
+        <childnode refid="91" relation="include">
         </childnode>
       </node>
       <node id="95">
@@ -1073,9 +1075,9 @@
         </childnode>
         <childnode refid="65" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="92" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
         <childnode refid="97" relation="include">
         </childnode>

@@ -372,7 +372,7 @@ Available for mean element theories with an osculating conversion. Include [**Me
 
 _Constructs an_ [_**Equinoctial**_](classastrea_1_1astro_1_1Equinoctial.md) _object from_[_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _elements._
 ```C++
-inline astrea::astro::Equinoctial::Equinoctial (
+astrea::astro::Equinoctial::Equinoctial (
     const Cartesian < _frame_ > & elements,
     const GravParam & mu
 ) 

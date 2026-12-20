@@ -511,6 +511,8 @@
         </childnode>
         <childnode refid="64" relation="include">
         </childnode>
+        <childnode refid="108" relation="include">
+        </childnode>
         <childnode refid="1" relation="include">
         </childnode>
         <childnode refid="100" relation="include">
@@ -1340,7 +1342,7 @@
         <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="86">
+      <node id="89">
         <label>astrea/astro/astro/frames/definitions/defined_rotations_earth.hpp</label>
         <link refid="defined__rotations__earth_8hpp"/>
         <childnode refid="52" relation="include">
@@ -1382,7 +1384,7 @@
         <childnode refid="69" relation="include">
         </childnode>
       </node>
-      <node id="88">
+      <node id="91">
         <label>astrea/astro/astro/frames/definitions/frame_registry.hpp</label>
         <link refid="frame__registry_8hpp"/>
         <childnode refid="52" relation="include">
@@ -1397,25 +1399,25 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="89" relation="include">
+        <childnode refid="92" relation="include">
         </childnode>
-        <childnode refid="79" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
       </node>
-      <node id="87">
+      <node id="90">
         <label>astrea/astro/astro/frames/definitions/transformations.hpp</label>
         <link refid="transformations_8hpp"/>
         <childnode refid="52" relation="include">
         </childnode>
         <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="88" relation="include">
+        <childnode refid="91" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="90" relation="include">
-        </childnode>
         <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
         </childnode>
       </node>
       <node id="74">
@@ -1620,16 +1622,16 @@
         <childnode refid="63" relation="include">
         </childnode>
       </node>
-      <node id="84">
+      <node id="87">
         <label>astrea/astro/astro/propagation/force_models/LegendreCache.hpp</label>
         <link refid="LegendreCache_8hpp"/>
         <childnode refid="21" relation="include">
         </childnode>
       </node>
-      <node id="83">
+      <node id="86">
         <label>astrea/astro/astro/propagation/force_models/LegendreCache.ipp</label>
         <link refid="LegendreCache_8ipp_source"/>
-        <childnode refid="84" relation="include">
+        <childnode refid="87" relation="include">
         </childnode>
       </node>
       <node id="19">
@@ -1838,7 +1840,7 @@
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="89">
+      <node id="92">
         <label>astrea/astro/astro/state/dynamics/StateTransitionMatrixRate.hpp</label>
         <link refid="StateTransitionMatrixRate_8hpp"/>
         <childnode refid="7" relation="include">
@@ -1888,7 +1890,7 @@
         <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="92">
+      <node id="80">
         <label>astrea/astro/astro/state/mean_elements/MeanEquinoctial.ipp</label>
         <link refid="MeanEquinoctial_8ipp_source"/>
         <childnode refid="36" relation="include">
@@ -2005,9 +2007,11 @@
         </childnode>
         <childnode refid="78" relation="include">
         </childnode>
-        <childnode refid="79" relation="include">
+        <childnode refid="81" relation="include">
         </childnode>
-        <childnode refid="80" relation="include">
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
         </childnode>
       </node>
       <node id="76">
@@ -2016,7 +2020,7 @@
         <childnode refid="77" relation="include">
         </childnode>
       </node>
-      <node id="91">
+      <node id="79">
         <label>astrea/astro/astro/state/orbital_elements/Equinoctial.hpp</label>
         <link refid="Equinoctial_8hpp"/>
         <childnode refid="6" relation="include">
@@ -2027,21 +2031,21 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="92" relation="include">
+        <childnode refid="80" relation="include">
         </childnode>
         <childnode refid="44" relation="include">
         </childnode>
         <childnode refid="76" relation="include">
         </childnode>
-        <childnode refid="78" relation="include">
+        <childnode refid="81" relation="include">
         </childnode>
-        <childnode refid="79" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
       </node>
-      <node id="90">
+      <node id="78">
         <label>astrea/astro/astro/state/orbital_elements/Equinoctial.ipp</label>
         <link refid="Equinoctial_8ipp_source"/>
-        <childnode refid="91" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -2067,20 +2071,20 @@
         </childnode>
         <childnode refid="76" relation="include">
         </childnode>
-        <childnode refid="90" relation="include">
+        <childnode refid="78" relation="include">
         </childnode>
-        <childnode refid="79" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
-        <childnode refid="80" relation="include">
+        <childnode refid="83" relation="include">
         </childnode>
       </node>
-      <node id="78">
+      <node id="81">
         <label>astrea/astro/astro/state/orbital_elements/Keplerian.ipp</label>
         <link refid="Keplerian_8ipp_source"/>
         <childnode refid="1" relation="include">
         </childnode>
       </node>
-      <node id="79">
+      <node id="82">
         <label>astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp</label>
         <link refid="OrbitalElements_8hpp"/>
         <childnode refid="58" relation="include">
@@ -2112,7 +2116,7 @@
         <childnode refid="44" relation="include">
         </childnode>
       </node>
-      <node id="81">
+      <node id="84">
         <label>astrea/astro/astro/systems.hpp</label>
         <link refid="systems_8hpp"/>
         <childnode refid="4" relation="include">
@@ -2120,32 +2124,32 @@
         <childnode refid="45" relation="include">
         </childnode>
       </node>
-      <node id="82">
+      <node id="85">
         <label>astrea/astro/astro/systems/celestial_bodies.hpp</label>
         <link refid="celestial__bodies_8hpp"/>
-        <childnode refid="83" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="81" relation="include">
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+      </node>
+      <node id="83">
+        <label>astrea/astro/astro/systems/default_celestial_body_orbits.hpp</label>
+        <link refid="default__celestial__body__orbits_8hpp"/>
+        <childnode refid="84" relation="include">
         </childnode>
         <childnode refid="85" relation="include">
         </childnode>
       </node>
-      <node id="80">
-        <label>astrea/astro/astro/systems/default_celestial_body_orbits.hpp</label>
-        <link refid="default__celestial__body__orbits_8hpp"/>
-        <childnode refid="81" relation="include">
-        </childnode>
-        <childnode refid="82" relation="include">
-        </childnode>
-      </node>
-      <node id="85">
+      <node id="88">
         <label>astrea/astro/astro/systems/system_utilities.hpp</label>
         <link refid="system__utilities_8hpp_source"/>
-        <childnode refid="86" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="87" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
@@ -2163,9 +2167,9 @@
         </childnode>
         <childnode refid="76" relation="include">
         </childnode>
-        <childnode refid="90" relation="include">
+        <childnode refid="78" relation="include">
         </childnode>
-        <childnode refid="81" relation="include">
+        <childnode refid="84" relation="include">
         </childnode>
       </node>
     </invincdepgraph>

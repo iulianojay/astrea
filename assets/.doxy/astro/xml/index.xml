@@ -4292,6 +4292,10 @@
   </compound>
   <compound refid="transformations_8hpp" kind="file"><name>transformations.hpp</name>
   </compound>
+  <compound refid="frames_2framework_8hpp" kind="file"><name>framework.hpp</name>
+  </compound>
+  <compound refid="state_2framework_8hpp" kind="file"><name>framework.hpp</name>
+  </compound>
   <compound refid="Axis_8hpp" kind="file"><name>Axis.hpp</name>
   </compound>
   <compound refid="BodyFixedFrame_8hpp" kind="file"><name>BodyFixedFrame.hpp</name>
@@ -4533,10 +4537,6 @@
   <compound refid="StateTransitionMatrixRate_8cpp" kind="file"><name>StateTransitionMatrixRate.cpp</name>
   </compound>
   <compound refid="StateTransitionMatrixRate_8hpp" kind="file"><name>StateTransitionMatrixRate.hpp</name>
-  </compound>
-  <compound refid="frames_2framework_8hpp" kind="file"><name>framework.hpp</name>
-  </compound>
-  <compound refid="state_2framework_8hpp" kind="file"><name>framework.hpp</name>
   </compound>
   <compound refid="AngularElementsInterface_8hpp" kind="file"><name>AngularElementsInterface.hpp</name>
   </compound>

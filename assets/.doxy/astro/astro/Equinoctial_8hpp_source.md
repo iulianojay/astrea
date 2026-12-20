@@ -53,10 +53,7 @@ class Equinoctial
         requires(has_osculating_conversion(theory))
     Equinoctial(const MeanEquinoctial<_frame_, theory>& elements, const GravParam& mu);
 
-    Equinoctial(const Cartesian<_frame_>& elements, const GravParam& mu) :
-        Equinoctial(Keplerian<_frame_>(elements, mu), mu)
-    {
-    }
+    Equinoctial(const Cartesian<_frame_>& elements, const GravParam& mu);
 
     ~Equinoctial() = default;
 
