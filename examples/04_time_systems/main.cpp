@@ -45,7 +45,6 @@ int main()
     std::cout << "Julian Day Number: " << date.jdn() << std::endl;
     std::cout << "Modified Julian Date: " << date.mjd() << std::endl;
     std::cout << "GMST: " << date.gmst() << std::endl;
-    std::cout << "UT1: " << date.ut1() << std::endl;
 
     // Convert to various clock types
     const auto julianDate = date.jd();
