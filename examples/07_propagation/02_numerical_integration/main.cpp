@@ -27,8 +27,8 @@ using mp_units::si::unit_symbols::s;
 
 int main()
 {
-    // Astrea hosts it's own Integrator. While many numerical integrators exist, with far more robust implementations,
-    // Astrea's integrator is designed specifically for directly integrating the strongly typed element sets that Astrea
+    // Astrea hosts its own Integrator. While many numerical integrators exist, with far more robust implementations,
+    // Astrea's integrator is designed specifically for directly integrating the strongly-typed element sets that Astrea
     // uses. This was to avoid hidden numerical errors, rounding issues, or possible implicit unit conversions. As such,
     // the integration process is less complete, and more difficult to work with, but more transparent, and more extensible.
     // For most users, integration will be no more difficult than that when using a more sophisticated integration library.
@@ -40,7 +40,7 @@ int main()
 
     // Including attitude will automatically trigger kinematic eoms during propagation. This is meant to be used with a
     // control model to propagate attitude states, but can be used without one if you just want the kinematic effects.
-    // If you simple want to model a local orbital frame, you don't need to include attitude dyanmics! You can just
+    // If you simply want to model a local orbital frame, you don't need to include attitude dynamics! You can just
     // model the effects in your custom forces, eoms, or in your vehicle model.
     /*
     const BodyQuaternion attitude{ 1.0, 0.0, 0.0, 0.0 }; // Identity quaternion - no rotation

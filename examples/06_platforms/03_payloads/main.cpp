@@ -43,7 +43,7 @@ struct MyPayloadParameters : public PayloadParameters {
     Mass _mass;
 };
 
-// The payload uses CRTP to generate an "interface" that provides more generic container-like methods for the platform.
+// The payload uses CRTP to generate an interface that provides more generic container-like methods for the platform.
 // This comes with the drawbacks of nasty pointers, lifetime issues, structural requirements for parent objects, and a
 // wash of other annoying things. For now, it works, but it will likely be redesigned in the future.
 struct MyPayload : public Payload<MyPayload, MyPayloadParameters> {
@@ -83,8 +83,7 @@ int main()
     MySpacecraft spacecraft;
     spacecraft.attach_payload({ 100.0 * kg });
     spacecraft.attach_payload({ 200.0 * kg });
-    const auto payloads = spacecraft.get_payloads();
-    for (const auto& payload : payloads) {
+    for (const auto& payload : spacecraft.get_payloads()) {
         std::cout << "Payload ID: " << payload.get_id() << ", Mass: " << payload.get_mass(State()) << std::endl;
     }
     return 0;

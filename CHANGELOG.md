@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - [FEATURE] Added direct cartesian to equinoctial conversion (#5) ([#243](../../pull/243))
+- [IMPROVEMENT] Move examples folders to root (#0) ([#242](../../pull/242))
 - [FEATURE] (#60) covariance propagation ([#239](../../pull/239))
 - [IMPROVEMENT] Exact access windows and Trace performance, outputs and docs (#0) ([#238](../../pull/238))
 - [BUGFIX] Throw on failed Date string parsing (#0) ([#236](../../pull/236))

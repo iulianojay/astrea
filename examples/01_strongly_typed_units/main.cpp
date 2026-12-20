@@ -25,12 +25,12 @@ using mp_units::si::unit_symbols::s;
 
 int main()
 {
-    // Astrea relies on the mp-units library to handle units. This allows for strong typing of physical quantities,
-    // and compile-time unit checking, while also forcing developers to be explicit about units. This process helps
-    // avoid hard-to-see coversion issues, implicit units declarations, and inconsistencies in rounding and precision.
+    // Astrea relies on the mp-units (https://github.com/mpusz/mp-units) library to handle units. This allows for strong typing of physical quantities,
+    // and compile-time unit checking while forcing developers to be explicit about units. This process helps
+    // avoid hard-to-see conversion issues, implicit units declarations, and inconsistencies in rounding and precision.
 
     // In general, the mp-units library is highly generalized for any united quantity, but Astrea uses simple type
-    // wrappers for consistency and convenience. These definitions are held in <units/typedefs.hpp>.
+    // wrappers for consistency and convenience. These definitions are held in the units subfolder.
     quantity<s> t = 1.0 * s; // mp-units explicit style
     Time time     = 1.0 * s; // Astrea implicit style
 
