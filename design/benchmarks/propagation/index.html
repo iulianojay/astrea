@@ -15,6 +15,10 @@
         <link rel="canonical" href="https://iulianojay.github.io/astrea/design/benchmarks/propagation/">
       
       
+        <link rel="prev" href="../../nasa_6dof_report/nasa_6dof_report/">
+      
+      
+        <link rel="next" href="../../../astro/links/">
       
       
         
@@ -348,10 +352,12 @@ You're not viewing the latest version.
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../../" class="md-tabs__link">
           
   
@@ -1650,6 +1656,8 @@ You're not viewing the latest version.
       
   
   
+    
+  
   
   
     
@@ -1675,14 +1683,17 @@ You're not viewing the latest version.
     
     
       
+        
+        
+      
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -1704,13 +1715,13 @@ You're not viewing the latest version.
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1766,34 +1777,6 @@ You're not viewing the latest version.
     
   
     Architecture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../performance.md" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Performance
   
 
     
@@ -1886,6 +1869,164 @@ You're not viewing the latest version.
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#twobody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TwoBody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#j2meanvop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        J2MeanVop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keplerianvop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KeplerianVop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#equinoctialvop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EquinoctialVop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cowellsmethod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CowellsMethod
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -6554,13 +6695,17 @@ You're not viewing the latest version.
 
 
 <h1 id="propagation-benchmarks">Propagation Benchmarks<a class="headerlink" href="#propagation-benchmarks" title="Permanent link">&para;</a></h1>
-<p><em>Report generated on November 07, 2026 at 13:02:11</em></p>
-<p><em>Run on <strong>DESKTOP-CK5675I</strong> — 16 CPUs @ 3800 MHz — 2026-11-07T12:58:06+02:00</em></p>
+<p><em>Report generated on December 20, 2026 at 16:36:21</em></p>
+<p><em>Run on <strong>DESKTOP-CK5675I</strong> — 6 CPUs @ 3800 MHz — 2026-12-20T16:34:23+02:00</em></p>
 <p>This report presents the propagation benchmark results for Astrea's orbital propagation suite.
 Benchmarks are run using <a href="https://github.com/google/benchmark">Google Benchmark</a> and cover all
 supported equations of motion (EOM) types across a range of force model configurations and
 propagation durations. Results are generated automatically by <code>scripts/run_benchmarks.sh</code>.</p>
-<p>Propagation times benchmarked: <strong>97 min</strong> (~1 orbit), <strong>1440 min</strong> (1 day), <strong>10080 min</strong> (1 week).</p>
+<p>Propagation times benchmarked: <strong>97 min</strong> (~1 orbit), <strong>1440 min</strong> (1 day).
+Run Configurations<sup>†</sup>:
+- Gravity: 2-body, 20x20, 70x70
+- Perturbations: Drag, N-Body, Solar Radiation Pressure (SRP), All</p>
+<p><sup>†</sup> <em>Two body and J2 mean propagation ignore perturbations, so are only benchmarked against the propagation times</em></p>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -6574,33 +6719,33 @@ propagation durations. Results are generated automatically by <code>scripts/run_
 <tbody>
 <tr>
 <td>TwoBody</td>
-<td>4</td>
-<td>0.4110</td>
-<td>7.0272</td>
+<td>2</td>
+<td>0.4984</td>
+<td>7.5957</td>
 </tr>
 <tr>
 <td>J2MeanVop</td>
-<td>4</td>
-<td>0.0332</td>
-<td>0.0472</td>
+<td>2</td>
+<td>0.0344</td>
+<td>0.0417</td>
 </tr>
 <tr>
 <td>KeplerianVop</td>
-<td>60</td>
-<td>2.1371</td>
-<td>17086.8694</td>
+<td>30</td>
+<td>17.1983</td>
+<td>5406.6252</td>
 </tr>
 <tr>
 <td>EquinoctialVop</td>
-<td>60</td>
-<td>1.2711</td>
-<td>2648.9369</td>
+<td>30</td>
+<td>0.5308</td>
+<td>784.9987</td>
 </tr>
 <tr>
 <td>CowellsMethod</td>
-<td>60</td>
-<td>91.4459</td>
-<td>9513.1281</td>
+<td>30</td>
+<td>3.5629</td>
+<td>2761.6325</td>
 </tr>
 </tbody>
 </table>
@@ -6622,27 +6767,15 @@ propagation durations. Results are generated automatically by <code>scripts/run_
 <tbody>
 <tr>
 <td>97</td>
-<td>0.4614</td>
-<td>0.4343</td>
-<td>1,612</td>
-</tr>
-<tr>
-<td>97</td>
-<td>0.4110</td>
-<td>0.3867</td>
-<td>1,814</td>
+<td>0.4984</td>
+<td>0.4984</td>
+<td>1,388</td>
 </tr>
 <tr>
 <td>1440</td>
-<td>7.0272</td>
-<td>6.6144</td>
-<td>106</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>6.3783</td>
-<td>6.0019</td>
-<td>117</td>
+<td>7.5957</td>
+<td>7.5956</td>
+<td>92</td>
 </tr>
 </tbody>
 </table>
@@ -6663,27 +6796,15 @@ propagation durations. Results are generated automatically by <code>scripts/run_
 <tbody>
 <tr>
 <td>97</td>
-<td>0.0332</td>
-<td>0.0312</td>
-<td>22,496</td>
-</tr>
-<tr>
-<td>97</td>
-<td>0.0336</td>
-<td>0.0316</td>
-<td>22,188</td>
+<td>0.0344</td>
+<td>0.0344</td>
+<td>20,429</td>
 </tr>
 <tr>
 <td>1440</td>
-<td>0.0472</td>
-<td>0.0445</td>
-<td>15,772</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>0.0416</td>
-<td>0.0391</td>
-<td>17,908</td>
+<td>0.0417</td>
+<td>0.0417</td>
+<td>16,713</td>
 </tr>
 </tbody>
 </table>
@@ -6708,480 +6829,240 @@ propagation durations. Results are generated automatically by <code>scripts/run_
 <td>97</td>
 <td>2</td>
 <td>None</td>
-<td>2.3008</td>
-<td>2.1656</td>
-<td>323</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>None</td>
-<td>2.1371</td>
-<td>2.0112</td>
-<td>351</td>
+<td>17.1983</td>
+<td>17.1978</td>
+<td>41</td>
 </tr>
 <tr>
 <td>97</td>
 <td>2</td>
 <td>Drag</td>
-<td>698.4320</td>
-<td>657.5066</td>
+<td>298.8561</td>
+<td>298.8459</td>
+<td>2</td>
+</tr>
+<tr>
+<td>97</td>
+<td>2</td>
+<td>N-Body</td>
+<td>19.7093</td>
+<td>19.7088</td>
+<td>36</td>
+</tr>
+<tr>
+<td>97</td>
+<td>2</td>
+<td>SRP</td>
+<td>24.4225</td>
+<td>24.4217</td>
+<td>29</td>
+</tr>
+<tr>
+<td>97</td>
+<td>2</td>
+<td>Drag, N-Body, SRP</td>
+<td>349.9056</td>
+<td>349.8864</td>
+<td>2</td>
+</tr>
+<tr>
+<td>97</td>
+<td>20</td>
+<td>None</td>
+<td>40.4447</td>
+<td>40.4444</td>
+<td>17</td>
+</tr>
+<tr>
+<td>97</td>
+<td>20</td>
+<td>Drag</td>
+<td>579.0462</td>
+<td>579.0329</td>
 <td>1</td>
 </tr>
 <tr>
 <td>97</td>
-<td>2</td>
-<td>Drag</td>
-<td>466.5897</td>
-<td>438.9363</td>
-<td>2</td>
+<td>20</td>
+<td>N-Body</td>
+<td>47.5706</td>
+<td>47.5689</td>
+<td>15</td>
 </tr>
 <tr>
 <td>97</td>
-<td>2</td>
-<td>N-Body</td>
-<td>217.2980</td>
-<td>204.5124</td>
-<td>3</td>
+<td>20</td>
+<td>SRP</td>
+<td>47.9217</td>
+<td>47.9214</td>
+<td>15</td>
 </tr>
 <tr>
 <td>97</td>
-<td>2</td>
-<td>N-Body</td>
-<td>121.9633</td>
-<td>114.8230</td>
+<td>20</td>
+<td>Drag, N-Body, SRP</td>
+<td>623.4559</td>
+<td>623.4432</td>
+<td>1</td>
+</tr>
+<tr>
+<td>97</td>
+<td>70</td>
+<td>None</td>
+<td>123.2800</td>
+<td>123.2728</td>
 <td>6</td>
 </tr>
 <tr>
 <td>97</td>
-<td>2</td>
-<td>SRP</td>
-<td>258.1571</td>
-<td>242.8620</td>
-<td>3</td>
+<td>70</td>
+<td>Drag</td>
+<td>728.7478</td>
+<td>728.7267</td>
+<td>1</td>
 </tr>
 <tr>
 <td>97</td>
-<td>2</td>
-<td>SRP</td>
-<td>139.2224</td>
-<td>131.0167</td>
+<td>70</td>
+<td>N-Body</td>
+<td>131.1529</td>
+<td>131.1500</td>
 <td>5</td>
 </tr>
 <tr>
 <td>97</td>
-<td>2</td>
-<td>Drag, N-Body, SRP</td>
-<td>890.4306</td>
-<td>836.4354</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>Drag, N-Body, SRP</td>
-<td>565.6476</td>
-<td>531.3566</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>None</td>
-<td>594.9175</td>
-<td>559.8461</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>None</td>
-<td>329.0066</td>
-<td>309.6280</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag</td>
-<td>1671.4972</td>
-<td>1572.7467</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag</td>
-<td>1051.3031</td>
-<td>990.0778</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>N-Body</td>
-<td>596.4902</td>
-<td>561.3608</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>N-Body</td>
-<td>344.7473</td>
-<td>324.3607</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>SRP</td>
-<td>624.3861</td>
-<td>587.3611</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>SRP</td>
-<td>343.4172</td>
-<td>322.6593</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag, N-Body, SRP</td>
-<td>1731.5805</td>
-<td>1629.0436</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag, N-Body, SRP</td>
-<td>1114.7919</td>
-<td>1048.0080</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>None</td>
-<td>850.7279</td>
-<td>800.9215</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>None</td>
-<td>463.0693</td>
-<td>436.6540</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>Drag</td>
-<td>2108.9699</td>
-<td>1983.9980</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>Drag</td>
-<td>1295.0651</td>
-<td>1221.6301</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>N-Body</td>
-<td>856.0032</td>
-<td>805.7472</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>N-Body</td>
-<td>466.5116</td>
-<td>438.8725</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
 <td>70</td>
 <td>SRP</td>
-<td>869.0257</td>
-<td>817.5881</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>SRP</td>
-<td>478.0976</td>
-<td>450.0793</td>
-<td>2</td>
+<td>133.0585</td>
+<td>132.6840</td>
+<td>5</td>
 </tr>
 <tr>
 <td>97</td>
 <td>70</td>
 <td>Drag, N-Body, SRP</td>
-<td>2172.5115</td>
-<td>2053.0637</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>Drag, N-Body, SRP</td>
-<td>1359.3621</td>
-<td>1282.0601</td>
+<td>756.1286</td>
+<td>756.1021</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>None</td>
-<td>3.0355</td>
-<td>2.8566</td>
-<td>245</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>None</td>
-<td>2.5356</td>
-<td>2.3862</td>
-<td>295</td>
+<td>167.9510</td>
+<td>167.9442</td>
+<td>4</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>Drag</td>
-<td>4443.5976</td>
-<td>4181.3198</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>Drag</td>
-<td>2728.1811</td>
-<td>2566.0206</td>
+<td>2870.9857</td>
+<td>2870.8874</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>N-Body</td>
-<td>1783.6476</td>
-<td>1678.6125</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>N-Body</td>
-<td>1005.2252</td>
-<td>942.5667</td>
-<td>1</td>
+<td>199.6751</td>
+<td>199.6577</td>
+<td>4</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>SRP</td>
-<td>2496.7674</td>
-<td>2343.7292</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>SRP</td>
-<td>1335.4852</td>
-<td>1256.7992</td>
-<td>1</td>
+<td>227.2367</td>
+<td>227.2186</td>
+<td>3</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>Drag, N-Body, SRP</td>
-<td>8446.4139</td>
-<td>7934.0996</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>Drag, N-Body, SRP</td>
-<td>5319.8816</td>
-<td>5005.5780</td>
+<td>3366.0708</td>
+<td>3364.3495</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>None</td>
-<td>4340.4941</td>
-<td>4085.9713</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>None</td>
-<td>2429.7301</td>
-<td>2290.9542</td>
-<td>1</td>
+<td>259.6113</td>
+<td>259.6054</td>
+<td>3</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>Drag</td>
-<td>12341.4735</td>
-<td>11614.6491</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>Drag</td>
-<td>7628.1755</td>
-<td>7183.2152</td>
+<td>3641.9621</td>
+<td>3640.0896</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>N-Body</td>
-<td>4303.5059</td>
-<td>4050.0809</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>N-Body</td>
-<td>2482.4371</td>
-<td>2334.7707</td>
-<td>1</td>
+<td>298.6511</td>
+<td>298.6473</td>
+<td>2</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>SRP</td>
-<td>4496.3149</td>
-<td>4230.0642</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>SRP</td>
-<td>2583.8282</td>
-<td>2430.6139</td>
-<td>1</td>
+<td>305.4404</td>
+<td>305.4331</td>
+<td>2</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>Drag, N-Body, SRP</td>
-<td>12358.5325</td>
-<td>11621.8265</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>Drag, N-Body, SRP</td>
-<td>7814.2239</td>
-<td>7354.1330</td>
+<td>3792.8273</td>
+<td>3791.0882</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>None</td>
-<td>6739.3704</td>
-<td>6342.0005</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>None</td>
-<td>3678.3593</td>
-<td>3460.5084</td>
+<td>894.7261</td>
+<td>894.6867</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>Drag</td>
-<td>17086.8694</td>
-<td>16070.7624</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>Drag</td>
-<td>10428.1226</td>
-<td>9820.0220</td>
+<td>5284.1910</td>
+<td>5282.4891</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>N-Body</td>
-<td>6708.3392</td>
-<td>6315.8986</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>N-Body</td>
-<td>3687.0688</td>
-<td>3468.2431</td>
+<td>941.0777</td>
+<td>941.0444</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>SRP</td>
-<td>6902.2336</td>
-<td>6502.3148</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>SRP</td>
-<td>3731.4369</td>
-<td>3512.8519</td>
+<td>958.5753</td>
+<td>958.5493</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>Drag, N-Body, SRP</td>
-<td>17009.4143</td>
-<td>16003.0118</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>Drag, N-Body, SRP</td>
-<td>10326.6535</td>
-<td>9714.5208</td>
+<td>5406.6252</td>
+<td>5406.4558</td>
 <td>1</td>
 </tr>
 </tbody>
@@ -7207,480 +7088,240 @@ propagation durations. Results are generated automatically by <code>scripts/run_
 <td>97</td>
 <td>2</td>
 <td>None</td>
-<td>2.2663</td>
-<td>2.1332</td>
-<td>329</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>None</td>
-<td>1.2844</td>
-<td>1.2087</td>
-<td>583</td>
+<td>0.5308</td>
+<td>0.5307</td>
+<td>1,318</td>
 </tr>
 <tr>
 <td>97</td>
 <td>2</td>
 <td>Drag</td>
-<td>15.0716</td>
-<td>14.1886</td>
-<td>49</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>Drag</td>
-<td>9.7221</td>
-<td>9.1434</td>
-<td>74</td>
+<td>17.1051</td>
+<td>17.1047</td>
+<td>41</td>
 </tr>
 <tr>
 <td>97</td>
 <td>2</td>
 <td>N-Body</td>
-<td>8.7212</td>
-<td>8.2077</td>
-<td>85</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>N-Body</td>
-<td>5.0614</td>
-<td>4.7654</td>
-<td>149</td>
+<td>0.5843</td>
+<td>0.5842</td>
+<td>1,202</td>
 </tr>
 <tr>
 <td>97</td>
 <td>2</td>
 <td>SRP</td>
-<td>2.2815</td>
-<td>2.1463</td>
-<td>327</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>SRP</td>
-<td>1.2711</td>
-<td>1.1962</td>
-<td>584</td>
+<td>0.5699</td>
+<td>0.5699</td>
+<td>1,228</td>
 </tr>
 <tr>
 <td>97</td>
 <td>2</td>
 <td>Drag, N-Body, SRP</td>
-<td>25.7472</td>
-<td>24.2110</td>
-<td>29</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>Drag, N-Body, SRP</td>
-<td>16.1337</td>
-<td>15.1796</td>
-<td>46</td>
+<td>17.1673</td>
+<td>17.1668</td>
+<td>41</td>
 </tr>
 <tr>
 <td>97</td>
 <td>20</td>
 <td>None</td>
-<td>41.6570</td>
-<td>39.2011</td>
-<td>18</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>None</td>
-<td>23.1911</td>
-<td>21.8237</td>
-<td>32</td>
+<td>1.3759</td>
+<td>1.3759</td>
+<td>508</td>
 </tr>
 <tr>
 <td>97</td>
 <td>20</td>
 <td>Drag</td>
-<td>120.9694</td>
-<td>113.8355</td>
-<td>6</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag</td>
-<td>75.5162</td>
-<td>71.1180</td>
-<td>10</td>
+<td>33.7682</td>
+<td>33.7672</td>
+<td>21</td>
 </tr>
 <tr>
 <td>97</td>
 <td>20</td>
 <td>N-Body</td>
-<td>41.9064</td>
-<td>39.4386</td>
-<td>18</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>N-Body</td>
-<td>24.1552</td>
-<td>22.7284</td>
-<td>31</td>
+<td>1.4794</td>
+<td>1.4794</td>
+<td>473</td>
 </tr>
 <tr>
 <td>97</td>
 <td>20</td>
 <td>SRP</td>
-<td>41.8380</td>
-<td>39.3604</td>
-<td>18</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>SRP</td>
-<td>23.9768</td>
-<td>22.5641</td>
-<td>31</td>
+<td>1.4598</td>
+<td>1.4598</td>
+<td>481</td>
 </tr>
 <tr>
 <td>97</td>
 <td>20</td>
 <td>Drag, N-Body, SRP</td>
-<td>121.7541</td>
-<td>114.5367</td>
-<td>6</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag, N-Body, SRP</td>
-<td>75.8126</td>
-<td>71.3394</td>
-<td>10</td>
+<td>34.0576</td>
+<td>34.0564</td>
+<td>21</td>
 </tr>
 <tr>
 <td>97</td>
 <td>70</td>
 <td>None</td>
-<td>71.3306</td>
-<td>67.1558</td>
-<td>10</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>None</td>
-<td>40.1631</td>
-<td>37.8668</td>
-<td>18</td>
+<td>7.8958</td>
+<td>7.8958</td>
+<td>89</td>
 </tr>
 <tr>
 <td>97</td>
 <td>70</td>
 <td>Drag</td>
-<td>181.8079</td>
-<td>171.0337</td>
-<td>4</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>Drag</td>
-<td>112.2202</td>
-<td>105.8577</td>
-<td>7</td>
+<td>52.9394</td>
+<td>52.9344</td>
+<td>13</td>
 </tr>
 <tr>
 <td>97</td>
 <td>70</td>
 <td>N-Body</td>
-<td>71.7617</td>
-<td>67.5704</td>
-<td>10</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>N-Body</td>
-<td>38.6539</td>
-<td>36.3662</td>
-<td>19</td>
+<td>8.0377</td>
+<td>8.0376</td>
+<td>86</td>
 </tr>
 <tr>
 <td>97</td>
 <td>70</td>
 <td>SRP</td>
-<td>69.9852</td>
-<td>65.8577</td>
-<td>11</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>SRP</td>
-<td>38.6554</td>
-<td>36.3902</td>
-<td>19</td>
+<td>8.1291</td>
+<td>8.1290</td>
+<td>86</td>
 </tr>
 <tr>
 <td>97</td>
 <td>70</td>
 <td>Drag, N-Body, SRP</td>
-<td>177.9770</td>
-<td>167.4150</td>
-<td>4</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>Drag, N-Body, SRP</td>
-<td>111.7132</td>
-<td>105.3510</td>
-<td>7</td>
+<td>54.8591</td>
+<td>54.8576</td>
+<td>13</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>None</td>
-<td>2.9886</td>
-<td>2.8125</td>
-<td>249</td>
+<td>6.7033</td>
+<td>6.7033</td>
+<td>105</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
+<td>Drag</td>
+<td>211.1721</td>
+<td>211.1702</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1440</td>
+<td>2</td>
+<td>N-Body</td>
+<td>7.3417</td>
+<td>7.3416</td>
+<td>96</td>
+</tr>
+<tr>
+<td>1440</td>
+<td>2</td>
+<td>SRP</td>
+<td>7.2167</td>
+<td>7.2166</td>
+<td>97</td>
+</tr>
+<tr>
+<td>1440</td>
+<td>2</td>
+<td>Drag, N-Body, SRP</td>
+<td>213.6233</td>
+<td>213.6175</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1440</td>
+<td>20</td>
 <td>None</td>
-<td>1.6828</td>
-<td>1.5837</td>
-<td>441</td>
+<td>19.7306</td>
+<td>19.7292</td>
+<td>36</td>
 </tr>
 <tr>
 <td>1440</td>
-<td>2</td>
+<td>20</td>
 <td>Drag</td>
-<td>85.2438</td>
-<td>80.2067</td>
-<td>9</td>
+<td>484.8019</td>
+<td>484.7748</td>
+<td>2</td>
 </tr>
 <tr>
 <td>1440</td>
-<td>2</td>
-<td>Drag</td>
-<td>54.5761</td>
-<td>51.3299</td>
-<td>14</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
+<td>20</td>
 <td>N-Body</td>
-<td>68.5564</td>
-<td>64.5213</td>
-<td>11</td>
+<td>21.3992</td>
+<td>21.3980</td>
+<td>33</td>
 </tr>
 <tr>
 <td>1440</td>
-<td>2</td>
-<td>N-Body</td>
-<td>38.1109</td>
-<td>35.8576</td>
-<td>19</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
+<td>20</td>
 <td>SRP</td>
-<td>24.7145</td>
-<td>23.2168</td>
-<td>30</td>
+<td>21.0007</td>
+<td>20.9994</td>
+<td>34</td>
 </tr>
 <tr>
 <td>1440</td>
-<td>2</td>
-<td>SRP</td>
-<td>12.6413</td>
-<td>11.8964</td>
-<td>59</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
+<td>20</td>
 <td>Drag, N-Body, SRP</td>
-<td>201.2159</td>
-<td>189.0164</td>
-<td>4</td>
+<td>487.3355</td>
+<td>487.3294</td>
+<td>2</td>
 </tr>
 <tr>
 <td>1440</td>
-<td>2</td>
-<td>Drag, N-Body, SRP</td>
-<td>125.7246</td>
-<td>118.3076</td>
+<td>70</td>
+<td>None</td>
+<td>115.6833</td>
+<td>115.6811</td>
 <td>6</td>
 </tr>
 <tr>
 <td>1440</td>
-<td>20</td>
-<td>None</td>
-<td>599.0993</td>
-<td>564.0341</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>None</td>
-<td>336.0379</td>
-<td>316.8426</td>
-<td>2</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>Drag</td>
-<td>1707.5891</td>
-<td>1610.3170</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>Drag</td>
-<td>1061.0724</td>
-<td>999.0869</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>N-Body</td>
-<td>601.6254</td>
-<td>566.2200</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>N-Body</td>
-<td>365.7864</td>
-<td>344.1372</td>
-<td>2</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>SRP</td>
-<td>591.4483</td>
-<td>556.4010</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>SRP</td>
-<td>344.1440</td>
-<td>323.8645</td>
-<td>2</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>Drag, N-Body, SRP</td>
-<td>1713.4483</td>
-<td>1612.1044</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>Drag, N-Body, SRP</td>
-<td>1063.1238</td>
-<td>1002.3685</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>None</td>
-<td>1038.7535</td>
-<td>977.8328</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>None</td>
-<td>560.9592</td>
-<td>527.7595</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
 <td>70</td>
 <td>Drag</td>
-<td>2648.9369</td>
-<td>2492.4591</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>Drag</td>
-<td>1602.6350</td>
-<td>1507.9144</td>
+<td>784.9987</td>
+<td>783.3983</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>N-Body</td>
-<td>1042.7557</td>
-<td>981.0002</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>N-Body</td>
-<td>564.9442</td>
-<td>531.6475</td>
-<td>1</td>
+<td>117.7470</td>
+<td>117.7452</td>
+<td>6</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>SRP</td>
-<td>1043.5162</td>
-<td>981.5273</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>SRP</td>
-<td>564.6604</td>
-<td>531.5801</td>
-<td>1</td>
+<td>116.8256</td>
+<td>116.8247</td>
+<td>6</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>Drag, N-Body, SRP</td>
-<td>2634.2523</td>
-<td>2485.2591</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>Drag, N-Body, SRP</td>
-<td>1610.3070</td>
-<td>1513.8931</td>
+<td>781.8503</td>
+<td>781.8079</td>
 <td>1</td>
 </tr>
 </tbody>
@@ -7706,480 +7347,240 @@ propagation durations. Results are generated automatically by <code>scripts/run_
 <td>97</td>
 <td>2</td>
 <td>None</td>
-<td>162.9126</td>
-<td>153.3431</td>
-<td>5</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>None</td>
-<td>92.6540</td>
-<td>87.2008</td>
-<td>8</td>
+<td>3.5629</td>
+<td>3.5628</td>
+<td>196</td>
 </tr>
 <tr>
 <td>97</td>
 <td>2</td>
 <td>Drag</td>
-<td>483.4682</td>
-<td>455.1288</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>Drag</td>
-<td>304.5124</td>
-<td>286.4116</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>N-Body</td>
-<td>164.2280</td>
-<td>154.5640</td>
+<td>134.6178</td>
+<td>134.6134</td>
 <td>5</td>
 </tr>
 <tr>
 <td>97</td>
 <td>2</td>
 <td>N-Body</td>
-<td>92.1539</td>
-<td>86.7587</td>
-<td>8</td>
+<td>3.9703</td>
+<td>3.9702</td>
+<td>177</td>
 </tr>
 <tr>
 <td>97</td>
 <td>2</td>
 <td>SRP</td>
-<td>164.7121</td>
-<td>154.9527</td>
+<td>3.8932</td>
+<td>3.8931</td>
+<td>180</td>
+</tr>
+<tr>
+<td>97</td>
+<td>2</td>
+<td>Drag, N-Body, SRP</td>
+<td>136.0801</td>
+<td>136.0721</td>
 <td>5</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>SRP</td>
-<td>91.4459</td>
-<td>86.0520</td>
-<td>8</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>Drag, N-Body, SRP</td>
-<td>484.7636</td>
-<td>455.7337</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>2</td>
-<td>Drag, N-Body, SRP</td>
-<td>325.3277</td>
-<td>306.1116</td>
-<td>2</td>
 </tr>
 <tr>
 <td>97</td>
 <td>20</td>
 <td>None</td>
-<td>180.0568</td>
-<td>169.4392</td>
+<td>5.3379</td>
+<td>5.3375</td>
+<td>130</td>
+</tr>
+<tr>
+<td>97</td>
+<td>20</td>
+<td>Drag</td>
+<td>141.0932</td>
+<td>141.0897</td>
+<td>5</td>
+</tr>
+<tr>
+<td>97</td>
+<td>20</td>
+<td>N-Body</td>
+<td>5.7571</td>
+<td>5.7568</td>
+<td>122</td>
+</tr>
+<tr>
+<td>97</td>
+<td>20</td>
+<td>SRP</td>
+<td>5.8440</td>
+<td>5.8439</td>
+<td>120</td>
+</tr>
+<tr>
+<td>97</td>
+<td>20</td>
+<td>Drag, N-Body, SRP</td>
+<td>146.6143</td>
+<td>146.6113</td>
+<td>5</td>
+</tr>
+<tr>
+<td>97</td>
+<td>70</td>
+<td>None</td>
+<td>28.5527</td>
+<td>28.5522</td>
+<td>25</td>
+</tr>
+<tr>
+<td>97</td>
+<td>70</td>
+<td>Drag</td>
+<td>194.5303</td>
+<td>194.5222</td>
 <td>4</td>
 </tr>
 <tr>
 <td>97</td>
-<td>20</td>
-<td>None</td>
-<td>100.1952</td>
-<td>94.4370</td>
-<td>7</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag</td>
-<td>523.8665</td>
-<td>492.9452</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag</td>
-<td>324.6034</td>
-<td>305.6965</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
+<td>70</td>
 <td>N-Body</td>
-<td>181.4734</td>
-<td>170.7850</td>
+<td>29.0415</td>
+<td>29.0410</td>
+<td>24</td>
+</tr>
+<tr>
+<td>97</td>
+<td>70</td>
+<td>SRP</td>
+<td>28.9619</td>
+<td>28.9606</td>
+<td>24</td>
+</tr>
+<tr>
+<td>97</td>
+<td>70</td>
+<td>Drag, N-Body, SRP</td>
+<td>194.7991</td>
+<td>194.7894</td>
 <td>4</td>
 </tr>
 <tr>
-<td>97</td>
-<td>20</td>
-<td>N-Body</td>
-<td>103.0961</td>
-<td>97.0001</td>
-<td>7</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>SRP</td>
-<td>176.8391</td>
-<td>166.3600</td>
-<td>4</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>SRP</td>
-<td>99.1017</td>
-<td>93.2635</td>
-<td>7</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag, N-Body, SRP</td>
-<td>514.1928</td>
-<td>483.7123</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>20</td>
-<td>Drag, N-Body, SRP</td>
-<td>361.1915</td>
-<td>338.0015</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>None</td>
-<td>262.5188</td>
-<td>246.8188</td>
-<td>3</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>None</td>
-<td>145.7306</td>
-<td>137.1749</td>
-<td>5</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>Drag</td>
-<td>667.0811</td>
-<td>627.5688</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>Drag</td>
-<td>408.7880</td>
-<td>385.1706</td>
-<td>2</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>N-Body</td>
-<td>263.6140</td>
-<td>248.2153</td>
-<td>3</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>N-Body</td>
-<td>145.3503</td>
-<td>136.7423</td>
-<td>5</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>SRP</td>
-<td>263.5887</td>
-<td>248.3539</td>
-<td>3</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>SRP</td>
-<td>146.8044</td>
-<td>138.1983</td>
-<td>5</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>Drag, N-Body, SRP</td>
-<td>669.8507</td>
-<td>630.0927</td>
-<td>1</td>
-</tr>
-<tr>
-<td>97</td>
-<td>70</td>
-<td>Drag, N-Body, SRP</td>
-<td>421.5898</td>
-<td>396.5960</td>
-<td>2</td>
-</tr>
-<tr>
 <td>1440</td>
 <td>2</td>
 <td>None</td>
-<td>2511.5342</td>
-<td>2362.5696</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>None</td>
-<td>1410.2237</td>
-<td>1327.1329</td>
-<td>1</td>
+<td>52.5434</td>
+<td>52.5425</td>
+<td>13</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>Drag</td>
-<td>7405.6425</td>
-<td>6965.1860</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>Drag</td>
-<td>4590.4790</td>
-<td>4320.5073</td>
+<td>2032.7002</td>
+<td>2030.9851</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>N-Body</td>
-<td>2531.3771</td>
-<td>2382.3541</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>N-Body</td>
-<td>1453.4666</td>
-<td>1367.5694</td>
-<td>1</td>
+<td>58.4157</td>
+<td>58.4140</td>
+<td>12</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>SRP</td>
-<td>2535.3100</td>
-<td>2384.1899</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>SRP</td>
-<td>1423.1601</td>
-<td>1339.2487</td>
-<td>1</td>
+<td>57.6255</td>
+<td>57.6248</td>
+<td>12</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>2</td>
 <td>Drag, N-Body, SRP</td>
-<td>7410.1310</td>
-<td>6971.0365</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>2</td>
-<td>Drag, N-Body, SRP</td>
-<td>4767.9199</td>
-<td>4486.4356</td>
+<td>2046.4631</td>
+<td>2045.8601</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>None</td>
-<td>2622.7262</td>
-<td>2469.1270</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>None</td>
-<td>1459.9602</td>
-<td>1376.6397</td>
-<td>1</td>
+<td>77.0654</td>
+<td>76.8934</td>
+<td>9</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>Drag</td>
-<td>7547.1711</td>
-<td>7113.5821</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>Drag</td>
-<td>4719.2544</td>
-<td>4444.9213</td>
+<td>2080.3362</td>
+<td>2078.1253</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>N-Body</td>
-<td>2615.9547</td>
-<td>2461.9843</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>N-Body</td>
-<td>1523.3364</td>
-<td>1433.1052</td>
-<td>1</td>
+<td>83.5177</td>
+<td>83.5179</td>
+<td>8</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>SRP</td>
-<td>2599.3603</td>
-<td>2444.6230</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>SRP</td>
-<td>1465.0141</td>
-<td>1378.7318</td>
-<td>1</td>
+<td>82.2856</td>
+<td>82.2852</td>
+<td>9</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>20</td>
 <td>Drag, N-Body, SRP</td>
-<td>7509.0051</td>
-<td>7104.1804</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>20</td>
-<td>Drag, N-Body, SRP</td>
-<td>4730.0395</td>
-<td>4461.0126</td>
+<td>2080.1070</td>
+<td>2080.0362</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>None</td>
-<td>3746.1116</td>
-<td>3526.5084</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>None</td>
-<td>2071.0746</td>
-<td>1948.4521</td>
-<td>1</td>
+<td>405.3779</td>
+<td>405.3705</td>
+<td>2</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>Drag</td>
-<td>9513.1281</td>
-<td>8949.7788</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>Drag</td>
-<td>5941.9963</td>
-<td>5594.1342</td>
+<td>2760.7599</td>
+<td>2760.6531</td>
 <td>1</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>N-Body</td>
-<td>3737.8952</td>
-<td>3516.4727</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>N-Body</td>
-<td>2017.6289</td>
-<td>1898.7210</td>
-<td>1</td>
+<td>411.1790</td>
+<td>411.1668</td>
+<td>2</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>SRP</td>
-<td>3757.7507</td>
-<td>3533.4408</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>SRP</td>
-<td>2107.4849</td>
-<td>1983.4917</td>
-<td>1</td>
+<td>409.5297</td>
+<td>409.5217</td>
+<td>2</td>
 </tr>
 <tr>
 <td>1440</td>
 <td>70</td>
 <td>Drag, N-Body, SRP</td>
-<td>9440.0015</td>
-<td>8896.3148</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1440</td>
-<td>70</td>
-<td>Drag, N-Body, SRP</td>
-<td>5793.1693</td>
-<td>5449.2950</td>
+<td>2761.6325</td>
+<td>2760.0438</td>
 <td>1</td>
 </tr>
 </tbody>
@@ -8217,6 +7618,44 @@ propagation durations. Results are generated automatically by <code>scripts/run_
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../nasa_6dof_report/nasa_6dof_report/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Comparison to NASA 6DoF Checkcases">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Comparison to NASA 6DoF Checkcases
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../astro/links/" class="md-footer__link md-footer__link--next" aria-label="Next: Links">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Links
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
     
   
   <div class="md-footer-meta md-typeset">

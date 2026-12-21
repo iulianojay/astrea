@@ -1797,34 +1797,6 @@ You're not viewing the latest version.
   
   
     <li class="md-nav__item">
-      <a href="performance.md" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Performance
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="extensibility/" class="md-nav__link">
         
   
@@ -1889,6 +1861,34 @@ You're not viewing the latest version.
     
   
     Comparison to NASA 6DoF Checkcases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="benchmarks/propagation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Benchmarks
   
 
     
@@ -6565,7 +6565,7 @@ You're not viewing the latest version.
 
 
 <h1 id="design">Design<a class="headerlink" href="#design" title="Permanent link">&para;</a></h1>
-<p>This section provides comprehensive documentation of Astrea's design philosophy, architecture, and implementation details. These documents explain the reasoning behind key design decisions and provide insights for contributors, researchers, and advanced users who want to understand how Astrea works under the hood.</p>
+<p>This section provides documentation of Astrea's design philosophy, architecture, and some implementation details. These documents are an attempt to explain the reasoning behind key design decisions and provide insights for contributors, researchers, and advanced users who want to understand how Astrea works under the hood.</p>
 <h3 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h3>
 <p>The following sections provide in-depth coverage of specific design aspects:
 - <a href="architecture/">Architecture</a>
@@ -6574,37 +6574,26 @@ You're not viewing the latest version.
 - <a href="extensibility/">Extensibility</a>
 - <a href="testing/">Testing</a></p>
 <h2 id="design-principles">Design Principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h2>
+<p>The driving motivation behind this library as a whole was two fold. 1) Constantly dealing with frame and unit conversion errors is awful and I wanted to leverage the powerful modern C++ features to ensure that these errors were caught at compile time and were guaranteed to be correct if you got past the compiler. 2) Many modern astrodynamics libraries look and feel like they were written in the 90s. Endless function bloat with global states, difficult, endless abstractions, and huge bloat to cater to users who are more interested in convenience than correctness. Surely, some of the things here aren't perfect, and many of what is here only got here through many redesigns, but the hope is that this library can be an example of the potential and power of modern C++ in the field of astrodynamics and aerospace engineering. </p>
 <h3 id="1-explicit-over-implicit">1. Explicit Over Implicit<a class="headerlink" href="#1-explicit-over-implicit" title="Permanent link">&para;</a></h3>
-<p>Astrea favors explicit operations that make user intent clear over convenient but potentially ambiguous shortcuts.</p>
-<p><strong>Example</strong>: Coordinate frame transformations require explicit specification of source and target frames rather than assuming a "default" frame.
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">transformed_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transform</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">frameA</span><span class="p">,</span><span class="w"> </span><span class="n">frameB</span><span class="p">);</span><span class="w">       </span><span class="c1">// implicit, unclear after this line</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">state2</span><span class="o">&lt;</span><span class="n">frameB</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transform</span><span class="o">&lt;</span><span class="n">frameA</span><span class="p">,</span><span class="w"> </span><span class="n">frameB</span><span class="o">&gt;</span><span class="p">(</span><span class="n">state1</span><span class="o">&lt;</span><span class="n">frameA</span><span class="o">&gt;</span><span class="p">);</span><span class="w"> </span><span class="c1">// explicit, clear</span>
-</span></code></pre></div></p>
+<p>In general, implicit behaviors, flags, methods, and processes are easier to design. It takes less effort and time to hide implementations so they can be mutated in order to fit new use cases. However, the price you pay is typically increasing complexity and decreasing clarity. Astrea favors explicitness over implicitness, even if it means more verbose code. The bedrock of this library, it's type system, takes this to a level that no other astrodynamics library ever has by baking in both strongly-typed quantities and coordinate frames into the type system itself. This means that you cannot accidentally mix units or frames, and you cannot accidentally use a quantity in a context where it doesn't make sense, you cannot perform illegal frame transformations, or accidentally make a rotation that doesn't include frame aberrations. The compiler will catch these errors for you, and the error messages will (hopefully) be clear and actionable.</p>
+<p>A usual form for a position vector, for example, might look like this:
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Vector3</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">};</span><span class="w"> </span>
+</span></code></pre></div>
+when a user passes this around, either it must be meticulously tracked or accompanied by some kind of parameterized metadata to indicate what frame and units it is in. Nothing stops a user from accidentally treating this vector as a velocity, or passing it to a function that expects a vector in a different frame or unit. This is error prone and difficult to maintain. Some of the most famous examples of software failure ever in aerospace have come from exactly these kinds of unit errors. </p>
+<p>In Astrea, the same position vector would look like this:
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">CartesianVector</span><span class="o">&lt;</span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">frames</span><span class="o">::</span><span class="n">earth</span><span class="o">::</span><span class="n">icrf</span><span class="o">&gt;</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">1.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">};</span><span class="w"> </span>
+</span></code></pre></div>
+This is more verbose, and it puts more onus on the user to both understand what they're doing at a deeper level and to deal with more complex nuances of the type system. However, it automatically guarantees that this object has both it's units and frame available as a zero-cost abstraction at compile time. It is not possible to mutate this vector into a different frame or unit without explicitly doing so, and the compiler will catch any attempts to do so implicitly. This is a huge win for correctness and safety, and it is the foundation of the library's design philosophy. </p>
 <h3 id="2-fail-fast-and-loud">2. Fail Fast and Loud<a class="headerlink" href="#2-fail-fast-and-loud" title="Permanent link">&para;</a></h3>
-<p>When errors occur, they should be detected as early as possible (preferably at compile-time) and provide clear, actionable diagnostic information.</p>
-<p><strong>Example</strong>: Unit mismatches in calculations are caught at compile-time with detailed error messages indicating the expected and actual units.
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">velocityMpS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">7.8</span><span class="p">;</span><span class="w">            </span><span class="c1">// implicit, error prone, harder to read</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">quantity</span><span class="o">&lt;</span><span class="n">m</span><span class="o">/</span><span class="n">s</span><span class="o">&gt;</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">7.8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">km</span><span class="o">/</span><span class="n">s</span><span class="p">;</span><span class="w"> </span><span class="c1">// explicit, safe, self-documenting</span>
-</span></code></pre></div></p>
+<p>Error handling is a contentious topic. The Java and Go programmers especially have paid the price of constant error checking, needing to write hundreds of lines of boilerplate just to pass errors up the stack. While there's no perfect solution to the problem in general, Astrea favors a fail-fast and loud approach to error handling. This means that errors should be detected as early as possible, and when they are detected, they should provide clear and actionable diagnostic information. There are no try-catch blocks in the astrodynamics core library, and the goal is to have it remain that way.</p>
 <h3 id="3-composition-and-type-erasure-over-inheritance">3. Composition and Type-Erasure Over Inheritance<a class="headerlink" href="#3-composition-and-type-erasure-over-inheritance" title="Permanent link">&para;</a></h3>
-<p>Astrea uses composition and template-based design patterns rather than deep inheritance hierarchies to achieve flexibility and extensibility.</p>
-<p><strong>Example</strong>: Propagation, event detection, and step watchers, all common classes for users to specialize, are all designed around type-erased containers instead of traditional inheritance.</p>
-<h3 id="4-immutability-by-default">4. Immutability by Default<a class="headerlink" href="#4-immutability-by-default" title="Permanent link">&para;</a></h3>
-<p>Data structures are immutable unless mutation is explicitly necessary, reducing the chance of accidental modification and enabling optimization.</p>
-<p><strong>Example</strong>: Functions are set to const by default, and all values are passed-by-reference unless explicitly required. </p>
-<h2 id="design-trade-offs">Design Trade-offs<a class="headerlink" href="#design-trade-offs" title="Permanent link">&para;</a></h2>
-<h3 id="compile-time-vs-runtime-flexibility">Compile-time vs. Runtime Flexibility<a class="headerlink" href="#compile-time-vs-runtime-flexibility" title="Permanent link">&para;</a></h3>
-<p><strong>Trade-off</strong>: Astrea prioritizes compile-time safety and performance over runtime polymorphism.</p>
-<p><strong>Rationale</strong>: Aerospace calculations typically involve known coordinate systems and unit types at design time, making the compile-time approach more suitable than dynamic typing.</p>
-<p><strong>Implications</strong>: Custom extensions require recompilation but achieve better performance and safety.</p>
-<h3 id="ease-of-use-vs-correctness">Ease of Use vs. Correctness<a class="headerlink" href="#ease-of-use-vs-correctness" title="Permanent link">&para;</a></h3>
-<p><strong>Trade-off</strong>: Astrea sometimes requires more verbose code to ensure correctness.</p>
-<p><strong>Rationale</strong>: In aerospace applications, the cost of errors far outweighs the cost of additional development time.</p>
-<p><strong>Implications</strong>: Learning curve may be steeper, but operational safety is significantly improved.</p>
-<h3 id="standards-compliance-vs-innovation">Standards Compliance vs. Innovation<a class="headerlink" href="#standards-compliance-vs-innovation" title="Permanent link">&para;</a></h3>
-<p><strong>Trade-off</strong>: Astrea balances adherence to aerospace standards with incorporation of modern programming techniques.</p>
-<p><strong>Rationale</strong>: Standards ensure interoperability and familiarity, while modern techniques improve safety and performance.</p>
-<p><strong>Implications</strong>: Some non-standard but beneficial patterns are used where they provide clear advantages.</p>
+<p>Astrea uses composition and template-based design patterns rather than deep inheritance hierarchies to achieve flexibility and extensibility. Inheritance is a powerful tool, but, anecdotally, it's often difficult to seat your code inside a 3rd party library's inheritance hierarchy without needing to make significant changes to either your own code or the library itself. This is especially true when the library is designed with a specific use case in mind, and your use case is different (they always are). Astrea uses type-erasure and composition to allow users to extend the library without needing to modify it or inherit from its classes where user extensibility is expected. Inheritance is currently only used in places where extension is expected to be possible, but uncommon (such as the perturbations), but should that change, the library will likely be refactored to use type-erasure in those cases instead.</p>
+<h3 id="4-compile-time-vs-runtime-performance">4. Compile Time vs. Runtime Performance<a class="headerlink" href="#4-compile-time-vs-runtime-performance" title="Permanent link">&para;</a></h3>
+<p>Astrodynamics calculations remain to be one of the places where runtime performance can be a critical concern; while many public astrodynamics libraries focus on availability and marketing to the largest possible user base, Astrea's primary focus is on correctness and performance. Optimization, embedded systems, and real-time applications all require that calculations be performed as quickly as possible. To facilitate this, Astrea tries to lean into as many compile-time optimizations as it can. For example, instead of reading files at runtime, SPICE kernels are translated into large static objects at compile time; earth orientation and space weather parameters follow suit. Most functions are built to be constexpr, and the type system is designed to allow for as much compile-time evaluation as possible -- it's even possible to decompose frame rotations so they're evaluated entirely at compile-time. Approximations, linearizations, and other "short-cuts" are taken whenever it can be concretely shown that the expected error is small enough to be negligible (or within associated modeling errors), and the library is designed to allow users to toggle these on and off as needed. </p>
+<p>As it currently stands, Astrea is one of the fastest astrodynamics libraries available, and it is expected that this will continue to improve as the library matures.</p>
+<h3 id="5-dependency-management">5. Dependency Management<a class="headerlink" href="#5-dependency-management" title="Permanent link">&para;</a></h3>
+<p>C++ dependency management is a difficult problem with no clear solution given the current state of the language. One imagines an ideal world where libraries are small, independent, and easily composable, but the drive to minimize dependencies and thus ease installation overhead has led to a proliferation of large, monolithic libraries that duplicate existing functionality from well-established and trusted libraries. Astrodynamics is foundational for many programs, but it isn't simple enough to have no dependencies without sacrificing functionality or rebuilding many existing solutions. Astrea tries to strike a balance between these two extremes -- when a solution already exists in a well-established library, Astrea will use it rather than reinventing the wheel. However, when a solution does not exist, or the existing solutions don't quite fit into the ecosystem, Astrea will implement its own solution. The goal is to minimize dependencies while still providing a high-quality and performant library.</p>
 
 
 
