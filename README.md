@@ -14,11 +14,11 @@
 
 # Astrea: A Modern C++ Astrodynamics Library
 
-Astrea is a high-performance, type-safe astrodynamics library designed for mission design, analysis, and aerospace applications. Built with modern C++26 features, Astrea provides a strongly-typed foundation with compile-time unit checking and coordinate frame safety, enabling developers to build robust and efficient astrodynamics software.
+Astrea is a high-performance, type-safe astrodynamics library designed for mission design, analysis, and aerospace applications. Built with modern C++26 features, Astrea provides a strongly-typed foundation with **compile-time unit checking and coordinate frame safety**, enabling developers to build robust and efficient astrodynamics software.
 
 ## Overview
 
-This library features a comprehensive type system that prevents common errors in astrodynamics calculations through compile-time checks - namely a strongly typed units system developed on top of mp-units, strongly typed orbital elements with in-place conversions and type-erased containers, and a independently developed system of strongly-typed frames. All of these features offer a high level of performance and safety, while also providing a flexible and extensible architecture for custom applications.
+This library features a comprehensive type system that prevents common errors in astrodynamics calculations through compile-time checks - namely a strongly typed units system developed on top of [mp-units](https://github.com/mpusz/units), and a one-of-a-kind compile-time frame library that's built into the type system. All of these features (and many more) offer a high level of performance and safety, while also providing a flexible and extensible architecture for custom applications.
 
 ## Installation
 
