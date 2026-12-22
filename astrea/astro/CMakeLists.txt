@@ -360,6 +360,17 @@ if(${BUILD_STATIC})
     )
 endif()
 
+# Executable
+add_executable(estimation_exe ${ASTRO_BASE}/estimation/main.cpp)
+set_target_properties(estimation_exe PROPERTIES VERSION ${PROJECT_VERSION} OUTPUT_NAME estimation CLEAN_DIRECT_OUTPUT 1 INSTALL_RPATH "\$ORIGIN/../../lib")
+target_include_directories(estimation_exe PUBLIC ${TRACE_DIRS})
+target_link_libraries(estimation_exe PUBLIC ${PROJECT_NAME}_shared)
+target_compile_options(estimation_exe PUBLIC -Wno-unused-local-typedefs -Wno-uninitialized -Wno-maybe-uninitialized)
+
+install(TARGETS estimation_exe
+    RUNTIME DESTINATION bin/${PROJECT_NAME}
+)
+
 file(MAKE_DIRECTORY ${CMAKE_INSTALL_PREFIX}/include)
 
 # Install headers

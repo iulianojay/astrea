@@ -117,6 +117,19 @@ struct CovarianceBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...
     {
     }
 
+    template <typename... DiagonalArgs>
+        requires(sizeof...(DiagonalArgs) == _size_)
+    static constexpr Derived_T from_diagonal(const DiagonalArgs&... diagElements)
+    {
+        Derived_T retval{};
+
+        [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+            ((retval.template get<idx, idx>() = diagElements), ...);
+        }(std::make_index_sequence<sizeof...(DiagonalArgs)>{});
+
+        return retval;
+    }
+
     template <typename T>
         requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator*(const T& scalar) const

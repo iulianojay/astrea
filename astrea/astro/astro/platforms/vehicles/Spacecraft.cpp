@@ -80,6 +80,20 @@ Spacecraft::Spacecraft(const GeneralPerturbations& gp)
     // _liftArea
 }
 
+
+Spacecraft::Spacecraft(const SpacecraftProperties& properties) :
+    _id(utilities::IdProvider::get_next_id<"Platform">()),
+    _mass(properties.mass),
+    _inertiaTensor(properties.inertiaTensor),
+    _coefficientOfDrag(properties.coefficientOfDrag),
+    _coefficientOfLift(properties.coefficientOfLift),
+    _coefficientOfReflectivity(properties.coefficientOfReflectivity),
+    _ramArea(properties.ramArea),
+    _sunArea(properties.solarArea),
+    _liftArea(properties.liftArea)
+{
+}
+
 bool Spacecraft::operator==(const Spacecraft& other) const
 {
     return (_id == other._id) && (_name == other._name) && (_mass == other._mass) &&

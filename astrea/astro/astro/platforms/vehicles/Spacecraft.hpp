@@ -34,6 +34,17 @@
 namespace astrea {
 namespace astro {
 
+struct SpacecraftProperties {
+    Mass mass;
+    Unitless coefficientOfDrag;
+    Unitless coefficientOfLift;
+    Unitless coefficientOfReflectivity;
+    SurfaceArea ramArea;
+    SurfaceArea solarArea;
+    SurfaceArea liftArea;
+    InertiaTensor<frames::dynamic::body> inertiaTensor;
+};
+
 /**
  * @brief A class representing a spacecraft in the astrea astro platform.
  * This class encapsulates the properties of a spacecraft, including its
@@ -53,6 +64,13 @@ class Spacecraft : public ThrusterPlatform {
      * @param gp The GeneralPerturbations object containing initial parameters.
      */
     Spacecraft(const GeneralPerturbations& gp);
+
+    /**
+     * @brief Constructs a Spacecraft with specified properties.
+     *
+     * @param properties The SpacecraftProperties object containing initial parameters.
+     */
+    Spacecraft(const SpacecraftProperties& properties);
 
     /**
      * @brief Virtual destructor for Spacecraft.
