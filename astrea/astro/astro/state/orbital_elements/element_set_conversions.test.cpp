@@ -13,10 +13,10 @@
 
 #include <gtest/gtest.h>
 
+#include <math/matrix/element_matrix_concepts.hpp>
 #include <math/operations.hpp>
 #include <units/units.hpp>
 
-#include <astro/state/framework/element_matrix_concepts.hpp>
 #include <astro/state/orbital_elements.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <tests/utilities/comparisons.hpp>

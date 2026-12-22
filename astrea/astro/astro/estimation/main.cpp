@@ -1,3 +1,4 @@
+#include "astro/state/StateHistory.hpp"
 #include <random>
 
 #include <mp-units/random.h>
@@ -23,11 +24,11 @@ int main()
     const auto mu  = get_mu<planets::Earth>();
     const auto leo = make_orbit_preset<Cartesian<frames::earth::icrf>>(OrbitPreset::LEO, mu);
     const Date epoch("2024-01-01 00:00:00.000");
-    const auto covariance = CartesianCovariance<frames::earth::icrf>::from_diagonal(
+    const auto covariance0 = CartesianCovariance<frames::earth::icrf>::from_diagonal(
         1.0 * pow<2>(m), 1.0 * pow<2>(m), 1.0 * pow<2>(m), 1.0 * pow<2>(m / s), 1.0 * pow<2>(m / s), 1.0 * pow<2>(m / s)
     );
     State state0(leo, epoch);
-    state0.set_covariance(covariance);
+    state0.set_covariance(covariance0);
 
     // Build spacecraft
     Spacecraft spacecraft(
@@ -59,7 +60,7 @@ int main()
     // Propagate once as a baseline for random state data
     const auto referenceHistory = propagator.propagate(state0, propTime, vehicle);
 
-    // Make some random state data to simulate GPS output
+    // Add some random RIC offsets to the reference state to simulate GPS measurements
     std::random_device rd;
     std::default_random_engine rng(rd());
     mp_units::utility::uniform_real_distribution<Distance> inTrackDist(-100.0 * m, 100.0 * m);
@@ -68,7 +69,6 @@ int main()
 
     StateHistory measurements;
     for (Time t = 0.0 * s; t < propTime; t += timestep) {
-        // Just add some random RIC offsets to the reference state to simulate GPS measurements
         const auto date = epoch + t;
         const auto ref  = referenceHistory.get_state_at(date).in_element_set<Cartesian<frames::earth::icrf>>();
 
@@ -80,13 +80,39 @@ int main()
         measurements.fast_append(State(refWithOffset, date));
     }
 
-    // Refine?
-    State state = state0;
-    for (std::size_t ii = 0; ii < 10; ++ii) {
-        // Propagate
-        const auto stateHistory = propagator.propagate(state, propTime, vehicle);
+    // // Refine?
+    // StateHistory refinedHistory;
+    // const auto measurementCovariance = covariance0; // whatever
+    // for (Time t = 0.0 * s; t < propTime; t += timestep) {
+    //     const auto date = epoch + t;
+    //     // Get the propagated and measured states
+    //     const auto propagatedState  = referenceHistory.get_state_at(date);
+    //     const auto propagatedPosVel = propagatedState.in_element_set<Cartesian<frames::earth::icrf>>();
+    //     const auto propagatedCovariance =
+    //         std::get<CartesianCovariance<frames::earth::icrf>>(propagatedState.get_covariance().value().extract());
 
-        // Update state for next iteration
-        state = stateHistory.last();
-    }
+    //     const auto measuredState  = measurements.get_state_at(date);
+    //     const auto measuredPosVel = measuredState.in_element_set<Cartesian<frames::earth::icrf>>();
+
+    //     // Compute the residual and covariance of the residual
+    //     const auto residual = propagatedPosVel - measuredPosVel;
+    //     const auto residualCovariance = propagatedCovariance + measurementCovariance; // should be H*P*H^T but H (jacobian) is I here
+
+    //     // Compute the Kalman gain
+    //     const auto kalmanGain = propagatedCovariance * residualCovariance.inverse(); // should be P*H*S^-1
+
+    //     // Update the state and covariance
+    //     const auto updatedPosVel = propagatedPosVel + kalmanGain * residual;
+
+    //     // Pk = (I − Kk*​Hk​)*Pk*​(I − Kk​*Hk​)^T + Kk*​Rk*​Kk^T​
+    //     //    = (I − Kk)*Pk*​(I − Kk​​)^T + Kk*​Rk*​Kk^T
+    //     const auto eye               = CartesianCovariance<frames::earth::icrf>::identity();
+    //     const auto updatedCovariance = (eye - kalmanGain) * propagatedCovariance * (eye - kalmanGain).transpose() +
+    //                                    kalmanGain * measurementCovariance * kalmanGain.transpose();
+
+    //     // Build the updated state
+    //     State updatedState(updatedPosVel, date);
+    //     updatedState.set_covariance(Covariance(updatedCovariance));
+    //     refinedHistory.fast_append(updatedState);
+    // }
 }

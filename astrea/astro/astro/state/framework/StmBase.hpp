@@ -23,8 +23,9 @@
 #include <type_traits>
 #include <utility>
 
+#include <math/matrix/ElementMatrix.hpp>
+
 #include <astro/frames/framework.hpp>
-#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/concepts.hpp>
 #include <astro/types/type_traits.hpp>
 
@@ -75,7 +76,7 @@ inline consteval auto get_stm_element_matrix()
     // ElementMatrix<size, size, ds0/ds00, ds1/ds00, ..., dsn/ds00, ds0/ds01, ds1/ds01, ..., dsn/ds01, ...>
     //
     const auto colMajorElementMatrix = [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-        return ElementMatrix<StateArrayType::size, StateArrayType::size, remove_cv_ref<std::tuple_element_t<idx, ColMajorTupleType>>...>{
+        return math::ElementMatrix<StateArrayType::size, StateArrayType::size, remove_cv_ref<std::tuple_element_t<idx, ColMajorTupleType>>...>{
             std::get<idx>(ColMajorTupleType{})...
         };
     }(std::make_index_sequence<std::tuple_size_v<ColMajorTupleType>>{});
@@ -108,17 +109,17 @@ concept IsStmRateImpl = requires {
 template <typename Derived_T, typename Derived_U>
 concept IsCompatibleStm =
     ((IsStmImpl<Derived_U> && IsStmImpl<Derived_T>) || (IsStmRateImpl<Derived_U> && IsStmRateImpl<Derived_T>)) &&
-    IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
+    math::IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
     equivalent(Derived_T::frame, Derived_U::frame);
 
 template <typename Derived_T, typename Array_T>
 struct StmBaseImpl;
 
 template <typename Derived_T, std::size_t _size_, typename... Elements_T>
-struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
+struct StmBaseImpl<Derived_T, math::ElementMatrix<_size_, _size_, Elements_T...>> {
 
-    static constexpr std::size_t size = _size_;                      //!< The width of the matrix
-    using MatrixType = ElementMatrix<_size_, _size_, Elements_T...>; //!< The underlying array type representing the STM.
+    static constexpr std::size_t size = _size_;                            //!< The width of the matrix
+    using MatrixType = math::ElementMatrix<_size_, _size_, Elements_T...>; //!< The underlying array type representing the STM.
 
     inline constexpr StmBaseImpl()          = default;
     inline constexpr virtual ~StmBaseImpl() = default;
@@ -158,14 +159,14 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
      * @return True if any corresponding elements are not equal, false otherwise.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator*(const T& scalar) const
     {
         return Derived_T{ _elements * scalar };
     }
 
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
     inline constexpr auto operator*(const T& scalar) const
     {
         return _elements * scalar;
@@ -179,7 +180,7 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
      * @return A reference to the modified Derived_T after multiplication.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator*=(const T& scalar)
     {
         _elements *= scalar;
@@ -194,14 +195,14 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
      * @return A new Derived_T representing the result of the division.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator/(const T& scalar) const
     {
         return Derived_T{ _elements / scalar };
     }
 
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
     inline constexpr auto operator/(const T& scalar) const
     {
         return _elements / scalar;
@@ -215,7 +216,7 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
      * @return A reference to the modified Derived_T after division.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator/=(const T& scalar)
     {
         _elements /= scalar;
@@ -459,7 +460,7 @@ struct StmBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
 
   protected:
-    ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the stm.
+    math::ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the stm.
 };
 
 template <typename State_T>

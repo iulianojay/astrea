@@ -13,12 +13,12 @@
 
 #include <gtest/gtest.h>
 
+#include <math/matrix/element_matrix_concepts.hpp>
 #include <math/operations.hpp>
 #include <units/units.hpp>
 
 #include <astro/frames.hpp>
 #include <astro/frames/framework/CartesianVector.hpp>
-#include <astro/state/framework/element_matrix_concepts.hpp>
 #include <astro/state/orbital_elements/Cartesian.hpp>
 #include <astro/state/orbital_elements/Equinoctial.hpp>
 #include <astro/state/orbital_elements/Keplerian.hpp>

@@ -19,13 +19,13 @@
 #pragma once
 
 #include <math/interpolation.hpp>
+#include <math/matrix/ElementMatrix.hpp>
 #include <units/units.hpp>
 
 #include <astro/astro.fwd.hpp>
 #include <astro/frames/framework/CartesianVector.hpp>
 #include <astro/frames/framework/DirectionCosineMatrix.hpp>
 #include <astro/frames/framework/frame_concepts.hpp>
-#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/enums.hpp>
 #include <astro/utilities/conversions.hpp>
 
@@ -547,7 +547,10 @@ class EulerAngles {
      *
      * @return An ElementMatrix of Angle quantities representing the components of the angle sequence, in the order [first, second, third].
      */
-    UniformElementArray<3, Angle> force_to_element_array() const { return { _angles[0], _angles[1], _angles[2] }; }
+    math::UniformElementArray<3, Angle> force_to_element_array() const
+    {
+        return { _angles[0], _angles[1], _angles[2] };
+    }
 
     /**
      * @brief Converts the angle sequence to a std::vector of double values for use in numerical integration.

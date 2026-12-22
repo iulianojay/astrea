@@ -21,8 +21,9 @@
 #include <type_traits>
 #include <vector>
 
+#include <math/matrix/ElementMatrix.hpp>
+
 #include <astro/frames/framework.hpp>
-#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/concepts.hpp>
 #include <astro/types/enums.hpp>
 
@@ -46,7 +47,7 @@ template <typename Derived_T, IsFrame auto _frame_, MeanElementTheory _theory_, 
 class MeanElementsInterface {
   public:
     using MeanElementsTag = void; //!< Tag type used to detect mean element sets.
-    using ArrayType = ElementMatrix<sizeof...(Elements_T), 1, Elements_T...>; //!< The underlying array type representing the elements.
+    using ArrayType = math::ElementMatrix<sizeof...(Elements_T), 1, Elements_T...>; //!< The underlying array type representing the elements.
 
     static constexpr auto frame               = _frame_;  //!< The reference frame of the mean elements.
     static constexpr MeanElementTheory theory = _theory_; //!< The mean element theory the elements were created with.
@@ -180,7 +181,7 @@ class MeanElementsInterface {
      * @return The scaled elements.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator*(const T& scalar) const
     {
         return Derived_T{ _elements * scalar };
@@ -193,7 +194,7 @@ class MeanElementsInterface {
      * @return A reference to the modified elements.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator*=(const T& scalar)
     {
         _elements *= scalar;
@@ -207,7 +208,7 @@ class MeanElementsInterface {
      * @return The scaled elements.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator/(const T& scalar) const
     {
         return Derived_T{ _elements / scalar };
@@ -220,7 +221,7 @@ class MeanElementsInterface {
      * @return A reference to the modified elements.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator/=(const T& scalar)
     {
         _elements /= scalar;

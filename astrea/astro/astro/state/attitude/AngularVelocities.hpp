@@ -18,6 +18,7 @@
  */
 #pragma once
 
+#include <math/matrix/ElementMatrix.hpp>
 #include <units/units.hpp>
 
 #include <astro/astro.fwd.hpp>
@@ -27,7 +28,6 @@
 #include <astro/frames/framework/frame_concepts.hpp>
 #include <astro/platforms/InertiaTensor.hpp>
 #include <astro/state/attitude/EulerAngles.hpp>
-#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/enums.hpp>
 #include <astro/utilities/conversions.hpp>
 
@@ -346,7 +346,7 @@ class AngularVelocities {
      *
      * @return A std::vector of Unitless quantities representing the components of the angle sequence velocity, in the order [first, second, third].
      */
-    UniformElementArray<3, AngularVelocity> force_to_element_array() const
+    math::UniformElementArray<3, AngularVelocity> force_to_element_array() const
     {
         return { _angularVelocities[0], _angularVelocities[1], _angularVelocities[2] };
     }
@@ -621,7 +621,7 @@ class AngularAccelerations {
 
      * @return A std::vector of Unitless quantities representing the components of the angular sequence acceleration, in the order [first, second, third].
      */
-    UniformElementArray<3, AngularAcceleration> force_to_element_array() const
+    math::UniformElementArray<3, AngularAcceleration> force_to_element_array() const
     {
         return { _angularAccels[0].numerical_value_in(_angularAccels[0].unit),
                  _angularAccels[1].numerical_value_in(_angularAccels[1].unit),

@@ -18,7 +18,6 @@
  */
 #pragma once
 
-#include <iomanip>
 #include <iostream>
 #include <tuple>
 #include <type_traits>
@@ -29,11 +28,10 @@
 
 #include <units/units.hpp>
 
-#include <astro/state/framework/element_matrix_concepts.hpp>
-#include <astro/types/type_traits.hpp>
+#include <math/matrix/element_matrix_concepts.hpp>
 
 namespace astrea {
-namespace astro {
+namespace math {
 
 /**
  * @brief A class representing a heterogeneous array of elements, which can be used to represent various state vectors in astrodynamics.
@@ -509,7 +507,7 @@ struct ElementMatrix {
         const auto& [... a] = elements;
         return [&]<std::size_t... resultIdx>(std::index_sequence<resultIdx...>) {
             using result_type =
-                ElementMatrix<_n_col_, _n_row_, remove_cv_ref<decltype(a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_])>...>;
+                ElementMatrix<_n_col_, _n_row_, std::remove_cvref_t<decltype(a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_])>...>;
             return result_type{ a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_]... };
         }(std::make_index_sequence<size>{});
     }
@@ -786,7 +784,7 @@ struct ElementMatrix {
  */
 template <typename T, std::size_t _n_row_, std::size_t _n_col_, typename... Elements_T>
     requires(IsScalarThatCanMultiply<T, Elements_T...>)
-inline constexpr auto operator*(const T& scalar, const astrea::astro::ElementMatrix<_n_row_, _n_col_, Elements_T...>& arr)
+inline constexpr auto operator*(const T& scalar, const astrea::math::ElementMatrix<_n_row_, _n_col_, Elements_T...>& arr)
 {
     return arr * scalar;
 }
@@ -807,7 +805,7 @@ template <std::size_t size, typename Element_T>
 using UniformElementArray =
     typename uniform_element_array_impl<size, Element_T>::type; //!< Type representing a column vector of uniform elements
 
-} // namespace astro
+} // namespace math
 } // namespace astrea
 
 namespace std {
@@ -820,7 +818,7 @@ namespace std {
  * @tparam Elements_T The types of the elements in the ElementMatrix.
  */
 template <std::size_t _n_row_, std::size_t _n_col_, typename... Elements_T>
-struct tuple_size<astrea::astro::ElementMatrix<_n_row_, _n_col_, Elements_T...>>
+struct tuple_size<astrea::math::ElementMatrix<_n_row_, _n_col_, Elements_T...>>
     : std::integral_constant<std::size_t, sizeof...(Elements_T)> {};
 
 /**
@@ -832,7 +830,7 @@ struct tuple_size<astrea::astro::ElementMatrix<_n_row_, _n_col_, Elements_T...>>
  * @tparam Elements_T The types of the elements in the ElementMatrix.
  */
 template <std::size_t I, std::size_t _n_row_, std::size_t _n_col_, typename... Elements_T>
-struct tuple_element<I, astrea::astro::ElementMatrix<_n_row_, _n_col_, Elements_T...>>
+struct tuple_element<I, astrea::math::ElementMatrix<_n_row_, _n_col_, Elements_T...>>
     : std::tuple_element<I, std::tuple<Elements_T...>> {};
 
 } // namespace std

@@ -21,9 +21,9 @@
 #include <type_traits>
 
 #include <math/interpolation.hpp>
+#include <math/matrix/ElementMatrix.hpp>
 
 #include <astro/frames/framework.hpp>
-#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/concepts.hpp>
 
 namespace astrea {
@@ -37,15 +37,16 @@ concept IsOrbitalElementsImpl = requires {
 };
 
 template <typename Derived_T, typename Derived_U>
-concept IsCompatibleOrbitalElements = IsOrbitalElementsImpl<Derived_U> && IsOrbitalElementsImpl<Derived_T> &&
-                                      IsCompatibleElementMatrix<typename Derived_T::ArrayType, typename Derived_U::ArrayType> &&
-                                      equivalent(Derived_T::frame, Derived_U::frame);
+concept IsCompatibleOrbitalElements =
+    IsOrbitalElementsImpl<Derived_U> && IsOrbitalElementsImpl<Derived_T> &&
+    math::IsCompatibleElementMatrix<typename Derived_T::ArrayType, typename Derived_U::ArrayType> &&
+    equivalent(Derived_T::frame, Derived_U::frame);
 
 template <typename Derived_T, typename... Elements_T>
 class OrbitalElementsInterface {
   public:
     using OrbitalElementsTag = void; //!< Tag type used by IsOrbitalElementsImpl concept detection.
-    using ArrayType = ElementMatrix<sizeof...(Elements_T), 1, Elements_T...>; //!< The underlying array type representing the orbital elements.
+    using ArrayType = math::ElementMatrix<sizeof...(Elements_T), 1, Elements_T...>; //!< The underlying array type representing the orbital elements.
 
     /**
      * @brief Default constructor for OrbitalElements.
@@ -262,14 +263,14 @@ class OrbitalElementsInterface {
      * @return True if any corresponding elements are not equal, false otherwise.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator*(const T& scalar) const
     {
         return Derived_T{ _elements * scalar };
     }
 
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
     inline constexpr auto operator*(const T& scalar) const
     {
         return _elements * scalar;
@@ -283,7 +284,7 @@ class OrbitalElementsInterface {
      * @return A reference to the modified Derived_T after multiplication.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator*=(const T& scalar)
     {
         _elements *= scalar;
@@ -298,14 +299,14 @@ class OrbitalElementsInterface {
      * @return A new Derived_T representing the result of the division.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator/(const T& scalar) const
     {
         return Derived_T{ _elements / scalar };
     }
 
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
     inline constexpr auto operator/(const T& scalar) const
     {
         return _elements / scalar;
@@ -319,7 +320,7 @@ class OrbitalElementsInterface {
      * @return A reference to the modified Derived_T after division.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator/=(const T& scalar)
     {
         _elements /= scalar;

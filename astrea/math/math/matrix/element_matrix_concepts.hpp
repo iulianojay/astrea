@@ -22,7 +22,7 @@
 #include <type_traits>
 
 namespace astrea {
-namespace astro {
+namespace math {
 
 /**
  * @brief Forward declaration of the ElementMatrix class template.
@@ -185,5 +185,5 @@ consteval bool uniform_dot_products_impl(std::index_sequence<idx...>)
 template <class T, class U>
 concept DotProductResultIsUniform = (T::size > 0) && uniform_dot_products_impl<T, U>(std::make_index_sequence<T::size>{});
 
-} // namespace astro
+} // namespace math
 } // namespace astrea

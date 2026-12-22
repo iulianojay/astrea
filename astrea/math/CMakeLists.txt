@@ -31,11 +31,13 @@ set(MATH_HEADERS
     ${MATH_BASE}/interpolation.hpp
     ${MATH_BASE}/operations.hpp
     ${MATH_BASE}/trig.hpp
+    ${MATH_BASE}/matrix/ElementMatrix.hpp
 )
 
 # Includes
 set(MATH_DIRS
     ${CMAKE_CURRENT_LIST_DIR}
+    ${CMAKE_CURRENT_LIST_DIR}/../units
 )
 
 # Find library

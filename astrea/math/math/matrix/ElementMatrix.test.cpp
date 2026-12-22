@@ -13,13 +13,13 @@
 
 #include <gtest/gtest.h>
 
-#include <math/operations.hpp>
 #include <units/units.hpp>
 
-#include <astro/state/framework/ElementMatrix.hpp>
+#include <math/matrix/ElementMatrix.hpp>
+#include <math/operations.hpp>
 
 using namespace astrea;
-using namespace astro;
+using namespace math;
 
 using namespace mp_units;
 using mp_units::si::unit_symbols::deg;

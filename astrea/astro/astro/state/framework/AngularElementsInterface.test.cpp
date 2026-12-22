@@ -70,7 +70,7 @@ class TestGeodetic2 : public AngularElementsInterface<TestGeodetic2<_body_>, _bo
 /**
  * @brief Uniform-element (all double) derived type for testing dot product.
  *
- * ElementMatrix::dot() requires IsUniform — mixed-type Geodetic elements do not
+ * ElementMatrix::dot() requires math::IsUniform — mixed-type Geodetic elements do not
  * satisfy that constraint, so a separate scalar-element type is used here.
  */
 template <IsCelestialBody auto _body_>
@@ -277,7 +277,7 @@ TEST_F(AngularElementsTest, Equality)
 
 TEST_F(AngularElementsTest, DotProduct)
 {
-    // dot() requires IsUniform — use TestUniform3 (all-double elements).
+    // dot() requires math::IsUniform — use TestUniform3 (all-double elements).
     EarthUniform3 a(1.0, 2.0, 3.0);
     EarthUniform3 b(4.0, 5.0, 6.0);
 

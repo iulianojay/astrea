@@ -19,11 +19,11 @@
 #pragma once
 
 #include <math/interpolation.hpp>
+#include <math/matrix/ElementMatrix.hpp>
 
 #include <astro/frames/definitions.hpp>
 #include <astro/frames/framework/CartesianVector.hpp>
 #include <astro/frames/framework/frame_concepts.hpp>
-#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/state/orbital_elements.hpp>
 #include <astro/systems.hpp>
 #include <astro/types/concepts.hpp>
@@ -39,15 +39,16 @@ concept IsAngularElementsImpl = requires {
 };
 
 template <typename Derived_T, typename Derived_U>
-concept IsCompatibleAngularElements = IsAngularElementsImpl<Derived_U> && IsAngularElementsImpl<Derived_T> &&
-                                      IsCompatibleElementMatrix<typename Derived_T::ArrayType, typename Derived_U::ArrayType> &&
-                                      equivalent(Derived_T::body, Derived_U::body);
+concept IsCompatibleAngularElements =
+    IsAngularElementsImpl<Derived_U> && IsAngularElementsImpl<Derived_T> &&
+    math::IsCompatibleElementMatrix<typename Derived_T::ArrayType, typename Derived_U::ArrayType> &&
+    equivalent(Derived_T::body, Derived_U::body);
 
 template <typename Derived_T, IsCelestialBody auto _body_, typename... Elements_T>
 class AngularElementsInterface {
   public:
     using AngularElementsTag = void; //!< Tag type used by IsAngularElementsImpl concept detection.
-    using ArrayType = ElementMatrix<sizeof...(Elements_T), 1, Elements_T...>; //!< The underlying array type representing the orbital elements.
+    using ArrayType = math::ElementMatrix<sizeof...(Elements_T), 1, Elements_T...>; //!< The underlying array type representing the orbital elements.
 
     static constexpr auto body          = _body_; //!< The central body of this angular element set
     static constexpr auto _icrf_frame_  = make_frame(_body_, axes::icrf); //!< Inertial frame for the body.
@@ -325,14 +326,14 @@ class AngularElementsInterface {
      * @return True if any corresponding elements are not equal, false otherwise.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator*(const T& scalar) const
     {
         return Derived_T{ _elements * scalar };
     }
 
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
     inline constexpr auto operator*(const T& scalar) const
     {
         return _elements * scalar;
@@ -346,7 +347,7 @@ class AngularElementsInterface {
      * @return A reference to the modified Derived_T after multiplication.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator*=(const T& scalar)
     {
         _elements *= scalar;
@@ -361,14 +362,14 @@ class AngularElementsInterface {
      * @return A new Derived_T representing the result of the division.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator/(const T& scalar) const
     {
         return Derived_T{ _elements / scalar };
     }
 
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
     inline constexpr auto operator/(const T& scalar) const
     {
         return _elements / scalar;
@@ -382,7 +383,7 @@ class AngularElementsInterface {
      * @return A reference to the modified Derived_T after division.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator/=(const T& scalar)
     {
         _elements /= scalar;

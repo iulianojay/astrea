@@ -73,7 +73,7 @@ class TestKeplerian2 : public OrbitalElementsInterface<TestKeplerian2<_frame_>, 
 /**
  * @brief Uniform-element (all double) derived type for testing dot product.
  *
- * ElementMatrix::dot() requires IsUniform — mixed-type Keplerian elements do not
+ * ElementMatrix::dot() requires math::IsUniform — mixed-type Keplerian elements do not
  * satisfy that constraint, so a separate scalar-element type is used here.
  */
 template <IsFrame auto _frame_>
@@ -334,7 +334,7 @@ TEST_F(OrbitalElementsTest, Equality)
 
 TEST_F(OrbitalElementsTest, DotProduct)
 {
-    // dot() requires IsUniform — use TestUniform3 (all-double elements).
+    // dot() requires math::IsUniform — use TestUniform3 (all-double elements).
     EarthUniform3 a(1.0, 2.0, 3.0);
     EarthUniform3 b(4.0, 5.0, 6.0);
 

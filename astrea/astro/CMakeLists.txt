@@ -178,7 +178,6 @@ set(ASTRO_HEADERS
 
     ${ASTRO_BASE}/state/framework/AngularElementsInterface.hpp
     ${ASTRO_BASE}/state/framework/CovarianceBase.hpp
-    ${ASTRO_BASE}/state/framework/ElementMatrix.hpp
     ${ASTRO_BASE}/state/framework/JacobianBase.hpp
     ${ASTRO_BASE}/state/framework/MeanElementsInterface.hpp
     ${ASTRO_BASE}/state/framework/OrbitalElementsInterface.hpp

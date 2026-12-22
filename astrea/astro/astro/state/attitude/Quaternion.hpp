@@ -24,6 +24,7 @@
 #include <mp-units/math.h>
 #include <mp-units/systems/si/math.h>
 
+#include <math/matrix/ElementMatrix.hpp>
 #include <units/units.hpp>
 
 #include <astro/astro.fwd.hpp>
@@ -31,7 +32,6 @@
 #include <astro/frames/framework/DirectionCosineMatrix.hpp>
 #include <astro/frames/framework/frame_concepts.hpp>
 #include <astro/state/attitude/EulerAngles.hpp>
-#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/enums.hpp>
 
 namespace astrea {
@@ -530,7 +530,7 @@ class Quaternion {
 
      * @return An ElementMatrix of Unitless quantities representing the components of the quaternion, in the order [s, u_x, u_y, u_z].
      */
-    UniformElementArray<4, Unitless> force_to_element_array() const { return { _s, _u[0], _u[1], _u[2] }; }
+    math::UniformElementArray<4, Unitless> force_to_element_array() const { return { _s, _u[0], _u[1], _u[2] }; }
 
     /**
      * @brief Converts the quaternion to a std::vector of double values for use in numerical integration.
@@ -686,7 +686,7 @@ class QuaternionPartial {
 
      * @return An ElementMatrix of UnitlessPerTime quantities representing the components of the quaternion derivative, in the order [sDot, uDot_x, uDot_y, uDot_z].
      */
-    ElementMatrix<4, 1, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime> force_to_element_array() const
+    math::ElementMatrix<4, 1, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime, UnitlessPerTime> force_to_element_array() const
     {
         return { _sDot, _uDot[0], _uDot[1], _uDot[2] };
     }

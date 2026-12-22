@@ -23,8 +23,9 @@
 #include <type_traits>
 #include <utility>
 
+#include <math/matrix/ElementMatrix.hpp>
+
 #include <astro/frames/framework.hpp>
-#include <astro/state/framework/ElementMatrix.hpp>
 #include <astro/types/concepts.hpp>
 #include <astro/types/type_traits.hpp>
 
@@ -82,7 +83,7 @@ inline consteval auto get_jacobian_partial_matrix()
     // ElementMatrix<size, size, df0/ds0, df1/ds0, ..., dfn/ds0, df0/ds1, df1/ds1, ..., dfn/ds1, ...>
     //
     const auto colMajorElementMatrix = [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-        return ElementMatrix<StateArrayType::size, StateArrayType::size, remove_cv_ref<std::tuple_element_t<idx, ColMajorTupleType>>...>{
+        return math::ElementMatrix<StateArrayType::size, StateArrayType::size, remove_cv_ref<std::tuple_element_t<idx, ColMajorTupleType>>...>{
             std::get<idx>(ColMajorTupleType{})...
         };
     }(std::make_index_sequence<std::tuple_size_v<ColMajorTupleType>>{});
@@ -100,17 +101,17 @@ concept IsJacobianImpl = requires {
 
 template <typename Derived_T, typename Derived_U>
 concept IsCompatibleJacobian = IsJacobianImpl<Derived_U> && IsJacobianImpl<Derived_T> &&
-                               IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
+                               math::IsCompatibleElementMatrix<typename Derived_T::MatrixType, typename Derived_U::MatrixType> &&
                                equivalent(Derived_T::frame, Derived_U::frame);
 
 template <typename Derived_T, typename Array_T>
 struct JacobianBaseImpl;
 
 template <typename Derived_T, std::size_t _size_, typename... Elements_T>
-struct JacobianBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>> {
+struct JacobianBaseImpl<Derived_T, math::ElementMatrix<_size_, _size_, Elements_T...>> {
 
-    static constexpr std::size_t size = _size_;                      //!< The width of the matrix
-    using MatrixType = ElementMatrix<_size_, _size_, Elements_T...>; //!< The underlying array type representing the JACOBIAN.
+    static constexpr std::size_t size = _size_;                            //!< The width of the matrix
+    using MatrixType = math::ElementMatrix<_size_, _size_, Elements_T...>; //!< The underlying array type representing the JACOBIAN.
 
     /**
      * @brief Default constructor for JacobianBaseImpl.
@@ -142,6 +143,21 @@ struct JacobianBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>>
     {
     }
 
+    template <typename... DiagonalArgs>
+        requires(sizeof...(DiagonalArgs) == _size_)
+    static constexpr Derived_T from_diagonal(const DiagonalArgs&... diagElements)
+    {
+        Derived_T retval{};
+
+        [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+            ((retval.template get<idx, idx>() = diagElements), ...);
+        }(std::make_index_sequence<sizeof...(DiagonalArgs)>{});
+
+        return retval;
+    }
+
+    static inline constexpr Derived_T identity() { return Derived_T(MatrixType::identity()); }
+
     /**
      * @brief Inequality comparison between equivalent Derived_Ts.
      *
@@ -150,14 +166,14 @@ struct JacobianBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>>
      * @return True if any corresponding elements are not equal, false otherwise.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator*(const T& scalar) const
     {
         return Derived_T{ _elements * scalar };
     }
 
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
     inline constexpr auto operator*(const T& scalar) const
     {
         return _elements * scalar;
@@ -171,7 +187,7 @@ struct JacobianBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>>
      * @return A reference to the modified Derived_T after multiplication.
      */
     template <typename T>
-        requires(IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanMultiply<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator*=(const T& scalar)
     {
         _elements *= scalar;
@@ -186,14 +202,14 @@ struct JacobianBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>>
      * @return A new Derived_T representing the result of the division.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T operator/(const T& scalar) const
     {
         return Derived_T{ _elements / scalar };
     }
 
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && !std::is_arithmetic_v<T> && !std::is_same_v<T, Unitless>)
     inline constexpr auto operator/(const T& scalar) const
     {
         return _elements / scalar;
@@ -207,7 +223,7 @@ struct JacobianBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>>
      * @return A reference to the modified Derived_T after division.
      */
     template <typename T>
-        requires(IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
+        requires(math::IsScalarThatCanDivide<T, Elements_T...> && (std::is_arithmetic_v<T> || std::is_same_v<T, Unitless>))
     inline constexpr Derived_T& operator/=(const T& scalar)
     {
         _elements /= scalar;
@@ -451,7 +467,7 @@ struct JacobianBaseImpl<Derived_T, ElementMatrix<_size_, _size_, Elements_T...>>
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
 
   protected:
-    ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the jacobian.
+    math::ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the jacobian.
 };
 
 template <typename State_T>
