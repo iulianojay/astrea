@@ -475,3 +475,71 @@ TEST_F(ElementMatrixTest, Stream)
     std::cout << C << std::endl;
     ASSERT_EQ(oss3.str(), "|0.001 km     , 1            , 0.0174533 rad|\n|0.0349066 rad, 0.0523599 rad, 0.0698132 rad|");
 }
+
+TEST_F(ElementMatrixTest, Minor)
+{
+    ElementMatrix<3, 3, double, double, double, double, double, double, double, double, double> A{ 1.0, 2.0, 3.0,
+                                                                                                   4.0, 5.0, 6.0,
+                                                                                                   7.0, 8.0, 9.0 };
+    auto minorA = A.minor<1, 1>();
+
+    ASSERT_EQ(minorA.size, 4);
+    ASSERT_EQ(minorA.n_row, 2);
+    ASSERT_EQ(minorA.n_col, 2);
+    ASSERT_EQ(minorA.get<0>(), 1.0); // (0,0)
+    ASSERT_EQ(minorA.get<1>(), 3.0); // (0,2)
+    ASSERT_EQ(minorA.get<2>(), 7.0); // (2,0)
+    ASSERT_EQ(minorA.get<3>(), 9.0); // (2,2)
+}
+
+TEST_F(ElementMatrixTest, Cofactors)
+{
+    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+
+    auto cofA = A.cofactors();
+
+    ASSERT_EQ(cofA.size, 4);
+    ASSERT_EQ(cofA.n_row, 2);
+    ASSERT_EQ(cofA.n_col, 2);
+    ASSERT_EQ(cofA.get<0>(), 4.0);  // cofactor of (0,0)
+    ASSERT_EQ(cofA.get<1>(), -3.0); // cofactor of (1,0)
+    ASSERT_EQ(cofA.get<2>(), -2.0); // cofactor of (0,1)
+    ASSERT_EQ(cofA.get<3>(), 1.0);  // cofactor of (1,1)
+}
+
+TEST_F(ElementMatrixTest, Adjugate)
+{
+    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+
+    auto adjA = A.adjugate();
+
+    ASSERT_EQ(adjA.size, 4);
+    ASSERT_EQ(adjA.n_row, 2);
+    ASSERT_EQ(adjA.n_col, 2);
+    ASSERT_EQ(adjA.get<0>(), 4.0);  // cofactor of (0,0)
+    ASSERT_EQ(adjA.get<1>(), -2.0); // cofactor of (0,1)
+    ASSERT_EQ(adjA.get<2>(), -3.0); // cofactor of (1,0)
+    ASSERT_EQ(adjA.get<3>(), 1.0);  // cofactor of (1,1)
+}
+
+TEST_F(ElementMatrixTest, Inverse)
+{
+    ElementMatrix<2, 2, double, double, double, double> A{ 4.0, 7.0, 2.0, 6.0 };
+
+    auto invA = A.inverse();
+
+    ASSERT_EQ(invA.size, 4);
+    ASSERT_EQ(invA.n_row, 2);
+    ASSERT_EQ(invA.n_col, 2);
+    ASSERT_NEAR(invA.get<0>(), 0.6, 1e-9);  // (1/det(A)) * cofactor of (0,0)
+    ASSERT_NEAR(invA.get<1>(), -0.7, 1e-9); // (1/det(A)) * cofactor of (1,0)
+    ASSERT_NEAR(invA.get<2>(), -0.2, 1e-9); // (1/det(A)) * cofactor of (0,1)
+    ASSERT_NEAR(invA.get<3>(), 0.4, 1e-9);  // (1/det(A)) * cofactor of (1,1)
+
+    auto identity = A * invA;
+
+    ASSERT_NEAR(identity.get<0>(), 1.0, 1e-9);
+    ASSERT_NEAR(identity.get<1>(), 0.0, 1e-9);
+    ASSERT_NEAR(identity.get<2>(), 0.0, 1e-9);
+    ASSERT_NEAR(identity.get<3>(), 1.0, 1e-9);
+}

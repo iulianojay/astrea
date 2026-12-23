@@ -32,8 +32,8 @@ set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # target_compile_features(astrea_options INTERFACE cxx_std_${CMAKE_CXX_STANDARD})
-if(CMAKE_COMPILER_IS_GNUCXX AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 14.0.0)
-    message(FATAL_ERROR "GCC 14.0.0 or greater required.")
+if(CMAKE_COMPILER_IS_GNUCXX AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 16.0.0)
+    message(FATAL_ERROR "GCC 16.0.0 or greater required.")
 endif()
 
 # Include dependencies

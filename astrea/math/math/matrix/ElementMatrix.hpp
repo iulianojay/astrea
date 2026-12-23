@@ -70,7 +70,9 @@ struct ElementMatrix {
     /**
      * @brief Default constructor for the ElementMatrix.
      */
-    ElementMatrix() = default;
+    ElementMatrix()
+        requires(size > 0)
+    = default;
 
     /**
      * @brief Constructor for the ElementMatrix that takes individual elements as arguments.
@@ -192,6 +194,7 @@ struct ElementMatrix {
      * @return The element at the specified index.
      */
     template <std::size_t idx>
+        requires(idx < size)
     inline constexpr auto& get()
     {
         return std::get<idx>(elements);
@@ -204,7 +207,8 @@ struct ElementMatrix {
      * @return The element at the specified index.
      */
     template <std::size_t idx>
-    inline constexpr auto& get() const
+    inline constexpr const auto& get() const
+        requires(idx < size)
     {
         return std::get<idx>(elements);
     }
@@ -217,10 +221,9 @@ struct ElementMatrix {
      * @return The element at the specified row and column.
      */
     template <std::size_t row, std::size_t col>
+        requires(row < n_row && col < n_col)
     inline constexpr auto& get()
     {
-        static_assert(row < n_row, "Row index out of bounds");
-        static_assert(col < n_col, "Column index out of bounds");
         return std::get<row * n_col + col>(elements);
     }
 
@@ -232,10 +235,9 @@ struct ElementMatrix {
      * @return The element at the specified row and column.
      */
     template <std::size_t row, std::size_t col>
-    inline constexpr auto& get() const
+    inline constexpr const auto& get() const
+        requires(row < n_row && col < n_col)
     {
-        static_assert(row < n_row, "Row index out of bounds");
-        static_assert(col < n_col, "Column index out of bounds");
         return std::get<row * n_col + col>(elements);
     }
 
@@ -249,9 +251,8 @@ struct ElementMatrix {
      */
     template <std::size_t row>
     inline constexpr auto get_row() const
+        requires(row < n_row)
     {
-        static_assert(row < n_row, "Row index out of bounds");
-
         const auto& [... a] = elements;
         return [&]<std::size_t... colIdx>(std::index_sequence<colIdx...>) {
             return ElementMatrix<1, _n_col_, decltype(a...[row * _n_col_ + colIdx])...>{ a...[row * _n_col_ + colIdx]... };
@@ -268,9 +269,8 @@ struct ElementMatrix {
      */
     template <std::size_t col>
     inline constexpr auto get_col() const
+        requires(col < n_col)
     {
-        static_assert(col < n_col, "Column index out of bounds");
-
         const auto& [... a] = elements;
         return [&]<std::size_t... rowIdx>(std::index_sequence<rowIdx...>) {
             return ElementMatrix<_n_row_, 1, decltype(a...[rowIdx * _n_col_ + col])...>{ a...[rowIdx * _n_col_ + col]... };
@@ -290,9 +290,11 @@ struct ElementMatrix {
      */
     template <std::size_t row0, std::size_t rowf, std::size_t col0, std::size_t colf>
     inline constexpr auto get_submatrix() const
+        requires(row0 <= rowf && rowf <= n_row && col0 <= colf && colf <= n_col)
     {
-        static_assert(row0 < rowf && rowf <= n_row, "Row indices out of bounds");
-        static_assert(col0 < colf && colf <= n_col, "Column indices out of bounds");
+        // Return a zero-sized ElementMatrix if the specified submatrix has zero rows or columns
+        // instead of erroring to allow for more general operations
+        if constexpr (row0 == rowf || col0 == colf) { return ElementMatrix<rowf - row0, colf - col0>{}; }
 
         return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
             return ElementMatrix<rowf - row0, colf - col0, decltype(std::get<(row0 + idx / (colf - col0)) * _n_col_ + (col0 + idx % (colf - col0))>(elements))...>{
@@ -504,12 +506,18 @@ struct ElementMatrix {
      */
     inline constexpr auto transpose() const
     {
-        const auto& [... a] = elements;
-        return [&]<std::size_t... resultIdx>(std::index_sequence<resultIdx...>) {
-            using result_type =
-                ElementMatrix<_n_col_, _n_row_, std::remove_cvref_t<decltype(a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_])>...>;
-            return result_type{ a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_]... };
-        }(std::make_index_sequence<size>{});
+        if constexpr (size == 0) { return ElementMatrix<_n_col_, _n_row_>{}; }
+        else if constexpr (_n_row_ == 1 && _n_col_ == 1) {
+            return *this;
+        }
+        else {
+            const auto& [... a] = elements;
+            return [&]<std::size_t... resultIdx>(std::index_sequence<resultIdx...>) {
+                using result_type =
+                    ElementMatrix<_n_col_, _n_row_, std::remove_cvref_t<decltype(a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_])>...>;
+                return result_type{ a...[resultIdx % _n_row_ * _n_col_ + resultIdx / _n_row_]... };
+            }(std::make_index_sequence<size>{});
+        }
     }
 
     /**
@@ -520,9 +528,8 @@ struct ElementMatrix {
      * @note This function is only defined for square matrices (n_row == n_col).
      */
     inline constexpr auto determinant() const
+        requires(_n_row_ == _n_col_)
     {
-        static_assert(_n_row_ == _n_col_, "Determinant is only defined for square matrices");
-
         if constexpr (_n_row_ == 1) { return std::get<0>(elements); }
         else if constexpr (_n_row_ == 2) {
             return std::get<0>(elements) * std::get<3>(elements) - std::get<1>(elements) * std::get<2>(elements);
@@ -557,10 +564,8 @@ struct ElementMatrix {
      * @note This function is only defined for square matrices (n_row == n_col).
      */
     inline constexpr auto trace() const
+        requires(IsUniform<Self> && _n_row_ == _n_col_)
     {
-        static_assert(_n_row_ == _n_col_, "Trace is only defined for square matrices");
-        static_assert(IsUniform<Self>, "Trace is only defined for uniform element arrays");
-
         const auto& [... a] = elements;
         return [&]<std::size_t... diagIdx>(std::index_sequence<diagIdx...>) {
             return (a...[diagIdx * (_n_col_ + 1)] + ...);
@@ -575,9 +580,8 @@ struct ElementMatrix {
      * @note This function is only defined for uniform element arrays.
      */
     inline constexpr auto norm() const
+        requires(IsUniform<Self>)
     {
-        static_assert(IsUniform<Self>, "Norm is only defined for uniform element arrays");
-
         const auto& [... a] = elements;
         if constexpr (_is_quantity_array) { return mp_units::sqrt(((a * a) + ...)); }
         else {
@@ -595,9 +599,8 @@ struct ElementMatrix {
      */
     template <unsigned p>
     inline constexpr auto norm() const
+        requires(IsUniform<Self>)
     {
-        static_assert(IsUniform<Self>, "Norm is only defined for uniform element arrays");
-
         const auto& [... a] = elements;
         if constexpr (_is_quantity_array) { return mp_units::pow<1, p>((mp_units::pow<p>(a) + ...)); }
         else {
@@ -652,6 +655,8 @@ struct ElementMatrix {
         requires(_n_col_ == _n_col_u_)
     auto combine_rows(const ElementMatrix<_n_row_u_, _n_col_u_, Elements_T_U...>& other) const
     {
+        if constexpr (_n_row_ == 0) { return other; }
+        if constexpr (_n_row_u_ == 0) { return *this; }
         const auto& [... a] = elements;
         const auto& [... b] = other.elements;
         return ElementMatrix<_n_row_ + _n_row_u_, _n_col_, decltype(a)..., decltype(b)...>{ a..., b... };
@@ -696,7 +701,90 @@ struct ElementMatrix {
         }(std::make_index_sequence<size>{});
     }
 
+    /**
+     * @brief Get the minor matrix by removing the specified row and column.
+     *
+     * @tparam row The index of the row to remove.
+     * @tparam col The index of the column to remove.
+     * @return A new ElementMatrix representing the minor matrix.
+     */
+    template <std::size_t row, std::size_t col>
+    inline constexpr auto minor() const
+    {
+        return this->template get_submatrix<0, row, 0, col>()
+            .combine_rows(this->template get_submatrix<row + 1, _n_row_, 0, col>())
+            .combine_columns(this->template get_submatrix<0, row, col + 1, _n_col_>().combine_rows(
+                this->template get_submatrix<row + 1, _n_row_, col + 1, _n_col_>()
+            ));
+    }
+
+    /**
+     * @brief Get the cofactor matrix of the ElementMatrix.
+     *
+     * @return A new ElementMatrix representing the cofactor matrix.
+     *
+     * @note This function is only defined for square matrices (n_row == n_col).
+     */
+    inline constexpr auto cofactors() const
+        requires(_n_row_ == _n_col_)
+    {
+        const auto& [... a] = elements;
+        ElementMatrix<_n_row_, _n_col_, std::remove_cvref_t<decltype(a)>...> retval;
+        [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+            ((retval.template get<idx>() = ((idx / _n_col_ + idx % _n_col_) % 2 == 0 ? 1 : -1) *
+                                           this->template minor<idx / _n_col_, idx % _n_col_>().determinant()),
+             ...);
+        }(std::make_index_sequence<size>{});
+        return retval;
+    }
+
+    /**
+     * @brief Get the adjugate matrix of the ElementMatrix.
+     *
+     * @return A new ElementMatrix representing the adjugate matrix.
+     *
+     * @note This function is only defined for square matrices (n_row == n_col).
+     */
+    inline constexpr auto adjugate() const
+        requires(_n_row_ == _n_col_)
+    {
+        return this->cofactors().transpose();
+    }
+
+    /**
+     * @brief Get the inverse of the ElementMatrix through the adjugate and determinant.
+     *
+     * @return A new ElementMatrix representing the inverse of the original array.
+     *
+     * @note This function is only defined for square matrices (n_row == n_col) and will throw an exception if the matrix is singular (determinant is zero).
+     */
+    inline constexpr auto inverse() const
+        requires(_n_row_ == _n_col_)
+    {
+        const auto det = determinant();
+        if constexpr (_is_quantity_array) {
+            if (mp_units::abs(det) < 1.0e-12 * det.unit) {
+                std::ostringstream ss;
+                ss << det;
+                throw std::runtime_error("Determinant is " + ss.str() + ". Matrix is likely singular and cannot be inverted");
+            }
+        }
+        else {
+            if (std::abs(det) < 1.0e-12) {
+                throw std::runtime_error("Determinant is " + std::to_string(det) + ". Matrix is likely singular and cannot be inverted");
+            }
+        }
+        return (1.0 / det) * adjugate();
+    }
+
   private:
+    /**
+     * @brief Friend function to output the ElementMatrix to an output stream.
+     *
+     * @param os The output stream to write to.
+     * @param mat The ElementMatrix to output.
+     * @return A reference to the output stream after writing the ElementMatrix.
+     */
     friend std::ostream& operator<<(std::ostream& os, ElementMatrix const& mat)
     {
         std::array<std::string, size> cells;
@@ -708,6 +796,8 @@ struct ElementMatrix {
         };
         auto const& [... a] = mat.elements;
 
+        // Get the max width of the cells to align them properly
+        // Shamelessly copied from stack overflow
         auto display_width = [](std::string_view s) {
             std::size_t width = 0;
             for (std::size_t i = 0; i < s.size();) {
@@ -758,15 +848,11 @@ struct ElementMatrix {
             for (std::size_t pad = display_width(cells[row]); pad < width; ++pad) {
                 os << ' ';
             }
-
             if ((row + 1) % n_col == 0) { os << "|" << (row + 1 < cells.size() ? "\n|" : ""); }
             else {
                 os << ", ";
             }
         }
-
-        // ((os << a << (++idx % n_col == 0 ? (idx < size ? "|\n|" : "|") : ", ")), ...);
-
         return os;
     }
 };
@@ -801,6 +887,12 @@ struct uniform_element_array_impl<size, Element_T, std::index_sequence<I...>> {
     using type = ElementMatrix<size, 1, std::conditional_t<true, Element_T, std::integral_constant<std::size_t, I>>...>;
 };
 
+/**
+ * @brief Type representing a column vector of uniform elements.
+ *
+ * @tparam size The number of elements in the array.
+ * @tparam Element_T The type of the elements in the array.
+ */
 template <std::size_t size, typename Element_T>
 using UniformElementArray =
     typename uniform_element_array_impl<size, Element_T>::type; //!< Type representing a column vector of uniform elements

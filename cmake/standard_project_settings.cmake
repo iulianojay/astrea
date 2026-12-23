@@ -7,13 +7,20 @@
 # of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. You should
 # have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
 
-# We always build math, units, utilities, and astro
-option(BUILD_TRACE "Build with trace enabled" ON)
-option(BUILD_SNAPSHOT "Build with snapshot enabled" ON)
-option(BUILD_HELIOS "Build with Helios enabled" ON)
+# We always build math, units, and utilities
+option(BUILD_ASTRO "Build the Astrodynamics library" ON)
+option(BUILD_HELIOS "Build the Helios library" ON)
+option(BUILD_TRACE "Build the Trace library" ON)
+option(BUILD_SNAPSHOT "Build the Snapshot library" ON)
+option(BUILD_STATIC "Build static libraries" OFF)
+option(BUILD_TESTS "Build tests" OFF)
+option(BUILD_EXAMPLES "Build examples" OFF)
 
 if (BUILD_HELIOS OR BUILD_TRACE)
     set(BUILD_SNAPSHOT ON)
+endif()
+if (BUILD_HELIOS OR BUILD_TRACE OR BUILD_SNAPSHOT)
+    set(BUILD_ASTRO ON)
 endif()
 
 # Compiler flags - Platform specific

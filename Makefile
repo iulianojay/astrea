@@ -49,12 +49,19 @@ endif
 
 CMAKE := source $(venv_activate) && cmake
 CONAN := source $(venv_activate) && conan
+
+# Build configuration
 build_type := Release
 build_type_lower := $(shell echo $(build_type) | tr A-Z a-z)
 build_path := $(abspath ./build/$(compiler)/$(comp)/$(build_type))
 install_path := $(abspath ./install/$(compiler)/$(comp)/$(build_type))
 # Where make install links the command-line tools (trace, snapshot) so they can be run by name; empty to skip
 link_dir := $(HOME)/.local/bin
+
+build_astro := OFF
+build_snapshot := OFF
+build_helios := OFF
+build_trace := OFF
 build_tests := OFF
 build_benchmarks := OFF
 build_examples := OFF
@@ -63,6 +70,7 @@ build_checkcase_db := OFF
 build_static := OFF
 run_6dof_checkcases := OFF
 verbose_makefile := OFF
+
 jobs := $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 6)
 warnings_as_errors := OFF
 username := $(shell whoami)
@@ -74,7 +82,7 @@ interpolate_nutation := ON
 .DEFAULT_GOAL := install
 
 .PHONY: all
-all: examples tests
+all: astro snapshot helios trace examples tests
 
 .PHONY: checkcases
 checkcases: checkcase_db 6dof_checkcases tests
@@ -120,6 +128,10 @@ build: conan-install
 	-DCPM_SOURCE_CACHE=$(config_path)/.cpm-cache \
 	-DCMAKE_CXX_COMPILER=$(cxx) \
 	-DCMAKE_C_COMPILER=$(cc) \
+	-DBUILD_ASTRO=$(build_astro) \
+	-DBUILD_SNAPSHOT=$(build_snapshot) \
+	-DBUILD_HELIOS=$(build_helios) \
+	-DBUILD_TRACE=$(build_trace) \
 	-DBUILD_TESTS=$(build_tests) \
 	-DBUILD_BENCHMARKS=$(build_benchmarks) \
 	-DBUILD_EXAMPLES=$(build_examples) \
@@ -201,6 +213,22 @@ mingw:
 	$(eval toolchain_file = -DCMAKE_TOOLCHAIN_FILE=$(abspath cmake/windows_toolchain.cmake))
 	$(eval toolchain_make = -G "MinGW Makefiles")
 	$(call refresh_compiler_paths)
+
+.PHONY: astro 
+astro:
+	$(eval build_astro = ON)
+
+.PHONY: snapshot
+snapshot:
+	$(eval build_snapshot = ON)
+
+.PHONY: helios 
+helios:
+	$(eval build_helios = ON)
+
+.PHONY: trace 
+trace:
+	$(eval build_trace = ON)
 
 .PHONY: tests
 tests:
