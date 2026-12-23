@@ -679,6 +679,54 @@ struct ElementMatrix {
     }
 
     /**
+     * @brief Swap two rows of the ElementMatrix.
+     *
+     * @tparam row1 The index of the first row to swap.
+     * @tparam row2 The index of the second row to swap.
+     * @return A new ElementMatrix with the specified rows swapped.
+     */
+    template <std::size_t row1, std::size_t row2>
+        requires(row1 < _n_row_ && row2 < _n_row_)
+    inline constexpr auto swap_rows() const
+    {
+        if constexpr (row1 == row2) { return *this; }
+        else {
+            const auto& [... a] = elements;
+            return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+                using result_type = ElementMatrix<
+                    _n_row_,
+                    _n_col_,
+                    decltype(a...
+                                 [idx / _n_col_ == row1 ? row2 * _n_col_ + idx % _n_col_ :
+                                  idx / _n_col_ == row2 ? row1 * _n_col_ + idx % _n_col_ :
+                                                          idx])...>;
+
+                return result_type{ (a...
+                                         [idx / _n_col_ == row1 ? row2 * _n_col_ + idx % _n_col_ :
+                                          idx / _n_col_ == row2 ? row1 * _n_col_ + idx % _n_col_ :
+                                                                  idx])... };
+            }(std::make_index_sequence<size>{});
+        }
+    }
+
+    /**
+     * @brief Swap two columns of the ElementMatrix.
+     *
+     * @tparam col1 The index of the first column to swap.
+     * @tparam col2 The index of the second column to swap.
+     * @return A new ElementMatrix with the specified columns swapped.
+     */
+    template <std::size_t col1, std::size_t col2>
+        requires(col1 < _n_col_ && col2 < _n_col_)
+    inline constexpr auto swap_columns() const
+    {
+        if constexpr (col1 == col2) { return *this; }
+        else {
+            return this->transpose().template swap_rows<col1, col2>().transpose();
+        }
+    }
+
+    /**
      * @brief Create an identity matrix of the same size as the current ElementMatrix.
      *
      * @return A new ElementMatrix representing the identity matrix.

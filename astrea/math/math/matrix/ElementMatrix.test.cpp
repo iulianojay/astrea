@@ -451,6 +451,54 @@ TEST_F(ElementMatrixTest, CombineColumns)
     ASSERT_EQ(C.get<5>(), 6.0);
 }
 
+TEST_F(ElementMatrixTest, SwapRows)
+{
+
+    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+
+    const auto B = A.swap_rows<0, 1>();
+
+    ASSERT_EQ(B.get<0>(), 3.0);
+    ASSERT_EQ(B.get<1>(), 4.0);
+    ASSERT_EQ(B.get<2>(), 1.0);
+    ASSERT_EQ(B.get<3>(), 2.0);
+
+    ElementMatrix<2, 2, Distance, Angle, Unitless, Distance> C{
+        Distance{ 1.0 * km }, Angle(1.0 * deg), Unitless{ 1.0 * one }, Distance{ 2.0 * km }
+    };
+
+    const auto D = C.swap_rows<0, 1>();
+
+    ASSERT_EQ(D.get<0>(), Unitless{ 1.0 * one });
+    ASSERT_EQ(D.get<1>(), Distance{ 2.0 * km });
+    ASSERT_EQ(D.get<2>(), Distance{ 1.0 * km });
+    ASSERT_EQ(D.get<3>(), Angle(1.0 * deg));
+}
+
+TEST_F(ElementMatrixTest, SwapColumns)
+{
+
+    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+
+    const auto B = A.swap_columns<0, 1>();
+
+    ASSERT_EQ(B.get<0>(), 2.0);
+    ASSERT_EQ(B.get<1>(), 1.0);
+    ASSERT_EQ(B.get<2>(), 4.0);
+    ASSERT_EQ(B.get<3>(), 3.0);
+
+    ElementMatrix<2, 2, Distance, Angle, Unitless, Distance> C{
+        Distance{ 1.0 * km }, Angle(1.0 * deg), Unitless{ 1.0 * one }, Distance{ 2.0 * km }
+    };
+
+    const auto D = C.swap_columns<0, 1>();
+
+    ASSERT_EQ(D.get<0>(), Angle(1.0 * deg));
+    ASSERT_EQ(D.get<1>(), Distance{ 1.0 * km });
+    ASSERT_EQ(D.get<2>(), Distance{ 2.0 * km });
+    ASSERT_EQ(D.get<3>(), Unitless{ 1.0 * one });
+}
+
 TEST_F(ElementMatrixTest, Stream)
 {
     ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
