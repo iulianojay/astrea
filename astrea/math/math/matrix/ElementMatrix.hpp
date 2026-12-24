@@ -29,6 +29,7 @@
 #include <units/units.hpp>
 
 #include <math/matrix/element_matrix_concepts.hpp>
+#include <math/operations.hpp>
 
 namespace astrea {
 namespace math {
@@ -61,11 +62,11 @@ struct ElementMatrix {
     static constexpr std::size_t size  = sizeof...(Elements_T); //!< The total number of elements in the array
     static constexpr std::pair<std::size_t, std::size_t> shape{ n_row, n_col }; //!< The shape of the array as a pair of (n_row, n_col)
 
-    static constexpr bool _is_quantity_array = mp_units::Quantity<std::tuple_element_t<0, std::tuple<Elements_T...>>>; //!< Whether the array is a quantity array (all elements are quantities)
+    static constexpr bool _is_unit_aware = mp_units::Quantity<std::tuple_element_t<0, std::tuple<Elements_T...>>>; //!< Whether the array is a quantity array (all elements are quantities)
 
     static_assert(size == n_row * n_col, "The number of elements must equal n_row * n_col");
 
-    std::tuple<Elements_T...> elements; //!< The underlying tuple of elements in the array
+    TupleType elements; //!< The underlying tuple of elements in the array
 
     /**
      * @brief Default constructor for the ElementMatrix.
@@ -544,14 +545,7 @@ struct ElementMatrix {
         }
         else {
             return [&]<std::size_t... rowIdx>(std::index_sequence<rowIdx...>) {
-                return (
-                    (std::get<rowIdx * _n_col_>(elements) *
-                     ElementMatrix<_n_row_ - 1, _n_col_ - 1, decltype(std::get<rowIdx * _n_col_ + 1>(elements))...>{
-                         std::get<rowIdx * _n_col_ + 1>(elements)... } // minor matrix
-                         .determinant() *
-                     ((rowIdx % 2 == 0) ? 1 : -1)) +
-                    ...
-                );
+                return ((std::get<rowIdx * _n_col_>(elements) * get_cofactor<rowIdx, 0>()) + ...);
             }(std::make_index_sequence<_n_row_>{});
         }
     }
@@ -583,7 +577,7 @@ struct ElementMatrix {
         requires(IsUniform<Self>)
     {
         const auto& [... a] = elements;
-        if constexpr (_is_quantity_array) { return mp_units::sqrt(((a * a) + ...)); }
+        if constexpr (_is_unit_aware) { return mp_units::sqrt(((a * a) + ...)); }
         else {
             return std::sqrt(((a * a) + ...));
         }
@@ -602,7 +596,7 @@ struct ElementMatrix {
         requires(IsUniform<Self>)
     {
         const auto& [... a] = elements;
-        if constexpr (_is_quantity_array) { return mp_units::pow<1, p>((mp_units::pow<p>(a) + ...)); }
+        if constexpr (_is_unit_aware) { return mp_units::pow<1, p>((mp_units::pow<p>(a) + ...)); }
         else {
             return std::pow((std::pow(a, static_cast<double>(p)) + ...), 1.0 / static_cast<double>(p));
         }
@@ -634,7 +628,7 @@ struct ElementMatrix {
     inline constexpr auto force_to_double_vector() const
     {
         const auto& [... a] = elements;
-        if constexpr (_is_quantity_array) {
+        if constexpr (_is_unit_aware) {
             return std::vector<double>{ static_cast<double>(a.numerical_value_in(a.unit))... };
         }
         else {
@@ -737,7 +731,7 @@ struct ElementMatrix {
     {
         static_assert(_n_row_ == _n_col_, "Identity matrix is only defined for square matrices");
         return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-            if constexpr (_is_quantity_array) {
+            if constexpr (_is_unit_aware) {
                 return ElementMatrix{
                     ((idx / _n_col_ == idx % _n_col_) ? 1.0 * std::tuple_element_t<idx, TupleType>::unit :
                                                         0.0 * std::tuple_element_t<idx, TupleType>::unit)...
@@ -757,13 +751,19 @@ struct ElementMatrix {
      * @return A new ElementMatrix representing the minor matrix.
      */
     template <std::size_t row, std::size_t col>
-    inline constexpr auto minor() const
+    inline constexpr auto get_minor_matrix() const
     {
         return this->template get_submatrix<0, row, 0, col>()
             .combine_rows(this->template get_submatrix<row + 1, _n_row_, 0, col>())
             .combine_columns(this->template get_submatrix<0, row, col + 1, _n_col_>().combine_rows(
                 this->template get_submatrix<row + 1, _n_row_, col + 1, _n_col_>()
             ));
+    }
+
+    template <std::size_t row, std::size_t col>
+    inline constexpr auto get_cofactor() const
+    {
+        return ((row + col) % 2 == 0 ? 1 : -1) * this->template get_minor_matrix<row, col>().determinant();
     }
 
     /**
@@ -773,15 +773,13 @@ struct ElementMatrix {
      *
      * @note This function is only defined for square matrices (n_row == n_col).
      */
-    inline constexpr auto cofactors() const
+    inline constexpr auto get_cofactors_matrix() const
         requires(_n_row_ == _n_col_)
     {
         const auto& [... a] = elements;
         ElementMatrix<_n_row_, _n_col_, std::remove_cvref_t<decltype(a)>...> retval;
         [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-            ((retval.template get<idx>() = ((idx / _n_col_ + idx % _n_col_) % 2 == 0 ? 1 : -1) *
-                                           this->template minor<idx / _n_col_, idx % _n_col_>().determinant()),
-             ...);
+            ((retval.template get<idx>() = this->template get_cofactor<idx / _n_col_, idx % _n_col_>()), ...);
         }(std::make_index_sequence<size>{});
         return retval;
     }
@@ -796,7 +794,7 @@ struct ElementMatrix {
     inline constexpr auto adjugate() const
         requires(_n_row_ == _n_col_)
     {
-        return this->cofactors().transpose();
+        return this->get_cofactors_matrix().transpose();
     }
 
     /**
@@ -810,7 +808,7 @@ struct ElementMatrix {
         requires(_n_row_ == _n_col_)
     {
         const auto det = determinant();
-        if constexpr (_is_quantity_array) {
+        if constexpr (_is_unit_aware) {
             if (mp_units::abs(det) < 1.0e-12 * det.unit) {
                 std::ostringstream ss;
                 ss << det;
@@ -825,7 +823,72 @@ struct ElementMatrix {
         return (1.0 / det) * adjugate();
     }
 
+    /**
+     * @brief Find the maximum element in the ElementMatrix.
+     *
+     * @return The maximum element in the array.
+     */
+    inline auto max() const
+        requires(IsUniform<Self>)
+    {
+        const auto& [... a] = elements;
+        auto maxValue       = std::get<0>(elements);
+        [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+            ((a...[idx] > maxValue ? maxValue = a...[idx] : maxValue), ...);
+        }(std::make_index_sequence<size>{});
+        return maxValue;
+    }
+
+    /**
+     * @brief Find the index of the maximum element in the ElementMatrix.
+     *
+     * @return A pair representing the row and column indices of the maximum element.
+     */
+    inline std::pair<std::size_t, std::size_t> find_max() const
+        requires(IsUniform<Self>)
+    {
+        std::size_t maxIdx = 0;
+        auto maxValue      = std::get<0>(elements);
+        [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+            ((std::get<idx>(elements) > maxValue ? (maxValue = std::get<idx>(elements), maxIdx = idx) : maxIdx), ...);
+        }(std::make_index_sequence<size>{});
+        return { maxIdx / _n_col_, maxIdx % _n_col_ };
+    }
+
   private:
+    // const auto force_to_uniform_double_matrix() const
+    // {
+    //     const auto& [... a] = elements;
+    //     return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+    //         return ElementMatrix<_n_row_, _n_col_, double...>
+    //         {
+    //             if constexpr (_is_unit_aware) { static_cast<double>(a...[idx].numerical_value_in(a...[idx].unit)) }
+    //             else {
+    //                 static_cast<double>(a...[idx]);
+    //             }
+    //             ...
+    //         };
+    //     }(std::make_index_sequence<size>{});
+    // }
+
+    // static inline constexpr ElementMatrix recompose_from_uniform_double_matrix(const ElementMatrix<_n_row_, _n_col_, double...>& mat)
+    // {
+    //     const auto& [... a] = mat.elements;
+    //     auto& [... b]       = elements;
+    //     return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+    //         return ElementMatrix<_n_row_, _n_col_, std::remove_cvref_t<decltype(a...[idx])>...>
+    //         {
+    //             if constexpr (_is_unit_aware) {
+    //                 b...[idx].unit* static_cast<decltype(b...[idx].rep)>(a...[idx].numerical_value_in(b...[idx].unit));
+    //             }
+    //             else {
+    //                 static_cast<decltype(b...[idx])>(a...[idx]);
+    //             }
+    //             ...
+    //         };
+    //     }(std::make_index_sequence<size>{});
+    // }
+
     /**
      * @brief Friend function to output the ElementMatrix to an output stream.
      *
@@ -923,6 +986,12 @@ inline constexpr auto operator*(const T& scalar, const astrea::math::ElementMatr
     return arr * scalar;
 }
 
+/**
+ * @brief Type representing a column vector of elements.
+ *
+ * @tparam size The number of elements in the array.
+ * @tparam Elements_T The types of the elements in the array.
+ */
 template <std::size_t size, typename... Elements_T>
 using ElementArray = ElementMatrix<size, 1, Elements_T...>; //!< Type representing a column vector of elements
 
@@ -944,6 +1013,26 @@ struct uniform_element_array_impl<size, Element_T, std::index_sequence<I...>> {
 template <std::size_t size, typename Element_T>
 using UniformElementArray =
     typename uniform_element_array_impl<size, Element_T>::type; //!< Type representing a column vector of uniform elements
+
+
+template <std::size_t n_row, std::size_t n_col, typename Element_T, typename Seq = std::make_index_sequence<n_row * n_col>>
+struct uniform_element_matrix_impl;
+
+template <std::size_t n_row, std::size_t n_col, typename Element_T, std::size_t... I>
+struct uniform_element_matrix_impl<n_row, n_col, Element_T, std::index_sequence<I...>> {
+    using type = ElementMatrix<n_row, n_col, std::conditional_t<true, Element_T, std::integral_constant<std::size_t, I>>...>;
+};
+
+/**
+ * @brief Type representing a matrix of uniform elements.
+ *
+ * @tparam n_row The number of rows in the matrix.
+ * @tparam n_col The number of columns in the matrix.
+ * @tparam Element_T The type of the elements in the matrix.
+ */
+template <std::size_t n_row, std::size_t n_col, typename Element_T>
+using UniformElementMatrix =
+    typename uniform_element_matrix_impl<n_row, n_col, Element_T>::type; //!< Type representing a matrix of uniform elements
 
 } // namespace math
 } // namespace astrea

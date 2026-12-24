@@ -143,7 +143,16 @@ concept IsScalarThatCanDivide =
  * @tparam rest The remaining types in the parameter pack.
  */
 template <typename first, typename... rest>
-concept IsUniform = std::is_same_v<std::tuple<first, rest...>, std::tuple<rest..., first>>;
+consteval bool is_uniform_tuple(std::tuple<first, rest...>)
+{
+    if constexpr (sizeof...(rest) == 0) { return true; }
+    else {
+        return (std::is_same_v<first, rest> && ...);
+    }
+}
+
+template <typename T>
+concept IsUniform = is_uniform_tuple(typename T::TupleType{});
 
 /**
  * @brief Concept to check if an ElementMatrix is a vector (either a row or column vector).

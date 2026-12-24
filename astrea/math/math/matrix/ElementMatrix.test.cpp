@@ -268,8 +268,8 @@ TEST_F(ElementMatrixTest, MultiplicationDivisionByUnitedScalar)
 
 TEST_F(ElementMatrixTest, MatrixMultiplication)
 {
-    ElementMatrix<2, 3, double, double, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
-    ElementMatrix<3, 2, double, double, double, double, double, double> B{ 7.0, 8.0, 9.0, 10.0, 11.0, 12.0 };
+    UniformElementMatrix<2, 3, double> A{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
+    UniformElementMatrix<3, 2, double> B{ 7.0, 8.0, 9.0, 10.0, 11.0, 12.0 };
 
     auto C = A * B;
 
@@ -284,8 +284,8 @@ TEST_F(ElementMatrixTest, MatrixMultiplication)
 
 TEST_F(ElementMatrixTest, VectorMultiplication)
 {
-    ElementMatrix<1, 3, double, double, double> A{ 1.0, 2.0, 3.0 };
-    ElementMatrix<3, 1, double, double, double> B{ 7.0, 8.0, 9.0 };
+    UniformElementMatrix<1, 3, double> A{ 1.0, 2.0, 3.0 };
+    UniformElementMatrix<3, 1, double> B{ 7.0, 8.0, 9.0 };
 
     auto C = A * B;
 
@@ -312,8 +312,8 @@ TEST_F(ElementMatrixTest, VectorMultiplication)
 
 TEST_F(ElementMatrixTest, DotProduct)
 {
-    ElementMatrix<3, 1, double, double, double> A{ 1.0, 2.0, 3.0 };
-    ElementMatrix<3, 1, double, double, double> B{ 4.0, 5.0, 6.0 };
+    UniformElementMatrix<3, 1, double> A{ 1.0, 2.0, 3.0 };
+    UniformElementMatrix<3, 1, double> B{ 4.0, 5.0, 6.0 };
 
     auto dotProduct = A.dot(B);
 
@@ -322,7 +322,7 @@ TEST_F(ElementMatrixTest, DotProduct)
 
 TEST_F(ElementMatrixTest, Transpose)
 {
-    ElementMatrix<2, 3, double, double, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
+    UniformElementMatrix<2, 3, double> A{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
 
     auto B = A.transpose();
 
@@ -339,15 +339,13 @@ TEST_F(ElementMatrixTest, Transpose)
 
 TEST_F(ElementMatrixTest, Determinant)
 {
-    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+    UniformElementMatrix<2, 2, double> A{ 1.0, 2.0, 3.0, 4.0 };
 
     auto detA = A.determinant();
 
     ASSERT_EQ(detA, -2.0); // 1*4 - 2*3 = -2
 
-    ElementMatrix<3, 3, double, double, double, double, double, double, double, double, double> B{ 1.0, 2.0, 3.0,
-                                                                                                   4.0, 5.0, 6.0,
-                                                                                                   7.0, 8.0, 9.0 };
+    UniformElementMatrix<3, 3, double> B{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0 };
 
     auto detB = B.determinant();
 
@@ -356,9 +354,7 @@ TEST_F(ElementMatrixTest, Determinant)
 
 TEST_F(ElementMatrixTest, Trace)
 {
-    ElementMatrix<3, 3, double, double, double, double, double, double, double, double, double> A{ 1.0, 2.0, 3.0,
-                                                                                                   4.0, 5.0, 6.0,
-                                                                                                   7.0, 8.0, 9.0 };
+    UniformElementMatrix<3, 3, double> A{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0 };
 
     auto traceA = A.trace();
 
@@ -367,7 +363,7 @@ TEST_F(ElementMatrixTest, Trace)
 
 TEST_F(ElementMatrixTest, Norm)
 {
-    ElementMatrix<3, 1, double, double, double> A{ 3.0, 4.0, 12.0 };
+    UniformElementMatrix<3, 1, double> A{ 3.0, 4.0, 12.0 };
 
     auto norm = A.norm();
 
@@ -376,7 +372,7 @@ TEST_F(ElementMatrixTest, Norm)
 
 TEST_F(ElementMatrixTest, NormP)
 {
-    ElementMatrix<3, 1, double, double, double> A{ 1.0, 2.0, 3.0 };
+    UniformElementMatrix<3, 1, double> A{ 1.0, 2.0, 3.0 };
 
     auto norm2 = A.norm<2>();
     ASSERT_EQ(norm2, std::sqrt(14.0)); // sqrt(1^2 + 2^2 + 3^2) = sqrt(14)
@@ -387,7 +383,7 @@ TEST_F(ElementMatrixTest, NormP)
 
 TEST_F(ElementMatrixTest, ToTuple)
 {
-    ElementMatrix<3, 1, double, double, double> A{ 1.0, 2.0, 3.0 };
+    UniformElementMatrix<3, 1, double> A{ 1.0, 2.0, 3.0 };
 
     auto tuple = A.to_tuple();
 
@@ -400,7 +396,7 @@ TEST_F(ElementMatrixTest, ToTuple)
 
 TEST_F(ElementMatrixTest, Flatten)
 {
-    ElementMatrix<2, 3, double, double, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
+    UniformElementMatrix<2, 3, double> A{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
 
     auto B = A.flatten();
 
@@ -417,8 +413,8 @@ TEST_F(ElementMatrixTest, Flatten)
 
 TEST_F(ElementMatrixTest, CombineRows)
 {
-    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
-    ElementMatrix<1, 2, double, double> B{ 5.0, 6.0 };
+    UniformElementMatrix<2, 2, double> A{ 1.0, 2.0, 3.0, 4.0 };
+    UniformElementMatrix<1, 2, double> B{ 5.0, 6.0 };
 
     auto C = A.combine_rows(B);
 
@@ -435,8 +431,8 @@ TEST_F(ElementMatrixTest, CombineRows)
 
 TEST_F(ElementMatrixTest, CombineColumns)
 {
-    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
-    ElementMatrix<2, 1, double, double> B{ 5.0, 6.0 };
+    UniformElementMatrix<2, 2, double> A{ 1.0, 2.0, 3.0, 4.0 };
+    UniformElementMatrix<2, 1, double> B{ 5.0, 6.0 };
 
     auto C = A.combine_columns(B);
 
@@ -454,7 +450,7 @@ TEST_F(ElementMatrixTest, CombineColumns)
 TEST_F(ElementMatrixTest, SwapRows)
 {
 
-    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+    UniformElementMatrix<2, 2, double> A{ 1.0, 2.0, 3.0, 4.0 };
 
     const auto B = A.swap_rows<0, 1>();
 
@@ -478,7 +474,7 @@ TEST_F(ElementMatrixTest, SwapRows)
 TEST_F(ElementMatrixTest, SwapColumns)
 {
 
-    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+    UniformElementMatrix<2, 2, double> A{ 1.0, 2.0, 3.0, 4.0 };
 
     const auto B = A.swap_columns<0, 1>();
 
@@ -501,7 +497,7 @@ TEST_F(ElementMatrixTest, SwapColumns)
 
 TEST_F(ElementMatrixTest, Stream)
 {
-    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+    UniformElementMatrix<2, 2, double> A{ 1.0, 2.0, 3.0, 4.0 };
     std::ostringstream oss;
     oss << A;
     std::cout << A << std::endl;
@@ -524,12 +520,10 @@ TEST_F(ElementMatrixTest, Stream)
     ASSERT_EQ(oss3.str(), "|0.001 km     , 1            , 0.0174533 rad|\n|0.0349066 rad, 0.0523599 rad, 0.0698132 rad|");
 }
 
-TEST_F(ElementMatrixTest, Minor)
+TEST_F(ElementMatrixTest, GetMinorMatrix)
 {
-    ElementMatrix<3, 3, double, double, double, double, double, double, double, double, double> A{ 1.0, 2.0, 3.0,
-                                                                                                   4.0, 5.0, 6.0,
-                                                                                                   7.0, 8.0, 9.0 };
-    auto minorA = A.minor<1, 1>();
+    UniformElementMatrix<3, 3, double> A{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0 };
+    auto minorA = A.get_minor_matrix<1, 1>();
 
     ASSERT_EQ(minorA.size, 4);
     ASSERT_EQ(minorA.n_row, 2);
@@ -540,11 +534,11 @@ TEST_F(ElementMatrixTest, Minor)
     ASSERT_EQ(minorA.get<3>(), 9.0); // (2,2)
 }
 
-TEST_F(ElementMatrixTest, Cofactors)
+TEST_F(ElementMatrixTest, GetCofactorsMatrix)
 {
-    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+    UniformElementMatrix<2, 2, double> A{ 1.0, 2.0, 3.0, 4.0 };
 
-    auto cofA = A.cofactors();
+    auto cofA = A.get_cofactors_matrix();
 
     ASSERT_EQ(cofA.size, 4);
     ASSERT_EQ(cofA.n_row, 2);
@@ -557,7 +551,7 @@ TEST_F(ElementMatrixTest, Cofactors)
 
 TEST_F(ElementMatrixTest, Adjugate)
 {
-    ElementMatrix<2, 2, double, double, double, double> A{ 1.0, 2.0, 3.0, 4.0 };
+    UniformElementMatrix<2, 2, double> A{ 1.0, 2.0, 3.0, 4.0 };
 
     auto adjA = A.adjugate();
 
@@ -572,7 +566,7 @@ TEST_F(ElementMatrixTest, Adjugate)
 
 TEST_F(ElementMatrixTest, Inverse)
 {
-    ElementMatrix<2, 2, double, double, double, double> A{ 4.0, 7.0, 2.0, 6.0 };
+    UniformElementMatrix<2, 2, double> A{ 4.0, 7.0, 2.0, 6.0 };
 
     auto invA = A.inverse();
 
@@ -591,3 +585,16 @@ TEST_F(ElementMatrixTest, Inverse)
     ASSERT_NEAR(identity.get<2>(), 0.0, 1e-9);
     ASSERT_NEAR(identity.get<3>(), 1.0, 1e-9);
 }
+
+TEST_F(ElementMatrixTest, Max)
+{
+    UniformElementMatrix<2, 2, double> A{ 1.0, 5.0, 3.0, 4.0 };
+    auto maxA         = A.max();
+    auto [rowA, colA] = A.find_max();
+    ASSERT_EQ(maxA, 5.0);
+    ASSERT_EQ(rowA, 0);
+    ASSERT_EQ(colA, 1);
+}
+
+static_assert(IsUniform<UniformElementMatrix<2, 2, double>>);
+static_assert(!IsUniform<KeplerianElements>);
