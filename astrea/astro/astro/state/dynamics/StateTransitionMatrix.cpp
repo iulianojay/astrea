@@ -1,13 +1,14 @@
 #include <astro/state/dynamics/StateTransitionMatrix.hpp>
 
 #include <stdexcept>
+#include <type_traits>
 
 #include <astro/frames/definitions/primary_frame.hpp>
 #include <astro/platforms/Vehicle.hpp>
 #include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>
 #include <astro/state/State.hpp>
+#include <astro/state/dynamics/StateTransitionMatrixRate.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
-#include <type_traits>
 
 namespace astrea {
 namespace astro {
@@ -132,6 +133,30 @@ StateTransitionMatrix& StateTransitionMatrix::operator/=(const Unitless& divisor
 {
     std::visit([&](auto& x) { x /= divisor; }, _stm);
     return *this;
+}
+
+StateTransitionMatrixRate StateTransitionMatrix::operator/(const Time& dt) const
+{
+    return std::visit(
+        [&](const auto& x) -> StateTransitionMatrixRate {
+            using StmType   = std::remove_cvref_t<decltype(x)>;
+            using StateType = typename StmType::StateType;
+
+            if constexpr (std::is_same_v<StateType, Cartesian<StmType::frame>>) {
+                return CartesianStmRate<StmType::frame>(x / dt);
+            }
+            else if constexpr (std::is_same_v<StateType, Keplerian<StmType::frame>>) {
+                return KeplerianStmRate<StmType::frame>(x / dt);
+            }
+            else if constexpr (std::is_same_v<StateType, Equinoctial<StmType::frame>>) {
+                return EquinoctialStmRate<StmType::frame>(x / dt);
+            }
+            else {
+                throw std::runtime_error("Unsupported state type for StateTransitionMatrixRate computation.");
+            }
+        },
+        _stm
+    );
 }
 
 OrbitalElements StateTransitionMatrix::operator*(const OrbitalElements& deltaState) const

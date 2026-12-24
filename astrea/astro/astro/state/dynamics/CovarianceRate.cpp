@@ -2,6 +2,8 @@
 
 #include <stdexcept>
 
+#include <astro/state/dynamics/Covariance.hpp>
+
 namespace astrea {
 namespace astro {
 
@@ -91,6 +93,30 @@ CovarianceRate& CovarianceRate::operator*=(const Unitless& multiplier)
 {
     std::visit([&](auto& x) { x *= multiplier; }, _covarianceRate);
     return *this;
+}
+
+Covariance CovarianceRate::operator*(const Time& dt) const
+{
+    return std::visit(
+        [&](const auto& x) -> Covariance {
+            using CovRateType = std::remove_cvref_t<decltype(x)>;
+            using StateType   = typename CovRateType::StateType;
+
+            if constexpr (std::is_same_v<StateType, Cartesian<CovRateType::frame>>) {
+                return CartesianCovariance<CovRateType::frame>(x * dt);
+            }
+            else if constexpr (std::is_same_v<StateType, Keplerian<CovRateType::frame>>) {
+                return KeplerianCovariance<CovRateType::frame>(x * dt);
+            }
+            else if constexpr (std::is_same_v<StateType, Equinoctial<CovRateType::frame>>) {
+                return EquinoctialCovariance<CovRateType::frame>(x * dt);
+            }
+            else {
+                throw std::runtime_error("Unsupported state type for CovarianceRate multiplication.");
+            }
+        },
+        _covarianceRate
+    );
 }
 
 CovarianceRate CovarianceRate::operator/(const Unitless& divisor) const

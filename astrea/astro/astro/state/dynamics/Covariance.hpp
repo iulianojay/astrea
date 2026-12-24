@@ -232,6 +232,14 @@ class Covariance {
     Covariance& operator/=(const Unitless& divisor);
 
     /**
+     * @brief Divides the Covariance by a Time to get a CovarianceRate.
+     *
+     * @param divisor The Time to divide by.
+     * @return CovarianceRate The resulting CovarianceRate after division.
+     */
+    CovarianceRate operator/(const Time& divisor) const;
+
+    /**
      * @brief Converts the Covariance to a vector of double values.
      *
      * @return std::vector<double> Vector containing the covariance matrix as double values.

@@ -240,6 +240,14 @@ class StateTransitionMatrix {
     StateTransitionMatrix& operator/=(const Unitless& divisor);
 
     /**
+     * @brief Divides the StateTransitionMatrix by a Time to get a StateTransitionMatrixRate.
+     *
+     * @param divisor The Time to divide by.
+     * @return StateTransitionMatrixRate The resulting StateTransitionMatrixRate after division.
+     */
+    StateTransitionMatrixRate operator/(const Time& divisor) const;
+
+    /**
      * @brief Multiplies the StateTransitionMatrix by a StateTransitionMatrix.
      *
      * @param deltaState Another StateTransitionMatrix object to multiply with

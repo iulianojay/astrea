@@ -107,6 +107,30 @@ Covariance& Covariance::operator/=(const Unitless& divisor)
     return *this;
 }
 
+CovarianceRate Covariance::operator/(const Time& dt) const
+{
+    return std::visit(
+        [&](const auto& x) -> CovarianceRate {
+            using CovType   = std::remove_cvref_t<decltype(x)>;
+            using StateType = typename CovType::StateType;
+
+            if constexpr (std::is_same_v<StateType, Cartesian<CovType::frame>>) {
+                return CartesianCovarianceRate<CovType::frame>(x / dt);
+            }
+            else if constexpr (std::is_same_v<StateType, Keplerian<CovType::frame>>) {
+                return KeplerianCovarianceRate<CovType::frame>(x / dt);
+            }
+            else if constexpr (std::is_same_v<StateType, Equinoctial<CovType::frame>>) {
+                return EquinoctialCovarianceRate<CovType::frame>(x / dt);
+            }
+            else {
+                throw std::runtime_error("Unsupported state type for CovarianceRate computation.");
+            }
+        },
+        _covariance
+    );
+}
+
 std::vector<double> Covariance::force_to_double_vector() const
 {
     return std::visit([&](const auto& x) -> std::vector<double> { return x.force_to_double_vector(); }, _covariance);

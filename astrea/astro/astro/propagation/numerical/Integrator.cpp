@@ -382,7 +382,7 @@ Unitless Integrator::find_max_error(const State& stateNew, const State& stateErr
     using std::isnan;
 
     // Find max error from step
-    Unitless maxError           = 0.0 * astrea::detail::unitless;
+    Unitless maxError           = 0.0 * one;
     const auto stateErrorScaled = stateError.force_to_double_vector();
     const auto stateNewScaled   = stateNew.force_to_double_vector();
     for (std::size_t ii = 0; ii < stateErrorScaled.size(); ++ii) {
@@ -392,11 +392,11 @@ Unitless Integrator::find_max_error(const State& stateNew, const State& stateErr
 
         // Catch NaN/Inf values and unreasonably large error estimates
         if (isinf(stateNewScaled[ii]) || isnan(stateNewScaled[ii]) || isinf(stateErrorScaled[ii]) ||
-            isnan(stateErrorScaled[ii]) || abs(stateErrorScaled[ii]) > 1.0e6 * astrea::detail::unitless) {
+            isnan(stateErrorScaled[ii]) || abs(stateErrorScaled[ii]) > 1.0e6 * one) {
             /* 1e6 is arbitrily chosen but is a safe bet for orbital calculations.
                If the step is legitimate, but just very large, this will just force
                it to lower the step slightly and try again without killing the run */
-            maxError = 2.0 * astrea::detail::unitless; // Force step failure
+            maxError = 2.0 * one; // Force step failure
         }
     }
 
@@ -443,10 +443,10 @@ Unitless Integrator::get_relative_step_size(const Unitless& maxError) const
     // stupid function for stupid people
 
     // Don't scale if error is zero
-    if (maxError == 0.0 || (_iteration > 0 && _maxErrorPrevious == 0.0)) { return 1.0 * astrea::detail::unitless; }
+    if (maxError == 0.0 || (_iteration > 0 && _maxErrorPrevious == 0.0)) { return 1.0 * one; }
 
     // Ignore pi controller on first iteration or if error is large
-    const bool ignorePiController = (_iteration == 0 || maxError > 1.0 * astrea::detail::unitless);
+    const bool ignorePiController = (_iteration == 0 || maxError > 1.0 * one);
     const bool isFourthOrderMethod =
         (_stepMethod == StepMethod::DOP45 || _stepMethod == StepMethod::RKF45 || _stepMethod == StepMethod::RK45);
 

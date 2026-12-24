@@ -65,13 +65,15 @@ class State {
         const Date& epoch,
         const std::optional<Attitude>& attitude                 = std::nullopt,
         const std::optional<UserDefinedState>& userDefinedState = std::nullopt,
-        const std::optional<Covariance>& covariance             = std::nullopt
+        const std::optional<Covariance>& covariance             = std::nullopt,
+        const std::optional<StateTransitionMatrix>& stm         = std::nullopt
     ) :
         _elements(elements),
         _epoch(epoch),
         _attitude(attitude),
         _userDefinedState(userDefinedState),
-        _covariance(covariance)
+        _covariance(covariance),
+        _stm(stm)
     {
     }
 
@@ -89,7 +91,8 @@ class State {
         const Date& epoch,
         const std::optional<Attitude>& attitude                 = std::nullopt,
         const std::optional<UserDefinedState>& userDefinedState = std::nullopt,
-        const std::optional<Covariance>& covariance             = std::nullopt
+        const std::optional<Covariance>& covariance             = std::nullopt,
+        const std::optional<StateTransitionMatrix>& stm         = std::nullopt
     ) :
         _elements(elements.template in_frame<frames::primary>(epoch, astrea::astro::get_mu<T::frame.origin>())),
         _epoch(epoch),
@@ -506,15 +509,15 @@ class StatePartial {
         const OrbitalElementPartials& elementPartials,
         const std::optional<AttitudePartials>& attitudePartial                = std::nullopt,
         const std::optional<UserDefinedStatePartial>& userDefinedStatePartial = std::nullopt,
-        const std::optional<StateTransitionMatrixRate>& stmRate               = std::nullopt,
-        const std::optional<CovarianceRate>& covarianceRate                   = std::nullopt
+        const std::optional<CovarianceRate>& covarianceRate                   = std::nullopt,
+        const std::optional<StateTransitionMatrixRate>& stmRate               = std::nullopt
     ) :
         _epoch(epoch),
         _elementPartials(elementPartials),
         _attitudePartial(attitudePartial),
         _userDefinedStatePartial(userDefinedStatePartial),
-        _stmRate(stmRate),
-        _covarianceRate(covarianceRate)
+        _covarianceRate(covarianceRate),
+        _stmRate(stmRate)
     {
     }
 
@@ -603,8 +606,8 @@ class StatePartial {
     OrbitalElementPartials _elementPartials; //!< The orbital element partials of the state, defining the shape and attitude of the orbit.
     std::optional<AttitudePartials> _attitudePartial; //!< The attitude partial of the state, represented as a quaternion derivative.
     std::optional<UserDefinedStatePartial> _userDefinedStatePartial; //!< The user-defined state partial of the state.
-    std::optional<StateTransitionMatrixRate> _stmRate; //!< Optional state transition matrix rate (STM rate) if propagating STM.
     std::optional<CovarianceRate> _covarianceRate; //!< Optional covariance rate if propagating covariance.
+    std::optional<StateTransitionMatrixRate> _stmRate; //!< Optional state transition matrix rate (STM rate) if propagating STM.
 };
 
 } // namespace astro

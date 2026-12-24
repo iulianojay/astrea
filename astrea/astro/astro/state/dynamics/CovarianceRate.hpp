@@ -207,6 +207,14 @@ class CovarianceRate {
     CovarianceRate operator*(const Unitless& multiplier) const;
 
     /**
+     * @brief Muliplies the CovarianceRate by time.
+     *
+     * @param multiplier Time value to multiply with
+     * @return Resultant Covariance after multiplication.
+     */
+    Covariance operator*(const Time& multiplier) const;
+
+    /**
      * @brief Multiplies the CovarianceRate by a scalar.
      *
      * @param multiplier Scalar value to multiply with

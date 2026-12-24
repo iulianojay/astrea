@@ -39,12 +39,17 @@ State::State(const StateHistory& history)
 
 bool State::operator==(const State& other) const
 {
-    return _epoch == other._epoch && _elements == other._elements && _attitude.has_value() == other._attitude.has_value() &&
-           (!_attitude.has_value() || _attitude.value() == other._attitude.value()) &&
-           _userDefinedState.has_value() == other._userDefinedState.has_value() &&
-           (!_userDefinedState.has_value() || _userDefinedState.value() == other._userDefinedState.value()) &&
-           _covariance.has_value() == other._covariance.has_value() &&
-           (!_covariance.has_value() || _covariance.value() == other._covariance.value());
+    const bool elementsEqual = _elements == other._elements;
+    const bool epochEqual    = _epoch == other._epoch;
+    const bool attitudeEqual = _attitude.has_value() == other._attitude.has_value() &&
+                               (!_attitude.has_value() || _attitude.value() == other._attitude.value());
+    const bool udsEqual = _userDefinedState.has_value() == other._userDefinedState.has_value() &&
+                          (!_userDefinedState.has_value() || _userDefinedState.value() == other._userDefinedState.value());
+    const bool covEqual = _covariance.has_value() == other._covariance.has_value() &&
+                          (!_covariance.has_value() || _covariance.value() == other._covariance.value());
+    const bool stmEqual =
+        _stm.has_value() == other._stm.has_value() && (!_stm.has_value() || _stm.value() == other._stm.value());
+    return elementsEqual && epochEqual && attitudeEqual && udsEqual && covEqual && stmEqual;
 }
 
 State State::operator+(const State& other) const
@@ -56,7 +61,12 @@ State State::operator+(const State& other) const
                  std::nullopt,
              _userDefinedState.has_value() && other._userDefinedState.has_value() ?
                  std::optional<UserDefinedState>(_userDefinedState.value() + other._userDefinedState.value()) :
-                 std::nullopt };
+                 std::nullopt,
+             _covariance.has_value() && other._covariance.has_value() ?
+                 std::optional<Covariance>(_covariance.value() + other._covariance.value()) :
+                 std::nullopt,
+             _stm.has_value() && other._stm.has_value() ? std::optional<StateTransitionMatrix>(_stm.value() + other._stm.value()) :
+                                                          std::nullopt };
 }
 
 State& State::operator+=(const State& other)
@@ -66,6 +76,8 @@ State& State::operator+=(const State& other)
     if (_userDefinedState.has_value() && other._userDefinedState.has_value()) {
         _userDefinedState.value() += other._userDefinedState.value();
     }
+    if (_covariance.has_value() && other._covariance.has_value()) { _covariance.value() += other._covariance.value(); }
+    if (_stm.has_value() && other._stm.has_value()) { _stm.value() += other._stm.value(); }
     return *this;
 }
 
@@ -78,7 +90,12 @@ State State::operator-(const State& other) const
                  std::nullopt,
              _userDefinedState.has_value() && other._userDefinedState.has_value() ?
                  std::optional<UserDefinedState>(_userDefinedState.value() - other._userDefinedState.value()) :
-                 std::nullopt };
+                 std::nullopt,
+             _covariance.has_value() && other._covariance.has_value() ?
+                 std::optional<Covariance>(_covariance.value() - other._covariance.value()) :
+                 std::nullopt,
+             _stm.has_value() && other._stm.has_value() ? std::optional<StateTransitionMatrix>(_stm.value() - other._stm.value()) :
+                                                          std::nullopt };
 }
 
 State& State::operator-=(const State& other)
@@ -88,6 +105,8 @@ State& State::operator-=(const State& other)
     if (_userDefinedState.has_value() && other._userDefinedState.has_value()) {
         _userDefinedState.value() -= other._userDefinedState.value();
     }
+    if (_covariance.has_value() && other._covariance.has_value()) { _covariance.value() -= other._covariance.value(); }
+    if (_stm.has_value() && other._stm.has_value()) { _stm.value() -= other._stm.value(); }
     return *this;
 }
 
@@ -96,7 +115,9 @@ State State::operator*(const Unitless& scalar) const
     return { _elements * scalar,
              _epoch,
              _attitude.has_value() ? std::optional<Attitude>(_attitude.value() * scalar) : std::nullopt,
-             _userDefinedState.has_value() ? std::optional<UserDefinedState>(_userDefinedState.value() * scalar) : std::nullopt };
+             _userDefinedState.has_value() ? std::optional<UserDefinedState>(_userDefinedState.value() * scalar) : std::nullopt,
+             _covariance.has_value() ? std::optional<Covariance>(_covariance.value() * scalar) : std::nullopt,
+             _stm.has_value() ? std::optional<StateTransitionMatrix>(_stm.value() * scalar) : std::nullopt };
 }
 
 State& State::operator*=(const Unitless& scalar)
@@ -104,6 +125,8 @@ State& State::operator*=(const Unitless& scalar)
     _elements *= scalar;
     if (_attitude.has_value()) { _attitude.value() *= scalar; }
     if (_userDefinedState.has_value()) { _userDefinedState.value() *= scalar; }
+    if (_covariance.has_value()) { _covariance.value() *= scalar; }
+    if (_stm.has_value()) { _stm.value() *= scalar; }
     return *this;
 }
 
@@ -112,7 +135,9 @@ State State::operator/(const Unitless& scalar) const
     return { _elements / scalar,
              _epoch,
              _attitude.has_value() ? std::optional<Attitude>(_attitude.value() / scalar) : std::nullopt,
-             _userDefinedState.has_value() ? std::optional<UserDefinedState>(_userDefinedState.value() / scalar) : std::nullopt };
+             _userDefinedState.has_value() ? std::optional<UserDefinedState>(_userDefinedState.value() / scalar) : std::nullopt,
+             _covariance.has_value() ? std::optional<Covariance>(_covariance.value() / scalar) : std::nullopt,
+             _stm.has_value() ? std::optional<StateTransitionMatrix>(_stm.value() / scalar) : std::nullopt };
 }
 
 State& State::operator/=(const Unitless& scalar)
@@ -120,6 +145,8 @@ State& State::operator/=(const Unitless& scalar)
     _elements /= scalar;
     if (_attitude.has_value()) { _attitude.value() /= scalar; }
     if (_userDefinedState.has_value()) { _userDefinedState.value() /= scalar; }
+    if (_covariance.has_value()) { _covariance.value() /= scalar; }
+    if (_stm.has_value()) { _stm.value() /= scalar; }
     return *this;
 }
 
@@ -128,8 +155,9 @@ StatePartial State::operator/(const Time& divisor) const
     return { _epoch,
              _elements / divisor,
              _attitude.has_value() ? std::optional<AttitudePartials>(_attitude.value() / divisor) : std::nullopt,
-             _userDefinedState.has_value() ? std::optional<UserDefinedStatePartial>(_userDefinedState.value() / divisor) :
-                                             std::nullopt };
+             _userDefinedState.has_value() ? std::optional<UserDefinedStatePartial>(_userDefinedState.value() / divisor) : std::nullopt,
+             _covariance.has_value() ? std::optional<CovarianceRate>(_covariance.value() / divisor) : std::nullopt,
+             _stm.has_value() ? std::optional<StateTransitionMatrixRate>(_stm.value() / divisor) : std::nullopt };
 }
 
 State StatePartial::operator*(const Time& time) const
@@ -138,7 +166,9 @@ State StatePartial::operator*(const Time& time) const
              _epoch + time,
              _attitudePartial.has_value() ? std::optional<Attitude>(_attitudePartial.value() * time) : std::nullopt,
              _userDefinedStatePartial.has_value() ? std::optional<UserDefinedState>(_userDefinedStatePartial.value() * time) :
-                                                    std::nullopt };
+                                                    std::nullopt,
+             _covarianceRate.has_value() ? std::optional<Covariance>(_covarianceRate.value() * time) : std::nullopt,
+             _stmRate.has_value() ? std::optional<StateTransitionMatrix>(_stmRate.value() * time) : std::nullopt };
 }
 
 State State::interpolate(const Time& thisTime, const Time& otherTime, const State& other, const Time& targetTime) const
@@ -150,11 +180,21 @@ State State::interpolate(const Time& thisTime, const Time& otherTime, const Stat
             std::optional<Attitude>(_attitude.value().interpolate(thisTime, otherTime, other._attitude.value(), targetTime));
     }
     std::optional<UserDefinedState> interpolatedUserDefinedState = std::nullopt;
-    // TODO: Add interpolation for user-defined state
+    // TODO: Add interpolation for these
     // if (_userDefinedState.has_value() && other._userDefinedState.has_value()) {
     //     interpolatedUserDefinedState = std::optional<UserDefinedState>(
     //         _userDefinedState.value().interpolate(thisTime, otherTime, other._userDefinedState.value(), targetTime)
     //     );
+    // }
+    // std::optional<Covariance> interpolatedCovariance = std::nullopt;
+    // if (_covariance.has_value() && other._covariance.has_value()) {
+    //     interpolatedCovariance =
+    //         std::optional<Covariance>(_covariance.value().interpolate(thisTime, otherTime, other._covariance.value(), targetTime));
+    // }
+    // std::optional<StateTransitionMatrix> interpolatedSTM = std::nullopt;
+    // if (_stm.has_value() && other._stm.has_value()) {
+    //     interpolatedSTM =
+    //         std::optional<StateTransitionMatrix>(_stm.value().interpolate(thisTime, otherTime, other._stm.value(), targetTime));
     // }
     const Date interpolatedEpoch = _epoch + (targetTime - thisTime);
     return { interpolatedElements, interpolatedEpoch, interpolatedAttitude, interpolatedUserDefinedState };

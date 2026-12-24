@@ -169,7 +169,7 @@ StatePartial EquationsOfMotion::operator()(const State& state, const Vehicle& ve
         covRate                   = naturalCovRate + noise;
     }
 
-    return StatePartial(state.get_epoch(), dynamics, kinematics, udsPartial, stmRate, covRate);
+    return StatePartial(state.get_epoch(), dynamics, kinematics, udsPartial, covRate, stmRate);
 }
 
 AttitudePartials EquationsOfMotion::compute_kinematics(

@@ -50,7 +50,7 @@ int main()
     forces.add<SolarRadiationPressure>();
     forces.add<NBodyForce, moons::Moon, star::Sun>();
 
-    EquinoctialVop eoms(forces);
+    CowellsMethod eoms(forces);
 
     // Build propagator
     Integrator propagator;
@@ -58,9 +58,12 @@ int main()
     propagator.switch_fixed_timestep(true, timestep);
 
     // Propagate once as a baseline for random state data
+    std::cout << "Propagating reference state... ";
     const auto referenceHistory = propagator.propagate(state0, propTime, vehicle);
+    std::cout << "Reference state propagated." << std::endl;
 
     // Add some random RIC offsets to the reference state to simulate GPS measurements
+    std::cout << "Building measurements... ";
     std::random_device rd;
     std::default_random_engine rng(rd());
     mp_units::utility::uniform_real_distribution<Distance> inTrackDist(-100.0 * m, 100.0 * m);
@@ -79,8 +82,10 @@ int main()
         const auto refWithOffset = ref + offsetInertial;
         measurements.fast_append(State(refWithOffset, date));
     }
+    std::cout << "Measurements built." << std::endl;
 
     // Refine?
+    std::cout << "Refining state...? ";
     StateHistory refinedHistory;
     const auto measurementCovariance = covariance0; // whatever
     for (Time t = 0.0 * s; t < propTime; t += timestep) {
