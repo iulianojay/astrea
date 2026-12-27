@@ -1,4 +1,5 @@
 #include "astro/state/StateHistory.hpp"
+#include <iostream>
 #include <random>
 
 #include <mp-units/random.h>
@@ -25,7 +26,7 @@ int main()
     const auto leo = make_orbit_preset<Cartesian<frames::earth::icrf>>(OrbitPreset::LEO, mu);
     const Date epoch("2024-01-01 00:00:00.000");
     const auto covariance0 = CartesianCovariance<frames::earth::icrf>::from_diagonal(
-        1.0 * pow<2>(m), 1.0 * pow<2>(m), 1.0 * pow<2>(m), 1.0 * pow<2>(m / s), 1.0 * pow<2>(m / s), 1.0 * pow<2>(m / s)
+        10000.0 * pow<2>(m), 10000.0 * pow<2>(m), 10000.0 * pow<2>(m), 0.01 * pow<2>(m / s), 0.01 * pow<2>(m / s), 0.01 * pow<2>(m / s)
     );
     State state0(leo, epoch);
     state0.set_covariance(covariance0);
@@ -87,9 +88,12 @@ int main()
     // Refine?
     std::cout << "Refining state...? ";
     StateHistory refinedHistory;
-    const auto measurementCovariance = covariance0; // whatever
+    const auto measurementCovariance = CartesianCovariance<frames::earth::icrf>::from_diagonal(
+        25.0 * pow<2>(m), 25.0 * pow<2>(m), 25.0 * pow<2>(m), 0.0025 * pow<2>(m / s), 0.0025 * pow<2>(m / s), 0.0025 * pow<2>(m / s)
+    );
     for (Time t = 0.0 * s; t < propTime; t += timestep) {
         const auto date = epoch + t;
+
         // Get the propagated and measured states
         const auto propagatedState  = referenceHistory.get_state_at(date);
         const auto propagatedPosVel = propagatedState.in_element_set<Cartesian<frames::earth::icrf>>();
@@ -103,21 +107,56 @@ int main()
         const auto residual = propagatedPosVel - measuredPosVel;
         const auto residualCovariance = propagatedCovariance + measurementCovariance; // should be H*P*H^T but H (jacobian) is I here
 
-        // // Compute the Kalman gain
-        // const auto kalmanGain = propagatedCovariance * residualCovariance.inverse(); // should be P*H*S^-1
+        // Downcast to element matrices
+        const auto rCov   = residualCovariance.force_to_element_matrix();
+        const auto pCov   = propagatedCovariance.force_to_element_matrix();
+        const auto mCov   = measurementCovariance.force_to_element_matrix();
+        const auto res    = residual.force_to_element_array();
+        const auto posvel = propagatedPosVel.force_to_element_array();
 
-        // // Update the state and covariance
-        // const auto updatedPosVel = propagatedPosVel + kalmanGain * residual;
+        // std::cout << "Propagated Position/Velocity:\n" << posvel << std::endl;
+        // std::cout << "Residual:\n" << res << std::endl;
+        // std::cout << "Residual Covariance:\n" << rCov << std::endl;
+        // std::cout << "Propagated Covariance:\n" << pCov << std::endl;
+        // std::cout << "Measurement Covariance:\n" << mCov << std::endl;
 
-        // // Pk = (I − Kk*​Hk​)*Pk*​(I − Kk​*Hk​)^T + Kk*​Rk*​Kk^T​
-        // //    = (I − Kk)*Pk*​(I − Kk​​)^T + Kk*​Rk*​Kk^T
-        // const auto eye               = CartesianCovariance<frames::earth::icrf>::identity();
-        // const auto updatedCovariance = (eye - kalmanGain) * propagatedCovariance * (eye - kalmanGain).transpose() +
-        //                                kalmanGain * measurementCovariance * kalmanGain.transpose();
+        // Compute the Kalman gain
+        const auto kalmanGain = pCov * rCov.inverse(); // should be P*H*S^-1
 
-        // // Build the updated state
-        // State updatedState(updatedPosVel, date);
-        // updatedState.set_covariance(Covariance(updatedCovariance));
-        // refinedHistory.fast_append(updatedState);
+        // Update the state and covariance
+        const auto updatedPosVel = posvel + kalmanGain * res;
+
+        // std::cout << "Updated Position/Velocity:\n" << updatedPosVel << std::endl;
+
+        // Pk = (I − Kk*​Hk​)*Pk*​(I − Kk​*Hk​)^T + Kk*​Rk*​Kk^T​
+        //    = (I − Kk)*Pk*​(I − Kk​​)^T + Kk*​Rk*​Kk^T
+        const auto eye = decltype(kalmanGain)::identity();
+        const auto updatedCovariance =
+            (eye - kalmanGain) * pCov * (eye - kalmanGain).transpose() + kalmanGain * mCov * kalmanGain.transpose();
+
+        // std::cout << "Updated Covariance:\n" << updatedCovariance << std::endl;
+
+        // Upcast
+        const auto updatedPosVelUpcast     = Cartesian<frames::earth::icrf>(updatedPosVel);
+        const auto updatedCovarianceUpcast = CartesianCovariance<frames::earth::icrf>(updatedCovariance);
+
+        // Build the updated state
+        State updatedState(updatedPosVelUpcast, date);
+        updatedState.set_covariance(Covariance(updatedCovarianceUpcast));
+        refinedHistory.fast_append(updatedState);
+    }
+    std::cout << "State refined." << std::endl;
+
+    std::cout << "Comparison:" << std::endl;
+    for (Time t = 0.0 * s; t < propTime; t += timestep) {
+        const auto date      = epoch + t;
+        const auto reference = referenceHistory.get_state_at(date).in_element_set<Cartesian<frames::earth::icrf>>();
+        const auto measured  = measurements.get_state_at(date).in_element_set<Cartesian<frames::earth::icrf>>();
+        const auto refined   = refinedHistory.get_state_at(date).in_element_set<Cartesian<frames::earth::icrf>>();
+
+        std::cout << "Date: " << date << std::endl;
+        std::cout << "Reference Position/Velocity: " << reference << std::endl;
+        std::cout << "Measured Position/Velocity: " << measured << std::endl;
+        std::cout << "Refined Position/Velocity: " << refined << std::endl << std::endl;
     }
 }

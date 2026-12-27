@@ -256,7 +256,9 @@ struct ElementMatrix {
     {
         const auto& [... a] = elements;
         return [&]<std::size_t... colIdx>(std::index_sequence<colIdx...>) {
-            return ElementMatrix<1, _n_col_, decltype(a...[row * _n_col_ + colIdx])...>{ a...[row * _n_col_ + colIdx]... };
+            return ElementMatrix<1, _n_col_, std::remove_cvref_t<decltype(a...[row * _n_col_ + colIdx])>...>{
+                a...[row * _n_col_ + colIdx]...
+            };
         }(std::make_index_sequence<_n_col_>{});
     }
 
@@ -274,7 +276,9 @@ struct ElementMatrix {
     {
         const auto& [... a] = elements;
         return [&]<std::size_t... rowIdx>(std::index_sequence<rowIdx...>) {
-            return ElementMatrix<_n_row_, 1, decltype(a...[rowIdx * _n_col_ + col])...>{ a...[rowIdx * _n_col_ + col]... };
+            return ElementMatrix<_n_row_, 1, std::remove_cvref_t<decltype(a...[rowIdx * _n_col_ + col])>...>{
+                a...[rowIdx * _n_col_ + col]...
+            };
         }(std::make_index_sequence<_n_row_>{});
     }
 
@@ -298,7 +302,7 @@ struct ElementMatrix {
         if constexpr (row0 == rowf || col0 == colf) { return ElementMatrix<rowf - row0, colf - col0>{}; }
 
         return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-            return ElementMatrix<rowf - row0, colf - col0, decltype(std::get<(row0 + idx / (colf - col0)) * _n_col_ + (col0 + idx % (colf - col0))>(elements))...>{
+            return ElementMatrix<rowf - row0, colf - col0, std::remove_cvref_t<decltype(std::get<(row0 + idx / (colf - col0)) * _n_col_ + (col0 + idx % (colf - col0))>(elements))>...>{
                 std::get<(row0 + idx / (colf - col0)) * _n_col_ + (col0 + idx % (colf - col0))>(elements)...
             };
         }(std::make_index_sequence<(rowf - row0) * (colf - col0)>{});
@@ -403,7 +407,7 @@ struct ElementMatrix {
     inline constexpr auto operator*(const T& scalar) const
     {
         const auto& [... a] = elements;
-        return ElementMatrix<_n_row_, _n_col_, decltype(a * scalar)...>{ (a * scalar)... };
+        return ElementMatrix<_n_row_, _n_col_, std::remove_cvref_t<decltype(a * scalar)>...>{ (a * scalar)... };
     }
 
     /**
@@ -432,7 +436,7 @@ struct ElementMatrix {
     inline constexpr auto operator/(const T& scalar) const
     {
         const auto& [... a] = elements;
-        return ElementMatrix<_n_row_, _n_col_, decltype(a / scalar)...>{ (a / scalar)... };
+        return ElementMatrix<_n_row_, _n_col_, std::remove_cvref_t<decltype(a / scalar)>...>{ (a / scalar)... };
     }
 
     /**
@@ -468,7 +472,7 @@ struct ElementMatrix {
 
             return [&]<std::size_t... rowIdx, std::size_t... colIdx>(std::index_sequence<rowIdx...>, std::index_sequence<colIdx...>) {
                 using ResultType =
-                    ElementMatrix<_n_row_, n_col_u, decltype(get_row<rowIdx>().dot(other.template get_col<colIdx>()))...>;
+                    ElementMatrix<_n_row_, n_col_u, std::remove_cvref_t<decltype(get_row<rowIdx>().dot(other.template get_col<colIdx>()))>...>;
 
                 return ResultType{ (get_row<rowIdx>().dot(other.template get_col<colIdx>()))... };
             }(rows{}, cols{});
@@ -649,11 +653,11 @@ struct ElementMatrix {
         requires(_n_col_ == _n_col_u_)
     auto combine_rows(const ElementMatrix<_n_row_u_, _n_col_u_, Elements_T_U...>& other) const
     {
-        if constexpr (_n_row_ == 0) { return other; }
-        if constexpr (_n_row_u_ == 0) { return *this; }
         const auto& [... a] = elements;
         const auto& [... b] = other.elements;
-        return ElementMatrix<_n_row_ + _n_row_u_, _n_col_, decltype(a)..., decltype(b)...>{ a..., b... };
+        return ElementMatrix<_n_row_ + _n_row_u_, _n_col_, std::remove_cvref_t<decltype(a)>..., std::remove_cvref_t<decltype(b)>...>{
+            a..., b...
+        };
     }
 
     /**
@@ -776,12 +780,14 @@ struct ElementMatrix {
     inline constexpr auto get_cofactors_matrix() const
         requires(_n_row_ == _n_col_)
     {
-        const auto& [... a] = elements;
-        ElementMatrix<_n_row_, _n_col_, std::remove_cvref_t<decltype(a)>...> retval;
-        [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+        return [&]<std::size_t... idx>(std::index_sequence<idx...>) {
+            using ResultType =
+                ElementMatrix<_n_row_, _n_col_, std::remove_cvref_t<decltype(this->template get_cofactor<idx / _n_col_, idx % _n_col_>())>...>;
+
+            ResultType retval;
             ((retval.template get<idx>() = this->template get_cofactor<idx / _n_col_, idx % _n_col_>()), ...);
+            return retval;
         }(std::make_index_sequence<size>{});
-        return retval;
     }
 
     /**
@@ -807,21 +813,21 @@ struct ElementMatrix {
     inline constexpr auto inverse() const
         requires(_n_row_ == _n_col_)
     {
+        // TODO: We need some way to check invertibility
         const auto det = determinant();
-        if constexpr (_is_unit_aware) {
-            if (mp_units::abs(det) < 1.0e-12 * det.unit) {
-                std::ostringstream ss;
-                ss << det;
-                throw std::runtime_error("Determinant is " + ss.str() + ". Matrix is likely singular and cannot be inverted");
-            }
-        }
-        else {
-            if (std::abs(det) < 1.0e-12) {
-                throw std::runtime_error("Determinant is " + std::to_string(det) + ". Matrix is likely singular and cannot be inverted");
-            }
-        }
         return (1.0 / det) * adjugate();
     }
+
+    // inline constexpr bool is_invertible() const
+    //     requires(_n_row_ == _n_col_)
+    // {
+    //     auto mat = force_to_uniform_double_matrix();
+    //     return [&]<std::size_t... iRow>(std::index_sequence<iRow...>) {
+    //         const auto [row, col] = mat.find_max();
+    //         mat                   = mat.template swap_rows<iRow, row>().template swap_columns<iRow, col>();
+    //         mat /= mat.get<iRow, iRow>();
+    //     }(std::make_index_sequence<size>{});
+    // }
 
     /**
      * @brief Find the maximum element in the ElementMatrix.
