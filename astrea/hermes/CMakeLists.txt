@@ -30,6 +30,7 @@ set(HERMES_SOURCES
 
     ${HERMES_BASE}/sims-flanagan/SimsFlanaganProblem.cpp
     ${HERMES_BASE}/sims-flanagan/calculations.cpp
+    ${HERMES_BASE}/sims-flanagan/plotting.cpp
 )
 
 # Headers
@@ -45,6 +46,9 @@ set(HERMES_HEADERS
     ${HERMES_BASE}/sims-flanagan/model/Segment.hpp
     ${HERMES_BASE}/sims-flanagan/model/Trajectory.hpp
 
+    ${HERMES_BASE}/sims-flanagan/calculations.hpp
+    ${HERMES_BASE}/sims-flanagan/model.hpp
+    ${HERMES_BASE}/sims-flanagan/plotting.hpp
     ${HERMES_BASE}/sims-flanagan/settings.hpp
     ${HERMES_BASE}/sims-flanagan/SimsFlanaganProblem.hpp
 
@@ -135,6 +139,12 @@ set_target_properties(${PROJECT_NAME}_exe PROPERTIES VERSION ${PROJECT_VERSION} 
 target_include_directories(${PROJECT_NAME}_exe PUBLIC ${HERMES_DIRS})
 target_link_libraries(${PROJECT_NAME}_exe PUBLIC ${PROJECT_NAME}_shared)
 target_compile_options(${PROJECT_NAME}_exe PUBLIC -Wno-unused-local-typedefs -Wno-uninitialized -Wno-maybe-uninitialized)
+
+# Plotting example
+add_executable(${PROJECT_NAME}_plot_example ${HERMES_BASE}/drivers/plot_example.cpp)
+set_target_properties(${PROJECT_NAME}_plot_example PROPERTIES OUTPUT_NAME ${PROJECT_NAME}_plot_example RUNTIME_OUTPUT_DIRECTORY ${CMAKE_INSTALL_PREFIX}/bin/hermes)
+target_include_directories(${PROJECT_NAME}_plot_example PUBLIC ${HERMES_DIRS})
+target_link_libraries(${PROJECT_NAME}_plot_example PUBLIC ${PROJECT_NAME}_shared)
 
 # Install headers
 install(

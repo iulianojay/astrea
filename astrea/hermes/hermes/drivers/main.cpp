@@ -17,23 +17,31 @@
 #include <pagmo/problem.hpp>
 
 #include <astro/astro.hpp>
-#include <astro/utilities/plotting.hpp>
 #include <units/units.hpp>
 
 #include <hermes/hermes.macros.hpp>
 #include <hermes/sims-flanagan/SimsFlanaganProblem.hpp>
 #include <hermes/sims-flanagan/model.hpp>
+#include <hermes/sims-flanagan/plotting.hpp>
 #include <hermes/sims-flanagan/settings.hpp>
 
 using namespace astrea;
 using namespace astro;
-using namespace astro::plotting;
 using namespace hermes;
 
 using namespace mp_units;
 using mp_units::non_si::day;
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::s;
+
+namespace {
+
+Cartesian<frames::primary> circular_equatorial_orbit(const Distance& radius, const GravParam& mu)
+{
+    return { radius, 0.0 * km, 0.0 * km, 0.0 * km / s, sqrt(mu / radius), 0.0 * km / s };
+}
+
+} // namespace
 
 int main()
 {
@@ -51,8 +59,8 @@ int main()
     astro::Date epoch               = J2000;
     Time initialPropTime            = days(1);
     const auto mu                   = astro::get_mu<astro::planets::Earth>();
-    const astro::State initialState = { Cartesian<frames::primary>::LEO(mu), epoch };
-    const astro::State targetState  = { Cartesian<frames::primary>::GEO(mu), epoch + initialPropTime };
+    const astro::State initialState = { circular_equatorial_orbit(7000.0 * km, mu), epoch };
+    const astro::State targetState  = { circular_equatorial_orbit(42164.0 * km, mu), epoch + initialPropTime };
     const DeltaV initialBurn        = initialState.get_velocity().direction() * (2.25 * km / s);
     SimsFlanaganSettings settings{ .epoch                  = epoch,
                                    .nSegments              = 3,
@@ -65,8 +73,8 @@ int main()
                                    .maxDeltaV              = 1.0 * km / s,
                                    .integrator             = integrator,
                                    .vehicle                = vehicle,
-                                   .initialCartesian       = Cartesian<frames::primary>::LEO(mu),
-                                   .targetCartesian        = Cartesian<frames::primary>::GEO(mu) };
+                                   .initialCartesian       = circular_equatorial_orbit(7000.0 * km, mu),
+                                   .targetCartesian        = circular_equatorial_orbit(42164.0 * km, mu) };
     SimsFlanaganProblem problem(settings);
 
     // Build problem, and algorithm
@@ -111,11 +119,8 @@ int main()
     Trajectory trajectory = problem.decode_decision_vector(x[idx]);
 
     integrator.switch_fixed_timestep(true, 1.0 * mp_units::si::minute);
-    astro::StateHistory stateHistory = trajectory.propagate(integrator, vehicle, true);
-
-    const auto ballisticStateHistory = ballisticTrajectory.propagate(integrator, vehicle, true);
-    const auto initialOrbitHistory   = integrator.propagate(initialState, initialPropTime, vehicle);
-    const auto finalOrbitHistory     = integrator.propagate(targetState, initialPropTime, vehicle);
+    const auto initialOrbitHistory = integrator.propagate(initialState, initialPropTime, vehicle);
+    const auto finalOrbitHistory   = integrator.propagate(targetState, initialPropTime, vehicle);
 
     // Plot and save
     std::filesystem::path outputDir = std::string(_HERMES_ROOT_) + "/results/sims-flanagan-test";
@@ -124,11 +129,9 @@ int main()
     std::filesystem::path solutionPath = outputDir / "result.png";
 
     std::cout << "Plotting results to " << guessPath << " and " << solutionPath << std::endl;
-    compare_trajectories(
-        { initialOrbitHistory, finalOrbitHistory, ballisticStateHistory, stateHistory },
-        { "Initial Orbit", "Final Orbit", "Ballistic Guess", "Optimized Trajectory" },
-        solutionPath
-    );
+    const std::vector<astro::StateHistory> references = { initialOrbitHistory, finalOrbitHistory };
+    hermes::plotting::plot_trajectory(ballisticTrajectory, integrator, vehicle, guessPath, { .title = "Ballistic Guess", .references = references });
+    hermes::plotting::plot_trajectory(trajectory, integrator, vehicle, solutionPath, { .title = "Optimized Trajectory", .references = references });
 
     return 0;
 }

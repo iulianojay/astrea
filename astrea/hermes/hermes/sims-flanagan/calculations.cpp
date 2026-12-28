@@ -20,26 +20,52 @@ using namespace mp_units;
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::s;
 
+namespace {
+
+void accumulate_mismatch(
+    ContinuityViolations& violations,
+    const astro::Cartesian<astro::frames::primary>& lhs,
+    const astro::Cartesian<astro::frames::primary>& rhs
+)
+{
+    violations.positionViolation += (lhs.get_position() - rhs.get_position()).norm();
+    violations.velocityViolation += (lhs.get_velocity() - rhs.get_velocity()).norm();
+}
+
+} // namespace
+
 ContinuityViolations compute_continuity_violations(const Trajectory& trajectory)
 {
-    Distance positionViolation = 0.0 * km;
-    Velocity velocityViolation = 0.0 * km / s;
-    for (const auto& segment : trajectory.get_segments()) {
-        const auto& initialState = segment.get_initial_state().get_cartesian();
-        const auto& finalState   = segment.get_final_state().get_cartesian();
-
-        const auto positionDiff = finalState.get_position() - initialState.get_position();
-        const auto velocityDiff = finalState.get_velocity() - initialState.get_velocity();
-
-        positionViolation += positionDiff.norm();
-        velocityViolation += velocityDiff.norm();
+    ContinuityViolations violations{ .positionViolation = 0.0 * km, .velocityViolation = 0.0 * km / s };
+    const auto& segments = trajectory.get_segments();
+    for (std::size_t ii = 0; ii + 1 < segments.size(); ++ii) {
+        accumulate_mismatch(
+            violations,
+            segments[ii].get_final_node().get_state_in().get_cartesian(),
+            segments[ii + 1].get_initial_node().get_state_in().get_cartesian()
+        );
     }
-    return { .positionViolation = positionViolation, .velocityViolation = velocityViolation };
+    return violations;
+}
+
+ContinuityViolations compute_boundary_violations(
+    const Trajectory& trajectory,
+    const astro::Cartesian<astro::frames::primary>& initialCartesian,
+    const astro::Cartesian<astro::frames::primary>& targetCartesian
+)
+{
+    ContinuityViolations violations{ .positionViolation = 0.0 * km, .velocityViolation = 0.0 * km / s };
+    accumulate_mismatch(violations, trajectory.get_initial_state().get_cartesian(), initialCartesian);
+    accumulate_mismatch(violations, trajectory.get_final_state().get_cartesian(), targetCartesian);
+    return violations;
 }
 
 DeltaVCosts compute_total_delta_v(const Trajectory& trajectory)
 {
-    Velocity totalDeltaV = 0.0 * km / s;
+    const Velocity initialBurnDV = trajectory.get_initial_burn().get_delta_v().norm();
+    const Velocity finalBurnDV   = trajectory.get_final_burn().get_delta_v().norm();
+
+    Velocity totalDeltaV = initialBurnDV + finalBurnDV;
     for (const auto& segment : trajectory.get_segments()) {
         for (const auto& burn : segment.get_burns()) {
             totalDeltaV += burn.get_delta_v().norm();
@@ -48,9 +74,6 @@ DeltaVCosts compute_total_delta_v(const Trajectory& trajectory)
     for (const auto& burn : trajectory.get_burns()) {
         totalDeltaV += burn.get_delta_v().norm();
     }
-    const Velocity initialBurnDV = trajectory.get_initial_burn().get_delta_v().norm();
-    const Velocity finalBurnDV   = trajectory.get_final_burn().get_delta_v().norm();
-
     return { .initialBurnDV = initialBurnDV, .finalBurnDV = finalBurnDV, .totalDeltaV = totalDeltaV };
 }
 

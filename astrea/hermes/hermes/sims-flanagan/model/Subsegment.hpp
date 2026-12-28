@@ -38,12 +38,9 @@ namespace hermes {
 class Subsegment {
   public:
     /**
-     * @brief Construct a new Subsegment object
-     *
-     * @param initialNode The initial node of the subsegment
-     * @param finalNode The final node of the subsegment
+     * @brief Construct a new, forward-propagating Subsegment object with default nodes
      */
-    Subsegment() = default;
+    Subsegment();
 
     /**
      * @brief Construct a new Subsegment object
@@ -72,15 +69,17 @@ class Subsegment {
     /**
      * @brief Propagate the subsegment, optionally storing the full state history.
      *
-     * Burns are applied at the nodes in forward time: the initial node stores
-     * (state_in = initialState, state_out = initialState + initialBurn) and the
-     * final node stores (state_in = propagated_result, state_out = propagated_result + finalBurn).
-     * The ballistic arc runs between initial_node.state_out and final_node.state_in.
+     * Node states are always expressed in forward time: state_out = state_in + burn. The ballistic arc runs between
+     * initial_node.state_out and final_node.state_in.
+     *
+     * Forward subsegments are seeded with initial_node.state_in (pre-burn) and propagated forward in time. Backward
+     * subsegments are seeded with final_node.state_out (post-burn) and propagated backward in time. In both cases the seed
+     * is the state on the side of the seed node that the propagation does not cross.
      *
      * @param integrator The integrator to use for propagating the trajectory
      * @param vehicle The vehicle to use for propagating the trajectory
-     * @param initialState The state arriving at the initial node (pre-burn)
-     * @param timeOfFlight The time of flight for the subsegment arc
+     * @param seedState The pre-burn state at the initial node (forward) or the post-burn state at the final node (backward)
+     * @param timeOfFlight The (positive) time of flight for the subsegment arc
      * @param initialBurn Burn applied at the initial node (default zero)
      * @param finalBurn Burn applied at the final node (default zero)
      * @param store When false (default) skips intermediate state storage; when true returns the full history
@@ -89,7 +88,7 @@ class Subsegment {
     astro::StateHistory propagate(
         astro::Integrator& integrator,
         astro::Vehicle& vehicle,
-        const State& initialState,
+        const State& seedState,
         const Time& timeOfFlight,
         const DeltaV& initialBurn = {},
         const DeltaV& finalBurn   = {},
@@ -146,14 +145,22 @@ class Subsegment {
     const Time& get_time_of_flight() const;
 
     /**
-     * @brief Get the initial state of the subsegment
+     * @brief Check if the subsegment is forward-propagating
+     *
+     * @return true If the subsegment is forward-propagating
+     * @return false If the subsegment is backward-propagating
+     */
+    bool is_forward() const;
+
+    /**
+     * @brief Get the initial state of the subsegment (pre-burn state at the initial node)
      *
      * @return const State& The initial state of the subsegment
      */
     const State& get_initial_state() const;
 
     /**
-     * @brief Get the final state of the subsegment
+     * @brief Get the final state of the subsegment (post-burn state at the final node)
      *
      * @return const State& The final state of the subsegment
      */
@@ -192,10 +199,11 @@ class Subsegment {
     OptionalRef<State> get_state(std::size_t id);
 
   private:
-    std::size_t _id;   //!< Unique identifier for this Subsegment instance
-    Node _initialNode; //!< The initial node of the subsegment
-    Node _finalNode;   //!< The final node of the subsegment
-    bool _isForward;   //!< Whether the subsegment is forward-propagating (true) or backward-propagating (false)
+    std::size_t _id;    //!< Unique identifier for this Subsegment instance
+    Node _initialNode;  //!< The initial node of the subsegment
+    Node _finalNode;    //!< The final node of the subsegment
+    bool _isForward;    //!< Whether the subsegment is forward-propagating (true) or backward-propagating (false)
+    Time _timeOfFlight; //!< The time of flight of the subsegment arc
 };
 
 } // namespace hermes

@@ -13,29 +13,44 @@
 
 #include <hermes/sims-flanagan/model/Trajectory.hpp>
 
+#include <stdexcept>
+#include <string>
+
 namespace astrea {
 namespace hermes {
 
 Trajectory::Trajectory(const std::vector<Segment>& segments, const DeltaV& initialBurn, const DeltaV& finalBurn, const std::vector<DeltaV>& burns) :
+    _id(utilities::IdProvider::get_next_id<"SimsFlanagan">()),
     _segments(segments),
     _initialBurn(initialBurn),
     _finalBurn(finalBurn),
     _burns(burns)
 {
-    _id = utilities::IdProvider::get_next_id<"SimsFlanagan">();
+    pad_burns();
 }
 
-Trajectory::Trajectory(const TrajectorySettings& settings)
+Trajectory::Trajectory(const TrajectorySettings& settings) :
+    _id(utilities::IdProvider::get_next_id<"SimsFlanagan">()),
+    _initialBurn(settings.initialBurn),
+    _finalBurn(settings.finalBurn),
+    _burns(settings.segBurns)
 {
-    _id = utilities::IdProvider::get_next_id<"SimsFlanagan">();
-
-    _segments.reserve(settings.nSegments);
+    _segments.reserve(settings.segmentSettings.size());
     for (const auto& segmentSettings : settings.segmentSettings) {
-        _segments.emplace_back(Segment(segmentSettings));
+        _segments.emplace_back(segmentSettings);
     }
-    _initialBurn = settings.initialBurn;
-    _finalBurn   = settings.finalBurn;
-    _burns       = settings.segBurns;
+    pad_burns();
+}
+
+void Trajectory::pad_burns()
+{
+    const std::size_t nJunctions = _segments.empty() ? 0 : _segments.size() - 1;
+    if (_burns.size() > nJunctions) {
+        throw std::invalid_argument(
+            "Trajectory has " + std::to_string(_burns.size()) + " junction burns but only " + std::to_string(nJunctions) + " junctions."
+        );
+    }
+    _burns.resize(nJunctions);
 }
 
 Trajectory Trajectory::ballistic(
@@ -54,28 +69,43 @@ Trajectory Trajectory::ballistic(
     State segmentState     = initialState;
     const Time segmentTime = propTime / nSegments;
     for (std::size_t ii = 0; ii < nSegments; ++ii) {
-        const Segment segment = Segment::ballistic(integrator, vehicle, segmentState, segmentTime, nSubsegmentsPerSegment);
-        segmentState = segment.get_final_state();
-        segments.emplace_back(segment);
+        Segment segment(
+            SegmentSettings{
+                .nSubsegments = nSubsegmentsPerSegment, .isForward = true, .duration = segmentTime, .subsegBurns = {}, .seedState = segmentState }
+        );
+        segment.propagate(integrator, vehicle, (ii == 0) ? initialBurn : DeltaV{});
+        segmentState = segment.get_final_node().get_state_in();
+        segments.emplace_back(std::move(segment));
     }
     return Trajectory(segments, initialBurn);
 }
 
+astro::StateHistory Trajectory::propagate_segment(std::size_t index, astro::Integrator& integrator, astro::Vehicle& vehicle, bool store)
+{
+    // Junction k sits between segments k and k + 1 and carries _burns[k]
+    const DeltaV& initialBurn = (index == 0) ? _initialBurn : _burns[index - 1];
+    const DeltaV& finalBurn   = (index + 1 == _segments.size()) ? _finalBurn : _burns[index];
+    return _segments[index].propagate(integrator, vehicle, initialBurn, finalBurn, store);
+}
+
 astro::StateHistory Trajectory::propagate(astro::Integrator& integrator, astro::Vehicle& vehicle, bool store)
 {
-    static const DeltaV zeroBurn{};
-    const std::size_t N = _segments.size();
-
     astro::StateHistory history;
-    for (std::size_t ii = 0; ii < N; ++ii) {
-        auto& segment             = _segments[ii];
-        const DeltaV& initialBurn = (ii == 0) ? _initialBurn : (ii - 1 < _burns.size() ? _burns[ii - 1] : zeroBurn);
-        const DeltaV& finalBurn   = (ii + 1 == N) ? _finalBurn : (ii < _burns.size() ? _burns[ii] : zeroBurn);
-
-        const auto segmentHistory = segment.propagate(integrator, vehicle, initialBurn, finalBurn, store);
+    for (std::size_t ii = 0; ii < _segments.size(); ++ii) {
+        const auto segmentHistory = propagate_segment(ii, integrator, vehicle, store);
         if (store) { history.insert(segmentHistory); }
     }
     return history;
+}
+
+std::vector<astro::StateHistory> Trajectory::propagate_segments(astro::Integrator& integrator, astro::Vehicle& vehicle)
+{
+    std::vector<astro::StateHistory> histories;
+    histories.reserve(_segments.size());
+    for (std::size_t ii = 0; ii < _segments.size(); ++ii) {
+        histories.push_back(propagate_segment(ii, integrator, vehicle, true));
+    }
+    return histories;
 }
 
 std::size_t Trajectory::get_id() const { return _id; }

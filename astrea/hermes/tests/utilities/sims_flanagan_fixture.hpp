@@ -1,0 +1,110 @@
+/**
+ * @file sims_flanagan_fixture.hpp
+ * @author Jay Iuliano (iuliano.jay@gmail.com)
+ * @brief Shared fixture and helpers for the Sims-Flanagan tests
+ * @date 2026-12-28
+ *
+ * @copyright Copyright (c) 2026 Jay Iuliano
+ *
+ * The GNU Lesser General Public License (LGPL)
+ *
+ * This file is part of Astrea.
+ * Astrea is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ * Astrea is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty
+ * of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. You should
+ * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
+ *
+ */
+#pragma once
+
+#include <cmath>
+
+#include <gtest/gtest.h>
+
+#include <astro/astro.hpp>
+#include <units/units.hpp>
+
+#include <hermes/hermes.hpp>
+
+namespace astrea {
+namespace hermes {
+namespace test_helpers {
+
+/**
+ * @brief Build an inclined circular orbit state in the primary frame
+ *
+ * @param radius The orbit radius
+ * @param inclination The orbit inclination in radians
+ * @return astro::Cartesian<astro::frames::primary> The state at the ascending node
+ */
+inline astro::Cartesian<astro::frames::primary> circular_orbit(const Distance& radius, double inclination)
+{
+    using mp_units::si::unit_symbols::km;
+    using mp_units::si::unit_symbols::s;
+
+    const GravParam mu   = astro::get_mu<astro::frames::primary.origin>();
+    const Velocity speed = mp_units::sqrt(mu / radius);
+    return { radius, 0.0 * km, 0.0 * km, 0.0 * km / s, speed * std::cos(inclination), speed * std::sin(inclination) };
+}
+
+/**
+ * @brief Get the position mismatch between two states
+ */
+inline Distance position_error(const State& lhs, const State& rhs)
+{
+    return (lhs.get_cartesian().get_position() - rhs.get_cartesian().get_position()).norm();
+}
+
+/**
+ * @brief Get the velocity mismatch between two states
+ */
+inline Velocity velocity_error(const State& lhs, const State& rhs)
+{
+    return (lhs.get_cartesian().get_velocity() - rhs.get_cartesian().get_velocity()).norm();
+}
+
+/**
+ * @brief Get the absolute epoch mismatch between two states
+ */
+inline Time epoch_error(const State& lhs, const State& rhs)
+{
+    return mp_units::abs(lhs.get_state().get_epoch() - rhs.get_state().get_epoch());
+}
+
+/**
+ * @brief Fixture with a tight two-body integrator and a LEO seed state
+ */
+class SimsFlanaganFixture : public ::testing::Test {
+  public:
+    SimsFlanaganFixture()
+    {
+        integrator.set_equations_of_motion(eom);
+        integrator.set_abs_tol(1.0e-12);
+        integrator.set_rel_tol(1.0e-12);
+    }
+
+    const Distance POSITION_TOL = 1.0e-3 * mp_units::si::unit_symbols::km;
+    const Velocity VELOCITY_TOL = 1.0e-6 * mp_units::si::unit_symbols::km / mp_units::si::unit_symbols::s;
+    const Time EPOCH_TOL        = 1.0e-3 * mp_units::si::unit_symbols::s;
+
+    astro::TwoBody eom;
+    astro::Integrator integrator;
+    astro::Vehicle vehicle;
+    astro::Date epoch = astro::J2000;
+
+    astro::Cartesian<astro::frames::primary> leoCartesian = circular_orbit(7000.0 * mp_units::si::unit_symbols::km, 0.5);
+
+    State leo() const { return State(astro::State{ leoCartesian, epoch }); }
+
+    void expect_states_near(const State& actual, const State& expected) const
+    {
+        EXPECT_LT(position_error(actual, expected), POSITION_TOL);
+        EXPECT_LT(velocity_error(actual, expected), VELOCITY_TOL);
+        EXPECT_LT(epoch_error(actual, expected), EPOCH_TOL);
+    }
+};
+
+} // namespace test_helpers
+} // namespace hermes
+} // namespace astrea

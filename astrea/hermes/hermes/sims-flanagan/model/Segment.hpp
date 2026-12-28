@@ -40,9 +40,10 @@ class Segment {
      * @brief Construct a new Segment object
      *
      * @param subsegments The subsegments that make up the segment
-     * @param burns The delta-v burns that occur during the segment
+     * @param burns The burns at the internal nodes of the segment (at most subsegments.size() - 1; missing burns are zero)
      * @param duration The total duration of the segment
      * @param isForward Whether the segment is forward-propagating (true) or backward
+     * @throws std::invalid_argument If more burns are given than there are internal nodes
      */
     Segment(const std::vector<Subsegment>& subsegments = {}, const std::vector<DeltaV>& burns = {}, const Time& duration = Time::zero(), bool isForward = true);
 
@@ -50,6 +51,7 @@ class Segment {
      * @brief Construct a new Segment object from the given settings
      *
      * @param settings The settings for the segment
+     * @throws std::invalid_argument If the segment has no subsegments or more burns than internal nodes
      */
     Segment(const SegmentSettings& settings);
 
@@ -59,7 +61,7 @@ class Segment {
     ~Segment() = default;
 
     /**
-     * @brief Create a new Segment object representing a ballistic trajectory
+     * @brief Create a new, propagated, forward Segment object representing a ballistic trajectory
      *
      * @param integrator The integrator to use for propagating the trajectory
      * @param vehicle The vehicle to use for propagating the trajectory
@@ -74,17 +76,16 @@ class Segment {
     /**
      * @brief Propagate the segment from its stored initial state.
      *
-     * The seed state is read from the entry node (forward) or exit node (backward) of the
-     * segment itself — the optimizer's decision variable. Each subsequent subsegment inherits
-     * its starting state from the physical propagation result of the previous subsegment,
-     * ensuring physical continuity within the segment regardless of where the optimizer
-     * places the segment nodes. Burns create the permitted velocity discontinuities at nodes.
+     * The seed state (see get_seed_state) is the optimizer's decision variable. Each subsequent subsegment is seeded
+     * from the propagated state of the previous one, ensuring physical continuity within the segment. Burns create the
+     * permitted velocity discontinuities at nodes. Propagation never modifies the seed, so repeated calls are idempotent.
      *
      * @param integrator  Integrator to use
      * @param vehicle     Vehicle to use
      * @param initialBurn Burn at the segment's entry node (default zero)
      * @param finalBurn   Burn at the segment's exit node  (default zero)
      * @param store       When true accumulates and returns the full state history
+     * @throws std::runtime_error If the segment has no subsegments or (near) zero duration
      */
     astro::StateHistory
         propagate(astro::Integrator& integrator, astro::Vehicle& vehicle, const DeltaV& initialBurn = {}, const DeltaV& finalBurn = {}, bool store = false);
@@ -111,14 +112,35 @@ class Segment {
     const Time& get_duration() const;
 
     /**
-     * @brief Get the state of the trajectory at the beginning of the segment
+     * @brief Get the state the segment is propagated from
+     *
+     * @return const State& The pre-burn state at the first node (forward) or the post-burn state at the last node (backward)
+     */
+    const State& get_seed_state() const;
+
+    /**
+     * @brief Get the first node of the segment
+     *
+     * @return const Node& The first node of the segment
+     */
+    const Node& get_initial_node() const;
+
+    /**
+     * @brief Get the last node of the segment
+     *
+     * @return const Node& The last node of the segment
+     */
+    const Node& get_final_node() const;
+
+    /**
+     * @brief Get the state of the trajectory at the beginning of the segment (pre-burn state at the first node)
      *
      * @return const State& The state of the trajectory at the beginning of the segment
      */
     const State& get_initial_state() const;
 
     /**
-     * @brief Get the state of the trajectory at the end of the segment
+     * @brief Get the state of the trajectory at the end of the segment (post-burn state at the last node)
      *
      * @return const State& The state of the trajectory at the end of the segment
      */
@@ -173,9 +195,9 @@ class Segment {
     OptionalRef<State> get_state(std::size_t id);
 
     /**
-     * @brief Get the burns that occur during this segment
+     * @brief Get the burns at the internal nodes of this segment
      *
-     * @return const std::vector<DeltaV>& The burns that occur during this segment
+     * @return const std::vector<DeltaV>& The burns at the internal nodes of this segment (one per internal node)
      */
     const std::vector<DeltaV>& get_burns() const;
 
@@ -188,11 +210,18 @@ class Segment {
     bool is_forward() const;
 
   private:
-    std::size_t _id;
-    std::vector<Subsegment> _subsegments;
-    std::vector<DeltaV> _burns;
-    bool _isForward;
-    Time _duration;
+    std::size_t _id;                      //!< Unique identifier for this Segment instance
+    std::vector<Subsegment> _subsegments; //!< The subsegments that make up this segment
+    std::vector<DeltaV> _burns;           //!< The burns at the internal nodes of this segment
+    bool _isForward; //!< Whether the segment is forward-propagating (true) or backward-propagating (false)
+    Time _duration;  //!< The total duration of the segment
+
+    /**
+     * @brief Pad the internal burns with zero burns so there is exactly one per internal node
+     *
+     * @throws std::invalid_argument If there are more burns than internal nodes
+     */
+    void pad_burns();
 };
 
 } // namespace hermes

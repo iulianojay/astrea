@@ -41,9 +41,10 @@ class Trajectory {
      * @brief Construct a new Trajectory object
      *
      * @param segments The segments that make up the trajectory
-     * @param initialBurn The initial burn of the trajectory
-     * @param finalBurn The final burn of the trajectory
-     * @param burns The burns for each segment of the trajectory
+     * @param initialBurn The departure burn, applied at the first node of the trajectory
+     * @param finalBurn The arrival burn, applied at the last node of the trajectory
+     * @param burns The burns at the junctions between segments (at most segments.size() - 1; missing burns are zero)
+     * @throws std::invalid_argument If more junction burns are given than there are junctions
      */
     Trajectory(
         const std::vector<Segment>& segments = {},
@@ -56,6 +57,7 @@ class Trajectory {
      * @brief Construct a new Trajectory object from the given settings
      *
      * @param settings The settings for the trajectory
+     * @throws std::invalid_argument If more junction burns are given than there are junctions
      */
     Trajectory(const TrajectorySettings& settings);
 
@@ -65,14 +67,17 @@ class Trajectory {
     ~Trajectory() = default;
 
     /**
-     * @brief Create a new Trajectory object representing a ballistic trajectory
+     * @brief Create a new, propagated, all-forward Trajectory object representing a ballistic trajectory
+     *
+     * Only the departure burn is non-zero, so every segment and junction is continuous.
      *
      * @param integrator The integrator to use for propagating the trajectory
      * @param vehicle The vehicle to use for propagating the trajectory
-     * @param initialState The initial state of the trajectory
-     * @param propTime The total propagation time for the trajectory
+     * @param initialState The pre-departure-burn state of the trajectory
+     * @param propTime The total propagation time for the trajectory, split evenly between segments
      * @param nSegments The number of segments in the trajectory
      * @param nSubsegmentsPerSegment The number of subsegments per segment in the trajectory
+     * @param initialBurn The departure burn
      * @return Trajectory A new Trajectory object representing a ballistic trajectory with the given parameters
      */
     static Trajectory ballistic(
@@ -88,6 +93,10 @@ class Trajectory {
     /**
      * @brief Propagate the trajectory, optionally storing the full state history.
      *
+     * Each segment is propagated independently from its own seed state, so the result is only continuous across the
+     * junctions between segments if the seeds are consistent (see compute_continuity_violations). The burn at a
+     * junction is applied by both adjacent segments.
+     *
      * When store is false (default) each segment uses the integrator's propagate_no_storage path,
      * which avoids building intermediate state vectors and runs significantly faster. Use this for
      * fitness evaluations. Pass store=true when you need the full history for plotting or analysis.
@@ -98,6 +107,15 @@ class Trajectory {
      * @return astro::StateHistory The state history (empty when store is false)
      */
     astro::StateHistory propagate(astro::Integrator& integrator, astro::Vehicle& vehicle, bool store = false);
+
+    /**
+     * @brief Propagate the trajectory, returning the full state history of each segment separately.
+     *
+     * @param integrator The integrator to use for propagating the trajectory
+     * @param vehicle The vehicle to use for propagating the trajectory
+     * @return std::vector<astro::StateHistory> One state history per segment, in segment order
+     */
+    std::vector<astro::StateHistory> propagate_segments(astro::Integrator& integrator, astro::Vehicle& vehicle);
 
     /**
      * @brief Get the unique identifier for this Trajectory instance
@@ -206,19 +224,36 @@ class Trajectory {
     const DeltaV& get_final_burn() const { return _finalBurn; }
 
     /**
-     * @brief Get the burns for each segment in the trajectory
+     * @brief Get the burns at the junctions between segments
      *
-     * @return const std::vector<DeltaV>& The burns for each segment in the trajectory
+     * @return const std::vector<DeltaV>& The burns at the junctions between segments (one per junction)
      */
     const std::vector<DeltaV>& get_burns() const { return _burns; }
 
   private:
     std::size_t _id;                //!< Unique identifier for this Trajectory instance
     std::vector<Segment> _segments; //!< The segments that make up this trajectory
-    DeltaV _initialBurn;            //!< The initial burn of the trajectory
-    DeltaV _finalBurn;              //!< The final burn of the trajectory
-    std::vector<DeltaV> _burns;     //!< The burns for each segment in the trajectory
-    astro::Date _epoch;             //!< The epoch of the trajectory
+    DeltaV _initialBurn;            //!< The departure burn of the trajectory
+    DeltaV _finalBurn;              //!< The arrival burn of the trajectory
+    std::vector<DeltaV> _burns;     //!< The burns at the junctions between segments
+
+    /**
+     * @brief Pad the junction burns with zero burns so there is exactly one per junction
+     *
+     * @throws std::invalid_argument If there are more burns than junctions
+     */
+    void pad_burns();
+
+    /**
+     * @brief Propagate a single segment with the burns at its two end nodes
+     *
+     * @param index The index of the segment to propagate
+     * @param integrator The integrator to use for propagating the segment
+     * @param vehicle The vehicle to use for propagating the segment
+     * @param store When true returns the full state history of the segment
+     * @return astro::StateHistory The state history of the segment (empty when store is false)
+     */
+    astro::StateHistory propagate_segment(std::size_t index, astro::Integrator& integrator, astro::Vehicle& vehicle, bool store);
 };
 
 } // namespace hermes

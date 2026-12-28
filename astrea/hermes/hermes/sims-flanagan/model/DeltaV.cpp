@@ -16,10 +16,15 @@
 namespace astrea {
 namespace hermes {
 
+DeltaV::DeltaV() :
+    _id(utilities::IdProvider::get_next_id<"SimsFlanagan">())
+{
+}
+
 DeltaV::DeltaV(const astro::VelocityVector<astro::frames::primary>& deltaV) :
+    _id(utilities::IdProvider::get_next_id<"SimsFlanagan">()),
     _dv(deltaV)
 {
-    _id = utilities::IdProvider::get_next_id<"SimsFlanagan">();
 }
 
 DeltaV::DeltaV(const Velocity& dx, const Velocity& dy, const Velocity& dz) :

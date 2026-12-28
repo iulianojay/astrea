@@ -16,49 +16,62 @@
 namespace astrea {
 namespace hermes {
 
-Subsegment::Subsegment(const Node& initialNode, const Node& finalNode) :
-    _initialNode(initialNode),
-    _finalNode(finalNode)
+Subsegment::Subsegment() :
+    _id(utilities::IdProvider::get_next_id<"SimsFlanagan">()),
+    _isForward(true),
+    _timeOfFlight(Time::zero())
 {
-    _id = utilities::IdProvider::get_next_id<"SimsFlanagan">();
+}
+
+Subsegment::Subsegment(const Node& initialNode, const Node& finalNode) :
+    _id(utilities::IdProvider::get_next_id<"SimsFlanagan">()),
+    _initialNode(initialNode),
+    _finalNode(finalNode),
+    _isForward(true),
+    _timeOfFlight(finalNode.get_state_in().get_state().get_epoch() - initialNode.get_state_out().get_state().get_epoch())
+{
 }
 
 Subsegment Subsegment::ballistic(astro::Integrator& integrator, astro::Vehicle& vehicle, const State& initialState, const Time& timeOfFlight)
 {
-    const State state = integrator.propagate_no_storage(initialState.get_state(), timeOfFlight, vehicle);
-    Subsegment subsegment({ Node(initialState), Node(state) });
-    subsegment.set_direction(true);
+    Subsegment subsegment;
+    subsegment.propagate(integrator, vehicle, initialState, timeOfFlight);
     return subsegment;
 }
 
 astro::StateHistory Subsegment::propagate(
     astro::Integrator& integrator,
     astro::Vehicle& vehicle,
-    const State& initialState,
+    const State& seedState,
     const Time& timeOfFlight,
     const DeltaV& initialBurn,
     const DeltaV& finalBurn,
     bool store
 )
 {
-    const State startingState(_isForward ? initialState + initialBurn : initialState - finalBurn);
-    const Time propTime = _isForward ? timeOfFlight : -timeOfFlight;
+    // The seed node's state on the side the arc departs from
+    const State arcStart = _isForward ? seedState + initialBurn : seedState - finalBurn;
+    const Time propTime  = _isForward ? timeOfFlight : -timeOfFlight;
 
     astro::StateHistory history;
-    State endState;
+    State arcEnd;
     if (store) {
-        history  = integrator.propagate(startingState.get_state(), propTime, vehicle);
-        endState = history.last();
+        history = integrator.propagate(arcStart.get_state(), propTime, vehicle);
+        arcEnd  = _isForward ? history.last() : history.first();
     }
     else {
-        endState = integrator.propagate_no_storage(startingState.get_state(), propTime, vehicle);
+        arcEnd = integrator.propagate_no_storage(arcStart.get_state(), propTime, vehicle);
     }
 
-    const Node initialNode = _isForward ? Node(initialState, startingState) : Node(endState - initialBurn, endState);
-    const Node finalNode   = _isForward ? Node(endState, endState + finalBurn) : Node(initialState, startingState);
-
-    set_initial_node(initialNode);
-    set_final_node(finalNode);
+    if (_isForward) {
+        _initialNode = Node(seedState, arcStart);
+        _finalNode   = Node(arcEnd, arcEnd + finalBurn);
+    }
+    else {
+        _initialNode = Node(arcEnd - initialBurn, arcEnd);
+        _finalNode   = Node(arcStart, seedState);
+    }
+    _timeOfFlight = timeOfFlight;
 
     return history;
 }
@@ -70,6 +83,10 @@ void Subsegment::set_initial_node(const Node& node) { _initialNode = node; }
 void Subsegment::set_final_node(const Node& node) { _finalNode = node; }
 
 void Subsegment::set_direction(bool isForward) { _isForward = isForward; }
+
+bool Subsegment::is_forward() const { return _isForward; }
+
+const Time& Subsegment::get_time_of_flight() const { return _timeOfFlight; }
 
 const Node& Subsegment::get_initial_node() const { return _initialNode; }
 

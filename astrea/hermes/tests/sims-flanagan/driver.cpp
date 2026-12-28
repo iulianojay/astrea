@@ -17,6 +17,7 @@
 #include <units/units.hpp>
 
 #include <hermes/hermes.hpp>
+#include <tests/utilities/sims_flanagan_fixture.hpp>
 
 using namespace astrea;
 using namespace astro;
@@ -30,7 +31,7 @@ class SimsFlanaganTest : public testing::Test {
         propTime(weeks(1)),
         epoch(J2000)
     {
-        state = astro::State({ Keplerian<frames::primary>::LEO() }, epoch);
+        state = astro::State(test_helpers::circular_orbit(7000.0 * mp_units::si::unit_symbols::km, 0.5), epoch);
         integrator.set_equations_of_motion(eom);
     }
 

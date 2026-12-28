@@ -31,9 +31,9 @@ namespace hermes {
 class DeltaV {
   public:
     /**
-     * @brief Default constructor for the DeltaV class
+     * @brief Construct a zero DeltaV
      */
-    DeltaV() = default;
+    DeltaV();
 
     /**
      * @brief Construct a new DeltaV object
@@ -78,16 +78,16 @@ class DeltaV {
     const Velocity& get_dx() const;
 
     /**
-     * @brief Get the change in velocity in the x direction for this DeltaV instance
+     * @brief Get the change in velocity in the y direction for this DeltaV instance
      *
-     * @return const Velocity& The change in velocity in the x direction for this DeltaV instance
+     * @return const Velocity& The change in velocity in the y direction for this DeltaV instance
      */
     const Velocity& get_dy() const;
 
     /**
-     * @brief Get the change in velocity in the x direction for this DeltaV instance
+     * @brief Get the change in velocity in the z direction for this DeltaV instance
      *
-     * @return const Velocity& The change in velocity in the x direction for this DeltaV instance
+     * @return const Velocity& The change in velocity in the z direction for this DeltaV instance
      */
     const Velocity& get_dz() const;
 

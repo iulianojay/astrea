@@ -25,8 +25,7 @@ add_dependencies(${PROJECT_NAME}_tests ${PROJECT_NAME}_shared)
 # Helper files
 set(HELPER_BASE ${CMAKE_CURRENT_SOURCE_DIR}/../tests)
 set(HELPER_HEADERS
-
-    # ${HELPER_BASE}/utilities/comparisons.hpp
+    ${HELPER_BASE}/utilities/sims_flanagan_fixture.hpp
 )
 
 set(HELPER_SOURCES

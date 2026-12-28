@@ -19,5 +19,6 @@
 #pragma once
 
 #include <hermes/sims-flanagan/SimsFlanaganProblem.hpp>
+#include <hermes/sims-flanagan/calculations.hpp>
 #include <hermes/sims-flanagan/model.hpp>
 #include <hermes/sims-flanagan/settings.hpp>

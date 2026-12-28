@@ -26,24 +26,47 @@
 namespace astrea {
 namespace hermes {
 
+/**
+ * @brief A struct representing summed position and velocity mismatches between states that should coincide
+ */
 struct ContinuityViolations {
-    Distance positionViolation; //!< The position continuity violation for the given trajectory
-    Velocity velocityViolation; //!< The velocity continuity violation for the given trajectory
-};
-
-struct DeltaVCosts {
-    Velocity initialBurnDV; //!< The delta-v for the initial burn of the given trajectory
-    Velocity finalBurnDV;   //!< The delta-v for the final burn of the given trajectory
-    Velocity totalDeltaV;   //!< The total delta-v for the given trajectory
+    Distance positionViolation; //!< The sum of position mismatch magnitudes
+    Velocity velocityViolation; //!< The sum of velocity mismatch magnitudes
 };
 
 /**
- * @brief Compute the position and velocity continuity violations for a given trajectory
+ * @brief A struct representing the delta-v costs of a trajectory
+ */
+struct DeltaVCosts {
+    Velocity initialBurnDV; //!< The delta-v of the departure burn
+    Velocity finalBurnDV;   //!< The delta-v of the arrival burn
+    Velocity totalDeltaV;   //!< The total delta-v of every burn in the trajectory, including departure and arrival
+};
+
+/**
+ * @brief Compute the continuity violations at the junctions between the segments of a propagated trajectory
  *
- * @param trajectory The trajectory to compute the continuity violations for
- * @return ContinuityViolations The position and velocity continuity violations for the given trajectory
+ * At each junction the pre-burn state arriving from the earlier segment is compared with the pre-burn state leaving into
+ * the later segment. Both segments apply the same junction burn, so this is equivalent to comparing post-burn states.
+ *
+ * @param trajectory The propagated trajectory to compute the continuity violations for
+ * @return ContinuityViolations The summed junction mismatches (zero for a single-segment trajectory)
  */
 ContinuityViolations compute_continuity_violations(const Trajectory& trajectory);
+
+/**
+ * @brief Compute the mismatches between a propagated trajectory's end points and the required boundary states
+ *
+ * @param trajectory The propagated trajectory to compute the boundary violations for
+ * @param initialCartesian The required pre-departure-burn state at the first node
+ * @param targetCartesian The required post-arrival-burn state at the last node
+ * @return ContinuityViolations The summed departure and arrival mismatches
+ */
+ContinuityViolations compute_boundary_violations(
+    const Trajectory& trajectory,
+    const astro::Cartesian<astro::frames::primary>& initialCartesian,
+    const astro::Cartesian<astro::frames::primary>& targetCartesian
+);
 
 /**
  * @brief Compute the total delta-v for a given trajectory

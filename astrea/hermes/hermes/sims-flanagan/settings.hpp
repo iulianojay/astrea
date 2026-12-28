@@ -18,57 +18,64 @@
  */
 #pragma once
 
+#include <optional>
 #include <vector>
 
 #include <astro/astro.hpp>
 #include <units/units.hpp>
 
-#include <hermes/hermes.fwd.hpp>
+#include <hermes/sims-flanagan/model/DeltaV.hpp>
+#include <hermes/sims-flanagan/model/State.hpp>
 
 namespace astrea {
 namespace hermes {
 
 /**
- * @brief A struct representing the settings for a Sims-Flanagan trajectory
+ * @brief A struct representing the settings for a single Sims-Flanagan segment
+ *
+ * A segment of m subsegments has m + 1 nodes. The burns at the m - 1 internal nodes are owned by the segment; the burns
+ * at its two end nodes are owned by the trajectory (departure, junction, or arrival burns).
  */
 struct SegmentSettings {
-    std::size_t nSubsegments; //!< The number of subsegments in the segment
-    bool isForward;           //!< Whether the segment is forward-propagating (true) or backward-propagating (false)
-    Time duration;            //!< The duration of the segment
-    std::vector<DeltaV> subsegBurns; //!< The delta-v burns for each subsegment
-    State initialState;              //!< The initial state of the segment
+    std::size_t nSubsegments = 1; //!< The number of subsegments in the segment
+    bool isForward = true;        //!< Whether the segment is forward-propagating (true) or backward-propagating (false)
+    Time duration  = Time::zero(); //!< The duration of the segment
+    std::vector<DeltaV> subsegBurns; //!< The burns at the internal nodes of the segment (nSubsegments - 1). Missing burns are zero.
+    State seedState; //!< The state the segment is propagated from. For forward segments this is the pre-burn state at
+                     //!< the first node; for backward segments this is the post-burn state at the last node.
 };
 
 /**
  * @brief A struct representing the settings for a Sims-Flanagan trajectory
  */
 struct TrajectorySettings {
-    std::size_t nSegments;                        //!< The number of segments in the trajectory
     std::vector<SegmentSettings> segmentSettings; //!< The settings for each segment
-    DeltaV initialBurn;                           //!< The initial burn of the trajectory
-    DeltaV finalBurn;                             //!< The final burn of the trajectory
-    std::vector<DeltaV> segBurns;                 //!< The burns for each segment
+    DeltaV initialBurn;                           //!< The departure burn, applied at the first node of the trajectory
+    DeltaV finalBurn;                             //!< The arrival burn, applied at the last node of the trajectory
+    std::vector<DeltaV> segBurns; //!< The burns at the junctions between segments (nSegments - 1). Missing burns are zero.
 };
 
 /**
  * @brief A struct representing the settings for a Sims-Flanagan problem
  */
 struct SimsFlanaganSettings {
-    astro::Date epoch;                  //!< The epoch for the trajectory
+    astro::Date epoch;                  //!< The departure epoch for the trajectory
     std::size_t nSegments;              //!< The number of segments in the trajectory
     std::size_t nSubsegmentsPerSegment; //!< The number of subsegments per segment in the trajectory
-    Time maxFlightTime;                 //!< The maximum flight time for the entire trajectory
-    Distance minPosition;               //!< The minimum position magnitude for any state in the trajectory
-    Distance maxPosition;               //!< The maximum position magnitude for any state in the trajectory
-    Velocity minVelocity;               //!< The minimum velocity magnitude for any state in the trajectory
-    Velocity maxVelocity;               //!< The maximum velocity magnitude for any state in the trajectory
-    Velocity maxDeltaV;                 //!< The maximum delta-v magnitude for any burn in the trajectory
+    Time maxFlightTime;                 //!< The maximum duration of any single segment
+    Distance minPosition;               //!< The minimum value of any position component of a segment seed state
+    Distance maxPosition;               //!< The maximum value of any position component of a segment seed state
+    Velocity minVelocity;               //!< The minimum value of any velocity component of a segment seed state
+    Velocity maxVelocity;               //!< The maximum value of any velocity component of a segment seed state
+    Velocity maxDeltaV;                 //!< The maximum magnitude of any component of any burn
     astro::Integrator integrator;       //!< The integrator to use for propagating the trajectory
     astro::Vehicle vehicle;             //!< The vehicle to use for propagating the trajectory
-    astro::Cartesian<astro::frames::primary> initialCartesian; //!< The initial state of the first segment
-    astro::Cartesian<astro::frames::primary> targetCartesian;  //!< The final state of the last segment
+    astro::Cartesian<astro::frames::primary> initialCartesian; //!< The pre-departure-burn state at the first node
+    astro::Cartesian<astro::frames::primary> targetCartesian;  //!< The post-arrival-burn state at the last node
     std::vector<bool> segmentDirections;                       //!< Forward (true) / backward (false) per segment.
                                                                //!< If empty, all segments are forward except the last.
+    std::optional<DeltaV> initialBurn; //!< Fixed departure burn. If empty, the departure burn is a decision variable.
+    std::optional<DeltaV> finalBurn;   //!< Fixed arrival burn. If empty, the arrival burn is a decision variable.
 };
 
 } // namespace hermes
