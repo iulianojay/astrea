@@ -71,8 +71,7 @@ Integrator::Integrator(const Integrator& other)
 
     _timeStepInitial = other._timeStepInitial;
 
-    _printOn = other._printOn;
-    _store   = other._store;
+    _store = other._store;
 
     _stepMethod = other._stepMethod;
     _eom        = other._eom->clone();
@@ -177,7 +176,7 @@ StateHistory Integrator::propagate_impl(const State& state0, const Time& propTim
     // Time
     Time time     = 0.0 * s;
     Time timeStep = (_useFixedStep) ? _fixedTimeStep : _timeStepInitial;
-    if (timeStep > propTime) { timeStep = propTime; }
+    if (timeStep > abs(propTime)) { timeStep = abs(propTime); }
 
     const bool forwardTime = (propTime > 0.0 * s);
     if (!forwardTime) { timeStep = -timeStep; }
