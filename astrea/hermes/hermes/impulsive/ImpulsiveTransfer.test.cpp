@@ -278,7 +278,7 @@ TEST_F(ImpulsiveTransferTest, ConvertsToADynamicallyConsistentSharedTrajectory)
     EXPECT_LT(mp_units::abs(trajectory.get_total_delta_v() - transfer.get_total_delta_v()), DV_TOL);
 
     // Analytic boundary states must agree with numerical two-body propagation, with no gaps between arcs
-    const RoundTripReport report = check_round_trip(trajectory, integrator, vehicle);
+    const RoundTripReport report = check_round_trip(trajectory, integrator, spacecraft);
     EXPECT_LT(report.get_max_position_error(), POSITION_TOL);
     EXPECT_LT(report.get_max_velocity_error(), VELOCITY_TOL);
 

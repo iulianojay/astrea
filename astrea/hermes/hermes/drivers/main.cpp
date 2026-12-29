@@ -134,10 +134,10 @@ int main()
     const std::vector<astro::StateHistory> references = { initialOrbitHistory, finalOrbitHistory };
     trajectory.propagate(integrator, vehicle);
     hermes::plotting::plot_trajectory(
-        convert_to_trajectory(ballisticTrajectory), integrator, vehicle, guessPath, { .title = "Ballistic Guess", .references = references }
+        convert_to_trajectory(ballisticTrajectory), integrator, sat, guessPath, { .title = "Ballistic Guess", .references = references }
     );
     hermes::plotting::plot_trajectory(
-        convert_to_trajectory(trajectory), integrator, vehicle, solutionPath, { .title = "Optimized Trajectory", .references = references }
+        convert_to_trajectory(trajectory), integrator, sat, solutionPath, { .title = "Optimized Trajectory", .references = references }
     );
 
     return 0;

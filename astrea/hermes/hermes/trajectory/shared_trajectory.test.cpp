@@ -28,6 +28,7 @@ using hermes::Impulse;
 using hermes::ImpulseSide;
 using hermes::PropagationDirection;
 
+using mp_units::one;
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::min;
 using mp_units::si::unit_symbols::s;
@@ -108,22 +109,23 @@ TEST_F(SharedTrajectoryTest, StateAtPicksTheRequestedSideAndPropagatesInsideArcs
     const hermes::Trajectory trajectory(parts, impulses(parts));
     const astro::Date junction = parts[1].get_start();
 
-    const astro::State before = hermes::get_state_at_epoch(trajectory, junction, integrator, vehicle, ImpulseSide::BEFORE);
-    const astro::State after = hermes::get_state_at_epoch(trajectory, junction, integrator, vehicle, ImpulseSide::AFTER);
+    const astro::State before = hermes::get_state_at_epoch(trajectory, junction, integrator, spacecraft, ImpulseSide::BEFORE);
+    const astro::State after = hermes::get_state_at_epoch(trajectory, junction, integrator, spacecraft, ImpulseSide::AFTER);
     EXPECT_LT((before.get_velocity() - parts[0].finalState.get_velocity()).norm(), VELOCITY_TOL);
     EXPECT_LT((after.get_velocity() - parts[1].initialState.get_velocity()).norm(), VELOCITY_TOL);
 
-    const astro::State inside   = hermes::get_state_at_epoch(trajectory, epoch + 10.0 * min, integrator, vehicle);
+    const astro::State inside   = hermes::get_state_at_epoch(trajectory, epoch + 10.0 * min, integrator, spacecraft);
     const astro::State expected = integrator.propagate_no_storage(parts[0].initialState, 10.0 * min, vehicle);
     EXPECT_LT((inside.get_position() - expected.get_position()).norm(), POSITION_TOL);
 
-    EXPECT_THROW(hermes::get_state_at_epoch(trajectory, epoch + 2.0 * trajectory.get_duration(), integrator, vehicle), std::out_of_range);
+    EXPECT_THROW(hermes::get_state_at_epoch(trajectory, epoch + 2.0 * trajectory.get_duration(), integrator, spacecraft), std::out_of_range);
 }
 
 TEST_F(SharedTrajectoryTest, RoundTripFlagsDynamicallyInconsistentArcs)
 {
     auto parts = arcs();
-    const hermes::RoundTripReport clean = hermes::check_round_trip(hermes::Trajectory(parts, impulses(parts)), integrator, vehicle);
+    const hermes::RoundTripReport clean =
+        hermes::check_round_trip(hermes::Trajectory(parts, impulses(parts)), integrator, spacecraft);
     EXPECT_LT(clean.get_max_position_error(), POSITION_TOL);
     EXPECT_LT(clean.get_max_velocity_error(), VELOCITY_TOL);
 
@@ -132,7 +134,53 @@ TEST_F(SharedTrajectoryTest, RoundTripFlagsDynamicallyInconsistentArcs)
     parts[1].initialState = astro::State{ parts[1].initialState.in_element_set<astro::Cartesian<astro::frames::primary>>() + offset,
                                           parts[1].get_start() };
     const hermes::RoundTripReport tampered =
-        hermes::check_round_trip(hermes::Trajectory(parts, impulses(parts)), integrator, vehicle);
+        hermes::check_round_trip(hermes::Trajectory(parts, impulses(parts)), integrator, spacecraft);
     EXPECT_LT(tampered.arcs[0].position, POSITION_TOL);
     EXPECT_LT(mp_units::abs(tampered.arcs[1].position - 10.0 * km), POSITION_TOL);
+}
+
+TEST_F(SharedTrajectoryTest, ThrustingArcsRoundTripInBothDirectionsAndReportThrustDeltaV)
+{
+    const Acceleration thrust = 1.0e-5 * km / (s * s);
+    const astro::ThrustProfile profile(
+        {
+            astro::ThrustInterval{ .start        = epoch + 5.0 * min,
+                                   .end          = epoch + 15.0 * min,
+                                   .acceleration = thrust,
+                                   .direction    = { 0.0 * one, 1.0 * one, 0.0 * one } },
+            astro::ThrustInterval{ .start        = epoch + 20.0 * min,
+                                   .end          = epoch + 25.0 * min,
+                                   .acceleration = thrust,
+                                   .direction    = { 1.0 * one, 0.0 * one, 0.0 * one } },
+        }
+    );
+    Arc arc = build_thrusting_arc(start(), 30.0 * min, profile);
+
+    const hermes::Trajectory forward({ arc });
+    EXPECT_LT(mp_units::abs(forward.get_thrust_delta_v() - thrust * (15.0 * min)), 1.0e-9 * km / s);
+    EXPECT_EQ(forward.get_impulsive_delta_v(), 0.0 * km / s);
+    EXPECT_EQ(forward.get_total_delta_v(), forward.get_thrust_delta_v());
+
+    const hermes::RoundTripReport forwardReport = hermes::check_round_trip(forward, integrator, spacecraft);
+    EXPECT_LT(forwardReport.get_max_position_error(), POSITION_TOL);
+    EXPECT_LT(forwardReport.get_max_velocity_error(), VELOCITY_TOL);
+
+    // Flying the profile backward from the final state lands on the initial state
+    arc.direction = PropagationDirection::BACKWARD;
+    const hermes::RoundTripReport backwardReport = hermes::check_round_trip(hermes::Trajectory({ arc }), integrator, spacecraft);
+    EXPECT_LT(backwardReport.get_max_position_error(), POSITION_TOL);
+
+    // Mid-interval states match a direct flight of the profile up to that epoch
+    const astro::State midway = hermes::get_state_at_epoch(forward, epoch + 10.0 * min, integrator, spacecraft);
+    const astro::State expected =
+        integrator.propagate_no_storage(start(), 10.0 * min, astro::Vehicle(astro::ProfiledThrustVehicle(spacecraft, profile)));
+    EXPECT_LT((midway.get_position() - expected.get_position()).norm(), POSITION_TOL);
+
+    // Ballistic arcs cannot carry thrust, and thrust cannot extend outside its arc
+    Arc ballistic     = build_thrusting_arc(start(), 30.0 * min, profile);
+    ballistic.control = hermes::ArcControl::BALLISTIC;
+    EXPECT_THROW(hermes::Trajectory({ ballistic }), std::invalid_argument);
+    Arc tooShort           = build_thrusting_arc(start(), 22.0 * min, astro::ThrustProfile{});
+    tooShort.thrustProfile = profile;
+    EXPECT_THROW(hermes::Trajectory({ tooShort }), std::invalid_argument);
 }

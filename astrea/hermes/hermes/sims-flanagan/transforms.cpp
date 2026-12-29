@@ -28,7 +28,8 @@ using mp_units::one;
 
 namespace {
 
-using VelocityVector = astro::VelocityVector<astro::frames::primary>;
+// Thrust pieces shorter than this are ignored when lumping continuous thrust onto nodes
+const Time MIN_THRUST_PIECE = 1.0 * mp_units::si::unit_symbols::ms;
 
 void add_nonzero_impulse(std::vector<Impulse>& impulses, const astro::Date& epoch, const DeltaV& burn, const std::string& label)
 {
@@ -38,12 +39,13 @@ void add_nonzero_impulse(std::vector<Impulse>& impulses, const astro::Date& epoc
 }
 
 // The impulse exactly at an epoch, or zero
-VelocityVector get_impulse_delta_v_at_epoch(const hermes::Trajectory& trajectory, const astro::Date& epoch)
+astro::VelocityVector<astro::frames::primary>
+    get_impulse_delta_v_at_epoch(const hermes::Trajectory& trajectory, const astro::Date& epoch)
 {
     if (const auto boundary = trajectory.find_boundary_at_epoch(epoch)) {
         if (const auto impulse = trajectory.get_impulse_at_boundary(*boundary)) { return impulse->get().deltaV; }
     }
-    return VelocityVector{};
+    return astro::VelocityVector<astro::frames::primary>{};
 }
 
 } // namespace
@@ -91,7 +93,7 @@ Trajectory convert_from_trajectory(
     std::size_t nSegments,
     std::size_t nSubsegmentsPerSegment,
     astro::Integrator& integrator,
-    astro::Vehicle& vehicle,
+    const astro::Spacecraft& spacecraft,
     const std::vector<bool>& segmentDirections
 )
 {
@@ -114,11 +116,35 @@ Trajectory convert_from_trajectory(
     };
 
     // Lump every impulse onto its nearest node
-    std::vector<VelocityVector> nodeBurns(nNodes + 1);
+    std::vector<astro::VelocityVector<astro::frames::primary>> nodeBurns(nNodes + 1);
+    const auto find_nearest_node = [&](const astro::Date& epoch) {
+        const double position = ((epoch - start) / nodeSpacing).numerical_value_in(one);
+        return static_cast<std::size_t>(std::clamp(std::lround(position), 0L, static_cast<long>(nNodes)));
+    };
+
+    // Lump continuous thrust onto nodes: cut each interval at the node windows (half a spacing either side of each node)
+    for (const auto& arc : trajectory.get_arcs()) {
+        for (const auto& interval : arc.thrustProfile.get_intervals()) {
+            astro::Date pieceStart = interval.start;
+            while (interval.end - pieceStart > MIN_THRUST_PIECE) {
+                const astro::Date middleProbe = pieceStart + MIN_THRUST_PIECE / 2.0;
+                const std::size_t node        = find_nearest_node(middleProbe);
+                const astro::Date windowEnd   = compute_node_epoch(node) + nodeSpacing / 2.0;
+                const astro::Date pieceEnd =
+                    (windowEnd - interval.end < Time::zero() && node < nNodes) ? windowEnd : interval.end;
+
+                const astro::Date middle = pieceStart + (pieceEnd - pieceStart) / 2.0;
+                const astro::State state = get_state_at_epoch(trajectory, middle, integrator, spacecraft);
+                const auto ricFrame = astro::frames::dynamic::ric.instantaneous(state.get_position(), state.get_velocity());
+                nodeBurns[node] += ricFrame.rotate_out_of_this_frame(interval.direction, middle) *
+                                   (interval.acceleration * (pieceEnd - pieceStart));
+                pieceStart = pieceEnd;
+            }
+        }
+    }
+
     for (const auto& impulse : trajectory.get_impulses()) {
-        const double position = ((impulse.epoch - start) / nodeSpacing).numerical_value_in(one);
-        const auto node = static_cast<std::size_t>(std::clamp(std::lround(position), 0L, static_cast<long>(nNodes)));
-        nodeBurns[node] += impulse.deltaV;
+        nodeBurns[find_nearest_node(impulse.epoch)] += impulse.deltaV;
     }
 
     TrajectorySettings settings{
@@ -135,14 +161,14 @@ Trajectory convert_from_trajectory(
         if (is_segment_forward(ii)) {
             const astro::Date epoch = compute_node_epoch(first);
             seed                    = apply_delta_v(
-                get_state_at_epoch(trajectory, epoch, integrator, vehicle, ImpulseSide::AFTER),
+                get_state_at_epoch(trajectory, epoch, integrator, spacecraft, ImpulseSide::AFTER),
                 -get_impulse_delta_v_at_epoch(trajectory, epoch)
             );
         }
         else {
             const astro::Date epoch = compute_node_epoch(last);
             seed                    = apply_delta_v(
-                get_state_at_epoch(trajectory, epoch, integrator, vehicle, ImpulseSide::BEFORE),
+                get_state_at_epoch(trajectory, epoch, integrator, spacecraft, ImpulseSide::BEFORE),
                 get_impulse_delta_v_at_epoch(trajectory, epoch)
             );
         }

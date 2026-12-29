@@ -38,6 +38,7 @@ constexpr std::array<Color, 6> SEGMENT_COLORS = {
     Color{ 0.0f, 0.494f, 0.184f, 0.556f }, Color{ 0.0f, 0.301f, 0.745f, 0.933f }, Color{ 0.0f, 0.850f, 0.325f, 0.098f },
 };
 constexpr Color BURN_COLOR      = { 0.0f, 0.85f, 0.0f, 0.0f };
+constexpr Color THRUST_COLOR    = { 0.0f, 1.0f, 0.55f, 0.0f };
 constexpr Color BLACK           = { 0.0f, 0.0f, 0.0f, 0.0f };
 constexpr Color REFERENCE_COLOR = { 0.0f, 0.6f, 0.6f, 0.6f };
 
@@ -195,6 +196,21 @@ void draw_trajectory_view(const matplot::axes_handle& ax, const TrajectoryPlotDa
         draw_arrow_set(tails, vectors)->color(BURN_COLOR).line_width(3.5f);
     }
 
+    if (!data.thrust.empty()) {
+        Acceleration strongest = Acceleration::zero();
+        for (const auto& arrow : data.thrust) {
+            strongest = std::max(strongest, arrow.acceleration);
+        }
+        Coordinates tails;
+        Coordinates vectors;
+        for (const auto& arrow : data.thrust) {
+            const Distance length = settings.thrustArrowFraction * extent * (arrow.acceleration / strongest);
+            tails.push_back(arrow.position);
+            vectors.push_back(arrow.direction * length);
+        }
+        draw_arrow_set(tails, vectors)->color(THRUST_COLOR).line_width(2.5f);
+    }
+
     // Square limits around everything drawn (including arrow tips) so the top-down view keeps equal axis scales
     if (!is3d && lo[0] <= hi[0]) {
         const double half = 0.55 * std::max({ hi[0] - lo[0], hi[1] - lo[1], 1.0 });
@@ -226,11 +242,11 @@ void apply_axes_style(const matplot::axes_handle& ax, const std::string& title, 
 } // namespace
 
 TrajectoryPlotData
-    build_plot_data(const Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle, const Distance& minJunctionGap)
+    build_plot_data(const Trajectory& trajectory, astro::Integrator& integrator, const astro::Spacecraft& spacecraft, const Distance& minJunctionGap)
 {
     TrajectoryPlotData data;
     const auto& arcs                           = trajectory.get_arcs();
-    std::vector<astro::StateHistory> histories = propagate_all_arcs(trajectory, integrator, vehicle);
+    std::vector<astro::StateHistory> histories = propagate_all_arcs(trajectory, integrator, spacecraft);
 
     // Consecutive arcs with the same segment id are drawn as one segment
     for (std::size_t ii = 0; ii < arcs.size(); ++ii) {
@@ -263,6 +279,20 @@ TrajectoryPlotData
             BurnArrow{
                 .location = location, .boundary = boundary, .position = at.get_position(), .deltaV = impulse->get().deltaV }
         );
+    }
+
+    for (std::size_t ii = 0; ii < arcs.size(); ++ii) {
+        for (const auto& interval : arcs[ii].thrustProfile.get_intervals()) {
+            const astro::Date middle = interval.start + (interval.end - interval.start) / 2.0;
+            const astro::State state = get_state_at_epoch(trajectory, middle, integrator, spacecraft);
+            const auto ricFrame = astro::frames::dynamic::ric.instantaneous(state.get_position(), state.get_velocity());
+            data.thrust.push_back(
+                ThrustArrow{ .arc          = ii,
+                             .position     = state.get_position(),
+                             .direction    = ricFrame.rotate_out_of_this_frame(interval.direction, middle),
+                             .acceleration = interval.acceleration }
+            );
+        }
     }
 
     for (const auto& defect : trajectory.get_defects()) {
@@ -299,9 +329,15 @@ void plot_trajectory(const TrajectoryPlotData& data, const std::filesystem::path
     fig->save(outfile.string());
 }
 
-void plot_trajectory(const Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle, const std::filesystem::path& outfile, const TrajectoryPlotSettings& settings)
+void plot_trajectory(
+    const Trajectory& trajectory,
+    astro::Integrator& integrator,
+    const astro::Spacecraft& spacecraft,
+    const std::filesystem::path& outfile,
+    const TrajectoryPlotSettings& settings
+)
 {
-    plot_trajectory(build_plot_data(trajectory, integrator, vehicle, settings.minJunctionGap), outfile, settings);
+    plot_trajectory(build_plot_data(trajectory, integrator, spacecraft, settings.minJunctionGap), outfile, settings);
 }
 
 } // namespace plotting

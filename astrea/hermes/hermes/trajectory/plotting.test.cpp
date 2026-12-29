@@ -17,6 +17,7 @@
 
 #include <hermes/sims-flanagan/transforms.hpp>
 #include <hermes/trajectory/plotting.hpp>
+#include <hermes/trajectory/propagation.hpp>
 #include <tests/utilities/sims_flanagan_fixture.hpp>
 
 using namespace astrea;
@@ -93,7 +94,7 @@ int main(int argc, char** argv)
 TEST_F(PlottingTest, BurnArrowsSitAtTheirBoundariesAndSkipZeroBurns)
 {
     const hermes::Trajectory trajectory = build_shared_trajectory(compute_continuous_backward_seed());
-    const TrajectoryPlotData data       = build_plot_data(trajectory, integrator, vehicle);
+    const TrajectoryPlotData data       = build_plot_data(trajectory, integrator, spacecraft);
     const auto& arcs                    = trajectory.get_arcs();
 
     ASSERT_EQ(data.burns.size(), 3);
@@ -118,7 +119,7 @@ TEST_F(PlottingTest, BurnArrowsSitAtTheirBoundariesAndSkipZeroBurns)
 TEST_F(PlottingTest, SegmentTracesGroupArcsAndCoverEveryBoundary)
 {
     const TrajectoryPlotData data =
-        build_plot_data(build_shared_trajectory(compute_continuous_backward_seed()), integrator, vehicle);
+        build_plot_data(build_shared_trajectory(compute_continuous_backward_seed()), integrator, spacecraft);
 
     ASSERT_EQ(data.segments.size(), 2);
     EXPECT_TRUE(data.segments[0].isForward);
@@ -135,15 +136,43 @@ TEST_F(PlottingTest, SegmentTracesGroupArcsAndCoverEveryBoundary)
 
 TEST_F(PlottingTest, OnlyMismatchedBoundariesAreReportedAsGaps)
 {
-    EXPECT_TRUE(build_plot_data(build_shared_trajectory(compute_continuous_backward_seed()), integrator, vehicle).gaps.empty());
+    EXPECT_TRUE(
+        build_plot_data(build_shared_trajectory(compute_continuous_backward_seed()), integrator, spacecraft).gaps.empty()
+    );
 
     const State seed              = compute_continuous_backward_seed();
     const auto offset             = astro::RadiusVector<astro::frames::primary>{ 50.0 * km, 0.0 * km, 0.0 * km };
     const TrajectoryPlotData data = build_plot_data(
-        build_shared_trajectory(State(astro::State{ seed.get_cartesian() + offset, seed.get_state().get_epoch() })), integrator, vehicle
+        build_shared_trajectory(State(astro::State{ seed.get_cartesian() + offset, seed.get_state().get_epoch() })), integrator, spacecraft
     );
 
     ASSERT_EQ(data.gaps.size(), 1);
     EXPECT_EQ(data.gaps[0].boundary, 3);
     EXPECT_GT((data.gaps[0].to - data.gaps[0].from).norm(), 10.0 * km);
+}
+
+TEST_F(PlottingTest, ThrustArrowsSitAtIntervalMidpoints)
+{
+    const astro::ThrustProfile profile(
+        {
+            astro::ThrustInterval{ .start        = epoch,
+                                   .end          = epoch + 10.0 * min,
+                                   .acceleration = 1.0e-5 * km / (s * s),
+                                   .direction    = { 0.0 * mp_units::one, 1.0 * mp_units::one, 0.0 * mp_units::one } },
+            astro::ThrustInterval{ .start        = epoch + 20.0 * min,
+                                   .end          = epoch + 30.0 * min,
+                                   .acceleration = 2.0e-5 * km / (s * s),
+                                   .direction    = { 1.0 * mp_units::one, 0.0 * mp_units::one, 0.0 * mp_units::one } },
+        }
+    );
+    const hermes::Trajectory trajectory({ build_thrusting_arc(astro::State{ leoCartesian, epoch }, 40.0 * min, profile) });
+    const TrajectoryPlotData data = build_plot_data(trajectory, integrator, spacecraft);
+
+    ASSERT_EQ(data.thrust.size(), 2);
+    const astro::State middle = hermes::get_state_at_epoch(trajectory, epoch + 25.0 * min, integrator, spacecraft);
+    EXPECT_LT((data.thrust[1].position - middle.get_position()).norm(), POSITION_TOL);
+    EXPECT_EQ(data.thrust[1].acceleration, 2.0e-5 * km / (s * s));
+
+    // The radial direction at the midpoint is along the position vector
+    EXPECT_LT((data.thrust[1].direction - middle.get_position().direction()).norm(), 1.0e-9 * mp_units::one);
 }

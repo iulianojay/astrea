@@ -26,6 +26,7 @@
 #include <units/units.hpp>
 
 #include <hermes/hermes.hpp>
+#include <hermes/trajectory/Trajectory.hpp>
 
 namespace astrea {
 namespace hermes {
@@ -92,12 +93,26 @@ class SimsFlanaganFixture : public ::testing::Test {
 
     astro::TwoBody eom;
     astro::Integrator integrator;
-    astro::Vehicle vehicle;
+    astro::Spacecraft spacecraft;
+    astro::Vehicle vehicle{ spacecraft };
     astro::Date epoch = astro::J2000;
 
     astro::Cartesian<astro::frames::primary> leoCartesian = build_circular_orbit(7000.0 * mp_units::si::unit_symbols::km, 0.5);
 
     State leo() const { return State(astro::State{ leoCartesian, epoch }); }
+
+    // A single thrusting arc flown in one pass with the whole profile, as an independent reference
+    hermes::Arc build_thrusting_arc(const astro::State& start, const Time& duration, const astro::ThrustProfile& profile)
+    {
+        const astro::State end =
+            integrator.propagate_no_storage(start, duration, astro::Vehicle(astro::ProfiledThrustVehicle(spacecraft, profile)));
+        return hermes::Arc{ .initialState  = start,
+                            .finalState    = end,
+                            .control       = hermes::ArcControl::PIECEWISE_CONSTANT_THRUST,
+                            .segment       = 0,
+                            .direction     = hermes::PropagationDirection::FORWARD,
+                            .thrustProfile = profile };
+    }
 
     void expect_states_near(const State& actual, const State& expected) const
     {

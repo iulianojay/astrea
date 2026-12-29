@@ -100,7 +100,8 @@ int main()
     integrator.set_equations_of_motion(eom);
     integrator.set_abs_tol(1.0e-10);
     integrator.set_rel_tol(1.0e-10);
-    Vehicle vehicle;
+    Spacecraft spacecraft;
+    Vehicle vehicle{ spacecraft };
 
     const Time totalTime       = 4.0 * h;
     const Time segmentDuration = totalTime / N_SEGMENTS;
@@ -138,7 +139,7 @@ int main()
     hermes::plotting::plot_trajectory(
         convert_to_trajectory(continuous),
         integrator,
-        vehicle,
+        spacecraft,
         outputDir / "continuous.png",
         { .title = "4 segments x 12 subsegments (fwd, fwd, bwd, bwd) - continuous", .references = references, .maxArrowFraction = 0.05 }
     );
@@ -149,7 +150,7 @@ int main()
     hermes::plotting::plot_trajectory(
         convert_to_trajectory(perturbed),
         integrator,
-        vehicle,
+        spacecraft,
         outputDir / "perturbed-seeds.png",
         { .title = "4 segments x 12 subsegments (fwd, fwd, bwd, bwd) - perturbed seeds", .references = references, .maxArrowFraction = 0.05 }
     );
@@ -169,7 +170,7 @@ int main()
     hermes::plotting::plot_trajectory(
         impulsive,
         integrator,
-        vehicle,
+        spacecraft,
         outputDir / "impulsive-leo-to-geo.png",
         { .title = transfer.get_name(), .references = { integrator.propagate(astro::State{ leo, J2000 }, 2.0 * h, vehicle) } }
     );
@@ -181,7 +182,7 @@ int main()
     hermes::plotting::plot_trajectory(
         limitedTransfer.convert_to_trajectory(),
         integrator,
-        vehicle,
+        spacecraft,
         outputDir / "impulsive-leo-to-geo-limited.png",
         { .title      = "LEO to GEO, burns limited to 0.6 km/s",
           .references = { integrator.propagate(astro::State{ leo, J2000 }, 2.0 * h, vehicle) } }

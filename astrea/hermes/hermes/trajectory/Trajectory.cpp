@@ -47,6 +47,14 @@ Trajectory::Trajectory(std::vector<Arc> arcs, std::vector<Impulse> impulses, Tra
         if (_arcs[ii].get_duration() < -EPOCH_TOLERANCE) {
             throw std::invalid_argument("Arc " + std::to_string(ii) + " ends before it starts.");
         }
+        const auto& intervals = _arcs[ii].thrustProfile.get_intervals();
+        if (_arcs[ii].control == ArcControl::BALLISTIC && !intervals.empty()) {
+            throw std::invalid_argument("Ballistic arc " + std::to_string(ii) + " has a thrust profile.");
+        }
+        if (!intervals.empty() && (intervals.front().start - _arcs[ii].get_start() < -EPOCH_TOLERANCE ||
+                                   _arcs[ii].get_end() - intervals.back().end < -EPOCH_TOLERANCE)) {
+            throw std::invalid_argument("The thrust profile of arc " + std::to_string(ii) + " extends outside the arc.");
+        }
         if (ii > 0 && mp_units::abs(_arcs[ii].get_start() - _arcs[ii - 1].get_end()) > EPOCH_TOLERANCE) {
             throw std::invalid_argument("Arc " + std::to_string(ii) + " does not start when arc " + std::to_string(ii - 1) + " ends.");
         }
@@ -105,7 +113,7 @@ astro::State Trajectory::get_final_state() const
     return impulse ? apply_delta_v(_arcs.back().finalState, impulse->get().deltaV) : _arcs.back().finalState;
 }
 
-Velocity Trajectory::get_total_delta_v() const
+Velocity Trajectory::get_impulsive_delta_v() const
 {
     Velocity total = 0.0 * km / s;
     for (const auto& impulse : _impulses) {
@@ -113,6 +121,17 @@ Velocity Trajectory::get_total_delta_v() const
     }
     return total;
 }
+
+Velocity Trajectory::get_thrust_delta_v() const
+{
+    Velocity total = 0.0 * km / s;
+    for (const auto& arc : _arcs) {
+        total += arc.thrustProfile.get_total_delta_v();
+    }
+    return total;
+}
+
+Velocity Trajectory::get_total_delta_v() const { return get_impulsive_delta_v() + get_thrust_delta_v(); }
 
 std::vector<Defect> Trajectory::get_defects() const
 {

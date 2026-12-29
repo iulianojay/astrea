@@ -105,7 +105,7 @@ TEST_F(TransformsTest, InverseTransformKeepsTheSimsFlanaganStructure)
         }
     }
 
-    const hermes::RoundTripReport report = hermes::check_round_trip(shared, integrator, vehicle);
+    const hermes::RoundTripReport report = hermes::check_round_trip(shared, integrator, spacecraft);
     for (const auto& residual : report.arcs) {
         EXPECT_LT(residual.position, POSITION_TOL);
     }
@@ -114,7 +114,7 @@ TEST_F(TransformsTest, InverseTransformKeepsTheSimsFlanaganStructure)
 TEST_F(TransformsTest, ForwardTransformReproducesAMatchingShapeExactly)
 {
     const Trajectory native = build_sims_flanagan_trajectory();
-    Trajectory rebuilt = convert_from_trajectory(convert_to_trajectory(native), 2, 3, integrator, vehicle, directions);
+    Trajectory rebuilt = convert_from_trajectory(convert_to_trajectory(native), 2, 3, integrator, spacecraft, directions);
     rebuilt.propagate(integrator, vehicle);
 
     ASSERT_EQ(rebuilt.get_segments().size(), 2);
@@ -142,7 +142,7 @@ TEST_F(TransformsTest, ForwardTransformResamplesAnyTrajectoryAndLumpsImpulsesOnt
         plan_transfer(astro::State{ leoCartesian, epoch }, target, UNLIMITED_DELTA_V, { .finalCoast = 20.0 * min });
     const hermes::Trajectory shared = transfer.convert_to_trajectory();
 
-    Trajectory resampled = convert_from_trajectory(shared, 3, 4, integrator, vehicle);
+    Trajectory resampled = convert_from_trajectory(shared, 3, 4, integrator, spacecraft);
     resampled.propagate(integrator, vehicle);
 
     // The node grid is even, so impulses move to their nearest node but the total delta-v is conserved
@@ -154,9 +154,33 @@ TEST_F(TransformsTest, ForwardTransformResamplesAnyTrajectoryAndLumpsImpulsesOnt
     for (std::size_t ii = 0; ii < 3; ++ii) {
         const astro::Date segmentStart = resampled.get_segments()[ii].get_seed_state().get_state().get_epoch();
         const astro::State onShared =
-            hermes::get_state_at_epoch(shared, segmentStart, integrator, vehicle, hermes::ImpulseSide::BEFORE);
+            hermes::get_state_at_epoch(shared, segmentStart, integrator, spacecraft, hermes::ImpulseSide::BEFORE);
         EXPECT_LT(
             (resampled.get_segments()[ii].get_seed_state().get_cartesian().get_position() - onShared.get_position()).norm(), POSITION_TOL
         );
     }
+}
+
+TEST_F(TransformsTest, ForwardTransformLumpsContinuousThrustOntoNodeWindows)
+{
+    // One 40 minute in-track interval inside a 60 minute arc, resampled onto 6 subsegments (10 minute node spacing)
+    const Acceleration thrust = 1.0e-5 * km / (s * s);
+    const astro::ThrustProfile profile(
+        { astro::ThrustInterval{
+            .start = epoch + 10.0 * min, .end = epoch + 50.0 * min, .acceleration = thrust, .direction = { 0.0 * one, 1.0 * one, 0.0 * one } } }
+    );
+    const hermes::Trajectory shared({ build_thrusting_arc(astro::State{ leoCartesian, epoch }, 60.0 * min, profile) });
+
+    const Trajectory resampled = convert_from_trajectory(shared, 1, 6, integrator, spacecraft);
+    const auto& burns          = resampled.get_segments().front().get_burns();
+    ASSERT_EQ(burns.size(), 5);
+
+    // Node k owns [10k - 5, 10k + 5] minutes, so the interval [10, 50] gives 5, 10, 10, 10 and 5 minutes of thrust
+    const std::vector<double> minutes = { 5.0, 10.0, 10.0, 10.0, 5.0 };
+    for (std::size_t ii = 0; ii < burns.size(); ++ii) {
+        EXPECT_LT(mp_units::abs(burns[ii].get_delta_v().norm() - thrust * (minutes[ii] * min)), 1.0e-9 * km / s)
+            << "node " << ii + 1;
+    }
+    EXPECT_EQ(resampled.get_initial_burn().get_delta_v().norm(), 0.0 * km / s);
+    EXPECT_LT(mp_units::abs(compute_total_delta_v(resampled).totalDeltaV - shared.get_thrust_delta_v()), 1.0e-9 * km / s);
 }

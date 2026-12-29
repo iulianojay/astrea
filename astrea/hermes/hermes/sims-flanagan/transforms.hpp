@@ -46,7 +46,9 @@ hermes::Trajectory convert_to_trajectory(const Trajectory& propagated, const std
  * @brief Forward transform: re-express any shared trajectory as Sims-Flanagan segments, seeds and burns
  *
  * The trajectory's span is divided into nSegments x nSubsegmentsPerSegment equal subsegments. Each impulse is added to the
- * burn of the node nearest its epoch. Segment seeds come from the shared trajectory at the segment's seed node (its first
+ * burn of the node nearest its epoch. Continuous thrust is approximated by impulses: each node owns the half node spacing
+ * either side of it, and the thrust delta-v within that window (in the inertial direction at the middle of each
+ * constant-thrust piece) is added to the node's burn. Segment seeds come from the shared trajectory at the segment's seed node (its first
  * node before the burn for forward segments, its last node after the burn for backward segments), taken from the arc on
  * that side so boundary defects are preserved. When the shared trajectory already has its boundaries on the node grid,
  * the result reproduces it exactly.
@@ -55,7 +57,7 @@ hermes::Trajectory convert_to_trajectory(const Trajectory& propagated, const std
  * @param nSegments The number of segments
  * @param nSubsegmentsPerSegment The number of subsegments per segment
  * @param integrator The integrator used to evaluate the trajectory between its boundaries
- * @param vehicle The vehicle used to evaluate the trajectory between its boundaries
+ * @param spacecraft The spacecraft used to evaluate the trajectory between its boundaries
  * @param segmentDirections Forward (true) / backward (false) per segment; empty means all forward
  * @return Trajectory The unpropagated Sims-Flanagan trajectory
  * @throws std::invalid_argument If the shape is empty, the directions have the wrong size, or the trajectory has no duration
@@ -65,7 +67,7 @@ Trajectory convert_from_trajectory(
     std::size_t nSegments,
     std::size_t nSubsegmentsPerSegment,
     astro::Integrator& integrator,
-    astro::Vehicle& vehicle,
+    const astro::Spacecraft& spacecraft,
     const std::vector<bool>& segmentDirections = {}
 );
 

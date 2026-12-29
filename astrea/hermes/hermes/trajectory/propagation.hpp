@@ -41,18 +41,17 @@ astro::State get_state_at_epoch(
     const Trajectory& trajectory,
     const astro::Date& epoch,
     astro::Integrator& integrator,
-    astro::Vehicle& vehicle,
+    const astro::Spacecraft& spacecraft,
     ImpulseSide side = ImpulseSide::BEFORE
 );
 
 /**
- * @brief Densely propagate every arc from its seed side
+ * @brief Densely propagate every arc from its seed side, flying any thrust profile with the given spacecraft
  *
  * @return std::vector<astro::StateHistory> One history per arc, in arc order
- * @throws std::invalid_argument If an arc is not ballistic
  */
 std::vector<astro::StateHistory>
-    propagate_all_arcs(const Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle);
+    propagate_all_arcs(const Trajectory& trajectory, astro::Integrator& integrator, const astro::Spacecraft& spacecraft);
 
 /**
  * @brief The mismatch between an arc's stored far-end state and the state reached by re-propagating it
@@ -77,12 +76,10 @@ struct RoundTripReport {
 /**
  * @brief Re-propagate every arc from its seed side and compare with the stored far-end state
  *
- * A trajectory that round-trips cleanly is dynamically consistent with the given integrator and vehicle (residuals) and
- * continuous apart from its impulses (defects).
- *
- * @throws std::invalid_argument If an arc is not ballistic
+ * A trajectory that round-trips cleanly is dynamically consistent with the given integrator and spacecraft (residuals)
+ * and continuous apart from its impulses (defects). Thrusting arcs are re-flown with their thrust profiles.
  */
-RoundTripReport check_round_trip(const Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle);
+RoundTripReport check_round_trip(const Trajectory& trajectory, astro::Integrator& integrator, const astro::Spacecraft& spacecraft);
 
 } // namespace hermes
 } // namespace astrea

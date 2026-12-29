@@ -52,6 +52,16 @@ struct BurnArrow {
 };
 
 /**
+ * @brief The thrust direction of one constant-thrust interval, drawn at the middle of the interval
+ */
+struct ThrustArrow {
+    std::size_t arc;                                      //!< The thrusting arc
+    astro::RadiusVector<astro::frames::primary> position; //!< Where the arrow is drawn (the interval midpoint)
+    astro::Direction<astro::frames::primary> direction;   //!< The inertial thrust direction at the midpoint
+    Acceleration acceleration;                            //!< The thrust acceleration magnitude
+};
+
+/**
  * @brief The drawable content of one segment (a run of consecutive arcs with the same segment id)
  */
 struct SegmentTrace {
@@ -76,6 +86,7 @@ struct TrajectoryPlotData {
     std::vector<SegmentTrace> segments; //!< One trace per segment, in segment order
     std::vector<BurnArrow> burns;       //!< Every non-zero burn, in node order
     std::vector<JunctionGap> gaps;      //!< Boundaries whose two sides do not coincide
+    std::vector<ThrustArrow> thrust;    //!< One arrow per constant-thrust interval
 };
 
 /**
@@ -84,8 +95,9 @@ struct TrajectoryPlotData {
 struct TrajectoryPlotSettings {
     std::string title = "Trajectory"; //!< The figure title
     std::vector<astro::StateHistory> references; //!< Additional histories (e.g. departure and target orbits) drawn as thin grey lines
-    double maxArrowFraction = 0.10; //!< Length of the largest burn arrow as a fraction of the plotted extent
-    double minArrowFraction = 0.02; //!< Floor on the length of any non-zero burn arrow, so small burns stay visible
+    double maxArrowFraction    = 0.10; //!< Length of the largest burn arrow as a fraction of the plotted extent
+    double minArrowFraction    = 0.02; //!< Floor on the length of any non-zero burn arrow, so small burns stay visible
+    double thrustArrowFraction = 0.05; //!< Length of the strongest thrust arrow as a fraction of the plotted extent
     Distance minJunctionGap = 1.0 * mp_units::si::unit_symbols::km; //!< Boundary mismatches smaller than this are not drawn
 };
 
@@ -94,14 +106,14 @@ struct TrajectoryPlotSettings {
  *
  * @param trajectory The trajectory to plot
  * @param integrator The integrator to use for propagating the trajectory
- * @param vehicle The vehicle to use for propagating the trajectory
+ * @param spacecraft The spacecraft flying the trajectory (thrusting arcs fly their profiles with it)
  * @param minJunctionGap Boundary mismatches smaller than this are not reported
  * @return TrajectoryPlotData The drawable content of the trajectory
  */
 TrajectoryPlotData build_plot_data(
     const Trajectory& trajectory,
     astro::Integrator& integrator,
-    astro::Vehicle& vehicle,
+    const astro::Spacecraft& spacecraft,
     const Distance& minJunctionGap = 1.0 * mp_units::si::unit_symbols::km
 );
 
@@ -111,8 +123,9 @@ TrajectoryPlotData build_plot_data(
  * The figure has a 3-D view and a top-down (X-Y) view, without a legend. Each segment (run of arcs sharing a segment
  * id) has its own colour; forward segments are solid lines and backward segments are dashed. Segment end points are
  * drawn as large squares and the boundaries between arcs within a segment as dots, both ringed in black. Burns are red
- * arrows whose lengths are proportional to their magnitudes. Junction position mismatches are black dotted lines.
- * Reference histories are thin grey lines and the central body is a black dot at the origin.
+ * arrows whose lengths are proportional to their magnitudes. Thrust directions on thrusting arcs are orange arrows at
+ * the middle of each constant-thrust interval, sized by thrust acceleration. Junction position mismatches are black
+ * dotted lines. Reference histories are thin grey lines and the central body is a black dot at the origin.
  *
  * @param data The drawable content of the trajectory
  * @param outfile The path to save the figure to
@@ -125,14 +138,14 @@ void plot_trajectory(const TrajectoryPlotData& data, const std::filesystem::path
  *
  * @param trajectory The trajectory to plot
  * @param integrator The integrator to use for propagating the trajectory
- * @param vehicle The vehicle to use for propagating the trajectory
+ * @param spacecraft The spacecraft flying the trajectory (thrusting arcs fly their profiles with it)
  * @param outfile The path to save the figure to
  * @param settings The plot options
  */
 void plot_trajectory(
     const Trajectory& trajectory,
     astro::Integrator& integrator,
-    astro::Vehicle& vehicle,
+    const astro::Spacecraft& spacecraft,
     const std::filesystem::path& outfile,
     const TrajectoryPlotSettings& settings = {}
 );

@@ -33,7 +33,8 @@ namespace hermes {
  * @brief How the spacecraft is controlled along an arc
  */
 enum class ArcControl {
-    BALLISTIC //!< No thrust; the arc follows the natural dynamics
+    BALLISTIC,                //!< No thrust; the arc follows the natural dynamics
+    PIECEWISE_CONSTANT_THRUST //!< Thrust from the arc's thrust profile (constant over each interval, none between)
 };
 
 /**
@@ -48,7 +49,8 @@ enum class PropagationDirection {
  * @brief A continuous stretch of trajectory between two boundaries, stored by its boundary states
  *
  * Dense states are not stored; they are re-propagated on demand from the arc's seed side (the initial state for forward
- * arcs, the final state for backward arcs) with whatever dynamics the caller provides.
+ * arcs, the final state for backward arcs) with whatever dynamics the caller provides. Thrusting arcs also carry the
+ * thrust profile needed to re-fly them; it must lie within the arc.
  */
 struct Arc {
     astro::State initialState; //!< The state at the start of the arc (after any impulse there)
@@ -56,6 +58,7 @@ struct Arc {
     ArcControl control             = ArcControl::BALLISTIC;         //!< How the arc is controlled
     std::size_t segment            = 0;                             //!< Solver grouping, e.g. a Sims-Flanagan segment
     PropagationDirection direction = PropagationDirection::FORWARD; //!< How the producing solver computed the arc
+    astro::ThrustProfile thrustProfile; //!< The thrust flown along the arc (empty for ballistic arcs)
 
     const astro::Date& get_start() const { return initialState.get_epoch(); }
     const astro::Date& get_end() const { return finalState.get_epoch(); }
@@ -157,6 +160,16 @@ class Trajectory {
 
     /**
      * @brief The sum of the impulse magnitudes
+     */
+    Velocity get_impulsive_delta_v() const;
+
+    /**
+     * @brief The delta-v delivered by the thrust profiles of every thrusting arc
+     */
+    Velocity get_thrust_delta_v() const;
+
+    /**
+     * @brief Impulsive plus continuous-thrust delta-v
      */
     Velocity get_total_delta_v() const;
 

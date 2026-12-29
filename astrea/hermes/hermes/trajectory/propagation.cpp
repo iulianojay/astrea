@@ -14,6 +14,7 @@
 #include <hermes/trajectory/propagation.hpp>
 
 #include <algorithm>
+#include <optional>
 #include <stdexcept>
 
 namespace astrea {
@@ -25,29 +26,82 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
-// Arcs shorter than this are not propagated
+// Arcs and windows shorter than this are not propagated
 const Time NEGLIGIBLE_DURATION = 1.0 * ms;
 
-void require_ballistic_arc(const Arc& arc)
+/**
+ * @brief A stretch of an arc with constant thrust (or none)
+ */
+struct ConstantThrustWindow {
+    astro::Date start;
+    astro::Date end;
+    std::optional<astro::ThrustInterval> interval; //!< The thrust over the window, if any
+};
+
+// Splits an arc at its thrust-interval edges so every window has one constant thrust or none
+std::vector<ConstantThrustWindow> build_constant_thrust_windows(const Arc& arc)
 {
-    if (arc.control != ArcControl::BALLISTIC) { throw std::invalid_argument("Only ballistic arcs can be propagated."); }
+    std::vector<ConstantThrustWindow> windows;
+    astro::Date cursor = arc.get_start();
+    for (const auto& interval : arc.thrustProfile.get_intervals()) {
+        if (interval.start - cursor > NEGLIGIBLE_DURATION) {
+            windows.push_back({ cursor, interval.start, std::nullopt });
+        }
+        windows.push_back({ interval.start, interval.end, interval });
+        cursor = interval.end;
+    }
+    if (arc.get_end() - cursor > NEGLIGIBLE_DURATION) { windows.push_back({ cursor, arc.get_end(), std::nullopt }); }
+    return windows;
 }
 
-// Propagates an arc from its seed side to the given epoch
-astro::State propagate_arc_to_epoch(const Arc& arc, const astro::Date& epoch, astro::Integrator& integrator, astro::Vehicle& vehicle)
+astro::Vehicle build_window_vehicle(const ConstantThrustWindow& window, const astro::Spacecraft& spacecraft)
 {
-    require_ballistic_arc(arc);
-    const bool forward       = arc.direction == PropagationDirection::FORWARD;
-    const astro::State& seed = forward ? arc.initialState : arc.finalState;
-    const Time dt            = epoch - seed.get_epoch();
-    if (mp_units::abs(dt) < NEGLIGIBLE_DURATION) { return seed; }
-    return integrator.propagate_no_storage(seed, dt, vehicle);
+    if (!window.interval) { return astro::Vehicle(spacecraft); }
+    return astro::Vehicle(astro::ProfiledThrustVehicle(spacecraft, astro::ThrustProfile({ *window.interval })));
+}
+
+// Propagates an arc from its seed side to an epoch within it, one constant-thrust window at a time
+astro::State propagate_arc_to_epoch(
+    const Arc& arc,
+    const astro::Date& epoch,
+    astro::Integrator& integrator,
+    const astro::Spacecraft& spacecraft,
+    astro::StateHistory* history = nullptr
+)
+{
+    const bool forward = arc.direction == PropagationDirection::FORWARD;
+    auto windows       = build_constant_thrust_windows(arc);
+    if (!forward) { std::reverse(windows.begin(), windows.end()); }
+
+    astro::State state = forward ? arc.initialState : arc.finalState;
+    if (history) { history->insert(state); }
+    for (const auto& window : windows) {
+        // Stop at the requested epoch, which may fall inside this window
+        const astro::Date windowFar = forward ? window.end : window.start;
+        const bool lastWindow = forward ? (epoch - window.end <= Time::zero()) : (window.start - epoch <= Time::zero());
+        const astro::Date target = lastWindow ? epoch : windowFar;
+        const Time dt            = target - state.get_epoch();
+
+        if (mp_units::abs(dt) >= NEGLIGIBLE_DURATION) {
+            const astro::Vehicle vehicle = build_window_vehicle(window, spacecraft);
+            if (history) {
+                const astro::StateHistory windowHistory = integrator.propagate(state, dt, vehicle);
+                history->insert(windowHistory);
+                state = forward ? windowHistory.last() : windowHistory.first();
+            }
+            else {
+                state = integrator.propagate_no_storage(state, dt, vehicle);
+            }
+        }
+        if (lastWindow) { break; }
+    }
+    return state;
 }
 
 } // namespace
 
 astro::State
-    get_state_at_epoch(const Trajectory& trajectory, const astro::Date& epoch, astro::Integrator& integrator, astro::Vehicle& vehicle, ImpulseSide side)
+    get_state_at_epoch(const Trajectory& trajectory, const astro::Date& epoch, astro::Integrator& integrator, const astro::Spacecraft& spacecraft, ImpulseSide side)
 {
     const auto& arcs = trajectory.get_arcs();
     if (const auto boundary = trajectory.find_boundary_at_epoch(epoch)) {
@@ -58,28 +112,21 @@ astro::State
     }
     for (const auto& arc : arcs) {
         if (epoch - arc.get_start() > Time::zero() && arc.get_end() - epoch > Time::zero()) {
-            return propagate_arc_to_epoch(arc, epoch, integrator, vehicle);
+            return propagate_arc_to_epoch(arc, epoch, integrator, spacecraft);
         }
     }
     throw std::out_of_range("Epoch is outside the trajectory.");
 }
 
-std::vector<astro::StateHistory> propagate_all_arcs(const Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle)
+std::vector<astro::StateHistory>
+    propagate_all_arcs(const Trajectory& trajectory, astro::Integrator& integrator, const astro::Spacecraft& spacecraft)
 {
     std::vector<astro::StateHistory> histories;
     for (const auto& arc : trajectory.get_arcs()) {
-        require_ballistic_arc(arc);
+        astro::StateHistory history;
         const bool forward = arc.direction == PropagationDirection::FORWARD;
-        if (arc.get_duration() < NEGLIGIBLE_DURATION) {
-            astro::StateHistory history;
-            history.insert(forward ? arc.initialState : arc.finalState);
-            histories.push_back(history);
-            continue;
-        }
-        histories.push_back(
-            forward ? integrator.propagate(arc.initialState, arc.get_duration(), vehicle) :
-                      integrator.propagate(arc.finalState, -arc.get_duration(), vehicle)
-        );
+        propagate_arc_to_epoch(arc, forward ? arc.get_end() : arc.get_start(), integrator, spacecraft, &history);
+        histories.push_back(std::move(history));
     }
     return histories;
 }
@@ -108,7 +155,7 @@ Velocity RoundTripReport::get_max_velocity_error() const
     return worst;
 }
 
-RoundTripReport check_round_trip(const Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle)
+RoundTripReport check_round_trip(const Trajectory& trajectory, astro::Integrator& integrator, const astro::Spacecraft& spacecraft)
 {
     RoundTripReport report{ .arcs = {}, .defects = trajectory.get_defects() };
     const auto& arcs = trajectory.get_arcs();
@@ -116,7 +163,7 @@ RoundTripReport check_round_trip(const Trajectory& trajectory, astro::Integrator
         const Arc& arc             = arcs[ii];
         const bool forward         = arc.direction == PropagationDirection::FORWARD;
         const astro::State& farEnd = forward ? arc.finalState : arc.initialState;
-        const astro::State reached = propagate_arc_to_epoch(arc, farEnd.get_epoch(), integrator, vehicle);
+        const astro::State reached = propagate_arc_to_epoch(arc, farEnd.get_epoch(), integrator, spacecraft);
         report.arcs.push_back(
             ArcResidual{ .arc      = ii,
                          .position = (reached.get_position() - farEnd.get_position()).norm(),
