@@ -23,6 +23,8 @@ set(ASTRO_BASE ${CMAKE_CURRENT_LIST_DIR}/${PROJECT_NAME})
 set(ASTRO_SOURCES
     ${ASTRO_BASE}/platforms/vehicles/NullVehicle.cpp
     ${ASTRO_BASE}/platforms/vehicles/Spacecraft.cpp
+    ${ASTRO_BASE}/platforms/vehicles/ThrustProfile.cpp
+    ${ASTRO_BASE}/platforms/vehicles/ProfiledThrustVehicle.cpp
     ${ASTRO_BASE}/platforms/Vehicle.cpp
     ${ASTRO_BASE}/platforms/thrusters/Thruster.cpp
 
@@ -124,6 +126,8 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/platforms/space/Shell.ipp
 
     ${ASTRO_BASE}/platforms/vehicles/Spacecraft.hpp
+    ${ASTRO_BASE}/platforms/vehicles/ThrustProfile.hpp
+    ${ASTRO_BASE}/platforms/vehicles/ProfiledThrustVehicle.hpp
     ${ASTRO_BASE}/platforms/Vehicle.hpp
 
     ${ASTRO_BASE}/propagation/numerical/Integrator.hpp
