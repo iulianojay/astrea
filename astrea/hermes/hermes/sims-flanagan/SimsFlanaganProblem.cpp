@@ -35,12 +35,30 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
+/**
+ * @brief Map a normalized value from [0, 1] onto [min, max]
+ *
+ * @tparam T The quantity type
+ * @param value The normalized value (values outside [0, 1] extrapolate linearly)
+ * @param min The value that 0 maps to
+ * @param max The value that 1 maps to
+ * @return T The denormalized value
+ */
 template <typename T>
 T convert_from_unit_interval(double value, const T& min, const T& max)
 {
     return min + value * (max - min);
 }
 
+/**
+ * @brief Map a value from [min, max] onto [0, 1]
+ *
+ * @tparam T The quantity type
+ * @param value The value to normalize (values outside [min, max] map outside [0, 1])
+ * @param min The value that maps to 0
+ * @param max The value that maps to 1
+ * @return double The normalized value
+ */
 template <typename T>
 double convert_to_unit_interval(const T& value, const T& min, const T& max)
 {
@@ -84,6 +102,7 @@ SimsFlanaganProblem::SimsFlanaganProblem(const SimsFlanaganSettings& settings) :
         );
     }
 
+    // Per segment: duration (1), seed position and velocity (6), and 3 per internal burn
     _nBurnsPerSegment     = _nSubsegmentsPerSegment - 1;
     _nDecisionsPerSegment = 7 + 3 * _nBurnsPerSegment;
     _nDecisions = get_junction_burn_offset() + 3 * (_nSegments - 1) + (_initialBurn ? 0 : 3) + (_finalBurn ? 0 : 3);
@@ -161,11 +180,13 @@ Trajectory SimsFlanaganProblem::decode_decision_vector(const DoubleVector& x) co
         settings.segmentSettings.emplace_back(std::move(segSettings));
     }
 
+    // After the per-segment blocks: junction burns, then the departure and arrival burns if they are free
     std::size_t idx = get_junction_burn_offset();
     settings.segBurns.reserve(_nSegments - 1);
     for (std::size_t ii = 0; ii + 1 < _nSegments; ++ii, idx += 3) {
         settings.segBurns.push_back(decode_burn_from_decision_vector(x, idx));
     }
+
     if (_initialBurn) { settings.initialBurn = *_initialBurn; }
     else {
         settings.initialBurn = decode_burn_from_decision_vector(x, idx);
@@ -175,6 +196,7 @@ Trajectory SimsFlanaganProblem::decode_decision_vector(const DoubleVector& x) co
     else {
         settings.finalBurn = decode_burn_from_decision_vector(x, idx);
     }
+
     return Trajectory(settings);
 }
 
@@ -211,17 +233,20 @@ DoubleVector SimsFlanaganProblem::encode_trajectory(const Trajectory& trajectory
         x[idx + 5] = convert_to_unit_interval(seed.get_vy(), _minVelocity, _maxVelocity);
         x[idx + 6] = convert_to_unit_interval(seed.get_vz(), _minVelocity, _maxVelocity);
 
+        // Burns are padded to one per internal node, so this matches the shape checked above
         const auto& burns = segment.get_burns();
         for (std::size_t jj = 0; jj < _nBurnsPerSegment; ++jj) {
             encode_burn_into_decision_vector(burns[jj], x, idx + 7 + 3 * jj);
         }
     }
 
+    // Same tail layout as decode_decision_vector; fixed end burns have no slot
     std::size_t idx           = get_junction_burn_offset();
     const auto& junctionBurns = trajectory.get_burns();
     for (std::size_t ii = 0; ii + 1 < _nSegments; ++ii, idx += 3) {
         encode_burn_into_decision_vector(junctionBurns[ii], x, idx);
     }
+
     if (!_initialBurn) {
         encode_burn_into_decision_vector(trajectory.get_initial_burn(), x, idx);
         idx += 3;
@@ -235,6 +260,7 @@ DoubleVector SimsFlanaganProblem::fitness(const DoubleVector& x) const
 {
     Trajectory trajectory = decode_decision_vector(x);
 
+    // Infeasible decisions (e.g. zero-duration segments) score as infinitely bad rather than aborting the optimizer
     try {
         trajectory.propagate(_integrator, _vehicle);
     }

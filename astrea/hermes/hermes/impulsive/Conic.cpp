@@ -31,12 +31,12 @@ using mp_units::si::unit_symbols::rad;
 
 namespace {
 
-const Angle TWO_PI = 2.0 * std::numbers::pi * rad;
+const Angle TWO_PI = 2.0 * std::numbers::pi * rad; //!< One full revolution
 
-// Below this the orbit is treated as circular and the periapsis direction becomes a reference direction
+//! Below this the orbit is treated as circular and the periapsis direction becomes a reference direction
 const Unitless CIRCULAR_ECCENTRICITY = 1.0e-12 * one;
 
-// Mean-anomaly separation below which two points on an orbit are treated as the same point
+//! Mean-anomaly separation below which two points on an orbit are treated as the same point
 const Angle SAME_POINT = 1.0e-9 * rad;
 
 } // namespace
@@ -47,6 +47,8 @@ astro::Direction<astro::frames::primary>
     const Unitless c     = mp_units::si::cos(angle);
     const Unitless s     = mp_units::si::sin(angle);
     const Unitless along = axis.dot(vector);
+
+    // Rodrigues' rotation formula
     return vector * c + axis.cross(vector) * s + axis * (along * (1.0 * one - c));
 }
 
@@ -74,6 +76,8 @@ Conic Conic::build_from_state(const astro::Cartesian<astro::frames::primary>& st
     if (conic.e >= 1.0 * one) {
         throw std::invalid_argument("Impulsive transfers require closed (elliptical) orbits.");
     }
+
+    // A circular orbit has no periapsis, so the current radial direction serves as the in-plane reference
     conic.pHat = (conic.e > CIRCULAR_ECCENTRICITY) ? eccentricity.direction() : rHat;
     conic.qHat = conic.wHat.cross(conic.pHat);
     return conic;
@@ -158,6 +162,7 @@ astro::VelocityVector<astro::frames::primary>
 
 Time Conic::compute_time_between_true_anomalies(const Angle& from, const Angle& to) const
 {
+    // Time is proportional to the forward sweep in mean anomaly
     const Angle meanFrom = astro::convert_true_anomaly_to_mean_anomaly(astro::wrap_angle(from), e);
     const Angle meanTo   = astro::convert_true_anomaly_to_mean_anomaly(astro::wrap_angle(to), e);
     const Angle sweep    = astro::wrap_angle(meanTo - meanFrom);
@@ -170,7 +175,8 @@ Time Conic::compute_time_between_true_anomalies(const Angle& from, const Angle& 
 Angle Conic::compute_true_anomaly_after_time(const Angle& from, const Time& dt) const
 {
     const Angle meanFrom = astro::convert_true_anomaly_to_mean_anomaly(astro::wrap_angle(from), e);
-    const Angle meanTo   = meanFrom + TWO_PI * (dt / get_period());
+    // Mean anomaly advances uniformly in time
+    const Angle meanTo = meanFrom + TWO_PI * (dt / get_period());
     return astro::convert_mean_anomaly_to_true_anomaly(astro::wrap_angle(meanTo), e);
 }
 

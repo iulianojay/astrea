@@ -38,15 +38,18 @@ Segment::Segment(const SegmentSettings& settings) :
 {
     if (settings.nSubsegments == 0) { throw std::invalid_argument("Segment must have at least one subsegment."); }
 
+    // Only the seed node is meaningful until the segment is propagated
     _subsegments.reserve(settings.nSubsegments);
     for (std::size_t ii = 0; ii < settings.nSubsegments; ++ii) {
         _subsegments.emplace_back();
         _subsegments.back().set_direction(_isForward);
     }
+
     if (_isForward) { _subsegments.front().set_initial_node(Node(settings.seedState)); }
     else {
         _subsegments.back().set_final_node(Node(settings.seedState));
     }
+
     pad_burns_to_node_count();
 }
 
@@ -58,6 +61,8 @@ void Segment::pad_burns_to_node_count()
             "Segment has " + std::to_string(_burns.size()) + " burns but only " + std::to_string(nInternalNodes) + " internal nodes."
         );
     }
+
+    // Missing burns are zero
     _burns.resize(nInternalNodes);
 }
 

@@ -27,7 +27,9 @@ namespace hermes {
 namespace sims_flanagan {
 
 /**
- * @brief A class representing an impulsive burn
+ * @brief A class representing an impulsive burn, stored as a change-in-velocity vector in the primary frame
+ *
+ * Every instance is given a unique identifier on construction (copies share the identifier of their source).
  */
 class DeltaV {
   public:
@@ -37,14 +39,14 @@ class DeltaV {
     DeltaV();
 
     /**
-     * @brief Construct a new DeltaV object
+     * @brief Construct a new DeltaV object from a velocity vector
      *
      * @param deltaV The change in velocity vector in the primary frame of reference
      */
     DeltaV(const astro::VelocityVector<astro::frames::primary>& deltaV);
 
     /**
-     * @brief Construct a new DeltaV object
+     * @brief Construct a new DeltaV object from its components
      *
      * @param dx The change in velocity in the x direction
      * @param dy The change in velocity in the y direction

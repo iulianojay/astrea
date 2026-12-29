@@ -36,22 +36,28 @@ namespace sims_flanagan {
  * Each subsegment becomes one ballistic arc, tagged with its segment index and propagation direction. Every non-zero node
  * burn (departure, internal, junction, arrival) becomes an impulse. Junction continuity errors become boundary defects.
  *
+ * @pre The trajectory has at least one segment.
+ *
  * @param propagated A Sims-Flanagan trajectory that has been propagated
  * @param description A description to store in the metadata
  * @return hermes::Trajectory The shared trajectory
+ * @throws std::invalid_argument If the subsegment arcs are not contiguous in time (e.g. segment seed epochs that are
+ * inconsistent with the segment durations)
  */
 hermes::Trajectory convert_to_trajectory(const Trajectory& propagated, const std::string& description = "");
 
 /**
  * @brief Forward transform: re-express any shared trajectory as Sims-Flanagan segments, seeds and burns
  *
- * The trajectory's span is divided into nSegments x nSubsegmentsPerSegment equal subsegments. Each impulse is added to the
- * burn of the node nearest its epoch. Continuous thrust is approximated by impulses: each node owns the half node spacing
- * either side of it, and the thrust delta-v within that window (in the inertial direction at the middle of each
- * constant-thrust piece) is added to the node's burn. Segment seeds come from the shared trajectory at the segment's seed node (its first
- * node before the burn for forward segments, its last node after the burn for backward segments), taken from the arc on
- * that side so boundary defects are preserved. When the shared trajectory already has its boundaries on the node grid,
- * the result reproduces it exactly.
+ * The trajectory's span is divided into nSegments x nSubsegmentsPerSegment equal subsegments. Each impulse is added to
+ * the burn of the node nearest its epoch. Continuous thrust is approximated by impulses: each node owns the half node
+ * spacing either side of it, and the thrust delta-v within that window (in the inertial direction at the middle of each
+ * constant-thrust piece) is added to the node's burn. Thrust pieces of 1 ms or less are ignored. Segment seeds come
+ * from the shared trajectory at the segment's seed node (its first node before the burn for forward segments, its last
+ * node after the burn for backward segments), taken from the arc on that side so boundary defects are preserved. When
+ * the shared trajectory already has its boundaries on the node grid, the result reproduces it exactly. The first and
+ * last node burns become the departure and arrival burns, the burns at segment boundaries become junction burns, and
+ * the rest become internal burns.
  *
  * @param trajectory The trajectory to re-express
  * @param nSegments The number of segments
@@ -60,7 +66,8 @@ hermes::Trajectory convert_to_trajectory(const Trajectory& propagated, const std
  * @param spacecraft The spacecraft used to evaluate the trajectory between its boundaries
  * @param segmentDirections Forward (true) / backward (false) per segment; empty means all forward
  * @return Trajectory The unpropagated Sims-Flanagan trajectory
- * @throws std::invalid_argument If the shape is empty, the directions have the wrong size, or the trajectory has no duration
+ * @throws std::invalid_argument If nSegments or nSubsegmentsPerSegment is zero, segmentDirections is neither empty nor
+ * of size nSegments, or the trajectory has no duration
  */
 Trajectory convert_from_trajectory(
     const hermes::Trajectory& trajectory,

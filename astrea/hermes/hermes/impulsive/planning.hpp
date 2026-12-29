@@ -92,6 +92,9 @@ struct TransferOptions {
  *     TransferOptions::minPeriapsisRadius. With a limit larger than any burn this is the single-shot cheapest transfer.
  *   - The transfer departs at the first opportunity after the initial state's epoch. Burns with negligible delta-v are
  *     dropped. Without phasing, the arrival true anomaly is wherever the transfer arrives.
+ *   - With TransferOptions::phasing, the planner may wait whole revolutions on the initial orbit and/or insert a phasing
+ *     orbit at the arrival point so the spacecraft arrives with the target. Phasing orbits whose entry or exit burn
+ *     exceeds maxDeltaVPerBurn, or whose periapsis is below TransferOptions::minPeriapsisRadius, are rejected.
  *
  * @param initial The initial state (its epoch is the departure reference)
  * @param target The target orbit. Its true anomaly is only used when phasing is requested.
@@ -99,9 +102,13 @@ struct TransferOptions {
  * @param options Planning options
  * @param mu The gravitational parameter of the central body
  * @return ImpulsiveTransfer The cheapest transfer found
- * @throws std::invalid_argument If the options are inconsistent, the limit is not positive, an orbit is not closed, or no
- * candidate is feasible
- * @throws std::runtime_error If re-planning under the limit stops making progress
+ * @throws std::invalid_argument If a bielliptic transfer is requested without TransferOptions::biellipticRadius, the
+ * limit is not positive, the initial or target orbit is not closed, the planes differ by 180 degrees (reversed direction
+ * of motion), no candidate transfer or phasing orbit is feasible, or no burn sequence keeps within the limit without an
+ * intermediate orbit dropping below TransferOptions::minPeriapsisRadius
+ * @throws std::runtime_error If re-planning under the limit stops reducing the remaining delta-v or does not reach the
+ * target orbit
+ * @throws std::logic_error If an internal plan places a burn between orbits that do not intersect
  */
 ImpulsiveTransfer plan_transfer(
     const astro::State& initial,
@@ -113,6 +120,16 @@ ImpulsiveTransfer plan_transfer(
 
 /**
  * @brief Plan a Hohmann-type transfer (plan_transfer with TransferType::HOHMANN)
+ *
+ * @param initial The initial state (its epoch is the departure reference)
+ * @param target The target orbit. Its true anomaly is only used when phasing is requested.
+ * @param maxDeltaVPerBurn The largest allowed magnitude of any single burn
+ * @param options Planning options (the transfer type is overridden)
+ * @param mu The gravitational parameter of the central body
+ * @return ImpulsiveTransfer The cheapest Hohmann-type transfer found
+ * @throws std::invalid_argument Under the same conditions as plan_transfer
+ * @throws std::runtime_error Under the same conditions as plan_transfer
+ * @throws std::logic_error Under the same conditions as plan_transfer
  */
 ImpulsiveTransfer plan_hohmann_transfer(
     const astro::State& initial,
@@ -123,7 +140,20 @@ ImpulsiveTransfer plan_hohmann_transfer(
 );
 
 /**
- * @brief Plan a bielliptic transfer through the given intermediate apoapsis radius
+ * @brief Plan a bielliptic transfer through the given intermediate apoapsis radius (plan_transfer with
+ * TransferType::BIELLIPTIC)
+ *
+ * @param initial The initial state (its epoch is the departure reference)
+ * @param target The target orbit. Its true anomaly is only used when phasing is requested.
+ * @param intermediateRadius The intermediate apoapsis radius (must be at least the radii of both burn points)
+ * @param maxDeltaVPerBurn The largest allowed magnitude of any single burn
+ * @param options Planning options (the transfer type and bielliptic radius are overridden)
+ * @param mu The gravitational parameter of the central body
+ * @return ImpulsiveTransfer The cheapest bielliptic transfer found
+ * @throws std::invalid_argument Under the same conditions as plan_transfer, including when intermediateRadius is
+ * below every candidate's burn-point radii
+ * @throws std::runtime_error Under the same conditions as plan_transfer
+ * @throws std::logic_error Under the same conditions as plan_transfer
  */
 ImpulsiveTransfer plan_bielliptic_transfer(
     const astro::State& initial,

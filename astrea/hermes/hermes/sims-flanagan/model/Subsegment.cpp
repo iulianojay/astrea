@@ -54,6 +54,7 @@ astro::StateHistory Subsegment::propagate(
     const State arcStart = _isForward ? seedState + initialBurn : seedState - finalBurn;
     const Time propTime  = _isForward ? timeOfFlight : -timeOfFlight;
 
+    // A backward history is in time order, so its earliest state is the end of the arc
     astro::StateHistory history;
     State arcEnd;
     if (store) {
@@ -64,6 +65,7 @@ astro::StateHistory Subsegment::propagate(
         arcEnd = integrator.propagate_no_storage(arcStart.get_state(), propTime, vehicle);
     }
 
+    // Rebuild both nodes in forward time (state_out = state_in + burn) whichever way the arc was flown
     if (_isForward) {
         _initialNode = Node(seedState, arcStart);
         _finalNode   = Node(arcEnd, arcEnd + finalBurn);
@@ -73,6 +75,7 @@ astro::StateHistory Subsegment::propagate(
         _finalNode   = Node(arcStart, seedState);
     }
     _timeOfFlight = timeOfFlight;
+
 
     return history;
 }

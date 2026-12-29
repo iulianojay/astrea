@@ -26,15 +26,25 @@ using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::min;
 using mp_units::si::unit_symbols::s;
 
+/**
+ * @brief Fixture for Segment tests
+ */
 class SegmentTest : public SimsFlanaganFixture {
   public:
-    const Time duration = 90.0 * min;
+    const Time duration = 90.0 * min; //!< The duration of the test segment
 
-    const DeltaV initialBurn{ 0.01 * km / s, 0.0 * km / s, 0.0 * km / s };
-    const DeltaV burn1{ 0.0 * km / s, 0.02 * km / s, 0.0 * km / s };
-    const DeltaV burn2{ 0.0 * km / s, 0.0 * km / s, -0.015 * km / s };
-    const DeltaV finalBurn{ -0.01 * km / s, 0.005 * km / s, 0.0 * km / s };
+    const DeltaV initialBurn{ 0.01 * km / s, 0.0 * km / s, 0.0 * km / s };  //!< The burn at the first node
+    const DeltaV burn1{ 0.0 * km / s, 0.02 * km / s, 0.0 * km / s };        //!< The burn at the first internal node
+    const DeltaV burn2{ 0.0 * km / s, 0.0 * km / s, -0.015 * km / s };      //!< The burn at the second internal node
+    const DeltaV finalBurn{ -0.01 * km / s, 0.005 * km / s, 0.0 * km / s }; //!< The burn at the last node
 
+    /**
+     * @brief Build an unpropagated three-subsegment segment with burn1 and burn2 at its internal nodes
+     *
+     * @param isForward Whether the segment is forward-propagating (true) or backward-propagating (false)
+     * @param seed The seed state of the segment
+     * @return Segment The unpropagated segment
+     */
     Segment build_segment(bool isForward, const State& seed) const
     {
         return Segment(
@@ -44,6 +54,13 @@ class SegmentTest : public SimsFlanaganFixture {
 };
 
 
+/**
+ * @brief Run every test in this file
+ *
+ * @param argc The number of command-line arguments
+ * @param argv The command-line arguments, forwarded to GoogleTest
+ * @return int Zero if every test passed, non-zero otherwise
+ */
 int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);

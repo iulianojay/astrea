@@ -62,6 +62,7 @@ struct QLawSettings {
  * @param mu The gravitational parameter of the central body
  * @return QLawTransfer The flown control and whether it converged before maxDuration
  * @throws std::invalid_argument If nothing is targeted or the thrust acceleration is not positive
+ * @throws std::runtime_error If the control becomes non-finite during the solve
  */
 QLawTransfer solve_classical_qlaw_transfer(
     const astro::State& initial,
@@ -79,7 +80,16 @@ QLawTransfer solve_classical_qlaw_transfer(
  * As solve_classical_qlaw_transfer, built on the singularity-free modified equinoctial elements (p, f, g, h, k) with
  * the true longitude as the fast angle; the scaling term applies to the semi-latus rectum.
  *
+ * @param initial The initial state
+ * @param target The targeted elements, weights and tolerances; every element with a non-zero weight is targeted
+ * @param thrustAcceleration The constant thrust acceleration (constant mass)
+ * @param integrator The integrator used to fly each control step
+ * @param spacecraft The spacecraft flown (its own perturbation properties apply)
+ * @param settings Solver settings
+ * @param mu The gravitational parameter of the central body
+ * @return QLawTransfer The flown control and whether it converged before maxDuration
  * @throws std::invalid_argument If every weight is zero or the thrust acceleration is not positive
+ * @throws std::runtime_error If the control becomes non-finite during the solve
  */
 QLawTransfer solve_equinoctial_qlaw_transfer(
     const astro::State& initial,

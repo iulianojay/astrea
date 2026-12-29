@@ -34,9 +34,11 @@ Perturbation ProfiledThrustVehicle::get_control_authority(const State& state) co
     const auto interval = _thrustProfile.find_interval_at_epoch(state.get_epoch());
     if (!interval) { return control; }
 
+    // F = m * a in RIC, then rotate into the primary frame using the RIC axes of the current state
     const ForceVector<frames::dynamic::ric> thrust = interval->direction * (interval->acceleration * get_mass(state));
     const Cartesian<frames::primary> cartesian     = state.in_element_set<Cartesian<frames::primary>>();
     const auto ricFrame = frames::dynamic::ric.instantaneous(cartesian.get_position(), cartesian.get_velocity());
+
     control.force += ricFrame.rotate_out_of_this_frame(thrust, state.get_epoch());
     return control;
 }

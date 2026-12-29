@@ -43,18 +43,23 @@ Trajectory::Trajectory(std::vector<Arc> arcs, std::vector<Impulse> impulses, Tra
     _metadata(std::move(metadata))
 {
     if (_arcs.empty()) { throw std::invalid_argument("A trajectory needs at least one arc."); }
+
     for (std::size_t ii = 0; ii < _arcs.size(); ++ii) {
         if (_arcs[ii].get_duration() < -EPOCH_TOLERANCE) {
             throw std::invalid_argument("Arc " + std::to_string(ii) + " ends before it starts.");
         }
+
         const auto& intervals = _arcs[ii].thrustProfile.get_intervals();
         if (_arcs[ii].control == ArcControl::BALLISTIC && !intervals.empty()) {
             throw std::invalid_argument("Ballistic arc " + std::to_string(ii) + " has a thrust profile.");
         }
+
+        // Intervals are sorted, so checking the first start and last end covers the whole profile
         if (!intervals.empty() && (intervals.front().start - _arcs[ii].get_start() < -EPOCH_TOLERANCE ||
                                    _arcs[ii].get_end() - intervals.back().end < -EPOCH_TOLERANCE)) {
             throw std::invalid_argument("The thrust profile of arc " + std::to_string(ii) + " extends outside the arc.");
         }
+
         if (ii > 0 && mp_units::abs(_arcs[ii].get_start() - _arcs[ii - 1].get_end()) > EPOCH_TOLERANCE) {
             throw std::invalid_argument("Arc " + std::to_string(ii) + " does not start when arc " + std::to_string(ii - 1) + " ends.");
         }
@@ -67,6 +72,7 @@ Trajectory::Trajectory(std::vector<Arc> arcs, std::vector<Impulse> impulses, Tra
         if (!boundary) { throw std::invalid_argument("Impulse '" + impulse.label + "' is not at an arc boundary."); }
         located.emplace_back(*boundary, std::move(impulse));
     }
+
     std::sort(located.begin(), located.end(), [](const auto& lhs, const auto& rhs) { return lhs.first < rhs.first; });
     for (std::size_t ii = 0; ii < located.size(); ++ii) {
         if (ii > 0 && located[ii].first == located[ii - 1].first) {
@@ -137,6 +143,7 @@ std::vector<Defect> Trajectory::get_defects() const
 {
     std::vector<Defect> defects;
     for (std::size_t boundary = 1; boundary < _arcs.size(); ++boundary) {
+        // Arc states are stored either side of the impulse, so apply it to the arriving state before comparing
         const auto impulse          = get_impulse_at_boundary(boundary);
         const astro::State arriving = impulse ? apply_delta_v(_arcs[boundary - 1].finalState, impulse->get().deltaV) :
                                                 _arcs[boundary - 1].finalState;

@@ -58,6 +58,9 @@ ContinuityViolations compute_continuity_violations(const Trajectory& trajectory)
 /**
  * @brief Compute the mismatches between a propagated trajectory's end points and the required boundary states
  *
+ * The pre-departure-burn state at the first node is compared with initialCartesian and the post-arrival-burn state at
+ * the last node is compared with targetCartesian. The trajectory must have at least one segment.
+ *
  * @param trajectory The propagated trajectory to compute the boundary violations for
  * @param initialCartesian The required pre-departure-burn state at the first node
  * @param targetCartesian The required post-arrival-burn state at the last node
@@ -70,10 +73,13 @@ ContinuityViolations compute_boundary_violations(
 );
 
 /**
- * @brief Compute the total delta-v for a given trajectory
+ * @brief Compute the delta-v costs of a trajectory
  *
- * @param trajectory The trajectory to compute the total delta-v for
- * @return DeltaVCosts The delta-v costs for the given trajectory
+ * The total is the sum of the magnitudes of the departure burn, the arrival burn, every internal subsegment-node burn
+ * of every segment, and every junction burn.
+ *
+ * @param trajectory The trajectory to compute the delta-v costs for
+ * @return DeltaVCosts The departure, arrival and total delta-v of the trajectory
  */
 DeltaVCosts compute_total_delta_v(const Trajectory& trajectory);
 
@@ -81,7 +87,7 @@ DeltaVCosts compute_total_delta_v(const Trajectory& trajectory);
  * @brief Compute the total time of flight for a given trajectory
  *
  * @param trajectory The trajectory to compute the total time of flight for
- * @return Time The total time of flight for the given trajectory
+ * @return Time The sum of the durations of every segment in the trajectory
  */
 Time compute_total_time_of_flight(const Trajectory& trajectory);
 

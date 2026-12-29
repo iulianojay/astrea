@@ -30,24 +30,33 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
-// {alpha, r, g, b} with alpha = 0 for opaque; matplot ignores colours set through its 3-element overload
+//! {alpha, r, g, b} with alpha = 0 for opaque; matplot ignores colours set through its 3-element overload
 using Color = std::array<float, 4>;
+
+//! Segment colours, cycled when there are more segments than entries
 
 constexpr std::array<Color, 6> SEGMENT_COLORS = {
     Color{ 0.0f, 0.000f, 0.447f, 0.741f }, Color{ 0.0f, 0.929f, 0.694f, 0.125f }, Color{ 0.0f, 0.466f, 0.674f, 0.188f },
     Color{ 0.0f, 0.494f, 0.184f, 0.556f }, Color{ 0.0f, 0.301f, 0.745f, 0.933f }, Color{ 0.0f, 0.850f, 0.325f, 0.098f },
 };
-constexpr Color BURN_COLOR      = { 0.0f, 0.85f, 0.0f, 0.0f };
-constexpr Color THRUST_COLOR    = { 0.0f, 1.0f, 0.55f, 0.0f };
-constexpr Color BLACK           = { 0.0f, 0.0f, 0.0f, 0.0f };
-constexpr Color REFERENCE_COLOR = { 0.0f, 0.6f, 0.6f, 0.6f };
+constexpr Color BURN_COLOR      = { 0.0f, 0.85f, 0.0f, 0.0f }; //!< Impulsive burn arrows (red)
+constexpr Color THRUST_COLOR    = { 0.0f, 1.0f, 0.55f, 0.0f }; //!< Continuous-thrust arrows (orange)
+constexpr Color BLACK           = { 0.0f, 0.0f, 0.0f, 0.0f };  //!< Central body, marker rings and junction gaps
+constexpr Color REFERENCE_COLOR = { 0.0f, 0.6f, 0.6f, 0.6f };  //!< Reference histories (grey)
 
-// Raw km coordinates for matplot, which cannot take quantities
+/**
+ * @brief Raw km coordinates for matplot, which cannot take quantities
+ */
 struct Coordinates {
-    std::vector<double> x;
-    std::vector<double> y;
-    std::vector<double> z;
+    std::vector<double> x; //!< X coordinates (km)
+    std::vector<double> y; //!< Y coordinates (km)
+    std::vector<double> z; //!< Z coordinates (km)
 
+    /**
+     * @brief Append a position as raw km values
+     *
+     * @param r The position to append, in the primary frame
+     */
     void push_back(const astro::RadiusVector<astro::frames::primary>& r)
     {
         x.push_back(r.get_x().numerical_value_in(km));
@@ -56,6 +65,12 @@ struct Coordinates {
     }
 };
 
+/**
+ * @brief Convert the positions of a state history to raw km coordinates
+ *
+ * @param history The history to convert
+ * @return Coordinates The position of every state, in history order
+ */
 Coordinates convert_to_coordinates(const astro::StateHistory& history)
 {
     Coordinates coords;
@@ -65,6 +80,12 @@ Coordinates convert_to_coordinates(const astro::StateHistory& history)
     return coords;
 }
 
+/**
+ * @brief Convert a list of positions to raw km coordinates
+ *
+ * @param positions The positions to convert, in the primary frame
+ * @return Coordinates The positions, in the same order
+ */
 Coordinates convert_to_coordinates(const std::vector<astro::RadiusVector<astro::frames::primary>>& positions)
 {
     Coordinates coords;
@@ -74,7 +95,14 @@ Coordinates convert_to_coordinates(const std::vector<astro::RadiusVector<astro::
     return coords;
 }
 
-// Largest axis-aligned span of the trajectory, used to size the burn arrows
+/**
+ * @brief Compute the largest axis-aligned span of the propagated segments, used to size the burn and thrust arrows
+ *
+ * Only segment histories are considered (not references, nodes or arrows).
+ *
+ * @param data The drawable content of the trajectory
+ * @return Distance The largest extent along X, Y or Z, or zero if there are no states
+ */
 Distance compute_plotted_extent(const TrajectoryPlotData& data)
 {
     std::array<Distance, 3> lo;
@@ -93,6 +121,7 @@ Distance compute_plotted_extent(const TrajectoryPlotData& data)
             }
         }
     }
+
     Distance extent = Distance::zero();
     for (std::size_t ii = 0; ii < 3; ++ii) {
         if (hi[ii] > lo[ii]) { extent = std::max(extent, hi[ii] - lo[ii]); }
@@ -100,6 +129,17 @@ Distance compute_plotted_extent(const TrajectoryPlotData& data)
     return extent;
 }
 
+/**
+ * @brief Draw the trajectory into one set of axes
+ *
+ * Draws, in order: reference histories, the central body, segment lines and nodes, junction gaps, burn arrows and
+ * thrust arrows. For the 2-D view the axis limits are set to a square around everything drawn.
+ *
+ * @param ax The axes to draw into
+ * @param data The drawable content of the trajectory
+ * @param settings The plot options (references and arrow sizing)
+ * @param is3d True to draw the 3-D view, false to draw the top-down (X-Y) view
+ */
 void draw_trajectory_view(const matplot::axes_handle& ax, const TrajectoryPlotData& data, const TrajectoryPlotSettings& settings, bool is3d)
 {
     using namespace matplot;
@@ -226,9 +266,17 @@ void draw_trajectory_view(const matplot::axes_handle& ax, const TrajectoryPlotDa
     }
 }
 
+/**
+ * @brief Apply the title, axis labels, grid, fonts and tick formats to one set of axes
+ *
+ * @param ax The axes to style
+ * @param title The axes title
+ * @param is3d True if the axes are the 3-D view (adds a Z label), false for the top-down view (square aspect ratio)
+ */
 void apply_axes_style(const matplot::axes_handle& ax, const std::string& title, bool is3d)
 {
     constexpr float fontSize = 16.0f;
+
     ax->title(title);
     ax->xlabel("X (km)");
     ax->ylabel("Y (km)");
@@ -239,7 +287,7 @@ void apply_axes_style(const matplot::axes_handle& ax, const std::string& title, 
     ax->y_axis().tick_label_format("%g");
     if (is3d) { ax->z_axis().tick_label_format("%g"); }
     else {
-        // Square limits (see draw_view) in a square box keep the X and Y scales equal
+        // Square limits (see draw_trajectory_view) in a square box keep the X and Y scales equal
         ax->axes_aspect_ratio(1.0f);
     }
 }
@@ -252,6 +300,7 @@ TrajectoryPlotData
     TrajectoryPlotData data;
     const auto& arcs                           = trajectory.get_arcs();
     std::vector<astro::StateHistory> histories = propagate_all_arcs(trajectory, integrator, spacecraft);
+
 
     // Consecutive arcs with the same segment id are drawn as one segment
     for (std::size_t ii = 0; ii < arcs.size(); ++ii) {
@@ -267,6 +316,7 @@ TrajectoryPlotData
         data.segments.back().nodes.push_back(arcs[ii].finalState.get_position());
     }
 
+    // Burns, classified by where they sit in the trajectory; zero-magnitude impulses are not drawn
     for (std::size_t boundary = 0; boundary < trajectory.get_boundary_count(); ++boundary) {
         const auto impulse = trajectory.get_impulse_at_boundary(boundary);
         if (!impulse || impulse->get().deltaV.norm() <= Velocity::zero()) { continue; }
@@ -279,6 +329,7 @@ TrajectoryPlotData
         else if (arcs[boundary - 1].segment != arcs[boundary].segment) {
             location = BurnLocation::JUNCTION;
         }
+
         const astro::State& at = (boundary > 0) ? arcs[boundary - 1].finalState : arcs[0].initialState;
         data.burns.push_back(
             BurnArrow{
@@ -286,6 +337,7 @@ TrajectoryPlotData
         );
     }
 
+    // One thrust arrow per interval, at its midpoint, rotated from the local RIC frame to the primary frame
     for (std::size_t ii = 0; ii < arcs.size(); ++ii) {
         for (const auto& interval : arcs[ii].thrustProfile.get_intervals()) {
             const astro::Date middle = interval.start + (interval.end - interval.start) / 2.0;
@@ -300,6 +352,7 @@ TrajectoryPlotData
         }
     }
 
+    // Defect boundaries are interior, so both neighbouring arcs exist
     for (const auto& defect : trajectory.get_defects()) {
         if (defect.position < minJunctionGap) { continue; }
         data.gaps.push_back(
@@ -313,6 +366,7 @@ TrajectoryPlotData
 
 void plot_trajectory(const TrajectoryPlotData& data, const std::filesystem::path& outfile, const TrajectoryPlotSettings& settings)
 {
+    // Quiet figure; disable gnuplot's enhanced-text parsing (so labels render literally) and its warnings
     auto fig = matplot::figure(true);
     if (fig->backend() && fig->backend()->consumes_gnuplot_commands()) {
         fig->backend()->run_command("set termoption noenhanced");

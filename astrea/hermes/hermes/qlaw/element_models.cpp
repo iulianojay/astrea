@@ -32,14 +32,31 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
-// Petropoulos's scaling of the first (size) element, S = sqrt(1 + (|oe - oe_T| / (3 oe_T))^4), which keeps Q from
-// favouring large size changes too strongly far from the target
+/**
+ * @brief Compute Petropoulos's scaling of the size element, S = sqrt(1 + (|oe - oe_T| / (3 oe_T))^4)
+ *
+ * Far from the target this keeps Q from favouring large size changes too strongly over the other elements.
+ *
+ * @param difference The current size element minus its target
+ * @param target The target size element
+ * @return Unitless The scaling factor S, at least 1
+ */
 Unitless compute_size_scaling(const Distance& difference, const Distance& target)
 {
     return mp_units::sqrt(1.0 * one + mp_units::pow<4>(mp_units::abs(difference) / (3.0 * target)));
 }
 
-// weight * scaling * (difference / maximum rate)^2 for one element
+/**
+ * @brief Compute one element's term of Q: weight * scaling * (difference / maximum rate)^2
+ *
+ * @tparam QuantityType The quantity type of the element
+ * @param difference The current element minus its target
+ * @param maxSensitivity The largest change of the element per unit delta-v
+ * @param thrustAcceleration The thrust acceleration, which turns the sensitivity into a maximum rate
+ * @param weight The relative weight of the element
+ * @param scaling An additional scaling of the term (1 for all but the size element)
+ * @return LyapunovValue The element's weighted squared time-to-go
+ */
 template <class QuantityType>
 LyapunovValue compute_time_to_go_term(
     const QuantityType& difference,
@@ -53,7 +70,17 @@ LyapunovValue compute_time_to_go_term(
     return weight * scaling * timeToGo * timeToGo;
 }
 
-// The magnitude over the RIC directions of one element's change per unit delta-v
+/**
+ * @brief Compute the magnitude over the RIC directions of one element's change per unit delta-v
+ *
+ * This is the element's sensitivity when thrusting in the best direction for that element alone.
+ *
+ * @tparam QuantityType The quantity type of the element
+ * @param radial The element's change per unit delta-v in the radial direction
+ * @param inTrack The element's change per unit delta-v in the in-track direction
+ * @param crossTrack The element's change per unit delta-v in the cross-track direction
+ * @return PerVelocity<QuantityType> The Euclidean norm of the three components
+ */
 template <class QuantityType>
 PerVelocity<QuantityType>
     compute_magnitude(const PerVelocity<QuantityType>& radial, const PerVelocity<QuantityType>& inTrack, const PerVelocity<QuantityType>& crossTrack)
@@ -61,11 +88,25 @@ PerVelocity<QuantityType>
     return mp_units::hypot(radial, inTrack, crossTrack);
 }
 
+/**
+ * @brief Compute the period of an elliptic orbit from its semimajor axis
+ *
+ * @param semimajor The semimajor axis
+ * @param mu The gravitational parameter of the central body
+ * @return Time The orbital period, 2 pi sqrt(a^3 / mu)
+ */
 Time compute_period_from_semimajor(const Distance& semimajor, const GravParam& mu)
 {
     return 2.0 * std::numbers::pi * mp_units::sqrt(semimajor * semimajor * semimajor / mu);
 }
 
+/**
+ * @brief Append an element name to a comma-separated description if the element is targeted
+ *
+ * @param description The description to append to
+ * @param isTargeted Whether the element is targeted; nothing is appended if not
+ * @param name The element name
+ */
 void add_target_name(std::string& description, bool isTargeted, const std::string& name)
 {
     if (!isTargeted) { return; }
@@ -73,8 +114,8 @@ void add_target_name(std::string& description, bool isTargeted, const std::strin
 }
 
 // Floors that keep the classical rates finite exactly at circular or equatorial orbits
-const Unitless MIN_ECCENTRICITY    = 1.0e-8 * one;
-const Unitless MIN_SIN_INCLINATION = 1.0e-8 * one;
+const Unitless MIN_ECCENTRICITY    = 1.0e-8 * one; //!< Smallest eccentricity used in the classical sensitivities
+const Unitless MIN_SIN_INCLINATION = 1.0e-8 * one; //!< Smallest |sin(inclination)| used in the classical sensitivities
 
 } // namespace
 
@@ -121,17 +162,22 @@ RicComponents<ClassicalSensitivity> ClassicalElementModel::compute_sensitivities
     const Unitless e  = std::max(elements.get_eccentricity(), MIN_ECCENTRICITY);
     const Angle& i    = elements.get_inclination();
     const Angle& nu   = elements.get_true_anomaly();
-    const Angle u     = elements.get_argument_of_perigee() + nu;
+    const Angle u     = elements.get_argument_of_perigee() + nu; // Argument of latitude
 
     const Distance p                = a * (1.0 * one - e * e);
     const SpecificAngularMomentum h = mp_units::sqrt(_mu * p);
     const Distance r                = p / (1.0 * one + e * cos(nu));
     const Unitless sinI             = sin(i);
+
+    // Keep the sign of sin(i) but bound its magnitude away from zero, where the node is undefined
     const Unitless flooredSinI =
         mp_units::abs(sinI) >= MIN_SIN_INCLINATION ? sinI : (sinI >= 0.0 * one ? MIN_SIN_INCLINATION : -MIN_SIN_INCLINATION);
+
+    // Typed zeros for the components that thrust in a given direction does not change
     const PerVelocity<Distance> noSize = 0.0 * s;
     const PerVelocity<Angle> noAngle   = 0.0 * rad * s / mp_units::si::unit_symbols::km;
 
+    // Gauss variational equations for classical elements, per unit acceleration
     const ClassicalSensitivity radial{ .semimajorAxis     = 2.0 * a * a * e * sin(nu) / h,
                                        .eccentricity      = p * sin(nu) / h,
                                        .inclination       = noAngle,
@@ -152,6 +198,7 @@ RicComponents<ClassicalSensitivity> ClassicalElementModel::compute_sensitivities
 
 ClassicalSensitivity ClassicalElementModel::compute_max_sensitivity(const Elements& elements, const std::vector<Angle>& fastAngles) const
 {
+    // Each element's best-case rate over the orbit, each possibly at a different fast angle and thrust direction
     ClassicalSensitivity maxSensitivity{};
     for (const Angle& fastAngle : fastAngles) {
         const auto [radial, inTrack, crossTrack] = compute_sensitivities(move_to_fast_angle(elements, fastAngle));
@@ -193,6 +240,7 @@ LyapunovValue
             compute_size_scaling(difference, *_target.semimajorAxis)
         );
     }
+
     if (_target.eccentricityWeight != zero) {
         sum += compute_time_to_go_term<Unitless>(
             elements.get_eccentricity() - *_target.eccentricity,
@@ -201,22 +249,25 @@ LyapunovValue
             _target.eccentricityWeight
         );
     }
+
     if (_target.inclinationWeight != zero) {
         sum += compute_time_to_go_term<Angle>(
             elements.get_inclination() - *_target.inclination, maxSensitivity.inclination, thrustAcceleration, _target.inclinationWeight
         );
     }
+
     if (_target.rightAscensionWeight != zero) {
         sum += compute_time_to_go_term<Angle>(
-            astro::wrap_angle_to_pi(elements.get_right_ascension() - *_target.rightAscension),
+            astro::wrap_to_pm_pi(elements.get_right_ascension() - *_target.rightAscension),
             maxSensitivity.rightAscension,
             thrustAcceleration,
             _target.rightAscensionWeight
         );
     }
+
     if (_target.argumentOfPerigeeWeight != zero) {
         sum += compute_time_to_go_term<Angle>(
-            astro::wrap_angle_to_pi(elements.get_argument_of_perigee() - *_target.argumentOfPerigee),
+            astro::wrap_to_pm_pi(elements.get_argument_of_perigee() - *_target.argumentOfPerigee),
             maxSensitivity.argumentOfPerigee,
             thrustAcceleration,
             _target.argumentOfPerigeeWeight
@@ -247,20 +298,24 @@ bool ClassicalElementModel::is_converged(const Elements& elements) const
         mp_units::abs(elements.get_semimajor() - *_target.semimajorAxis) > _target.semimajorAxisTolerance) {
         return false;
     }
+
     if (_target.eccentricityWeight != zero &&
         mp_units::abs(elements.get_eccentricity() - *_target.eccentricity) > _target.eccentricityTolerance) {
         return false;
     }
+
     if (_target.inclinationWeight != zero &&
         mp_units::abs(elements.get_inclination() - *_target.inclination) > _target.inclinationTolerance) {
         return false;
     }
+
     if (_target.rightAscensionWeight != zero &&
-        mp_units::abs(astro::wrap_angle_to_pi(elements.get_right_ascension() - *_target.rightAscension)) > _target.rightAscensionTolerance) {
+        mp_units::abs(astro::wrap_to_pm_pi(elements.get_right_ascension() - *_target.rightAscension)) > _target.rightAscensionTolerance) {
         return false;
     }
+
     if (_target.argumentOfPerigeeWeight != zero &&
-        mp_units::abs(astro::wrap_angle_to_pi(elements.get_argument_of_perigee() - *_target.argumentOfPerigee)) >
+        mp_units::abs(astro::wrap_to_pm_pi(elements.get_argument_of_perigee() - *_target.argumentOfPerigee)) >
             _target.argumentOfPerigeeTolerance) {
         return false;
     }
@@ -340,13 +395,16 @@ RicComponents<EquinoctialSensitivity> EquinoctialElementModel::compute_sensitivi
     const Unitless cosL = cos(elements.get_true_longitude());
     const Unitless sinL = sin(elements.get_true_longitude());
 
-    const Unitless w                     = 1.0 * one + f * cosL + g * sinL;
-    const Unitless sSquared              = 1.0 * one + h * h + k * k;
-    const PerVelocity<Unitless> root     = mp_units::sqrt(p / _mu);
-    const Unitless nodeTerm              = h * sinL - k * cosL;
+    const Unitless w                 = 1.0 * one + f * cosL + g * sinL;
+    const Unitless sSquared          = 1.0 * one + h * h + k * k;
+    const PerVelocity<Unitless> root = mp_units::sqrt(p / _mu);
+    const Unitless nodeTerm          = h * sinL - k * cosL;
+
+    // Typed zeros for the components that thrust in a given direction does not change
     const PerVelocity<Distance> noSize   = 0.0 * s;
     const PerVelocity<Unitless> noChange = 0.0 * root;
 
+    // Gauss variational equations for modified equinoctial elements, per unit acceleration
     const EquinoctialSensitivity radial{ .semilatusRectum = noSize, .f = root * sinL, .g = -root * cosL, .h = noChange, .k = noChange };
     const EquinoctialSensitivity inTrack{ .semilatusRectum = 2.0 * p * root / w,
                                           .f               = root * ((w + 1.0 * one) * cosL + f) / w,
@@ -363,6 +421,7 @@ RicComponents<EquinoctialSensitivity> EquinoctialElementModel::compute_sensitivi
 
 EquinoctialSensitivity EquinoctialElementModel::compute_max_sensitivity(const Elements& elements, const std::vector<Angle>& fastAngles) const
 {
+    // Each element's best-case rate over the orbit, each possibly at a different fast angle and thrust direction
     EquinoctialSensitivity maxSensitivity{};
     for (const Angle& fastAngle : fastAngles) {
         const auto [radial, inTrack, crossTrack] = compute_sensitivities(move_to_fast_angle(elements, fastAngle));
@@ -393,21 +452,25 @@ LyapunovValue
             compute_size_scaling(difference, _target.semilatusRectum)
         );
     }
+
     if (_target.fWeight != zero) {
         sum += compute_time_to_go_term<Unitless>(
             elements.get_f() - _target.f, maxSensitivity.f, thrustAcceleration, _target.fWeight
         );
     }
+
     if (_target.gWeight != zero) {
         sum += compute_time_to_go_term<Unitless>(
             elements.get_g() - _target.g, maxSensitivity.g, thrustAcceleration, _target.gWeight
         );
     }
+
     if (_target.hWeight != zero) {
         sum += compute_time_to_go_term<Unitless>(
             elements.get_h() - _target.h, maxSensitivity.h, thrustAcceleration, _target.hWeight
         );
     }
+
     if (_target.kWeight != zero) {
         sum += compute_time_to_go_term<Unitless>(
             elements.get_k() - _target.k, maxSensitivity.k, thrustAcceleration, _target.kWeight

@@ -35,19 +35,25 @@ namespace sims_flanagan {
 
 /**
  * @brief A class representing a subsegment of a Sims-Flanagan trajectory, consisting of an initial node and a final node
+ *
+ * The subsegment is a single ballistic arc between the exiting state of its initial node and the entering state of its
+ * final node. It can be propagated forward (from the initial node) or backward (from the final node).
  */
 class Subsegment {
   public:
     /**
-     * @brief Construct a new, forward-propagating Subsegment object with default nodes
+     * @brief Construct a new, forward-propagating Subsegment object with default nodes and zero time of flight
      */
     Subsegment();
 
     /**
-     * @brief Construct a new Subsegment object
+     * @brief Construct a new, forward-propagating Subsegment object from existing nodes
+     *
+     * The time of flight is the epoch of the final node's entering state minus the epoch of the initial node's exiting
+     * state.
      *
      * @param initialNode The initial node of the subsegment
-     * @param finalNode The final node of the subsegment
+     * @param finalNode The final node of the subsegment (default-constructed if omitted)
      */
     Subsegment(const Node& initialNode, const Node& finalNode = {});
 
@@ -57,13 +63,13 @@ class Subsegment {
     ~Subsegment() = default;
 
     /**
-     * @brief Create a new Subsegment object representing a ballistic trajectory
+     * @brief Create a new, propagated, forward Subsegment object representing a ballistic trajectory (no burns)
      *
      * @param integrator The integrator to use for propagating the trajectory
      * @param vehicle The vehicle to use for propagating the trajectory
-     * @param initialState The initial state of the subsegment
+     * @param initialState The state at the initial node
      * @param timeOfFlight The time of flight for the subsegment
-     * @return Subsegment A new Subsegment object representing a ballistic trajectory
+     * @return Subsegment A new, propagated Subsegment object representing a ballistic trajectory
      */
     static Subsegment ballistic(astro::Integrator& integrator, astro::Vehicle& vehicle, const State& initialState, const Time& timeOfFlight);
 
@@ -75,7 +81,8 @@ class Subsegment {
      *
      * Forward subsegments are seeded with initial_node.state_in (pre-burn) and propagated forward in time. Backward
      * subsegments are seeded with final_node.state_out (post-burn) and propagated backward in time. In both cases the seed
-     * is the state on the side of the seed node that the propagation does not cross.
+     * is the state on the side of the seed node that the propagation does not cross. Both nodes are rebuilt, so their
+     * identifiers (and those of their states) change on every call.
      *
      * @param integrator The integrator to use for propagating the trajectory
      * @param vehicle The vehicle to use for propagating the trajectory
@@ -118,7 +125,7 @@ class Subsegment {
     void set_final_node(const Node& node);
 
     /**
-     * @brief Set the direction of the subsegment
+     * @brief Set the direction the subsegment is propagated in by the next call to propagate
      *
      * @param isForward Whether the subsegment is forward-propagating (true) or backward-propagating (false)
      */
@@ -184,7 +191,7 @@ class Subsegment {
     OptionalRef<Node> get_node(std::size_t id);
 
     /**
-     * @brief Get the state with the given ID
+     * @brief Get the state with the given ID from either node of the subsegment
      *
      * @param id The unique identifier of the state to retrieve
      * @return OptionalRef<const State> An optional reference to the state with the given ID, or std::nullopt if no such state exists
@@ -192,7 +199,7 @@ class Subsegment {
     OptionalRef<const State> get_state(std::size_t id) const;
 
     /**
-     * @brief Get the state with the given ID
+     * @brief Get the state with the given ID from either node of the subsegment
      *
      * @param id The unique identifier of the state to retrieve
      * @return OptionalRef<State> An optional reference to the state with the given ID, or std::nullopt if no such state exists
@@ -204,7 +211,7 @@ class Subsegment {
     Node _initialNode;  //!< The initial node of the subsegment
     Node _finalNode;    //!< The final node of the subsegment
     bool _isForward;    //!< Whether the subsegment is forward-propagating (true) or backward-propagating (false)
-    Time _timeOfFlight; //!< The time of flight of the subsegment arc
+    Time _timeOfFlight; //!< The (positive) time of flight of the subsegment arc
 };
 
 } // namespace sims_flanagan

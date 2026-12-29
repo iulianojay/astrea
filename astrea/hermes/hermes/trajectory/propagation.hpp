@@ -29,13 +29,20 @@ namespace astrea {
 namespace hermes {
 
 /**
- * @brief The state on a trajectory at any epoch within it
+ * @brief Get the state on a trajectory at any epoch within it
  *
- * At a boundary the stored state on the requested side of the impulse is returned (the arriving arc's final state
- * before it, the leaving arc's initial state after it). Inside an arc the arc is propagated from its seed side.
+ * At a boundary (within one millisecond) the stored state on the requested side of the impulse is returned (the
+ * arriving arc's final state before it, the leaving arc's initial state after it); at the first and last boundaries
+ * the departure and arrival impulses are removed/applied as in Trajectory::get_initial_state() and
+ * Trajectory::get_final_state(). Inside an arc the arc is propagated from its seed side, flying any thrust profile.
  *
+ * @param trajectory The trajectory to sample
+ * @param epoch The epoch at which to get the state
+ * @param integrator The integrator (and equations of motion) used to propagate inside an arc
+ * @param spacecraft The spacecraft flown along the arc; thrusting arcs add their thrust profile to it
+ * @param side Which side of a boundary impulse to return when the epoch is at a boundary
+ * @return astro::State The state at the epoch
  * @throws std::out_of_range If the epoch is outside the trajectory
- * @throws std::invalid_argument If the arc is not ballistic
  */
 astro::State get_state_at_epoch(
     const Trajectory& trajectory,
@@ -48,6 +55,11 @@ astro::State get_state_at_epoch(
 /**
  * @brief Densely propagate every arc from its seed side, flying any thrust profile with the given spacecraft
  *
+ * Each history starts with the arc's seed state and covers the whole arc, ordered by increasing epoch.
+ *
+ * @param trajectory The trajectory whose arcs to propagate
+ * @param integrator The integrator (and equations of motion) used for propagation
+ * @param spacecraft The spacecraft flown along each arc; thrusting arcs add their thrust profile to it
  * @return std::vector<astro::StateHistory> One history per arc, in arc order
  */
 std::vector<astro::StateHistory>
@@ -69,8 +81,19 @@ struct RoundTripReport {
     std::vector<ArcResidual> arcs; //!< One residual per arc
     std::vector<Defect> defects;   //!< The trajectory's boundary defects
 
-    Distance get_max_position_error() const; //!< The largest position residual or defect
-    Velocity get_max_velocity_error() const; //!< The largest velocity residual or defect
+    /**
+     * @brief Get the largest position error over every arc residual and boundary defect
+     *
+     * @return Distance The largest position residual or defect (zero if there are none)
+     */
+    Distance get_max_position_error() const;
+
+    /**
+     * @brief Get the largest velocity error over every arc residual and boundary defect
+     *
+     * @return Velocity The largest velocity residual or defect (zero if there are none)
+     */
+    Velocity get_max_velocity_error() const;
 };
 
 /**
@@ -78,6 +101,11 @@ struct RoundTripReport {
  *
  * A trajectory that round-trips cleanly is dynamically consistent with the given integrator and spacecraft (residuals)
  * and continuous apart from its impulses (defects). Thrusting arcs are re-flown with their thrust profiles.
+ *
+ * @param trajectory The trajectory to check
+ * @param integrator The integrator (and equations of motion) used for re-propagation
+ * @param spacecraft The spacecraft flown along each arc; thrusting arcs add their thrust profile to it
+ * @return RoundTripReport One residual per arc plus the trajectory's boundary defects
  */
 RoundTripReport check_round_trip(const Trajectory& trajectory, astro::Integrator& integrator, const astro::Spacecraft& spacecraft);
 

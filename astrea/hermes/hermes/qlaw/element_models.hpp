@@ -120,6 +120,10 @@ struct EquinoctialQLawTarget {
 
     /**
      * @brief Target every equinoctial element of a Keplerian orbit, with default weights and tolerances
+     *
+     * @param elements The target orbit as Keplerian elements in the primary frame
+     * @param mu The gravitational parameter of the central body
+     * @return EquinoctialQLawTarget A target with p, f, g, h and k taken from the orbit
      */
     static EquinoctialQLawTarget build_from_keplerian(const astro::Keplerian<astro::frames::primary>& elements, const GravParam& mu);
 };
@@ -132,12 +136,25 @@ struct EquinoctialQLawTarget {
  */
 class ClassicalElementModel {
   public:
-    using Elements    = astro::Keplerian<astro::frames::primary>;
+    /**
+     * @brief The element set the model works in
+     */
+    using Elements = astro::Keplerian<astro::frames::primary>;
+
+    /**
+     * @brief The per-unit-delta-v element changes the model produces
+     */
     using Sensitivity = ClassicalSensitivity;
-    using Target      = ClassicalQLawTarget;
+
+    /**
+     * @brief The targets the model is built from
+     */
+    using Target = ClassicalQLawTarget;
 
     /**
      * @brief Construct a new ClassicalElementModel
+     *
+     * Elements without a target value are given zero weight, so the rest of the model only needs to check weights.
      *
      * @param target The targeted elements, weights and tolerances
      * @param mu The gravitational parameter of the central body
@@ -146,52 +163,96 @@ class ClassicalElementModel {
     ClassicalElementModel(const ClassicalQLawTarget& target, const GravParam& mu);
 
     /**
-     * @brief The elements of a state
+     * @brief Compute the osculating classical elements of a Cartesian state
+     *
+     * @param state The Cartesian state in the primary frame
+     * @return Elements The osculating Keplerian elements of the state
      */
     Elements compute_elements(const astro::Cartesian<astro::frames::primary>& state) const;
 
     /**
-     * @brief The same orbit at a different true anomaly
+     * @brief Move the same orbit to a different true anomaly
+     *
+     * @param elements The orbit to move along
+     * @param fastAngle The new true anomaly
+     * @return Elements A copy of the elements with the true anomaly replaced
      */
     Elements move_to_fast_angle(const Elements& elements, const Angle& fastAngle) const;
 
     /**
-     * @brief Element changes per unit delta-v in each RIC direction, at the elements' true anomaly
+     * @brief Compute the element changes per unit delta-v in each RIC direction, at the elements' true anomaly
+     *
+     * These are the Gauss variational equations divided by the thrust acceleration. Eccentricity and sin(inclination)
+     * are floored so the rates stay finite exactly at circular or equatorial orbits.
+     *
+     * @param elements The osculating elements, including the true anomaly the sensitivities are evaluated at
+     * @return RicComponents<Sensitivity> The radial, in-track and cross-track sensitivities, in that order
      */
     RicComponents<Sensitivity> compute_sensitivities(const Elements& elements) const;
 
     /**
-     * @brief The largest change of each element per unit delta-v, over every thrust direction and the given true anomalies
+     * @brief Compute the largest change of each element per unit delta-v, over every thrust direction and the given
+     * true anomalies
+     *
+     * @param elements The osculating elements; their true anomaly is replaced by each sample in turn
+     * @param fastAngles The true anomalies sampled around the orbit
+     * @return Sensitivity The largest sensitivity magnitude of each element over the samples
      */
     Sensitivity compute_max_sensitivity(const Elements& elements, const std::vector<Angle>& fastAngles) const;
 
     /**
-     * @brief Sum over targeted elements of weight * scaling * (distance to target / maximum rate)^2
+     * @brief Compute the sum over targeted elements of weight * scaling * (distance to target / maximum rate)^2
+     *
+     * This is Q without the periapsis penalty. The scaling term applies to the semimajor axis only. Right ascension and
+     * argument of perigee differences are wrapped into [-pi, pi) with astro::wrap_to_pm_pi.
+     *
+     * @param elements The osculating elements
+     * @param maxSensitivity The largest sensitivity of each element, from compute_max_sensitivity
+     * @param thrustAcceleration The thrust acceleration, which turns sensitivities into maximum rates
+     * @return LyapunovValue The weighted sum of squared times-to-go
      */
     LyapunovValue compute_weighted_time_to_go(const Elements& elements, const Sensitivity& maxSensitivity, const Acceleration& thrustAcceleration) const;
 
     /**
      * @brief Apply a delta-v's element changes to the targeted elements only
+     *
+     * Untargeted elements are left unchanged so that finite differences of Q see only the targeted terms.
+     *
+     * @param elements The elements to change
+     * @param sensitivity The element changes per unit delta-v in the thrust direction
+     * @param deltaV The (signed) delta-v applied
+     * @return Elements A copy of the elements with the targeted elements changed
      */
     Elements apply_targeted_change(const Elements& elements, const Sensitivity& sensitivity, const Velocity& deltaV) const;
 
     /**
-     * @brief Whether every targeted element is within its tolerance
+     * @brief Check whether every targeted element is within its tolerance
+     *
+     * @param elements The osculating elements
+     * @return bool True if every targeted element is within its tolerance of the target
      */
     bool is_converged(const Elements& elements) const;
 
     /**
-     * @brief The periapsis radius of the osculating orbit
+     * @brief Compute the periapsis radius of the osculating orbit
+     *
+     * @param elements The osculating elements
+     * @return Distance The periapsis radius, a (1 - e)
      */
     Distance compute_periapsis_radius(const Elements& elements) const;
 
     /**
-     * @brief The period of the osculating orbit
+     * @brief Compute the period of the osculating orbit
+     *
+     * @param elements The osculating elements
+     * @return Time The orbital period, 2 pi sqrt(a^3 / mu)
      */
     Time compute_period(const Elements& elements) const;
 
     /**
-     * @brief A description of the targeted elements
+     * @brief Describe the targeted elements
+     *
+     * @return std::string A description listing the element set and the targeted elements
      */
     std::string describe_targets() const;
 
@@ -207,9 +268,20 @@ class ClassicalElementModel {
  */
 class EquinoctialElementModel {
   public:
-    using Elements    = astro::Equinoctial<astro::frames::primary>;
+    /**
+     * @brief The element set the model works in
+     */
+    using Elements = astro::Equinoctial<astro::frames::primary>;
+
+    /**
+     * @brief The per-unit-delta-v element changes the model produces
+     */
     using Sensitivity = EquinoctialSensitivity;
-    using Target      = EquinoctialQLawTarget;
+
+    /**
+     * @brief The targets the model is built from
+     */
+    using Target = EquinoctialQLawTarget;
 
     /**
      * @brief Construct a new EquinoctialElementModel
@@ -220,15 +292,97 @@ class EquinoctialElementModel {
      */
     EquinoctialElementModel(const EquinoctialQLawTarget& target, const GravParam& mu);
 
+    /**
+     * @brief Compute the osculating modified equinoctial elements of a Cartesian state
+     *
+     * @param state The Cartesian state in the primary frame
+     * @return Elements The osculating modified equinoctial elements of the state
+     */
     Elements compute_elements(const astro::Cartesian<astro::frames::primary>& state) const;
+
+    /**
+     * @brief Move the same orbit to a different true longitude
+     *
+     * @param elements The orbit to move along
+     * @param fastAngle The new true longitude
+     * @return Elements A copy of the elements with the true longitude replaced
+     */
     Elements move_to_fast_angle(const Elements& elements, const Angle& fastAngle) const;
+
+    /**
+     * @brief Compute the changes of p, f, g, h and k per unit delta-v in each RIC direction, at the elements' true
+     * longitude
+     *
+     * These are the Gauss variational equations for modified equinoctial elements divided by the thrust acceleration.
+     *
+     * @param elements The osculating elements, including the true longitude the sensitivities are evaluated at
+     * @return RicComponents<Sensitivity> The radial, in-track and cross-track sensitivities, in that order
+     */
     RicComponents<Sensitivity> compute_sensitivities(const Elements& elements) const;
+
+    /**
+     * @brief Compute the largest change of each of p, f, g, h and k per unit delta-v, over every thrust direction and
+     * the given true longitudes
+     *
+     * @param elements The osculating elements; their true longitude is replaced by each sample in turn
+     * @param fastAngles The true longitudes sampled around the orbit
+     * @return Sensitivity The largest sensitivity magnitude of each element over the samples
+     */
     Sensitivity compute_max_sensitivity(const Elements& elements, const std::vector<Angle>& fastAngles) const;
+
+    /**
+     * @brief Compute the sum over weighted elements of weight * scaling * (distance to target / maximum rate)^2
+     *
+     * This is Q without the periapsis penalty. The scaling term applies to the semi-latus rectum only.
+     *
+     * @param elements The osculating elements
+     * @param maxSensitivity The largest sensitivity of each element, from compute_max_sensitivity
+     * @param thrustAcceleration The thrust acceleration, which turns sensitivities into maximum rates
+     * @return LyapunovValue The weighted sum of squared times-to-go
+     */
     LyapunovValue compute_weighted_time_to_go(const Elements& elements, const Sensitivity& maxSensitivity, const Acceleration& thrustAcceleration) const;
+
+    /**
+     * @brief Apply a delta-v's element changes to the weighted (targeted) elements only
+     *
+     * Zero-weight elements are left unchanged so that finite differences of Q see only the targeted terms.
+     *
+     * @param elements The elements to change
+     * @param sensitivity The element changes per unit delta-v in the thrust direction
+     * @param deltaV The (signed) delta-v applied
+     * @return Elements A copy of the elements with the targeted elements changed
+     */
     Elements apply_targeted_change(const Elements& elements, const Sensitivity& sensitivity, const Velocity& deltaV) const;
+
+    /**
+     * @brief Check whether every weighted element is within its tolerance
+     *
+     * @param elements The osculating elements
+     * @return bool True if every element with a non-zero weight is within its tolerance of the target
+     */
     bool is_converged(const Elements& elements) const;
+
+    /**
+     * @brief Compute the periapsis radius of the osculating orbit
+     *
+     * @param elements The osculating elements
+     * @return Distance The periapsis radius, p / (1 + e) with e = sqrt(f^2 + g^2)
+     */
     Distance compute_periapsis_radius(const Elements& elements) const;
+
+    /**
+     * @brief Compute the period of the osculating orbit
+     *
+     * @param elements The osculating elements
+     * @return Time The orbital period, from the semimajor axis a = p / (1 - f^2 - g^2)
+     */
     Time compute_period(const Elements& elements) const;
+
+    /**
+     * @brief Describe the targeted elements
+     *
+     * @return std::string A description listing the element set and the weighted elements
+     */
     std::string describe_targets() const;
 
   private:

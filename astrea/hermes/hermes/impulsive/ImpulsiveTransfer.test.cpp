@@ -37,28 +37,63 @@ using mp_units::si::unit_symbols::s;
 
 using Elements = astro::Keplerian<astro::frames::primary>;
 
+/**
+ * @brief Fixture for impulsive transfer planning tests, with helpers to build orbits and check transfers
+ */
 class ImpulsiveTransferTest : public SimsFlanaganFixture {
   public:
-    const GravParam mu        = astro::get_mu<astro::frames::primary.origin>();
-    const Velocity DV_TOL     = 1.0e-8 * km / s;
-    const Distance RADIUS_TOL = 1.0e-6 * km;
+    //! Gravitational parameter of the central body
+    const GravParam mu = astro::get_mu<astro::frames::primary.origin>();
 
-    // Larger than any burn in these tests, so no burn is ever limited
+    const Velocity DV_TOL     = 1.0e-8 * km / s; //!< Velocity comparison tolerance
+    const Distance RADIUS_TOL = 1.0e-6 * km;     //!< Position comparison tolerance
+
+    //! Larger than any burn in these tests, so no burn is ever limited
     const Velocity UNLIMITED_DELTA_V = 1.0e3 * km / s;
 
+    /**
+     * @brief Build a state on an orbit at the fixture epoch
+     *
+     * @param elements The orbit, including the true anomaly of the state
+     * @return astro::State The state at the fixture epoch
+     */
     astro::State build_state_on_orbit(const Elements& elements) const
     {
         return astro::State{ astro::Cartesian<astro::frames::primary>(elements, mu), epoch };
     }
 
+    /**
+     * @brief Build the elements of a circular orbit
+     *
+     * @param radius The orbit radius
+     * @param inclination The inclination
+     * @param raan The right ascension of the ascending node
+     * @param anomaly The true anomaly (measured from the ascending node, as the argument of perigee is zero)
+     * @return Elements The circular orbit's elements
+     */
     Elements build_circular_elements(const Distance& radius, const Angle& inclination, const Angle& raan = 0.0 * deg, const Angle& anomaly = 0.0 * deg) const
     {
         return Elements{ radius, 0.0 * one, inclination, raan, 0.0 * deg, anomaly };
     }
 
+    /**
+     * @brief Compute the circular orbit speed at a radius
+     *
+     * @param radius The orbit radius
+     * @return Velocity The circular speed
+     */
     Velocity compute_circular_speed(const Distance& radius) const { return mp_units::sqrt(mu / radius); }
 
-    // Compares orbits by semi-latus rectum, eccentricity vector and orbit normal, which stay defined for circular orbits
+    /**
+     * @brief Expect a state to lie on the target orbit
+     *
+     * Orbits are compared by semi-latus rectum, eccentricity vector and orbit normal, which stay defined for circular
+     * orbits.
+     *
+     * @param state The state to check
+     * @param target The expected orbit (its true anomaly is ignored)
+     * @throws std::invalid_argument If either the state or the target is not on a closed orbit
+     */
     void expect_state_on_orbit(const astro::Cartesian<astro::frames::primary>& state, const Elements& target) const
     {
         const Conic actual   = Conic::build_from_state(state, mu);
@@ -68,7 +103,13 @@ class ImpulsiveTransferTest : public SimsFlanaganFixture {
         EXPECT_LT((actual.wHat - expected.wHat).norm(), 1.0e-9 * one);
     }
 
-    // Every coast must end where the next burn starts, and burns must not move the spacecraft
+    /**
+     * @brief Expect a transfer to be continuous: every coast ends where and when the next burn starts, and burns do not
+     * move the spacecraft
+     *
+     * @param transfer The transfer to check
+     * @throws std::invalid_argument If a coast does not start on a closed orbit
+     */
     void expect_transfer_consistent(const ImpulsiveTransfer& transfer) const
     {
         const auto& burns  = transfer.get_burns();

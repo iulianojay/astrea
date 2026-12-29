@@ -28,10 +28,21 @@ using mp_units::si::unit_symbols::h;
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::s;
 
+/**
+ * @brief Fixture for SimsFlanaganProblem tests
+ */
 class SimsFlanaganProblemTest : public SimsFlanaganFixture {
   public:
-    const DeltaV departureBurn{ -0.1 * km / s, 0.05 * km / s, 0.02 * km / s };
+    const DeltaV departureBurn{ -0.1 * km / s, 0.05 * km / s, 0.02 * km / s }; //!< A departure burn to fix or encode
 
+    /**
+     * @brief Build problem settings around the LEO state with free departure and arrival burns
+     *
+     * @param nSegments The number of segments
+     * @param nSubsegments The number of subsegments per segment
+     * @param directions Forward (true) / backward (false) per segment; empty uses the problem default
+     * @return SimsFlanaganSettings Settings whose boundary states are both the LEO state
+     */
     SimsFlanaganSettings build_problem_settings(std::size_t nSegments, std::size_t nSubsegments, const std::vector<bool>& directions) const
     {
         return SimsFlanaganSettings{ .epoch                  = epoch,
@@ -52,6 +63,13 @@ class SimsFlanaganProblemTest : public SimsFlanaganFixture {
 };
 
 
+/**
+ * @brief Run every test in this file
+ *
+ * @param argc The number of command-line arguments
+ * @param argv The command-line arguments, forwarded to GoogleTest
+ * @return int Zero if every test passed, non-zero otherwise
+ */
 int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);

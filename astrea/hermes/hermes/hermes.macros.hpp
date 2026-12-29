@@ -18,6 +18,12 @@
  */
 #pragma once
 
+/**
+ * @def _HERMES_ROOT_
+ * @brief The root directory of the hermes module, as a string literal; outputs such as plots are written below it
+ *
+ * It must be defined by the build. If it is not, this header defines a placeholder and fails compilation.
+ */
 #ifndef _HERMES_ROOT_
 
 #define _HERMES_ROOT_

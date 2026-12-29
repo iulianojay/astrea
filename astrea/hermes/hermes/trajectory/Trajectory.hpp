@@ -60,8 +60,25 @@ struct Arc {
     PropagationDirection direction = PropagationDirection::FORWARD; //!< How the producing solver computed the arc
     astro::ThrustProfile thrustProfile; //!< The thrust flown along the arc (empty for ballistic arcs)
 
+    /**
+     * @brief Get the epoch at which the arc starts
+     *
+     * @return const astro::Date& The epoch of the initial state
+     */
     const astro::Date& get_start() const { return initialState.get_epoch(); }
+
+    /**
+     * @brief Get the epoch at which the arc ends
+     *
+     * @return const astro::Date& The epoch of the final state
+     */
     const astro::Date& get_end() const { return finalState.get_epoch(); }
+
+    /**
+     * @brief Get the duration of the arc
+     *
+     * @return Time The end epoch minus the start epoch (negative if the arc runs backward in time)
+     */
     Time get_duration() const { return get_end() - get_start(); }
 };
 
@@ -112,69 +129,140 @@ class Trajectory {
     /**
      * @brief Construct a new Trajectory
      *
+     * Epoch comparisons (arc ordering, contiguity, thrust-profile containment and impulse placement) use a tolerance of
+     * one millisecond.
+     *
      * @param arcs The arcs, in time order
-     * @param impulses The impulses, each at a boundary epoch (any order)
+     * @param impulses The impulses, each at a boundary epoch (any order); they are stored sorted by boundary
      * @param metadata Information about the producing solver
-     * @throws std::invalid_argument If there are no arcs, an arc runs backward in time, arcs are not contiguous in
-     * time, an impulse is not at a boundary, or a boundary has more than one impulse
+     * @throws std::invalid_argument If there are no arcs, an arc runs backward in time, a ballistic arc has a non-empty
+     * thrust profile, an arc's thrust profile extends outside the arc, arcs are not contiguous in time, an impulse is
+     * not at a boundary, or a boundary has more than one impulse
      */
     Trajectory(std::vector<Arc> arcs, std::vector<Impulse> impulses = {}, TrajectoryMetadata metadata = {});
 
+    /**
+     * @brief Get the arcs
+     *
+     * @return const std::vector<Arc>& The arcs, in time order
+     */
     const std::vector<Arc>& get_arcs() const { return _arcs; }
+
+    /**
+     * @brief Get the impulses
+     *
+     * @return const std::vector<Impulse>& The impulses, sorted by boundary
+     */
     const std::vector<Impulse>& get_impulses() const { return _impulses; }
+
+    /**
+     * @brief Get the information about the producing solver
+     *
+     * @return const TrajectoryMetadata& The trajectory metadata
+     */
     const TrajectoryMetadata& get_metadata() const { return _metadata; }
 
     /**
-     * @brief The number of boundaries (one more than the number of arcs)
+     * @brief Get the number of boundaries
+     *
+     * @return std::size_t The number of boundaries (one more than the number of arcs)
      */
     std::size_t get_boundary_count() const { return _arcs.size() + 1; }
 
     /**
-     * @brief The epoch of a boundary
+     * @brief Get the epoch of a boundary
+     *
+     * @param boundary The boundary index, from 0 (start of the first arc) to N (end of the last arc)
+     * @return const astro::Date& The start epoch of arc `boundary`, or the end epoch of the last arc for boundary N
+     * @throws std::out_of_range If the boundary index is greater than the number of arcs
      */
     const astro::Date& get_boundary_epoch(std::size_t boundary) const;
 
     /**
-     * @brief The impulse at a boundary, if there is one
+     * @brief Get the impulse at a boundary, if there is one
+     *
+     * @param boundary The boundary index
+     * @return OptionalRef<const Impulse> A reference to the impulse at the boundary, or std::nullopt if there is none
+     * (including for boundary indices that do not exist)
      */
     OptionalRef<const Impulse> get_impulse_at_boundary(std::size_t boundary) const;
 
     /**
-     * @brief The boundary at an epoch, if the epoch is (within a millisecond of) a boundary
+     * @brief Find the boundary at an epoch
+     *
+     * @param epoch The epoch to look up
+     * @return std::optional<std::size_t> The lowest-index boundary within one millisecond of the epoch, or std::nullopt
+     * if the epoch is not at a boundary
      */
     std::optional<std::size_t> find_boundary_at_epoch(const astro::Date& epoch) const;
 
+    /**
+     * @brief Get the epoch at which the trajectory starts
+     *
+     * @return const astro::Date& The start epoch of the first arc
+     */
     const astro::Date& get_initial_epoch() const { return _arcs.front().get_start(); }
+
+    /**
+     * @brief Get the epoch at which the trajectory ends
+     *
+     * @return const astro::Date& The end epoch of the last arc
+     */
     const astro::Date& get_final_epoch() const { return _arcs.back().get_end(); }
+
+    /**
+     * @brief Get the duration of the trajectory
+     *
+     * @return Time The final epoch minus the initial epoch
+     */
     Time get_duration() const { return get_final_epoch() - get_initial_epoch(); }
 
     /**
-     * @brief The state before any departure impulse
+     * @brief Get the initial state before any departure impulse
+     *
+     * The first arc's initial state is stored after the departure impulse, so the impulse is subtracted here.
+     *
+     * @return astro::State The state at the initial epoch before any impulse at boundary 0
      */
     astro::State get_initial_state() const;
 
     /**
-     * @brief The state after any arrival impulse
+     * @brief Get the final state after any arrival impulse
+     *
+     * The last arc's final state is stored before the arrival impulse, so the impulse is added here.
+     *
+     * @return astro::State The state at the final epoch after any impulse at boundary N
      */
     astro::State get_final_state() const;
 
     /**
-     * @brief The sum of the impulse magnitudes
+     * @brief Get the total impulsive delta-v
+     *
+     * @return Velocity The sum of the impulse magnitudes
      */
     Velocity get_impulsive_delta_v() const;
 
     /**
-     * @brief The delta-v delivered by the thrust profiles of every thrusting arc
+     * @brief Get the total continuous-thrust delta-v
+     *
+     * @return Velocity The sum of the delta-v delivered by the thrust profiles of every arc
      */
     Velocity get_thrust_delta_v() const;
 
     /**
-     * @brief Impulsive plus continuous-thrust delta-v
+     * @brief Get the total delta-v of the trajectory
+     *
+     * @return Velocity The impulsive plus continuous-thrust delta-v
      */
     Velocity get_total_delta_v() const;
 
     /**
-     * @brief The mismatch at every interior boundary (1 to N - 1), in boundary order
+     * @brief Compute the state mismatch at every interior boundary
+     *
+     * At each interior boundary the arriving arc's final state has the boundary impulse (if any) applied before being
+     * compared with the leaving arc's initial state.
+     *
+     * @return std::vector<Defect> The defects at boundaries 1 to N - 1, in boundary order (empty for a single arc)
      */
     std::vector<Defect> get_defects() const;
 
@@ -187,6 +275,10 @@ class Trajectory {
 
 /**
  * @brief Apply a velocity change to a state
+ *
+ * @param state The state to modify; it is converted to Cartesian elements in the primary frame
+ * @param deltaV The velocity change, in the primary frame
+ * @return astro::State A Cartesian state at the same epoch and position with the velocity change added
  */
 astro::State apply_delta_v(const astro::State& state, const astro::VelocityVector<astro::frames::primary>& deltaV);
 

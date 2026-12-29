@@ -1,7 +1,8 @@
 /**
  * @file hermes.hpp
  * @author Jay Iuliano (iuliano.jay@gmail.com)
- * @brief Header file for the hermes module
+ * @brief Umbrella header for the hermes module: impulsive planning, Q-Law, Sims-Flanagan and the shared trajectory
+ * format
  * @date 2026-04-24
  *
  * @copyright Copyright (c) 2026 Jay Iuliano

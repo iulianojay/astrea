@@ -46,15 +46,25 @@ const Time PHASE_TOLERANCE      = 1.0e-3 * s;      //!< Arrival timing errors be
 
 /**
  * @brief A candidate burn sequence: coast on orbits[0], burn at burnPoints[0] onto orbits[1], ..., coast on orbits[n]
+ *
+ * A plan is purely geometric: it says where each burn happens, not when. Timing is resolved by walking the plan forward
+ * from an initial state (see build_transfer_from_plan).
  */
 struct Plan {
-    std::string name;
+    std::string name;                                                 //!< A description of the transfer strategy
     std::vector<Conic> orbits;                                        //!< One more than burn points
     std::vector<astro::Direction<astro::frames::primary>> burnPoints; //!< The in-plane directions of the burns
     std::vector<std::size_t> extraRevolutions;        //!< Extra whole revolutions to coast on each orbit
     std::vector<std::optional<BurnPurpose>> purposes; //!< Burn purposes that are not inferred from the geometry
     std::vector<bool> limitedBurns;                   //!< Whether each burn was clipped to the per-burn delta-v limit
 
+    /**
+     * @brief Construct a plan with no extra revolutions, inferred burn purposes and no limited burns
+     *
+     * @param planName A description of the transfer strategy
+     * @param planOrbits The orbits, in order (one more than points)
+     * @param points The in-plane directions of the burns between consecutive orbits
+     */
     Plan(std::string planName, std::vector<Conic> planOrbits, std::vector<astro::Direction<astro::frames::primary>> points) :
         name(std::move(planName)),
         orbits(std::move(planOrbits)),
@@ -65,6 +75,11 @@ struct Plan {
     {
     }
 
+    /**
+     * @brief Compute the sum of the burn magnitudes
+     *
+     * @return Velocity The total delta-v of the plan
+     */
     Velocity compute_total_delta_v() const
     {
         Velocity total = 0.0 * km / s;
@@ -76,9 +91,19 @@ struct Plan {
         return total;
     }
 
-    // Appends another plan that starts on this plan's last orbit
+    /**
+     * @brief Append another plan that starts on this plan's last orbit
+     *
+     * Only the orbits and burn points are combined; extra revolutions, burn purposes and limited-burn flags are reset
+     * to their defaults.
+     *
+     * @param next The plan to follow this one (its first orbit must be this plan's last orbit)
+     * @param combinedName A description of the combined strategy
+     * @return Plan The combined plan
+     */
     Plan append_plan(const Plan& next, const std::string& combinedName) const
     {
+        // The first orbit of next duplicates this plan's last orbit, so it is skipped
         std::vector<Conic> combinedOrbits(orbits);
         combinedOrbits.insert(combinedOrbits.end(), next.orbits.begin() + 1, next.orbits.end());
         std::vector<astro::Direction<astro::frames::primary>> combinedPoints(burnPoints);
@@ -87,11 +112,24 @@ struct Plan {
     }
 };
 
+/**
+ * @brief Format an angle in degrees with two decimals, for plan names
+ *
+ * @param angle The angle to format
+ * @return std::string The formatted angle, e.g. "28.50 deg"
+ */
 std::string format_angle_in_degrees(const Angle& angle)
 {
     return std::format("{:.2f} deg", angle.numerical_value_in(deg));
 }
 
+/**
+ * @brief Select the plan with the lowest total delta-v
+ *
+ * @param plans The candidate plans
+ * @return const Plan& The cheapest plan (the first one on ties)
+ * @throws std::invalid_argument If there are no plans
+ */
 const Plan& select_cheapest_plan(const std::vector<Plan>& plans)
 {
     if (plans.empty()) {
@@ -102,9 +140,18 @@ const Plan& select_cheapest_plan(const std::vector<Plan>& plans)
     });
 }
 
-// Coarse grid then golden-section refinement of a one-dimensional fraction in [0, 1]
+/**
+ * @brief Minimize a cost over a fraction in [0, 1]
+ *
+ * A coarse grid finds the best cell, then golden-section search refines within the cells either side of it. The cost
+ * is assumed to be unimodal within that bracket.
+ *
+ * @param cost The cost to minimize, as a function of the fraction
+ * @return double The minimizing fraction, in [0, 1]
+ */
 double find_minimizing_fraction(const std::function<Velocity(double)>& cost)
 {
+    // Coarse grid
     constexpr std::size_t nGrid = 40;
     std::size_t best            = 0;
     Velocity bestCost           = cost(0.0);
@@ -116,6 +163,7 @@ double find_minimizing_fraction(const std::function<Velocity(double)>& cost)
         }
     }
 
+    // Golden-section refinement over the grid cells either side of the best grid point
     const double ratio = (std::sqrt(5.0) - 1.0) / 2.0;
     double lo          = std::max(0.0, (static_cast<double>(best) - 1.0) / nGrid);
     double hi          = std::min(1.0, (static_cast<double>(best) + 1.0) / nGrid);
@@ -130,7 +178,15 @@ double find_minimizing_fraction(const std::function<Velocity(double)>& cost)
     return 0.5 * (lo + hi);
 }
 
-// Coarse grid then shrinking local grids over (f1, f2) with f1, f2 >= 0 and f1 + f2 <= 1
+/**
+ * @brief Minimize a cost over a split (f1, f2) with f1, f2 >= 0 and f1 + f2 <= 1
+ *
+ * A coarse grid over the triangle is followed by successively smaller grids centred on the best point so far. Grid
+ * points outside the triangle are skipped.
+ *
+ * @param cost The cost to minimize, as a function of (f1, f2)
+ * @return std::pair<double, double> The minimizing (f1, f2)
+ */
 std::pair<double, double> find_minimizing_split(const std::function<Velocity(double, double)>& cost)
 {
     double bestF1     = 0.0;
@@ -154,6 +210,8 @@ std::pair<double, double> find_minimizing_split(const std::function<Velocity(dou
                 }
             }
         }
+
+        // Zoom in on the best point found so far
         centreF1 = bestF1;
         centreF2 = bestF2;
         halfWidth /= 4.0;
@@ -161,6 +219,19 @@ std::pair<double, double> find_minimizing_split(const std::function<Velocity(dou
     return { bestF1, bestF2 };
 }
 
+/**
+ * @brief Build a Hohmann-type plan: half a transfer orbit from the departure point to the point opposite it
+ *
+ * The transfer orbit's apsides are at the departure point (at the initial orbit's radius there) and at the arrival
+ * point opposite it (at the target orbit's radius there).
+ *
+ * @param from The initial orbit
+ * @param to The target orbit
+ * @param departure The in-plane direction of the departure burn
+ * @param transferNormal The orbit normal of the transfer orbit
+ * @param name A description of the plan
+ * @return Plan The two-burn plan [from, transfer, to]
+ */
 Plan build_hohmann_plan(
     const Conic& from,
     const Conic& to,
@@ -176,6 +247,23 @@ Plan build_hohmann_plan(
     return Plan(name, { from, transfer, to }, { departure, arrival });
 }
 
+/**
+ * @brief Build a bielliptic plan: out to the intermediate apoapsis opposite the departure point, then back to it
+ *
+ * The first transfer orbit runs from the departure point (at the initial orbit's radius there) to the intermediate
+ * apoapsis opposite it; the second runs back from there to the departure direction, arriving at the target orbit's
+ * radius in that direction.
+ *
+ * @param from The initial orbit
+ * @param to The target orbit
+ * @param departure The in-plane direction of the departure (and arrival) burn
+ * @param intermediateRadius The apoapsis radius shared by the two transfer orbits
+ * @param firstNormal The orbit normal of the first transfer orbit
+ * @param secondNormal The orbit normal of the second transfer orbit
+ * @param name A description of the plan
+ * @return std::optional<Plan> The three-burn plan [from, first, second, to], or std::nullopt if intermediateRadius is
+ * below the departure or arrival radius
+ */
 std::optional<Plan> build_bielliptic_plan(
     const Conic& from,
     const Conic& to,
@@ -196,8 +284,17 @@ std::optional<Plan> build_bielliptic_plan(
     return Plan(name, { from, first, second, to }, { departure, opposite, departure });
 }
 
-// The cheapest in-plane transfer between two coplanar orbits, departing from an apsis of the initial orbit or opposite
-// an apsis of the target orbit
+/**
+ * @brief Build every in-plane candidate transfer between two coplanar orbits allowed by the options
+ *
+ * Each candidate departs from an apsis of the initial orbit or from the point opposite an apsis of the target orbit,
+ * so that a Hohmann arrival is at a target apsis.
+ *
+ * @param from The initial orbit
+ * @param to The target orbit (in the same plane as from)
+ * @param options The planning options (transfer type and bielliptic radius are used)
+ * @return std::vector<Plan> The candidate plans, unsorted (empty if no candidate is feasible)
+ */
 std::vector<Plan> build_coplanar_plans(const Conic& from, const Conic& to, const TransferOptions& options)
 {
     const std::vector<astro::Direction<astro::frames::primary>> departures = { from.pHat, -from.pHat, to.pHat, -to.pHat };
@@ -215,7 +312,14 @@ std::vector<Plan> build_coplanar_plans(const Conic& from, const Conic& to, const
     return plans;
 }
 
-// A pure plane-change burn from one orbit onto the same orbit rotated about the node line, at the cheaper node
+/**
+ * @brief Build a pure plane-change burn from one orbit onto the same orbit rotated about the node line
+ *
+ * @param from The orbit before the plane change
+ * @param nodeLine The unit direction of the line of nodes (the rotation axis)
+ * @param angle The plane-change angle (right-handed about nodeLine)
+ * @return Plan The one-burn plan at whichever node is cheaper (+nodeLine on ties)
+ */
 Plan build_plane_change_plan(const Conic& from, const astro::Direction<astro::frames::primary>& nodeLine, const Angle& angle)
 {
     const Conic rotated = from.build_rotated_about_axis(nodeLine, angle);
@@ -224,6 +328,19 @@ Plan build_plane_change_plan(const Conic& from, const astro::Direction<astro::fr
     return ascending.compute_total_delta_v() <= descending.compute_total_delta_v() ? ascending : descending;
 }
 
+/**
+ * @brief Build transfers that fold the plane change into the transfer burns, placed on the nodes
+ *
+ * The plane change is split between the transfer burns. Each transfer orbit's normal is the initial normal rotated
+ * about the node line by a fraction of the plane angle, and the split is optimized for the lowest total delta-v.
+ *
+ * @param from The initial orbit
+ * @param to The target orbit
+ * @param nodeLine The unit direction of the line of nodes; rotating from's normal about it by planeAngle gives to's
+ * @param planeAngle The angle between the two orbit planes
+ * @param options The planning options (transfer type and bielliptic radius are used)
+ * @return std::vector<Plan> The candidate plans, departing from either node, unsorted
+ */
 std::vector<Plan> build_combined_plane_change_plans(
     const Conic& from,
     const Conic& to,
@@ -234,6 +351,7 @@ std::vector<Plan> build_combined_plane_change_plans(
 {
     std::vector<Plan> plans;
     for (const auto& departure : { nodeLine, -nodeLine }) {
+        // The normal after rotating the initial plane by the given fraction of the full plane change
         const auto compute_transfer_normal = [&](double fraction) {
             return rotate_about_axis(from.wHat, nodeLine, planeAngle * fraction);
         };
@@ -251,11 +369,14 @@ std::vector<Plan> build_combined_plane_change_plans(
             plans.push_back(build_hohmann_plan(from, to, departure, compute_transfer_normal(f), "Hohmann with combined plane change" + split));
         }
         if (options.type != TransferType::HOHMANN && options.biellipticRadius) {
+            // f1 of the plane change at departure, f2 at the intermediate apoapsis and the rest at arrival
             const auto build_bielliptic_plan_for_split = [&](double f1, double f2, const std::string& name) {
                 return build_bielliptic_plan(
                     from, to, departure, *options.biellipticRadius, compute_transfer_normal(f1), compute_transfer_normal(f1 + f2), name
                 );
             };
+
+            // Feasibility depends only on the radii, not the split, so one check covers every split
             if (!build_bielliptic_plan_for_split(0.0, 0.0, "")) { continue; }
             const auto cost = [&](double f1, double f2) {
                 return build_bielliptic_plan_for_split(f1, f2, "")->compute_total_delta_v();
@@ -273,7 +394,19 @@ std::vector<Plan> build_combined_plane_change_plans(
     return plans;
 }
 
-// Every candidate transfer for the options, cheapest first
+/**
+ * @brief Build every candidate transfer allowed by the options
+ *
+ * Coplanar orbits get in-plane transfers only. Otherwise the plane change is done on the initial orbit, on the target
+ * orbit and/or combined with the transfer burns, as allowed by TransferOptions::planeChange.
+ *
+ * @param from The initial orbit
+ * @param to The target orbit
+ * @param options The planning options
+ * @return std::vector<Plan> The candidate plans, cheapest first (may be empty for coplanar orbits)
+ * @throws std::invalid_argument If the planes differ by 180 degrees, or a separate plane change is requested and no
+ * in-plane transfer is feasible
+ */
 std::vector<Plan> build_candidate_plans(const Conic& from, const Conic& to, const TransferOptions& options)
 {
     const auto sort_by_delta_v = [](std::vector<Plan> plans) {
@@ -314,10 +447,25 @@ std::vector<Plan> build_candidate_plans(const Conic& from, const Conic& to, cons
     return sort_by_delta_v(std::move(plans));
 }
 
-// Builds a transfer in which no burn exceeds the limit by re-planning from the current orbit after every burn. Each
-// step applies the impulsive rules to the current orbit, takes the first burn of the cheapest feasible candidate
-// (clipped to the limit along its direction) and repeats from the resulting orbit, so every arc is planned from its own
-// elements. A burn that would land on the same point as the previous one waits one revolution of the current orbit.
+/**
+ * @brief Build a plan in which no burn exceeds the limit, by re-planning from the current orbit after every burn
+ *
+ * Each step applies the impulsive rules to the current orbit and walks the candidates cheapest first. If every
+ * remaining burn of a candidate fits within the limit, the rest of that candidate is taken and the plan is complete.
+ * Otherwise only its first non-negligible burn is taken, clipped to the limit along its direction, and the next step
+ * re-plans from the resulting orbit, so every arc is planned from its own elements. Candidates whose clipped burn would
+ * leave an open orbit or a periapsis below TransferOptions::minPeriapsisRadius are skipped. A burn that would land on
+ * the same point as the previous one waits one revolution of the current orbit.
+ *
+ * @param from The initial orbit
+ * @param to The target orbit
+ * @param limit The largest allowed magnitude of any single burn
+ * @param options The planning options
+ * @return Plan The plan, named after the first step's cheapest strategy (noting the limit if any burn was clipped)
+ * @throws std::invalid_argument If no candidate can take a step within the limit and periapsis constraint, or
+ * candidate generation fails (see build_candidate_plans)
+ * @throws std::runtime_error If the remaining delta-v stops decreasing or the target is not reached within the step cap
+ */
 Plan build_limited_plan(const Conic& from, const Conic& to, const Velocity& limit, const TransferOptions& options)
 {
     constexpr std::size_t maxSteps   = 10000;
@@ -330,10 +478,12 @@ Plan build_limited_plan(const Conic& from, const Conic& to, const Velocity& limi
     std::vector<bool> limited;
     std::string strategyName;
 
+    // Delta-v of a burn at point from before onto after
     const auto compute_burn_magnitude =
         [](const Conic& before, const Conic& after, const astro::Direction<astro::frames::primary>& point) {
             return (after.compute_velocity_along_direction(point) - before.compute_velocity_along_direction(point)).norm();
         };
+    // Adds a burn and the orbit it leaves the spacecraft on, waiting a revolution if it repeats the previous point
     const auto append_burn = [&](const astro::Direction<astro::frames::primary>& point, const Conic& next, bool wasLimited) {
         if (!points.empty() && points.back().offset_angle(point) < samePoint) { revolutions.back() += 1; }
         points.push_back(point);
@@ -341,6 +491,7 @@ Plan build_limited_plan(const Conic& from, const Conic& to, const Velocity& limi
         revolutions.push_back(0);
         limited.push_back(wasLimited);
     };
+    // Packages the burns taken so far as a plan
     const auto build_result = [&]() {
         const bool anyLimited = std::find(limited.begin(), limited.end(), true) != limited.end();
         const std::string name =
@@ -360,6 +511,7 @@ Plan build_limited_plan(const Conic& from, const Conic& to, const Velocity& limi
         for (const Plan& candidate : build_candidate_plans(current, to, options)) {
             if (strategyName.empty()) { strategyName = candidate.name; }
 
+            // Negligible burns are ignored both for the limit check and when choosing the first burn to take
             std::vector<std::size_t> effectiveBurns;
             bool allWithinLimit = true;
             for (std::size_t ii = 0; ii < candidate.burnPoints.size(); ++ii) {
@@ -388,6 +540,7 @@ Plan build_limited_plan(const Conic& from, const Conic& to, const Velocity& limi
             const bool wasLimited = deltaV.norm() > limit;
             if (!wasLimited) { next = candidate.orbits[first + 1]; }
             else {
+                // Apply the clipped burn and take whatever orbit results; an open orbit rules this candidate out
                 const auto position = current.compute_position_at_true_anomaly(current.compute_true_anomaly_of_direction(point));
                 try {
                     next = Conic::build_from_state(
@@ -399,6 +552,7 @@ Plan build_limited_plan(const Conic& from, const Conic& to, const Velocity& limi
                     continue;
                 }
             }
+
             if (next->get_periapsis_radius() < options.minPeriapsisRadius) { continue; }
 
             append_burn(point, *next, wasLimited);
@@ -421,6 +575,17 @@ Plan build_limited_plan(const Conic& from, const Conic& to, const Velocity& limi
     throw std::runtime_error("Re-planning under maxDeltaVPerBurn did not reach the target orbit.");
 }
 
+/**
+ * @brief Infer what a burn does from its geometry
+ *
+ * A change in speed or radial velocity changes the orbit's shape; a change in orbit normal changes its plane.
+ *
+ * @param before The orbit before the burn
+ * @param after The orbit after the burn
+ * @param stateBefore The state immediately before the burn
+ * @param stateAfter The state immediately after the burn
+ * @return BurnPurpose The inferred purpose (SHAPE_CHANGE if neither changes noticeably)
+ */
 BurnPurpose infer_burn_purpose(
     const Conic& before,
     const Conic& after,
@@ -437,7 +602,20 @@ BurnPurpose infer_burn_purpose(
     return planeChanged ? BurnPurpose::PLANE_CHANGE : BurnPurpose::SHAPE_CHANGE;
 }
 
-// Walks a plan forward in time from the initial state, dropping negligible burns
+/**
+ * @brief Walk a plan forward in time from the initial state to build the transfer
+ *
+ * Each burn happens at the first time its point is reached on the current orbit, plus any extra revolutions. Burns
+ * with negligible delta-v are dropped (their coast is merged into the next one) unless the plan gives them an explicit
+ * purpose.
+ *
+ * @param plan The plan to follow
+ * @param initial The initial state, on the plan's first orbit
+ * @param epoch The epoch of the initial state
+ * @param finalCoast How long to coast on the last orbit after the last burn (on top of its extra revolutions)
+ * @return ImpulsiveTransfer The transfer
+ * @throws std::logic_error If the plan has a burn between orbits that do not intersect at the burn point
+ */
 ImpulsiveTransfer
     build_transfer_from_plan(const Plan& plan, const astro::Cartesian<astro::frames::primary>& initial, const astro::Date& epoch, const Time& finalCoast)
 {
@@ -454,12 +632,15 @@ ImpulsiveTransfer
         const Conic& to                                       = plan.orbits[ii + 1];
         const astro::Direction<astro::frames::primary>& point = plan.burnPoints[ii];
 
+        // Coast on the current orbit to the burn point
         const Angle burnAnomaly = from.compute_true_anomaly_of_direction(point);
         const Time coast        = from.compute_time_between_true_anomalies(anomaly, burnAnomaly) +
                            from.get_period() * static_cast<double>(plan.extraRevolutions[ii]);
         current.duration += coast;
         burnTime = burnTime + coast;
 
+
+        // An impulsive burn cannot move the spacecraft, so both orbits must pass through the burn point
         if (mp_units::abs(from.compute_radius_at_true_anomaly(burnAnomaly) - to.compute_radius_along_direction(point)) > RADIUS_TOLERANCE) {
             throw std::logic_error("Impulsive transfer plan has a burn between orbits that do not intersect.");
         }
@@ -468,7 +649,10 @@ ImpulsiveTransfer
         const astro::VelocityVector<astro::frames::primary> deltaV(after.get_velocity() - before.get_velocity());
         anomaly = to.compute_true_anomaly_of_direction(point);
 
+        // Skipping the burn keeps accumulating time on the current coast
         if (deltaV.norm() < NEGLIGIBLE_BURN && !plan.purposes[ii]) { continue; }
+
+        // Close the current coast at the burn and start a new one from the state after it
 
         current.elements = astro::Keplerian<astro::frames::primary>(current.initialState, mu);
         coasts.push_back(current);
@@ -484,13 +668,23 @@ ImpulsiveTransfer
         current = CoastArc{ .start = burnTime, .duration = Time::zero(), .initialState = after, .elements = {} };
     }
 
+
     current.duration += finalCoast + plan.orbits.back().get_period() * static_cast<double>(plan.extraRevolutions.back());
     current.elements = astro::Keplerian<astro::frames::primary>(current.initialState, mu);
     coasts.push_back(current);
     return ImpulsiveTransfer(plan.name, mu, std::move(coasts), std::move(burns));
 }
 
-// Arrival time of the last burn of a plan, without building the full transfer
+/**
+ * @brief Compute the epoch of the last burn of a plan, without building the full transfer
+ *
+ * Uses the same timing rules as build_transfer_from_plan.
+ *
+ * @param plan The plan to follow
+ * @param initial The initial state, on the plan's first orbit
+ * @param epoch The epoch of the initial state
+ * @return astro::Date The epoch of the last burn (the initial epoch if there are no burns)
+ */
 astro::Date compute_arrival_epoch(const Plan& plan, const astro::Cartesian<astro::frames::primary>& initial, const astro::Date& epoch)
 {
     Angle anomaly    = plan.orbits.front().compute_true_anomaly_of_direction(initial.get_position().direction());
@@ -505,9 +699,27 @@ astro::Date compute_arrival_epoch(const Plan& plan, const astro::Cartesian<astro
     return time;
 }
 
-// Adds initial-orbit waits and/or a phasing orbit at the arrival point so the transfer arrives with the target. Phasing
-// entry is folded into the arrival burn when that stays within the burn limit; otherwise it is a separate burn one
-// target-orbit revolution after arrival. Phasing orbits whose entry or exit burn exceeds the limit are rejected.
+/**
+ * @brief Add initial-orbit waits and/or a phasing orbit at the arrival point so the transfer arrives with the target
+ *
+ * For every number of waiting revolutions on the initial orbit, the timing error at arrival is computed. If it is
+ * negligible no phasing is needed; otherwise phasing orbits through the arrival point with 1 to maxPhasingRevolutions
+ * revolutions are tried, either longer (letting the target catch up) or shorter (catching the target a revolution
+ * early). Phasing entry can be folded into the arrival burn, or be a separate burn one target-orbit revolution after
+ * arrival; each variant is only considered when its entry burn stays within the limit. Phasing orbits whose exit burn
+ * exceeds the limit or whose periapsis is below minPeriapsisRadius are rejected. The candidate with the lowest extra
+ * delta-v is chosen, with ties going to the earliest arrival.
+ *
+ * @param plan The transfer to the target orbit, without phasing
+ * @param initial The initial state, on the plan's first orbit
+ * @param epoch The epoch of the initial state
+ * @param targetState The target's state at phasing.targetEpoch
+ * @param phasing The phasing options
+ * @param maxDeltaVPerBurn The largest allowed magnitude of any single burn
+ * @param minPeriapsisRadius The lowest periapsis allowed for a phasing orbit
+ * @return Plan The plan with the cheapest phasing
+ * @throws std::invalid_argument If the plan has no burn points, or no feasible phasing orbit is found
+ */
 Plan add_phasing_to_plan(
     const Plan& plan,
     const astro::Cartesian<astro::frames::primary>& initial,
@@ -533,6 +745,7 @@ Plan add_phasing_to_plan(
     const Velocity directCost = (vTarget - vIncoming).norm();
     const Time targetPeriod   = target.get_period();
 
+    // Keeps the candidate with the lowest extra delta-v, breaking ties by the earlier arrival
     std::optional<Plan> best;
     Velocity bestCost             = std::numeric_limits<Velocity>::max();
     Time bestTime                 = std::numeric_limits<Time>::max();
@@ -565,6 +778,7 @@ Plan add_phasing_to_plan(
                 const Time phasingPeriod = (lag + targetPeriod * static_cast<double>(targetRevs)) / static_cast<double>(nRevs);
                 if (phasingPeriod <= Time::zero()) { continue; }
 
+                // Phasing orbit through the arrival point, tangent to the target velocity, with the required period
                 const Distance a = mp_units::cbrt(target.mu * pow<2>(phasingPeriod / (2.0 * std::numbers::pi)));
                 if (a <= rArrival / 2.0) { continue; }
                 const Velocity speed     = mp_units::sqrt(target.mu * (2.0 / rArrival - 1.0 / a));
@@ -582,7 +796,8 @@ Plan add_phasing_to_plan(
                 const Velocity combinedEntry = (vPhasing - vIncoming).norm();
                 const Velocity separateEntry = (vPhasing - vTarget).norm();
                 const Velocity exitBurn      = (vTarget - vPhasing).norm();
-                const auto within_limit      = [&](const Velocity& burn) {
+                // Burns within the limit, allowing for round-off
+                const auto within_limit = [&](const Velocity& burn) {
                     return burn <= maxDeltaVPerBurn + NEGLIGIBLE_BURN;
                 };
                 if (!within_limit(exitBurn)) { continue; }
@@ -654,6 +869,7 @@ ImpulsiveTransfer plan_transfer(
         throw std::invalid_argument("Bielliptic transfers need TransferOptions::biellipticRadius.");
     }
     if (maxDeltaVPerBurn <= Velocity::zero()) { throw std::invalid_argument("maxDeltaVPerBurn must be positive."); }
+
 
     const astro::Cartesian<astro::frames::primary> initialState =
         initial.in_element_set<astro::Cartesian<astro::frames::primary>>();

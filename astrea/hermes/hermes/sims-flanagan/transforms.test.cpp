@@ -31,18 +31,26 @@ using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::min;
 using mp_units::si::unit_symbols::s;
 
+/**
+ * @brief Fixture for the Sims-Flanagan transform tests
+ */
 class TransformsTest : public SimsFlanaganFixture {
   public:
-    const Time segmentDuration         = 30.0 * min;
-    const std::vector<bool> directions = { true, false };
-    const Velocity UNLIMITED_DELTA_V   = 1.0e3 * km / s;
+    const Time segmentDuration         = 30.0 * min;      //!< The duration of each segment
+    const std::vector<bool> directions = { true, false }; //!< Forward then backward segments
+    const Velocity UNLIMITED_DELTA_V   = 1.0e3 * km / s;  //!< A delta-v bound that never limits a burn
 
-    const DeltaV departure{ 0.02 * km / s, 0.0 * km / s, 0.0 * km / s };
-    const DeltaV internal{ 0.0 * km / s, 0.01 * km / s, 0.0 * km / s };
-    const DeltaV junction{ 0.0 * km / s, 0.0 * km / s, -0.01 * km / s };
-    const DeltaV arrival{ -0.005 * km / s, 0.0 * km / s, 0.0 * km / s };
+    const DeltaV departure{ 0.02 * km / s, 0.0 * km / s, 0.0 * km / s }; //!< The departure burn
+    const DeltaV internal{ 0.0 * km / s, 0.01 * km / s, 0.0 * km / s };  //!< The burn used at internal nodes
+    const DeltaV junction{ 0.0 * km / s, 0.0 * km / s, -0.01 * km / s }; //!< The junction burn
+    const DeltaV arrival{ -0.005 * km / s, 0.0 * km / s, 0.0 * km / s }; //!< The arrival burn
 
-    // Two segments of three subsegments, forward then backward, with a junction gap from an arbitrary backward seed
+    /**
+     * @brief Build and propagate two segments of three subsegments, forward then backward, with a junction gap from an
+     * arbitrary backward seed
+     *
+     * @return Trajectory The propagated Sims-Flanagan trajectory
+     */
     Trajectory build_sims_flanagan_trajectory()
     {
         const State backwardSeed(astro::State{ build_circular_orbit(7300.0 * km, 0.55), epoch + 2.0 * segmentDuration });
@@ -69,6 +77,13 @@ class TransformsTest : public SimsFlanaganFixture {
 };
 
 
+/**
+ * @brief Run every test in this file
+ *
+ * @param argc The number of command-line arguments
+ * @param argv The command-line arguments, forwarded to GoogleTest
+ * @return int Zero if every test passed, non-zero otherwise
+ */
 int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);

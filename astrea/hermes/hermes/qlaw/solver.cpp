@@ -31,43 +31,76 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
-// The change of Q per unit delta-v
+/**
+ * @brief The change of Q per unit delta-v
+ */
 using LyapunovSensitivity = PerVelocity<LyapunovValue>;
 
-// The rate of change of Q
+/**
+ * @brief The rate of change of Q
+ */
 using LyapunovRate = decltype(std::declval<LyapunovValue>() / std::declval<Time>());
 
-// Control steps are never shorter than this
-const Time MIN_CONTROL_STEP = 1.0 * s;
+const Time MIN_CONTROL_STEP = 1.0 * s; //!< Control steps are never shorter than this
 
 /**
  * @brief The Q-Law Lyapunov function and the control it implies, for one element model
+ *
+ * @tparam ElementModel The element model (ClassicalElementModel or EquinoctialElementModel) Q is built on
  */
 template <class ElementModel>
 class LyapunovFunction {
   public:
+    /**
+     * @brief The element set of the model
+     */
     using Elements = typename ElementModel::Elements;
 
+    /**
+     * @brief Construct a new LyapunovFunction
+     *
+     * @param model The element model; it must outlive this object, which holds a reference to it
+     * @param settings Solver settings (penalty, finite-difference step and fast-angle sample count are used)
+     * @param thrustAcceleration The constant thrust acceleration
+     */
     LyapunovFunction(const ElementModel& model, const QLawSettings& settings, const Acceleration& thrustAcceleration) :
         _model(model),
         _settings(settings),
         _thrustAcceleration(thrustAcceleration)
     {
+        // Evenly spaced fast angles in [0, 2 pi), used for maximum rates and the effectivity scan
         for (std::size_t ii = 0; ii < settings.fastAngleSamples; ++ii) {
             _sampleAngles.push_back(2.0 * std::numbers::pi * static_cast<double>(ii) / static_cast<double>(settings.fastAngleSamples) * rad);
         }
     }
 
+    /**
+     * @brief Compute Q = (1 + W_p P) sum_oe W_oe S_oe ((oe - oe_T) / oe_dot_max)^2
+     *
+     * P = exp(k (1 - r_p / r_p_min)) grows sharply as the periapsis drops below the minimum.
+     *
+     * @param elements The osculating elements
+     * @return LyapunovValue The value of Q
+     */
     LyapunovValue compute_value(const Elements& elements) const
     {
         const auto maxSensitivity = _model.compute_max_sensitivity(elements, _sampleAngles);
         const LyapunovValue weightedSum = _model.compute_weighted_time_to_go(elements, maxSensitivity, _thrustAcceleration);
+
         const Unitless periapsisRatio = _model.compute_periapsis_radius(elements) / _settings.minPeriapsisRadius;
         const Unitless periapsisPenalty = mp_units::exp(_settings.periapsisPenaltySharpness * (1.0 * one - periapsisRatio));
         return (1.0 * one + _settings.periapsisPenaltyWeight * periapsisPenalty) * weightedSum;
     }
 
-    // dQ/d(delta-v) in each RIC direction at the elements' fast angle; the best thrust direction is against it
+    /**
+     * @brief Compute dQ/d(delta-v) in each RIC direction at the elements' fast angle
+     *
+     * Each component is a central difference that applies +/- one derivative step of delta-v to the targeted
+     * elements. The best thrust direction is against this gradient.
+     *
+     * @param elements The osculating elements
+     * @return RicComponents<LyapunovSensitivity> The radial, in-track and cross-track components of dQ/d(delta-v)
+     */
     RicComponents<LyapunovSensitivity> compute_control_sensitivity(const Elements& elements) const
     {
         const Velocity& step            = _settings.derivativeVelocityStep;
@@ -82,13 +115,26 @@ class LyapunovFunction {
         return sensitivity;
     }
 
-    // The fastest achievable decrease of Q (negative), thrusting against the control sensitivity
+    /**
+     * @brief Compute the fastest achievable rate of change of Q, thrusting against the control sensitivity
+     *
+     * @param sensitivity The control sensitivity, from compute_control_sensitivity
+     * @return LyapunovRate The best rate of change of Q (zero or negative)
+     */
     LyapunovRate compute_best_rate(const RicComponents<LyapunovSensitivity>& sensitivity) const
     {
         return -_thrustAcceleration * mp_units::hypot(sensitivity[0], sensitivity[1], sensitivity[2]);
     }
 
-    // Relative effectivity: 1 at the best place on the orbit to thrust, 0 at the worst
+    /**
+     * @brief Compute the relative effectivity of thrusting now: 1 at the best place on the orbit to thrust, 0 at the worst
+     *
+     * The best and worst achievable rates are found by scanning every sampled fast angle, so this is expensive.
+     *
+     * @param elements The osculating elements
+     * @param currentRate The best achievable rate of change of Q at the current fast angle
+     * @return Unitless The relative effectivity, clamped to [0, 1] (1 if the rate does not vary around the orbit)
+     */
     Unitless compute_relative_effectivity(const Elements& elements, const LyapunovRate& currentRate) const
     {
         LyapunovRate bestRate  = std::numeric_limits<LyapunovRate>::max();
@@ -99,17 +145,36 @@ class LyapunovFunction {
             bestRate  = std::min(bestRate, rate);
             worstRate = std::max(worstRate, rate);
         }
+
         if (bestRate == worstRate) { return 1.0 * one; }
         return std::clamp<Unitless>((currentRate - worstRate) / (bestRate - worstRate), 0.0 * one, 1.0 * one);
     }
 
   private:
-    const ElementModel& _model;
-    QLawSettings _settings;
-    Acceleration _thrustAcceleration;
-    std::vector<Angle> _sampleAngles;
+    const ElementModel& _model;       //!< The element model Q is built on
+    QLawSettings _settings;           //!< Solver settings
+    Acceleration _thrustAcceleration; //!< The constant thrust acceleration
+    std::vector<Angle> _sampleAngles; //!< Fast angles sampled around the orbit
 };
 
+/**
+ * @brief Fly a Q-Law transfer with any element model
+ *
+ * Each iteration checks convergence, picks a step of a fixed fraction of the osculating period (never shorter than
+ * the minimum control step), holds the Q-minimizing RIC thrust direction (or coasts) for that step, and propagates. The
+ * loop stops on convergence or when less than the minimum control step remains of the maximum duration.
+ *
+ * @tparam ElementModel The element model (ClassicalElementModel or EquinoctialElementModel)
+ * @param model The element model holding the targets
+ * @param initial The initial state
+ * @param thrustAcceleration The constant thrust acceleration (constant mass)
+ * @param integrator The integrator used to fly each control step
+ * @param spacecraft The spacecraft flown
+ * @param settings Solver settings
+ * @return QLawTransfer The flown control and whether it converged before maxDuration
+ * @throws std::invalid_argument If the thrust acceleration is not positive
+ * @throws std::runtime_error If the control becomes non-finite
+ */
 template <class ElementModel>
 QLawTransfer fly_qlaw_transfer(
     const ElementModel& model,
@@ -132,17 +197,20 @@ QLawTransfer fly_qlaw_transfer(
     astro::State state = initial;
     bool converged     = false;
     while (true) {
+        // Stop as soon as the osculating orbit is within tolerance of the target
         const auto elements = model.compute_elements(state.in_element_set<astro::Cartesian<astro::frames::primary>>());
         if (model.is_converged(elements)) {
             converged = true;
             break;
         }
 
+        // Clip the step to the time left; stop once too little remains for a meaningful step
         const Time remaining = settings.maxDuration - (state.get_epoch() - initial.get_epoch());
         if (remaining < MIN_CONTROL_STEP) { break; }
         const Time step =
             std::min(std::max(MIN_CONTROL_STEP, settings.controlStepOrbitFraction * model.compute_period(elements)), remaining);
 
+        // Thrust against the gradient of Q in the RIC frame
         const auto sensitivity = lyapunov.compute_control_sensitivity(elements);
         const auto magnitude   = mp_units::hypot(sensitivity[0], sensitivity[1], sensitivity[2]);
         if (!mp_units::isfinite(magnitude)) { throw std::runtime_error("Q-Law control became non-finite."); }
@@ -159,6 +227,7 @@ QLawTransfer fly_qlaw_transfer(
                                    1.0 * one;
         const bool isThrusting = canSteer && effectivity >= settings.effectivityThreshold;
 
+        // Fly the step with a single constant-direction thrust interval, or ballistically when coasting
         const astro::Vehicle vehicle =
             isThrusting ?
                 astro::Vehicle(
@@ -171,6 +240,7 @@ QLawTransfer fly_qlaw_transfer(
                     )
                 ) :
                 astro::Vehicle(spacecraft);
+
 
         steps.push_back(
             QLawControlStep{ .start         = state.get_epoch(),
@@ -188,6 +258,7 @@ QLawTransfer fly_qlaw_transfer(
 
 } // namespace
 
+// The public solvers only differ in the element model; the model's constructor validates the targets
 QLawTransfer solve_classical_qlaw_transfer(
     const astro::State& initial,
     const ClassicalQLawTarget& target,

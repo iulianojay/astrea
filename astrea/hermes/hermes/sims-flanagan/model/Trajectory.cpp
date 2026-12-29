@@ -40,6 +40,7 @@ Trajectory::Trajectory(const TrajectorySettings& settings) :
     for (const auto& segmentSettings : settings.segmentSettings) {
         _segments.emplace_back(segmentSettings);
     }
+
     pad_burns_to_node_count();
 }
 
@@ -51,6 +52,8 @@ void Trajectory::pad_burns_to_node_count()
             "Trajectory has " + std::to_string(_burns.size()) + " junction burns but only " + std::to_string(nJunctions) + " junctions."
         );
     }
+
+    // Missing burns are zero
     _burns.resize(nJunctions);
 }
 
@@ -75,6 +78,8 @@ Trajectory Trajectory::ballistic(
                 .nSubsegments = nSubsegmentsPerSegment, .isForward = true, .duration = segmentTime, .subsegBurns = {}, .seedState = segmentState }
         );
         segment.propagate(integrator, vehicle, (ii == 0) ? initialBurn : DeltaV{});
+
+        // Chain the next seed from the pre-burn state at this segment's last node so every junction is continuous
         segmentState = segment.get_final_node().get_state_in();
         segments.emplace_back(std::move(segment));
     }

@@ -31,6 +31,14 @@ namespace {
 // Thrust pieces shorter than this are ignored when lumping continuous thrust onto nodes
 const Time MIN_THRUST_PIECE = 1.0 * mp_units::si::unit_symbols::ms;
 
+/**
+ * @brief Append a burn to a list of impulses, unless it is zero
+ *
+ * @param impulses The impulses to append to
+ * @param epoch The epoch of the burn
+ * @param burn The burn to append
+ * @param label The label to give the impulse
+ */
 void add_nonzero_impulse(std::vector<Impulse>& impulses, const astro::Date& epoch, const DeltaV& burn, const std::string& label)
 {
     if (burn.get_delta_v().norm() > Velocity::zero()) {
@@ -38,7 +46,13 @@ void add_nonzero_impulse(std::vector<Impulse>& impulses, const astro::Date& epoc
     }
 }
 
-// The impulse exactly at an epoch, or zero
+/**
+ * @brief Get the delta-v of the impulse exactly at an epoch of a shared trajectory
+ *
+ * @param trajectory The shared trajectory to search
+ * @param epoch The epoch to look up (matched to a boundary within the trajectory's epoch tolerance)
+ * @return astro::VelocityVector<astro::frames::primary> The delta-v of the impulse at the epoch, or zero if there is none
+ */
 astro::VelocityVector<astro::frames::primary>
     get_impulse_delta_v_at_epoch(const hermes::Trajectory& trajectory, const astro::Date& epoch)
 {
@@ -61,12 +75,14 @@ hermes::Trajectory convert_to_trajectory(const Trajectory& propagated, const std
         const auto& subsegments = segment.get_subsegments();
         const auto direction    = segment.is_forward() ? PropagationDirection::FORWARD : PropagationDirection::BACKWARD;
 
+        // The burn at the segment's first node is the departure burn for the first segment and a junction burn otherwise
         const astro::Date& segmentStart = segment.get_initial_node().get_state_in().get_state().get_epoch();
         if (ii == 0) { add_nonzero_impulse(impulses, segmentStart, propagated.get_initial_burn(), "departure"); }
         else {
             add_nonzero_impulse(impulses, segmentStart, propagated.get_burns()[ii - 1], "junction");
         }
 
+        // Each subsegment is one ballistic arc between its post-burn initial state and pre-burn final state
         for (std::size_t jj = 0; jj < subsegments.size(); ++jj) {
             const auto& subsegment = subsegments[jj];
             if (jj > 0) {
@@ -83,6 +99,7 @@ hermes::Trajectory convert_to_trajectory(const Trajectory& propagated, const std
             );
         }
     }
+
     add_nonzero_impulse(impulses, segments.back().get_final_node().get_state_in().get_state().get_epoch(), propagated.get_final_burn(), "arrival");
 
     return hermes::Trajectory(std::move(arcs), std::move(impulses), { .source = "sims-flanagan", .description = description });
@@ -115,7 +132,7 @@ Trajectory convert_from_trajectory(
         return segmentDirections.empty() || segmentDirections[segment];
     };
 
-    // Lump every impulse onto its nearest node
+    // One accumulated burn per node: nNodes subsegments have nNodes + 1 nodes
     std::vector<astro::VelocityVector<astro::frames::primary>> nodeBurns(nNodes + 1);
     const auto find_nearest_node = [&](const astro::Date& epoch) {
         const double position = ((epoch - start) / nodeSpacing).numerical_value_in(one);
@@ -127,12 +144,14 @@ Trajectory convert_from_trajectory(
         for (const auto& interval : arc.thrustProfile.get_intervals()) {
             astro::Date pieceStart = interval.start;
             while (interval.end - pieceStart > MIN_THRUST_PIECE) {
+                // Probe just inside the piece so a start on a window edge picks the window the piece runs into, not the previous one
                 const astro::Date middleProbe = pieceStart + MIN_THRUST_PIECE / 2.0;
                 const std::size_t node        = find_nearest_node(middleProbe);
                 const astro::Date windowEnd   = compute_node_epoch(node) + nodeSpacing / 2.0;
                 const astro::Date pieceEnd =
                     (windowEnd - interval.end < Time::zero() && node < nNodes) ? windowEnd : interval.end;
 
+                // Thrust direction is RIC, so rotate it to inertial at the piece midpoint before lumping
                 const astro::Date middle = pieceStart + (pieceEnd - pieceStart) / 2.0;
                 const astro::State state = get_state_at_epoch(trajectory, middle, integrator, spacecraft);
                 const auto ricFrame = astro::frames::dynamic::ric.instantaneous(state.get_position(), state.get_velocity());
@@ -143,6 +162,7 @@ Trajectory convert_from_trajectory(
         }
     }
 
+    // Lump every impulse onto its nearest node
     for (const auto& impulse : trajectory.get_impulses()) {
         nodeBurns[find_nearest_node(impulse.epoch)] += impulse.deltaV;
     }
@@ -173,6 +193,7 @@ Trajectory convert_from_trajectory(
             );
         }
 
+        // Nodes first and last belong to the trajectory (departure, junction or arrival); the rest are internal
         std::vector<DeltaV> internalBurns;
         for (std::size_t node = first + 1; node < last; ++node) {
             internalBurns.emplace_back(nodeBurns[node]);

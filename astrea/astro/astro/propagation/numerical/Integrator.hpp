@@ -93,10 +93,38 @@ class Integrator {
      */
     ~Integrator() = default;
 
-    Integrator(const Integrator&);
-    Integrator(Integrator&&) noexcept;
-    Integrator& operator=(const Integrator&);
-    Integrator& operator=(Integrator&&);
+    /**
+     * @brief Copy constructor; deep-copies the equations of motion via EquationsOfMotion::clone()
+     *
+     * Copies the tolerances, step settings, Butcher tableau, run counters, events, schedule, step watchers and STM
+     * flag. An integrator without equations of motion copies to one without equations of motion.
+     *
+     * @param other The integrator to copy
+     */
+    Integrator(const Integrator& other);
+
+    /**
+     * @brief Move constructor; takes ownership of other's equations of motion and copies everything else
+     *
+     * @param other The integrator to move from; it is left without equations of motion
+     */
+    Integrator(Integrator&& other) noexcept;
+
+    /**
+     * @brief Copy-assignment operator; deep-copies the equations of motion via EquationsOfMotion::clone()
+     *
+     * @param other The integrator to copy
+     * @return Integrator& A reference to this integrator
+     */
+    Integrator& operator=(const Integrator& other);
+
+    /**
+     * @brief Move-assignment operator; takes ownership of other's equations of motion and copies everything else
+     *
+     * @param other The integrator to move from; it is left without equations of motion
+     * @return Integrator& A reference to this integrator
+     */
+    Integrator& operator=(Integrator&& other);
 
     /**
      * @brief Propagate the state of a vehicle over a specified time interval using the given equations of motion.
@@ -121,10 +149,13 @@ class Integrator {
     /**
      * @brief Propagate the state of a vehicle over a specified time interval without storing the state history.
      *
+     * Storage is disabled only for this call and re-enabled afterwards. A negative propTime propagates backward in time.
+     *
      * @param state0 The initial state from which to start propagation.
-     * @param propTime The total propagation time after the initial state epoch.
+     * @param propTime The total propagation time after the initial state epoch (negative to propagate backward).
      * @param vehicle The vehicle whose state is to be propagated.
      * @return State The final state of the vehicle at the end of the propagation interval.
+     * @throws std::invalid_argument If the configured stepping method is not recognized.
      */
     State propagate_no_storage(const State& state0, const Time& propTime, Vehicle vehicle);
 
@@ -259,6 +290,15 @@ class Integrator {
     int n_func_evals() { return _functionEvaluations; }
 
   private:
+    /**
+     * @brief Copy every setting and run variable except the equations of motion
+     *
+     * The constant integrator parameters are left alone, which is why the copy and move operations are hand-written.
+     *
+     * @param other The integrator to copy from
+     */
+    void copy_settings_from(const Integrator& other);
+
     // Tolerances
     Unitless _ABS_TOL = 1.0e-13; //!< Absolute tolerance for the integrator
     Unitless _REL_TOL = 1.0e-13; //!< Relative tolerance for the integrator
@@ -320,12 +360,16 @@ class Integrator {
     bool _propagateStm = false; //!< Flag to indicate if the state transition matrix (STM) should be propagated along with the state
 
     /**
-     * @brief Propagate the state of a vehicle from its current epoch to a specified end epoch using the given equations of motion.
+     * @brief Propagate the state of a vehicle over a time interval, without handling scheduled events.
+     *
+     * Supports forward (positive propTime) and backward (negative propTime) propagation; the returned history is
+     * always ordered by increasing epoch. The final state is always stored, even if the iteration limit is reached.
      *
      * @param state0 The initial state from which to start propagation.
-     * @param propTime The propagation time interval.
+     * @param propTime The propagation time interval (negative to propagate backward).
      * @param vehicle The vehicle whose state is to be propagated.
-     * @return StateHistory The history of the vehicle's state over the propagated interval.
+     * @return StateHistory The history of the vehicle's state over the propagated interval (only the final state if
+     * storage is disabled).
      */
     StateHistory propagate_impl(const State& state0, const Time& propTime, Vehicle vehicle);
 

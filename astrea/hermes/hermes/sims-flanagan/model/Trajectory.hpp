@@ -34,7 +34,11 @@ namespace hermes {
 namespace sims_flanagan {
 
 /**
- * @brief A class representing a trajectory consisting of multiple segments, each with its own initial and final states and burns
+ * @brief A class representing a Sims-Flanagan trajectory consisting of multiple segments
+ *
+ * The trajectory owns the departure burn (first node of the first segment), the arrival burn (last node of the last
+ * segment), and one burn at each junction between consecutive segments. Each segment owns its internal node burns and
+ * is propagated independently from its own seed state, so the junctions are only continuous for consistent seeds.
  */
 class Trajectory {
   public:
@@ -55,10 +59,11 @@ class Trajectory {
     );
 
     /**
-     * @brief Construct a new Trajectory object from the given settings
+     * @brief Construct a new, unpropagated Trajectory object from the given settings
      *
      * @param settings The settings for the trajectory
-     * @throws std::invalid_argument If more junction burns are given than there are junctions
+     * @throws std::invalid_argument If any segment has no subsegments or more burns than internal nodes, or if more
+     * junction burns are given than there are junctions
      */
     Trajectory(const TrajectorySettings& settings);
 
@@ -70,7 +75,8 @@ class Trajectory {
     /**
      * @brief Create a new, propagated, all-forward Trajectory object representing a ballistic trajectory
      *
-     * Only the departure burn is non-zero, so every segment and junction is continuous.
+     * Only the departure burn is non-zero, so every segment and junction is continuous. Each segment is seeded with
+     * the pre-burn state at the last node of the previous segment.
      *
      * @param integrator The integrator to use for propagating the trajectory
      * @param vehicle The vehicle to use for propagating the trajectory
@@ -78,8 +84,10 @@ class Trajectory {
      * @param propTime The total propagation time for the trajectory, split evenly between segments
      * @param nSegments The number of segments in the trajectory
      * @param nSubsegmentsPerSegment The number of subsegments per segment in the trajectory
-     * @param initialBurn The departure burn
-     * @return Trajectory A new Trajectory object representing a ballistic trajectory with the given parameters
+     * @param initialBurn The departure burn (default zero)
+     * @return Trajectory A new, propagated Trajectory object representing a ballistic trajectory with the given parameters
+     * @throws std::invalid_argument If nSubsegmentsPerSegment is zero
+     * @throws std::runtime_error If the duration of each segment is (near) zero (1 ms or less in magnitude)
      */
     static Trajectory ballistic(
         astro::Integrator& integrator,
@@ -106,6 +114,7 @@ class Trajectory {
      * @param vehicle The vehicle to use for propagating the trajectory
      * @param store When false (default) skips intermediate state storage; when true returns the full history
      * @return astro::StateHistory The state history (empty when store is false)
+     * @throws std::runtime_error If any segment has no subsegments or (near) zero duration
      */
     astro::StateHistory propagate(astro::Integrator& integrator, astro::Vehicle& vehicle, bool store = false);
 
@@ -115,6 +124,7 @@ class Trajectory {
      * @param integrator The integrator to use for propagating the trajectory
      * @param vehicle The vehicle to use for propagating the trajectory
      * @return std::vector<astro::StateHistory> One state history per segment, in segment order
+     * @throws std::runtime_error If any segment has no subsegments or (near) zero duration
      */
     std::vector<astro::StateHistory> propagate_segments(astro::Integrator& integrator, astro::Vehicle& vehicle);
 
@@ -133,14 +143,18 @@ class Trajectory {
     const std::vector<Segment>& get_segments() const;
 
     /**
-     * @brief Get the state of the trajectory at the beginning of the trajectory
+     * @brief Get the state of the trajectory at the beginning of the trajectory (pre-departure-burn state at the first node)
+     *
+     * @pre The trajectory has at least one segment, which has at least one subsegment.
      *
      * @return const State& The state of the trajectory at the beginning of the trajectory
      */
     const State& get_initial_state() const;
 
     /**
-     * @brief Get the state of the trajectory at the end of the trajectory
+     * @brief Get the state of the trajectory at the end of the trajectory (post-arrival-burn state at the last node)
+     *
+     * @pre The trajectory has at least one segment, which has at least one subsegment.
      *
      * @return const State& The state of the trajectory at the end of the trajectory
      */
@@ -163,7 +177,7 @@ class Trajectory {
     OptionalRef<Segment> get_segment(std::size_t id);
 
     /**
-     * @brief Get the subsegment with the given ID
+     * @brief Get the subsegment with the given ID from any segment of the trajectory
      *
      * @param id The unique identifier of the subsegment to retrieve
      * @return OptionalRef<const Subsegment> An optional reference to the subsegment with the given ID, or std::nullopt if no such subsegment exists
@@ -171,7 +185,7 @@ class Trajectory {
     OptionalRef<const Subsegment> get_subsegment(std::size_t id) const;
 
     /**
-     * @brief Get the subsegment with the given ID
+     * @brief Get the subsegment with the given ID from any segment of the trajectory
      *
      * @param id The unique identifier of the subsegment to retrieve
      * @return OptionalRef<Subsegment> An optional reference to the subsegment with the given ID, or std::nullopt if no such subsegment exists
@@ -179,7 +193,7 @@ class Trajectory {
     OptionalRef<Subsegment> get_subsegment(std::size_t id);
 
     /**
-     * @brief Get the node with the given ID
+     * @brief Get the node with the given ID from any segment of the trajectory
      *
      * @param id The unique identifier of the node to retrieve
      * @return OptionalRef<const Node> An optional reference to the node with the given ID, or std::nullopt if no such node exists
@@ -187,7 +201,7 @@ class Trajectory {
     OptionalRef<const Node> get_node(std::size_t id) const;
 
     /**
-     * @brief Get the node with the given ID
+     * @brief Get the node with the given ID from any segment of the trajectory
      *
      * @param id The unique identifier of the node to retrieve
      * @return OptionalRef<Node> An optional reference to the node with the given ID, or std::nullopt if no such node exists
@@ -195,7 +209,7 @@ class Trajectory {
     OptionalRef<Node> get_node(std::size_t id);
 
     /**
-     * @brief Get the state with the given ID
+     * @brief Get the state with the given ID from any node of the trajectory
      *
      * @param id The unique identifier of the state to retrieve
      * @return OptionalRef<const State> An optional reference to the state with the given ID, or std::nullopt if no such state exists
@@ -203,7 +217,7 @@ class Trajectory {
     OptionalRef<const State> get_state(std::size_t id) const;
 
     /**
-     * @brief Get the state with the given ID
+     * @brief Get the state with the given ID from any node of the trajectory
      *
      * @param id The unique identifier of the state to retrieve
      * @return OptionalRef<State> An optional reference to the state with the given ID, or std::nullopt if no such state exists
@@ -211,16 +225,16 @@ class Trajectory {
     OptionalRef<State> get_state(std::size_t id);
 
     /**
-     * @brief Get the initial burn of the trajectory
+     * @brief Get the departure burn of the trajectory
      *
-     * @return const DeltaV& The initial burn of the trajectory
+     * @return const DeltaV& The departure burn, applied at the first node of the trajectory
      */
     const DeltaV& get_initial_burn() const { return _initialBurn; }
 
     /**
-     * @brief Get the final burn of the trajectory
+     * @brief Get the arrival burn of the trajectory
      *
-     * @return const DeltaV& The final burn of the trajectory
+     * @return const DeltaV& The arrival burn, applied at the last node of the trajectory
      */
     const DeltaV& get_final_burn() const { return _finalBurn; }
 
@@ -236,7 +250,7 @@ class Trajectory {
     std::vector<Segment> _segments; //!< The segments that make up this trajectory
     DeltaV _initialBurn;            //!< The departure burn of the trajectory
     DeltaV _finalBurn;              //!< The arrival burn of the trajectory
-    std::vector<DeltaV> _burns;     //!< The burns at the junctions between segments
+    std::vector<DeltaV> _burns;     //!< The burns at the junctions between segments (one per junction)
 
     /**
      * @brief Pad the junction burns with zero burns so there is exactly one per junction
@@ -248,11 +262,15 @@ class Trajectory {
     /**
      * @brief Propagate a single segment with the burns at its two end nodes
      *
-     * @param index The index of the segment to propagate
+     * The first segment uses the departure burn at its first node, the last segment uses the arrival burn at its last
+     * node, and every other end node uses the burn of the junction it sits on.
+     *
+     * @param index The index of the segment to propagate (must be less than the number of segments)
      * @param integrator The integrator to use for propagating the segment
      * @param vehicle The vehicle to use for propagating the segment
      * @param store When true returns the full state history of the segment
      * @return astro::StateHistory The state history of the segment (empty when store is false)
+     * @throws std::runtime_error If the segment has no subsegments or (near) zero duration
      */
     astro::StateHistory propagate_segment(std::size_t index, astro::Integrator& integrator, astro::Vehicle& vehicle, bool store);
 };

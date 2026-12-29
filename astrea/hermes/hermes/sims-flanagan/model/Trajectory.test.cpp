@@ -26,23 +26,33 @@ using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::min;
 using mp_units::si::unit_symbols::s;
 
+/**
+ * @brief Fixture for Trajectory tests
+ */
 class TrajectoryTest : public SimsFlanaganFixture {
   public:
-    const Time segmentDuration = 40.0 * min;
+    const Time segmentDuration = 40.0 * min; //!< The duration of each segment
 
-    const DeltaV initialBurn{ 0.02 * km / s, 0.0 * km / s, 0.0 * km / s };
-    const DeltaV finalBurn{ 0.0 * km / s, -0.01 * km / s, 0.0 * km / s };
+    const DeltaV initialBurn{ 0.02 * km / s, 0.0 * km / s, 0.0 * km / s }; //!< The departure burn
+    const DeltaV finalBurn{ 0.0 * km / s, -0.01 * km / s, 0.0 * km / s };  //!< The arrival burn
+
+    //! The internal node burns of each of the three segments
     const std::vector<std::vector<DeltaV>> internalBurns = {
         { DeltaV{ 0.0 * km / s, 0.01 * km / s, 0.0 * km / s } },
         { DeltaV{ 0.0 * km / s, 0.0 * km / s, 0.01 * km / s } },
         { DeltaV{ -0.01 * km / s, 0.0 * km / s, 0.0 * km / s } },
     };
+    //! The burns at the two junctions
     const std::vector<DeltaV> junctionBurns = {
         DeltaV{ 0.005 * km / s, 0.005 * km / s, 0.0 * km / s },
         DeltaV{ 0.0 * km / s, -0.005 * km / s, 0.005 * km / s },
     };
 
-    // Forward-only, chained so that every junction is continuous by construction
+    /**
+     * @brief Build and propagate three forward segments, chained so that every junction is continuous by construction
+     *
+     * @return std::vector<Segment> The propagated reference segments
+     */
     std::vector<Segment> build_reference_segments()
     {
         std::vector<Segment> segments;
@@ -59,6 +69,16 @@ class TrajectoryTest : public SimsFlanaganFixture {
         return segments;
     }
 
+    /**
+     * @brief Build settings that reproduce the reference segments with the given directions
+     *
+     * Each segment is seeded from the reference node its direction propagates from, so the propagated result should
+     * match the reference.
+     *
+     * @param reference The propagated reference segments
+     * @param directions Forward (true) / backward (false) per segment
+     * @return TrajectorySettings The settings for the mixed-direction trajectory
+     */
     TrajectorySettings build_mixed_direction_settings(const std::vector<Segment>& reference, const std::vector<bool>& directions) const
     {
         TrajectorySettings settings{ .segmentSettings = {}, .initialBurn = initialBurn, .finalBurn = finalBurn, .segBurns = junctionBurns };
@@ -75,6 +95,13 @@ class TrajectoryTest : public SimsFlanaganFixture {
 };
 
 
+/**
+ * @brief Run every test in this file
+ *
+ * @param argc The number of command-line arguments
+ * @param argv The command-line arguments, forwarded to GoogleTest
+ * @return int Zero if every test passed, non-zero otherwise
+ */
 int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);

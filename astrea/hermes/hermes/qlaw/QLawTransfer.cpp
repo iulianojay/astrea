@@ -51,6 +51,7 @@ Velocity QLawTransfer::get_total_delta_v() const { return _thrustAcceleration * 
 
 hermes::Trajectory QLawTransfer::convert_to_trajectory() const
 {
+    // Coast steps carry no interval; the profile is simply off between thrust intervals
     std::vector<astro::ThrustInterval> intervals;
     for (const auto& step : _steps) {
         if (!step.isThrusting) { continue; }

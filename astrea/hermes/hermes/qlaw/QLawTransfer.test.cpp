@@ -36,11 +36,22 @@ using mp_units::si::unit_symbols::s;
 
 using Elements = astro::Keplerian<astro::frames::primary>;
 
+/**
+ * @brief Q-Law test fixture: the shared integrator and spacecraft, plus orbit-building and reference helpers
+ */
 class QLawTransferTest : public SimsFlanaganFixture {
   public:
-    const GravParam mu                    = astro::get_mu<astro::frames::primary.origin>();
-    const Acceleration thrustAcceleration = 1.0e-2 * m / (s * s);
+    const GravParam mu =
+        astro::get_mu<astro::frames::primary.origin>(); //!< Gravitational parameter of the primary frame's central body
+    const Acceleration thrustAcceleration = 1.0e-2 * m / (s * s); //!< Thrust acceleration used by every test
 
+    /**
+     * @brief Build a circular orbit state at the fixture epoch
+     *
+     * @param radius The orbit radius
+     * @param inclination The orbit inclination
+     * @return astro::State The Cartesian state at zero right ascension, argument of perigee and true anomaly
+     */
     astro::State build_circular_state(const Distance& radius, const Angle& inclination) const
     {
         return astro::State{
@@ -48,14 +59,33 @@ class QLawTransferTest : public SimsFlanaganFixture {
         };
     }
 
+    /**
+     * @brief Compute the Keplerian elements of a transfer's final state
+     *
+     * @param transfer The solved transfer
+     * @return Elements The osculating elements of the final state
+     */
     Elements compute_final_elements(const QLawTransfer& transfer) const
     {
         return Elements(transfer.get_final_state().in_element_set<astro::Cartesian<astro::frames::primary>>(), mu);
     }
 
+    /**
+     * @brief Compute the circular orbit speed at a radius
+     *
+     * @param radius The orbit radius
+     * @return Velocity The circular speed, sqrt(mu / r)
+     */
     Velocity compute_circular_speed(const Distance& radius) const { return mp_units::sqrt(mu / radius); }
 
-    // Edelbaum's delta-v for a circle-to-circle transfer with a plane change
+    /**
+     * @brief Compute Edelbaum's delta-v for a low-thrust circle-to-circle transfer with a plane change
+     *
+     * @param initialRadius The initial circular orbit radius
+     * @param finalRadius The final circular orbit radius
+     * @param planeChange The total plane change
+     * @return Velocity The Edelbaum delta-v estimate
+     */
     Velocity compute_edelbaum_delta_v(const Distance& initialRadius, const Distance& finalRadius, const Angle& planeChange) const
     {
         const Velocity initialSpeed = compute_circular_speed(initialRadius);

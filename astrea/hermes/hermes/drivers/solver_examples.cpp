@@ -47,11 +47,22 @@ namespace {
 
 using Elements = Keplerian<frames::primary>;
 
+/**
+ * @brief One solver's solution, labelled for the plots and summary table
+ */
 struct ExampleResult {
-    std::string name;
-    hermes::Trajectory trajectory;
+    std::string name;              //!< Label used as the plot title and summary row
+    hermes::Trajectory trajectory; //!< The solution in the shared trajectory format
 };
 
+/**
+ * @brief Propagate a state for one period of its osculating orbit
+ *
+ * @param state The state to propagate
+ * @param integrator The integrator to propagate with
+ * @param vehicle The vehicle to propagate
+ * @return StateHistory The state history over one orbit
+ */
 StateHistory propagate_one_orbit(const State& state, Integrator& integrator, const Vehicle& vehicle)
 {
     const GravParam mu       = get_mu<frames::primary.origin>();
@@ -60,12 +71,33 @@ StateHistory propagate_one_orbit(const State& state, Integrator& integrator, con
     return integrator.propagate(state, period, vehicle);
 }
 
+/**
+ * @brief Propagate a target orbit, starting at its true anomaly at J2000, for one period
+ *
+ * @param target The target orbit
+ * @param integrator The integrator to propagate with
+ * @param vehicle The vehicle to propagate
+ * @return StateHistory The state history over one orbit, used as a plot reference
+ */
 StateHistory propagate_target_orbit(const Elements& target, Integrator& integrator, const Vehicle& vehicle)
 {
     return propagate_one_orbit(State{ Cartesian<frames::primary>(target, get_mu<frames::primary.origin>()), J2000 }, integrator, vehicle);
 }
 
-// Re-express a solution as Sims-Flanagan segments, fly them, and return the result in the shared format
+/**
+ * @brief Re-express a solution as Sims-Flanagan segments, fly them, and return the result in the shared format
+ *
+ * @param source The solution to re-express
+ * @param nSegments The number of segments
+ * @param nSubsegments The number of subsegments per segment
+ * @param directions Forward (true) / backward (false) per segment
+ * @param integrator The integrator used to resample the source and fly the segments
+ * @param spacecraft The spacecraft used to resample the source
+ * @param vehicle The vehicle used to fly the segments
+ * @param description A description stored in the result's metadata
+ * @return hermes::Trajectory The propagated Sims-Flanagan version, in the shared format
+ * @throws std::invalid_argument If the shape is empty, the directions have the wrong size, or the source has no duration
+ */
 hermes::Trajectory build_sims_flanagan_version(
     const hermes::Trajectory& source,
     std::size_t nSegments,
@@ -83,12 +115,21 @@ hermes::Trajectory build_sims_flanagan_version(
     return hermes::sims_flanagan::convert_to_trajectory(segments, description);
 }
 
+/**
+ * @brief Print a table of delta-v, duration and round-trip error for every solution
+ *
+ * @param results The solutions to summarize
+ * @param integrator The integrator used to re-fly each solution for the round-trip check
+ * @param spacecraft The spacecraft used to re-fly each solution
+ */
 void print_summary(const std::vector<ExampleResult>& results, Integrator& integrator, const Spacecraft& spacecraft)
 {
     std::cout << std::left << std::setw(48) << "Solution" << std::right << std::setw(12) << "Impulsive" << std::setw(12)
               << "Thrust" << std::setw(12) << "Total" << std::setw(12) << "Duration" << std::setw(14) << "Max defect" << "\n"
               << std::left << std::setw(48) << "" << std::right << std::setw(12) << "[km/s]" << std::setw(12)
               << "[km/s]" << std::setw(12) << "[km/s]" << std::setw(12) << "[h]" << std::setw(14) << "[km]" << "\n";
+
+    // The max defect column is the largest position error when re-flying the solution from its boundaries
     for (const auto& [name, trajectory] : results) {
         const hermes::RoundTripReport report = hermes::check_round_trip(trajectory, integrator, spacecraft);
         std::cout << std::left << std::setw(48) << name << std::right << std::fixed << std::setprecision(4)
@@ -102,8 +143,16 @@ void print_summary(const std::vector<ExampleResult>& results, Integrator& integr
 
 } // namespace
 
+/**
+ * @brief Run every solver on the same departure orbit and plot and summarize the solutions
+ *
+ * @return int 0 on success
+ */
 int main()
 {
+    // ---------------------------------------------------------------------------------------------------------------
+    // Dynamics: two-body, default spacecraft
+    // ---------------------------------------------------------------------------------------------------------------
     TwoBody eom;
     Integrator integrator;
     integrator.set_equations_of_motion(eom);
@@ -114,12 +163,17 @@ int main()
 
     const GravParam mu = get_mu<frames::primary.origin>();
 
+    // ---------------------------------------------------------------------------------------------------------------
+    // Departure and targets
+    // ---------------------------------------------------------------------------------------------------------------
+
     // A 28.5 deg LEO raised to a higher, slightly more inclined circle, and to an eccentric orbit with a rotated node
     const Elements departureElements{ 7000.0 * km, 0.0 * one, 28.5 * deg, 0.0 * deg, 0.0 * deg, 0.0 * deg };
     const Elements circularTarget{ 9000.0 * km, 0.0 * one, 30.0 * deg, 0.0 * deg, 0.0 * deg, 0.0 * deg };
     const Elements eccentricTarget{ 9000.0 * km, 0.1 * one, 30.0 * deg, 10.0 * deg, 90.0 * deg, 0.0 * deg };
     const State departure{ Cartesian<frames::primary>(departureElements, mu), J2000 };
 
+    // Grey references drawn behind every plot: the departure orbit and the relevant target orbit
     const StateHistory departureOrbit = propagate_one_orbit(departure, integrator, vehicle);
     const std::vector<StateHistory> circularReferences{ departureOrbit, propagate_target_orbit(circularTarget, integrator, vehicle) };
     const std::vector<StateHistory> eccentricReferences{ departureOrbit,
@@ -127,7 +181,11 @@ int main()
 
     std::vector<ExampleResult> results;
 
-    // 1. Impulsive planner
+    // ---------------------------------------------------------------------------------------------------------------
+    // Solvers
+    // ---------------------------------------------------------------------------------------------------------------
+
+    // 1. Impulsive planner (a 1000 km/s burn limit is effectively unlimited)
     const auto impulsive =
         hermes::impulsive::plan_transfer(departure, circularTarget, 1.0e3 * km / s, { .finalCoast = 1.0 * h }, mu);
     results.push_back({ "Impulsive, unlimited burns", impulsive.convert_to_trajectory() });
@@ -154,7 +212,7 @@ int main()
     );
     results.push_back({ "Q-Law (equinoctial, coasting)", equinoctialQLaw.convert_to_trajectory() });
 
-    // 4. Sims-Flanagan re-expressions of the impulsive and low-thrust solutions
+    // 4. Sims-Flanagan re-expressions (results[0] is the unlimited impulsive plan, results[2] the classical Q-Law) of the impulsive and low-thrust solutions
     results.push_back(
         { "Sims-Flanagan 2x6 from impulsive",
           build_sims_flanagan_version(results[0].trajectory, 2, 6, { true, false }, integrator, spacecraft, vehicle, "SF from impulsive") }
@@ -167,6 +225,9 @@ int main()
     std::cout << "Q-Law (classical) converged: " << (classicalQLaw.is_converged() ? "yes" : "no") << "\n"
               << "Q-Law (equinoctial) converged: " << (equinoctialQLaw.is_converged() ? "yes" : "no") << "\n";
 
+    // ---------------------------------------------------------------------------------------------------------------
+    // Plots and summary
+    // ---------------------------------------------------------------------------------------------------------------
     const std::filesystem::path outputDir = std::filesystem::path(_HERMES_ROOT_) / "results" / "solver-examples";
     std::filesystem::create_directories(outputDir);
 
@@ -175,7 +236,7 @@ int main()
         "qlaw-equinoctial.png", "sims-flanagan-impulsive.png", "sims-flanagan-qlaw.png"
     };
     for (std::size_t ii = 0; ii < results.size(); ++ii) {
-        const bool isEccentric = ii == 3;
+        const bool isEccentric = ii == 3; // Only the equinoctial Q-Law flies to the eccentric target
         hermes::plotting::plot_trajectory(
             results[ii].trajectory,
             integrator,

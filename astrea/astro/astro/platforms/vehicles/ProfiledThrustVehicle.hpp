@@ -39,23 +39,34 @@ namespace astro {
 class ProfiledThrustVehicle : public Spacecraft {
   public:
     /**
-     * @brief Construct a default spacecraft with no thrust profile
+     * @brief Construct a default spacecraft with an empty (never thrusting) profile
      */
     ProfiledThrustVehicle() = default;
 
     /**
      * @brief Construct a new ProfiledThrustVehicle
      *
-     * @param spacecraft The spacecraft providing every physical property
-     * @param thrustProfile The thrust to fly
+     * @param spacecraft The spacecraft providing every physical property (copied)
+     * @param thrustProfile The thrust profile to fly (copied)
      */
     ProfiledThrustVehicle(const Spacecraft& spacecraft, const ThrustProfile& thrustProfile);
 
     /**
-     * @brief The spacecraft's control authority plus the profile's thrust at the state's epoch
+     * @brief Get the spacecraft's control authority plus the profile's thrust at the state's epoch
+     *
+     * The profile's RIC thrust acceleration is scaled by the spacecraft mass and rotated into the primary frame using
+     * the RIC frame built from the state's position and velocity.
+     *
+     * @param state The current state of the vehicle; its epoch selects the active thrust interval
+     * @return Perturbation The spacecraft's own control authority with the profile thrust force (primary frame) added
      */
     Perturbation get_control_authority(const State& state) const;
 
+    /**
+     * @brief Get the thrust profile this vehicle flies
+     *
+     * @return const ThrustProfile& The thrust profile
+     */
     const ThrustProfile& get_thrust_profile() const { return _thrustProfile; }
 
   private:

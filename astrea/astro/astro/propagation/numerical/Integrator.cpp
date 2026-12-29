@@ -45,6 +45,36 @@ namespace astro {
 
 Integrator::Integrator(const Integrator& other)
 {
+    copy_settings_from(other);
+    _eom = other._eom ? other._eom->clone() : nullptr;
+}
+
+Integrator::Integrator(Integrator&& other) noexcept
+{
+    copy_settings_from(other);
+    _eom = std::move(other._eom);
+}
+
+Integrator& Integrator::operator=(const Integrator& other)
+{
+    if (this != &other) {
+        copy_settings_from(other);
+        _eom = other._eom ? other._eom->clone() : nullptr;
+    }
+    return *this;
+}
+
+Integrator& Integrator::operator=(Integrator&& other)
+{
+    if (this != &other) {
+        copy_settings_from(other);
+        _eom = std::move(other._eom);
+    }
+    return *this;
+}
+
+void Integrator::copy_settings_from(const Integrator& other)
+{
     _ABS_TOL = other._ABS_TOL;
     _REL_TOL = other._REL_TOL;
 
@@ -74,7 +104,6 @@ Integrator::Integrator(const Integrator& other)
     _store = other._store;
 
     _stepMethod = other._stepMethod;
-    _eom        = other._eom->clone();
 
     _useFixedStep  = other._useFixedStep;
     _fixedTimeStep = other._fixedTimeStep;
@@ -82,20 +111,8 @@ Integrator::Integrator(const Integrator& other)
     _eventDetector = other._eventDetector;
     _schedule      = other._schedule;
     _stepWatchers  = other._stepWatchers;
-}
 
-Integrator::Integrator(Integrator&& other) noexcept { *this = std::move(other); }
-
-Integrator& Integrator::operator=(const Integrator& other)
-{
-    if (this != &other) { *this = Integrator(other); }
-    return *this;
-}
-
-Integrator& Integrator::operator=(Integrator&& other)
-{
-    if (this != &other) { *this = std::move(Integrator(other)); }
-    return *this;
+    _propagateStm = other._propagateStm;
 }
 
 StateHistory Integrator::propagate(const State& state0, const Date& endEpoch, Vehicle vehicle)
@@ -145,6 +162,7 @@ StateHistory Integrator::propagate(const State& state0, const Time& propTime, Ve
 
 State Integrator::propagate_no_storage(const State& state0, const Time& propTime, Vehicle vehicle)
 {
+    // Restore storage afterwards so later propagate() calls on this integrator still record the history
     _store             = false;
     const State result = propagate(state0, propTime, vehicle).last();
     _store             = true;
@@ -176,6 +194,7 @@ StateHistory Integrator::propagate_impl(const State& state0, const Time& propTim
     // Time
     Time time     = 0.0 * s;
     Time timeStep = (_useFixedStep) ? _fixedTimeStep : _timeStepInitial;
+    // Clamp the step magnitude to the span; the sign is applied below for backward propagation
     if (timeStep > abs(propTime)) { timeStep = abs(propTime); }
 
     const bool forwardTime = (propTime > 0.0 * s);
@@ -189,6 +208,7 @@ StateHistory Integrator::propagate_impl(const State& state0, const Time& propTim
     if (_propagateStm) { state.initialize_stm(); }
 
     // Fruit Loop
+    // Backward propagation visits epochs in decreasing order, so prepend to keep the history sorted by epoch
     StateHistory stateHistory;
     if (_store) {
         if (forwardTime) { stateHistory.fast_append(state); }
@@ -380,8 +400,10 @@ void Integrator::setup_butcher_tableau()
             break;
         }
         default:
-            throw std::invalid_argument("Integration Error: Stepping method not found. Options are {RK45, RKF45, "
-                                        "RKF78, DOP45, DOP78}.");
+            throw std::invalid_argument(
+                "Integration Error: Stepping method not found. Options are {RK45, RKF45, "
+                "RKF78, DOP45, DOP78}."
+            );
     }
 }
 

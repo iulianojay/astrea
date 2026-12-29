@@ -47,8 +47,8 @@ enum class BurnLocation {
 struct BurnArrow {
     BurnLocation location;                                //!< Where in the trajectory the burn is applied
     std::size_t boundary;                                 //!< The trajectory boundary the burn is applied at
-    astro::RadiusVector<astro::frames::primary> position; //!< The position of the burn
-    astro::VelocityVector<astro::frames::primary> deltaV; //!< The burn
+    astro::RadiusVector<astro::frames::primary> position; //!< The position of the burn (the stored boundary position)
+    astro::VelocityVector<astro::frames::primary> deltaV; //!< The burn's velocity change
 };
 
 /**
@@ -105,10 +105,13 @@ struct TrajectoryPlotSettings {
 /**
  * @brief Propagate a trajectory's arcs and collect everything needed to plot it
  *
+ * Arcs are densely propagated from their seed sides; zero-magnitude impulses are skipped; thrust arrows are evaluated
+ * at the midpoint of every thrust interval by propagating to it.
+ *
  * @param trajectory The trajectory to plot
  * @param integrator The integrator to use for propagating the trajectory
  * @param spacecraft The spacecraft flying the trajectory (thrusting arcs fly their profiles with it)
- * @param minJunctionGap Boundary mismatches smaller than this are not reported
+ * @param minJunctionGap Boundary position mismatches smaller than this are not reported
  * @return TrajectoryPlotData The drawable content of the trajectory
  */
 TrajectoryPlotData build_plot_data(
@@ -125,17 +128,19 @@ TrajectoryPlotData build_plot_data(
  * id) has its own colour; forward segments are solid lines and backward segments are dashed. Segment end points are
  * drawn as large squares and the boundaries between arcs within a segment as dots, both ringed in black. Burns are red
  * arrows whose lengths are proportional to their magnitudes. Thrust directions on thrusting arcs are orange arrows at
- * the middle of each constant-thrust interval (thinned to at most maxThrustArrows), sized by thrust acceleration. Junction position mismatches are black
- * dotted lines. Reference histories are thin grey lines and the central body is a black dot at the origin.
+ * the middle of each constant-thrust interval (thinned to at most maxThrustArrows), sized by thrust acceleration.
+ * Junction position mismatches are black dotted lines. Reference histories are thin grey lines and the central body is a black dot at the origin.
  *
  * @param data The drawable content of the trajectory
- * @param outfile The path to save the figure to
- * @param settings The plot options
+ * @param outfile The path to save the figure to (the format follows the extension)
+ * @param settings The plot options; minJunctionGap is not used here because the gaps are already in data
  */
 void plot_trajectory(const TrajectoryPlotData& data, const std::filesystem::path& outfile, const TrajectoryPlotSettings& settings = {});
 
 /**
  * @brief Propagate and plot a trajectory, saving it to a file
+ *
+ * Equivalent to build_plot_data (with settings.minJunctionGap) followed by plot_trajectory on the result.
  *
  * @param trajectory The trajectory to plot
  * @param integrator The integrator to use for propagating the trajectory

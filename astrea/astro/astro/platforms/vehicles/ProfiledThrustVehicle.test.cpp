@@ -41,20 +41,34 @@ using mp_units::si::unit_symbols::min;
 using mp_units::si::unit_symbols::N;
 using mp_units::si::unit_symbols::s;
 
+/**
+ * @brief Fixture providing a reference epoch, thrust level and helpers for circular-orbit thrust tests
+ */
 class ProfiledThrustVehicleTest : public testing::Test {
   public:
-    const Date epoch                      = J2000;
-    const Acceleration thrustAcceleration = 1.0e-6 * km / (s * s);
-    const Direction<frames::dynamic::ric> inTrack{ 0.0 * one, 1.0 * one, 0.0 * one };
-    const GravParam mu = get_mu<frames::primary.origin>();
+    const Date epoch                      = J2000;                                    //!< Reference epoch
+    const Acceleration thrustAcceleration = 1.0e-6 * km / (s * s);                    //!< Test thrust acceleration
+    const Direction<frames::dynamic::ric> inTrack{ 0.0 * one, 1.0 * one, 0.0 * one }; //!< In-track unit direction
+    const GravParam mu = get_mu<frames::primary.origin>(); //!< Central body gravitational parameter
 
-    // Circular equatorial orbit with the position along x and the velocity along y
+    /**
+     * @brief Build a circular equatorial orbit state with the position along x and the velocity along y
+     *
+     * @param radius The orbit radius
+     * @return State The circular state at the fixture epoch in the primary frame
+     */
     State circular_state(const Distance& radius) const
     {
         const Velocity speed = mp_units::sqrt(mu / radius);
         return State{ Cartesian<frames::primary>{ radius, 0.0 * km, 0.0 * km, 0.0 * km / s, speed, 0.0 * km / s }, epoch };
     }
 
+    /**
+     * @brief Build a single-interval in-track thrust profile starting at the fixture epoch
+     *
+     * @param duration The burn duration
+     * @return ThrustProfile A profile thrusting in-track at thrustAcceleration from epoch to epoch + duration
+     */
     ThrustProfile in_track_profile(const Time& duration) const
     {
         return ThrustProfile(
@@ -64,6 +78,13 @@ class ProfiledThrustVehicleTest : public testing::Test {
 };
 
 
+/**
+ * @brief Run all tests in this file
+ *
+ * @param argc Argument count
+ * @param argv Argument values
+ * @return int The gtest result code
+ */
 int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);

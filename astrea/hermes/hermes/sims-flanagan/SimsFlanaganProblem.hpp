@@ -38,7 +38,9 @@ namespace sims_flanagan {
  * @brief A class representing the Sims-Flanagan trajectory optimization problem, which can be used with pagmo for optimization
  *
  * The trajectory has n segments of m subsegments each, giving n * m + 1 nodes with one impulsive burn per node. Every value
- * in the decision vector is normalized to [0, 1]. The decision vector is laid out as:
+ * in the decision vector is normalized to [0, 1]: durations over [0, maxFlightTime], seed positions over
+ * [minPosition, maxPosition], seed velocities over [minVelocity, maxVelocity], and burn components over
+ * [-maxDeltaV, maxDeltaV]. The decision vector is laid out as:
  *
  *   - For each segment (7 + 3 * (m - 1) values): duration, seed position (x, y, z), seed velocity (vx, vy, vz), and the
  *     burns at the m - 1 internal nodes of the segment (dvx, dvy, dvz each).
@@ -50,11 +52,15 @@ class SimsFlanaganProblem {
   public:
     /**
      * @brief Default constructor for the SimsFlanaganProblem class
+     *
+     * Leaves the problem unconfigured; it exists because pagmo requires user-defined problems to be default-constructible.
      */
     SimsFlanaganProblem() = default;
 
     /**
      * @brief Construct a new SimsFlanaganProblem object from the given settings
+     *
+     * If settings.segmentDirections is empty, every segment is forward except the last, which is backward.
      *
      * @param settings The settings for the Sims-Flanagan problem
      * @throws std::invalid_argument If there are no segments or subsegments, or segmentDirections has the wrong size
@@ -66,10 +72,35 @@ class SimsFlanaganProblem {
      */
     ~SimsFlanaganProblem() = default;
 
-    SimsFlanaganProblem(const SimsFlanaganProblem&)            = default;
-    SimsFlanaganProblem(SimsFlanaganProblem&&)                 = default;
-    SimsFlanaganProblem& operator=(const SimsFlanaganProblem&) = default;
-    SimsFlanaganProblem& operator=(SimsFlanaganProblem&&)      = default;
+    /**
+     * @brief Default copy constructor for the SimsFlanaganProblem class
+     *
+     * @param other The problem to copy
+     */
+    SimsFlanaganProblem(const SimsFlanaganProblem& other) = default;
+
+    /**
+     * @brief Default move constructor for the SimsFlanaganProblem class
+     *
+     * @param other The problem to move from
+     */
+    SimsFlanaganProblem(SimsFlanaganProblem&& other) = default;
+
+    /**
+     * @brief Default copy assignment operator for the SimsFlanaganProblem class
+     *
+     * @param other The problem to copy
+     * @return SimsFlanaganProblem& A reference to this problem
+     */
+    SimsFlanaganProblem& operator=(const SimsFlanaganProblem& other) = default;
+
+    /**
+     * @brief Default move assignment operator for the SimsFlanaganProblem class
+     *
+     * @param other The problem to move from
+     * @return SimsFlanaganProblem& A reference to this problem
+     */
+    SimsFlanaganProblem& operator=(SimsFlanaganProblem&& other) = default;
 
     /**
      * @brief Get the number of decision variables for this problem
@@ -81,21 +112,21 @@ class SimsFlanaganProblem {
     /**
      * @brief Get the number of inequality constraints for this problem
      *
-     * @return std::size_t The number of inequality constraints for this problem
+     * @return std::size_t The number of inequality constraints for this problem (always zero; continuity is an objective)
      */
     std::size_t get_nic() const;
 
     /**
      * @brief Get the number of objectives for this problem
      *
-     * @return std::size_t The number of objectives for this problem
+     * @return std::size_t The number of objectives for this problem (always four; see fitness)
      */
     std::size_t get_nobj() const;
 
     /**
      * @brief Get the bounds for the decision variables of this problem
      *
-     * @return std::pair<DoubleVector, DoubleVector> A pair of vectors representing the lower and upper bounds for the decision variables of this problem
+     * @return std::pair<DoubleVector, DoubleVector> The lower (all zero) and upper (all one) bounds for the decision variables
      */
     std::pair<DoubleVector, DoubleVector> get_bounds() const;
 
@@ -103,10 +134,12 @@ class SimsFlanaganProblem {
      * @brief Evaluate the fitness of a given decision vector
      *
      * The objectives are, in order: summed junction and boundary position mismatch (km), summed junction and boundary
-     * velocity mismatch (km/s), total delta-v (km/s), and total time of flight (days).
+     * velocity mismatch (km/s), total delta-v (km/s), and total time of flight (days). If propagation throws, every
+     * objective is infinity.
      *
      * @param x The decision vector to evaluate
      * @return DoubleVector The fitness values for the given decision vector
+     * @throws std::invalid_argument If x does not have get_nx() elements
      */
     DoubleVector fitness(const DoubleVector& x) const;
 
@@ -120,7 +153,9 @@ class SimsFlanaganProblem {
     /**
      * @brief Decode a decision vector into an unpropagated Trajectory object
      *
-     * Segment seed epochs are chained from the problem epoch using the decoded segment durations.
+     * Segment seed epochs are chained from the problem epoch using the decoded segment durations: forward segments are
+     * seeded at their start epoch and backward segments at their end epoch. Fixed departure and arrival burns from the
+     * settings are used instead of decision values.
      *
      * @param x The decision vector to decode
      * @return Trajectory The Trajectory object decoded from the given decision vector
@@ -134,7 +169,7 @@ class SimsFlanaganProblem {
      * The trajectory must have the same number of segments and subsegments per segment as this problem. Each segment
      * seed is taken from the node this problem's segment direction propagates from, so any propagated trajectory (e.g.
      * an all-forward ballistic guess) can be encoded regardless of its own segment directions. Values outside the
-     * problem bounds encode outside [0, 1].
+     * problem bounds encode outside [0, 1]. Fixed departure and arrival burns are not encoded.
      *
      * @param trajectory The Trajectory object to encode
      * @return DoubleVector The decision vector encoded from the given Trajectory object
@@ -168,7 +203,7 @@ class SimsFlanaganProblem {
     std::size_t _nDecisions;           //!< The total number of decision variables for the trajectory
 
     /**
-     * @brief Get the index of the first junction burn in the decision vector
+     * @brief Get the index of the first junction burn in the decision vector (the end of the per-segment block)
      *
      * @return std::size_t The index of the first junction burn in the decision vector
      */
@@ -178,7 +213,7 @@ class SimsFlanaganProblem {
      * @brief Decode a burn from three normalized decision values
      *
      * @param x The decision vector
-     * @param idx The index of the burn's first component
+     * @param idx The index of the burn's first component (x[idx + 2] must exist)
      * @return DeltaV The decoded burn
      */
     DeltaV decode_burn_from_decision_vector(const DoubleVector& x, std::size_t idx) const;
@@ -188,7 +223,7 @@ class SimsFlanaganProblem {
      *
      * @param burn The burn to encode
      * @param x The decision vector to write into
-     * @param idx The index of the burn's first component
+     * @param idx The index of the burn's first component (x[idx + 2] must exist)
      */
     void encode_burn_into_decision_vector(const DeltaV& burn, DoubleVector& x, std::size_t idx) const;
 };

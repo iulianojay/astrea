@@ -44,6 +44,9 @@ enum class BurnPurpose {
 
 /**
  * @brief Get a short human-readable name for a burn purpose
+ *
+ * @param purpose The burn purpose
+ * @return std::string The name, e.g. "plane change" ("unknown" for an out-of-range value)
  */
 std::string to_string(BurnPurpose purpose);
 
@@ -62,6 +65,9 @@ struct ImpulsiveBurn {
 
 /**
  * @brief Describe a burn: its purpose, plus "(limited)" when it was clipped to the per-burn delta-v limit
+ *
+ * @param burn The burn to describe
+ * @return std::string The description, e.g. "shape change (limited)"
  */
 std::string describe_burn(const ImpulsiveBurn& burn);
 
@@ -95,48 +101,81 @@ class ImpulsiveTransfer {
      */
     ImpulsiveTransfer(std::string name, const GravParam& mu, std::vector<CoastArc> coasts, std::vector<ImpulsiveBurn> burns);
 
+    /**
+     * @brief Get the description of the transfer strategy
+     * @return const std::string& The transfer name
+     */
     const std::string& get_name() const { return _name; }
+
+    /**
+     * @brief Get the gravitational parameter of the central body
+     * @return const GravParam& The gravitational parameter
+     */
     const GravParam& get_mu() const { return _mu; }
+
+    /**
+     * @brief Get the burns, in time order
+     * @return const std::vector<ImpulsiveBurn>& The burns
+     */
     const std::vector<ImpulsiveBurn>& get_burns() const { return _burns; }
+
+    /**
+     * @brief Get the coast arcs, in time order (one more than burns)
+     * @return const std::vector<CoastArc>& The coast arcs
+     */
     const std::vector<CoastArc>& get_coasts() const { return _coasts; }
 
     /**
-     * @brief The sum of the burn magnitudes
+     * @brief Get the sum of the burn magnitudes
+     *
+     * @return Velocity The total delta-v
      */
     Velocity get_total_delta_v() const;
 
     /**
-     * @brief The time from the initial state to the final state
+     * @brief Get the time from the initial state to the final state (the sum of the coast durations)
+     *
+     * @return Time The transfer duration
      */
     Time get_duration() const;
 
     /**
-     * @brief The state at the start of the first coast
+     * @brief Get the state at the start of the first coast
+     *
+     * @return astro::State The initial state and its epoch
      */
     astro::State get_initial_state() const;
 
     /**
-     * @brief The state at the end of the last coast
+     * @brief Get the state at the end of the last coast, propagated analytically (two-body)
+     *
+     * @return astro::State The final state and its epoch
+     * @throws std::invalid_argument If the last coast does not start on a closed orbit
      */
     astro::State get_final_state() const;
 
     /**
      * @brief Sample the transfer analytically (two-body), including the states either side of every burn
      *
+     * Each coast is sampled from its start every step, and its end is always included.
+     *
      * @param step The sampling interval along each coast
      * @return astro::StateHistory The sampled states, in epoch order
+     * @throws std::invalid_argument If step is not positive, or a coast does not start on a closed orbit
      */
     astro::StateHistory sample_states(const Time& step) const;
 
     /**
      * @brief Inverse transform: express the transfer in the shared trajectory format
      *
-     * Every coast with non-zero duration becomes one forward ballistic arc, in its own segment, with analytic
-     * (two-body) boundary states. Every burn becomes an impulse at the matching boundary; burns separated by a
-     * zero-length coast are at the same place and time, so they are summed into one impulse.
+     * Every coast longer than 1 ms becomes one forward ballistic arc, in its own segment, with analytic (two-body)
+     * boundary states; shorter coasts are treated as instantaneous. Every burn becomes an impulse at the matching
+     * boundary; burns within 1 ms of each other are at the same place and time, so they are summed into one impulse
+     * whose label joins their descriptions.
      *
      * @return hermes::Trajectory The shared trajectory
-     * @throws std::invalid_argument If the transfer has no coast with non-zero duration
+     * @throws std::invalid_argument If the transfer has no coast longer than 1 ms, a coast does not start on a closed
+     * orbit, or the resulting arcs and impulses are rejected by hermes::Trajectory
      */
     hermes::Trajectory convert_to_trajectory() const;
 

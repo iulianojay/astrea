@@ -10,6 +10,10 @@
  * of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. You should
  * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
  */
+
+// Sims-Flanagan optimization example: a LEO-to-GEO transfer posed as a pagmo problem, seeded with a ballistic guess,
+// and plotted before and after optimization.
+
 #include <filesystem>
 
 #include <pagmo/algorithm.hpp>
@@ -38,6 +42,13 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
+/**
+ * @brief Build a circular, equatorial orbit state at zero true anomaly
+ *
+ * @param radius The orbit radius
+ * @param mu The gravitational parameter of the central body
+ * @return Cartesian<frames::primary> The state on the +x axis moving in +y at circular speed
+ */
 Cartesian<frames::primary> build_circular_equatorial_orbit(const Distance& radius, const GravParam& mu)
 {
     return { radius, 0.0 * km, 0.0 * km, 0.0 * km / s, sqrt(mu / radius), 0.0 * km / s };
@@ -45,9 +56,16 @@ Cartesian<frames::primary> build_circular_equatorial_orbit(const Distance& radiu
 
 } // namespace
 
+/**
+ * @brief Run the Sims-Flanagan optimization example
+ *
+ * @return int 0 on success
+ */
 int main()
 {
-    // Setup
+    // ---------------------------------------------------------------------------------------------------------------
+    // Dynamics: J2 mean-element dynamics and a default spacecraft
+    // ---------------------------------------------------------------------------------------------------------------
     astro::Integrator integrator;
     astro::J2MeanVop eoms;
     integrator.set_equations_of_motion(eoms);
@@ -57,7 +75,9 @@ int main()
     astro::Spacecraft sat;
     astro::Vehicle vehicle{ sat };
 
-    // Problem settings
+    // ---------------------------------------------------------------------------------------------------------------
+    // Problem: 7000 km circular equatorial orbit to GEO within one day, 3 segments x 5 subsegments
+    // ---------------------------------------------------------------------------------------------------------------
     astro::Date epoch               = J2000;
     Time initialPropTime            = days(1);
     const auto mu                   = astro::get_mu<astro::planets::Earth>();
@@ -79,7 +99,9 @@ int main()
                                    .targetCartesian        = build_circular_equatorial_orbit(42164.0 * km, mu) };
     SimsFlanaganProblem problem(settings);
 
-    // Build problem, and algorithm
+    // ---------------------------------------------------------------------------------------------------------------
+    // Optimizer: NSGA-II, seeded with a ballistic trajectory after a single prograde departure burn
+    // ---------------------------------------------------------------------------------------------------------------
     pagmo::problem pagmoProblem{ problem };
     pagmo::algorithm algo{ pagmo::nsga2() };
 
@@ -93,7 +115,7 @@ int main()
     const DoubleVector guess = problem.encode_trajectory(ballisticTrajectory);
     pop.set_x(0, guess);
 
-    // Evolve the population
+    // Evolve the population (the evolution loop is disabled, so the guess is reported as-is)
     std::cout << "Evolving population..." << std::endl;
     const std::size_t nEvolutions = 10;
     // for (std::size_t ii = 0; ii < nEvolutions; ++ii) {
@@ -102,7 +124,9 @@ int main()
     // }
     // std::cout << std::endl;
 
-    // Repropagate the best solution and the guess
+    // ---------------------------------------------------------------------------------------------------------------
+    // Results: report every individual and pick the lowest delta-v one
+    // ---------------------------------------------------------------------------------------------------------------
     const auto& f      = pop.get_f();
     const auto& x      = pop.get_x();
     std::size_t idx    = 0;
@@ -120,11 +144,14 @@ int main()
     }
     Trajectory trajectory = problem.decode_decision_vector(x[idx]);
 
+    // Grey references: one day of the departure and target orbits, sampled every minute for smooth plots
     integrator.switch_fixed_timestep(true, 1.0 * mp_units::si::minute);
     const auto initialOrbitHistory = integrator.propagate(initialState, initialPropTime, vehicle);
     const auto finalOrbitHistory   = integrator.propagate(targetState, initialPropTime, vehicle);
 
-    // Plot and save
+    // ---------------------------------------------------------------------------------------------------------------
+    // Plots: the ballistic guess and the optimized trajectory
+    // ---------------------------------------------------------------------------------------------------------------
     std::filesystem::path outputDir = std::string(_HERMES_ROOT_) + "/results/sims-flanagan-test";
     std::filesystem::create_directories(outputDir);
     std::filesystem::path guessPath    = outputDir / "guess.png";

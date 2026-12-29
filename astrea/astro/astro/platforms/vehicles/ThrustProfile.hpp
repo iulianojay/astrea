@@ -49,41 +49,61 @@ struct ThrustInterval {
 class ThrustProfile {
   public:
     /**
-     * @brief Construct an empty (no thrust) profile
+     * @brief Construct an empty profile that never thrusts
      */
     ThrustProfile() = default;
 
     /**
      * @brief Construct a profile from its intervals
      *
+     * Intervals are sorted by start epoch before validation. Intervals may touch (one ending exactly when the next
+     * starts) but not overlap.
+     *
      * @param intervals The thrust intervals, in any order
-     * @throws std::invalid_argument If an interval ends before it starts, has a negative acceleration or a non-unit
-     * direction, or if intervals overlap
+     * @throws std::invalid_argument If an interval ends before it starts, has a negative acceleration, or has a
+     * direction whose norm differs from one by more than 1e-9, or if any two intervals overlap
      */
     explicit ThrustProfile(std::vector<ThrustInterval> intervals);
 
     /**
-     * @brief The intervals, sorted by start epoch
+     * @brief Get the intervals, sorted by start epoch
+     *
+     * @return const std::vector<ThrustInterval>& The intervals, sorted by start epoch
      */
     const std::vector<ThrustInterval>& get_intervals() const { return _intervals; }
 
     /**
-     * @brief Whether the profile has no intervals
+     * @brief Check whether the profile has no intervals
+     *
+     * @return bool True if the profile has no intervals (never thrusts)
      */
     bool is_empty() const { return _intervals.empty(); }
 
     /**
-     * @brief The interval containing an epoch (start and end inclusive; the earlier interval wins at a shared edge)
+     * @brief Find the interval containing an epoch
+     *
+     * Start and end epochs are inclusive; when two intervals share an edge, the earlier interval is returned.
+     *
+     * @param epoch The epoch to look up
+     * @return std::optional<ThrustInterval> The interval containing the epoch, or std::nullopt if there is none
      */
     std::optional<ThrustInterval> find_interval_at_epoch(const Date& epoch) const;
 
     /**
-     * @brief The thrust acceleration in the local RIC frame at an epoch (zero outside every interval)
+     * @brief Get the thrust acceleration in the local RIC frame at an epoch
+     *
+     * @param epoch The epoch at which to evaluate the profile
+     * @return AccelerationVector<frames::dynamic::ric> The thrust acceleration in the local RIC frame, or a zero vector
+     * if the epoch is outside every interval
      */
     AccelerationVector<frames::dynamic::ric> get_acceleration_at_epoch(const Date& epoch) const;
 
     /**
-     * @brief The delta-v delivered by the whole profile (sum of acceleration times duration)
+     * @brief Get the delta-v delivered by the whole profile
+     *
+     * Computed as the sum of acceleration magnitude times duration over all intervals; mass depletion is ignored.
+     *
+     * @return Velocity The total delta-v of the profile
      */
     Velocity get_total_delta_v() const;
 

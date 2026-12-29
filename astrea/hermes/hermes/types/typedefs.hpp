@@ -1,7 +1,7 @@
 /**
  * @file typedefs.hpp
  * @author Jay Iuliano (iuliano.jay@gmail.com)
- * @brief Header file for the hermes module
+ * @brief Common type aliases for the hermes module
  * @date 2026-04-24
  *
  * @copyright Copyright (c) 2026 Jay Iuliano
@@ -28,12 +28,14 @@ namespace hermes {
 
 /**
  * @brief A type alias for an optional reference.
+ *
+ * @tparam T The referenced type
  */
 template <typename T>
 using OptionalRef = std::optional<std::reference_wrapper<T>>;
 
 /**
- * @brief A type alias for a vector of doubles.
+ * @brief A type alias for a vector of doubles, matching pagmo's decision and fitness vectors.
  */
 using DoubleVector = pagmo::vector_double;
 

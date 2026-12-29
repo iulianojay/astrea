@@ -29,13 +29,16 @@ class DeltaV; // forward declaration for operator+/-
 
 /**
  * @brief A class representing the state of the trajectory at a given point in time
+ *
+ * Wraps an astro::State and gives it a unique identifier so it can be looked up within a trajectory. Burns are applied
+ * with operator+ and undone with operator-, which keep the position and epoch and change only the velocity.
  */
 class State {
   public:
     /**
      * @brief Construct a new State object
      *
-     * @param state The state of the trajectory at a given point in time
+     * @param state The state of the trajectory at a given point in time (default-constructed if omitted)
      */
     State(const astro::State& state = {});
 
@@ -61,13 +64,16 @@ class State {
     /**
      * @brief Get the state of the trajectory at a given point in time as a Cartesian state vector
      *
-     * @return const astro::Cartesian<astro::frames::primary>& The state of the trajectory at a given point in time as a Cartesian state vector
+     * The stored element set is converted on every call, so callers that need it repeatedly should keep a copy.
+     *
+     * @return astro::Cartesian<astro::frames::primary> The state as a Cartesian state vector in the primary frame
      */
     astro::Cartesian<astro::frames::primary> get_cartesian() const;
 
     /**
      * @brief Apply an impulsive burn, adding the delta-v to the velocity.
      *
+     * The result is a new State with a new unique identifier.
      * @param burn The burn to apply
      * @return State The post-burn state at the same epoch
      */
@@ -75,7 +81,7 @@ class State {
 
     /**
      * @brief Undo an impulsive burn, subtracting the delta-v from the velocity.
-     * Used when propagating backward in time through a burn node.
+     * Used when propagating backward in time through a burn node. The result is a new State with a new unique identifier.
      *
      * @param burn The burn to undo
      * @return State The pre-burn state at the same epoch

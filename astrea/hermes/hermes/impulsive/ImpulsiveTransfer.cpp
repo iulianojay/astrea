@@ -31,9 +31,18 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
-// Coasts this short are treated as instantaneous (they match the shared trajectory's boundary tolerance)
+//! Coasts this short are treated as instantaneous (they match the shared trajectory's boundary tolerance)
 const Time MIN_ARC_DURATION = 1.0 * ms;
 
+/**
+ * @brief Propagate a coast analytically (two-body) from its initial state
+ *
+ * @param coast The coast to propagate
+ * @param dt The time since the start of the coast
+ * @param mu The gravitational parameter of the central body
+ * @return astro::Cartesian<astro::frames::primary> The state dt after the start of the coast
+ * @throws std::invalid_argument If the coast does not start on a closed orbit
+ */
 astro::Cartesian<astro::frames::primary> compute_coast_state_after(const CoastArc& coast, const Time& dt, const GravParam& mu)
 {
     const Conic conic        = Conic::build_from_state(coast.initialState, mu);
@@ -106,6 +115,7 @@ astro::StateHistory ImpulsiveTransfer::sample_states(const Time& step) const
 {
     if (step <= Time::zero()) { throw std::invalid_argument("Sampling step must be positive."); }
 
+
     astro::StateHistory history;
     for (const auto& coast : _coasts) {
         // Number of whole steps along the coast; the end of the coast is always included
@@ -120,6 +130,7 @@ astro::StateHistory ImpulsiveTransfer::sample_states(const Time& step) const
 
 hermes::Trajectory ImpulsiveTransfer::convert_to_trajectory() const
 {
+    // Instantaneous coasts become arc boundaries rather than zero-length arcs
     std::vector<Arc> arcs;
     for (const auto& coast : _coasts) {
         if (coast.duration <= MIN_ARC_DURATION) { continue; }

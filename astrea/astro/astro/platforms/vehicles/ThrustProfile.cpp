@@ -37,9 +37,11 @@ const Unitless UNIT_DIRECTION_TOLERANCE = 1.0e-9 * one;
 ThrustProfile::ThrustProfile(std::vector<ThrustInterval> intervals) :
     _intervals(std::move(intervals))
 {
+    // Sort first so the overlap check only needs to compare each interval with its predecessor
     std::sort(_intervals.begin(), _intervals.end(), [](const ThrustInterval& lhs, const ThrustInterval& rhs) {
         return lhs.start - rhs.start < Time::zero();
     });
+
     for (std::size_t ii = 0; ii < _intervals.size(); ++ii) {
         const ThrustInterval& interval = _intervals[ii];
         if (interval.end - interval.start < Time::zero()) {
@@ -51,6 +53,7 @@ ThrustProfile::ThrustProfile(std::vector<ThrustInterval> intervals) :
         if (mp_units::abs(interval.direction.norm() - 1.0 * one) > UNIT_DIRECTION_TOLERANCE) {
             throw std::invalid_argument("Thrust direction must be a unit vector.");
         }
+        // Touching intervals (start == previous end) are allowed
         if (ii > 0 && interval.start - _intervals[ii - 1].end < Time::zero()) {
             throw std::invalid_argument("Thrust intervals overlap.");
         }
@@ -59,6 +62,7 @@ ThrustProfile::ThrustProfile(std::vector<ThrustInterval> intervals) :
 
 std::optional<ThrustInterval> ThrustProfile::find_interval_at_epoch(const Date& epoch) const
 {
+    // Intervals are sorted, so the first match is the earliest one at a shared edge
     for (const auto& interval : _intervals) {
         if (epoch - interval.start >= Time::zero() && interval.end - epoch >= Time::zero()) { return interval; }
     }

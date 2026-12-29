@@ -33,15 +33,24 @@ using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::min;
 using mp_units::si::unit_symbols::s;
 
+/**
+ * @brief Fixture building a two-segment Sims-Flanagan trajectory (forward then backward) for plotting tests
+ */
 class PlottingTest : public SimsFlanaganFixture {
   public:
-    const Time segmentDuration = 30.0 * min;
+    const Time segmentDuration = 30.0 * min; //!< Duration of each segment
 
-    const DeltaV departure{ 0.02 * km / s, 0.0 * km / s, 0.0 * km / s };
-    const DeltaV internal{ 0.0 * km / s, 0.01 * km / s, 0.0 * km / s };
-    const DeltaV junction{ 0.0 * km / s, 0.0 * km / s, -0.01 * km / s };
+    const DeltaV departure{ 0.02 * km / s, 0.0 * km / s, 0.0 * km / s }; //!< Departure burn
+    const DeltaV internal{ 0.0 * km / s, 0.01 * km / s, 0.0 * km / s };  //!< Internal burn within segment 0
+    const DeltaV junction{ 0.0 * km / s, 0.0 * km / s, -0.01 * km / s }; //!< Burn at the junction between segments
 
-    // Segment 0 has one non-zero internal burn, segment 1 has none; the arrival burn is zero
+    /**
+     * @brief Build the Sims-Flanagan settings: segment 0 has one non-zero internal burn, segment 1 has none, and the
+     * arrival burn is zero
+     *
+     * @param seed1 The seed (final) state of the backward segment 1
+     * @return TrajectorySettings The two-segment trajectory settings
+     */
     TrajectorySettings settings(const State& seed1) const
     {
         return TrajectorySettings{
@@ -58,7 +67,14 @@ class PlottingTest : public SimsFlanaganFixture {
         };
     }
 
-    // Seed for the backward segment that makes the junction continuous
+    /**
+     * @brief Compute the seed for the backward segment that makes the junction continuous
+     *
+     * Flies segment 0 forward, then flies segment 1 forward from its end through the junction burn; the resulting final
+     * state, used as the backward seed, propagates back onto the end of segment 0.
+     *
+     * @return State The seed (final) state for segment 1
+     */
     State compute_continuous_backward_seed()
     {
         hermes::sims_flanagan::Trajectory forwardOnly(settings(leo()));
@@ -75,6 +91,12 @@ class PlottingTest : public SimsFlanaganFixture {
         return second.get_final_node().get_state_out();
     }
 
+    /**
+     * @brief Propagate the Sims-Flanagan trajectory and convert it to the shared trajectory format
+     *
+     * @param seed1 The seed (final) state of the backward segment 1
+     * @return hermes::Trajectory The shared trajectory
+     */
     hermes::Trajectory build_shared_trajectory(const State& seed1)
     {
         hermes::sims_flanagan::Trajectory trajectory(settings(seed1));
@@ -84,6 +106,13 @@ class PlottingTest : public SimsFlanaganFixture {
 };
 
 
+/**
+ * @brief Run all tests in this file
+ *
+ * @param argc Argument count
+ * @param argv Argument values
+ * @return int The gtest result code
+ */
 int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);

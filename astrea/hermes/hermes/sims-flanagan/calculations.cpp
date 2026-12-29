@@ -23,6 +23,13 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
+/**
+ * @brief Add the position and velocity mismatch between two states to a running total
+ *
+ * @param violations The running totals to add the mismatch magnitudes to
+ * @param lhs The first state to compare
+ * @param rhs The second state to compare
+ */
 void accumulate_state_mismatch(
     ContinuityViolations& violations,
     const astro::Cartesian<astro::frames::primary>& lhs,
@@ -39,6 +46,8 @@ ContinuityViolations compute_continuity_violations(const Trajectory& trajectory)
 {
     ContinuityViolations violations{ .positionViolation = 0.0 * km, .velocityViolation = 0.0 * km / s };
     const auto& segments = trajectory.get_segments();
+
+    // Junction ii joins the last node of segment ii to the first node of segment ii + 1
     for (std::size_t ii = 0; ii + 1 < segments.size(); ++ii) {
         accumulate_state_mismatch(
             violations,
@@ -66,12 +75,14 @@ DeltaVCosts compute_total_delta_v(const Trajectory& trajectory)
     const Velocity initialBurnDV = trajectory.get_initial_burn().get_delta_v().norm();
     const Velocity finalBurnDV   = trajectory.get_final_burn().get_delta_v().norm();
 
+    // Departure and arrival, then the internal burns of every segment, then the junction burns
     Velocity totalDeltaV = initialBurnDV + finalBurnDV;
     for (const auto& segment : trajectory.get_segments()) {
         for (const auto& burn : segment.get_burns()) {
             totalDeltaV += burn.get_delta_v().norm();
         }
     }
+
     for (const auto& burn : trajectory.get_burns()) {
         totalDeltaV += burn.get_delta_v().norm();
     }

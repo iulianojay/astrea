@@ -37,9 +37,16 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
-constexpr std::size_t N_SEGMENTS                              = 4;
-constexpr std::size_t N_SUBSEGMENTS                           = 12;
-const std::vector<bool> SEGMENT_DIRECTIONS                    = { true, true, false, false };
+//! Number of segments
+constexpr std::size_t N_SEGMENTS = 4;
+
+//! Subsegments per segment
+constexpr std::size_t N_SUBSEGMENTS = 12;
+
+//! Forward (true) / backward (false) per segment
+const std::vector<bool> SEGMENT_DIRECTIONS = { true, true, false, false };
+
+//! Position offsets added to each segment's seed in the perturbed copy, so junctions visibly mismatch
 const std::vector<RadiusVector<frames::primary>> SEED_OFFSETS = {
     { 0.0 * km, 0.0 * km, 0.0 * km },
     { 250.0 * km, -150.0 * km, 100.0 * km },
@@ -47,6 +54,13 @@ const std::vector<RadiusVector<frames::primary>> SEED_OFFSETS = {
     { 150.0 * km, 250.0 * km, 200.0 * km },
 };
 
+/**
+ * @brief Build a circular orbit state at zero right ascension and true anomaly
+ *
+ * @param radius The orbit radius
+ * @param inclination The orbit inclination, in radians
+ * @return Cartesian<frames::primary> The state on the +x axis at circular speed, tilted out of the equator
+ */
 Cartesian<frames::primary> build_inclined_circular_orbit(const Distance& radius, double inclination)
 {
     const GravParam mu   = get_mu<frames::primary.origin>();
@@ -54,6 +68,15 @@ Cartesian<frames::primary> build_inclined_circular_orbit(const Distance& radius,
     return { radius, 0.0 * km, 0.0 * km, 0.0 * km / s, speed * std::cos(inclination), speed * std::sin(inclination) };
 }
 
+/**
+ * @brief Build Sims-Flanagan settings that reproduce a chain of nodes and burns
+ *
+ * @param nodeStatesIn The state arriving at every node (before its burn), N_SEGMENTS * N_SUBSEGMENTS + 1 of them
+ * @param nodeBurns The burn at every node, one per node
+ * @param segmentDuration The duration of every segment
+ * @param perturbSeeds Whether to offset each segment's seed position by SEED_OFFSETS
+ * @return TrajectorySettings The segment settings, seeds and burns
+ */
 TrajectorySettings
     build_settings(const std::vector<hermes::sims_flanagan::State>& nodeStatesIn, const std::vector<DeltaV>& nodeBurns, const Time& segmentDuration, bool perturbSeeds)
 {
@@ -82,6 +105,12 @@ TrajectorySettings
     return settings;
 }
 
+/**
+ * @brief Print the junction mismatches and total delta-v of a propagated trajectory
+ *
+ * @param name The label printed before the report
+ * @param trajectory The propagated Sims-Flanagan trajectory
+ */
 void print_continuity_report(const std::string& name, const Trajectory& trajectory)
 {
     const auto continuity = compute_continuity_violations(trajectory);
@@ -93,8 +122,16 @@ void print_continuity_report(const std::string& name, const Trajectory& trajecto
 
 } // namespace
 
+/**
+ * @brief Run the plotting example
+ *
+ * @return int 0 on success
+ */
 int main()
 {
+    // ---------------------------------------------------------------------------------------------------------------
+    // Dynamics: two-body, default spacecraft
+    // ---------------------------------------------------------------------------------------------------------------
     TwoBody eom;
     Integrator integrator;
     integrator.set_equations_of_motion(eom);
@@ -107,6 +144,10 @@ int main()
     const Time segmentDuration = totalTime / N_SEGMENTS;
     const Time nodeSpacing     = segmentDuration / N_SUBSEGMENTS;
     const Velocity burnSize    = 0.03 * km / s;
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Reference chain of nodes and burns
+    // ---------------------------------------------------------------------------------------------------------------
 
     // Chain node to node with a burn at every node, so the reference trajectory is continuous by construction. Burns
     // are half prograde, half radially outward, so they raise the orbit while standing clear of the track in the plots.
@@ -131,6 +172,9 @@ int main()
         integrator.propagate((nodeStatesIn.back() + nodeBurns.back()).get_state(), referenceTime, vehicle),
     };
 
+    // ---------------------------------------------------------------------------------------------------------------
+    // Sims-Flanagan plots: continuous seeds, then perturbed seeds
+    // ---------------------------------------------------------------------------------------------------------------
     const std::filesystem::path outputDir = std::filesystem::path(_HERMES_ROOT_) / "results" / "sims-flanagan-plot-example";
     std::filesystem::create_directories(outputDir);
 
@@ -155,6 +199,10 @@ int main()
         { .title = "4 segments x 12 subsegments (fwd, fwd, bwd, bwd) - perturbed seeds", .references = references, .maxArrowFraction = 0.05 }
     );
     print_continuity_report("Perturbed seeds", perturbed);
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Impulsive plots: LEO to GEO, unlimited and with a per-burn limit
+    // ---------------------------------------------------------------------------------------------------------------
 
     // The impulsive planner writes the same shared format, so the same plotter draws it
     const auto leo = build_inclined_circular_orbit(6678.0 * km, 28.5 * std::numbers::pi / 180.0);

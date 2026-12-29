@@ -67,25 +67,60 @@ class QLawTransfer {
         bool converged
     );
 
+    /**
+     * @brief Get the description of the solve
+     * @return const std::string& The element set and targeted elements
+     */
     const std::string& get_name() const { return _name; }
+
+    /**
+     * @brief Get the state the solve started from
+     * @return const astro::State& The initial state
+     */
     const astro::State& get_initial_state() const { return _initialState; }
+
+    /**
+     * @brief Get the state the solve ended at
+     * @return const astro::State& The final state
+     */
     const astro::State& get_final_state() const { return _finalState; }
+
+    /**
+     * @brief Get the thrust acceleration used whenever thrust was on
+     * @return const Acceleration& The thrust acceleration
+     */
     const Acceleration& get_thrust_acceleration() const { return _thrustAcceleration; }
+
+    /**
+     * @brief Get the control steps the solve flew
+     * @return const std::vector<QLawControlStep>& The control steps, in time order
+     */
     const std::vector<QLawControlStep>& get_steps() const { return _steps; }
+
+    /**
+     * @brief Check whether the solve reached the target
+     * @return bool True if every targeted element reached its tolerance before the maximum duration
+     */
     bool is_converged() const { return _converged; }
 
     /**
-     * @brief The time from the initial state to the final state
+     * @brief Compute the time from the initial state to the final state
+     *
+     * @return Time The transfer duration, including coasts
      */
     Time get_duration() const;
 
     /**
-     * @brief The total time spent thrusting
+     * @brief Compute the total time spent thrusting
+     *
+     * @return Time The summed duration of every step with thrust on
      */
     Time get_thrusting_time() const;
 
     /**
-     * @brief The delta-v delivered (thrust acceleration times thrusting time)
+     * @brief Compute the delta-v delivered
+     *
+     * @return Velocity The total delta-v, thrust acceleration times thrusting time (constant mass)
      */
     Velocity get_total_delta_v() const;
 
@@ -94,6 +129,8 @@ class QLawTransfer {
      *
      * The arc is ballistic when thrust was never on. Re-flying it with the integrator and spacecraft used for the solve
      * reproduces the final state.
+     *
+     * @return hermes::Trajectory A single-arc trajectory in the shared format, with source "qlaw"
      */
     hermes::Trajectory convert_to_trajectory() const;
 

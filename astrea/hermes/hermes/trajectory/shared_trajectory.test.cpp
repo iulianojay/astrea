@@ -33,14 +33,32 @@ using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::min;
 using mp_units::si::unit_symbols::s;
 
+/**
+ * @brief Fixture building a two-arc shared trajectory (forward then backward) with departure and midcourse impulses
+ */
 class SharedTrajectoryTest : public SimsFlanaganFixture {
   public:
+    //! Departure impulse, applied at boundary 0
     const astro::VelocityVector<astro::frames::primary> departure{ 0.02 * km / s, 0.0 * km / s, 0.0 * km / s };
+    //! Midcourse impulse, applied at boundary 1
     const astro::VelocityVector<astro::frames::primary> midcourse{ 0.0 * km / s, 0.01 * km / s, -0.01 * km / s };
 
+    /**
+     * @brief Get the LEO state at the fixture epoch, before the departure impulse
+     *
+     * @return astro::State The starting state
+     */
     astro::State start() const { return astro::State{ leoCartesian, epoch }; }
 
-    // Departure impulse, a 20 minute forward arc, a midcourse impulse, then a 30 minute backward-computed arc
+    /**
+     * @brief Build the arcs: departure impulse, a 20 minute forward arc, a midcourse impulse, then a 30 minute
+     * backward-computed arc
+     *
+     * Both arcs are propagated forward with the fixture integrator, so they are dynamically consistent and continuous
+     * once the impulses are applied.
+     *
+     * @return std::vector<Arc> The two arcs, in time order
+     */
     std::vector<Arc> arcs()
     {
         const astro::State firstStart  = hermes::apply_delta_v(start(), departure);
@@ -51,6 +69,12 @@ class SharedTrajectoryTest : public SimsFlanaganFixture {
                  Arc{ .initialState = secondStart, .finalState = secondEnd, .segment = 1, .direction = PropagationDirection::BACKWARD } };
     }
 
+    /**
+     * @brief Build the impulses matching arcs(), deliberately out of boundary order
+     *
+     * @param arcs The arcs returned by arcs()
+     * @return std::vector<Impulse> The midcourse impulse followed by the departure impulse
+     */
     std::vector<Impulse> impulses(const std::vector<Arc>& arcs) const
     {
         return { Impulse{ .epoch = arcs[1].get_start(), .deltaV = midcourse, .label = "midcourse" },
@@ -59,6 +83,13 @@ class SharedTrajectoryTest : public SimsFlanaganFixture {
 };
 
 
+/**
+ * @brief Run all tests in this file
+ *
+ * @param argc Argument count
+ * @param argv Argument values
+ * @return int The gtest result code
+ */
 int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);
