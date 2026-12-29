@@ -208,10 +208,5 @@ RoundTripReport check_round_trip(const Trajectory& trajectory, astro::Integrator
     return report;
 }
 
-Time snap_duration_to_date_resolution(const astro::Date& start, const Time& duration)
-{
-    return (start + duration) - start;
-}
-
 } // namespace hermes
 } // namespace astrea

@@ -43,6 +43,32 @@ int main(int argc, char** argv)
 }
 
 
+TEST_F(DateTest, ArithmeticIsExactToTheNanosecond)
+{
+    // A double Julian date near 2020 only resolves ~40 us, so this round trip used to miss by tens of microseconds
+    const Date date("2020-06-15 03:17:42.123456");
+    const Time step = 81.0123456789 * s;
+    EXPECT_NEAR(((date + step) - date).numerical_value_in(s), step.numerical_value_in(s), 1.0e-9);
+
+    // One nanosecond is enough to order and distinguish two dates
+    const Date later = date + 1.0e-9 * s;
+    EXPECT_LT(date, later);
+    EXPECT_NE(date, later);
+    EXPECT_EQ(later - 1.0e-9 * s, date);
+}
+
+TEST_F(DateTest, RepeatedSteppingDoesNotDrift)
+{
+    // Each step rounds to the nearest nanosecond, so a thousand steps drift by at most half a microsecond
+    const Date start("2020-06-15 03:17:42");
+    const Time step = 81.0123456789 * s;
+    Date date       = start;
+    for (int ii = 0; ii < 1000; ++ii) {
+        date += step;
+    }
+    EXPECT_NEAR((date - start).numerical_value_in(s), 1000.0 * step.numerical_value_in(s), 5.0e-7);
+}
+
 TEST_F(DateTest, EpochToJulianDate) { ASSERT_EQ(epoch_to_julian_date("2000-01-01 12:00:00.0"), J2000); }
 
 TEST_F(DateTest, EpochToJulianDateCustomFormat)

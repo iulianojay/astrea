@@ -26,8 +26,6 @@
 
 #include <astro/utilities/conversions.hpp>
 
-#include <hermes/trajectory/propagation.hpp>
-
 namespace astrea {
 namespace hermes {
 namespace thrust_arcs {
@@ -409,7 +407,7 @@ ThrustArcTransfer solve_thrust_arc_transfer(
         Time step = isThrusting ?
                         std::min({ settings.controlStepOrbitFraction * period, untilFirstExit, largestNeed / thrustAcceleration }) :
                         std::min(untilNextEntry, period);
-        step = snap_duration_to_date_resolution(state.get_epoch(), std::min(std::max(step, MIN_THRUST_STEP), remaining));
+        step      = std::min(std::max(step, MIN_THRUST_STEP), remaining);
 
         const RicDirection direction =
             isThrusting ? RicDirection{ radial / blendedMagnitude, inTrack / blendedMagnitude, crossTrack / blendedMagnitude } :
