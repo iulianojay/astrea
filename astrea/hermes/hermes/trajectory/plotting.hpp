@@ -98,6 +98,7 @@ struct TrajectoryPlotSettings {
     double maxArrowFraction    = 0.10; //!< Length of the largest burn arrow as a fraction of the plotted extent
     double minArrowFraction    = 0.02; //!< Floor on the length of any non-zero burn arrow, so small burns stay visible
     double thrustArrowFraction = 0.05; //!< Length of the strongest thrust arrow as a fraction of the plotted extent
+    std::size_t maxThrustArrows = 100; //!< At most this many thrust arrows are drawn, evenly spaced through the intervals
     Distance minJunctionGap = 1.0 * mp_units::si::unit_symbols::km; //!< Boundary mismatches smaller than this are not drawn
 };
 
@@ -124,7 +125,7 @@ TrajectoryPlotData build_plot_data(
  * id) has its own colour; forward segments are solid lines and backward segments are dashed. Segment end points are
  * drawn as large squares and the boundaries between arcs within a segment as dots, both ringed in black. Burns are red
  * arrows whose lengths are proportional to their magnitudes. Thrust directions on thrusting arcs are orange arrows at
- * the middle of each constant-thrust interval, sized by thrust acceleration. Junction position mismatches are black
+ * the middle of each constant-thrust interval (thinned to at most maxThrustArrows), sized by thrust acceleration. Junction position mismatches are black
  * dotted lines. Reference histories are thin grey lines and the central body is a black dot at the origin.
  *
  * @param data The drawable content of the trajectory

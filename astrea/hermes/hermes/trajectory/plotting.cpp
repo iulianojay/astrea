@@ -203,8 +203,13 @@ void draw_trajectory_view(const matplot::axes_handle& ax, const TrajectoryPlotDa
         }
         Coordinates tails;
         Coordinates vectors;
-        for (const auto& arrow : data.thrust) {
-            const Distance length = settings.thrustArrowFraction * extent * (arrow.acceleration / strongest);
+        // Long low-thrust solves have hundreds of intervals; draw an evenly spaced subset
+        const std::size_t stride = std::max<std::size_t>(
+            1, (data.thrust.size() + settings.maxThrustArrows - 1) / std::max<std::size_t>(1, settings.maxThrustArrows)
+        );
+        for (std::size_t ii = 0; ii < data.thrust.size(); ii += stride) {
+            const ThrustArrow& arrow = data.thrust[ii];
+            const Distance length    = settings.thrustArrowFraction * extent * (arrow.acceleration / strongest);
             tails.push_back(arrow.position);
             vectors.push_back(arrow.direction * length);
         }

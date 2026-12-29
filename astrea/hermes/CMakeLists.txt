@@ -168,6 +168,12 @@ set_target_properties(${PROJECT_NAME}_plot_example PROPERTIES OUTPUT_NAME ${PROJ
 target_include_directories(${PROJECT_NAME}_plot_example PUBLIC ${HERMES_DIRS})
 target_link_libraries(${PROJECT_NAME}_plot_example PUBLIC ${PROJECT_NAME}_shared)
 
+# Solver examples: every solver on a shared scenario, plotted through the shared trajectory
+add_executable(${PROJECT_NAME}_solver_examples ${HERMES_BASE}/drivers/solver_examples.cpp)
+set_target_properties(${PROJECT_NAME}_solver_examples PROPERTIES OUTPUT_NAME ${PROJECT_NAME}_solver_examples RUNTIME_OUTPUT_DIRECTORY ${CMAKE_INSTALL_PREFIX}/bin/hermes)
+target_include_directories(${PROJECT_NAME}_solver_examples PUBLIC ${HERMES_DIRS})
+target_link_libraries(${PROJECT_NAME}_solver_examples PUBLIC ${PROJECT_NAME}_shared)
+
 # Install headers
 install(
     DIRECTORY ${HERMES_BASE}
