@@ -19,6 +19,9 @@
  */
 #pragma once
 
+#include <hermes/edelbaum/EdelbaumTransfer.hpp>
+#include <hermes/edelbaum/analytic.hpp>
+#include <hermes/edelbaum/solver.hpp>
 #include <hermes/impulsive/planning.hpp>
 #include <hermes/qlaw/QLawTransfer.hpp>
 #include <hermes/qlaw/element_models.hpp>

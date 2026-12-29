@@ -36,6 +36,9 @@ set(HERMES_SOURCES
     ${HERMES_BASE}/trajectory/propagation.cpp
     ${HERMES_BASE}/trajectory/plotting.cpp
 
+    ${HERMES_BASE}/edelbaum/analytic.cpp
+    ${HERMES_BASE}/edelbaum/EdelbaumTransfer.cpp
+    ${HERMES_BASE}/edelbaum/solver.cpp
     ${HERMES_BASE}/impulsive/Conic.cpp
     ${HERMES_BASE}/impulsive/ImpulsiveTransfer.cpp
     ${HERMES_BASE}/impulsive/planning.cpp
@@ -67,6 +70,9 @@ set(HERMES_HEADERS
     ${HERMES_BASE}/trajectory/propagation.hpp
     ${HERMES_BASE}/trajectory/plotting.hpp
 
+    ${HERMES_BASE}/edelbaum/analytic.hpp
+    ${HERMES_BASE}/edelbaum/EdelbaumTransfer.hpp
+    ${HERMES_BASE}/edelbaum/solver.hpp
     ${HERMES_BASE}/impulsive/Conic.hpp
     ${HERMES_BASE}/impulsive/ImpulsiveTransfer.hpp
     ${HERMES_BASE}/impulsive/planning.hpp

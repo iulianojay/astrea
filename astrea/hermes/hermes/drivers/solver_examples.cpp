@@ -18,6 +18,7 @@
 //   2. Q-Law (classical)     - low-thrust spiral to the circular target
 //   3. Q-Law (equinoctial)   - low-thrust transfer to an eccentric target, coasting where thrust is ineffective
 //   4. Sims-Flanagan         - the impulsive and Q-Law solutions re-expressed as segments of impulses and coasts
+//   5. Edelbaum              - analytic yaw schedule to the circular target, flown with the same thrust as Q-Law
 
 #include <filesystem>
 #include <iomanip>
@@ -222,8 +223,27 @@ int main()
           build_sims_flanagan_version(results[2].trajectory, 4, 20, { true, true, false, false }, integrator, spacecraft, vehicle, "SF from Q-Law") }
     );
 
+    // 5. Edelbaum's analytic yaw schedule to the circular target, at the same thrust as Q-Law for comparison
+    const auto edelbaum = hermes::edelbaum::solve_edelbaum_transfer(
+        departure,
+        { .radius = circularTarget.get_semimajor(), .inclination = circularTarget.get_inclination() },
+        thrustAcceleration,
+        integrator,
+        spacecraft,
+        {},
+        mu
+    );
+    results.push_back({ "Edelbaum", edelbaum.convert_to_trajectory() });
+
     std::cout << "Q-Law (classical) converged: " << (classicalQLaw.is_converged() ? "yes" : "no") << "\n"
               << "Q-Law (equinoctial) converged: " << (equinoctialQLaw.is_converged() ? "yes" : "no") << "\n";
+
+    // Edelbaum flies open loop, so report how far the averaged analytic schedule lands from the target
+    const Elements edelbaumFinal(edelbaum.get_final_state().in_element_set<Cartesian<frames::primary>>(), mu);
+    std::cout
+        << "Edelbaum misses the target by " << mp_units::abs(edelbaumFinal.get_semimajor() - circularTarget.get_semimajor())
+        << " in semimajor axis, " << edelbaumFinal.get_eccentricity() << " in eccentricity and "
+        << mp_units::abs(edelbaumFinal.get_inclination() - circularTarget.get_inclination()).in(deg) << " in inclination\n";
 
     // ---------------------------------------------------------------------------------------------------------------
     // Plots and summary
@@ -233,7 +253,8 @@ int main()
 
     const std::vector<std::string> files = {
         "impulsive.png",        "impulsive-limited.png",       "qlaw-classical.png",
-        "qlaw-equinoctial.png", "sims-flanagan-impulsive.png", "sims-flanagan-qlaw.png"
+        "qlaw-equinoctial.png", "sims-flanagan-impulsive.png", "sims-flanagan-qlaw.png",
+        "edelbaum.png"
     };
     for (std::size_t ii = 0; ii < results.size(); ++ii) {
         const bool isEccentric = ii == 3; // Only the equinoctial Q-Law flies to the eccentric target
