@@ -39,6 +39,9 @@ set(HERMES_SOURCES
     ${HERMES_BASE}/impulsive/Conic.cpp
     ${HERMES_BASE}/impulsive/ImpulsiveTransfer.cpp
     ${HERMES_BASE}/impulsive/planning.cpp
+    ${HERMES_BASE}/qlaw/element_models.cpp
+    ${HERMES_BASE}/qlaw/QLawTransfer.cpp
+    ${HERMES_BASE}/qlaw/solver.cpp
 )
 
 # Headers
@@ -67,6 +70,9 @@ set(HERMES_HEADERS
     ${HERMES_BASE}/impulsive/Conic.hpp
     ${HERMES_BASE}/impulsive/ImpulsiveTransfer.hpp
     ${HERMES_BASE}/impulsive/planning.hpp
+    ${HERMES_BASE}/qlaw/element_models.hpp
+    ${HERMES_BASE}/qlaw/QLawTransfer.hpp
+    ${HERMES_BASE}/qlaw/solver.hpp
 
     ${HERMES_BASE}/types/typedefs.hpp
 )
