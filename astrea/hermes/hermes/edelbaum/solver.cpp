@@ -25,6 +25,8 @@
 
 #include <astro/utilities/conversions.hpp>
 
+#include <hermes/trajectory/propagation.hpp>
+
 namespace astrea {
 namespace hermes {
 namespace edelbaum {
@@ -133,8 +135,9 @@ EdelbaumTransfer solve_edelbaum_transfer(
         const Time period = 2.0 * std::numbers::pi * rad / angularRate;
 
         // Steps end at the next antinode so the cross-track sign is constant within each step
-        const Time step = std::min(
-            { settings.controlStepOrbitFraction * period, compute_time_to_next_antinode(argumentOfLatitude, angularRate), remaining }
+        const Time step = snap_duration_to_date_resolution(
+            state.get_epoch(),
+            std::min({ settings.controlStepOrbitFraction * period, compute_time_to_next_antinode(argumentOfLatitude, angularRate), remaining })
         );
 
         // Thrust cross-track toward the target plane: d(inclination)/dt has the sign of cos(argument of latitude)

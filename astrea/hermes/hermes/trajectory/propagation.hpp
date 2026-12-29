@@ -109,5 +109,19 @@ struct RoundTripReport {
  */
 RoundTripReport check_round_trip(const Trajectory& trajectory, astro::Integrator& integrator, const astro::Spacecraft& spacecraft);
 
+/**
+ * @brief Round a duration so that it exactly spans two representable epochs
+ *
+ * Dates are stored with finite resolution (tens of microseconds near J2000), so start + duration - start is generally
+ * not the duration itself. Solvers that fly a step of the raw duration but label the result start + duration drift away
+ * from their own epochs by that rounding every step, which shows up as round-trip residuals of metres after a few
+ * hundred steps. Flying the snapped duration keeps the propagated time and the epoch labels consistent.
+ *
+ * @param start The epoch the duration starts at
+ * @param duration The desired duration
+ * @return Time The duration between start and the representable epoch start + duration
+ */
+Time snap_duration_to_date_resolution(const astro::Date& start, const Time& duration);
+
 } // namespace hermes
 } // namespace astrea

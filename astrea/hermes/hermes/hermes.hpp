@@ -31,5 +31,7 @@
 #include <hermes/sims-flanagan/model.hpp>
 #include <hermes/sims-flanagan/settings.hpp>
 #include <hermes/sims-flanagan/transforms.hpp>
+#include <hermes/thrust-arcs/ThrustArcTransfer.hpp>
+#include <hermes/thrust-arcs/solver.hpp>
 #include <hermes/trajectory/Trajectory.hpp>
 #include <hermes/trajectory/propagation.hpp>

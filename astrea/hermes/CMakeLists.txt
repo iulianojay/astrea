@@ -32,6 +32,8 @@ set(HERMES_SOURCES
     ${HERMES_BASE}/sims-flanagan/calculations.cpp
     ${HERMES_BASE}/sims-flanagan/transforms.cpp
 
+    ${HERMES_BASE}/thrust-arcs/ThrustArcTransfer.cpp
+    ${HERMES_BASE}/thrust-arcs/solver.cpp
     ${HERMES_BASE}/trajectory/Trajectory.cpp
     ${HERMES_BASE}/trajectory/propagation.cpp
     ${HERMES_BASE}/trajectory/plotting.cpp
@@ -66,6 +68,8 @@ set(HERMES_HEADERS
     ${HERMES_BASE}/sims-flanagan/SimsFlanaganProblem.hpp
     ${HERMES_BASE}/sims-flanagan/transforms.hpp
 
+    ${HERMES_BASE}/thrust-arcs/ThrustArcTransfer.hpp
+    ${HERMES_BASE}/thrust-arcs/solver.hpp
     ${HERMES_BASE}/trajectory/Trajectory.hpp
     ${HERMES_BASE}/trajectory/propagation.hpp
     ${HERMES_BASE}/trajectory/plotting.hpp

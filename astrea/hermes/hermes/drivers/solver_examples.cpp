@@ -19,6 +19,7 @@
 //   3. Q-Law (equinoctial)   - low-thrust transfer to an eccentric target, coasting where thrust is ineffective
 //   4. Sims-Flanagan         - the impulsive and Q-Law solutions re-expressed as segments of impulses and coasts
 //   5. Edelbaum              - analytic yaw schedule to the circular target, flown with the same thrust as Q-Law
+//   6. Thrust arcs           - rule-based arcs around the apses and nodes to the eccentric target, same thrust again
 
 #include <filesystem>
 #include <iomanip>
@@ -235,8 +236,24 @@ int main()
     );
     results.push_back({ "Edelbaum", edelbaum.convert_to_trajectory() });
 
+    // 6. Rule-based thrust arcs to the eccentric target (argument of perigee left free), at the same thrust again
+    const auto thrustArcs = hermes::thrust_arcs::solve_thrust_arc_transfer(
+        departure,
+        { .semimajorAxis  = eccentricTarget.get_semimajor(),
+          .eccentricity   = eccentricTarget.get_eccentricity(),
+          .inclination    = eccentricTarget.get_inclination(),
+          .rightAscension = eccentricTarget.get_right_ascension() },
+        thrustAcceleration,
+        integrator,
+        spacecraft,
+        {},
+        mu
+    );
+    results.push_back({ "Thrust arcs (+/-30 deg)", thrustArcs.convert_to_trajectory() });
+
     std::cout << "Q-Law (classical) converged: " << (classicalQLaw.is_converged() ? "yes" : "no") << "\n"
-              << "Q-Law (equinoctial) converged: " << (equinoctialQLaw.is_converged() ? "yes" : "no") << "\n";
+              << "Q-Law (equinoctial) converged: " << (equinoctialQLaw.is_converged() ? "yes" : "no") << "\n"
+              << "Thrust arcs converged: " << (thrustArcs.is_converged() ? "yes" : "no") << "\n";
 
     // Edelbaum flies open loop, so report how far the averaged analytic schedule lands from the target
     const Elements edelbaumFinal(edelbaum.get_final_state().in_element_set<Cartesian<frames::primary>>(), mu);
@@ -251,13 +268,16 @@ int main()
     const std::filesystem::path outputDir = std::filesystem::path(_HERMES_ROOT_) / "results" / "solver-examples";
     std::filesystem::create_directories(outputDir);
 
-    const std::vector<std::string> files = {
-        "impulsive.png",        "impulsive-limited.png",       "qlaw-classical.png",
-        "qlaw-equinoctial.png", "sims-flanagan-impulsive.png", "sims-flanagan-qlaw.png",
-        "edelbaum.png"
-    };
+    const std::vector<std::string> files = { "impulsive.png",
+                                             "impulsive-limited.png",
+                                             "qlaw-classical.png",
+                                             "qlaw-equinoctial.png",
+                                             "sims-flanagan-impulsive.png",
+                                             "sims-flanagan-qlaw.png",
+                                             "edelbaum.png",
+                                             "thrust-arcs.png" };
     for (std::size_t ii = 0; ii < results.size(); ++ii) {
-        const bool isEccentric = ii == 3; // Only the equinoctial Q-Law flies to the eccentric target
+        const bool isEccentric = ii == 3 || ii == 7; // The equinoctial Q-Law and the thrust arcs fly to the eccentric target
         hermes::plotting::plot_trajectory(
             results[ii].trajectory,
             integrator,

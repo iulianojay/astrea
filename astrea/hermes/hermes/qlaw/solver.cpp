@@ -21,6 +21,8 @@
 
 #include <mp-units/math.h>
 
+#include <hermes/trajectory/propagation.hpp>
+
 namespace astrea {
 namespace hermes {
 namespace qlaw {
@@ -207,8 +209,10 @@ QLawTransfer fly_qlaw_transfer(
         // Clip the step to the time left; stop once too little remains for a meaningful step
         const Time remaining = settings.maxDuration - (state.get_epoch() - initial.get_epoch());
         if (remaining < MIN_CONTROL_STEP) { break; }
-        const Time step =
-            std::min(std::max(MIN_CONTROL_STEP, settings.controlStepOrbitFraction * model.compute_period(elements)), remaining);
+        const Time step = snap_duration_to_date_resolution(
+            state.get_epoch(),
+            std::min(std::max(MIN_CONTROL_STEP, settings.controlStepOrbitFraction * model.compute_period(elements)), remaining)
+        );
 
         // Thrust against the gradient of Q in the RIC frame
         const auto sensitivity = lyapunov.compute_control_sensitivity(elements);
