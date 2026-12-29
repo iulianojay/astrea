@@ -22,12 +22,14 @@
 #include <hermes/hermes.macros.hpp>
 #include <hermes/sims-flanagan/SimsFlanaganProblem.hpp>
 #include <hermes/sims-flanagan/model.hpp>
-#include <hermes/sims-flanagan/plotting.hpp>
 #include <hermes/sims-flanagan/settings.hpp>
+#include <hermes/sims-flanagan/transforms.hpp>
+#include <hermes/trajectory/plotting.hpp>
 
 using namespace astrea;
 using namespace astro;
-using namespace hermes;
+using namespace hermes::sims_flanagan;
+using hermes::DoubleVector;
 
 using namespace mp_units;
 using mp_units::non_si::day;
@@ -36,7 +38,7 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
-Cartesian<frames::primary> circular_equatorial_orbit(const Distance& radius, const GravParam& mu)
+Cartesian<frames::primary> build_circular_equatorial_orbit(const Distance& radius, const GravParam& mu)
 {
     return { radius, 0.0 * km, 0.0 * km, 0.0 * km / s, sqrt(mu / radius), 0.0 * km / s };
 }
@@ -59,8 +61,8 @@ int main()
     astro::Date epoch               = J2000;
     Time initialPropTime            = days(1);
     const auto mu                   = astro::get_mu<astro::planets::Earth>();
-    const astro::State initialState = { circular_equatorial_orbit(7000.0 * km, mu), epoch };
-    const astro::State targetState  = { circular_equatorial_orbit(42164.0 * km, mu), epoch + initialPropTime };
+    const astro::State initialState = { build_circular_equatorial_orbit(7000.0 * km, mu), epoch };
+    const astro::State targetState  = { build_circular_equatorial_orbit(42164.0 * km, mu), epoch + initialPropTime };
     const DeltaV initialBurn        = initialState.get_velocity().direction() * (2.25 * km / s);
     SimsFlanaganSettings settings{ .epoch                  = epoch,
                                    .nSegments              = 3,
@@ -73,8 +75,8 @@ int main()
                                    .maxDeltaV              = 1.0 * km / s,
                                    .integrator             = integrator,
                                    .vehicle                = vehicle,
-                                   .initialCartesian       = circular_equatorial_orbit(7000.0 * km, mu),
-                                   .targetCartesian        = circular_equatorial_orbit(42164.0 * km, mu) };
+                                   .initialCartesian       = build_circular_equatorial_orbit(7000.0 * km, mu),
+                                   .targetCartesian        = build_circular_equatorial_orbit(42164.0 * km, mu) };
     SimsFlanaganProblem problem(settings);
 
     // Build problem, and algorithm
@@ -130,8 +132,13 @@ int main()
 
     std::cout << "Plotting results to " << guessPath << " and " << solutionPath << std::endl;
     const std::vector<astro::StateHistory> references = { initialOrbitHistory, finalOrbitHistory };
-    hermes::plotting::plot_trajectory(ballisticTrajectory, integrator, vehicle, guessPath, { .title = "Ballistic Guess", .references = references });
-    hermes::plotting::plot_trajectory(trajectory, integrator, vehicle, solutionPath, { .title = "Optimized Trajectory", .references = references });
+    trajectory.propagate(integrator, vehicle);
+    hermes::plotting::plot_trajectory(
+        convert_to_trajectory(ballisticTrajectory), integrator, vehicle, guessPath, { .title = "Ballistic Guess", .references = references }
+    );
+    hermes::plotting::plot_trajectory(
+        convert_to_trajectory(trajectory), integrator, vehicle, solutionPath, { .title = "Optimized Trajectory", .references = references }
+    );
 
     return 0;
 }

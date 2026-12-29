@@ -30,7 +30,15 @@ set(HERMES_SOURCES
 
     ${HERMES_BASE}/sims-flanagan/SimsFlanaganProblem.cpp
     ${HERMES_BASE}/sims-flanagan/calculations.cpp
-    ${HERMES_BASE}/sims-flanagan/plotting.cpp
+    ${HERMES_BASE}/sims-flanagan/transforms.cpp
+
+    ${HERMES_BASE}/trajectory/Trajectory.cpp
+    ${HERMES_BASE}/trajectory/propagation.cpp
+    ${HERMES_BASE}/trajectory/plotting.cpp
+
+    ${HERMES_BASE}/impulsive/Conic.cpp
+    ${HERMES_BASE}/impulsive/ImpulsiveTransfer.cpp
+    ${HERMES_BASE}/impulsive/planning.cpp
 )
 
 # Headers
@@ -48,9 +56,17 @@ set(HERMES_HEADERS
 
     ${HERMES_BASE}/sims-flanagan/calculations.hpp
     ${HERMES_BASE}/sims-flanagan/model.hpp
-    ${HERMES_BASE}/sims-flanagan/plotting.hpp
     ${HERMES_BASE}/sims-flanagan/settings.hpp
     ${HERMES_BASE}/sims-flanagan/SimsFlanaganProblem.hpp
+    ${HERMES_BASE}/sims-flanagan/transforms.hpp
+
+    ${HERMES_BASE}/trajectory/Trajectory.hpp
+    ${HERMES_BASE}/trajectory/propagation.hpp
+    ${HERMES_BASE}/trajectory/plotting.hpp
+
+    ${HERMES_BASE}/impulsive/Conic.hpp
+    ${HERMES_BASE}/impulsive/ImpulsiveTransfer.hpp
+    ${HERMES_BASE}/impulsive/planning.hpp
 
     ${HERMES_BASE}/types/typedefs.hpp
 )

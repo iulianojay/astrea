@@ -18,7 +18,11 @@
  */
 #pragma once
 
+#include <hermes/impulsive/planning.hpp>
 #include <hermes/sims-flanagan/SimsFlanaganProblem.hpp>
 #include <hermes/sims-flanagan/calculations.hpp>
 #include <hermes/sims-flanagan/model.hpp>
 #include <hermes/sims-flanagan/settings.hpp>
+#include <hermes/sims-flanagan/transforms.hpp>
+#include <hermes/trajectory/Trajectory.hpp>
+#include <hermes/trajectory/propagation.hpp>

@@ -15,6 +15,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 using namespace mp_units;
 using mp_units::si::unit_symbols::km;
@@ -22,7 +23,7 @@ using mp_units::si::unit_symbols::s;
 
 namespace {
 
-void accumulate_mismatch(
+void accumulate_state_mismatch(
     ContinuityViolations& violations,
     const astro::Cartesian<astro::frames::primary>& lhs,
     const astro::Cartesian<astro::frames::primary>& rhs
@@ -39,7 +40,7 @@ ContinuityViolations compute_continuity_violations(const Trajectory& trajectory)
     ContinuityViolations violations{ .positionViolation = 0.0 * km, .velocityViolation = 0.0 * km / s };
     const auto& segments = trajectory.get_segments();
     for (std::size_t ii = 0; ii + 1 < segments.size(); ++ii) {
-        accumulate_mismatch(
+        accumulate_state_mismatch(
             violations,
             segments[ii].get_final_node().get_state_in().get_cartesian(),
             segments[ii + 1].get_initial_node().get_state_in().get_cartesian()
@@ -55,8 +56,8 @@ ContinuityViolations compute_boundary_violations(
 )
 {
     ContinuityViolations violations{ .positionViolation = 0.0 * km, .velocityViolation = 0.0 * km / s };
-    accumulate_mismatch(violations, trajectory.get_initial_state().get_cartesian(), initialCartesian);
-    accumulate_mismatch(violations, trajectory.get_final_state().get_cartesian(), targetCartesian);
+    accumulate_state_mismatch(violations, trajectory.get_initial_state().get_cartesian(), initialCartesian);
+    accumulate_state_mismatch(violations, trajectory.get_final_state().get_cartesian(), targetCartesian);
     return violations;
 }
 
@@ -86,5 +87,6 @@ Time compute_total_time_of_flight(const Trajectory& trajectory)
     return totalTimeOfFlight;
 }
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

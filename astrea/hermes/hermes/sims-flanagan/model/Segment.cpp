@@ -18,6 +18,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 Segment::Segment(const std::vector<Subsegment>& subsegments, const std::vector<DeltaV>& burns, const Time& duration, bool isForward) :
     _id(utilities::IdProvider::get_next_id<"SimsFlanagan">()),
@@ -26,7 +27,7 @@ Segment::Segment(const std::vector<Subsegment>& subsegments, const std::vector<D
     _isForward(isForward),
     _duration(duration)
 {
-    pad_burns();
+    pad_burns_to_node_count();
 }
 
 Segment::Segment(const SegmentSettings& settings) :
@@ -46,10 +47,10 @@ Segment::Segment(const SegmentSettings& settings) :
     else {
         _subsegments.back().set_final_node(Node(settings.seedState));
     }
-    pad_burns();
+    pad_burns_to_node_count();
 }
 
-void Segment::pad_burns()
+void Segment::pad_burns_to_node_count()
 {
     const std::size_t nInternalNodes = _subsegments.empty() ? 0 : _subsegments.size() - 1;
     if (_burns.size() > nInternalNodes) {
@@ -177,5 +178,6 @@ const std::vector<DeltaV>& Segment::get_burns() const { return _burns; }
 
 bool Segment::is_forward() const { return _isForward; }
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

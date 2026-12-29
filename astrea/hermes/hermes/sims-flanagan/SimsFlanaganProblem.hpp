@@ -32,6 +32,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 /**
  * @brief A class representing the Sims-Flanagan trajectory optimization problem, which can be used with pagmo for optimization
@@ -171,7 +172,7 @@ class SimsFlanaganProblem {
      *
      * @return std::size_t The index of the first junction burn in the decision vector
      */
-    std::size_t junction_burn_offset() const;
+    std::size_t get_junction_burn_offset() const;
 
     /**
      * @brief Decode a burn from three normalized decision values
@@ -180,7 +181,7 @@ class SimsFlanaganProblem {
      * @param idx The index of the burn's first component
      * @return DeltaV The decoded burn
      */
-    DeltaV decode_burn(const DoubleVector& x, std::size_t idx) const;
+    DeltaV decode_burn_from_decision_vector(const DoubleVector& x, std::size_t idx) const;
 
     /**
      * @brief Encode a burn into three normalized decision values
@@ -189,8 +190,9 @@ class SimsFlanaganProblem {
      * @param x The decision vector to write into
      * @param idx The index of the burn's first component
      */
-    void encode_burn(const DeltaV& burn, DoubleVector& x, std::size_t idx) const;
+    void encode_burn_into_decision_vector(const DeltaV& burn, DoubleVector& x, std::size_t idx) const;
 };
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

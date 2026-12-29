@@ -31,6 +31,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 /**
  * @brief A class representing a trajectory consisting of multiple segments, each with its own initial and final states and burns
@@ -242,7 +243,7 @@ class Trajectory {
      *
      * @throws std::invalid_argument If there are more burns than junctions
      */
-    void pad_burns();
+    void pad_burns_to_node_count();
 
     /**
      * @brief Propagate a single segment with the burns at its two end nodes
@@ -256,5 +257,6 @@ class Trajectory {
     astro::StateHistory propagate_segment(std::size_t index, astro::Integrator& integrator, astro::Vehicle& vehicle, bool store);
 };
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

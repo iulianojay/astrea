@@ -31,6 +31,8 @@ namespace astrea {
 namespace hermes {
 namespace test_helpers {
 
+using sims_flanagan::State;
+
 /**
  * @brief Build an inclined circular orbit state in the primary frame
  *
@@ -38,7 +40,7 @@ namespace test_helpers {
  * @param inclination The orbit inclination in radians
  * @return astro::Cartesian<astro::frames::primary> The state at the ascending node
  */
-inline astro::Cartesian<astro::frames::primary> circular_orbit(const Distance& radius, double inclination)
+inline astro::Cartesian<astro::frames::primary> build_circular_orbit(const Distance& radius, double inclination)
 {
     using mp_units::si::unit_symbols::km;
     using mp_units::si::unit_symbols::s;
@@ -51,7 +53,7 @@ inline astro::Cartesian<astro::frames::primary> circular_orbit(const Distance& r
 /**
  * @brief Get the position mismatch between two states
  */
-inline Distance position_error(const State& lhs, const State& rhs)
+inline Distance compute_position_error(const State& lhs, const State& rhs)
 {
     return (lhs.get_cartesian().get_position() - rhs.get_cartesian().get_position()).norm();
 }
@@ -59,7 +61,7 @@ inline Distance position_error(const State& lhs, const State& rhs)
 /**
  * @brief Get the velocity mismatch between two states
  */
-inline Velocity velocity_error(const State& lhs, const State& rhs)
+inline Velocity compute_velocity_error(const State& lhs, const State& rhs)
 {
     return (lhs.get_cartesian().get_velocity() - rhs.get_cartesian().get_velocity()).norm();
 }
@@ -67,7 +69,7 @@ inline Velocity velocity_error(const State& lhs, const State& rhs)
 /**
  * @brief Get the absolute epoch mismatch between two states
  */
-inline Time epoch_error(const State& lhs, const State& rhs)
+inline Time compute_epoch_error(const State& lhs, const State& rhs)
 {
     return mp_units::abs(lhs.get_state().get_epoch() - rhs.get_state().get_epoch());
 }
@@ -93,15 +95,15 @@ class SimsFlanaganFixture : public ::testing::Test {
     astro::Vehicle vehicle;
     astro::Date epoch = astro::J2000;
 
-    astro::Cartesian<astro::frames::primary> leoCartesian = circular_orbit(7000.0 * mp_units::si::unit_symbols::km, 0.5);
+    astro::Cartesian<astro::frames::primary> leoCartesian = build_circular_orbit(7000.0 * mp_units::si::unit_symbols::km, 0.5);
 
     State leo() const { return State(astro::State{ leoCartesian, epoch }); }
 
     void expect_states_near(const State& actual, const State& expected) const
     {
-        EXPECT_LT(position_error(actual, expected), POSITION_TOL);
-        EXPECT_LT(velocity_error(actual, expected), VELOCITY_TOL);
-        EXPECT_LT(epoch_error(actual, expected), EPOCH_TOL);
+        EXPECT_LT(compute_position_error(actual, expected), POSITION_TOL);
+        EXPECT_LT(compute_velocity_error(actual, expected), VELOCITY_TOL);
+        EXPECT_LT(compute_epoch_error(actual, expected), EPOCH_TOL);
     }
 };
 

@@ -19,7 +19,7 @@
 #include <tests/utilities/sims_flanagan_fixture.hpp>
 
 using namespace astrea;
-using namespace hermes;
+using namespace hermes::sims_flanagan;
 using namespace hermes::test_helpers;
 
 using mp_units::si::unit_symbols::km;
@@ -35,7 +35,7 @@ class SegmentTest : public SimsFlanaganFixture {
     const DeltaV burn2{ 0.0 * km / s, 0.0 * km / s, -0.015 * km / s };
     const DeltaV finalBurn{ -0.01 * km / s, 0.005 * km / s, 0.0 * km / s };
 
-    Segment make_segment(bool isForward, const State& seed) const
+    Segment build_segment(bool isForward, const State& seed) const
     {
         return Segment(
             SegmentSettings{ .nSubsegments = 3, .isForward = isForward, .duration = duration, .subsegBurns = { burn1, burn2 }, .seedState = seed }
@@ -54,7 +54,7 @@ int main(int argc, char** argv)
 TEST_F(SegmentTest, ForwardSegmentAppliesEachBurnOnceAtItsNode)
 {
     const State seed = leo();
-    Segment segment  = make_segment(true, seed);
+    Segment segment  = build_segment(true, seed);
     segment.propagate(integrator, vehicle, initialBurn, finalBurn);
 
     const auto& subsegments = segment.get_subsegments();
@@ -79,11 +79,11 @@ TEST_F(SegmentTest, ForwardSegmentAppliesEachBurnOnceAtItsNode)
 
 TEST_F(SegmentTest, BackwardSegmentRetracesForwardSegment)
 {
-    Segment forward = make_segment(true, leo());
+    Segment forward = build_segment(true, leo());
     forward.propagate(integrator, vehicle, initialBurn, finalBurn);
 
     const State backwardSeed = forward.get_final_node().get_state_out();
-    Segment backward         = make_segment(false, backwardSeed);
+    Segment backward         = build_segment(false, backwardSeed);
     backward.propagate(integrator, vehicle, initialBurn, finalBurn);
 
     for (std::size_t ii = 0; ii < 3; ++ii) {

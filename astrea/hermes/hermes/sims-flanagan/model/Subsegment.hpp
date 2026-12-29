@@ -31,6 +31,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 /**
  * @brief A class representing a subsegment of a Sims-Flanagan trajectory, consisting of an initial node and a final node
@@ -206,5 +207,6 @@ class Subsegment {
     Time _timeOfFlight; //!< The time of flight of the subsegment arc
 };
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

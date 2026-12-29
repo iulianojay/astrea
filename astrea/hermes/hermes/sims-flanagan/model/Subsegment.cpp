@@ -15,6 +15,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 Subsegment::Subsegment() :
     _id(utilities::IdProvider::get_next_id<"SimsFlanagan">()),
@@ -136,5 +137,6 @@ OptionalRef<State> Subsegment::get_state(std::size_t id)
     return std::nullopt;
 }
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

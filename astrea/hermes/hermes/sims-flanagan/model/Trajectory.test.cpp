@@ -19,7 +19,7 @@
 #include <tests/utilities/sims_flanagan_fixture.hpp>
 
 using namespace astrea;
-using namespace hermes;
+using namespace hermes::sims_flanagan;
 using namespace hermes::test_helpers;
 
 using mp_units::si::unit_symbols::km;
@@ -59,7 +59,7 @@ class TrajectoryTest : public SimsFlanaganFixture {
         return segments;
     }
 
-    TrajectorySettings mixed_direction_settings(const std::vector<Segment>& reference, const std::vector<bool>& directions) const
+    TrajectorySettings build_mixed_direction_settings(const std::vector<Segment>& reference, const std::vector<bool>& directions) const
     {
         TrajectorySettings settings{ .segmentSettings = {}, .initialBurn = initialBurn, .finalBurn = finalBurn, .segBurns = junctionBurns };
         for (std::size_t ii = 0; ii < reference.size(); ++ii) {
@@ -107,7 +107,7 @@ TEST_F(TrajectoryTest, MixedDirectionSegmentsMeetAtJunctions)
 
     for (const auto& directions :
          std::vector<std::vector<bool>>{ { true, true, true }, { true, false, false }, { false, true, false } }) {
-        Trajectory trajectory(mixed_direction_settings(reference, directions));
+        Trajectory trajectory(build_mixed_direction_settings(reference, directions));
         trajectory.propagate(integrator, vehicle);
 
         const auto violations = compute_continuity_violations(trajectory);
@@ -127,7 +127,7 @@ TEST_F(TrajectoryTest, MixedDirectionSegmentsMeetAtJunctions)
 TEST_F(TrajectoryTest, PerturbedSeedBreaksJunctionContinuity)
 {
     const std::vector<Segment> reference = build_reference_segments();
-    TrajectorySettings settings          = mixed_direction_settings(reference, { true, false, true });
+    TrajectorySettings settings          = build_mixed_direction_settings(reference, { true, false, true });
 
     const auto seed   = settings.segmentSettings[1].seedState;
     const auto offset = astro::RadiusVector<astro::frames::primary>{ 1.0 * km, 0.0 * km, 0.0 * km };
@@ -143,7 +143,7 @@ TEST_F(TrajectoryTest, PerturbedSeedBreaksJunctionContinuity)
 TEST_F(TrajectoryTest, TotalDeltaVIncludesEveryBurn)
 {
     const std::vector<Segment> reference = build_reference_segments();
-    const Trajectory trajectory(mixed_direction_settings(reference, { true, true, true }));
+    const Trajectory trajectory(build_mixed_direction_settings(reference, { true, true, true }));
 
     Velocity expected = initialBurn.get_delta_v().norm() + finalBurn.get_delta_v().norm();
     for (const auto& burns : internalBurns) {

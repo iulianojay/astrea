@@ -20,6 +20,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 class DeltaV;
 class Node;
@@ -28,5 +29,6 @@ class State;
 class Subsegment;
 class Trajectory;
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

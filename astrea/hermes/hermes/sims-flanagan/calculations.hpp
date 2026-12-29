@@ -25,6 +25,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 /**
  * @brief A struct representing summed position and velocity mismatches between states that should coincide
@@ -84,5 +85,6 @@ DeltaVCosts compute_total_delta_v(const Trajectory& trajectory);
  */
 Time compute_total_time_of_flight(const Trajectory& trajectory);
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

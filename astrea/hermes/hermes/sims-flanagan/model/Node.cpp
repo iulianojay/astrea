@@ -15,6 +15,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 Node::Node(const State& state) :
     _stateIn(state),
@@ -54,5 +55,6 @@ OptionalRef<State> Node::get_state(std::size_t id)
     return std::nullopt;
 }
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

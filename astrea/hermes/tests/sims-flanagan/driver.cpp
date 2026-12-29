@@ -21,7 +21,7 @@
 
 using namespace astrea;
 using namespace astro;
-using namespace hermes;
+using namespace hermes::sims_flanagan;
 
 
 class SimsFlanaganTest : public testing::Test {
@@ -31,7 +31,7 @@ class SimsFlanaganTest : public testing::Test {
         propTime(weeks(1)),
         epoch(J2000)
     {
-        state = astro::State(test_helpers::circular_orbit(7000.0 * mp_units::si::unit_symbols::km, 0.5), epoch);
+        state = astro::State(hermes::test_helpers::build_circular_orbit(7000.0 * mp_units::si::unit_symbols::km, 0.5), epoch);
         integrator.set_equations_of_motion(eom);
     }
 

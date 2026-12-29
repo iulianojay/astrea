@@ -11,13 +11,15 @@
  * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <hermes/sims-flanagan/plotting.hpp>
+#include <hermes/trajectory/plotting.hpp>
 
 #include <algorithm>
 #include <array>
 #include <limits>
 
 #include <matplot/matplot.h>
+
+#include <hermes/trajectory/propagation.hpp>
 
 namespace astrea {
 namespace hermes {
@@ -53,7 +55,7 @@ struct Coordinates {
     }
 };
 
-Coordinates to_coordinates(const astro::StateHistory& history)
+Coordinates convert_to_coordinates(const astro::StateHistory& history)
 {
     Coordinates coords;
     for (const auto& state : history) {
@@ -62,7 +64,7 @@ Coordinates to_coordinates(const astro::StateHistory& history)
     return coords;
 }
 
-Coordinates to_coordinates(const std::vector<astro::RadiusVector<astro::frames::primary>>& positions)
+Coordinates convert_to_coordinates(const std::vector<astro::RadiusVector<astro::frames::primary>>& positions)
 {
     Coordinates coords;
     for (const auto& position : positions) {
@@ -72,19 +74,21 @@ Coordinates to_coordinates(const std::vector<astro::RadiusVector<astro::frames::
 }
 
 // Largest axis-aligned span of the trajectory, used to size the burn arrows
-Distance plotted_extent(const TrajectoryPlotData& data)
+Distance compute_plotted_extent(const TrajectoryPlotData& data)
 {
     std::array<Distance, 3> lo;
     std::array<Distance, 3> hi;
     lo.fill(std::numeric_limits<Distance>::max());
     hi.fill(std::numeric_limits<Distance>::lowest());
     for (const auto& segment : data.segments) {
-        for (const auto& state : segment.history) {
-            const auto r = state.get_position();
-            const std::array<Distance, 3> components{ r.get_x(), r.get_y(), r.get_z() };
-            for (std::size_t ii = 0; ii < 3; ++ii) {
-                lo[ii] = std::min(lo[ii], components[ii]);
-                hi[ii] = std::max(hi[ii], components[ii]);
+        for (const auto& history : segment.histories) {
+            for (const auto& state : history) {
+                const auto r = state.get_position();
+                const std::array<Distance, 3> components{ r.get_x(), r.get_y(), r.get_z() };
+                for (std::size_t ii = 0; ii < 3; ++ii) {
+                    lo[ii] = std::min(lo[ii], components[ii]);
+                    hi[ii] = std::max(hi[ii], components[ii]);
+                }
             }
         }
     }
@@ -95,14 +99,14 @@ Distance plotted_extent(const TrajectoryPlotData& data)
     return extent;
 }
 
-void draw_view(const matplot::axes_handle& ax, const TrajectoryPlotData& data, const TrajectoryPlotSettings& settings, bool is3d)
+void draw_trajectory_view(const matplot::axes_handle& ax, const TrajectoryPlotData& data, const TrajectoryPlotSettings& settings, bool is3d)
 {
     using namespace matplot;
 
     // gnuplot's 2-D autoscale ignores arrow tips, so the top-down view's limits are set from everything drawn
     std::array<double, 2> lo{ std::numeric_limits<double>::max(), std::numeric_limits<double>::max() };
     std::array<double, 2> hi{ std::numeric_limits<double>::lowest(), std::numeric_limits<double>::lowest() };
-    const auto extend = [&](const Coordinates& c) {
+    const auto extend_bounds = [&](const Coordinates& c) {
         for (std::size_t ii = 0; ii < c.x.size(); ++ii) {
             lo = { std::min(lo[0], c.x[ii]), std::min(lo[1], c.y[ii]) };
             hi = { std::max(hi[0], c.x[ii]), std::max(hi[1], c.y[ii]) };
@@ -110,44 +114,46 @@ void draw_view(const matplot::axes_handle& ax, const TrajectoryPlotData& data, c
     };
 
     // Draws a polyline (or marker set) in either view and returns its handle
-    const auto draw = [&](const Coordinates& c, std::string_view spec) {
-        extend(c);
+    const auto draw_line = [&](const Coordinates& c, std::string_view spec) {
+        extend_bounds(c);
         return is3d ? ax->plot3(c.x, c.y, c.z, spec) : ax->plot(c.x, c.y, spec);
     };
 
     // Draws arrows from tails along the given vectors, with exact lengths (matplot otherwise rescales them)
-    const auto draw_arrows = [&](const Coordinates& tails, const Coordinates& vectors) {
+    const auto draw_arrow_set = [&](const Coordinates& tails, const Coordinates& vectors) {
         Coordinates tips;
         for (std::size_t ii = 0; ii < tails.x.size(); ++ii) {
             tips.x.push_back(tails.x[ii] + vectors.x[ii]);
             tips.y.push_back(tails.y[ii] + vectors.y[ii]);
             tips.z.push_back(tails.z[ii] + vectors.z[ii]);
         }
-        extend(tips);
+        extend_bounds(tips);
         return is3d ? ax->quiver3(tails.x, tails.y, tails.z, vectors.x, vectors.y, vectors.z, 0.0, "-") :
                       ax->quiver(tails.x, tails.y, vectors.x, vectors.y, 0.0, "-");
     };
 
-    const Distance extent = plotted_extent(data);
+    const Distance extent = compute_plotted_extent(data);
 
     ax->hold(true);
 
     for (const auto& reference : settings.references) {
-        draw(to_coordinates(reference), "-")->color(REFERENCE_COLOR).line_width(1.5f);
+        draw_line(convert_to_coordinates(reference), "-")->color(REFERENCE_COLOR).line_width(1.5f);
     }
 
     // Central body at the frame origin
-    draw(Coordinates{ { 0.0 }, { 0.0 }, { 0.0 } }, "o")->color(BLACK).marker_size(10.0f).marker_face(true);
+    draw_line(Coordinates{ { 0.0 }, { 0.0 }, { 0.0 } }, "o")->color(BLACK).marker_size(10.0f).marker_face(true);
 
     for (std::size_t ii = 0; ii < data.segments.size(); ++ii) {
         const auto& segment = data.segments[ii];
         const Color& color  = SEGMENT_COLORS[ii % SEGMENT_COLORS.size()];
 
         // Forward segments solid, backward segments dashed
-        draw(to_coordinates(segment.history), segment.isForward ? "-" : "--")->color(color).line_width(4.0f);
+        for (const auto& history : segment.histories) {
+            draw_line(convert_to_coordinates(history), segment.isForward ? "-" : "--")->color(color).line_width(4.0f);
+        }
 
-        // Segment boundary nodes as large squares, internal subsegment nodes as black-ringed dots
-        const Coordinates nodes = to_coordinates(segment.nodes);
+        // Segment end points as large squares, arc boundaries within the segment as black-ringed dots
+        const Coordinates nodes = convert_to_coordinates(segment.nodes);
         Coordinates ends;
         Coordinates internal;
         for (std::size_t jj = 0; jj < nodes.x.size(); ++jj) {
@@ -157,18 +163,18 @@ void draw_view(const matplot::axes_handle& ax, const TrajectoryPlotData& data, c
             target.z.push_back(nodes.z[jj]);
         }
         if (!internal.x.empty()) {
-            draw(internal, "o")->color(BLACK).marker_size(14.0f).marker_face(true);
-            draw(internal, "o")->color(color).marker_size(10.0f).marker_face(true);
+            draw_line(internal, "o")->color(BLACK).marker_size(14.0f).marker_face(true);
+            draw_line(internal, "o")->color(color).marker_size(10.0f).marker_face(true);
         }
-        draw(ends, "s")->color(BLACK).marker_size(20.0f).marker_face(true);
-        draw(ends, "s")->color(color).marker_size(15.0f).marker_face(true);
+        draw_line(ends, "s")->color(BLACK).marker_size(20.0f).marker_face(true);
+        draw_line(ends, "s")->color(color).marker_size(15.0f).marker_face(true);
     }
 
     for (const auto& gap : data.gaps) {
         Coordinates c;
         c.push_back(gap.from);
         c.push_back(gap.to);
-        draw(c, ":")->color(BLACK).line_width(2.5f);
+        draw_line(c, ":")->color(BLACK).line_width(2.5f);
     }
 
     if (!data.burns.empty()) {
@@ -186,7 +192,7 @@ void draw_view(const matplot::axes_handle& ax, const TrajectoryPlotData& data, c
             tails.push_back(burn.position);
             vectors.push_back(astro::RadiusVector<astro::frames::primary>(burn.deltaV.direction() * length));
         }
-        draw_arrows(tails, vectors)->color(BURN_COLOR).line_width(3.5f);
+        draw_arrow_set(tails, vectors)->color(BURN_COLOR).line_width(3.5f);
     }
 
     // Square limits around everything drawn (including arrow tips) so the top-down view keeps equal axis scales
@@ -199,7 +205,7 @@ void draw_view(const matplot::axes_handle& ax, const TrajectoryPlotData& data, c
     }
 }
 
-void style_axes(const matplot::axes_handle& ax, const std::string& title, bool is3d)
+void apply_axes_style(const matplot::axes_handle& ax, const std::string& title, bool is3d)
 {
     constexpr float fontSize = 16.0f;
     ax->title(title);
@@ -219,52 +225,53 @@ void style_axes(const matplot::axes_handle& ax, const std::string& title, bool i
 
 } // namespace
 
-TrajectoryPlotData build_plot_data(Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle, const Distance& minJunctionGap)
+TrajectoryPlotData
+    build_plot_data(const Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle, const Distance& minJunctionGap)
 {
     TrajectoryPlotData data;
-    std::vector<astro::StateHistory> histories = trajectory.propagate_segments(integrator, vehicle);
-    const auto& segments                       = trajectory.get_segments();
+    const auto& arcs                           = trajectory.get_arcs();
+    std::vector<astro::StateHistory> histories = propagate_all_arcs(trajectory, integrator, vehicle);
 
-    const auto add_burn = [&](BurnLocation location, std::size_t segmentIndex, const Node& node, const DeltaV& burn) {
-        if (burn.get_delta_v().norm() > Velocity::zero()) {
-            data.burns.push_back(
-                BurnArrow{ .location     = location,
-                           .segmentIndex = segmentIndex,
-                           .position     = node.get_state_in().get_cartesian().get_position(),
-                           .deltaV       = burn.get_delta_v() }
+    // Consecutive arcs with the same segment id are drawn as one segment
+    for (std::size_t ii = 0; ii < arcs.size(); ++ii) {
+        const bool startsSegment = ii == 0 || arcs[ii].segment != arcs[ii - 1].segment;
+        if (startsSegment) {
+            data.segments.push_back(
+                SegmentTrace{ .isForward = arcs[ii].direction == PropagationDirection::FORWARD,
+                              .histories = {},
+                              .nodes     = { arcs[ii].initialState.get_position() } }
             );
         }
-    };
+        data.segments.back().histories.push_back(std::move(histories[ii]));
+        data.segments.back().nodes.push_back(arcs[ii].finalState.get_position());
+    }
 
-    for (std::size_t ii = 0; ii < segments.size(); ++ii) {
-        const auto& segment     = segments[ii];
-        const auto& subsegments = segment.get_subsegments();
+    for (std::size_t boundary = 0; boundary < trajectory.get_boundary_count(); ++boundary) {
+        const auto impulse = trajectory.get_impulse_at_boundary(boundary);
+        if (!impulse || impulse->get().deltaV.norm() <= Velocity::zero()) { continue; }
 
-        SegmentTrace trace{ .isForward = segment.is_forward(), .history = std::move(histories[ii]), .nodes = {} };
-        for (const auto& subsegment : subsegments) {
-            trace.nodes.push_back(subsegment.get_initial_node().get_state_in().get_cartesian().get_position());
+        BurnLocation location = BurnLocation::INTERNAL;
+        if (boundary == 0) { location = BurnLocation::DEPARTURE; }
+        else if (boundary == arcs.size()) {
+            location = BurnLocation::ARRIVAL;
         }
-        trace.nodes.push_back(segment.get_final_node().get_state_in().get_cartesian().get_position());
-        data.segments.push_back(std::move(trace));
+        else if (arcs[boundary - 1].segment != arcs[boundary].segment) {
+            location = BurnLocation::JUNCTION;
+        }
+        const astro::State& at = (boundary > 0) ? arcs[boundary - 1].finalState : arcs[0].initialState;
+        data.burns.push_back(
+            BurnArrow{
+                .location = location, .boundary = boundary, .position = at.get_position(), .deltaV = impulse->get().deltaV }
+        );
+    }
 
-        if (ii == 0) {
-            add_burn(BurnLocation::DEPARTURE, ii, segment.get_initial_node(), trajectory.get_initial_burn());
-        }
-        for (std::size_t jj = 1; jj < subsegments.size(); ++jj) {
-            add_burn(BurnLocation::INTERNAL, ii, subsegments[jj].get_initial_node(), segment.get_burns()[jj - 1]);
-        }
-        if (ii + 1 < segments.size()) {
-            add_burn(BurnLocation::JUNCTION, ii, segment.get_final_node(), trajectory.get_burns()[ii]);
-
-            const auto from = segment.get_final_node().get_state_in().get_cartesian().get_position();
-            const auto to   = segments[ii + 1].get_initial_node().get_state_in().get_cartesian().get_position();
-            if ((to - from).norm() >= minJunctionGap) {
-                data.gaps.push_back(JunctionGap{ .segmentIndex = ii, .from = from, .to = to });
-            }
-        }
-        else {
-            add_burn(BurnLocation::ARRIVAL, ii, segment.get_final_node(), trajectory.get_final_burn());
-        }
+    for (const auto& defect : trajectory.get_defects()) {
+        if (defect.position < minJunctionGap) { continue; }
+        data.gaps.push_back(
+            JunctionGap{ .boundary = defect.boundary,
+                         .from     = arcs[defect.boundary - 1].finalState.get_position(),
+                         .to       = arcs[defect.boundary].initialState.get_position() }
+        );
     }
     return data;
 }
@@ -282,17 +289,17 @@ void plot_trajectory(const TrajectoryPlotData& data, const std::filesystem::path
     fig->font_size(22.0f);
 
     auto ax3d = fig->add_subplot(1, 2, 0);
-    draw_view(ax3d, data, settings, true);
-    style_axes(ax3d, "3-D view", true);
+    draw_trajectory_view(ax3d, data, settings, true);
+    apply_axes_style(ax3d, "3-D view", true);
 
     auto axTop = fig->add_subplot(1, 2, 1);
-    draw_view(axTop, data, settings, false);
-    style_axes(axTop, "Top-down view (X-Y)", false);
+    draw_trajectory_view(axTop, data, settings, false);
+    apply_axes_style(axTop, "Top-down view (X-Y)", false);
 
     fig->save(outfile.string());
 }
 
-void plot_trajectory(Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle, const std::filesystem::path& outfile, const TrajectoryPlotSettings& settings)
+void plot_trajectory(const Trajectory& trajectory, astro::Integrator& integrator, astro::Vehicle& vehicle, const std::filesystem::path& outfile, const TrajectoryPlotSettings& settings)
 {
     plot_trajectory(build_plot_data(trajectory, integrator, vehicle, settings.minJunctionGap), outfile, settings);
 }

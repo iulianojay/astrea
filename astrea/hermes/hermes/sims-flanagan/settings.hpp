@@ -29,6 +29,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 /**
  * @brief A struct representing the settings for a single Sims-Flanagan segment
@@ -78,5 +79,6 @@ struct SimsFlanaganSettings {
     std::optional<DeltaV> finalBurn;   //!< Fixed arrival burn. If empty, the arrival burn is a decision variable.
 };
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

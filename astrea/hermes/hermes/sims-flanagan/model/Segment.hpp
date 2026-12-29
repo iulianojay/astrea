@@ -30,6 +30,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 /**
  * @brief A class representing a segment of a Sims-Flanagan trajectory, consisting of multiple subsegments
@@ -221,8 +222,9 @@ class Segment {
      *
      * @throws std::invalid_argument If there are more burns than internal nodes
      */
-    void pad_burns();
+    void pad_burns_to_node_count();
 };
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

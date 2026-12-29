@@ -15,13 +15,18 @@
 
 #include <gtest/gtest.h>
 
-#include <hermes/sims-flanagan/plotting.hpp>
+#include <hermes/sims-flanagan/transforms.hpp>
+#include <hermes/trajectory/plotting.hpp>
 #include <tests/utilities/sims_flanagan_fixture.hpp>
 
 using namespace astrea;
-using namespace hermes;
 using namespace hermes::plotting;
 using namespace hermes::test_helpers;
+
+using hermes::sims_flanagan::DeltaV;
+using hermes::sims_flanagan::Segment;
+using hermes::sims_flanagan::SegmentSettings;
+using hermes::sims_flanagan::TrajectorySettings;
 
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::min;
@@ -53,9 +58,9 @@ class PlottingTest : public SimsFlanaganFixture {
     }
 
     // Seed for the backward segment that makes the junction continuous
-    State continuous_seed()
+    State compute_continuous_backward_seed()
     {
-        Trajectory forwardOnly(settings(leo()));
+        hermes::sims_flanagan::Trajectory forwardOnly(settings(leo()));
         forwardOnly.propagate(integrator, vehicle);
 
         Segment second(
@@ -68,6 +73,13 @@ class PlottingTest : public SimsFlanaganFixture {
         second.propagate(integrator, vehicle, junction);
         return second.get_final_node().get_state_out();
     }
+
+    hermes::Trajectory build_shared_trajectory(const State& seed1)
+    {
+        hermes::sims_flanagan::Trajectory trajectory(settings(seed1));
+        trajectory.propagate(integrator, vehicle);
+        return hermes::sims_flanagan::convert_to_trajectory(trajectory);
+    }
 };
 
 
@@ -78,59 +90,60 @@ int main(int argc, char** argv)
 }
 
 
-TEST_F(PlottingTest, BurnArrowsSitAtTheirNodesAndSkipZeroBurns)
+TEST_F(PlottingTest, BurnArrowsSitAtTheirBoundariesAndSkipZeroBurns)
 {
-    Trajectory trajectory(settings(continuous_seed()));
-    const TrajectoryPlotData data = build_plot_data(trajectory, integrator, vehicle);
+    const hermes::Trajectory trajectory = build_shared_trajectory(compute_continuous_backward_seed());
+    const TrajectoryPlotData data       = build_plot_data(trajectory, integrator, vehicle);
+    const auto& arcs                    = trajectory.get_arcs();
 
-    const auto& segments = trajectory.get_segments();
     ASSERT_EQ(data.burns.size(), 3);
 
     EXPECT_EQ(data.burns[0].location, BurnLocation::DEPARTURE);
-    EXPECT_EQ(data.burns[0].segmentIndex, 0);
+    EXPECT_EQ(data.burns[0].boundary, 0);
     EXPECT_LT((data.burns[0].position - leoCartesian.get_position()).norm(), POSITION_TOL);
     EXPECT_EQ(data.burns[0].deltaV.get_x(), departure.get_dx());
 
+    // The non-zero internal burn sits between the second and third subsegments of segment 0
     EXPECT_EQ(data.burns[1].location, BurnLocation::INTERNAL);
-    EXPECT_EQ(data.burns[1].segmentIndex, 0);
-    const auto internalNode = segments[0].get_subsegments()[2].get_initial_node().get_state_in().get_cartesian().get_position();
-    EXPECT_LT((data.burns[1].position - internalNode).norm(), POSITION_TOL);
+    EXPECT_EQ(data.burns[1].boundary, 2);
+    EXPECT_LT((data.burns[1].position - arcs[1].finalState.get_position()).norm(), POSITION_TOL);
     EXPECT_EQ(data.burns[1].deltaV.get_y(), internal.get_dy());
 
     EXPECT_EQ(data.burns[2].location, BurnLocation::JUNCTION);
-    EXPECT_EQ(data.burns[2].segmentIndex, 0);
-    const auto junctionNode = segments[0].get_final_node().get_state_in().get_cartesian().get_position();
-    EXPECT_LT((data.burns[2].position - junctionNode).norm(), POSITION_TOL);
+    EXPECT_EQ(data.burns[2].boundary, 3);
+    EXPECT_LT((data.burns[2].position - arcs[2].finalState.get_position()).norm(), POSITION_TOL);
     EXPECT_EQ(data.burns[2].deltaV.get_z(), junction.get_dz());
 }
 
-TEST_F(PlottingTest, SegmentTracesCoverEveryNode)
+TEST_F(PlottingTest, SegmentTracesGroupArcsAndCoverEveryBoundary)
 {
-    Trajectory trajectory(settings(continuous_seed()));
-    const TrajectoryPlotData data = build_plot_data(trajectory, integrator, vehicle);
+    const TrajectoryPlotData data =
+        build_plot_data(build_shared_trajectory(compute_continuous_backward_seed()), integrator, vehicle);
 
     ASSERT_EQ(data.segments.size(), 2);
     EXPECT_TRUE(data.segments[0].isForward);
     EXPECT_FALSE(data.segments[1].isForward);
     for (const auto& trace : data.segments) {
+        ASSERT_EQ(trace.histories.size(), 3);
         ASSERT_EQ(trace.nodes.size(), 4);
-        ASSERT_GT(trace.history.size(), trace.nodes.size());
-        EXPECT_LT((trace.history.first().get_position() - trace.nodes.front()).norm(), POSITION_TOL);
-        EXPECT_LT((trace.history.last().get_position() - trace.nodes.back()).norm(), POSITION_TOL);
+        for (std::size_t ii = 0; ii < trace.histories.size(); ++ii) {
+            EXPECT_LT((trace.histories[ii].first().get_position() - trace.nodes[ii]).norm(), POSITION_TOL);
+            EXPECT_LT((trace.histories[ii].last().get_position() - trace.nodes[ii + 1]).norm(), POSITION_TOL);
+        }
     }
 }
 
-TEST_F(PlottingTest, OnlyMismatchedJunctionsAreReportedAsGaps)
+TEST_F(PlottingTest, OnlyMismatchedBoundariesAreReportedAsGaps)
 {
-    Trajectory continuous(settings(continuous_seed()));
-    EXPECT_TRUE(build_plot_data(continuous, integrator, vehicle).gaps.empty());
+    EXPECT_TRUE(build_plot_data(build_shared_trajectory(compute_continuous_backward_seed()), integrator, vehicle).gaps.empty());
 
-    const State seed  = continuous_seed();
-    const auto offset = astro::RadiusVector<astro::frames::primary>{ 50.0 * km, 0.0 * km, 0.0 * km };
-    Trajectory broken(settings(State(astro::State{ seed.get_cartesian() + offset, seed.get_state().get_epoch() })));
-    const TrajectoryPlotData data = build_plot_data(broken, integrator, vehicle);
+    const State seed              = compute_continuous_backward_seed();
+    const auto offset             = astro::RadiusVector<astro::frames::primary>{ 50.0 * km, 0.0 * km, 0.0 * km };
+    const TrajectoryPlotData data = build_plot_data(
+        build_shared_trajectory(State(astro::State{ seed.get_cartesian() + offset, seed.get_state().get_epoch() })), integrator, vehicle
+    );
 
     ASSERT_EQ(data.gaps.size(), 1);
-    EXPECT_EQ(data.gaps[0].segmentIndex, 0);
+    EXPECT_EQ(data.gaps[0].boundary, 3);
     EXPECT_GT((data.gaps[0].to - data.gaps[0].from).norm(), 10.0 * km);
 }

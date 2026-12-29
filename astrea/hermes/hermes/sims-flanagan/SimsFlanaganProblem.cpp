@@ -26,6 +26,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 using namespace mp_units;
 using mp_units::non_si::day;
@@ -35,13 +36,13 @@ using mp_units::si::unit_symbols::s;
 namespace {
 
 template <typename T>
-T from_unit_interval(double value, const T& min, const T& max)
+T convert_from_unit_interval(double value, const T& min, const T& max)
 {
     return min + value * (max - min);
 }
 
 template <typename T>
-double to_unit_interval(const T& value, const T& min, const T& max)
+double convert_to_unit_interval(const T& value, const T& min, const T& max)
 {
     return ((value - min) / (max - min)).numerical_value_in(one);
 }
@@ -85,7 +86,7 @@ SimsFlanaganProblem::SimsFlanaganProblem(const SimsFlanaganSettings& settings) :
 
     _nBurnsPerSegment     = _nSubsegmentsPerSegment - 1;
     _nDecisionsPerSegment = 7 + 3 * _nBurnsPerSegment;
-    _nDecisions = junction_burn_offset() + 3 * (_nSegments - 1) + (_initialBurn ? 0 : 3) + (_finalBurn ? 0 : 3);
+    _nDecisions = get_junction_burn_offset() + 3 * (_nSegments - 1) + (_initialBurn ? 0 : 3) + (_finalBurn ? 0 : 3);
 }
 
 std::string SimsFlanaganProblem::get_name() const { return "Sims-Flanagan Problem"; }
@@ -103,20 +104,20 @@ std::pair<DoubleVector, DoubleVector> SimsFlanaganProblem::get_bounds() const
     return { lb, ub };
 }
 
-std::size_t SimsFlanaganProblem::junction_burn_offset() const { return _nDecisionsPerSegment * _nSegments; }
+std::size_t SimsFlanaganProblem::get_junction_burn_offset() const { return _nDecisionsPerSegment * _nSegments; }
 
-DeltaV SimsFlanaganProblem::decode_burn(const DoubleVector& x, std::size_t idx) const
+DeltaV SimsFlanaganProblem::decode_burn_from_decision_vector(const DoubleVector& x, std::size_t idx) const
 {
-    return DeltaV{ from_unit_interval(x[idx + 0], -_maxDeltaV, _maxDeltaV),
-                   from_unit_interval(x[idx + 1], -_maxDeltaV, _maxDeltaV),
-                   from_unit_interval(x[idx + 2], -_maxDeltaV, _maxDeltaV) };
+    return DeltaV{ convert_from_unit_interval(x[idx + 0], -_maxDeltaV, _maxDeltaV),
+                   convert_from_unit_interval(x[idx + 1], -_maxDeltaV, _maxDeltaV),
+                   convert_from_unit_interval(x[idx + 2], -_maxDeltaV, _maxDeltaV) };
 }
 
-void SimsFlanaganProblem::encode_burn(const DeltaV& burn, DoubleVector& x, std::size_t idx) const
+void SimsFlanaganProblem::encode_burn_into_decision_vector(const DeltaV& burn, DoubleVector& x, std::size_t idx) const
 {
-    x[idx + 0] = to_unit_interval(burn.get_dx(), -_maxDeltaV, _maxDeltaV);
-    x[idx + 1] = to_unit_interval(burn.get_dy(), -_maxDeltaV, _maxDeltaV);
-    x[idx + 2] = to_unit_interval(burn.get_dz(), -_maxDeltaV, _maxDeltaV);
+    x[idx + 0] = convert_to_unit_interval(burn.get_dx(), -_maxDeltaV, _maxDeltaV);
+    x[idx + 1] = convert_to_unit_interval(burn.get_dy(), -_maxDeltaV, _maxDeltaV);
+    x[idx + 2] = convert_to_unit_interval(burn.get_dz(), -_maxDeltaV, _maxDeltaV);
 }
 
 Trajectory SimsFlanaganProblem::decode_decision_vector(const DoubleVector& x) const
@@ -136,43 +137,43 @@ Trajectory SimsFlanaganProblem::decode_decision_vector(const DoubleVector& x) co
         SegmentSettings segSettings;
         segSettings.nSubsegments = _nSubsegmentsPerSegment;
         segSettings.isForward    = _segmentDirections[ii];
-        segSettings.duration     = from_unit_interval(x[idx + 0], Time::zero(), _maxFlightTime);
+        segSettings.duration     = convert_from_unit_interval(x[idx + 0], Time::zero(), _maxFlightTime);
 
         // Forward segments are seeded at their start, backward segments at their end
         const astro::Date seedEpoch = segSettings.isForward ? segmentStartEpoch : segmentStartEpoch + segSettings.duration;
         segSettings.seedState = State(
-            astro::State{
-                astro::Cartesian<astro::frames::primary>{ from_unit_interval(x[idx + 1], _minPosition, _maxPosition),
-                                                          from_unit_interval(x[idx + 2], _minPosition, _maxPosition),
-                                                          from_unit_interval(x[idx + 3], _minPosition, _maxPosition),
-                                                          from_unit_interval(x[idx + 4], _minVelocity, _maxVelocity),
-                                                          from_unit_interval(x[idx + 5], _minVelocity, _maxVelocity),
-                                                          from_unit_interval(x[idx + 6], _minVelocity, _maxVelocity) },
-                seedEpoch }
+            astro::State{ astro::Cartesian<astro::frames::primary>{
+                              convert_from_unit_interval(x[idx + 1], _minPosition, _maxPosition),
+                              convert_from_unit_interval(x[idx + 2], _minPosition, _maxPosition),
+                              convert_from_unit_interval(x[idx + 3], _minPosition, _maxPosition),
+                              convert_from_unit_interval(x[idx + 4], _minVelocity, _maxVelocity),
+                              convert_from_unit_interval(x[idx + 5], _minVelocity, _maxVelocity),
+                              convert_from_unit_interval(x[idx + 6], _minVelocity, _maxVelocity) },
+                          seedEpoch }
         );
 
         segSettings.subsegBurns.reserve(_nBurnsPerSegment);
         for (std::size_t jj = 0; jj < _nBurnsPerSegment; ++jj) {
-            segSettings.subsegBurns.push_back(decode_burn(x, idx + 7 + 3 * jj));
+            segSettings.subsegBurns.push_back(decode_burn_from_decision_vector(x, idx + 7 + 3 * jj));
         }
 
         segmentStartEpoch = segmentStartEpoch + segSettings.duration;
         settings.segmentSettings.emplace_back(std::move(segSettings));
     }
 
-    std::size_t idx = junction_burn_offset();
+    std::size_t idx = get_junction_burn_offset();
     settings.segBurns.reserve(_nSegments - 1);
     for (std::size_t ii = 0; ii + 1 < _nSegments; ++ii, idx += 3) {
-        settings.segBurns.push_back(decode_burn(x, idx));
+        settings.segBurns.push_back(decode_burn_from_decision_vector(x, idx));
     }
     if (_initialBurn) { settings.initialBurn = *_initialBurn; }
     else {
-        settings.initialBurn = decode_burn(x, idx);
+        settings.initialBurn = decode_burn_from_decision_vector(x, idx);
         idx += 3;
     }
     if (_finalBurn) { settings.finalBurn = *_finalBurn; }
     else {
-        settings.finalBurn = decode_burn(x, idx);
+        settings.finalBurn = decode_burn_from_decision_vector(x, idx);
     }
     return Trajectory(settings);
 }
@@ -197,35 +198,35 @@ DoubleVector SimsFlanaganProblem::encode_trajectory(const Trajectory& trajectory
         }
         const std::size_t idx = _nDecisionsPerSegment * ii;
 
-        x[idx + 0] = to_unit_interval(segment.get_duration(), Time::zero(), _maxFlightTime);
+        x[idx + 0] = convert_to_unit_interval(segment.get_duration(), Time::zero(), _maxFlightTime);
 
         // Seed from the node this problem propagates from, which need not match the trajectory's own segment direction
         const auto seed =
             (_segmentDirections[ii] ? segment.get_initial_node().get_state_in() : segment.get_final_node().get_state_out())
                 .get_cartesian();
-        x[idx + 1] = to_unit_interval(seed.get_x(), _minPosition, _maxPosition);
-        x[idx + 2] = to_unit_interval(seed.get_y(), _minPosition, _maxPosition);
-        x[idx + 3] = to_unit_interval(seed.get_z(), _minPosition, _maxPosition);
-        x[idx + 4] = to_unit_interval(seed.get_vx(), _minVelocity, _maxVelocity);
-        x[idx + 5] = to_unit_interval(seed.get_vy(), _minVelocity, _maxVelocity);
-        x[idx + 6] = to_unit_interval(seed.get_vz(), _minVelocity, _maxVelocity);
+        x[idx + 1] = convert_to_unit_interval(seed.get_x(), _minPosition, _maxPosition);
+        x[idx + 2] = convert_to_unit_interval(seed.get_y(), _minPosition, _maxPosition);
+        x[idx + 3] = convert_to_unit_interval(seed.get_z(), _minPosition, _maxPosition);
+        x[idx + 4] = convert_to_unit_interval(seed.get_vx(), _minVelocity, _maxVelocity);
+        x[idx + 5] = convert_to_unit_interval(seed.get_vy(), _minVelocity, _maxVelocity);
+        x[idx + 6] = convert_to_unit_interval(seed.get_vz(), _minVelocity, _maxVelocity);
 
         const auto& burns = segment.get_burns();
         for (std::size_t jj = 0; jj < _nBurnsPerSegment; ++jj) {
-            encode_burn(burns[jj], x, idx + 7 + 3 * jj);
+            encode_burn_into_decision_vector(burns[jj], x, idx + 7 + 3 * jj);
         }
     }
 
-    std::size_t idx           = junction_burn_offset();
+    std::size_t idx           = get_junction_burn_offset();
     const auto& junctionBurns = trajectory.get_burns();
     for (std::size_t ii = 0; ii + 1 < _nSegments; ++ii, idx += 3) {
-        encode_burn(junctionBurns[ii], x, idx);
+        encode_burn_into_decision_vector(junctionBurns[ii], x, idx);
     }
     if (!_initialBurn) {
-        encode_burn(trajectory.get_initial_burn(), x, idx);
+        encode_burn_into_decision_vector(trajectory.get_initial_burn(), x, idx);
         idx += 3;
     }
-    if (!_finalBurn) { encode_burn(trajectory.get_final_burn(), x, idx); }
+    if (!_finalBurn) { encode_burn_into_decision_vector(trajectory.get_final_burn(), x, idx); }
 
     return x;
 }
@@ -256,5 +257,6 @@ DoubleVector SimsFlanaganProblem::fitness(const DoubleVector& x) const
              totalTimeOfFlight.numerical_value_in(day) };
 }
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

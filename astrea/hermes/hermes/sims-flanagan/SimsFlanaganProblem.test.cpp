@@ -19,7 +19,8 @@
 #include <tests/utilities/sims_flanagan_fixture.hpp>
 
 using namespace astrea;
-using namespace hermes;
+using namespace hermes::sims_flanagan;
+using hermes::DoubleVector;
 using namespace hermes::test_helpers;
 
 using mp_units::non_si::day;
@@ -31,7 +32,7 @@ class SimsFlanaganProblemTest : public SimsFlanaganFixture {
   public:
     const DeltaV departureBurn{ -0.1 * km / s, 0.05 * km / s, 0.02 * km / s };
 
-    SimsFlanaganSettings make_settings(std::size_t nSegments, std::size_t nSubsegments, const std::vector<bool>& directions) const
+    SimsFlanaganSettings build_problem_settings(std::size_t nSegments, std::size_t nSubsegments, const std::vector<bool>& directions) const
     {
         return SimsFlanaganSettings{ .epoch                  = epoch,
                                      .nSegments              = nSegments,
@@ -61,7 +62,7 @@ int main(int argc, char** argv)
 TEST_F(SimsFlanaganProblemTest, DecisionVectorSizeAccountsForFixedBurns)
 {
     // Per segment: duration + 6 seed elements + 3 per internal burn; then 3 per junction burn, plus free end burns
-    SimsFlanaganSettings settings = make_settings(3, 4, {});
+    SimsFlanaganSettings settings = build_problem_settings(3, 4, {});
     EXPECT_EQ(SimsFlanaganProblem(settings).get_nx(), 3 * (7 + 3 * 3) + 3 * 2 + 6);
 
     settings.initialBurn = departureBurn;
@@ -70,24 +71,24 @@ TEST_F(SimsFlanaganProblemTest, DecisionVectorSizeAccountsForFixedBurns)
     settings.finalBurn = DeltaV{};
     EXPECT_EQ(SimsFlanaganProblem(settings).get_nx(), 3 * (7 + 3 * 3) + 3 * 2);
 
-    EXPECT_EQ(SimsFlanaganProblem(make_settings(1, 1, {})).get_nx(), 7 + 6);
+    EXPECT_EQ(SimsFlanaganProblem(build_problem_settings(1, 1, {})).get_nx(), 7 + 6);
 }
 
 TEST_F(SimsFlanaganProblemTest, InvalidShapesThrow)
 {
-    EXPECT_THROW(SimsFlanaganProblem(make_settings(3, 2, { true, false })), std::invalid_argument);
-    EXPECT_THROW(SimsFlanaganProblem(make_settings(0, 2, {})), std::invalid_argument);
-    EXPECT_THROW(SimsFlanaganProblem(make_settings(2, 0, {})), std::invalid_argument);
+    EXPECT_THROW(SimsFlanaganProblem(build_problem_settings(3, 2, { true, false })), std::invalid_argument);
+    EXPECT_THROW(SimsFlanaganProblem(build_problem_settings(0, 2, {})), std::invalid_argument);
+    EXPECT_THROW(SimsFlanaganProblem(build_problem_settings(2, 0, {})), std::invalid_argument);
 
-    const SimsFlanaganProblem problem(make_settings(2, 2, {}));
+    const SimsFlanaganProblem problem(build_problem_settings(2, 2, {}));
     EXPECT_THROW(problem.decode_decision_vector(DoubleVector(problem.get_nx() - 1, 0.5)), std::invalid_argument);
 }
 
 TEST_F(SimsFlanaganProblemTest, DecodePropagateEncodeRoundTrips)
 {
     const std::vector<bool> directions = { true, false, true };
-    const SimsFlanaganProblem problem(make_settings(3, 3, directions));
-    const SimsFlanaganSettings settings = make_settings(3, 3, directions);
+    const SimsFlanaganProblem problem(build_problem_settings(3, 3, directions));
+    const SimsFlanaganSettings settings = build_problem_settings(3, 3, directions);
 
     // Seeds on a real orbit so propagation is well behaved; everything else spread over [0, 1]
     const std::vector<double> seed = {
@@ -138,7 +139,7 @@ TEST_F(SimsFlanaganProblemTest, BallisticGuessIsFeasible)
     // Identical whether the departure burn is a decision variable or fixed up front, and for any segment directions
     for (const bool fixDepartureBurn : { false, true }) {
         for (const auto& directions : std::vector<std::vector<bool>>{ { true, true, true }, {}, { false, true, false } }) {
-            SimsFlanaganSettings settings = make_settings(3, 2, directions);
+            SimsFlanaganSettings settings = build_problem_settings(3, 2, directions);
             settings.targetCartesian      = ballistic.get_final_state().get_cartesian();
             if (fixDepartureBurn) { settings.initialBurn = departureBurn; }
             const SimsFlanaganProblem problem(settings);

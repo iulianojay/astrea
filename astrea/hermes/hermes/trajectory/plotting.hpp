@@ -1,7 +1,7 @@
 /**
  * @file plotting.hpp
  * @author Jay Iuliano (iuliano.jay@gmail.com)
- * @brief Plotting utilities for Sims-Flanagan trajectories
+ * @brief Plotting utilities for shared hermes trajectories
  * @date 2026-12-28
  *
  * @copyright Copyright (c) 2026 Jay Iuliano
@@ -25,7 +25,7 @@
 #include <astro/astro.hpp>
 #include <units/units.hpp>
 
-#include <hermes/sims-flanagan/model.hpp>
+#include <hermes/trajectory/Trajectory.hpp>
 
 namespace astrea {
 namespace hermes {
@@ -35,84 +35,84 @@ namespace plotting {
  * @brief Where in the trajectory a burn is applied
  */
 enum class BurnLocation {
-    DEPARTURE, //!< The first node of the trajectory
-    INTERNAL,  //!< A node between two subsegments of the same segment
-    JUNCTION,  //!< A node between two segments
-    ARRIVAL    //!< The last node of the trajectory
+    DEPARTURE, //!< The first boundary of the trajectory
+    INTERNAL,  //!< A boundary between two arcs of the same segment
+    JUNCTION,  //!< A boundary between two segments
+    ARRIVAL    //!< The last boundary of the trajectory
 };
 
 /**
  * @brief A burn to draw as an arrow
  */
 struct BurnArrow {
-    BurnLocation location;    //!< Where in the trajectory the burn is applied
-    std::size_t segmentIndex; //!< The segment the burn node belongs to (the earlier one for junctions)
-    astro::RadiusVector<astro::frames::primary> position; //!< The position of the burn node
+    BurnLocation location;                                //!< Where in the trajectory the burn is applied
+    std::size_t boundary;                                 //!< The trajectory boundary the burn is applied at
+    astro::RadiusVector<astro::frames::primary> position; //!< The position of the burn
     astro::VelocityVector<astro::frames::primary> deltaV; //!< The burn
 };
 
 /**
- * @brief The drawable content of one segment
+ * @brief The drawable content of one segment (a run of consecutive arcs with the same segment id)
  */
 struct SegmentTrace {
-    bool isForward;                                                 //!< Whether the segment is forward-propagating
-    astro::StateHistory history;                                    //!< The densely propagated arc of the segment
-    std::vector<astro::RadiusVector<astro::frames::primary>> nodes; //!< The positions of the segment's m + 1 nodes
+    bool isForward;                             //!< Whether the segment's arcs were computed forward
+    std::vector<astro::StateHistory> histories; //!< The densely propagated arcs of the segment
+    std::vector<astro::RadiusVector<astro::frames::primary>> nodes; //!< The arc boundary positions, first to last
 };
 
 /**
- * @brief A position discontinuity at the junction between two segments
+ * @brief A position discontinuity (defect) at a trajectory boundary
  */
 struct JunctionGap {
-    std::size_t segmentIndex;                         //!< The index of the earlier of the two segments
-    astro::RadiusVector<astro::frames::primary> from; //!< The junction position as propagated by the earlier segment
-    astro::RadiusVector<astro::frames::primary> to;   //!< The junction position as propagated by the later segment
+    std::size_t boundary;                             //!< The trajectory boundary with the mismatch
+    astro::RadiusVector<astro::frames::primary> from; //!< The boundary position at the end of the arriving arc
+    astro::RadiusVector<astro::frames::primary> to;   //!< The boundary position at the start of the leaving arc
 };
 
 /**
- * @brief Everything needed to draw a Sims-Flanagan trajectory
+ * @brief Everything needed to draw a trajectory
  */
 struct TrajectoryPlotData {
     std::vector<SegmentTrace> segments; //!< One trace per segment, in segment order
     std::vector<BurnArrow> burns;       //!< Every non-zero burn, in node order
-    std::vector<JunctionGap> gaps;      //!< Junctions whose two sides do not coincide
+    std::vector<JunctionGap> gaps;      //!< Boundaries whose two sides do not coincide
 };
 
 /**
  * @brief Options for plot_trajectory
  */
 struct TrajectoryPlotSettings {
-    std::string title = "Sims-Flanagan Trajectory"; //!< The figure title
+    std::string title = "Trajectory"; //!< The figure title
     std::vector<astro::StateHistory> references; //!< Additional histories (e.g. departure and target orbits) drawn as thin grey lines
     double maxArrowFraction = 0.10; //!< Length of the largest burn arrow as a fraction of the plotted extent
     double minArrowFraction = 0.02; //!< Floor on the length of any non-zero burn arrow, so small burns stay visible
-    Distance minJunctionGap = 1.0 * mp_units::si::unit_symbols::km; //!< Junction mismatches smaller than this are not drawn
+    Distance minJunctionGap = 1.0 * mp_units::si::unit_symbols::km; //!< Boundary mismatches smaller than this are not drawn
 };
 
 /**
- * @brief Propagate a trajectory and collect everything needed to plot it
+ * @brief Propagate a trajectory's arcs and collect everything needed to plot it
  *
- * @param trajectory The trajectory to plot. It is re-propagated, which updates its node states.
+ * @param trajectory The trajectory to plot
  * @param integrator The integrator to use for propagating the trajectory
  * @param vehicle The vehicle to use for propagating the trajectory
- * @param minJunctionGap Junction mismatches smaller than this are not reported
+ * @param minJunctionGap Boundary mismatches smaller than this are not reported
  * @return TrajectoryPlotData The drawable content of the trajectory
  */
 TrajectoryPlotData build_plot_data(
-    Trajectory& trajectory,
+    const Trajectory& trajectory,
     astro::Integrator& integrator,
     astro::Vehicle& vehicle,
     const Distance& minJunctionGap = 1.0 * mp_units::si::unit_symbols::km
 );
 
 /**
- * @brief Plot a Sims-Flanagan trajectory and save it to a file
+ * @brief Plot a trajectory and save it to a file
  *
- * The figure has a 3-D view and a top-down (X-Y) view, without a legend. Each segment has its own colour; forward
- * segments are solid lines and backward segments are dashed. Segment boundary nodes are drawn as large squares and
- * internal subsegment nodes as dots, both ringed in black. Burns are red arrows whose lengths are proportional to their
- * magnitudes. Junction position mismatches are black dotted lines. Reference histories are thin grey lines and the
- * central body is a black dot at the origin.
+ * The figure has a 3-D view and a top-down (X-Y) view, without a legend. Each segment (run of arcs sharing a segment
+ * id) has its own colour; forward segments are solid lines and backward segments are dashed. Segment end points are
+ * drawn as large squares and the boundaries between arcs within a segment as dots, both ringed in black. Burns are red
+ * arrows whose lengths are proportional to their magnitudes. Junction position mismatches are black dotted lines.
+ * Reference histories are thin grey lines and the central body is a black dot at the origin.
  *
  * @param data The drawable content of the trajectory
  * @param outfile The path to save the figure to
@@ -121,16 +121,16 @@ TrajectoryPlotData build_plot_data(
 void plot_trajectory(const TrajectoryPlotData& data, const std::filesystem::path& outfile, const TrajectoryPlotSettings& settings = {});
 
 /**
- * @brief Propagate and plot a Sims-Flanagan trajectory, saving it to a file
+ * @brief Propagate and plot a trajectory, saving it to a file
  *
- * @param trajectory The trajectory to plot. It is re-propagated, which updates its node states.
+ * @param trajectory The trajectory to plot
  * @param integrator The integrator to use for propagating the trajectory
  * @param vehicle The vehicle to use for propagating the trajectory
  * @param outfile The path to save the figure to
  * @param settings The plot options
  */
 void plot_trajectory(
-    Trajectory& trajectory,
+    const Trajectory& trajectory,
     astro::Integrator& integrator,
     astro::Vehicle& vehicle,
     const std::filesystem::path& outfile,

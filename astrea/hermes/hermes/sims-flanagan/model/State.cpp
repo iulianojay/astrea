@@ -18,6 +18,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 State::State(const astro::State& state) :
     _state(state)
@@ -44,5 +45,6 @@ State State::operator-(const DeltaV& burn) const
     return State{ astro::State{ get_cartesian() - burn.get_delta_v(), _state.get_epoch() } };
 }
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

@@ -23,6 +23,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 class DeltaV; // forward declaration for operator+/-
 
@@ -86,5 +87,6 @@ class State {
     astro::State _state; //!< The state of the trajectory at a given point in time
 };
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

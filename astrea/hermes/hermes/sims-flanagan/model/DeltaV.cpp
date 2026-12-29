@@ -15,6 +15,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 DeltaV::DeltaV() :
     _id(utilities::IdProvider::get_next_id<"SimsFlanagan">())
@@ -43,5 +44,6 @@ const Velocity& DeltaV::get_dy() const { return _dv.get_y(); }
 
 const Velocity& DeltaV::get_dz() const { return _dv.get_z(); }
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

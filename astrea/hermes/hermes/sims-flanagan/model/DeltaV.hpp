@@ -24,6 +24,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 /**
  * @brief A class representing an impulsive burn
@@ -96,5 +97,6 @@ class DeltaV {
     astro::VelocityVector<astro::frames::primary> _dv; //!< The change in velocity vector for this DeltaV instance
 };
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

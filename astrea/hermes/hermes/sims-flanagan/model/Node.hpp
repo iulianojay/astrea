@@ -27,6 +27,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 /**
  * @brief A class representing a node in the Sims-Flanagan trajectory
@@ -96,5 +97,6 @@ class Node {
     State _stateOut; //!< The state of the trajectory exiting the node
 };
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea

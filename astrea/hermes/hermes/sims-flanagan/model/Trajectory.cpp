@@ -18,6 +18,7 @@
 
 namespace astrea {
 namespace hermes {
+namespace sims_flanagan {
 
 Trajectory::Trajectory(const std::vector<Segment>& segments, const DeltaV& initialBurn, const DeltaV& finalBurn, const std::vector<DeltaV>& burns) :
     _id(utilities::IdProvider::get_next_id<"SimsFlanagan">()),
@@ -26,7 +27,7 @@ Trajectory::Trajectory(const std::vector<Segment>& segments, const DeltaV& initi
     _finalBurn(finalBurn),
     _burns(burns)
 {
-    pad_burns();
+    pad_burns_to_node_count();
 }
 
 Trajectory::Trajectory(const TrajectorySettings& settings) :
@@ -39,10 +40,10 @@ Trajectory::Trajectory(const TrajectorySettings& settings) :
     for (const auto& segmentSettings : settings.segmentSettings) {
         _segments.emplace_back(segmentSettings);
     }
-    pad_burns();
+    pad_burns_to_node_count();
 }
 
-void Trajectory::pad_burns()
+void Trajectory::pad_burns_to_node_count()
 {
     const std::size_t nJunctions = _segments.empty() ? 0 : _segments.size() - 1;
     if (_burns.size() > nJunctions) {
@@ -186,5 +187,6 @@ OptionalRef<State> Trajectory::get_state(std::size_t id)
     return std::nullopt;
 }
 
+} // namespace sims_flanagan
 } // namespace hermes
 } // namespace astrea
