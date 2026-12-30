@@ -14,8 +14,9 @@
 // Transfer solver examples: the same transfers as solver_examples, built entirely from the common solver structures.
 //
 // Every case is a problem (departure, propulsion, limits), a type-erased TransferSolver holding its own target and
-// settings, and optionally the solution of an earlier case as its seed. One generic loop solves, measures and plots them
-// all, so adding a solver or a case is one line, and the Sims-Flanagan cases read as small Layer 1 -> Layer 2 pipelines.
+// settings, and optionally the solution of an earlier case as its seed. One generic loop solves, measures and plots
+// them all, so adding a solver or a case is one line, and the Sims-Flanagan cases read as small Layer 1 -> Layer 2
+// pipelines. A final section targets a practical goal, a repeat ground track, under J2 dynamics.
 
 #include <algorithm>
 #include <filesystem>
@@ -136,6 +137,89 @@ void print_summary(const std::vector<ExampleCase>& cases, const std::vector<herm
                   << metrics.duration.numerical_value_in(h) << std::setprecision(3) << std::setw(12)
                   << metrics.roundTrip->get_max_position_error().numerical_value_in(km) << "\n";
     }
+}
+
+/**
+ * @brief Reach a 15 rev / day sun-synchronous repeat ground track with J2 dynamics
+ *
+ * A practical target rather than an orbit: the repeat-ground-track solver calibrates the secular drift from the
+ * dynamics it is given, plans a semimajor-axis rate profile that lands the ground track on a repeat slot, and flies it
+ * with duty-cycled in-track arcs. Its planner is cheap, so a sweep over the intermediate waypoint (standing in for an
+ * outer optimiser) picks the fastest plan before the solver flies it.
+ */
+void run_ground_track_example()
+{
+    ForceModel forces;
+    forces.add<OblatenessForce<planets::Earth, 2, 0>>();
+    CowellsMethod eom(forces);
+    Integrator integrator;
+    integrator.set_equations_of_motion(eom);
+    integrator.set_abs_tol(1.0e-10);
+    integrator.set_rel_tol(1.0e-10);
+    const Spacecraft spacecraft;
+    const hermes::DynamicsContext dynamics{ .integrator = integrator, .spacecraft = spacecraft };
+    const GravParam mu = get_mu<frames::primary.origin>();
+
+    // Start below the repeat orbit with a 2e-5 m/s^2 thruster and a 30-day deadline
+    const Angle inclination = 97.8 * deg;
+    const Distance reference =
+        hermes::repeat_ground_track::RepeatGroundTrackModel::find_repeat_semimajor_axis(hermes::secular::J2SecularDrift(), inclination, 15, 1);
+    const Elements departureElements{ reference - 3.0 * km, 0.0 * one, inclination, 30.0 * deg, 0.0 * deg, 200.0 * deg };
+    const hermes::TransferProblem problem{ .departure = State{ Cartesian<frames::primary>(departureElements, mu), J2000 },
+                                           .propulsion = { .thrustAcceleration = 2.0e-5 * m / (s * s), .maxImpulseDeltaV = std::nullopt },
+                                           .limits = { .maxDuration = 30.0 * day },
+                                           .mu     = mu };
+
+    // The targeted track's ascending node is 30 km east of the departure's first node
+    const hermes::secular::NodeCrossing firstNode =
+        hermes::secular::find_next_ascending_node(problem.departure, integrator, spacecraft, mu);
+    const hermes::repeat_ground_track::RepeatGroundTrackTarget target{
+        .inclination   = inclination,
+        .revolutions   = 15,
+        .nodeLongitude = firstNode.nodeLongitude +
+                         30.0 * km / get_equatorial_radius<frames::primary.origin>() * mp_units::si::unit_symbols::rad
+    };
+
+    // Sweep the intermediate waypoint with the cheap planner, keeping the fastest plan that meets the deadline
+    hermes::repeat_ground_track::RepeatGroundTrackSettings settings;
+    const hermes::repeat_ground_track::RepeatGroundTrackPlanner planner =
+        hermes::repeat_ground_track::RepeatGroundTrackSolver(target, settings).build_planner(problem, dynamics);
+    std::optional<Time> fastest;
+    for (double offset = -20.0; offset <= 20.0; offset += 1.0) {
+        hermes::repeat_ground_track::PlanDecisions decisions{ .intermediateSemimajorAxes = { reference + offset * km } };
+        const std::optional<hermes::repeat_ground_track::RepeatGroundTrackPlan> plan = planner.plan(decisions);
+        if (plan && plan->get_total_duration() <= planner.get_deadline() && (!fastest || plan->get_total_duration() < *fastest)) {
+            fastest            = plan->get_total_duration();
+            settings.decisions = decisions;
+        }
+    }
+    if (!fastest) {
+        std::cout << "Repeat-ground-track targeting: no waypoint in the sweep meets the deadline\n";
+        return;
+    }
+
+    const hermes::TransferSolution solution =
+        hermes::TransferSolver(hermes::repeat_ground_track::RepeatGroundTrackSolver(target, settings)).solve(problem, dynamics);
+    const auto* transfer = solution.get_native_solution<hermes::repeat_ground_track::RepeatGroundTrackTransfer>();
+    const hermes::repeat_ground_track::RepeatGroundTrackOutcome& outcome = transfer->get_outcome();
+
+    std::cout << std::fixed << std::setprecision(3) << "\nRepeat-ground-track targeting (15 rev / day, J2)\n"
+              << "  waypoint:               " << settings.decisions.intermediateSemimajorAxes.front().numerical_value_in(km)
+              << " km (" << (settings.decisions.intermediateSemimajorAxes.front() - reference).numerical_value_in(km)
+              << " km from the repeat orbit)\n"
+              << "  initial GTE:            " << planner.get_initial_ground_track_error().numerical_value_in(km) << " km\n"
+              << "  plan duration:          " << transfer->get_plan().get_total_duration().numerical_value_in(day)
+              << " days, " << transfer->get_plan().segments.size() << " segments\n"
+              << "  thrust arcs:            "
+              << std::count_if(
+                     transfer->get_steps().begin(),
+                     transfer->get_steps().end(),
+                     [](const auto& step) { return step.isThrusting; }
+                 )
+              << " (delta-v " << solution.metrics.totalDeltaV.numerical_value_in(m / s) << " m/s)\n"
+              << "  flown slot residual:    " << outcome.slotResidual.numerical_value_in(km) << " km\n"
+              << "  flown semimajor axis:   " << outcome.semimajorAxisError.numerical_value_in(m) << " m from stable\n"
+              << "  converged:              " << (solution.status.isConverged ? "yes" : "no") << std::endl;
 }
 
 } // namespace
@@ -291,5 +375,7 @@ int main()
     std::cout << "\n";
     print_summary(cases, solutions);
     std::cout << "\nPlots written to " << outputDir << std::endl;
+
+    run_ground_track_example();
     return 0;
 }

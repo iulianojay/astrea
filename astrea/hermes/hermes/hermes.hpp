@@ -25,6 +25,13 @@
 #include <hermes/analytic-heuristic/edelbaum/solver.hpp>
 #include <hermes/analytic-heuristic/impulsive/ImpulsiveSolver.hpp>
 #include <hermes/analytic-heuristic/impulsive/planning.hpp>
+#include <hermes/analytic-heuristic/repeat-ground-track/RepeatGroundTrackPlan.hpp>
+#include <hermes/analytic-heuristic/repeat-ground-track/RepeatGroundTrackTransfer.hpp>
+#include <hermes/analytic-heuristic/repeat-ground-track/RepeatGroundTrackSolver.hpp>
+#include <hermes/analytic-heuristic/repeat-ground-track/RepeatGroundTrackModel.hpp>
+#include <hermes/analytic-heuristic/repeat-ground-track/RepeatGroundTrackPlanner.hpp>
+#include <hermes/analytic-heuristic/repeat-ground-track/WaypointTargeting.hpp>
+#include <hermes/analytic-heuristic/repeat-ground-track/scheduling.hpp>
 #include <hermes/analytic-heuristic/qlaw/QLawSolver.hpp>
 #include <hermes/analytic-heuristic/qlaw/QLawTransfer.hpp>
 #include <hermes/analytic-heuristic/qlaw/element_models.hpp>
@@ -38,6 +45,9 @@
 #include <hermes/parameterized-direct/sims-flanagan/model.hpp>
 #include <hermes/parameterized-direct/sims-flanagan/settings.hpp>
 #include <hermes/parameterized-direct/sims-flanagan/transforms.hpp>
+#include <hermes/secular/CalibratedSecularDrift.hpp>
+#include <hermes/secular/SecularDrift.hpp>
+#include <hermes/secular/node_crossings.hpp>
 #include <hermes/trajectory/SteeringHistory.hpp>
 #include <hermes/trajectory/Trajectory.hpp>
 #include <hermes/trajectory/propagation.hpp>

@@ -40,6 +40,9 @@ set(HERMES_SOURCES
     ${HERMES_BASE}/analytic-heuristic/thrust-arcs/solver.cpp
     ${HERMES_BASE}/trajectory/Trajectory.cpp
     ${HERMES_BASE}/trajectory/SteeringHistory.cpp
+    ${HERMES_BASE}/secular/CalibratedSecularDrift.cpp
+    ${HERMES_BASE}/secular/SecularDrift.cpp
+    ${HERMES_BASE}/secular/node_crossings.cpp
     ${HERMES_BASE}/trajectory/propagation.cpp
     ${HERMES_BASE}/trajectory/plotting.cpp
 
@@ -51,6 +54,13 @@ set(HERMES_SOURCES
     ${HERMES_BASE}/analytic-heuristic/impulsive/ImpulsiveTransfer.cpp
     ${HERMES_BASE}/analytic-heuristic/impulsive/ImpulsiveSolver.cpp
     ${HERMES_BASE}/analytic-heuristic/impulsive/planning.cpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackPlan.cpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackTransfer.cpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackSolver.cpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackModel.cpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackPlanner.cpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/WaypointTargeting.cpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/scheduling.cpp
     ${HERMES_BASE}/analytic-heuristic/qlaw/element_models.cpp
     ${HERMES_BASE}/analytic-heuristic/qlaw/QLawTransfer.cpp
     ${HERMES_BASE}/analytic-heuristic/qlaw/QLawSolver.cpp
@@ -85,6 +95,9 @@ set(HERMES_HEADERS
     ${HERMES_BASE}/analytic-heuristic/thrust-arcs/solver.hpp
     ${HERMES_BASE}/trajectory/Trajectory.hpp
     ${HERMES_BASE}/trajectory/SteeringHistory.hpp
+    ${HERMES_BASE}/secular/CalibratedSecularDrift.hpp
+    ${HERMES_BASE}/secular/SecularDrift.hpp
+    ${HERMES_BASE}/secular/node_crossings.hpp
     ${HERMES_BASE}/trajectory/propagation.hpp
     ${HERMES_BASE}/trajectory/plotting.hpp
 
@@ -96,6 +109,13 @@ set(HERMES_HEADERS
     ${HERMES_BASE}/analytic-heuristic/impulsive/ImpulsiveTransfer.hpp
     ${HERMES_BASE}/analytic-heuristic/impulsive/ImpulsiveSolver.hpp
     ${HERMES_BASE}/analytic-heuristic/impulsive/planning.hpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackPlan.hpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackTransfer.hpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackSolver.hpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackModel.hpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/RepeatGroundTrackPlanner.hpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/WaypointTargeting.hpp
+    ${HERMES_BASE}/analytic-heuristic/repeat-ground-track/scheduling.hpp
     ${HERMES_BASE}/analytic-heuristic/qlaw/element_models.hpp
     ${HERMES_BASE}/analytic-heuristic/qlaw/QLawTransfer.hpp
     ${HERMES_BASE}/analytic-heuristic/qlaw/QLawSolver.hpp
