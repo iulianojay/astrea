@@ -75,6 +75,7 @@ concept IsOrbitalElements = requires(T) {
     std::is_move_constructible<T>::value;
     std::is_destructible<T>::value;
     requires !std::is_same<T, OrbitalElements>::value;
+    requires !requires { typename T::MeanElementsTag; };
     requires IsFrameAware<T>;
     requires std::is_same<T, Cartesian<T::frame>>::value || IsConstructableTo<T, Cartesian<T::frame>> ||
                  HasDirectCartesianConversion<T, T::frame>;

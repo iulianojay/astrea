@@ -28,6 +28,11 @@ set(ASTRO_SOURCES
     ${ASTRO_BASE}/platforms/Vehicle.cpp
     ${ASTRO_BASE}/platforms/thrusters/Thruster.cpp
 
+    ${ASTRO_BASE}/propagation/numerical/MeanElementIntegrator.cpp
+    ${ASTRO_BASE}/state/mean_elements/mean_element_averaging.cpp
+    ${ASTRO_BASE}/propagation/equations_of_motion/NumericallyAveragedEquationsOfMotion.cpp
+    ${ASTRO_BASE}/state/MeanElementHistory.cpp
+    ${ASTRO_BASE}/state/MeanElementSet.cpp
     ${ASTRO_BASE}/propagation/numerical/Integrator.cpp
 
     ${ASTRO_BASE}/propagation/analytic/LambertSolver.cpp
@@ -130,7 +135,14 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/platforms/vehicles/ProfiledThrustVehicle.hpp
     ${ASTRO_BASE}/platforms/Vehicle.hpp
 
+    ${ASTRO_BASE}/propagation/equations_of_motion/AveragedEquationsOfMotion.hpp
+    ${ASTRO_BASE}/propagation/numerical/MeanElementIntegrator.hpp
+    ${ASTRO_BASE}/state/mean_elements/mean_element_averaging.hpp
+    ${ASTRO_BASE}/propagation/equations_of_motion/NumericallyAveragedEquationsOfMotion.hpp
+    ${ASTRO_BASE}/state/MeanElementHistory.hpp
+    ${ASTRO_BASE}/state/MeanElementSet.hpp
     ${ASTRO_BASE}/propagation/numerical/Integrator.hpp
+    ${ASTRO_BASE}/propagation/numerical/RungeKuttaIntegrator.hpp
     ${ASTRO_BASE}/propagation/numerical/StepWatcher.hpp
     ${ASTRO_BASE}/propagation/numerical/butcher_tableau.hpp
 
@@ -212,6 +224,7 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/state/orbital_elements/Equinoctial.hpp
     ${ASTRO_BASE}/state/orbital_elements/Keplerian.hpp
     ${ASTRO_BASE}/state/orbital_elements/OrbitalElements.hpp
+    ${ASTRO_BASE}/state/orbital_elements/OsculatingDsstCoordinates.hpp
     
     ${ASTRO_BASE}/state/orbital_elements/partials/CartesianPartial.hpp
     ${ASTRO_BASE}/state/orbital_elements/partials/KeplerianPartial.hpp

@@ -25,3 +25,4 @@
 #include <astro/state/mean_elements/MeanMotionKeplerian.hpp>
 #include <astro/state/mean_elements/MeanNonsingular.hpp>
 #include <astro/state/mean_elements/MeanPoincare.hpp>
+#include <astro/state/mean_elements/mean_element_averaging.hpp>
