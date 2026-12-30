@@ -15,7 +15,7 @@
 
 #include <gtest/gtest.h>
 
-#include <hermes/sims-flanagan/transforms.hpp>
+#include <hermes/parameterized-direct/sims-flanagan/transforms.hpp>
 #include <hermes/trajectory/plotting.hpp>
 #include <hermes/trajectory/propagation.hpp>
 #include <tests/utilities/sims_flanagan_fixture.hpp>

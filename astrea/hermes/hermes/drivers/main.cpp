@@ -24,10 +24,10 @@
 #include <units/units.hpp>
 
 #include <hermes/hermes.macros.hpp>
-#include <hermes/sims-flanagan/SimsFlanaganProblem.hpp>
-#include <hermes/sims-flanagan/model.hpp>
-#include <hermes/sims-flanagan/settings.hpp>
-#include <hermes/sims-flanagan/transforms.hpp>
+#include <hermes/parameterized-direct/sims-flanagan/SimsFlanaganProblem.hpp>
+#include <hermes/parameterized-direct/sims-flanagan/model.hpp>
+#include <hermes/parameterized-direct/sims-flanagan/settings.hpp>
+#include <hermes/parameterized-direct/sims-flanagan/transforms.hpp>
 #include <hermes/trajectory/plotting.hpp>
 
 using namespace astrea;

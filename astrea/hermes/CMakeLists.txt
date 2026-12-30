@@ -21,40 +21,40 @@ set(CMAKE_CXX_STANDARD 23)
 # Objects
 set(HERMES_BASE ${CMAKE_CURRENT_LIST_DIR}/${PROJECT_NAME})
 set(HERMES_SOURCES
-    ${HERMES_BASE}/sims-flanagan/model/DeltaV.cpp
-    ${HERMES_BASE}/sims-flanagan/model/Node.cpp
-    ${HERMES_BASE}/sims-flanagan/model/State.cpp
-    ${HERMES_BASE}/sims-flanagan/model/Subsegment.cpp
-    ${HERMES_BASE}/sims-flanagan/model/Segment.cpp
-    ${HERMES_BASE}/sims-flanagan/model/Trajectory.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/DeltaV.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Node.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/State.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Subsegment.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Segment.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Trajectory.cpp
 
-    ${HERMES_BASE}/sims-flanagan/SimsFlanaganProblem.cpp
-    ${HERMES_BASE}/sims-flanagan/SimsFlanaganSolver.cpp
-    ${HERMES_BASE}/sims-flanagan/calculations.cpp
-    ${HERMES_BASE}/sims-flanagan/transforms.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/SimsFlanaganProblem.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/SimsFlanaganSolver.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/calculations.cpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/transforms.cpp
 
-    ${HERMES_BASE}/thrust-arcs/ThrustArcTransfer.cpp
-    ${HERMES_BASE}/thrust-arcs/ThrustArcSolver.cpp
-    ${HERMES_BASE}/solver/TransferSolution.cpp
-    ${HERMES_BASE}/solver/TransferSolver.cpp
-    ${HERMES_BASE}/thrust-arcs/solver.cpp
+    ${HERMES_BASE}/analytic-heuristic/thrust-arcs/ThrustArcTransfer.cpp
+    ${HERMES_BASE}/analytic-heuristic/thrust-arcs/ThrustArcSolver.cpp
+    ${HERMES_BASE}/transfer/TransferSolution.cpp
+    ${HERMES_BASE}/transfer/TransferSolver.cpp
+    ${HERMES_BASE}/analytic-heuristic/thrust-arcs/solver.cpp
     ${HERMES_BASE}/trajectory/Trajectory.cpp
     ${HERMES_BASE}/trajectory/SteeringHistory.cpp
     ${HERMES_BASE}/trajectory/propagation.cpp
     ${HERMES_BASE}/trajectory/plotting.cpp
 
-    ${HERMES_BASE}/edelbaum/analytic.cpp
-    ${HERMES_BASE}/edelbaum/EdelbaumTransfer.cpp
-    ${HERMES_BASE}/edelbaum/EdelbaumSolver.cpp
-    ${HERMES_BASE}/edelbaum/solver.cpp
-    ${HERMES_BASE}/impulsive/Conic.cpp
-    ${HERMES_BASE}/impulsive/ImpulsiveTransfer.cpp
-    ${HERMES_BASE}/impulsive/ImpulsiveSolver.cpp
-    ${HERMES_BASE}/impulsive/planning.cpp
-    ${HERMES_BASE}/qlaw/element_models.cpp
-    ${HERMES_BASE}/qlaw/QLawTransfer.cpp
-    ${HERMES_BASE}/qlaw/QLawSolver.cpp
-    ${HERMES_BASE}/qlaw/solver.cpp
+    ${HERMES_BASE}/analytic-heuristic/edelbaum/analytic.cpp
+    ${HERMES_BASE}/analytic-heuristic/edelbaum/EdelbaumTransfer.cpp
+    ${HERMES_BASE}/analytic-heuristic/edelbaum/EdelbaumSolver.cpp
+    ${HERMES_BASE}/analytic-heuristic/edelbaum/solver.cpp
+    ${HERMES_BASE}/analytic-heuristic/impulsive/Conic.cpp
+    ${HERMES_BASE}/analytic-heuristic/impulsive/ImpulsiveTransfer.cpp
+    ${HERMES_BASE}/analytic-heuristic/impulsive/ImpulsiveSolver.cpp
+    ${HERMES_BASE}/analytic-heuristic/impulsive/planning.cpp
+    ${HERMES_BASE}/analytic-heuristic/qlaw/element_models.cpp
+    ${HERMES_BASE}/analytic-heuristic/qlaw/QLawTransfer.cpp
+    ${HERMES_BASE}/analytic-heuristic/qlaw/QLawSolver.cpp
+    ${HERMES_BASE}/analytic-heuristic/qlaw/solver.cpp
 )
 
 # Headers
@@ -63,43 +63,43 @@ set(HERMES_HEADERS
     ${HERMES_BASE}/hermes.fwd.hpp
     ${HERMES_BASE}/hermes.macros.hpp
 
-    ${HERMES_BASE}/sims-flanagan/model/DeltaV.hpp
-    ${HERMES_BASE}/sims-flanagan/model/Node.hpp
-    ${HERMES_BASE}/sims-flanagan/model/State.hpp
-    ${HERMES_BASE}/sims-flanagan/model/Subsegment.hpp
-    ${HERMES_BASE}/sims-flanagan/model/Segment.hpp
-    ${HERMES_BASE}/sims-flanagan/model/Trajectory.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/DeltaV.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Node.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/State.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Subsegment.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Segment.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Trajectory.hpp
 
-    ${HERMES_BASE}/sims-flanagan/calculations.hpp
-    ${HERMES_BASE}/sims-flanagan/model.hpp
-    ${HERMES_BASE}/sims-flanagan/settings.hpp
-    ${HERMES_BASE}/sims-flanagan/SimsFlanaganProblem.hpp
-    ${HERMES_BASE}/sims-flanagan/SimsFlanaganSolver.hpp
-    ${HERMES_BASE}/sims-flanagan/transforms.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/calculations.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/model.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/settings.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/SimsFlanaganProblem.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/SimsFlanaganSolver.hpp
+    ${HERMES_BASE}/parameterized-direct/sims-flanagan/transforms.hpp
 
-    ${HERMES_BASE}/thrust-arcs/ThrustArcTransfer.hpp
-    ${HERMES_BASE}/thrust-arcs/ThrustArcSolver.hpp
-    ${HERMES_BASE}/solver/TransferProblem.hpp
-    ${HERMES_BASE}/solver/TransferSolution.hpp
-    ${HERMES_BASE}/solver/TransferSolver.hpp
-    ${HERMES_BASE}/thrust-arcs/solver.hpp
+    ${HERMES_BASE}/analytic-heuristic/thrust-arcs/ThrustArcTransfer.hpp
+    ${HERMES_BASE}/analytic-heuristic/thrust-arcs/ThrustArcSolver.hpp
+    ${HERMES_BASE}/transfer/TransferProblem.hpp
+    ${HERMES_BASE}/transfer/TransferSolution.hpp
+    ${HERMES_BASE}/transfer/TransferSolver.hpp
+    ${HERMES_BASE}/analytic-heuristic/thrust-arcs/solver.hpp
     ${HERMES_BASE}/trajectory/Trajectory.hpp
     ${HERMES_BASE}/trajectory/SteeringHistory.hpp
     ${HERMES_BASE}/trajectory/propagation.hpp
     ${HERMES_BASE}/trajectory/plotting.hpp
 
-    ${HERMES_BASE}/edelbaum/analytic.hpp
-    ${HERMES_BASE}/edelbaum/EdelbaumTransfer.hpp
-    ${HERMES_BASE}/edelbaum/EdelbaumSolver.hpp
-    ${HERMES_BASE}/edelbaum/solver.hpp
-    ${HERMES_BASE}/impulsive/Conic.hpp
-    ${HERMES_BASE}/impulsive/ImpulsiveTransfer.hpp
-    ${HERMES_BASE}/impulsive/ImpulsiveSolver.hpp
-    ${HERMES_BASE}/impulsive/planning.hpp
-    ${HERMES_BASE}/qlaw/element_models.hpp
-    ${HERMES_BASE}/qlaw/QLawTransfer.hpp
-    ${HERMES_BASE}/qlaw/QLawSolver.hpp
-    ${HERMES_BASE}/qlaw/solver.hpp
+    ${HERMES_BASE}/analytic-heuristic/edelbaum/analytic.hpp
+    ${HERMES_BASE}/analytic-heuristic/edelbaum/EdelbaumTransfer.hpp
+    ${HERMES_BASE}/analytic-heuristic/edelbaum/EdelbaumSolver.hpp
+    ${HERMES_BASE}/analytic-heuristic/edelbaum/solver.hpp
+    ${HERMES_BASE}/analytic-heuristic/impulsive/Conic.hpp
+    ${HERMES_BASE}/analytic-heuristic/impulsive/ImpulsiveTransfer.hpp
+    ${HERMES_BASE}/analytic-heuristic/impulsive/ImpulsiveSolver.hpp
+    ${HERMES_BASE}/analytic-heuristic/impulsive/planning.hpp
+    ${HERMES_BASE}/analytic-heuristic/qlaw/element_models.hpp
+    ${HERMES_BASE}/analytic-heuristic/qlaw/QLawTransfer.hpp
+    ${HERMES_BASE}/analytic-heuristic/qlaw/QLawSolver.hpp
+    ${HERMES_BASE}/analytic-heuristic/qlaw/solver.hpp
 
     ${HERMES_BASE}/types/typedefs.hpp
 )
