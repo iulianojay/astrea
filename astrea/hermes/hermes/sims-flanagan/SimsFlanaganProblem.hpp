@@ -26,6 +26,7 @@
 
 #include <units/units.hpp>
 
+#include <hermes/sims-flanagan/calculations.hpp>
 #include <hermes/sims-flanagan/model.hpp>
 #include <hermes/sims-flanagan/settings.hpp>
 #include <hermes/types/typedefs.hpp>
@@ -33,6 +34,17 @@
 namespace astrea {
 namespace hermes {
 namespace sims_flanagan {
+
+/**
+ * @brief Everything one decision vector produces: its mismatches, cost and duration
+ */
+struct SimsFlanaganEvaluation {
+    bool isPropagated; //!< Whether the decoded trajectory could be propagated (the rest is meaningless otherwise)
+    ContinuityViolations junctions;  //!< The mismatches at the junctions between segments
+    ContinuityViolations boundaries; //!< The mismatches against the departure and arrival states
+    Velocity totalDeltaV;            //!< The total delta-v of every burn
+    Time timeOfFlight;               //!< The total time of flight
+};
 
 /**
  * @brief A class representing the Sims-Flanagan trajectory optimization problem, which can be used with pagmo for optimization
@@ -142,6 +154,15 @@ class SimsFlanaganProblem {
      * @throws std::invalid_argument If x does not have get_nx() elements
      */
     DoubleVector fitness(const DoubleVector& x) const;
+
+    /**
+     * @brief Decode, propagate and measure a decision vector
+     *
+     * @param x The decision vector to evaluate
+     * @return SimsFlanaganEvaluation The mismatches, delta-v and time of flight; isPropagated is false if propagation threw
+     * @throws std::invalid_argument If x does not have get_nx() elements
+     */
+    SimsFlanaganEvaluation evaluate_decision_vector(const DoubleVector& x) const;
 
     /**
      * @brief Get the name of this problem

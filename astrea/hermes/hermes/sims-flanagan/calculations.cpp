@@ -36,15 +36,22 @@ void accumulate_state_mismatch(
     const astro::Cartesian<astro::frames::primary>& rhs
 )
 {
-    violations.positionViolation += (lhs.get_position() - rhs.get_position()).norm();
-    violations.velocityViolation += (lhs.get_velocity() - rhs.get_velocity()).norm();
+    const Distance positionMismatch = (lhs.get_position() - rhs.get_position()).norm();
+    const Velocity velocityMismatch = (lhs.get_velocity() - rhs.get_velocity()).norm();
+    violations.positionViolation += positionMismatch;
+    violations.velocityViolation += velocityMismatch;
+    violations.squaredPositionViolation += positionMismatch * positionMismatch;
+    violations.squaredVelocityViolation += velocityMismatch * velocityMismatch;
 }
 
 } // namespace
 
 ContinuityViolations compute_continuity_violations(const Trajectory& trajectory)
 {
-    ContinuityViolations violations{ .positionViolation = 0.0 * km, .velocityViolation = 0.0 * km / s };
+    ContinuityViolations violations{ .positionViolation        = 0.0 * km,
+                                     .velocityViolation        = 0.0 * km / s,
+                                     .squaredPositionViolation = 0.0 * km * km,
+                                     .squaredVelocityViolation = 0.0 * km * km / (s * s) };
     const auto& segments = trajectory.get_segments();
 
     // Junction ii joins the last node of segment ii to the first node of segment ii + 1
@@ -64,7 +71,10 @@ ContinuityViolations compute_boundary_violations(
     const astro::Cartesian<astro::frames::primary>& targetCartesian
 )
 {
-    ContinuityViolations violations{ .positionViolation = 0.0 * km, .velocityViolation = 0.0 * km / s };
+    ContinuityViolations violations{ .positionViolation        = 0.0 * km,
+                                     .velocityViolation        = 0.0 * km / s,
+                                     .squaredPositionViolation = 0.0 * km * km,
+                                     .squaredVelocityViolation = 0.0 * km * km / (s * s) };
     accumulate_state_mismatch(violations, trajectory.get_initial_state().get_cartesian(), initialCartesian);
     accumulate_state_mismatch(violations, trajectory.get_final_state().get_cartesian(), targetCartesian);
     return violations;

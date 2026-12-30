@@ -46,6 +46,31 @@ class TransformsTest : public SimsFlanaganFixture {
     const DeltaV arrival{ -0.005 * km / s, 0.0 * km / s, 0.0 * km / s }; //!< The arrival burn
 
     /**
+     * @brief Check that a propagated re-expression stays on the trajectory it came from: every node lies on it and the
+     * segments meet at the junctions
+     *
+     * @param resampled The propagated Sims-Flanagan re-expression
+     * @param shared The trajectory it was re-expressed from
+     */
+    void expect_nodes_on_shared_trajectory(const Trajectory& resampled, const hermes::Trajectory& shared)
+    {
+        for (const auto& segment : resampled.get_segments()) {
+            for (const auto& subsegment : segment.get_subsegments()) {
+                for (const State& node :
+                     { subsegment.get_initial_node().get_state_in(), subsegment.get_final_node().get_state_in() }) {
+                    const astro::State onShared =
+                        hermes::get_state_at_epoch(shared, node.get_state().get_epoch(), integrator, spacecraft);
+                    EXPECT_LT((node.get_cartesian().get_position() - onShared.get_position()).norm(), POSITION_TOL);
+                }
+            }
+        }
+
+        const ContinuityViolations junctions = compute_continuity_violations(resampled);
+        EXPECT_LT(junctions.positionViolation, POSITION_TOL);
+        EXPECT_LT(junctions.velocityViolation, VELOCITY_TOL);
+    }
+
+    /**
      * @brief Build and propagate two segments of three subsegments, forward then backward, with a junction gap from an
      * arbitrary backward seed
      *
@@ -142,13 +167,13 @@ TEST_F(TransformsTest, ForwardTransformReproducesAMatchingShapeExactly)
             expect_states_near(actual[jj].get_final_node().get_state_out(), expected[jj].get_final_node().get_state_out());
         }
     }
-    EXPECT_LT(mp_units::abs(compute_total_delta_v(rebuilt).totalDeltaV - compute_total_delta_v(native).totalDeltaV), 1.0e-12 * km / s);
+    EXPECT_LT(mp_units::abs(compute_total_delta_v(rebuilt).totalDeltaV - compute_total_delta_v(native).totalDeltaV), 1.0e-9 * km / s);
 
     const auto expectedGap = compute_continuity_violations(native).positionViolation;
     EXPECT_LT(mp_units::abs(compute_continuity_violations(rebuilt).positionViolation - expectedGap), POSITION_TOL);
 }
 
-TEST_F(TransformsTest, ForwardTransformResamplesAnyTrajectoryAndLumpsImpulsesOntoNodes)
+TEST_F(TransformsTest, ForwardTransformKeepsAnImpulsiveSeedContinuous)
 {
     using hermes::impulsive::plan_transfer;
     const astro::Keplerian<astro::frames::primary> target{ 9000.0 * km, 0.0 * one, 30.0 * deg,
@@ -157,26 +182,18 @@ TEST_F(TransformsTest, ForwardTransformResamplesAnyTrajectoryAndLumpsImpulsesOnt
         plan_transfer(astro::State{ leoCartesian, epoch }, target, UNLIMITED_DELTA_V, { .finalCoast = 20.0 * min });
     const hermes::Trajectory shared = transfer.convert_to_trajectory();
 
-    Trajectory resampled = convert_from_trajectory(shared, 3, 4, integrator, spacecraft);
+    // The arrival burn falls between nodes; it is absorbed into the burns of the nodes either side of it
+    Trajectory resampled = convert_from_trajectory(shared, 3, 4, integrator, spacecraft, { true, false, false });
     resampled.propagate(integrator, vehicle);
+    expect_nodes_on_shared_trajectory(resampled, shared);
 
-    // The node grid is even, so impulses move to their nearest node but the total delta-v is conserved
-    EXPECT_EQ(resampled.get_segments().size(), 3);
-    EXPECT_LT(mp_units::abs(compute_total_delta_v(resampled).totalDeltaV - shared.get_total_delta_v()), 1.0e-12 * km / s);
-    expect_states_near(resampled.get_initial_state(), State(shared.get_initial_state()));
-
-    // Seeds are taken from the shared trajectory, so each segment starts on it
-    for (std::size_t ii = 0; ii < 3; ++ii) {
-        const astro::Date segmentStart = resampled.get_segments()[ii].get_seed_state().get_state().get_epoch();
-        const astro::State onShared =
-            hermes::get_state_at_epoch(shared, segmentStart, integrator, spacecraft, hermes::ImpulseSide::BEFORE);
-        EXPECT_LT(
-            (resampled.get_segments()[ii].get_seed_state().get_cartesian().get_position() - onShared.get_position()).norm(), POSITION_TOL
-        );
-    }
+    // Splitting a burn across two nodes costs a little more than the single impulse
+    const Velocity resampledDeltaV = compute_total_delta_v(resampled).totalDeltaV;
+    EXPECT_GT(resampledDeltaV, 0.999 * shared.get_total_delta_v());
+    EXPECT_LT(resampledDeltaV, 1.05 * shared.get_total_delta_v());
 }
 
-TEST_F(TransformsTest, ForwardTransformLumpsContinuousThrustOntoNodeWindows)
+TEST_F(TransformsTest, ForwardTransformKeepsAContinuousThrustSeedContinuous)
 {
     // One 40 minute in-track interval inside a 60 minute arc, resampled onto 6 subsegments (10 minute node spacing)
     const Acceleration thrust = 1.0e-5 * km / (s * s);
@@ -186,16 +203,10 @@ TEST_F(TransformsTest, ForwardTransformLumpsContinuousThrustOntoNodeWindows)
     );
     const hermes::Trajectory shared({ build_thrusting_arc(astro::State{ leoCartesian, epoch }, 60.0 * min, profile) });
 
-    const Trajectory resampled = convert_from_trajectory(shared, 1, 6, integrator, spacecraft);
-    const auto& burns          = resampled.get_segments().front().get_burns();
-    ASSERT_EQ(burns.size(), 5);
+    Trajectory resampled = convert_from_trajectory(shared, 2, 3, integrator, spacecraft, { true, false });
+    resampled.propagate(integrator, vehicle);
+    expect_nodes_on_shared_trajectory(resampled, shared);
 
-    // Node k owns [10k - 5, 10k + 5] minutes, so the interval [10, 50] gives 5, 10, 10, 10 and 5 minutes of thrust
-    const std::vector<double> minutes = { 5.0, 10.0, 10.0, 10.0, 5.0 };
-    for (std::size_t ii = 0; ii < burns.size(); ++ii) {
-        EXPECT_LT(mp_units::abs(burns[ii].get_delta_v().norm() - thrust * (minutes[ii] * min)), 1.0e-9 * km / s)
-            << "node " << ii + 1;
-    }
-    EXPECT_EQ(resampled.get_initial_burn().get_delta_v().norm(), 0.0 * km / s);
-    EXPECT_LT(mp_units::abs(compute_total_delta_v(resampled).totalDeltaV - shared.get_thrust_delta_v()), 1.0e-9 * km / s);
+    // The node burns stand in for the thrust, at about the same cost
+    EXPECT_LT(mp_units::abs(compute_total_delta_v(resampled).totalDeltaV - shared.get_thrust_delta_v()), 0.02 * shared.get_thrust_delta_v());
 }

@@ -18,10 +18,13 @@
  */
 #pragma once
 
-#include <functional>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
+
+#include <pagmo/algorithm.hpp>
+#include <pagmo/population.hpp>
 
 #include <astro/astro.hpp>
 #include <units/units.hpp>
@@ -47,12 +50,84 @@ struct SimsFlanaganTarget {
 };
 
 /**
- * @brief Any optimiser that improves a Sims-Flanagan decision vector
+ * @brief The single-objective pagmo problem the solver's own optimiser closes: tolerance-scaled mismatches, plus delta-v
  *
- * Given the problem (bounds, fitness and constraints) and an initial decision vector, return an improved one. This
- * keeps the solver independent of any particular optimisation library.
+ * J = sum_gaps (|position mismatch| / position tolerance)^2 + sum_gaps (|velocity mismatch| / velocity tolerance)^2
+ *     + w (delta-v / max impulse),
+ * over every junction and boundary gap. Squaring each gap on its own makes shifting a mismatch from one gap to another
+ * downhill rather than neutral, so local searches can close gaps step by step. Scaling by the tolerances makes J of order
+ * one at the convergence threshold, which suits generic optimisers better than equality constraints do.
+ *
+ * The decision box can optionally be limited to a radius around the starting decision vector, making the closure a local
+ * refinement. Optimisers that size their steps from the bounds (e.g. NLopt's derivative-free methods start at a
+ * quarter of the box) then probe near the start instead of across the whole orbit.
  */
-using SimsFlanaganOptimizer = std::function<DoubleVector(const SimsFlanaganProblem& problem, const DoubleVector& initialGuess)>;
+class SimsFlanaganClosureProblem {
+  public:
+    /**
+     * @brief Construct an empty problem (pagmo requires user-defined problems to be default-constructible)
+     */
+    SimsFlanaganClosureProblem() = default;
+
+    /**
+     * @brief Construct a new SimsFlanaganClosureProblem
+     *
+     * @param problem The Sims-Flanagan problem (decision vector layout, propagation and mismatches)
+     * @param positionTolerance The summed position mismatch that counts as closed
+     * @param velocityTolerance The summed velocity mismatch that counts as closed
+     * @param maxImpulseDeltaV The delta-v that scales the delta-v term
+     * @param deltaVWeight The weight of the delta-v term (zero closes the trajectory without regard to its cost)
+     * @param center The decision vector the search is centred on (the re-expressed seed)
+     * @param searchRadius How far each variable may move from the centre, as a fraction of its full [0, 1] range; empty
+     * searches the whole box
+     */
+    SimsFlanaganClosureProblem(
+        SimsFlanaganProblem problem,
+        const Distance& positionTolerance,
+        const Velocity& velocityTolerance,
+        const Velocity& maxImpulseDeltaV,
+        double deltaVWeight,
+        const DoubleVector& center,
+        std::optional<double> searchRadius
+    );
+
+    /**
+     * @brief Get the decision bounds: the search radius around the centre within [0, 1], or the whole unit box
+     *
+     * @return std::pair<DoubleVector, DoubleVector> The lower and upper bounds
+     */
+    std::pair<DoubleVector, DoubleVector> get_bounds() const { return _bounds; }
+
+    /**
+     * @brief Evaluate the closure objective
+     *
+     * @param x The decision vector, each variable in [0, 1]
+     * @return DoubleVector The closure objective J (infinite if the decision cannot be propagated)
+     */
+    DoubleVector fitness(const DoubleVector& x) const;
+
+    /**
+     * @brief Get the name of the problem
+     *
+     * @return std::string "Sims-Flanagan closure"
+     */
+    std::string get_name() const { return "Sims-Flanagan closure"; }
+
+    /**
+     * @brief Get the Sims-Flanagan problem
+     *
+     * @return const SimsFlanaganProblem& The underlying problem (decision vector layout and decoding)
+     */
+    const SimsFlanaganProblem& get_problem() const { return _problem; }
+
+  private:
+    SimsFlanaganProblem _problem;                   //!< The Sims-Flanagan problem
+    Distance _positionTolerance = Distance::zero(); //!< The summed position mismatch that counts as closed
+    Velocity _velocityTolerance = Velocity::zero(); //!< The summed velocity mismatch that counts as closed
+    Velocity _maxImpulseDeltaV  = Velocity::zero(); //!< The delta-v that scales the delta-v term
+    double _deltaVWeight        = 0.0;              //!< The weight of the delta-v term
+    std::pair<DoubleVector, DoubleVector> _bounds;  //!< The decision bounds, within [0, 1]
+};
 
 /**
  * @brief Settings for the Sims-Flanagan solver
@@ -64,8 +139,13 @@ struct SimsFlanaganSolverSettings {
     Distance positionTolerance = 1.0 * mp_units::si::unit_symbols::km; //!< Converged when the summed position mismatches are within this
     Velocity velocityTolerance = 1.0e-3 * mp_units::si::unit_symbols::km /
                                  mp_units::si::unit_symbols::s; //!< Converged when the summed velocity mismatches are within this
-    std::optional<SimsFlanaganOptimizer> optimizer; //!< Improves the re-expressed decision vector; empty evaluates it as is
-    double boundsMargin = 1.5; //!< Decision bounds for the optimiser are the seed's extremes scaled by this factor
+    std::optional<pagmo::algorithm> optimizer; //!< Closes the re-expressed trajectory; empty evaluates it as is
+    std::size_t populationSize = 1; //!< The optimiser's population: the re-expressed seed, topped up with random members
+    unsigned populationSeed = 42u;  //!< The seed for the random members of the population
+    double boundsMargin     = 1.5;  //!< Decision bounds for the optimiser are the seed's extremes scaled by this factor
+    double deltaVWeight = 0.0; //!< Weight of the delta-v term in the closure objective (see SimsFlanaganClosureProblem)
+    std::optional<Velocity> maxImpulseDeltaV; //!< Bounds each burn component the optimiser may set; the problem's per-impulse limit applies when empty (and always caps it)
+    std::optional<double> closureSearchRadius; //!< Limits the optimiser to this fraction of each variable's range around the starting decision vector; empty searches the whole box
 };
 
 /**
@@ -74,9 +154,10 @@ struct SimsFlanaganSolverSettings {
  * The end state is the target arrival, or else the end of a converged seed. A seed (any shared trajectory) is
  * re-expressed on an even grid of nodes: impulses move to the nearest node and continuous thrust is lumped into node
  * impulses. Without a seed, a ballistic first guess from the departure to the arrival epoch is used. If an optimiser is
- * set it improves the decision vector against the boundary states; otherwise the re-expressed trajectory is evaluated
- * as is, which shows how well the seed survives the re-expression. A solution is converged when the junction and
- * boundary mismatches are within the tolerances.
+ * set it closes the re-expressed trajectory by minimising a SimsFlanaganClosureProblem started from the
+ * re-expressed decision vector; otherwise the re-expressed trajectory is evaluated as is, which shows how well the seed
+ * survives the re-expression. A solution is converged when the junction and boundary mismatches are within the
+ * tolerances.
  */
 class SimsFlanaganSolver {
   public:
@@ -152,10 +233,10 @@ class SimsFlanaganSolver {
  * @brief The native result of a Sims-Flanagan solve: the propagated model and its mismatches
  */
 struct SimsFlanaganSolution {
-    sims_flanagan::Trajectory trajectory; //!< The propagated Sims-Flanagan model
-    ContinuityViolations junctions;       //!< The summed mismatches at the junctions between segments
-    ContinuityViolations boundaries;      //!< The summed mismatches against the departure and arrival states
-    bool isOptimized;                     //!< Whether an optimiser improved the decision vector
+    sims_flanagan::Trajectory trajectory;          //!< The propagated Sims-Flanagan model
+    ContinuityViolations junctions;                //!< The summed mismatches at the junctions between segments
+    ContinuityViolations boundaries;               //!< The summed mismatches against the departure and arrival states
+    std::optional<pagmo::population> optimization; //!< The population the solver's own optimiser evolved, if it ran
 };
 
 } // namespace sims_flanagan

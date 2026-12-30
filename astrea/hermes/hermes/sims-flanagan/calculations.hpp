@@ -31,8 +31,10 @@ namespace sims_flanagan {
  * @brief A struct representing summed position and velocity mismatches between states that should coincide
  */
 struct ContinuityViolations {
-    Distance positionViolation; //!< The sum of position mismatch magnitudes
-    Velocity velocityViolation; //!< The sum of velocity mismatch magnitudes
+    Distance positionViolation;                                 //!< The sum of position mismatch magnitudes
+    Velocity velocityViolation;                                 //!< The sum of velocity mismatch magnitudes
+    SurfaceArea squaredPositionViolation;                       //!< The sum of squared position mismatch magnitudes
+    decltype(Velocity{} * Velocity{}) squaredVelocityViolation; //!< The sum of squared velocity mismatch magnitudes
 };
 
 /**

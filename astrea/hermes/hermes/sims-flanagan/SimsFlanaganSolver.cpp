@@ -15,10 +15,13 @@
 
 #include <algorithm>
 #include <format>
+#include <limits>
 #include <stdexcept>
 #include <utility>
 
 #include <mp-units/math.h>
+
+#include <pagmo/problem.hpp>
 
 #include <hermes/sims-flanagan/transforms.hpp>
 
@@ -85,6 +88,11 @@ SimsFlanaganProblem build_optimization_problem(
         }
     }
 
+    // Burns are bounded by the solver's own impulse limit when it has one, never beyond the problem's
+    const Velocity burnBound = settings.maxImpulseDeltaV ?
+                                   std::min(*settings.maxImpulseDeltaV, *problem.propulsion.maxImpulseDeltaV) :
+                                   *problem.propulsion.maxImpulseDeltaV;
+
     const Time segmentDuration = seed.get_duration() / static_cast<double>(settings.nSegments);
     return SimsFlanaganProblem(
         SimsFlanaganSettings{
@@ -96,7 +104,7 @@ SimsFlanaganProblem build_optimization_problem(
             .maxPosition            = settings.boundsMargin * largestPosition,
             .minVelocity            = -settings.boundsMargin * largestVelocity,
             .maxVelocity            = settings.boundsMargin * largestVelocity,
-            .maxDeltaV              = *problem.propulsion.maxImpulseDeltaV,
+            .maxDeltaV              = burnBound,
             .integrator             = dynamics.integrator,
             .vehicle                = astro::Vehicle(dynamics.spacecraft),
             .initialCartesian       = problem.departure.in_element_set<PrimaryCartesian>(),
@@ -110,6 +118,48 @@ SimsFlanaganProblem build_optimization_problem(
 }
 
 } // namespace
+
+SimsFlanaganClosureProblem::SimsFlanaganClosureProblem(
+    SimsFlanaganProblem problem,
+    const Distance& positionTolerance,
+    const Velocity& velocityTolerance,
+    const Velocity& maxImpulseDeltaV,
+    double deltaVWeight,
+    const DoubleVector& center,
+    std::optional<double> searchRadius
+) :
+    _problem(std::move(problem)),
+    _positionTolerance(positionTolerance),
+    _velocityTolerance(velocityTolerance),
+    _maxImpulseDeltaV(maxImpulseDeltaV),
+    _deltaVWeight(deltaVWeight)
+{
+    if (!searchRadius) {
+        _bounds = _problem.get_bounds();
+        return;
+    }
+
+    _bounds.first.reserve(center.size());
+    _bounds.second.reserve(center.size());
+    for (const double value : center) {
+        _bounds.first.push_back(std::clamp(value - *searchRadius, 0.0, 1.0));
+        _bounds.second.push_back(std::clamp(value + *searchRadius, 0.0, 1.0));
+    }
+}
+
+DoubleVector SimsFlanaganClosureProblem::fitness(const DoubleVector& x) const
+{
+    const SimsFlanaganEvaluation evaluation = _problem.evaluate_decision_vector(x);
+    if (!evaluation.isPropagated) { return { std::numeric_limits<double>::infinity() }; }
+
+    // Each gap is squared on its own, so shifting a mismatch from one gap to another is downhill rather than neutral
+    const Unitless scaledPosition = (evaluation.junctions.squaredPositionViolation + evaluation.boundaries.squaredPositionViolation) /
+                                    (_positionTolerance * _positionTolerance);
+    const Unitless scaledVelocity = (evaluation.junctions.squaredVelocityViolation + evaluation.boundaries.squaredVelocityViolation) /
+                                    (_velocityTolerance * _velocityTolerance);
+    const Unitless closure = scaledPosition + scaledVelocity + _deltaVWeight * (evaluation.totalDeltaV / _maxImpulseDeltaV);
+    return { closure.numerical_value_in(mp_units::one) };
+}
 
 SimsFlanaganSolver::SimsFlanaganSolver(const Target& target, const SimsFlanaganSolverSettings& settings) :
     _target(target),
@@ -142,6 +192,12 @@ ValidationReport SimsFlanaganSolver::validate(const TransferProblem& problem) co
         report.add_issue("The Sims-Flanagan continuity tolerances must be positive");
     }
     if (_settings.boundsMargin < 1.0) { report.add_issue("The Sims-Flanagan bounds margin must be at least 1"); }
+    if (_settings.closureSearchRadius && (*_settings.closureSearchRadius <= 0.0 || *_settings.closureSearchRadius > 1.0)) {
+        report.add_issue("The Sims-Flanagan closure search radius must be in (0, 1]");
+    }
+    if (_settings.maxImpulseDeltaV && *_settings.maxImpulseDeltaV <= Velocity::zero()) {
+        report.add_issue("The Sims-Flanagan maximum impulse must be positive");
+    }
     if (_target.arrival && _target.arrival->get_epoch() <= problem.departure.get_epoch()) {
         report.add_issue("The Sims-Flanagan arrival must come after the departure");
     }
@@ -171,14 +227,35 @@ TransferSolution
         _settings.nSubsegmentsPerSegment,
         dynamics.integrator,
         dynamics.spacecraft,
-        _settings.segmentDirections
+        _settings.segmentDirections,
+        problem.mu
     );
 
-    // Optimise the decision vector when an optimiser is available
+    // Close the trajectory with the solver's own optimiser, starting from the re-expressed decision vector
+    std::optional<pagmo::population> optimization;
     if (_settings.optimizer) {
         const SimsFlanaganProblem optimizationProblem = build_optimization_problem(start, problem, *arrival, _settings, dynamics);
-        const DoubleVector improved = (*_settings.optimizer)(optimizationProblem, optimizationProblem.encode_trajectory(model));
-        model = optimizationProblem.decode_decision_vector(improved);
+        const DoubleVector reExpressed = optimizationProblem.encode_trajectory(model);
+        const SimsFlanaganClosureProblem closure(
+            optimizationProblem,
+            _settings.positionTolerance,
+            _settings.velocityTolerance,
+            *problem.propulsion.maxImpulseDeltaV,
+            _settings.deltaVWeight,
+            reExpressed,
+            _settings.closureSearchRadius
+        );
+
+        // The re-expressed seed leads the population; random members within the search box fill out the rest
+        pagmo::population population(pagmo::problem(closure), 0u, _settings.populationSeed);
+        population.push_back(reExpressed);
+        while (population.size() < _settings.populationSize) {
+            population.push_back(population.random_decision_vector());
+        }
+
+        pagmo::algorithm algorithm = *_settings.optimizer;
+        optimization               = algorithm.evolve(population);
+        model                      = closure.get_problem().decode_decision_vector(optimization->champion_x());
     }
 
     // Evaluate: propagate every segment and measure the mismatches it leaves
@@ -210,10 +287,10 @@ TransferSolution
     return TransferSolution{ .trajectory = std::move(trajectory),
                              .status     = std::move(status),
                              .metrics    = {},
-                             .native     = SimsFlanaganSolution{ .trajectory  = std::move(model),
-                                                                 .junctions   = junctions,
-                                                                 .boundaries  = boundaries,
-                                                                 .isOptimized = _settings.optimizer.has_value() } };
+                             .native     = SimsFlanaganSolution{ .trajectory   = std::move(model),
+                                                                 .junctions    = junctions,
+                                                                 .boundaries   = boundaries,
+                                                                 .optimization = std::move(optimization) } };
 }
 
 } // namespace sims_flanagan

@@ -256,31 +256,40 @@ DoubleVector SimsFlanaganProblem::encode_trajectory(const Trajectory& trajectory
     return x;
 }
 
-DoubleVector SimsFlanaganProblem::fitness(const DoubleVector& x) const
+SimsFlanaganEvaluation SimsFlanaganProblem::evaluate_decision_vector(const DoubleVector& x) const
 {
     Trajectory trajectory = decode_decision_vector(x);
 
-    // Infeasible decisions (e.g. zero-duration segments) score as infinitely bad rather than aborting the optimizer
+    // Infeasible decisions (e.g. zero-duration segments) are reported rather than aborting the optimizer
     try {
         trajectory.propagate(_integrator, _vehicle);
     }
     catch (...) {
+        return SimsFlanaganEvaluation{ .isPropagated = false, .junctions = {}, .boundaries = {}, .totalDeltaV = {}, .timeOfFlight = {} };
+    }
+
+    return SimsFlanaganEvaluation{ .isPropagated = true,
+                                   .junctions    = compute_continuity_violations(trajectory),
+                                   .boundaries = compute_boundary_violations(trajectory, _initialCartesian, _targetCartesian),
+                                   .totalDeltaV  = compute_total_delta_v(trajectory).totalDeltaV,
+                                   .timeOfFlight = compute_total_time_of_flight(trajectory) };
+}
+
+DoubleVector SimsFlanaganProblem::fitness(const DoubleVector& x) const
+{
+    // Infeasible decisions score as infinitely bad
+    const SimsFlanaganEvaluation evaluation = evaluate_decision_vector(x);
+    if (!evaluation.isPropagated) {
         constexpr double inf = std::numeric_limits<double>::infinity();
         return { inf, inf, inf, inf };
     }
 
-    const auto junctionViolations = compute_continuity_violations(trajectory);
-    const auto boundaryViolations = compute_boundary_violations(trajectory, _initialCartesian, _targetCartesian);
-    const auto deltaVCosts        = compute_total_delta_v(trajectory);
-    const Time totalTimeOfFlight  = compute_total_time_of_flight(trajectory);
-
-    const Distance positionViolation = junctionViolations.positionViolation + boundaryViolations.positionViolation;
-    const Velocity velocityViolation = junctionViolations.velocityViolation + boundaryViolations.velocityViolation;
-
+    const Distance positionViolation = evaluation.junctions.positionViolation + evaluation.boundaries.positionViolation;
+    const Velocity velocityViolation = evaluation.junctions.velocityViolation + evaluation.boundaries.velocityViolation;
     return { positionViolation.numerical_value_in(km),
              velocityViolation.numerical_value_in(km / s),
-             deltaVCosts.totalDeltaV.numerical_value_in(km / s),
-             totalTimeOfFlight.numerical_value_in(day) };
+             evaluation.totalDeltaV.numerical_value_in(km / s),
+             evaluation.timeOfFlight.numerical_value_in(day) };
 }
 
 } // namespace sims_flanagan

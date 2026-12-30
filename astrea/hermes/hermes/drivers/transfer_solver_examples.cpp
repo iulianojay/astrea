@@ -17,6 +17,7 @@
 // settings, and optionally the solution of an earlier case as its seed. One generic loop solves, measures and plots them
 // all, so adding a solver or a case is one line, and the Sims-Flanagan cases read as small Layer 1 -> Layer 2 pipelines.
 
+#include <algorithm>
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
@@ -24,6 +25,9 @@
 #include <optional>
 #include <string>
 #include <vector>
+
+#include <pagmo/algorithm.hpp>
+#include <pagmo/algorithms/nlopt.hpp>
 
 #include <astro/astro.hpp>
 #include <units/units.hpp>
@@ -43,6 +47,39 @@ using mp_units::si::unit_symbols::m;
 using mp_units::si::unit_symbols::s;
 
 namespace {
+
+/**
+ * @brief Segment directions that propagate the first half forward from the departure and the second half backward from
+ * the arrival, meeting in the middle
+ *
+ * @param segmentCount The number of segments
+ * @return std::vector<bool> Forward (true) for the first half of the segments, backward (false) for the rest
+ */
+std::vector<bool> build_meet_in_the_middle_directions(std::size_t segmentCount)
+{
+    std::vector<bool> directions(segmentCount, false);
+    std::fill(directions.begin(), directions.begin() + static_cast<std::ptrdiff_t>(segmentCount / 2), true);
+    return directions;
+}
+
+/**
+ * @brief Build the local optimiser Sims-Flanagan closes its re-expressed trajectories with
+ *
+ * BOBYQA is a derivative-free local method for smooth bound-constrained problems, which suits the closure objective
+ * over the unit-box decision vector. It stops once the closure objective falls below 0.25, i.e. once the position and
+ * velocity mismatches are both within half their tolerances.
+ *
+ * @return pagmo::algorithm NLopt's BOBYQA, wrapped for pagmo
+ */
+pagmo::algorithm build_closure_optimizer()
+{
+    pagmo::nlopt bobyqa("bobyqa");
+    bobyqa.set_stopval(0.25);
+    bobyqa.set_ftol_rel(0.0);
+    bobyqa.set_xtol_rel(1.0e-12);
+    bobyqa.set_maxeval(20000);
+    return pagmo::algorithm(bobyqa);
+}
 
 using Elements = Keplerian<frames::primary>;
 
@@ -188,18 +225,21 @@ int main()
           std::nullopt,
           true },
 
-        // Layer 1 -> Layer 2: Sims-Flanagan re-expresses earlier converged solutions (case 0 and case 2) and adopts their end states
+        // Layer 1 -> Layer 2: Sims-Flanagan re-expresses earlier converged solutions (case 0 and case 2), adopts their
+        // end states, and closes the mismatches the re-expression leaves with its own local optimiser
         { "Sims-Flanagan 2x6 from impulsive",
           "sims-flanagan-impulsive.png",
           &problem,
-          hermes::sims_flanagan::SimsFlanaganSolver({}, { .nSegments = 2, .nSubsegmentsPerSegment = 6, .segmentDirections = { true, false } }),
+          hermes::sims_flanagan::SimsFlanaganSolver(
+              {}, { .nSegments = 2, .nSubsegmentsPerSegment = 6, .segmentDirections = { true, false }, .optimizer = build_closure_optimizer() }
+          ),
           0,
           false },
         { "Sims-Flanagan 4x20 from Q-Law (classical)",
           "sims-flanagan-qlaw.png",
           &problem,
           hermes::sims_flanagan::SimsFlanaganSolver(
-              {}, { .nSegments = 4, .nSubsegmentsPerSegment = 20, .segmentDirections = { true, true, false, false } }
+              {}, { .nSegments = 4, .nSubsegmentsPerSegment = 20, .segmentDirections = build_meet_in_the_middle_directions(4), .optimizer = build_closure_optimizer() }
           ),
           2,
           false },

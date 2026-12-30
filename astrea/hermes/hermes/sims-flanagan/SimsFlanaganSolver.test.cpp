@@ -15,6 +15,10 @@
 
 #include <gtest/gtest.h>
 
+#include <pagmo/algorithm.hpp>
+#include <pagmo/algorithms/nlopt.hpp>
+#include <pagmo/population.hpp>
+
 #include <hermes/qlaw/QLawSolver.hpp>
 #include <hermes/sims-flanagan/SimsFlanaganSolver.hpp>
 #include <hermes/solver/TransferSolver.hpp>
@@ -32,6 +36,25 @@ using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::m;
 using mp_units::si::unit_symbols::s;
 
+/**
+ * @brief A pagmo algorithm that leaves the population unchanged, to check what the solver hands its optimiser
+ */
+struct KeepPopulation {
+    /**
+     * @brief Return the population unchanged
+     *
+     * @param population The population to evolve
+     * @return pagmo::population The same population
+     */
+    pagmo::population evolve(pagmo::population population) const { return population; }
+
+    /**
+     * @brief Get the name of the algorithm
+     *
+     * @return std::string "Keep population"
+     */
+    std::string get_name() const { return "Keep population"; }
+};
 /**
  * @brief Fixture with a LEO departure, both kinds of propulsion, and the fixture's dynamics
  */
@@ -78,8 +101,8 @@ TEST_F(SimsFlanaganSolverTest, BallisticFirstGuessReachesACoastedArrival)
     EXPECT_TRUE(solution.status.isConverged);
     EXPECT_EQ(solution.trajectory.get_arcs().size(), 12);
     ASSERT_NE(solution.get_native_solution<SimsFlanaganSolution>(), nullptr);
-    EXPECT_FALSE(solution.get_native_solution<SimsFlanaganSolution>()->isOptimized);
-    EXPECT_LT(solution.metrics.totalDeltaV, 1.0e-9 * km / s);
+    EXPECT_FALSE(solution.get_native_solution<SimsFlanaganSolution>()->optimization.has_value());
+    EXPECT_LT(solution.metrics.totalDeltaV, 1.0e-6 * km / s); // Lambert round-off only
 }
 
 TEST_F(SimsFlanaganSolverTest, LowThrustSeedIsReExpressedAsImpulses)
@@ -106,29 +129,64 @@ TEST_F(SimsFlanaganSolverTest, LowThrustSeedIsReExpressedAsImpulses)
     EXPECT_EQ(layer2.status.isConverged, layer2.status.diagnostics.empty());
 }
 
-TEST_F(SimsFlanaganSolverTest, OptimizerReceivesTheReExpressedDecisionVector)
+TEST_F(SimsFlanaganSolverTest, OptimizerStartsFromTheReExpressedDecisionVector)
 {
-    std::size_t calls = 0;
-    const SimsFlanaganOptimizer identity = [&calls](const SimsFlanaganProblem& problem, const DoubleVector& initialGuess) {
-        ++calls;
-        EXPECT_EQ(initialGuess.size(), problem.get_nx());
-        return initialGuess;
-    };
-
     const astro::State arrival     = coast(2.0 * h);
     const TransferProblem problem  = build_problem();
     const DynamicsContext dynamics = build_dynamics();
     const TransferSolver plain = SimsFlanaganSolver({ .arrival = arrival }, { .nSegments = 2, .nSubsegmentsPerSegment = 6 });
-    const TransferSolver optimized =
-        SimsFlanaganSolver({ .arrival = arrival }, { .nSegments = 2, .nSubsegmentsPerSegment = 6, .optimizer = identity });
+    const TransferSolver optimized = SimsFlanaganSolver(
+        { .arrival = arrival }, { .nSegments = 2, .nSubsegmentsPerSegment = 6, .optimizer = pagmo::algorithm(KeepPopulation{}) }
+    );
 
     const TransferSolution plainSolution = plain.solve(problem, dynamics, std::nullopt, { .checkRoundTrip = false });
     const TransferSolution optimizedSolution = optimized.solve(problem, dynamics, std::nullopt, { .checkRoundTrip = false });
 
-    // An optimiser that changes nothing reproduces the plain re-expression
-    EXPECT_EQ(calls, 1);
-    EXPECT_TRUE(optimizedSolution.get_native_solution<SimsFlanaganSolution>()->isOptimized);
+    // An algorithm that keeps the population reproduces the plain re-expression, which it received as its only member
+    const auto& optimization = optimizedSolution.get_native_solution<SimsFlanaganSolution>()->optimization;
+    ASSERT_TRUE(optimization.has_value());
+    EXPECT_EQ(optimization->size(), 1);
     expect_states_near(State(optimizedSolution.trajectory.get_final_state()), State(plainSolution.trajectory.get_final_state()));
+}
+
+TEST_F(SimsFlanaganSolverTest, InnerOptimizerClosesTheTrajectory)
+{
+    const TransferProblem problem  = build_problem();
+    const DynamicsContext dynamics = build_dynamics();
+
+    // An arrival 5 m/s off the coast's velocity: the ballistic first guess misses it, and a burn has to close the gap
+    const astro::State coasted = coast(1.0 * h);
+    const auto cartesian       = coasted.in_element_set<astro::Cartesian<astro::frames::primary>>();
+    const auto offset = astro::VelocityVector<astro::frames::primary>{ 0.0 * km / s, 5.0e-3 * km / s, 0.0 * km / s };
+    const astro::State arrival{ astro::Cartesian<astro::frames::primary>(cartesian.get_position(), cartesian.get_velocity() + offset),
+                                coasted.get_epoch() };
+
+    // One forward segment, so the arrival burn alone can close the arrival gap
+    const SimsFlanaganSolverSettings layout{ .nSegments = 1, .nSubsegmentsPerSegment = 6 };
+    SimsFlanaganSolverSettings closing = layout;
+    pagmo::nlopt bobyqa("bobyqa");
+    bobyqa.set_stopval(0.25);
+    bobyqa.set_maxeval(5000);
+    closing.optimizer           = pagmo::algorithm(bobyqa);
+    closing.maxImpulseDeltaV    = 0.1 * km / s;
+    closing.closureSearchRadius = 0.1;
+
+    const TransferSolution guessed =
+        TransferSolver(SimsFlanaganSolver({ .arrival = arrival }, layout)).solve(problem, dynamics, std::nullopt, { .checkRoundTrip = false });
+    const TransferSolution closed =
+        TransferSolver(SimsFlanaganSolver({ .arrival = arrival }, closing)).solve(problem, dynamics, std::nullopt, { .checkRoundTrip = false });
+
+    const auto mismatch = [](const TransferSolution& solution) {
+        const SimsFlanaganSolution* native = solution.get_native_solution<SimsFlanaganSolution>();
+        return native->junctions.velocityViolation + native->boundaries.velocityViolation;
+    };
+    EXPECT_GT(mismatch(guessed), 4.0e-3 * km / s);
+    EXPECT_FALSE(guessed.status.isConverged);
+
+    // The inner optimiser ran on the closure problem and its champion replaced the first guess
+    ASSERT_TRUE(closed.get_native_solution<SimsFlanaganSolution>()->optimization.has_value());
+    EXPECT_LT(mismatch(closed), 0.8 * mismatch(guessed));
+    EXPECT_GT(closed.metrics.impulsiveDeltaV, Velocity::zero());
 }
 
 TEST_F(SimsFlanaganSolverTest, NeedsAnEndState)

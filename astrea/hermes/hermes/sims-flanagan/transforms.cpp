@@ -17,6 +17,8 @@
 #include <cmath>
 #include <stdexcept>
 
+#include <mp-units/systems/si/unit_symbols.h>
+
 #include <hermes/sims-flanagan/settings.hpp>
 #include <hermes/trajectory/propagation.hpp>
 
@@ -28,8 +30,13 @@ using mp_units::one;
 
 namespace {
 
-// Thrust pieces shorter than this are ignored when lumping continuous thrust onto nodes
-const Time MIN_THRUST_PIECE = 1.0 * mp_units::si::unit_symbols::ms;
+// Subsegments turning further than this along the orbit make Lambert's problem ill-conditioned (it is singular at half
+// a revolution, where the transfer plane is undefined)
+const Angle MAX_SUBSEGMENT_TRANSFER_ANGLE = 170.0 * mp_units::si::unit_symbols::deg;
+
+// Seed boundaries whose two sides differ by more than this are genuine gaps (defects), not numerical noise
+const Distance DEFECT_POSITION_THRESHOLD = 1.0 * mp_units::si::unit_symbols::m;
+const Velocity DEFECT_VELOCITY_THRESHOLD = 1.0 * mp_units::si::unit_symbols::mm / mp_units::si::unit_symbols::s;
 
 /**
  * @brief Append a burn to a list of impulses, unless it is zero
@@ -60,6 +67,30 @@ astro::VelocityVector<astro::frames::primary>
         if (const auto impulse = trajectory.get_impulse_at_boundary(*boundary)) { return impulse->get().deltaV; }
     }
     return astro::VelocityVector<astro::frames::primary>{};
+}
+
+/**
+ * @brief Choose the Lambert direction that sends the transfer the same way round as the seed's motion
+ *
+ * astro::LambertSolver takes the short way round when PROGRADE and r0 x rf points toward +z (or RETROGRADE and -z), so
+ * the direction is chosen from where r0 x rf points and whether the short way agrees with the seed's angular momentum.
+ *
+ * @param initialPosition Where the arc starts
+ * @param finalPosition Where the arc ends
+ * @param angularMomentum The seed's angular momentum at the start of the arc, which defines the direction of motion
+ * @return astro::LambertSolver::OrbitDirection The direction to pass to the Lambert solver
+ */
+astro::LambertSolver::OrbitDirection choose_lambert_direction(
+    const astro::RadiusVector<astro::frames::primary>& initialPosition,
+    const astro::RadiusVector<astro::frames::primary>& finalPosition,
+    const astro::CartesianVector<SpecificAngularMomentum, astro::frames::primary>& angularMomentum
+)
+{
+    const auto sweep                      = initialPosition.cross(finalPosition);
+    const bool isShortWayAlongMotion      = mp_units::is_gteq_zero(sweep.dot(angularMomentum));
+    const bool isShortWayCounterclockwise = mp_units::is_gteq_zero(sweep[2]);
+    return isShortWayAlongMotion == isShortWayCounterclockwise ? astro::LambertSolver::OrbitDirection::PROGRADE :
+                                                                 astro::LambertSolver::OrbitDirection::RETROGRADE;
 }
 
 } // namespace
@@ -111,9 +142,12 @@ Trajectory convert_from_trajectory(
     std::size_t nSubsegmentsPerSegment,
     astro::Integrator& integrator,
     const astro::Spacecraft& spacecraft,
-    const std::vector<bool>& segmentDirections
+    const std::vector<bool>& segmentDirections,
+    const GravParam& mu
 )
 {
+    using VelocityVector = astro::VelocityVector<astro::frames::primary>;
+
     if (nSegments == 0 || nSubsegmentsPerSegment == 0) {
         throw std::invalid_argument("Need at least one segment and one subsegment.");
     }
@@ -124,79 +158,103 @@ Trajectory convert_from_trajectory(
         throw std::invalid_argument("The trajectory has no duration to resample.");
     }
 
-    const std::size_t nNodes      = nSegments * nSubsegmentsPerSegment;
-    const astro::Date& start      = trajectory.get_initial_epoch();
-    const Time nodeSpacing        = trajectory.get_duration() / static_cast<double>(nNodes);
-    const auto compute_node_epoch = [&](std::size_t node) { return start + nodeSpacing * static_cast<double>(node); };
-    const auto is_segment_forward = [&](std::size_t segment) {
+    const std::size_t nSubsegments = nSegments * nSubsegmentsPerSegment;
+    const astro::Date& start       = trajectory.get_initial_epoch();
+    const Time nodeSpacing         = trajectory.get_duration() / static_cast<double>(nSubsegments);
+    const auto compute_node_epoch  = [&](std::size_t node) { return start + nodeSpacing * static_cast<double>(node); };
+    const auto is_segment_forward  = [&](std::size_t segment) {
         return segmentDirections.empty() || segmentDirections[segment];
     };
 
-    // One accumulated burn per node: nNodes subsegments have nNodes + 1 nodes
-    std::vector<astro::VelocityVector<astro::frames::primary>> nodeBurns(nNodes + 1);
-    const auto find_nearest_node = [&](const astro::Date& epoch) {
-        const double position = ((epoch - start) / nodeSpacing).numerical_value_in(one);
-        return static_cast<std::size_t>(std::clamp(std::lround(position), 0L, static_cast<long>(nNodes)));
-    };
+    // Fly each subsegment as the ballistic arc between the seed's positions at its two nodes. A subsegment starts on
+    // the seed just after its first node and ends just before its last, so arcs that match the seed reproduce it
+    // exactly and any defect the seed has at a node is kept.
+    std::vector<VelocityVector> leavingVelocities(nSubsegments);
+    std::vector<VelocityVector> arrivingVelocities(nSubsegments);
+    std::vector<astro::RadiusVector<astro::frames::primary>> leavingPositions(nSubsegments);
+    std::vector<astro::RadiusVector<astro::frames::primary>> arrivingPositions(nSubsegments);
+    for (std::size_t ii = 0; ii < nSubsegments; ++ii) {
+        const astro::State leaving =
+            get_state_at_epoch(trajectory, compute_node_epoch(ii), integrator, spacecraft, ImpulseSide::AFTER);
+        const astro::State arriving =
+            get_state_at_epoch(trajectory, compute_node_epoch(ii + 1), integrator, spacecraft, ImpulseSide::BEFORE);
+        leavingPositions[ii]  = leaving.get_position();
+        arrivingPositions[ii] = arriving.get_position();
 
-    // Lump continuous thrust onto nodes: cut each interval at the node windows (half a spacing either side of each node)
-    for (const auto& arc : trajectory.get_arcs()) {
-        for (const auto& interval : arc.thrustProfile.get_intervals()) {
-            astro::Date pieceStart = interval.start;
-            while (interval.end - pieceStart > MIN_THRUST_PIECE) {
-                // Probe just inside the piece so a start on a window edge picks the window the piece runs into, not the previous one
-                const astro::Date middleProbe = pieceStart + MIN_THRUST_PIECE / 2.0;
-                const std::size_t node        = find_nearest_node(middleProbe);
-                const astro::Date windowEnd   = compute_node_epoch(node) + nodeSpacing / 2.0;
-                const astro::Date pieceEnd =
-                    (windowEnd - interval.end < Time::zero() && node < nNodes) ? windowEnd : interval.end;
+        const auto angularMomentum = leavingPositions[ii].cross(leaving.get_velocity());
+        const Angle transferAngle  = leavingPositions[ii].offset_angle(arrivingPositions[ii]);
+        const bool isShortWay = mp_units::is_gteq_zero(leavingPositions[ii].cross(arrivingPositions[ii]).dot(angularMomentum));
+        if (!isShortWay || transferAngle > MAX_SUBSEGMENT_TRANSFER_ANGLE) {
+            throw std::invalid_argument(
+                "A Sims-Flanagan subsegment spans close to half an orbit or more; use more subsegments so Lambert arcs "
+                "between "
+                "the seed's node positions are well defined."
+            );
+        }
 
-                // Thrust direction is RIC, so rotate it to inertial at the piece midpoint before lumping
-                const astro::Date middle = pieceStart + (pieceEnd - pieceStart) / 2.0;
-                const astro::State state = get_state_at_epoch(trajectory, middle, integrator, spacecraft);
-                const auto ricFrame = astro::frames::dynamic::ric.instantaneous(state.get_position(), state.get_velocity());
-                nodeBurns[node] += ricFrame.rotate_out_of_this_frame(interval.direction, middle) *
-                                   (interval.acceleration * (pieceEnd - pieceStart));
-                pieceStart = pieceEnd;
+        const auto [initialVelocity, finalVelocity] = astro::LambertSolver::solve<astro::frames::primary>(
+            leavingPositions[ii],
+            arrivingPositions[ii],
+            nodeSpacing,
+            mu,
+            choose_lambert_direction(leavingPositions[ii], arrivingPositions[ii], angularMomentum)
+        );
+        leavingVelocities[ii]  = initialVelocity;
+        arrivingVelocities[ii] = finalVelocity;
+    }
+
+    // The seed's own velocities before the departure and after the arrival bound the first and last burns
+    const VelocityVector departureVelocity =
+        get_state_at_epoch(trajectory, compute_node_epoch(0), integrator, spacecraft, ImpulseSide::BEFORE).get_velocity();
+    const VelocityVector arrivalVelocity =
+        get_state_at_epoch(trajectory, compute_node_epoch(nSubsegments), integrator, spacecraft, ImpulseSide::AFTER).get_velocity();
+
+    // Nodes where the seed itself has a gap keep the seed's own impulse there: the arcs either side are separate pieces
+    // and the velocity jump between them is not a burn
+    std::vector<bool> isDefectNode(nSubsegments + 1, false);
+    for (const Defect& defect : trajectory.get_defects()) {
+        if (defect.position <= DEFECT_POSITION_THRESHOLD && defect.velocity <= DEFECT_VELOCITY_THRESHOLD) { continue; }
+        for (std::size_t node = 1; node < nSubsegments; ++node) {
+            if (trajectory.find_boundary_at_epoch(compute_node_epoch(node)) == defect.boundary) {
+                isDefectNode[node] = true;
             }
         }
     }
 
-    // Lump every impulse onto its nearest node
-    for (const auto& impulse : trajectory.get_impulses()) {
-        nodeBurns[find_nearest_node(impulse.epoch)] += impulse.deltaV;
-    }
+    // Elsewhere each node's burn is the jump from the arriving arc's velocity to the leaving arc's
+    const auto compute_node_burn = [&](std::size_t node) {
+        if (isDefectNode[node]) { return DeltaV(get_impulse_delta_v_at_epoch(trajectory, compute_node_epoch(node))); }
+        const VelocityVector& before = node == 0 ? departureVelocity : arrivingVelocities[node - 1];
+        const VelocityVector& after  = node == nSubsegments ? arrivalVelocity : leavingVelocities[node];
+        return DeltaV(VelocityVector(after - before));
+    };
 
     TrajectorySettings settings{
-        .segmentSettings = {}, .initialBurn = DeltaV(nodeBurns.front()), .finalBurn = DeltaV(nodeBurns.back()), .segBurns = {}
+        .segmentSettings = {}, .initialBurn = compute_node_burn(0), .finalBurn = compute_node_burn(nSubsegments), .segBurns = {}
     };
     for (std::size_t ii = 0; ii < nSegments; ++ii) {
         const std::size_t first = ii * nSubsegmentsPerSegment;
         const std::size_t last  = first + nSubsegmentsPerSegment;
 
-        // Forward seeds sit before the first node's burn on the leaving arc; backward seeds after the last node's burn
-        // on the arriving arc. Only an impulse exactly at the node is removed or added; lumped impulses are applied by
-        // the Sims-Flanagan burns themselves.
-        astro::State seed;
-        if (is_segment_forward(ii)) {
-            const astro::Date epoch = compute_node_epoch(first);
-            seed                    = apply_delta_v(
-                get_state_at_epoch(trajectory, epoch, integrator, spacecraft, ImpulseSide::AFTER),
-                -get_impulse_delta_v_at_epoch(trajectory, epoch)
-            );
-        }
-        else {
-            const astro::Date epoch = compute_node_epoch(last);
-            seed                    = apply_delta_v(
-                get_state_at_epoch(trajectory, epoch, integrator, spacecraft, ImpulseSide::BEFORE),
-                get_impulse_delta_v_at_epoch(trajectory, epoch)
-            );
-        }
+        // Forward seeds are the pre-burn state at the first node, backward seeds the post-burn state at the last node,
+        // both on the Lambert arcs, so applying the node's burn lands exactly on the neighbouring arc
+        const astro::State seed =
+            is_segment_forward(ii) ?
+                astro::State{ astro::Cartesian<astro::frames::primary>(
+                                  leavingPositions[first],
+                                  VelocityVector(leavingVelocities[first] - compute_node_burn(first).get_delta_v())
+                              ),
+                              compute_node_epoch(first) } :
+                astro::State{ astro::Cartesian<astro::frames::primary>(
+                                  arrivingPositions[last - 1],
+                                  VelocityVector(arrivingVelocities[last - 1] + compute_node_burn(last).get_delta_v())
+                              ),
+                              compute_node_epoch(last) };
 
         // Nodes first and last belong to the trajectory (departure, junction or arrival); the rest are internal
         std::vector<DeltaV> internalBurns;
         for (std::size_t node = first + 1; node < last; ++node) {
-            internalBurns.emplace_back(nodeBurns[node]);
+            internalBurns.push_back(compute_node_burn(node));
         }
         settings.segmentSettings.push_back(
             SegmentSettings{ .nSubsegments = nSubsegmentsPerSegment,
@@ -205,7 +263,7 @@ Trajectory convert_from_trajectory(
                              .subsegBurns  = std::move(internalBurns),
                              .seedState    = State(seed) }
         );
-        if (ii + 1 < nSegments) { settings.segBurns.emplace_back(nodeBurns[last]); }
+        if (ii + 1 < nSegments) { settings.segBurns.push_back(compute_node_burn(last)); }
     }
     return Trajectory(settings);
 }

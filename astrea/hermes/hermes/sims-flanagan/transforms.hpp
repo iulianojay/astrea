@@ -49,15 +49,18 @@ hermes::Trajectory convert_to_trajectory(const Trajectory& propagated, const std
 /**
  * @brief Forward transform: re-express any shared trajectory as Sims-Flanagan segments, seeds and burns
  *
- * The trajectory's span is divided into nSegments x nSubsegmentsPerSegment equal subsegments. Each impulse is added to
- * the burn of the node nearest its epoch. Continuous thrust is approximated by impulses: each node owns the half node
- * spacing either side of it, and the thrust delta-v within that window (in the inertial direction at the middle of each
- * constant-thrust piece) is added to the node's burn. Thrust pieces of 1 ms or less are ignored. Segment seeds come
- * from the shared trajectory at the segment's seed node (its first node before the burn for forward segments, its last
- * node after the burn for backward segments), taken from the arc on that side so boundary defects are preserved. When
- * the shared trajectory already has its boundaries on the node grid, the result reproduces it exactly. The first and
- * last node burns become the departure and arrival burns, the burns at segment boundaries become junction burns, and
- * the rest become internal burns.
+ * The trajectory's span is divided into nSegments x nSubsegmentsPerSegment equal subsegments. The seed's position is
+ * sampled at every node, and each subsegment becomes the ballistic (Lambert) arc between its two node positions in the
+ * subsegment's duration. Each node's burn is the jump from the arriving arc's velocity to the leaving arc's (at a node
+ * where the seed itself has a gap, the seed's own impulse is kept instead, so the gap is preserved); the
+ * departure and arrival burns bridge to the seed's own velocities before the departure and after the arrival. Every node
+ * therefore lies on the seed and the segments meet at the junctions by construction, whatever the seed's thrust
+ * history: impulses between nodes and continuous thrust are both absorbed into the node burns. Segment seeds are the
+ * pre-burn state at a forward segment's first node and the post-burn state at a backward segment's last node. A seed
+ * whose arcs already lie on the node grid is reproduced exactly, including any defects it has at its nodes.
+ *
+ * The Lambert arcs are two-body, so with other forces in the dynamics the propagated arcs drift slightly from the node
+ * positions; that drift, not the re-expression, is what a closure optimiser then removes.
  *
  * @param trajectory The trajectory to re-express
  * @param nSegments The number of segments
@@ -65,9 +68,11 @@ hermes::Trajectory convert_to_trajectory(const Trajectory& propagated, const std
  * @param integrator The integrator used to evaluate the trajectory between its boundaries
  * @param spacecraft The spacecraft used to evaluate the trajectory between its boundaries
  * @param segmentDirections Forward (true) / backward (false) per segment; empty means all forward
+ * @param mu The gravitational parameter the Lambert arcs are solved with
  * @return Trajectory The unpropagated Sims-Flanagan trajectory
- * @throws std::invalid_argument If nSegments or nSubsegmentsPerSegment is zero, segmentDirections is neither empty nor
- * of size nSegments, or the trajectory has no duration
+ * @throws std::invalid_argument If the shape is empty, the directions have the wrong size, the trajectory has no
+ * duration, or a subsegment spans close to half an orbit or more (use more subsegments)
+ * @throws std::runtime_error If a Lambert solve fails to converge
  */
 Trajectory convert_from_trajectory(
     const hermes::Trajectory& trajectory,
@@ -75,7 +80,8 @@ Trajectory convert_from_trajectory(
     std::size_t nSubsegmentsPerSegment,
     astro::Integrator& integrator,
     const astro::Spacecraft& spacecraft,
-    const std::vector<bool>& segmentDirections = {}
+    const std::vector<bool>& segmentDirections = {},
+    const GravParam& mu                        = astro::get_mu<astro::frames::primary.origin>()
 );
 
 } // namespace sims_flanagan
