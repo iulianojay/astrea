@@ -261,13 +261,9 @@ std::optional<std::pair<Distance, Distance>> WaypointTargeting::compute_reachabl
     return std::pair{ lower, upper };
 }
 
-RepeatSlotSearch::RepeatSlotSearch(WaypointTargeting targeting, const RepeatSlotFamily& slotFamily) :
-    _targeting(std::move(targeting)),
-    _slotFamily(slotFamily)
+RepeatSlotSearch::RepeatSlotSearch(WaypointTargeting targeting) :
+    _targeting(std::move(targeting))
 {
-    if (_slotFamily.modulus == 0 || _slotFamily.residue >= _slotFamily.modulus) {
-        throw std::invalid_argument("A repeat-slot family needs a positive modulus and a residue in [0, modulus).");
-    }
 }
 
 std::optional<RepeatGroundTrackPlan>
@@ -285,11 +281,8 @@ std::optional<RepeatGroundTrackPlan>
 {
     check_unit_ratio(slotChoice, "The repeat-slot choice");
 
-    // The fallback is the family member nearest zero (ties go negative), so it still lands on an allowed slot
-    const auto residue       = static_cast<long>(_slotFamily.residue);
-    const auto modulus       = static_cast<long>(_slotFamily.modulus);
-    const long nearestToZero = residue != 0 && 2 * residue >= modulus ? residue - modulus : residue;
-    std::optional<RepeatGroundTrackPlan> fallback = close_on_slot(initialGroundTrackError, extraTimeRatio, nearestToZero);
+    // Without a deadline-feasible slot, fall back on closing the initial error itself (slot zero)
+    std::optional<RepeatGroundTrackPlan> fallback = close_on_slot(initialGroundTrackError, extraTimeRatio, 0);
 
     const std::optional<std::pair<Distance, Distance>> envelope = _targeting.compute_reachable_bounds(initialGroundTrackError);
     if (!envelope) { return fallback; }
@@ -303,11 +296,10 @@ std::optional<RepeatGroundTrackPlan>
         throw std::invalid_argument("The reachable repeat-slot range exceeds the numerical index range.");
     }
 
-    // Close onto every allowed slot in the envelope, keeping those that meet the deadline (to a few ulps)
+    // Close onto every slot in the envelope, keeping those that meet the deadline (to a few ulps)
     const Time deadline = _targeting.get_deadline();
     std::vector<RepeatGroundTrackPlan> candidates;
     for (auto slot = static_cast<std::int64_t>(firstSlot); slot <= static_cast<std::int64_t>(lastSlot); ++slot) {
-        if (!_slotFamily.contains(slot)) { continue; }
         std::optional<RepeatGroundTrackPlan> candidate = close_on_slot(initialGroundTrackError, extraTimeRatio, slot);
         if (candidate && candidate->get_total_duration() / deadline <= (1.0 + 16.0 * std::numeric_limits<double>::epsilon()) * one) {
             candidates.push_back(std::move(*candidate));

@@ -63,7 +63,6 @@ class RepeatGroundTrackPlanner {
      * @param targetNodeLongitude The Earth-fixed node longitude of the targeted reference track
      * @param maxThrustRate The largest semimajor-axis rate the thrust can supply
      * @param deadline The longest allowed plan
-     * @param slotFamily The repeat slots the plan may land on
      * @throws std::invalid_argument If the thrust rate or deadline is not positive, or the rate bounds do not straddle
      * zero
      */
@@ -73,8 +72,7 @@ class RepeatGroundTrackPlanner {
         const Distance& initialSemimajorAxis,
         const Angle& targetNodeLongitude,
         const Velocity& maxThrustRate,
-        const Time& deadline,
-        const RepeatSlotFamily& slotFamily = {}
+        const Time& deadline
     );
 
     /**
@@ -117,13 +115,6 @@ class RepeatGroundTrackPlanner {
     const Distance& get_initial_semimajor_axis() const { return _initialSemimajorAxis; }
 
     /**
-     * @brief Get the targeted node longitude
-     *
-     * @return const Angle& The Earth-fixed node longitude of the targeted reference track
-     */
-    const Angle& get_target_node_longitude() const { return _targetNodeLongitude; }
-
-    /**
      * @brief Get the ground-track error at the start
      *
      * @return const Distance& The initial GTE
@@ -138,27 +129,6 @@ class RepeatGroundTrackPlanner {
     const Distance& get_stable_semimajor_axis() const { return _stableSemimajorAxis; }
 
     /**
-     * @brief Get the largest semimajor-axis rate the thrust can supply
-     *
-     * @return const Velocity& The maximum thrust rate
-     */
-    const Velocity& get_max_thrust_rate() const { return _maxThrustRate; }
-
-    /**
-     * @brief Get the most negative net semimajor-axis rate
-     *
-     * @return const Velocity& The lower rate bound
-     */
-    const Velocity& get_min_rate() const { return _minRate; }
-
-    /**
-     * @brief Get the most positive net semimajor-axis rate
-     *
-     * @return const Velocity& The upper rate bound
-     */
-    const Velocity& get_max_rate() const { return _maxRate; }
-
-    /**
      * @brief Get the deadline
      *
      * @return const Time& The longest allowed plan
@@ -169,10 +139,7 @@ class RepeatGroundTrackPlanner {
     RepeatGroundTrackModel _model;     //!< The repeat-ground-track model
     secular::NodeCrossing _start;      //!< The ascending node the plan starts at
     Distance _initialSemimajorAxis;    //!< The semimajor axis the plan starts from
-    Angle _targetNodeLongitude;        //!< The targeted node longitude
-    Velocity _maxThrustRate;           //!< The largest thrust-supplied semimajor-axis rate
     Time _deadline;                    //!< The longest allowed plan
-    RepeatSlotFamily _slotFamily;      //!< The repeat slots the plan may land on
     Distance _initialGroundTrackError; //!< The GTE at the start
     Distance _stableSemimajorAxis;     //!< The semimajor axis that holds the ground track
     Velocity _minRate;                 //!< The most negative net semimajor-axis rate

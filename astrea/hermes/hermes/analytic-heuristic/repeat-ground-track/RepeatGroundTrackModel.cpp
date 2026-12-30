@@ -128,13 +128,6 @@ std::optional<Time> RepeatGroundTrackPolynomial::find_nonnegative_root(const Dis
     return result;
 }
 
-bool RepeatSlotFamily::contains(long slot) const
-{
-    const auto signedModulus = static_cast<long>(modulus);
-    const long remainder     = (slot - static_cast<long>(residue)) % signedModulus;
-    return remainder == 0;
-}
-
 RepeatGroundTrackModel::RepeatGroundTrackModel(std::shared_ptr<const secular::SecularDriftModel> drift, const ReferenceOrbit& reference) :
     _drift(std::move(drift)),
     _reference(reference),

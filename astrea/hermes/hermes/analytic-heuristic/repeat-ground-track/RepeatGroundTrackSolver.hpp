@@ -45,7 +45,6 @@ struct RepeatGroundTrackTarget {
     std::size_t days = 1;                  //!< The number of nodal days in one repeat cycle
     Angle nodeLongitude;                   //!< The Earth-fixed ascending-node longitude of a reference track
     std::optional<Distance> semimajorAxis; //!< The reference mean semimajor axis (unset: the exact repeat orbit of the drift model)
-    RepeatSlotFamily slotFamily; //!< The repeat slots the transfer may land on
     Distance semimajorAxisTolerance =
         100.0 * mp_units::si::unit_symbols::m; //!< Converged when the flown mean semimajor axis is within this
     Distance groundTrackTolerance = 1.0 * mp_units::si::unit_symbols::km; //!< Converged when the flown slot residual is within this

@@ -29,27 +29,23 @@ RepeatGroundTrackPlanner::RepeatGroundTrackPlanner(
     const Distance& initialSemimajorAxis,
     const Angle& targetNodeLongitude,
     const Velocity& maxThrustRate,
-    const Time& deadline,
-    const RepeatSlotFamily& slotFamily
+    const Time& deadline
 ) :
     _model(std::move(model)),
     _start(std::move(start)),
     _initialSemimajorAxis(initialSemimajorAxis),
-    _targetNodeLongitude(targetNodeLongitude),
-    _maxThrustRate(maxThrustRate),
-    _deadline(deadline),
-    _slotFamily(slotFamily)
+    _deadline(deadline)
 {
-    if (_maxThrustRate <= Velocity::zero() || _deadline <= Time::zero()) {
+    if (maxThrustRate <= Velocity::zero() || _deadline <= Time::zero()) {
         throw std::invalid_argument("Repeat-ground-track planning needs a positive thrust rate and deadline.");
     }
-    _initialGroundTrackError = _model.compute_ground_track_error(_start.nodeLongitude, _targetNodeLongitude);
+    _initialGroundTrackError = _model.compute_ground_track_error(_start.nodeLongitude, targetNodeLongitude);
     _stableSemimajorAxis     = _model.find_stable_semimajor_axis(_start.meanInclination);
 
     const Distance middle = 0.5 * (_initialSemimajorAxis + _stableSemimajorAxis);
     const Velocity naturalRate = _model.get_drift_model().compute_rates(middle, _start.meanInclination).semimajorAxisRate;
-    _minRate = naturalRate - _maxThrustRate;
-    _maxRate = naturalRate + _maxThrustRate;
+    _minRate = naturalRate - maxThrustRate;
+    _maxRate = naturalRate + maxThrustRate;
     if (!(_minRate < Velocity::zero() && _maxRate > Velocity::zero())) {
         throw std::invalid_argument("The thrust cannot overcome the natural semimajor-axis drift in both directions.");
     }
@@ -77,7 +73,7 @@ std::optional<RepeatGroundTrackPlan> RepeatGroundTrackPlanner::plan(const PlanDe
     const std::vector<Unitless> timeWeights =
         decisions.timeWeights.empty() ? std::vector<Unitless>(waypoints.size() - 1, 1.0 * one) : decisions.timeWeights;
 
-    const RepeatSlotSearch search(WaypointTargeting(_model, waypoints, timeWeights, _start.meanInclination, _minRate, _maxRate, _deadline), _slotFamily);
+    const RepeatSlotSearch search(WaypointTargeting(_model, waypoints, timeWeights, _start.meanInclination, _minRate, _maxRate, _deadline));
     return search.find_plan(_initialGroundTrackError, decisions.extraTimeRatio, decisions.slotChoice);
 }
 

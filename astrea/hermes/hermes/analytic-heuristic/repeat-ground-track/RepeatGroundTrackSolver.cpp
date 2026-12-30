@@ -71,9 +71,6 @@ ValidationReport RepeatGroundTrackSolver::validate(const TransferProblem& proble
     if (_target.revolutions == 0 || _target.days == 0) {
         report.add_issue("The repeat ground track needs at least one revolution and one day");
     }
-    if (_target.slotFamily.modulus == 0 || _target.slotFamily.residue >= _target.slotFamily.modulus) {
-        report.add_issue("The repeat-slot family needs a positive modulus and a residue in [0, modulus)");
-    }
     const PlanDecisions& decisions = _settings.decisions;
     if (!decisions.timeWeights.empty() && decisions.timeWeights.size() != decisions.intermediateSemimajorAxes.size() + 1) {
         report.add_issue("The plan needs one time weight per segment (one more than the intermediate waypoints)");
@@ -85,8 +82,8 @@ ValidationReport RepeatGroundTrackSolver::validate(const TransferProblem& proble
         }
     }
     const ArcScheduleSettings& arcs = _settings.arcs;
-    if (arcs.burnDuration <= Time::zero() || arcs.minimumGap < Time::zero() || arcs.successFraction <= 0.0 * one) {
-        report.add_issue("The thrust arcs need a positive burn duration and success fraction and a nonnegative gap");
+    if (arcs.burnDuration <= Time::zero() || arcs.minimumGap < Time::zero()) {
+        report.add_issue("The thrust arcs need a positive burn duration and a nonnegative gap");
     }
     else if (_settings.maxDutyCycle <= 0.0 * one || _settings.maxDutyCycle > compute_max_duty_cycle(arcs)) {
         report.add_issue(
@@ -154,11 +151,9 @@ RepeatGroundTrackPlanner RepeatGroundTrackSolver::build_planner(const TransferPr
     // The thrust's semimajor-axis authority at the middle of the transfer
     const Distance middle        = 0.5 * (initialSemimajorAxis + reference);
     const Velocity maxThrustRate = 2.0 * mp_units::sqrt(middle * middle * middle / problem.mu) *
-                                   *problem.propulsion.thrustAcceleration * _settings.maxDutyCycle * _settings.arcs.successFraction;
+                                   *problem.propulsion.thrustAcceleration * _settings.maxDutyCycle;
     const Time deadline = problem.limits.maxDuration - (start.state.get_epoch() - problem.departure.get_epoch());
-    return RepeatGroundTrackPlanner(
-        std::move(model), start, initialSemimajorAxis, _target.nodeLongitude, maxThrustRate, deadline, _target.slotFamily
-    );
+    return RepeatGroundTrackPlanner(std::move(model), start, initialSemimajorAxis, _target.nodeLongitude, maxThrustRate, deadline);
 }
 
 TransferSolution RepeatGroundTrackSolver::solve(

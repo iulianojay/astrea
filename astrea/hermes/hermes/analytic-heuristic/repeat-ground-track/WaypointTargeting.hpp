@@ -193,10 +193,8 @@ class RepeatSlotSearch {
      * @brief Construct a new RepeatSlotSearch
      *
      * @param targeting The waypoint targeting shared by every candidate slot
-     * @param slotFamily The slots the plan may land on
-     * @throws std::invalid_argument If the slot family has a zero modulus or a residue outside [0, modulus)
      */
-    explicit RepeatSlotSearch(WaypointTargeting targeting, const RepeatSlotFamily& slotFamily = {});
+    explicit RepeatSlotSearch(WaypointTargeting targeting);
 
     /**
      * @brief Choose a deadline-feasible slot by its rank in duration order
@@ -204,8 +202,8 @@ class RepeatSlotSearch {
      * @param initialGroundTrackError The GTE at the start
      * @param extraTimeRatio The share of the deadline slack to spend, in [0, 1]
      * @param slotChoice The normalised rank of the chosen slot, in [0, 1] (0 picks the fastest)
-     * @return std::optional<RepeatGroundTrackPlan> The chosen plan. If no allowed slot meets the deadline, the closure
-     * onto the allowed slot nearest zero (which overruns the deadline), or std::nullopt if that cannot close either
+     * @return std::optional<RepeatGroundTrackPlan> The chosen plan. If no slot meets the deadline, the closure onto
+     * slot zero (which overruns the deadline), or std::nullopt if that cannot close either
      * @throws std::invalid_argument If a ratio is outside [0, 1] or the reachable slot range overflows
      */
     std::optional<RepeatGroundTrackPlan>
@@ -220,7 +218,6 @@ class RepeatSlotSearch {
 
   private:
     WaypointTargeting _targeting; //!< The waypoint targeting
-    RepeatSlotFamily _slotFamily; //!< The slots the plan may land on
 
     /**
      * @brief Close the plan onto one repeat slot

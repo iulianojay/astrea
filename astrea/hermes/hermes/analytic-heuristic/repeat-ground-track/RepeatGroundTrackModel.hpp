@@ -108,22 +108,6 @@ struct ReferenceOrbit {
 };
 
 /**
- * @brief A family of repeat slots, used to restrict the slots a plan may land on (e.g. to one day of a multi-day cycle)
- */
-struct RepeatSlotFamily {
-    std::size_t modulus = 1; //!< The number of distinct families, at least 1 (1 accepts every slot)
-    std::size_t residue = 0; //!< The accepted residue, in [0, modulus)
-
-    /**
-     * @brief Check whether a slot belongs to the family
-     *
-     * @param slot The repeat slot index (may be negative)
-     * @return true If (slot - residue) mod modulus is zero
-     */
-    bool contains(long slot) const;
-};
-
-/**
  * @brief The orbit-averaged ground-track error (GTE) of a near-circular orbit relative to a repeat ground track
  *
  * The GTE is the Earth-fixed longitude of the ascending node relative to the reference track, as an equatorial arc

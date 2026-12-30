@@ -183,7 +183,6 @@ TEST(WaypointTargetingTest, RejectsMalformedInputs)
     EXPECT_THROW(WaypointTargeting(model, { stable, stable }, { 1.0 * one }, SSO_INCLINATION, 1.0 * m / s, 2.0 * m / s, 1.0 * day), std::invalid_argument);
     const WaypointTargeting targeting(model, { stable - 1.0 * km, stable }, { 1.0 * one }, SSO_INCLINATION, -1.0 * m / s, 1.0 * m / s, 1.0 * day);
     EXPECT_THROW((void)targeting.find_closed_plan(0.0 * m, 1.5 * one), std::invalid_argument);
-    EXPECT_THROW(RepeatSlotSearch(targeting, { .modulus = 2, .residue = 2 }), std::invalid_argument);
 }
 
 TEST(SchedulingTest, ArcsDeliverEachSegmentsThrustTime)
@@ -191,7 +190,7 @@ TEST(SchedulingTest, ArcsDeliverEachSegmentsThrustTime)
     const auto drift       = build_drift();
     const GravParam mu     = astro::get_mu<astro::frames::primary.origin>();
     const Distance initial = 6900.0 * km;
-    const ArcScheduleSettings settings{ .burnDuration = 96.0 * min, .minimumGap = 30.0 * min, .successFraction = 0.9 * one };
+    const ArcScheduleSettings settings{ .burnDuration = 96.0 * min, .minimumGap = 30.0 * min };
     const RepeatGroundTrackPlan plan{ .segments = { { .duration = 2.0 * day, .semimajorAxisRate = 1.0 * km / day },
                                                     { .duration = 1.0 * day, .semimajorAxisRate = DRAG_RATE },
                                                     { .duration = 1.5 * day, .semimajorAxisRate = -0.5 * km / day } },
@@ -206,11 +205,11 @@ TEST(SchedulingTest, ArcsDeliverEachSegmentsThrustTime)
     astro::Date segmentStart              = astro::J2000;
     for (std::size_t index = 0; index < plan.segments.size(); ++index) {
         SCOPED_TRACE(index);
-        const PlanSegment& segment    = plan.segments[index];
-        const Distance middle         = 0.5 * (waypoints[index] + waypoints[index + 1]);
-        const Time rateFactor         = 2.0 * mp_units::sqrt(middle * middle * middle / mu);
-        const Time expectedThrustTime = mp_units::abs(segment.semimajorAxisRate - DRAG_RATE) / rateFactor /
-                                        (THRUST * settings.successFraction) * segment.duration;
+        const PlanSegment& segment = plan.segments[index];
+        const Distance middle      = 0.5 * (waypoints[index] + waypoints[index + 1]);
+        const Time rateFactor      = 2.0 * mp_units::sqrt(middle * middle * middle / mu);
+        const Time expectedThrustTime =
+            mp_units::abs(segment.semimajorAxisRate - DRAG_RATE) / rateFactor / THRUST * segment.duration;
 
         Time thrustTime = Time::zero();
         for (const ScheduledArc& arc : arcs) {

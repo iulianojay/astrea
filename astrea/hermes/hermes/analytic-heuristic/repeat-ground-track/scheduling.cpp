@@ -26,12 +26,6 @@ namespace repeat_ground_track {
 using mp_units::one;
 using mp_units::si::unit_symbols::s;
 
-namespace {
-
-const Unitless MIN_DUTY_CYCLE = 2.0e-4 * one; //!< Segments needing less thrust than this coast
-
-} // namespace
-
 Unitless compute_max_duty_cycle(const ArcScheduleSettings& settings)
 {
     return settings.burnDuration / (settings.burnDuration + settings.minimumGap);
@@ -46,9 +40,8 @@ std::vector<ScheduledArc> schedule_thrust_arcs(
     const GravParam& mu
 )
 {
-    if (settings.burnDuration <= Time::zero() || settings.minimumGap < Time::zero() ||
-        settings.successFraction <= 0.0 * one || thrustAcceleration <= Acceleration::zero()) {
-        throw std::invalid_argument("Thrust-arc scheduling needs a positive burn duration, success fraction and thrust, and a nonnegative gap.");
+    if (settings.burnDuration <= Time::zero() || settings.minimumGap < Time::zero() || thrustAcceleration <= Acceleration::zero()) {
+        throw std::invalid_argument("Thrust-arc scheduling needs a positive burn duration and thrust, and a nonnegative gap.");
     }
     const Unitless maxDutyCycle           = compute_max_duty_cycle(settings);
     const std::vector<Distance> waypoints = plan.get_waypoints();
@@ -63,9 +56,9 @@ std::vector<ScheduledArc> schedule_thrust_arcs(
         const Velocity naturalRate = drift.compute_rates(middle, plan.initialInclination).semimajorAxisRate;
         const Time rateFactor      = 2.0 * mp_units::sqrt(middle * middle * middle / mu);
         const Acceleration needed  = (segment.semimajorAxisRate - naturalRate) / rateFactor;
-        const Unitless dutyCycle   = mp_units::abs(needed) / (thrustAcceleration * settings.successFraction);
+        const Unitless dutyCycle   = mp_units::abs(needed) / thrustAcceleration;
 
-        if (dutyCycle < MIN_DUTY_CYCLE || segment.duration <= Time::zero()) {
+        if (dutyCycle == Unitless::zero() || segment.duration <= Time::zero()) {
             segmentStart = segmentEnd;
             continue;
         }

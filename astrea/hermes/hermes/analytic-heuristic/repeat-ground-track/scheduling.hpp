@@ -35,9 +35,8 @@ namespace repeat_ground_track {
  * @brief How thrust arcs are laid out
  */
 struct ArcScheduleSettings {
-    Time burnDuration        = 96.0 * mp_units::si::unit_symbols::min; //!< The length of a full thrust arc
-    Time minimumGap          = 30.0 * mp_units::si::unit_symbols::min; //!< The shortest coast between full thrust arcs
-    Unitless successFraction = 1.0 * mp_units::one; //!< The expected delivered share of planned thrust
+    Time burnDuration = 96.0 * mp_units::si::unit_symbols::min; //!< The length of a full thrust arc
+    Time minimumGap   = 30.0 * mp_units::si::unit_symbols::min; //!< The shortest coast between full thrust arcs
 };
 
 /**
@@ -60,10 +59,10 @@ Unitless compute_max_duty_cycle(const ArcScheduleSettings& settings);
  * @brief Lay out duty-cycled in-track thrust arcs that fly a repeat-ground-track plan
  *
  * Each segment needs a mean in-track acceleration of (net rate - natural rate) / (2 sqrt(a^3 / mu)), with a at the
- * middle of its ramp, which the arcs supply at a duty cycle of |acceleration| / (thrustAcceleration x successFraction).
- * Segments below a 2e-4 duty cycle coast. Otherwise the segment is split into repeat windows of burnDuration / duty, each
- * with a full arc at its centre, and a final partial window gets a proportionally shorter arc so the segment delivers
- * all of its planned thrust time. Arcs point along +in-track to raise the semimajor axis and -in-track to lower it.
+ * middle of its ramp, which the arcs supply at a duty cycle of |acceleration| / thrustAcceleration. Each thrusting
+ * segment is split into repeat windows of burnDuration / duty, each with a full arc at its centre, and a final partial
+ * window gets a proportionally shorter arc (dropped if under a second) so the segment delivers its planned thrust time.
+ * Arcs point along +in-track to raise the semimajor axis and -in-track to lower it.
  *
  * @param plan The repeat-ground-track plan
  * @param start The epoch the plan starts at
