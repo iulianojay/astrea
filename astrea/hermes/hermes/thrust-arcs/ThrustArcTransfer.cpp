@@ -27,48 +27,9 @@ ThrustArcTransfer::ThrustArcTransfer(
     std::vector<ThrustArcControlStep> steps,
     bool converged
 ) :
-    _name(std::move(name)),
-    _initialState(initialState),
-    _finalState(finalState),
-    _thrustAcceleration(thrustAcceleration),
-    _steps(std::move(steps)),
+    SteeringHistory(std::move(name), "thrust-arcs", initialState, finalState, thrustAcceleration, std::move(steps)),
     _converged(converged)
 {
-}
-
-Time ThrustArcTransfer::get_duration() const { return _finalState.get_epoch() - _initialState.get_epoch(); }
-
-Time ThrustArcTransfer::get_thrusting_time() const
-{
-    Time total = Time::zero();
-    for (const auto& step : _steps) {
-        if (step.isThrusting) { total += step.duration; }
-    }
-    return total;
-}
-
-Velocity ThrustArcTransfer::get_total_delta_v() const { return _thrustAcceleration * get_thrusting_time(); }
-
-hermes::Trajectory ThrustArcTransfer::convert_to_trajectory() const
-{
-    // Coast steps carry no interval; the profile is simply off between thrust intervals
-    std::vector<astro::ThrustInterval> intervals;
-    for (const auto& step : _steps) {
-        if (!step.isThrusting) { continue; }
-        intervals.push_back(
-            astro::ThrustInterval{
-                .start = step.start, .end = step.start + step.duration, .acceleration = _thrustAcceleration, .direction = step.direction }
-        );
-    }
-
-    const bool thrusting = !intervals.empty();
-    Arc arc{ .initialState  = _initialState,
-             .finalState    = _finalState,
-             .control       = thrusting ? ArcControl::PIECEWISE_CONSTANT_THRUST : ArcControl::BALLISTIC,
-             .segment       = 0,
-             .direction     = PropagationDirection::FORWARD,
-             .thrustProfile = astro::ThrustProfile(std::move(intervals)) };
-    return hermes::Trajectory({ std::move(arc) }, {}, { .source = "thrust-arcs", .description = _name });
 }
 
 } // namespace thrust_arcs

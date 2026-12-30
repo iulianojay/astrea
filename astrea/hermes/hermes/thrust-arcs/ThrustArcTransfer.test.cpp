@@ -114,10 +114,10 @@ TEST_F(ThrustArcTransferTest, EccentricTargetConvergesWithApseArcsAndCoasts)
     // Thrust only inside the apse arcs: both kinds fire, and the spacecraft coasts between them
     const auto& steps = transfer.get_steps();
     EXPECT_TRUE(std::any_of(steps.begin(), steps.end(), [](const ThrustArcControlStep& step) {
-        return step.changesApogee;
+        return step.details.changesApogee;
     }));
     EXPECT_TRUE(std::any_of(steps.begin(), steps.end(), [](const ThrustArcControlStep& step) {
-        return step.changesPerigee;
+        return step.details.changesPerigee;
     }));
     EXPECT_TRUE(std::any_of(steps.begin(), steps.end(), [](const ThrustArcControlStep& step) {
         return !step.isThrusting;
@@ -138,7 +138,7 @@ TEST_F(ThrustArcTransferTest, PlaneChangeTurnsInclinationAndNodeTogether)
 
     const auto& steps = transfer.get_steps();
     EXPECT_TRUE(std::all_of(steps.begin(), steps.end(), [](const ThrustArcControlStep& step) {
-        return !step.isThrusting || step.changesPlane;
+        return !step.isThrusting || step.details.changesPlane;
     }));
 
     const Velocity impulsive =

@@ -243,12 +243,11 @@ QLawTransfer fly_qlaw_transfer(
 
 
         steps.push_back(
-            QLawControlStep{ .start         = state.get_epoch(),
-                             .duration      = step,
-                             .direction     = direction,
-                             .isThrusting   = isThrusting,
-                             .lyapunovValue = lyapunov.compute_value(elements),
-                             .effectivity   = effectivity }
+            QLawControlStep{ .start       = state.get_epoch(),
+                             .duration    = step,
+                             .direction   = direction,
+                             .isThrusting = isThrusting,
+                             .details = { .lyapunovValue = lyapunov.compute_value(elements), .effectivity = effectivity } }
         );
         state = integrator.propagate_no_storage(state, step, vehicle);
     }

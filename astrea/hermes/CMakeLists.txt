@@ -29,23 +29,31 @@ set(HERMES_SOURCES
     ${HERMES_BASE}/sims-flanagan/model/Trajectory.cpp
 
     ${HERMES_BASE}/sims-flanagan/SimsFlanaganProblem.cpp
+    ${HERMES_BASE}/sims-flanagan/SimsFlanaganSolver.cpp
     ${HERMES_BASE}/sims-flanagan/calculations.cpp
     ${HERMES_BASE}/sims-flanagan/transforms.cpp
 
     ${HERMES_BASE}/thrust-arcs/ThrustArcTransfer.cpp
+    ${HERMES_BASE}/thrust-arcs/ThrustArcSolver.cpp
+    ${HERMES_BASE}/solver/TransferSolution.cpp
+    ${HERMES_BASE}/solver/TransferSolver.cpp
     ${HERMES_BASE}/thrust-arcs/solver.cpp
     ${HERMES_BASE}/trajectory/Trajectory.cpp
+    ${HERMES_BASE}/trajectory/SteeringHistory.cpp
     ${HERMES_BASE}/trajectory/propagation.cpp
     ${HERMES_BASE}/trajectory/plotting.cpp
 
     ${HERMES_BASE}/edelbaum/analytic.cpp
     ${HERMES_BASE}/edelbaum/EdelbaumTransfer.cpp
+    ${HERMES_BASE}/edelbaum/EdelbaumSolver.cpp
     ${HERMES_BASE}/edelbaum/solver.cpp
     ${HERMES_BASE}/impulsive/Conic.cpp
     ${HERMES_BASE}/impulsive/ImpulsiveTransfer.cpp
+    ${HERMES_BASE}/impulsive/ImpulsiveSolver.cpp
     ${HERMES_BASE}/impulsive/planning.cpp
     ${HERMES_BASE}/qlaw/element_models.cpp
     ${HERMES_BASE}/qlaw/QLawTransfer.cpp
+    ${HERMES_BASE}/qlaw/QLawSolver.cpp
     ${HERMES_BASE}/qlaw/solver.cpp
 )
 
@@ -66,22 +74,31 @@ set(HERMES_HEADERS
     ${HERMES_BASE}/sims-flanagan/model.hpp
     ${HERMES_BASE}/sims-flanagan/settings.hpp
     ${HERMES_BASE}/sims-flanagan/SimsFlanaganProblem.hpp
+    ${HERMES_BASE}/sims-flanagan/SimsFlanaganSolver.hpp
     ${HERMES_BASE}/sims-flanagan/transforms.hpp
 
     ${HERMES_BASE}/thrust-arcs/ThrustArcTransfer.hpp
+    ${HERMES_BASE}/thrust-arcs/ThrustArcSolver.hpp
+    ${HERMES_BASE}/solver/TransferProblem.hpp
+    ${HERMES_BASE}/solver/TransferSolution.hpp
+    ${HERMES_BASE}/solver/TransferSolver.hpp
     ${HERMES_BASE}/thrust-arcs/solver.hpp
     ${HERMES_BASE}/trajectory/Trajectory.hpp
+    ${HERMES_BASE}/trajectory/SteeringHistory.hpp
     ${HERMES_BASE}/trajectory/propagation.hpp
     ${HERMES_BASE}/trajectory/plotting.hpp
 
     ${HERMES_BASE}/edelbaum/analytic.hpp
     ${HERMES_BASE}/edelbaum/EdelbaumTransfer.hpp
+    ${HERMES_BASE}/edelbaum/EdelbaumSolver.hpp
     ${HERMES_BASE}/edelbaum/solver.hpp
     ${HERMES_BASE}/impulsive/Conic.hpp
     ${HERMES_BASE}/impulsive/ImpulsiveTransfer.hpp
+    ${HERMES_BASE}/impulsive/ImpulsiveSolver.hpp
     ${HERMES_BASE}/impulsive/planning.hpp
     ${HERMES_BASE}/qlaw/element_models.hpp
     ${HERMES_BASE}/qlaw/QLawTransfer.hpp
+    ${HERMES_BASE}/qlaw/QLawSolver.hpp
     ${HERMES_BASE}/qlaw/solver.hpp
 
     ${HERMES_BASE}/types/typedefs.hpp
@@ -183,6 +200,12 @@ add_executable(${PROJECT_NAME}_solver_examples ${HERMES_BASE}/drivers/solver_exa
 set_target_properties(${PROJECT_NAME}_solver_examples PROPERTIES OUTPUT_NAME ${PROJECT_NAME}_solver_examples RUNTIME_OUTPUT_DIRECTORY ${CMAKE_INSTALL_PREFIX}/bin/hermes)
 target_include_directories(${PROJECT_NAME}_solver_examples PUBLIC ${HERMES_DIRS})
 target_link_libraries(${PROJECT_NAME}_solver_examples PUBLIC ${PROJECT_NAME}_shared)
+
+# Transfer solver examples: the same transfers through the common TransferSolver structures
+add_executable(${PROJECT_NAME}_transfer_solver_examples ${HERMES_BASE}/drivers/transfer_solver_examples.cpp)
+set_target_properties(${PROJECT_NAME}_transfer_solver_examples PROPERTIES OUTPUT_NAME ${PROJECT_NAME}_transfer_solver_examples RUNTIME_OUTPUT_DIRECTORY ${CMAKE_INSTALL_PREFIX}/bin/hermes)
+target_include_directories(${PROJECT_NAME}_transfer_solver_examples PUBLIC ${HERMES_DIRS})
+target_link_libraries(${PROJECT_NAME}_transfer_solver_examples PUBLIC ${PROJECT_NAME}_shared)
 
 # Install headers
 install(

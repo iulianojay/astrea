@@ -427,13 +427,11 @@ ThrustArcTransfer solve_thrust_arc_transfer(
                 astro::Vehicle(spacecraft);
 
         steps.push_back(
-            ThrustArcControlStep{ .start          = state.get_epoch(),
-                                  .duration       = step,
-                                  .direction      = direction,
-                                  .isThrusting    = isThrusting,
-                                  .changesApogee  = changesApogee,
-                                  .changesPerigee = changesPerigee,
-                                  .changesPlane   = changesPlane }
+            ThrustArcControlStep{ .start       = state.get_epoch(),
+                                  .duration    = step,
+                                  .direction   = direction,
+                                  .isThrusting = isThrusting,
+                                  .details = { .changesApogee = changesApogee, .changesPerigee = changesPerigee, .changesPlane = changesPlane } }
         );
         state = integrator.propagate_no_storage(state, step, vehicle);
     }

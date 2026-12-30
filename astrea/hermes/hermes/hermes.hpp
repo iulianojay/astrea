@@ -19,19 +19,28 @@
  */
 #pragma once
 
+#include <hermes/edelbaum/EdelbaumSolver.hpp>
 #include <hermes/edelbaum/EdelbaumTransfer.hpp>
 #include <hermes/edelbaum/analytic.hpp>
 #include <hermes/edelbaum/solver.hpp>
+#include <hermes/impulsive/ImpulsiveSolver.hpp>
 #include <hermes/impulsive/planning.hpp>
+#include <hermes/qlaw/QLawSolver.hpp>
 #include <hermes/qlaw/QLawTransfer.hpp>
 #include <hermes/qlaw/element_models.hpp>
 #include <hermes/qlaw/solver.hpp>
 #include <hermes/sims-flanagan/SimsFlanaganProblem.hpp>
+#include <hermes/sims-flanagan/SimsFlanaganSolver.hpp>
 #include <hermes/sims-flanagan/calculations.hpp>
 #include <hermes/sims-flanagan/model.hpp>
 #include <hermes/sims-flanagan/settings.hpp>
 #include <hermes/sims-flanagan/transforms.hpp>
+#include <hermes/solver/TransferProblem.hpp>
+#include <hermes/solver/TransferSolution.hpp>
+#include <hermes/solver/TransferSolver.hpp>
+#include <hermes/thrust-arcs/ThrustArcSolver.hpp>
 #include <hermes/thrust-arcs/ThrustArcTransfer.hpp>
 #include <hermes/thrust-arcs/solver.hpp>
+#include <hermes/trajectory/SteeringHistory.hpp>
 #include <hermes/trajectory/Trajectory.hpp>
 #include <hermes/trajectory/propagation.hpp>

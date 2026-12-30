@@ -1,0 +1,255 @@
+/*
+ * The GNU Lesser General Public License (LGPL)
+ *
+ * Copyright (c) 2026 Jay Iuliano
+ *
+ * This file is part of Astrea.
+ * Astrea is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ * Astrea is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty
+ * of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. You should
+ * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+// Transfer solver examples: the same transfers as solver_examples, built entirely from the common solver structures.
+//
+// Every case is a problem (departure, propulsion, limits), a type-erased TransferSolver holding its own target and
+// settings, and optionally the solution of an earlier case as its seed. One generic loop solves, measures and plots them
+// all, so adding a solver or a case is one line, and the Sims-Flanagan cases read as small Layer 1 -> Layer 2 pipelines.
+
+#include <filesystem>
+#include <iomanip>
+#include <iostream>
+#include <numbers>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include <astro/astro.hpp>
+#include <units/units.hpp>
+
+#include <hermes/hermes.hpp>
+#include <hermes/trajectory/plotting.hpp>
+
+using namespace astrea;
+using namespace astro;
+
+using mp_units::one;
+using mp_units::non_si::day;
+using mp_units::si::unit_symbols::deg;
+using mp_units::si::unit_symbols::h;
+using mp_units::si::unit_symbols::km;
+using mp_units::si::unit_symbols::m;
+using mp_units::si::unit_symbols::s;
+
+namespace {
+
+using Elements = Keplerian<frames::primary>;
+
+/**
+ * @brief One case of the example: a solver applied to a problem, optionally seeded by an earlier case
+ */
+struct ExampleCase {
+    std::string label;                      //!< How the case is shown in the summary and plot title
+    std::string file;                       //!< The plot file name
+    const hermes::TransferProblem* problem; //!< The problem to solve
+    hermes::TransferSolver solver;          //!< The solver, with its own target and settings
+    std::optional<std::size_t> seedCase;    //!< The earlier case whose solution seeds this one
+    bool isEccentricTarget;                 //!< Whether to draw the eccentric target orbit as a reference
+};
+
+/**
+ * @brief Propagate one period of the orbit through a state, to draw as a reference
+ *
+ * @param state A state on the orbit
+ * @param integrator The integrator to propagate with
+ * @param vehicle The vehicle to propagate
+ * @param mu The gravitational parameter of the central body
+ * @return StateHistory One period of the orbit
+ */
+StateHistory propagate_one_orbit(const State& state, Integrator& integrator, const Vehicle& vehicle, const GravParam& mu)
+{
+    const Distance semimajor = Elements(state.in_element_set<Cartesian<frames::primary>>(), mu).get_semimajor();
+    const Time period        = 2.0 * std::numbers::pi * mp_units::sqrt(semimajor * semimajor * semimajor / mu);
+    return integrator.propagate(state, period, vehicle);
+}
+
+/**
+ * @brief Print one summary row per case from its solution
+ *
+ * @param cases The cases, in run order
+ * @param solutions The solution of each case
+ */
+void print_summary(const std::vector<ExampleCase>& cases, const std::vector<hermes::TransferSolution>& solutions)
+{
+    std::cout << std::left << std::setw(44) << "Case" << std::setw(11) << "Converged" << std::setw(9) << "Limits"
+              << std::right << std::setw(11) << "Impulsive" << std::setw(10) << "Thrust" << std::setw(10) << "Total"
+              << std::setw(10) << "Duration" << std::setw(12) << "Round trip" << "\n"
+              << std::left << std::setw(64) << "" << std::right << std::setw(11) << "[km/s]" << std::setw(10)
+              << "[km/s]" << std::setw(10) << "[km/s]" << std::setw(10) << "[h]" << std::setw(12) << "[km]" << "\n";
+
+    for (std::size_t ii = 0; ii < cases.size(); ++ii) {
+        const hermes::TransferMetrics& metrics = solutions[ii].metrics;
+        const hermes::SolutionStatus& status   = solutions[ii].status;
+        std::cout << std::left << std::setw(44) << cases[ii].label << std::setw(11) << (status.isConverged ? "yes" : "no")
+                  << std::setw(9) << (status.isWithinLimits ? "ok" : "broken") << std::right << std::fixed
+                  << std::setprecision(4) << std::setw(11) << metrics.impulsiveDeltaV.numerical_value_in(km / s)
+                  << std::setw(10) << metrics.thrustDeltaV.numerical_value_in(km / s) << std::setw(10)
+                  << metrics.totalDeltaV.numerical_value_in(km / s) << std::setprecision(2) << std::setw(10)
+                  << metrics.duration.numerical_value_in(h) << std::setprecision(3) << std::setw(12)
+                  << metrics.roundTrip->get_max_position_error().numerical_value_in(km) << "\n";
+    }
+}
+
+} // namespace
+
+int main()
+{
+    // ---------------------------------------------------------------------------------------------------------------
+    // Dynamics and problems
+    // ---------------------------------------------------------------------------------------------------------------
+    TwoBody eom;
+    Integrator integrator;
+    integrator.set_equations_of_motion(eom);
+    integrator.set_abs_tol(1.0e-10);
+    integrator.set_rel_tol(1.0e-10);
+    const Spacecraft spacecraft;
+    const Vehicle vehicle{ spacecraft };
+    const hermes::DynamicsContext dynamics{ .integrator = integrator, .spacecraft = spacecraft };
+
+    const GravParam mu = get_mu<frames::primary.origin>();
+
+    // A 28.5 deg LEO raised to a higher, slightly more inclined circle, and to an eccentric orbit with a rotated node
+    const Elements departureElements{ 7000.0 * km, 0.0 * one, 28.5 * deg, 0.0 * deg, 0.0 * deg, 0.0 * deg };
+    const Elements circularTarget{ 9000.0 * km, 0.0 * one, 30.0 * deg, 0.0 * deg, 0.0 * deg, 0.0 * deg };
+    const Elements eccentricTarget{ 9000.0 * km, 0.1 * one, 30.0 * deg, 10.0 * deg, 90.0 * deg, 0.0 * deg };
+
+    // One problem with practically unlimited impulses and one capping each impulse at 0.25 km/s; both have the same
+    // low-thrust acceleration, so every solver can read the propulsion it needs from either
+    const hermes::TransferProblem problem{
+        .departure  = State{ Cartesian<frames::primary>(departureElements, mu), J2000 },
+        .propulsion = { .thrustAcceleration = 2.0e-2 * m / (s * s), .maxImpulseDeltaV = 1.0e3 * km / s },
+        .limits     = { .maxDuration = 30.0 * day },
+        .mu         = mu,
+    };
+    hermes::TransferProblem limitedProblem     = problem;
+    limitedProblem.propulsion.maxImpulseDeltaV = 0.25 * km / s;
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Cases: each solver brings its own target type and settings
+    // ---------------------------------------------------------------------------------------------------------------
+    hermes::qlaw::QLawSettings coastingSettings;
+    coastingSettings.effectivityThreshold = 0.5 * one;
+
+    const std::vector<ExampleCase> cases = {
+        { "Impulsive, unlimited burns",
+          "impulsive.png",
+          &problem,
+          hermes::impulsive::ImpulsiveSolver(circularTarget, { .finalCoast = 1.0 * h }),
+          std::nullopt,
+          false },
+        { "Impulsive, burns limited to 0.25 km/s",
+          "impulsive-limited.png",
+          &limitedProblem,
+          hermes::impulsive::ImpulsiveSolver(circularTarget, { .finalCoast = 1.0 * h }),
+          std::nullopt,
+          false },
+        { "Q-Law (classical)",
+          "qlaw-classical.png",
+          &problem,
+          hermes::qlaw::ClassicalQLawSolver(
+              { .semimajorAxis = circularTarget.get_semimajor(),
+                .eccentricity  = circularTarget.get_eccentricity(),
+                .inclination   = circularTarget.get_inclination() }
+          ),
+          std::nullopt,
+          false },
+        { "Q-Law (equinoctial, coasting)",
+          "qlaw-equinoctial.png",
+          &problem,
+          hermes::qlaw::EquinoctialQLawSolver(hermes::qlaw::EquinoctialQLawTarget::build_from_keplerian(eccentricTarget, mu), coastingSettings),
+          std::nullopt,
+          true },
+        { "Edelbaum",
+          "edelbaum.png",
+          &problem,
+          hermes::edelbaum::EdelbaumSolver({ .radius = circularTarget.get_semimajor(), .inclination = circularTarget.get_inclination() }),
+          std::nullopt,
+          false },
+        { "Thrust arcs (+/-30 deg)",
+          "thrust-arcs.png",
+          &problem,
+          hermes::thrust_arcs::ThrustArcSolver(
+              { .semimajorAxis  = eccentricTarget.get_semimajor(),
+                .eccentricity   = eccentricTarget.get_eccentricity(),
+                .inclination    = eccentricTarget.get_inclination(),
+                .rightAscension = eccentricTarget.get_right_ascension() }
+          ),
+          std::nullopt,
+          true },
+
+        // Layer 1 -> Layer 2: Sims-Flanagan re-expresses earlier converged solutions (case 0 and case 2) and adopts their end states
+        { "Sims-Flanagan 2x6 from impulsive",
+          "sims-flanagan-impulsive.png",
+          &problem,
+          hermes::sims_flanagan::SimsFlanaganSolver({}, { .nSegments = 2, .nSubsegmentsPerSegment = 6, .segmentDirections = { true, false } }),
+          0,
+          false },
+        { "Sims-Flanagan 4x20 from Q-Law (classical)",
+          "sims-flanagan-qlaw.png",
+          &problem,
+          hermes::sims_flanagan::SimsFlanaganSolver(
+              {}, { .nSegments = 4, .nSubsegmentsPerSegment = 20, .segmentDirections = { true, true, false, false } }
+          ),
+          2,
+          false },
+    };
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Solve every case through the same interface
+    // ---------------------------------------------------------------------------------------------------------------
+    std::vector<hermes::TransferSolution> solutions;
+    for (const ExampleCase& exampleCase : cases) {
+        // An earlier solution seeds with its trajectory and whether it converged (a converged end state can be adopted)
+        const std::optional<hermes::TransferSeed> seed =
+            exampleCase.seedCase ? std::optional<hermes::TransferSeed>(solutions[*exampleCase.seedCase]) : std::nullopt;
+        solutions.push_back(exampleCase.solver.solve(*exampleCase.problem, dynamics, seed));
+    }
+
+    // Solver-specific results are still available alongside the shared ones
+    const auto* edelbaum = solutions[4].get_native_solution<hermes::edelbaum::EdelbaumTransfer>();
+    std::cout << "Edelbaum analytic delta-v: " << edelbaum->get_solution().get_delta_v() << "\n";
+    for (std::size_t ii = 0; ii < cases.size(); ++ii) {
+        for (const std::string& diagnostic : solutions[ii].status.diagnostics) {
+            std::cout << cases[ii].label << ": " << diagnostic << "\n";
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Plots and summary
+    // ---------------------------------------------------------------------------------------------------------------
+    const StateHistory departureOrbit = propagate_one_orbit(problem.departure, integrator, vehicle, mu);
+    const std::vector<StateHistory> circularReferences{
+        departureOrbit, propagate_one_orbit(State{ Cartesian<frames::primary>(circularTarget, mu), J2000 }, integrator, vehicle, mu)
+    };
+    const std::vector<StateHistory> eccentricReferences{
+        departureOrbit, propagate_one_orbit(State{ Cartesian<frames::primary>(eccentricTarget, mu), J2000 }, integrator, vehicle, mu)
+    };
+
+    const std::filesystem::path outputDir = std::filesystem::path(_HERMES_ROOT_) / "results" / "transfer-solver-examples";
+    std::filesystem::create_directories(outputDir);
+    for (std::size_t ii = 0; ii < cases.size(); ++ii) {
+        hermes::plotting::plot_trajectory(
+            solutions[ii].trajectory,
+            integrator,
+            spacecraft,
+            outputDir / cases[ii].file,
+            { .title = cases[ii].label, .references = cases[ii].isEccentricTarget ? eccentricReferences : circularReferences, .maxArrowFraction = 0.08 }
+        );
+    }
+
+    std::cout << "\n";
+    print_summary(cases, solutions);
+    std::cout << "\nPlots written to " << outputDir << std::endl;
+    return 0;
+}

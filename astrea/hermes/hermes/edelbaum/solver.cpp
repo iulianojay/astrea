@@ -152,7 +152,10 @@ EdelbaumTransfer solve_edelbaum_transfer(
                 )
             )
         );
-        steps.push_back(EdelbaumControlStep{ .start = state.get_epoch(), .duration = step, .yaw = yaw, .direction = direction });
+        steps.push_back(
+            EdelbaumControlStep{
+                .start = state.get_epoch(), .duration = step, .direction = direction, .isThrusting = true, .details = { .yaw = yaw } }
+        );
         state = integrator.propagate_no_storage(state, step, vehicle);
     }
 

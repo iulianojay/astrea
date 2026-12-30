@@ -26,39 +26,9 @@ EdelbaumTransfer::EdelbaumTransfer(
     const EdelbaumSolution& solution,
     std::vector<EdelbaumControlStep> steps
 ) :
-    _name(std::move(name)),
-    _initialState(initialState),
-    _finalState(finalState),
-    _solution(solution),
-    _steps(std::move(steps))
+    SteeringHistory(std::move(name), "edelbaum", initialState, finalState, solution.get_thrust_acceleration(), std::move(steps)),
+    _solution(solution)
 {
-}
-
-Time EdelbaumTransfer::get_duration() const { return _finalState.get_epoch() - _initialState.get_epoch(); }
-
-Velocity EdelbaumTransfer::get_total_delta_v() const { return _solution.get_thrust_acceleration() * get_duration(); }
-
-hermes::Trajectory EdelbaumTransfer::convert_to_trajectory() const
-{
-    std::vector<astro::ThrustInterval> intervals;
-    intervals.reserve(_steps.size());
-    for (const auto& step : _steps) {
-        intervals.push_back(
-            astro::ThrustInterval{ .start        = step.start,
-                                   .end          = step.start + step.duration,
-                                   .acceleration = _solution.get_thrust_acceleration(),
-                                   .direction    = step.direction }
-        );
-    }
-
-    const bool thrusting = !intervals.empty();
-    Arc arc{ .initialState  = _initialState,
-             .finalState    = _finalState,
-             .control       = thrusting ? ArcControl::PIECEWISE_CONSTANT_THRUST : ArcControl::BALLISTIC,
-             .segment       = 0,
-             .direction     = PropagationDirection::FORWARD,
-             .thrustProfile = astro::ThrustProfile(std::move(intervals)) };
-    return hermes::Trajectory({ std::move(arc) }, {}, { .source = "edelbaum", .description = _name });
 }
 
 } // namespace edelbaum
