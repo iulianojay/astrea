@@ -140,6 +140,12 @@ Astrea provides several CMake options to customize the build:
 | `BUILD_STATIC`             | `OFF`   | Build static library                     |
 | `BUILD_PROFILERS`          | `OFF`   | Build profiler tools                     |
 | `BUILD_6DOF_CHECKCASES`    | `OFF`   | Build 6DOF checkcase tests               |
+| `ASTREA_USE_CCACHE`        | `ON`    | Compile through ccache when it is installed |
+| `ASTREA_TEST_PCH`          | `ON`    | Precompile gtest and each library's umbrella header once for its tests |
+
+With `ASTREA_TEST_PCH` on, every test in a library rebuilds when any of its headers changes (each much faster than
+before). Turn it off while iterating on a header that few tests include. Through Make, pass `test_pch=OFF` or
+`use_ccache=OFF`, e.g. `make test_pch=OFF debug tests build`.
  
 Example with custom options:
 ```bash

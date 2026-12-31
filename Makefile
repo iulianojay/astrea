@@ -57,6 +57,8 @@ install_path := $(abspath ./install/$(compiler)/$(comp)/$(build_type))
 link_dir := $(HOME)/.local/bin
 build_tests := OFF
 build_benchmarks := OFF
+use_ccache := ON
+test_pch := ON
 build_examples := OFF
 build_profilers := OFF
 build_checkcase_db := OFF
@@ -123,6 +125,8 @@ build: conan-install
 	-DCMAKE_C_COMPILER=$(cc) \
 	-DBUILD_TESTS=$(build_tests) \
 	-DBUILD_BENCHMARKS=$(build_benchmarks) \
+	-DASTREA_USE_CCACHE=$(use_ccache) \
+	-DASTREA_TEST_PCH=$(test_pch) \
 	-DBUILD_EXAMPLES=$(build_examples) \
 	-DBUILD_STATIC=$(build_static) \
 	-DBUILD_PROFILERS=$(build_profilers) \

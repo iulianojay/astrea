@@ -33,7 +33,8 @@ function(build_tests CURRENT_PROJECT TEST_TYPE TEST_FILES USE_HELPER_HDRS HELPER
     endif()
 
     # Parsing gtest and the library headers dominates each test's compile time, so they are precompiled once by the
-    # first test and the header is reused by the rest (which therefore share the same compile options)
+    # first test and the header is reused by the rest (which therefore share the same compile options). Every test then
+    # depends on the whole umbrella header, so ASTREA_TEST_PCH=OFF suits iterating on a header few tests include.
     set(PRECOMPILED_HEADERS <gtest/gtest.h>)
     if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../${CURRENT_PROJECT}/${CURRENT_PROJECT}.hpp)
         list(APPEND PRECOMPILED_HEADERS <${CURRENT_PROJECT}/${CURRENT_PROJECT}.hpp>)
@@ -70,11 +71,13 @@ function(build_tests CURRENT_PROJECT TEST_TYPE TEST_FILES USE_HELPER_HDRS HELPER
         endif()
 
         # Precompiled headers
-        if(PRECOMPILED_HEADER_TARGET)
-            target_precompile_headers(${TEST_EXE} REUSE_FROM ${PRECOMPILED_HEADER_TARGET})
-        else()
-            target_precompile_headers(${TEST_EXE} PRIVATE ${PRECOMPILED_HEADERS})
-            set(PRECOMPILED_HEADER_TARGET ${TEST_EXE})
+        if(ASTREA_TEST_PCH)
+            if(PRECOMPILED_HEADER_TARGET)
+                target_precompile_headers(${TEST_EXE} REUSE_FROM ${PRECOMPILED_HEADER_TARGET})
+            else()
+                target_precompile_headers(${TEST_EXE} PRIVATE ${PRECOMPILED_HEADERS})
+                set(PRECOMPILED_HEADER_TARGET ${TEST_EXE})
+            endif()
         endif()
 
         # Includes
