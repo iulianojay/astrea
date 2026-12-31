@@ -69,6 +69,36 @@ TEST(SpaceWeatherDataTest, FileConstructorWithDateRangeFiltersRows)
     }
 }
 
+TEST(SpaceWeatherDataTest, AtDateReturnsTheRowOfThatDay)
+{
+    SpaceWeatherData data(get_default_space_weather_data());
+    ASSERT_GT(data.size(), 2U);
+
+    // Any time within a row's day finds that row
+    for (const std::size_t index : { std::size_t{ 0 }, data.size() / 2, data.size() - 1 }) {
+        const Date midday = data[index].date + 13.0 * mp_units::si::unit_symbols::h;
+        EXPECT_EQ(data.at(midday).date.year_month_day(), data[index].date.year_month_day());
+    }
+    EXPECT_THROW((void)data.at(data[0].date - 1.0 * mp_units::non_si::day), std::out_of_range);
+    EXPECT_THROW((void)data.at(data[data.size() - 1].date + 1.0 * mp_units::non_si::day), std::out_of_range);
+}
+
+TEST(SpaceWeatherDataTest, AtDateFindsRowsAcrossMissingDays)
+{
+    SpaceWeatherData data(get_default_space_weather_data(), Date("1957 10 10", "%Y %m %d"), Date("1957 10 20", "%Y %m %d"));
+    ASSERT_GT(data.size(), 5U);
+
+    // Moving the first rows back a day leaves a missing day before row 5, so day offsets no longer equal row indices
+    const Date missingDay = data[5].date - 1.0 * mp_units::non_si::day;
+    for (std::size_t index = 0; index < 5; ++index) {
+        data[index].date -= 1.0 * mp_units::non_si::day;
+    }
+    for (std::size_t index = 0; index < data.size(); ++index) {
+        EXPECT_EQ(data.at(data[index].date).date.year_month_day(), data[index].date.year_month_day());
+    }
+    EXPECT_THROW((void)data.at(missingDay), std::out_of_range);
+}
+
 TEST(SpaceWeatherDataTest, AtThrowsWhenOutOfRange)
 {
     SpaceWeatherData data(get_default_space_weather_data());
