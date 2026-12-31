@@ -40,8 +40,14 @@ namespace astro {
  * mean longitude rate. Every sample is taken at the set's epoch, so time-dependent forces (third bodies, atmosphere)
  * are frozen over the orbit being averaged.
  *
- * The Gauss variations are evaluated as a central difference of the nonsingular DSST element conversion along the
+ * The Gauss variations are evaluated as a central difference of the nonsingular DSST coordinate conversion along the
  * velocity change the acceleration produces, which is exact for the linear velocity dependence of the variations.
+ *
+ * Smooth forces are averaged with equally spaced samples, which converges spectrally. The vehicle's thrust may switch
+ * on and off around the orbit (ArcThrustVehicle), so it is sampled in the local RIC frame on a grid four times finer,
+ * each switch is located by bisection, and each piece between switches is integrated with 8-point Gauss-Legendre over
+ * spans of at most 45 deg; thrust without switches is averaged like the smooth forces. Thrust arcs narrower than the
+ * search grid's spacing (360 deg / (4 x quadraturePoints)) may be missed.
  */
 class NumericallyAveragedEquationsOfMotion : public AveragedEquationsOfMotion {
   public:
@@ -79,6 +85,24 @@ class NumericallyAveragedEquationsOfMotion : public AveragedEquationsOfMotion {
     }
 
   private:
+    /**
+     * @brief Average the force model's Gauss variations over one orbit
+     *
+     * @param set The mean elements and their epoch
+     * @param vehicle The vehicle
+     * @return MeanElementSetPartial The averaged rates (zero without forces)
+     */
+    MeanElementSetPartial average_forces(const MeanElementSet& set, const Vehicle& vehicle) const;
+
+    /**
+     * @brief Average the vehicle's thrust over one orbit, integrating piecewise between its switches
+     *
+     * @param set The mean elements and their epoch
+     * @param vehicle The vehicle
+     * @return MeanElementSetPartial The averaged rates (zero without thrust)
+     */
+    MeanElementSetPartial average_thrust(const MeanElementSet& set, const Vehicle& vehicle) const;
+
     ForceModel _forces;            //!< The perturbing forces to average
     std::size_t _quadraturePoints; //!< Mean-longitude samples per orbit
     GravParam _mu;                 //!< The gravitational parameter of the central body

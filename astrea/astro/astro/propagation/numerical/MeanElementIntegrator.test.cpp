@@ -243,3 +243,118 @@ TEST_F(MeanElementIntegratorTest, AveragedPropagationTracksTheAveragedCowellTraj
     EXPECT_NEAR(wrap_to_pm_pi(estimatedRaan - actualRaan).numerical_value_in(rad), 0.0, 5.0e-4);
     EXPECT_NEAR(wrap_to_pm_pi(estimate.get_mean_longitude() - actual.get_mean_longitude()).numerical_value_in(rad), 0.0, 5.0e-3);
 }
+
+namespace {
+
+/**
+ * @brief The inclination rate of DSST elements from their p, q rates
+ *
+ * @param elements The elements
+ * @param rates Their rates
+ * @return AngularVelocity d(i)/dt, from tan(i/2) = sqrt(p^2 + q^2)
+ */
+AngularVelocity compute_inclination_rate(const AveragedElements& elements, const MeanElementSetPartial& rates)
+{
+    const Unitless& p      = elements.get_p();
+    const Unitless& q      = elements.get_q();
+    const Unitless tanHalf = mp_units::sqrt(p * p + q * q);
+    return 2.0 / (1.0 * one + tanHalf * tanHalf) * (p * rates.get_p_rate() + q * rates.get_q_rate()) / tanHalf * rad;
+}
+
+/**
+ * @brief The inclination of DSST elements
+ *
+ * @param elements The elements
+ * @return Angle The inclination
+ */
+Angle compute_inclination(const AveragedElements& elements)
+{
+    return 2.0 * mp_units::si::atan(mp_units::sqrt(elements.get_p() * elements.get_p() + elements.get_q() * elements.get_q()));
+}
+
+} // namespace
+
+TEST_F(MeanElementIntegratorTest, AveragedNodeArcsTurnThePlane)
+{
+    // Cross-track arcs of +/-30 deg at the nodes (opposite signs) raise the inclination of a circular orbit at
+    // di/dt = 2 A sin(w) / (pi n a) and leave the node in place
+    const Acceleration thrust = 1.0e-4 * m / (s * s);
+    const Angle halfWidth     = 30.0 * deg;
+    const ArcThrustVehicle arcs(
+        Spacecraft(),
+        { ThrustArc{ .centre       = ArcCentre::ASCENDING_NODE,
+                     .halfWidth    = halfWidth,
+                     .acceleration = thrust,
+                     .direction    = Direction<frames::dynamic::ric>{ 0.0 * one, 0.0 * one, 1.0 * one } },
+          ThrustArc{ .centre       = ArcCentre::DESCENDING_NODE,
+                     .halfWidth    = halfWidth,
+                     .acceleration = thrust,
+                     .direction    = Direction<frames::dynamic::ric>{ 0.0 * one, 0.0 * one, -1.0 * one } } }
+    );
+    const Distance a = 7000.0 * km;
+    const MeanElementSet set(build_dsst_elements(a, 0.0 * one, 50.0 * deg, 20.0 * deg, 0.0 * deg, 0.0 * deg), EPOCH);
+    const MeanElementSetPartial rates = NumericallyAveragedEquationsOfMotion().compute_rates(set, Vehicle(arcs));
+
+    const auto meanMotion = mp_units::sqrt(mu / (a * a * a));
+    const AngularVelocity expected = 2.0 * thrust * mp_units::si::sin(halfWidth) / (std::numbers::pi * meanMotion * a) * rad;
+    EXPECT_NEAR((compute_inclination_rate(set.get_elements(), rates) / expected).numerical_value_in(one), 1.0, 1.0e-6);
+    EXPECT_NEAR((compute_raan_rate(set.get_elements(), rates) / expected).numerical_value_in(one), 0.0, 1.0e-6);
+    EXPECT_NEAR(rates.get_semimajor_rate().numerical_value_in(m / s), 0.0, 1.0e-9);
+}
+
+TEST_F(MeanElementIntegratorTest, AveragedInTrackArcScalesWithItsWidth)
+{
+    // A single in-track arc of half-width w raises a circular orbit at 2 sqrt(a^3 / mu) A w / pi
+    const Acceleration thrust = 1.0e-4 * m / (s * s);
+    const Angle halfWidth     = 45.0 * deg;
+    const ArcThrustVehicle arcs(
+        Spacecraft(),
+        { ThrustArc{ .centre       = ArcCentre::NORTH_ANTINODE,
+                     .halfWidth    = halfWidth,
+                     .acceleration = thrust,
+                     .direction    = Direction<frames::dynamic::ric>{ 0.0 * one, 1.0 * one, 0.0 * one } } }
+    );
+    const Distance a = 7000.0 * km;
+    const MeanElementSet set(build_dsst_elements(a, 0.0 * one, 50.0 * deg, 20.0 * deg, 0.0 * deg, 0.0 * deg), EPOCH);
+    const MeanElementSetPartial rates = NumericallyAveragedEquationsOfMotion().compute_rates(set, Vehicle(arcs));
+
+    const Velocity expected = 2.0 * mp_units::sqrt(a * a * a / mu) * thrust * (halfWidth / (std::numbers::pi * rad));
+    EXPECT_NEAR((rates.get_semimajor_rate() / expected).numerical_value_in(one), 1.0, 1.0e-6);
+}
+
+TEST_F(MeanElementIntegratorTest, AveragedArcThrustMatchesTheFlownArcs)
+{
+    // Fly node arcs for a day with the full integrator, and compare the mean inclination change with averaged propagation
+    const ArcThrustVehicle arcs(
+        Spacecraft(),
+        { ThrustArc{ .centre       = ArcCentre::ASCENDING_NODE,
+                     .halfWidth    = 30.0 * deg,
+                     .acceleration = 1.0e-4 * m / (s * s),
+                     .direction    = Direction<frames::dynamic::ric>{ 0.0 * one, 0.0 * one, 1.0 * one } },
+          ThrustArc{ .centre       = ArcCentre::DESCENDING_NODE,
+                     .halfWidth    = 30.0 * deg,
+                     .acceleration = 1.0e-4 * m / (s * s),
+                     .direction    = Direction<frames::dynamic::ric>{ 0.0 * one, 0.0 * one, -1.0 * one } } }
+    );
+    const Vehicle vehicle(arcs);
+    TwoBody twoBody;
+    Integrator integrator;
+    integrator.set_equations_of_motion(twoBody);
+    integrator.set_abs_tol(1.0e-11);
+    integrator.set_rel_tol(1.0e-11);
+
+    const Keplerian<frames::primary> elements{ 7000.0 * km, 0.0 * one, 50.0 * deg, 20.0 * deg, 0.0 * deg, 10.0 * deg };
+    const State start(Cartesian<frames::primary>(elements, mu), EPOCH);
+    const State later = integrator.propagate_no_storage(start, 1.0 * day, vehicle);
+
+    const MeanElementSet meanStart = compute_mean_element_set(start, integrator, vehicle);
+    const MeanElementSet meanLater = compute_mean_element_set(later, integrator, vehicle);
+    MeanElementIntegrator meanIntegrator;
+    meanIntegrator.set_equations_of_motion(NumericallyAveragedEquationsOfMotion());
+    const MeanElementSet predicted = meanIntegrator.propagate_no_storage(meanStart, 1.0 * day, vehicle);
+
+    const Angle flownChange = compute_inclination(meanLater.get_elements()) - compute_inclination(meanStart.get_elements());
+    const Angle predictedChange = compute_inclination(predicted.get_elements()) - compute_inclination(meanStart.get_elements());
+    EXPECT_NEAR((predictedChange / flownChange).numerical_value_in(one), 1.0, 1.0e-4);
+    EXPECT_NEAR((predicted.get_elements().get_semimajor() - meanLater.get_elements().get_semimajor()).numerical_value_in(m), 0.0, 0.1);
+}
