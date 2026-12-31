@@ -12,6 +12,34 @@ cmake_minimum_required(VERSION 3.28.3)
 # Test build function
 function(build_tests CURRENT_PROJECT TEST_TYPE TEST_FILES USE_HELPER_HDRS HELPER_SRCS)
 
+    if(NOT TEST_FILES)
+        return()
+    endif()
+    string(TOLOWER ${TEST_TYPE} TEST_TYPE_LOWER)
+    set(TEST_INCLUDE_DIRS ${CMAKE_INSTALL_PREFIX}/include ${CMAKE_INSTALL_PREFIX}/lib ${CMAKE_INSTALL_PREFIX}/bin)
+    set(TEST_COMPILE_OPTIONS "")
+    if (NOT MSVC)
+        set(TEST_COMPILE_OPTIONS -Wno-parentheses -Wno-unused-but-set-variable -Wno-unused-variable -Wno-unused-local-typedefs)
+    endif()
+
+    # Helper sources are compiled once and shared by every test, rather than once per test
+    set(HELPER_TARGET "")
+    if(HELPER_SRCS)
+        set(HELPER_TARGET ${CURRENT_PROJECT}_${TEST_TYPE_LOWER}_test_helpers)
+        add_library(${HELPER_TARGET} OBJECT ${HELPER_SRCS})
+        target_compile_options(${HELPER_TARGET} PRIVATE ${TEST_COMPILE_OPTIONS})
+        target_include_directories(${HELPER_TARGET} PRIVATE ${TEST_INCLUDE_DIRS})
+        target_link_libraries(${HELPER_TARGET} PRIVATE ${CURRENT_PROJECT}_shared GTest::gtest)
+    endif()
+
+    # Parsing gtest and the library headers dominates each test's compile time, so they are precompiled once by the
+    # first test and the header is reused by the rest (which therefore share the same compile options)
+    set(PRECOMPILED_HEADERS <gtest/gtest.h>)
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../${CURRENT_PROJECT}/${CURRENT_PROJECT}.hpp)
+        list(APPEND PRECOMPILED_HEADERS <${CURRENT_PROJECT}/${CURRENT_PROJECT}.hpp>)
+    endif()
+    set(PRECOMPILED_HEADER_TARGET "")
+
     foreach(TEST_FILE ${TEST_FILES})
 
         message(" -- Building Test: ${TEST_FILE}")
@@ -27,9 +55,7 @@ function(build_tests CURRENT_PROJECT TEST_TYPE TEST_FILES USE_HELPER_HDRS HELPER
         add_executable(${TEST_EXE} ${TEST_FILE})
 
         # Set properties
-        if (NOT MSVC)
-            target_compile_options(${TEST_EXE} PUBLIC -Wno-parentheses -Wno-unused-but-set-variable -Wno-unused-variable -Wno-unused-local-typedefs)
-        endif()
+        target_compile_options(${TEST_EXE} PUBLIC ${TEST_COMPILE_OPTIONS})
         set_target_properties(${TEST_EXE} PROPERTIES
             OUTPUT_NAME ${TEST_EXE}
             INSTALL_RPATH "\$ORIGIN/../../lib"
@@ -38,10 +64,21 @@ function(build_tests CURRENT_PROJECT TEST_TYPE TEST_FILES USE_HELPER_HDRS HELPER
         set(BUILD_GMOCK OFF)
 
         # Helper files
-        target_sources(${TEST_EXE} PRIVATE ${HELPER_HDRS} ${HELPER_SRCS})
+        target_sources(${TEST_EXE} PRIVATE ${HELPER_HDRS})
+        if(HELPER_TARGET)
+            target_sources(${TEST_EXE} PRIVATE $<TARGET_OBJECTS:${HELPER_TARGET}>)
+        endif()
+
+        # Precompiled headers
+        if(PRECOMPILED_HEADER_TARGET)
+            target_precompile_headers(${TEST_EXE} REUSE_FROM ${PRECOMPILED_HEADER_TARGET})
+        else()
+            target_precompile_headers(${TEST_EXE} PRIVATE ${PRECOMPILED_HEADERS})
+            set(PRECOMPILED_HEADER_TARGET ${TEST_EXE})
+        endif()
 
         # Includes
-        target_include_directories(${TEST_EXE} PRIVATE ${CMAKE_INSTALL_PREFIX}/include ${CMAKE_INSTALL_PREFIX}/lib ${CMAKE_INSTALL_PREFIX}/bin)
+        target_include_directories(${TEST_EXE} PRIVATE ${TEST_INCLUDE_DIRS})
 
         # Dependencies
         target_link_libraries(${TEST_EXE} PRIVATE ${CURRENT_PROJECT}_shared GTest::gtest_main)
