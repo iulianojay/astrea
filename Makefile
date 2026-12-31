@@ -107,7 +107,15 @@ conan-install: ensure-conan-profile
 	--build=missing \
 	-s build_type=$(build_type) \
 	$(conan_ssl_opts)
-	rm -f $(build_path)/CMakeCache.txt
+	@# Clear the CMake cache only when Conan's toolchain or package locations change, since the cache keeps finding
+	@# the old packages otherwise; an unchanged cache reconfigures incrementally
+	@fingerprint=$$(cat $(build_path)/conan_toolchain.cmake $(build_path)/*-data.cmake 2>/dev/null | cksum); \
+	stamp=$(build_path)/.conan-fingerprint; \
+	if [ "$$fingerprint" != "$$(cat $$stamp 2>/dev/null)" ]; then \
+		echo "Conan output changed; clearing the CMake cache."; \
+		rm -f $(build_path)/CMakeCache.txt; \
+		echo "$$fingerprint" > $$stamp; \
+	fi
 
 .PHONY: build
 build: conan-install
