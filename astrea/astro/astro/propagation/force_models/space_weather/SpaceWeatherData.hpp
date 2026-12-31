@@ -193,14 +193,14 @@ class SpaceWeatherData {
      *
      * @return const std::optional<Date>& Optional start date.
      */
-    [[nodiscard]] const std::optional<Date>& startDate() const noexcept;
+    [[nodiscard]] const std::optional<Date>& start_date() const noexcept;
 
     /**
      * @brief Access the optional end date for filtering the data.
      *
      * @return const std::optional<Date>& Optional end date.
      */
-    [[nodiscard]] const std::optional<Date>& endDate() const noexcept;
+    [[nodiscard]] const std::optional<Date>& end_date() const noexcept;
 
   private:
     /**

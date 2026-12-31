@@ -34,8 +34,8 @@ TEST(SpaceWeatherDataTest, DefaultConstructorCreatesEmptyData)
     EXPECT_TRUE(data.empty());
     EXPECT_EQ(data.size(), 0U);
     EXPECT_TRUE(data.infile().empty());
-    EXPECT_FALSE(data.startDate().has_value());
-    EXPECT_FALSE(data.endDate().has_value());
+    EXPECT_FALSE(data.start_date().has_value());
+    EXPECT_FALSE(data.end_date().has_value());
 }
 
 TEST(SpaceWeatherDataTest, FileConstructorLoadsDataAndStoresMetadata)
@@ -46,8 +46,8 @@ TEST(SpaceWeatherDataTest, FileConstructorLoadsDataAndStoresMetadata)
     EXPECT_FALSE(data.empty());
     EXPECT_GT(data.size(), 0U);
     EXPECT_EQ(data.infile(), infile);
-    EXPECT_FALSE(data.startDate().has_value());
-    EXPECT_FALSE(data.endDate().has_value());
+    EXPECT_FALSE(data.start_date().has_value());
+    EXPECT_FALSE(data.end_date().has_value());
 }
 
 TEST(SpaceWeatherDataTest, FileConstructorWithDateRangeFiltersRows)
@@ -58,10 +58,10 @@ TEST(SpaceWeatherDataTest, FileConstructorWithDateRangeFiltersRows)
     SpaceWeatherData data(get_default_space_weather_data(), start, end);
     ASSERT_FALSE(data.empty());
 
-    EXPECT_TRUE(data.startDate().has_value());
-    EXPECT_TRUE(data.endDate().has_value());
-    EXPECT_EQ(*data.startDate(), start);
-    EXPECT_EQ(*data.endDate(), end);
+    EXPECT_TRUE(data.start_date().has_value());
+    EXPECT_TRUE(data.end_date().has_value());
+    EXPECT_EQ(*data.start_date(), start);
+    EXPECT_EQ(*data.end_date(), end);
 
     for (const auto& row : data.data()) {
         EXPECT_GE(row.date, start);

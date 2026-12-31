@@ -85,9 +85,9 @@ std::size_t SpaceWeatherData::find_index_of_day(const Date& date) const
     return static_cast<std::size_t>(std::distance(_data.begin(), row));
 }
 
-[[nodiscard]] const std::optional<Date>& SpaceWeatherData::startDate() const noexcept { return _startDate; }
+[[nodiscard]] const std::optional<Date>& SpaceWeatherData::start_date() const noexcept { return _startDate; }
 
-[[nodiscard]] const std::optional<Date>& SpaceWeatherData::endDate() const noexcept { return _endDate; }
+[[nodiscard]] const std::optional<Date>& SpaceWeatherData::end_date() const noexcept { return _endDate; }
 
 } // namespace astro
 } // namespace astrea
