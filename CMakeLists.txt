@@ -36,7 +36,7 @@ if(CMAKE_COMPILER_IS_GNUCXX AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 14.0.0)
     message(FATAL_ERROR "GCC 14.0.0 or greater required.")
 endif()
 
-option(ASTREA_TEST_PCH "Precompile gtest and each library's umbrella header once for its tests" ON)
+option(ASTREA_TEST_PCH "Precompile gtest and the units headers once for each library's tests" ON)
 
 # Before the dependencies, so they are cached too
 include(cmake/compiler_cache.cmake)

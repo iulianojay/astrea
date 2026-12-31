@@ -32,12 +32,15 @@ function(build_tests CURRENT_PROJECT TEST_TYPE TEST_FILES USE_HELPER_HDRS HELPER
         target_link_libraries(${HELPER_TARGET} PRIVATE ${CURRENT_PROJECT}_shared GTest::gtest)
     endif()
 
-    # Parsing gtest and the library headers dominates each test's compile time, so they are precompiled once by the
-    # first test and the header is reused by the rest (which therefore share the same compile options). Every test then
-    # depends on the whole umbrella header, so ASTREA_TEST_PCH=OFF suits iterating on a header few tests include.
+    # gtest and the units headers are included by nearly every test, so they are precompiled once by the first test and
+    # reused by the rest (which therefore share the same compile options). Library umbrella headers are deliberately left
+    # out: GCC still instantiates and emits everything a precompiled header pulls in for every file, so precompiling a
+    # whole library made each test pay for all of it.
     set(PRECOMPILED_HEADERS <gtest/gtest.h>)
-    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../${CURRENT_PROJECT}/${CURRENT_PROJECT}.hpp)
-        list(APPEND PRECOMPILED_HEADERS <${CURRENT_PROJECT}/${CURRENT_PROJECT}.hpp>)
+    get_target_property(LIBRARY_INCLUDE_DIRS ${CURRENT_PROJECT}_shared INCLUDE_DIRECTORIES)
+    list(FILTER LIBRARY_INCLUDE_DIRS INCLUDE REGEX "/units/?$")
+    if(LIBRARY_INCLUDE_DIRS)
+        list(APPEND PRECOMPILED_HEADERS <units/units.hpp>)
     endif()
     set(PRECOMPILED_HEADER_TARGET "")
 

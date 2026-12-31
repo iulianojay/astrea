@@ -177,7 +177,7 @@ jobs:
 
     - name: Show compiler cache stats
       if: always()
-      run: ccache --show-stats
+      run: ccache --show-stats --verbose
 
     - name: Save compiler cache
       uses: actions/cache/save@v6
@@ -388,7 +388,7 @@ jobs:
 
     - name: Show compiler cache stats
       if: always()
-      run: ccache --show-stats
+      run: ccache --show-stats --verbose
 
     - name: Save compiler cache
       uses: actions/cache/save@v6
