@@ -39,6 +39,15 @@
 #include <hermes/analytic-heuristic/thrust-arcs/ThrustArcSolver.hpp>
 #include <hermes/analytic-heuristic/thrust-arcs/ThrustArcTransfer.hpp>
 #include <hermes/analytic-heuristic/thrust-arcs/solver.hpp>
+#include <hermes/parameterized-direct/mean-elements/ChannelDynamics.hpp>
+#include <hermes/parameterized-direct/mean-elements/MeanElementPlanner.hpp>
+#include <hermes/parameterized-direct/mean-elements/MeanElementSolver.hpp>
+#include <hermes/parameterized-direct/mean-elements/MeanElementTransfer.hpp>
+#include <hermes/parameterized-direct/mean-elements/scheduling.hpp>
+#include <hermes/parameterized-direct/mean-elements/seeding.hpp>
+#include <hermes/parameterized-direct/mean-elements/MeanElementTarget.hpp>
+#include <hermes/parameterized-direct/mean-elements/channels.hpp>
+#include <hermes/parameterized-direct/mean-elements/least_squares.hpp>
 #include <hermes/parameterized-direct/sims-flanagan/SimsFlanaganProblem.hpp>
 #include <hermes/parameterized-direct/sims-flanagan/SimsFlanaganSolver.hpp>
 #include <hermes/parameterized-direct/sims-flanagan/calculations.hpp>

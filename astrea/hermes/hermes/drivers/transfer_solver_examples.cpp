@@ -19,6 +19,7 @@
 // pipelines. A final section targets a practical goal, a repeat ground track, under J2 dynamics.
 
 #include <algorithm>
+#include <array>
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
@@ -27,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include <matplot/matplot.h>
 #include <pagmo/algorithm.hpp>
 #include <pagmo/algorithms/nlopt.hpp>
 
@@ -35,6 +37,7 @@
 
 #include <hermes/hermes.hpp>
 #include <hermes/trajectory/plotting.hpp>
+#include <hermes/trajectory/propagation.hpp>
 
 using namespace astrea;
 using namespace astro;
@@ -222,6 +225,193 @@ void run_ground_track_example()
               << "  converged:              " << (solution.status.isConverged ? "yes" : "no") << std::endl;
 }
 
+/**
+ * @brief Plot the planned mean elements against the mean elements measured along the flown transfer
+ *
+ * @param history The planned (averaged) mean elements
+ * @param flown The mean elements measured from the flown trajectory at a few epochs
+ * @param start The transfer's start epoch
+ * @param outfile Where to write the plot
+ */
+void plot_mean_elements(const MeanElementHistory& history, const std::vector<MeanElementSet>& flown, const Date& start, const std::filesystem::path& outfile)
+{
+    using hermes::mean_elements::compute_inclination;
+    using hermes::mean_elements::compute_right_ascension;
+
+    // Raw numbers for matplot, which cannot take quantities
+    struct Series {
+        std::vector<double> days, semimajor, eccentricity, inclination, rightAscension;
+    };
+    const auto build_series = [&](const std::vector<MeanElementSet>& sets) {
+        Series series;
+        for (const MeanElementSet& set : sets) {
+            const AveragedElements& elements = set.get_elements();
+            series.days.push_back((set.get_epoch() - start).numerical_value_in(day));
+            series.semimajor.push_back(elements.get_semimajor().numerical_value_in(km));
+            series.eccentricity.push_back(mp_units::hypot(elements.get_h(), elements.get_k()).numerical_value_in(one));
+            series.inclination.push_back(compute_inclination(elements).numerical_value_in(deg));
+            series.rightAscension.push_back(compute_right_ascension(elements).numerical_value_in(deg));
+        }
+        return series;
+    };
+    const Series planned  = build_series(history.get_sets());
+    const Series measured = build_series(flown);
+
+    auto fig = matplot::figure(true);
+    if (fig->backend() && fig->backend()->consumes_gnuplot_commands()) {
+        fig->backend()->run_command("set termoption noenhanced");
+        fig->backend()->run_command("unset warnings");
+    }
+    fig->number_title(false);
+    fig->size(2000, 1400);
+    fig->title("Mean-element targeting: planned (line) and flown (markers)");
+    fig->font_size(18.0f);
+
+    const std::array<std::pair<std::string, std::pair<const std::vector<double>*, const std::vector<double>*>>, 4> panels{
+        { { "Semimajor axis (km)", { &planned.semimajor, &measured.semimajor } },
+          { "Eccentricity", { &planned.eccentricity, &measured.eccentricity } },
+          { "Inclination (deg)", { &planned.inclination, &measured.inclination } },
+          { "Right ascension (deg)", { &planned.rightAscension, &measured.rightAscension } } }
+    };
+    for (std::size_t panel = 0; panel < panels.size(); ++panel) {
+        auto ax = fig->add_subplot(2, 2, panel);
+        ax->hold(true);
+        ax->plot(planned.days, *panels[panel].second.first)->line_width(2.0f);
+        ax->plot(measured.days, *panels[panel].second.second, "o")->marker_size(8.0f);
+        ax->xlabel("Days");
+        ax->ylabel(panels[panel].first);
+        ax->grid(true);
+        ax->x_axis().tick_label_format("%g");
+        ax->y_axis().tick_label_format("%g");
+    }
+    fig->save(outfile.string());
+}
+
+/**
+ * @brief Target mean elements with duty-cycled thrust channels under J2, and plot the result
+ *
+ * Raises the mean semimajor axis by 20 km and the inclination by 0.1 deg, moves the node 0.05 deg beyond its natural J2
+ * drift and sets a 0.001 eccentricity with its perigee at the north antinode, over two days. The solver plans with
+ * averaged dynamics, flies the arcs with the full J2 dynamics, and corrects its plan until the flown mean elements meet
+ * the goals.
+ *
+ * @param outputDir Where to write the plots
+ */
+void run_mean_element_example(const std::filesystem::path& outputDir)
+{
+    ForceModel forces;
+    forces.add<OblatenessForce<planets::Earth, 2, 0>>();
+    CowellsMethod eom(forces);
+    Integrator integrator;
+    integrator.set_equations_of_motion(eom);
+    integrator.set_abs_tol(1.0e-10);
+    integrator.set_rel_tol(1.0e-10);
+    const Spacecraft spacecraft;
+    const Vehicle vehicle(spacecraft);
+    const hermes::DynamicsContext dynamics{ .integrator = integrator, .spacecraft = spacecraft };
+    const GravParam mu = get_mu<frames::primary.origin>();
+
+    const Time duration = 2.0 * day;
+    const Elements departureElements{ 7000.0 * km, 0.0 * one, 50.0 * deg, 20.0 * deg, 0.0 * deg, 0.0 * deg };
+    const hermes::TransferProblem problem{ .departure = State{ Cartesian<frames::primary>(departureElements, mu), J2000 },
+                                           .propulsion = { .thrustAcceleration = 1.0e-3 * m / (s * s), .maxImpulseDeltaV = std::nullopt },
+                                           .limits = { .maxDuration = duration },
+                                           .mu     = mu };
+
+    // Goals relative to the measured start, with the node moved beyond its natural drift
+    const MeanElementSet startMean = compute_mean_element_set(problem.departure, integrator, vehicle);
+    MeanElementIntegrator naturalIntegrator;
+    naturalIntegrator.set_equations_of_motion(NumericallyAveragedEquationsOfMotion(forces, 32));
+    const MeanElementSet natural = naturalIntegrator.propagate_no_storage(startMean, duration, vehicle);
+
+    hermes::mean_elements::MeanElementTarget target;
+    target.semimajorAxis  = startMean.get_elements().get_semimajor() + 20.0 * km;
+    target.inclination    = hermes::mean_elements::compute_inclination(startMean.get_elements()) + 0.1 * deg;
+    target.rightAscension = hermes::mean_elements::compute_right_ascension(natural.get_elements()) + 0.05 * deg;
+    target.set_eccentricity(0.001 * one, 90.0 * deg, *target.rightAscension);
+
+    hermes::mean_elements::MeanElementSettings settings;
+    settings.segmentCount = 4;
+    settings.forces       = forces;
+    const hermes::mean_elements::MeanElementSolver solver(target, settings);
+    const hermes::TransferSolution solution = hermes::TransferSolver(solver).solve(problem, dynamics);
+    const auto* transfer = solution.get_native_solution<hermes::mean_elements::MeanElementTransfer>();
+
+    // Layer 1 -> layer 2: a thrust-arc solution on the same problem, re-expressed as channel duties, seeds the targeter
+    const hermes::TransferSolution arcSolution =
+        hermes::TransferSolver(
+            hermes::thrust_arcs::ThrustArcSolver(
+                // Tolerances tighter than the defaults, but no tighter than J2's short-period swing in the osculating elements
+                { .semimajorAxis          = *target.semimajorAxis,
+                  .eccentricity           = 0.001 * one,
+                  .inclination            = *target.inclination,
+                  .semimajorAxisTolerance = 2.0 * km,
+                  .eccentricityTolerance  = 5.0e-4 * one,
+                  .inclinationTolerance   = 0.01 * deg }
+            )
+        )
+            .solve(problem, dynamics);
+    const hermes::TransferSolution seededSolution =
+        hermes::TransferSolver(solver).solve(problem, dynamics, hermes::TransferSeed(arcSolution));
+    const auto* seededTransfer  = seededSolution.get_native_solution<hermes::mean_elements::MeanElementTransfer>();
+    const auto print_iterations = [](const std::vector<std::size_t>& iterations) {
+        std::string text;
+        for (const std::size_t count : iterations) {
+            text += std::to_string(count) + " ";
+        }
+        return text;
+    };
+
+    // Mean elements measured from the flown trajectory every six hours
+    std::vector<MeanElementSet> flown;
+    for (Time offset = Time::zero(); offset <= duration; offset += 6.0 * h) {
+        const State state =
+            hermes::get_state_at_epoch(solution.trajectory, problem.departure.get_epoch() + offset, integrator, spacecraft);
+        flown.push_back(compute_mean_element_set(state, integrator, vehicle));
+    }
+
+    std::cout << std::fixed << std::setprecision(3) << "\nMean-element targeting (J2, two days)\n"
+              << "  correction passes:      " << transfer->get_correction_passes() << "\n"
+              << "  planned delta-v:        " << transfer->get_plan().deltaV.numerical_value_in(m / s) << " m/s (flown "
+              << solution.metrics.totalDeltaV.numerical_value_in(m / s) << " m/s)\n"
+              << "  flown misses:           "
+              << hermes::mean_elements::describe_goal_errors(target, transfer->get_final_mean().get_elements()) << "\n"
+              << "  converged:              " << (solution.status.isConverged ? "yes" : "no") << "\n"
+              << "  planner iterations:     " << print_iterations(transfer->get_planner_iterations()) << "(per pass, unseeded)\n"
+              << "  thrust-arc seed:        " << arcSolution.metrics.totalDeltaV.numerical_value_in(m / s) << " m/s, "
+              << (arcSolution.status.isConverged ? "converged" : "not converged") << "\n"
+              << "  seeded iterations:      " << print_iterations(seededTransfer->get_planner_iterations()) << "(per pass)\n"
+              << "  seeded delta-v:         " << seededSolution.metrics.totalDeltaV.numerical_value_in(m / s)
+              << " m/s, " << (seededSolution.status.isConverged ? "converged" : "not converged") << ", misses "
+              << hermes::mean_elements::describe_goal_errors(target, seededTransfer->get_final_mean().get_elements()) << "\n";
+    for (const std::string& diagnostic : seededSolution.status.diagnostics) {
+        std::cout << "    " << diagnostic << "\n";
+    }
+    for (std::size_t segment = 0; segment < transfer->get_plan().plan.duties.size(); ++segment) {
+        std::cout << "  segment " << segment << " duties:      ";
+        for (const auto channel : hermes::mean_elements::ALL_CHANNELS) {
+            std::cout << hermes::mean_elements::get_channel_name(channel) << " "
+                      << transfer->get_plan().plan.duties[segment][static_cast<std::size_t>(channel)].numerical_value_in(one)
+                      << "  ";
+        }
+        std::cout << "\n";
+    }
+
+    const State arrival = solution.trajectory.get_final_state();
+    hermes::plotting::plot_trajectory(
+        solution.trajectory,
+        integrator,
+        spacecraft,
+        outputDir / "mean-elements.png",
+        { .title            = "Mean-element targeting (J2, two days)",
+          .references       = { propagate_one_orbit(problem.departure, integrator, vehicle, mu),
+                                propagate_one_orbit(arrival, integrator, vehicle, mu) },
+          .maxArrowFraction = 0.08 }
+    );
+    plot_mean_elements(transfer->get_plan().predictedHistory, flown, problem.departure.get_epoch(), outputDir / "mean-elements-history.png");
+    std::cout << "  plots: mean-elements.png, mean-elements-history.png" << std::endl;
+}
+
 } // namespace
 
 int main()
@@ -377,5 +567,6 @@ int main()
     std::cout << "\nPlots written to " << outputDir << std::endl;
 
     run_ground_track_example();
+    run_mean_element_example(outputDir);
     return 0;
 }

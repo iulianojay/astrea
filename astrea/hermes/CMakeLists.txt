@@ -21,6 +21,15 @@ set(CMAKE_CXX_STANDARD 23)
 # Objects
 set(HERMES_BASE ${CMAKE_CURRENT_LIST_DIR}/${PROJECT_NAME})
 set(HERMES_SOURCES
+    ${HERMES_BASE}/parameterized-direct/mean-elements/ChannelDynamics.cpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/MeanElementPlanner.cpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/MeanElementSolver.cpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/MeanElementTransfer.cpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/scheduling.cpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/seeding.cpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/MeanElementTarget.cpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/channels.cpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/least_squares.cpp
     ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/DeltaV.cpp
     ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Node.cpp
     ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/State.cpp
@@ -73,6 +82,15 @@ set(HERMES_HEADERS
     ${HERMES_BASE}/hermes.fwd.hpp
     ${HERMES_BASE}/hermes.macros.hpp
 
+    ${HERMES_BASE}/parameterized-direct/mean-elements/ChannelDynamics.hpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/MeanElementPlanner.hpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/MeanElementSolver.hpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/MeanElementTransfer.hpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/scheduling.hpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/seeding.hpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/MeanElementTarget.hpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/channels.hpp
+    ${HERMES_BASE}/parameterized-direct/mean-elements/least_squares.hpp
     ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/DeltaV.hpp
     ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/Node.hpp
     ${HERMES_BASE}/parameterized-direct/sims-flanagan/model/State.hpp
