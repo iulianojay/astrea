@@ -60,19 +60,30 @@ int main()
     CartesianVector<Distance, frames::earth::earth_fixed> r2 =
         r1.in_frame<frames::earth::earth_fixed>(epoch); // Transforms r1 from Frame1 to Frame2 at the given epoch
 
+    std::cout << "Position vector in Frame1: " << r1 << std::endl;
+    std::cout << "Position vector in Frame2: " << r2 << std::endl;
+
     // The same process applies for the other vector types, and the correct transformation is applied based on the type of vector.
-    // However, these abbarations require addition information beyond the date, so that information is required.
+    // However, these aberrations require addition information beyond the date, so that information is required.
     CartesianVector<Velocity, frames::earth::icrf> v1; // A velocity vector with Velocity value type
     CartesianVector<Velocity, frames::earth::earth_fixed> v2 =
         v1.in_frame<frames::earth::earth_fixed>(epoch, r1); // Transforms v1 from Frame1 to Frame2 at the given epoch
+
+    std::cout << "Velocity vector in Frame1: " << v1 << std::endl;
+    std::cout << "Velocity vector in Frame2: " << v2 << std::endl;
 
     CartesianVector<Acceleration, frames::earth::icrf> a1; // An acceleration vector with Acceleration value type
     CartesianVector<Acceleration, frames::earth::earth_fixed> a2 =
         a1.in_frame<frames::earth::earth_fixed>(epoch, r1, v1); // Transforms a1 from Frame1 to Frame2 at the given epoch
 
+    std::cout << "Acceleration vector in Frame1: " << a1 << std::endl;
+    std::cout << "Acceleration vector in Frame2: " << a2 << std::endl;
+
     // Sometimes it's desirable to apply a specific transformation, such as a pure rotation without translation or
     // aberrations. In this case, users can call the direct rotations
-    auto v2NoAbberation = frames::rotate_vector_into_frame<frames::earth::earth_fixed>(v1, epoch);
+    auto v2NoAberration = frames::rotate_vector_into_frame<frames::earth::earth_fixed>(v1, epoch);
+
+    std::cout << "Velocity vector in Frame2 without aberration: " << v2NoAberration << std::endl;
 
     return 0;
 }

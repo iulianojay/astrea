@@ -58,7 +58,12 @@ Benchmarks are run using [Google Benchmark](https://github.com/google/benchmark)
 supported equations of motion (EOM) types across a range of force model configurations and
 propagation durations. Results are generated automatically by `scripts/run_benchmarks.sh`.
 
-Propagation times benchmarked: **97 min** (~1 orbit), **1440 min** (1 day), **10080 min** (1 week).
+Propagation times benchmarked: **97 min** (~1 orbit), **1440 min** (1 day).
+Run Configurations<sup>†</sup>:
+- Gravity: 2-body, 20x20, 70x70
+- Perturbations: Drag, N-Body, Solar Radiation Pressure (SRP), All
+
+<sup>†</sup> _Two body and J2 mean propagation ignore perturbations, so are only benchmarked against the propagation times_
 """
 
 # ---------------------------------------------------------------------------

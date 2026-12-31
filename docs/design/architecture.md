@@ -48,6 +48,7 @@ flowchart TB
     astro --> math
     astro --> units
     astro --> utils
+    astro --> external
     
     math --> units
     units --> mpunits

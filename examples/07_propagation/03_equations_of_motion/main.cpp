@@ -27,8 +27,8 @@ using mp_units::si::unit_symbols::s;
 
 int main()
 {
-    // Astrea hosts it's own Integrator. While many numerical integrators exist with far more robust implementations,
-    // Astrea's integrator is designed specifically for directly integrating the strongly typed element sets that Astrea
+    // Astrea hosts its own Integrator. While many numerical integrators exist with far more robust implementations,
+    // Astrea's integrator is designed specifically for directly integrating the strongly-typed element sets that Astrea
     // uses. This decision was made to avoid hidden numerical errors, rounding issues, or possible implicit unit conversions.
     // As such, the integration process is less complete, and more difficult to develop, but also more transparent, and more
     // extensible. For most users, integration will be no more difficult than that when using a more sophisticated integration library.

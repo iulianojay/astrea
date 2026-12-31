@@ -27,14 +27,13 @@ using mp_units::si::unit_symbols::s;
 
 int main()
 {
-    // Astrea offers a few simple utilities to compute the Lambert solutions
-    // through the static LambertSolver class. Future releases will include
-    // more advanced Lambert solvers, including multi-revolution solutions,
-    // distinctions between minimum energy and minimum time solutions, etc.
+    // Astrea offers a few simple utilities to compute the Lambert solutions through the static LambertSolver classes.
 
-    // We pull from known solutions from Vallado, 5th Ed., Ex. 7-5 to validate the implementation
-    RadiusVector<frames::earth::icrf> r0{ 15945.34 * km, 0.0 * km, 0.0 * km }, rf{ 12214.83899 * km, 10249.46731 * km, 0.0 * km };
-    VelocityVector<frames::earth::icrf> v0{ 2.058913 * km / s, 2.915964 * km / s }, vf{ -3.451565 * km / s, 0.910314 * km / s };
+    // We pull from known solutions from Vallado to demonstrate
+    RadiusVector<frames::earth::icrf> r0{ 15945.34 * km, 0.0 * km, 0.0 * km };
+    RadiusVector<frames::earth::icrf> rf{ 12214.83899 * km, 10249.46731 * km, 0.0 * km };
+    VelocityVector<frames::earth::icrf> v0{ 2.058913 * km / s, 2.915964 * km / s, 0.0 * km / s };
+    VelocityVector<frames::earth::icrf> vf{ -3.451565 * km / s, 0.910314 * km / s, 0.0 * km / s };
     Time dt = 76.0 * min;
 
     std::cout << "Known initial state" << std::endl;

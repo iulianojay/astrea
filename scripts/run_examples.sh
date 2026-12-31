@@ -1,12 +1,13 @@
 #!/bin/bash
 
-example_files=$(find ./astrea -type f -path "**/examples/**/bin/*")
+example_files=$(find ./examples -type f -path "**/bin/*" | sort -t '\0' -n)
 
 for filepath in $example_files; do
-    file=$(basename "$filepath")
+    path=${filepath#./examples/} 
+    dir=${path%%/bin/*} 
     echo "\n----------------------------------------"
     echo "----------------------------------------"
-    echo "Running example: $file"
+    echo "Running example: $dir"
     echo "----------------------------------------"
     echo "----------------------------------------\n"
     eval "$filepath"

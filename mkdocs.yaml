@@ -195,10 +195,10 @@ nav:
       - Design: design/index.md
       - Type System: design/type_system.md
       - Architecture: design/architecture.md
-      - Performance: design/performance.md
       - Extensibility: design/extensibility.md
       - Testing and Validation: design/testing.md
       - Comparison to NASA 6DoF Checkcases: design/nasa_6dof_report/nasa_6dof_report.md
+      - Performance Benchmarks: design/benchmarks/propagation.md
   - API:
       - Astro:
           - 'Links': 'astro/links.md'
