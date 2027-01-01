@@ -113,7 +113,7 @@ template <IsFrame auto _frame_>
 using EquinoctialStmRate = StmRateBase<Equinoctial<_frame_>>;
 class StateTransitionMatrixRate;
 
-template <typename State_T>
+template <typename IndependentState_T, typename DependentArray_T = void>
 class JacobianBase;
 template <IsFrame auto _frame_>
 using CartesianJacobian = JacobianBase<Cartesian<_frame_>>;
