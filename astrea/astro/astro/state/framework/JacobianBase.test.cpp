@@ -222,6 +222,29 @@ TEST_F(JacobianBaseTest, MatrixTypeSize)
     static_assert(EarthKeplerianJacobian::MatrixType::n_col == 6);
 }
 
+TEST_F(JacobianBaseTest, NumericalJacobianHelperIdentityModel)
+{
+    using ElementsT            = Cartesian<frames::earth::icrf>;
+    using ObservationJacobianT = JacobianBase<ElementsT, typename ElementsT::ArrayType>;
+
+    const ElementsT elements0(7000.0 * km, 10.0 * km, -5.0 * km, 0.1 * km / s, 7.5 * km / s, -0.5 * km / s);
+
+    const auto jacobian =
+        astro::detail::compute_numerical_jacobian<ElementsT, ObservationJacobianT>(elements0, [](const ElementsT& x) {
+            return x;
+        });
+
+    const Unitless relTol = 1.0e-6 * one;
+    const Unitless absTol = 1.0e-9 * one;
+
+    EXPECT_TRUE(math::nearly_equal(jacobian.get<0, 0>(), 1.0 * one, relTol, absTol));
+    EXPECT_TRUE(math::nearly_equal(jacobian.get<1, 1>(), 1.0 * one, relTol, absTol));
+    EXPECT_TRUE(math::nearly_equal(jacobian.get<2, 2>(), 1.0 * one, relTol, absTol));
+    EXPECT_TRUE(math::nearly_equal(jacobian.get<3, 3>(), 1.0 * one, relTol, absTol));
+    EXPECT_TRUE(math::nearly_equal(jacobian.get<4, 4>(), 1.0 * one, relTol, absTol));
+    EXPECT_TRUE(math::nearly_equal(jacobian.get<5, 5>(), 1.0 * one, relTol, absTol));
+}
+
 // ---------------------------------------------------------------------------
 // Compatible-type concept
 // ---------------------------------------------------------------------------

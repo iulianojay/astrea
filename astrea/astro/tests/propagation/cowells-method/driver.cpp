@@ -20,6 +20,8 @@
 #include <astro/propagation/equations_of_motion/CowellsMethod.hpp>
 #include <astro/propagation/force_models/ForceModel.hpp>
 #include <astro/propagation/numerical/Integrator.hpp>
+#include <astro/state/dynamics/Covariance.hpp>
+#include <astro/state/dynamics/StateTransitionMatrix.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
 #include <astro/systems/system_utilities.hpp>
 #include <astro/time/Date.hpp>
@@ -121,5 +123,34 @@ TEST_F(CowellsMethodPropagationTest, LEONoForces)
     for (const auto& state : stateHistory) {
         const Keplerian<frames::earth::icrf> kep = state.in_element_set<Keplerian<frames::earth::icrf>>();
         ASSERT_NO_FATAL_FAILURE(ASSERT_TRUE(nearly_equal(kep, kep0, true, REL_TOL)));
+    }
+}
+
+TEST_F(CowellsMethodPropagationTest, LEONoForcesWithStmAndCovariance)
+{
+    Keplerian<frames::earth::icrf> kep0 = make_orbit_preset<Keplerian<frames::earth::icrf>>(OrbitPreset::LEO);
+    State state{ Cartesian<frames::earth::icrf>(kep0, mu), epoch };
+    state.set_stm(StateTransitionMatrix::identity(state));
+    state.set_covariance(Covariance(CartesianCovariance<frames::earth::icrf>::identity()));
+
+    Spacecraft leo;
+    Vehicle vehicle{ leo };
+
+    const auto stateHistory = integrator.propagate(state, hours(6), vehicle);
+
+    ASSERT_FALSE(stateHistory.empty());
+
+    for (const auto& propagatedState : stateHistory) {
+        ASSERT_TRUE(propagatedState.has_stm());
+        ASSERT_TRUE(propagatedState.has_covariance());
+
+        const auto& stm = propagatedState.get_stm().value();
+        const auto& cov = propagatedState.get_covariance().value();
+
+        EXPECT_EQ(stm.index(), state.get_stm().value().index());
+        EXPECT_EQ(cov.index(), state.get_covariance().value().index());
+
+        EXPECT_FALSE(stm == StateTransitionMatrix());
+        EXPECT_FALSE(cov == Covariance());
     }
 }

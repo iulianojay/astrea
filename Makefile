@@ -71,7 +71,18 @@ build_static := OFF
 run_6dof_checkcases := OFF
 verbose_makefile := OFF
 
-jobs := $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 6)
+host_cores := $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 6)
+is_wsl := $(shell grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/null && echo 1 || echo 0)
+# Keep parallelism conservative by default to avoid OOM kills on large builds.
+# Override at runtime: `make jobs=6 ...`
+ifeq ($(is_wsl),1)
+jobs ?= 2
+else
+jobs ?= 4
+endif
+
+export CMAKE_BUILD_PARALLEL_LEVEL := $(jobs)
+export CTEST_PARALLEL_LEVEL := $(jobs)
 warnings_as_errors := OFF
 username := $(shell whoami)
 eop_file := $(abspath ./astrea/astro/data/earth_orientation_parameters/eop.long)

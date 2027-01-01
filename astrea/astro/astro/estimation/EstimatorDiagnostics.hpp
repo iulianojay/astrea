@@ -49,8 +49,8 @@ auto evaluate_estimator_output(
     std::optional<decltype((std::declval<ElementsT>().get_position().norm()) * (std::declval<ElementsT>().get_position().norm()))> estimatedPosSqErrSum;
     std::optional<decltype((std::declval<ElementsT>().get_velocity().norm()) * (std::declval<ElementsT>().get_velocity().norm()))> estimatedVelSqErrSum;
 
-    auto nisSum          = 0.0 * one;
-    auto neesSum         = 0.0 * one;
+    auto nisSum          = 0.0 * mp_units::one;
+    auto neesSum         = 0.0 * mp_units::one;
     std::size_t nSamples = 0;
 
     State posteriorForDiag = initialState;

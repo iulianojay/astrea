@@ -91,11 +91,17 @@ CPMFindPackage(
 
 # CSV Parsing that sucks less
 # Doesn't follow standard versioning so use FetchContent
+if(POLICY CMP0097)
+    cmake_policy(SET CMP0097 NEW)
+endif()
+
 FetchContent_Declare(
     csv
     GIT_REPOSITORY https://github.com/vincentlaucsb/csv-parser.git
     GIT_SHALLOW TRUE
     GIT_TAG 3.1.0
+    GIT_SUBMODULES ""
+    GIT_SUBMODULES_RECURSE FALSE
     SYSTEM
 )
 FetchContent_MakeAvailable(csv)

@@ -28,6 +28,9 @@
 
 using namespace astrea;
 using namespace astro;
+using namespace mp_units;
+using mp_units::si::unit_symbols::m;
+using mp_units::si::unit_symbols::s;
 
 class StateTest : public testing::Test {
   public:
