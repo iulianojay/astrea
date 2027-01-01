@@ -18,7 +18,9 @@
  */
 #pragma once
 
+#include <cmath>
 #include <iosfwd>
+#include <limits>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -40,7 +42,7 @@ struct JacobianPartialColumnTuple;
 template <typename DependentTuple, typename IndependentTuple, std::size_t col, std::size_t... row>
 struct JacobianPartialColumnTuple<DependentTuple, IndependentTuple, col, std::index_sequence<row...>> {
     using IndependentT = std::tuple_element_t<col, IndependentTuple>;
-    using type = std::tuple<remove_cv_ref<decltype(std::tuple_element_t<row, DependentTuple>{} / IndependentT{})>...>;
+    using type = std::tuple<std::remove_cvref_t<decltype(std::tuple_element_t<row, DependentTuple>{} / IndependentT{})>...>;
 };
 
 template <typename DependentTuple, typename IndependentTuple, typename Seq>
@@ -53,6 +55,55 @@ struct JacobianColMajorTuplePack<DependentTuple, IndependentTuple, std::index_se
 };
 
 } // namespace
+
+namespace detail {
+
+template <std::size_t col, typename ElementsT, typename JacobianMatrixT, typename MeasureFn>
+inline void fill_numerical_jacobian_column(const ElementsT& elements0, JacobianMatrixT& jacobian, MeasureFn&& measure)
+{
+    const double cbrtEps = std::cbrt(std::numeric_limits<double>::epsilon());
+
+    using ArrayT = typename ElementsT::ArrayType;
+
+    ArrayT arrayPlus  = elements0.force_to_element_array();
+    ArrayT arrayMinus = elements0.force_to_element_array();
+
+    using ValueT          = std::remove_cvref_t<decltype(arrayPlus.template get<col>())>;
+    const ValueT x0       = arrayPlus.template get<col>();
+    const ValueT unitStep = 1.0 * ValueT::unit;
+    const ValueT step     = cbrtEps * ((abs(x0) > unitStep) ? abs(x0) : unitStep);
+    const auto twoStep    = step + step;
+
+    arrayPlus.template get<col>() += step;
+    arrayMinus.template get<col>() -= step;
+
+    const ElementsT elementsPlus{ arrayPlus };
+    const ElementsT elementsMinus{ arrayMinus };
+
+    const auto fPlus  = measure(elementsPlus).force_to_element_array();
+    const auto fMinus = measure(elementsMinus).force_to_element_array();
+
+    [&]<std::size_t... row>(std::index_sequence<row...>) {
+        ((jacobian.template get<row, col>() = (fPlus.template get<row>() - fMinus.template get<row>()) / twoStep), ...);
+    }(std::make_index_sequence<ArrayT::size>{});
+}
+
+template <typename ElementsT, typename JacobianMatrixT, typename MeasureFn, std::size_t... col>
+inline void
+    fill_numerical_jacobian(const ElementsT& elements0, JacobianMatrixT& jacobian, MeasureFn&& measure, std::index_sequence<col...>)
+{
+    (fill_numerical_jacobian_column<col>(elements0, jacobian, std::forward<MeasureFn>(measure)), ...);
+}
+
+template <typename ElementsT, typename JacobianMatrixT, typename MeasureFn>
+inline JacobianMatrixT compute_numerical_jacobian(const ElementsT& elements0, MeasureFn&& measure)
+{
+    JacobianMatrixT jacobian;
+    fill_numerical_jacobian(elements0, jacobian, std::forward<MeasureFn>(measure), std::make_index_sequence<ElementsT::ArrayType::size>{});
+    return jacobian;
+}
+
+} // namespace detail
 
 template <typename DependentArrayType, typename IndependentArrayType>
 inline consteval auto get_jacobian_partial_matrix()

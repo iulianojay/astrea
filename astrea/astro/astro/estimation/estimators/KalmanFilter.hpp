@@ -19,13 +19,12 @@
 #pragma once
 
 #include <astro/astro.fwd.hpp>
+#include <astro/estimation/estimators/detail/ObservationJacobian.hpp>
 #include <astro/platforms/Vehicle.hpp>
 #include <astro/propagation/numerical/Integrator.hpp>
 #include <astro/state/StateHistory.hpp>
 #include <astro/state/framework/JacobianBase.hpp>
 
-#include <cmath>
-#include <limits>
 #include <stdexcept>
 #include <type_traits>
 #include <utility>
@@ -67,50 +66,6 @@ class KalmanFilter {
     }
 
   private:
-    template <std::size_t col, typename ElementsT, typename ObservationMatrixT>
-    static void fill_observation_column(const ElementsT& elements0, ObservationMatrixT& observation)
-    {
-        const double cbrtEps = std::cbrt(std::numeric_limits<double>::epsilon());
-
-        using ArrayT = typename ElementsT::ArrayType;
-
-        ArrayT arrayPlus  = elements0.force_to_element_array();
-        ArrayT arrayMinus = elements0.force_to_element_array();
-
-        using ValueT          = std::remove_cvref_t<decltype(arrayPlus.template get<col>())>;
-        const ValueT x0       = arrayPlus.template get<col>();
-        const ValueT unitStep = 1.0 * ValueT::unit;
-        const ValueT step     = cbrtEps * ((abs(x0) > unitStep) ? abs(x0) : unitStep);
-        const auto twoStep    = step + step;
-
-        arrayPlus.template get<col>() += step;
-        arrayMinus.template get<col>() -= step;
-
-        const ElementsT elementsPlus{ arrayPlus };
-        const ElementsT elementsMinus{ arrayMinus };
-
-        const auto fPlus  = elementsPlus.force_to_element_array();
-        const auto fMinus = elementsMinus.force_to_element_array();
-
-        [&]<std::size_t... row>(std::index_sequence<row...>) {
-            ((observation.template get<row, col>() = (fPlus.template get<row>() - fMinus.template get<row>()) / twoStep), ...);
-        }(std::make_index_sequence<ArrayT::size>{});
-    }
-
-    template <typename ElementsT, typename ObservationMatrixT, std::size_t... col>
-    static void fill_observation_matrix(const ElementsT& elements0, ObservationMatrixT& observation, std::index_sequence<col...>)
-    {
-        (fill_observation_column<col>(elements0, observation), ...);
-    }
-
-    template <typename ElementsT, typename ObservationMatrixT>
-    static ObservationMatrixT compute_observation_matrix(const ElementsT& predictedElements)
-    {
-        ObservationMatrixT observation;
-        fill_observation_matrix(predictedElements, observation, std::make_index_sequence<ElementsT::ArrayType::size>{});
-        return observation;
-    }
-
     State update_state(const State& predictedState, const State& measuredState) const
     {
         if (!predictedState.has_covariance()) {
@@ -151,8 +106,9 @@ class KalmanFilter {
 
                     // Build H numerically so the update follows the full Kalman form.
                     using ObservationJacobianT = JacobianBase<PredElemT, typename PredElemT::ArrayType>;
-                    const auto hMat =
-                        compute_observation_matrix<PredElemT, ObservationJacobianT>(predictedElements).force_to_element_matrix();
+                    const auto hMat = estimation::detail::compute_numerical_observation_jacobian<PredElemT, ObservationJacobianT>(
+                                          predictedElements, [](const PredElemT& x) { return x; }
+                    ).force_to_element_matrix();
                     const auto sMat = hMat * pMat * hMat.transpose() + rMat;
 
                     const auto kalmanGain = pMat * hMat.transpose() * sMat.inverse();

@@ -215,6 +215,7 @@ set(ASTRO_HEADERS
     ${ASTRO_BASE}/state/orbital_data_formats/GeneralPerturbations.hpp
 
     ${ASTRO_BASE}/estimation/estimators/KalmanFilter.hpp
+    ${ASTRO_BASE}/estimation/estimators/ExtendedKalmanFilter.hpp
     ${ASTRO_BASE}/estimation/estimators/StateEstimator.hpp
     ${ASTRO_BASE}/estimation/EstimatorDiagnostics.hpp
 

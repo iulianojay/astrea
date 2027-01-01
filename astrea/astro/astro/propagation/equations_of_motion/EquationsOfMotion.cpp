@@ -13,11 +13,9 @@
 
 #include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>
 
-#include <cmath>
 #include <optional>
 #include <utility>
 
-#include <gcem.hpp>
 #include <mp-units/math.h>
 #include <mp-units/systems/si.h>
 
@@ -78,47 +76,6 @@ template <IsFrame auto frame>
 struct PartialTypeFor<Equinoctial<frame>> {
     using type = EquinoctialPartial<frame>;
 };
-
-/**
- * @brief Fills a single column of the Jacobian matrix using finite differences.
- *
- * @tparam col The column index to fill.
- * @tparam StateT The type of the orbital elements.
- * @tparam JacobianT The type of the Jacobian matrix.
- * @tparam EvalPartial A callable that evaluates the partial derivatives.
- * @param elements0 The current orbital elements.
- * @param jacobian The Jacobian matrix to fill.
- * @param eval_partial A callable that evaluates the partial derivatives.
- */
-template <std::size_t col, typename StateT, typename JacobianT, typename EvalPartial>
-void fill_jacobian_column(const StateT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial)
-{
-    static constexpr const double cbrtEps = gcem::pow(std::numeric_limits<double>::epsilon(), 1.0 / 3.0);
-
-    StateT elementsPlus  = elements0;
-    StateT elementsMinus = elements0;
-
-    using ElemenT      = std::remove_cvref_t<decltype(elements0.template get<col>())>;
-    const ElemenT x0   = elements0.template get<col>();
-    const ElemenT step = cbrtEps * max(1.0 * ElemenT::unit, abs(x0));
-    const auto twoStep = 2.0 * step;
-
-    elementsPlus.template get<col>() += step;
-    elementsMinus.template get<col>() -= step;
-
-    const auto fPlus  = eval_partial(elementsPlus);
-    const auto fMinus = eval_partial(elementsMinus);
-
-    [&]<std::size_t... row>(std::index_sequence<row...>) {
-        ((jacobian.template get<row, col>() = (fPlus.template get<row>() - fMinus.template get<row>()) / twoStep), ...);
-    }(std::make_index_sequence<JacobianT::size>{});
-}
-
-template <typename StateT, typename JacobianT, typename EvalPartial, std::size_t... col>
-void fill_jacobian(const StateT& elements0, JacobianT& jacobian, const EvalPartial& eval_partial, std::index_sequence<col...>)
-{
-    (fill_jacobian_column<col>(elements0, jacobian, eval_partial), ...);
-}
 
 } // namespace
 
@@ -231,9 +188,7 @@ Jacobian EquationsOfMotion::compute_jacobian(const State& state, const Vehicle& 
                 return std::get<PartialT>(partials.extract());
             };
 
-            JacobianT jacobian;
-            fill_jacobian(elements, jacobian, eval_partial, std::make_index_sequence<JacobianT::size>{});
-            return jacobian;
+            return astro::detail::compute_numerical_jacobian<StateT, JacobianT>(elements, eval_partial);
         },
         state.get_elements().extract()
     );

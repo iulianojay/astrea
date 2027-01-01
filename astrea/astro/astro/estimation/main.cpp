@@ -9,6 +9,7 @@
 
 #include <astro/astro.hpp>
 #include <astro/estimation/EstimatorDiagnostics.hpp>
+#include <astro/estimation/estimators/ExtendedKalmanFilter.hpp>
 #include <astro/estimation/estimators/KalmanFilter.hpp>
 #include <astro/estimation/estimators/StateEstimator.hpp>
 #include <tests/utilities/orbit_presets.hpp>
