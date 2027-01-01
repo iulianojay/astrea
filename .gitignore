@@ -27,6 +27,7 @@ site
 # Specific files
 .env
 build.txt
+build.ansi
 package.json
 .coverage.info
 .env
