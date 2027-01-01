@@ -18,7 +18,8 @@
 #pragma once
 
 #include <astro/astro.fwd.hpp>
-#include <astro/estimation/estimators/detail/ObservationJacobian.hpp>
+#include <astro/estimation/ObservationModel.hpp>
+#include <astro/estimation/estimators/ObservationJacobian.hpp>
 #include <astro/platforms/Vehicle.hpp>
 #include <astro/propagation/numerical/Integrator.hpp>
 #include <astro/state/StateHistory.hpp>
@@ -36,7 +37,13 @@ class ExtendedKalmanFilter {
   public:
     ExtendedKalmanFilter() = default;
 
-    StateHistory estimate(const State& initialState, const StateHistory& measurements, Integrator& integrator, Vehicle vehicle) const
+    StateHistory estimate(
+        const State& initialState,
+        const StateHistory& measurements,
+        Integrator& integrator,
+        Vehicle vehicle,
+        const ObservationModel& observationModel = ObservationModel{}
+    ) const
     {
         if (measurements.empty()) {
             throw std::runtime_error("Measurement history is empty. Cannot refine state history.");
@@ -57,7 +64,7 @@ class ExtendedKalmanFilter {
                 predicted = integrator.propagate_no_storage(posterior, measurementEpoch, vehicle);
             }
 
-            posterior = update_state(predicted, measurementState);
+            posterior = update_state(predicted, measurementState, observationModel);
             refined.fast_append(posterior);
         }
 
@@ -65,15 +72,7 @@ class ExtendedKalmanFilter {
     }
 
   private:
-    template <typename ElementsT>
-    static ElementsT measurement_model(const ElementsT& predictedElements)
-    {
-        // Identity observation by default; override this method in future variants if a
-        // different measurement function h(x) is required.
-        return predictedElements;
-    }
-
-    State update_state(const State& predictedState, const State& measuredState) const
+    State update_state(const State& predictedState, const State& measuredState, const ObservationModel& observationModel) const
     {
         if (!predictedState.has_covariance()) {
             throw std::runtime_error("Predicted state must carry covariance for EKF update.");
@@ -103,7 +102,7 @@ class ExtendedKalmanFilter {
                     throw std::runtime_error("Covariance state type must match orbital element type for EKF update.");
                 }
                 else {
-                    const auto hPred      = measurement_model(predictedElements);
+                    const auto hPred      = observationModel.observe(predictedElements);
                     const auto innovation = measuredElements - hPred;
 
                     const auto pMat          = predCov.force_to_element_matrix();
@@ -112,9 +111,10 @@ class ExtendedKalmanFilter {
                     const auto predictedVec  = predictedElements.force_to_element_array();
 
                     using ObservationJacobianT = JacobianBase<PredElemT, typename PredElemT::ArrayType>;
-                    const auto hMat = estimation::detail::compute_numerical_observation_jacobian<PredElemT, ObservationJacobianT>(
-                                          predictedElements, [](const PredElemT& x) { return measurement_model(x); }
-                    ).force_to_element_matrix();
+                    const auto hMat =
+                        estimation::detail::compute_numerical_observation_jacobian<PredElemT, ObservationJacobianT>(
+                            predictedElements, [&](const PredElemT& x) { return observationModel.observe(x); }
+                        ).force_to_element_matrix();
 
                     const auto sMat       = hMat * pMat * hMat.transpose() + rMat;
                     const auto kalmanGain = pMat * hMat.transpose() * sMat.inverse();

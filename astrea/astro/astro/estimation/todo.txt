@@ -1,0 +1,40 @@
+What is still missing for production OD, in priority order:
+
+1. Observation model framework
+* Strongly typed measurement models (range, range-rate, az/el, Doppler, angles-only, GNSS pseudo-range, etc.)
+* Station/sensor metadata, frame/time transforms, light-time handling, measurement corrections
+* Right now the estimators effectively assume identity or trivial h(x)
+
+2. Measurement data model and ingestion
+* Measurement record types with epoch, type, value, sigma or covariance, source, quality flags
+* Parsing adapters for real tracking formats
+* Residual and edit bookkeeping per measurement
+
+3. True batch least squares engine
+* Global normal equation assembly over the full arc
+* Weighted residual stacking, robust solve strategy, convergence controls
+* Parameter partitioning, damping or line-search, arc segmentation
+* Current batch estimator is useful, but not yet a full classic differential correction pipeline
+
+4. Dynamic parameter estimation
+* Solve-for beyond initial state: drag area coefficient, SRP coefficient, empirical accelerations, station biases, clock terms
+* Consider parameters versus estimated parameters
+
+5. Covariance and sensitivity plumbing
+* Consistent STM or sensitivity propagation use in measurement partials
+* Process noise modeling strategy tied to force-model uncertainty
+* Better conditioning and scaling controls for ill-conditioned OD problems
+
+6. Robust estimation features
+* Residual gating or chi-square tests
+* Outlier rejection or downweighting (Huber, Cauchy, etc.)
+* Iterative data editing with audit trail
+
+7. Smoothing
+* RTS or fixed-interval smoothing
+* Smoothed state and covariance output for full-arc OD quality
+
+8. OD operations workflow
+* Iteration manager, convergence reports, stop criteria
+* Batch run summaries, residual plots, covariance realism checks, automatic consistency checks
+* Command-level API for run config and reproducibility

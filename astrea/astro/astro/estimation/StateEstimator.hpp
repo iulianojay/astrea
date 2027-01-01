@@ -26,6 +26,8 @@
 #include <utility>
 
 #include <astro/astro.fwd.hpp>
+#include <astro/estimation/ObservationModel.hpp>
+#include <astro/platforms/Vehicle.hpp>
 #include <astro/state/StateHistory.hpp>
 #include <astro/types/type_traits.hpp>
 
@@ -34,8 +36,10 @@ namespace astro {
 
 template <typename T>
 concept HasEstimate =
-    requires(const T estimator, const State& initialState, const StateHistory& measurements, Integrator& integrator, Vehicle vehicle) {
-        { estimator.estimate(initialState, measurements, integrator, vehicle) } -> std::same_as<StateHistory>;
+    requires(const T estimator, const State& initialState, const StateHistory& measurements, Integrator& integrator, Vehicle vehicle, const ObservationModel& observationModel) {
+        {
+            estimator.estimate(initialState, measurements, integrator, vehicle, observationModel)
+        } -> std::same_as<StateHistory>;
     };
 
 template <typename T>
@@ -59,7 +63,7 @@ concept IsGenericallyConstructableStateEstimator = requires(T) {
 namespace detail {
 
 struct NullStateEstimator {
-    StateHistory estimate(const State&, const StateHistory& measurements, Integrator&, Vehicle) const
+    StateHistory estimate(const State&, const StateHistory& measurements, Integrator&, Vehicle, const ObservationModel&) const
     {
         return measurements;
     }
@@ -68,8 +72,13 @@ struct NullStateEstimator {
 struct StateEstimatorInnerBase {
     virtual ~StateEstimatorInnerBase() {}
 
-    virtual StateHistory
-        estimate(const State& initialState, const StateHistory& measurements, Integrator& integrator, Vehicle vehicle) const = 0;
+    virtual StateHistory estimate(
+        const State& initialState,
+        const StateHistory& measurements,
+        Integrator& integrator,
+        Vehicle vehicle,
+        const ObservationModel& observationModel = ObservationModel{}
+    ) const                                                        = 0;
     virtual std::unique_ptr<StateEstimatorInnerBase> clone() const = 0;
     virtual const void* get_ptr() const                            = 0;
     virtual void* get_ptr()                                        = 0;
@@ -97,9 +106,15 @@ struct StateEstimatorInner final : public StateEstimatorInnerBase {
     {
     }
 
-    StateHistory estimate(const State& initialState, const StateHistory& measurements, Integrator& integrator, Vehicle vehicle) const final
+    StateHistory estimate(
+        const State& initialState,
+        const StateHistory& measurements,
+        Integrator& integrator,
+        Vehicle vehicle,
+        const ObservationModel& observationModel = ObservationModel{}
+    ) const final
     {
-        return _value.estimate(initialState, measurements, integrator, vehicle);
+        return _value.estimate(initialState, measurements, integrator, vehicle, observationModel);
     }
 
     std::unique_ptr<StateEstimatorInnerBase> clone() const final
@@ -159,9 +174,15 @@ class StateEstimator {
         return ptr()->type() == typeid(T) ? &(p->_value) : nullptr;
     }
 
-    StateHistory estimate(const State& initialState, const StateHistory& measurements, Integrator& integrator, Vehicle vehicle) const
+    StateHistory estimate(
+        const State& initialState,
+        const StateHistory& measurements,
+        Integrator& integrator,
+        Vehicle vehicle,
+        const ObservationModel& observationModel = ObservationModel{}
+    ) const
     {
-        return ptr()->estimate(initialState, measurements, integrator, vehicle);
+        return ptr()->estimate(initialState, measurements, integrator, vehicle, observationModel);
     }
 
     const void* get_ptr() const;

@@ -216,7 +216,9 @@ set(ASTRO_HEADERS
 
     ${ASTRO_BASE}/estimation/estimators/KalmanFilter.hpp
     ${ASTRO_BASE}/estimation/estimators/ExtendedKalmanFilter.hpp
-    ${ASTRO_BASE}/estimation/estimators/StateEstimator.hpp
+    ${ASTRO_BASE}/estimation/estimators/BatchLeastSquare.hpp
+    ${ASTRO_BASE}/estimation/StateEstimator.hpp
+    ${ASTRO_BASE}/estimation/ObservationModel.hpp
     ${ASTRO_BASE}/estimation/EstimatorDiagnostics.hpp
 
     ${ASTRO_BASE}/state/attitude/Quaternion.hpp

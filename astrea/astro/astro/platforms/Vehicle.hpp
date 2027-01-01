@@ -335,37 +335,10 @@ struct VehicleInner final : public VehicleInnerBase {
      */
     InertiaTensor<frames::dynamic::body> get_inertia_tensor(const State& state) const final
     {
-        return get_inertia_tensor_impl(_value, state);
-    }
-
-    /**
-     * @brief Gets the default inertia tensor of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the inertia tensor from.
-     * @param state The current state of the vehicle.
-     * @return InertiaTensor<frames::dynamic::body> The inertia tensor of the vehicle.
-     */
-    template <typename U>
-        requires(!HasGetInertiaTensor<U>)
-    static InertiaTensor<frames::dynamic::body> get_inertia_tensor_impl(const U&, const State&)
-    {
-        return InertiaTensor<frames::dynamic::body>();
-    }
-
-    /**
-     * @brief Gets the inertia tensor of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the inertia tensor from.
-     * @param state The current state of the vehicle.
-     * @return InertiaTensor<frames::dynamic::body> The inertia tensor of the vehicle.
-     */
-    template <typename U>
-        requires(HasGetInertiaTensor<U>)
-    static InertiaTensor<frames::dynamic::body> get_inertia_tensor_impl(const U& value, const State& state)
-    {
-        return value.get_inertia_tensor(state);
+        if constexpr (HasGetInertiaTensor<T>) { return _value.get_inertia_tensor(state); }
+        else {
+            return InertiaTensor<frames::dynamic::body>();
+        }
     }
 
     /**
@@ -374,36 +347,12 @@ struct VehicleInner final : public VehicleInnerBase {
      * @param state The current state of the vehicle.
      * @return SurfaceArea The ram area of the vehicle.
      */
-    SurfaceArea get_ram_area(const State& state) const final { return get_ram_area_impl(_value, state); }
-
-    /**
-     * @brief Gets the default ram area of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the ram area from.
-     * @param state The current state of the vehicle.
-     * @return SurfaceArea The ram area of the vehicle.
-     */
-    template <typename U>
-        requires(!HasGetRamArea<U>)
-    static SurfaceArea get_ram_area_impl(const U&, const State&)
+    SurfaceArea get_ram_area(const State& state) const final
     {
-        return SurfaceArea::zero();
-    }
-
-    /**
-     * @brief Gets the ram area of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the ram area from.
-     * @param state The current state of the vehicle.
-     * @return SurfaceArea The ram area of the vehicle.
-     */
-    template <typename U>
-        requires(HasGetRamArea<U>)
-    static SurfaceArea get_ram_area_impl(const U& value, const State& state)
-    {
-        return value.get_ram_area(state);
+        if constexpr (HasGetRamArea<T>) { return _value.get_ram_area(state); }
+        else {
+            return SurfaceArea::zero();
+        }
     }
 
     /**
@@ -412,36 +361,12 @@ struct VehicleInner final : public VehicleInnerBase {
      * @param state The current state of the vehicle.
      * @return SurfaceArea The lift area of the vehicle.
      */
-    SurfaceArea get_lift_area(const State& state) const final { return get_lift_area_impl(_value, state); }
-
-    /**
-     * @brief Gets the default lift area of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the lift area from.
-     * @param state The current state of the vehicle.
-     * @return SurfaceArea The lift area of the vehicle.
-     */
-    template <typename U>
-        requires(!HasGetLiftArea<U>)
-    static SurfaceArea get_lift_area_impl(const U&, const State&)
+    SurfaceArea get_lift_area(const State& state) const final
     {
-        return SurfaceArea::zero();
-    }
-
-    /**
-     * @brief Gets the lift area of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the lift area from.
-     * @param state The current state of the vehicle.
-     * @return SurfaceArea The lift area of the vehicle.
-     */
-    template <typename U>
-        requires(HasGetLiftArea<U>)
-    static SurfaceArea get_lift_area_impl(const U& value, const State& state)
-    {
-        return value.get_lift_area(state);
+        if constexpr (HasGetLiftArea<T>) { return _value.get_lift_area(state); }
+        else {
+            return SurfaceArea::zero();
+        }
     }
 
     /**
@@ -450,36 +375,12 @@ struct VehicleInner final : public VehicleInnerBase {
      * @param state The current state of the vehicle.
      * @return SurfaceArea The solar area of the vehicle.
      */
-    SurfaceArea get_solar_area(const State& state) const final { return get_solar_area_impl(_value, state); }
-
-    /**
-     * @brief Gets the default solar area of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the solar area from.
-     * @param state The current state of the vehicle.
-     * @return SurfaceArea The solar area of the vehicle.
-     */
-    template <typename U>
-        requires(!HasGetSolarArea<U>)
-    static SurfaceArea get_solar_area_impl(const U&, const State&)
+    SurfaceArea get_solar_area(const State& state) const final
     {
-        return SurfaceArea::zero();
-    }
-
-    /**
-     * @brief Gets the solar area of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the solar area from.
-     * @param state The current state of the vehicle.
-     * @return SurfaceArea The solar area of the vehicle.
-     */
-    template <typename U>
-        requires(HasGetSolarArea<U>)
-    static SurfaceArea get_solar_area_impl(const U& value, const State& state)
-    {
-        return value.get_solar_area(state);
+        if constexpr (HasGetSolarArea<T>) { return _value.get_solar_area(state); }
+        else {
+            return SurfaceArea::zero();
+        }
     }
 
     /**
@@ -490,37 +391,10 @@ struct VehicleInner final : public VehicleInnerBase {
      */
     Unitless get_coefficient_of_drag(const State& state) const final
     {
-        return get_coefficient_of_drag_impl(_value, state);
-    }
-
-    /**
-     * @brief Gets the default coefficient of drag of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the coefficient of drag from.
-     * @param state The current state of the vehicle.
-     * @return Unitless The coefficient of drag of the vehicle.
-     */
-    template <typename U>
-        requires(!HasGetCoefficientOfDrag<U>)
-    static Unitless get_coefficient_of_drag_impl(const U&, const State&)
-    {
-        return Unitless::zero();
-    }
-
-    /**
-     * @brief Gets the coefficient of drag of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the coefficient of drag from.
-     * @param state The current state of the vehicle.
-     * @return Unitless The coefficient of drag of the vehicle.
-     */
-    template <typename U>
-        requires(HasGetCoefficientOfDrag<U>)
-    static Unitless get_coefficient_of_drag_impl(const U& value, const State& state)
-    {
-        return value.get_coefficient_of_drag(state);
+        if constexpr (HasGetCoefficientOfDrag<T>) { return _value.get_coefficient_of_drag(state); }
+        else {
+            return Unitless::zero();
+        }
     }
 
     /**
@@ -531,37 +405,10 @@ struct VehicleInner final : public VehicleInnerBase {
      */
     Unitless get_coefficient_of_lift(const State& state) const final
     {
-        return get_coefficient_of_lift_impl(_value, state);
-    }
-
-    /**
-     * @brief Gets the default coefficient of lift of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the coefficient of lift from.
-     * @param state The current state of the vehicle.
-     * @return Unitless The coefficient of lift of the vehicle.
-     */
-    template <typename U>
-        requires(!HasGetCoefficientOfLift<U>)
-    static Unitless get_coefficient_of_lift_impl(const U&, const State&)
-    {
-        return Unitless::zero();
-    }
-
-    /**
-     * @brief Gets the coefficient of lift of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the coefficient of lift from.
-     * @param state The current state of the vehicle.
-     * @return Unitless The coefficient of lift of the vehicle.
-     */
-    template <typename U>
-        requires(HasGetCoefficientOfLift<U>)
-    static Unitless get_coefficient_of_lift_impl(const U& value, const State& state)
-    {
-        return value.get_coefficient_of_lift(state);
+        if constexpr (HasGetCoefficientOfLift<T>) { return _value.get_coefficient_of_lift(state); }
+        else {
+            return Unitless::zero();
+        }
     }
 
     /**
@@ -572,37 +419,10 @@ struct VehicleInner final : public VehicleInnerBase {
      */
     Unitless get_coefficient_of_reflectivity(const State& state) const final
     {
-        return get_coefficient_of_reflectivity_impl(_value, state);
-    }
-
-    /**
-     * @brief Gets the default coefficient of reflectivity of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the coefficient of reflectivity from.
-     * @param state The current state of the vehicle.
-     * @return Unitless The coefficient of reflectivity of the vehicle.
-     */
-    template <typename U>
-        requires(!HasGetCoefficientOfReflectivity<U>)
-    static Unitless get_coefficient_of_reflectivity_impl(const U&, const State&)
-    {
-        return Unitless::zero();
-    }
-
-    /**
-     * @brief Gets the coefficient of reflectivity of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the coefficient of reflectivity from.
-     * @param state The current state of the vehicle.
-     * @return Unitless The coefficient of reflectivity of the vehicle.
-     */
-    template <typename U>
-        requires(HasGetCoefficientOfReflectivity<U>)
-    static Unitless get_coefficient_of_reflectivity_impl(const U& value, const State& state)
-    {
-        return value.get_coefficient_of_reflectivity(state);
+        if constexpr (HasGetCoefficientOfReflectivity<T>) { return _value.get_coefficient_of_reflectivity(state); }
+        else {
+            return Unitless::zero();
+        }
     }
 
     /**
@@ -610,32 +430,12 @@ struct VehicleInner final : public VehicleInnerBase {
      *
      * @return std::string The name of the vehicle.
      */
-    std::string get_name() const override final { return get_name_impl(_value); }
-
-    /**
-     * @brief Gets the default name of the vehicle.
-     *
-     * @return std::string The name of the vehicle.
-     */
-    template <typename U>
-        requires(!HasGetName<U>)
-    std::string get_name_impl(const U&) const
+    std::string get_name() const override final
     {
-        return "Vehicle";
-    }
-
-    /**
-     * @brief Gets the name of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the name from.
-     * @return std::string The name of the vehicle.
-     */
-    template <typename U>
-        requires(HasGetName<U>)
-    std::string get_name_impl(const U& value) const
-    {
-        return value.get_name();
+        if constexpr (HasGetName<T>) { return _value.get_name(); }
+        else {
+            return "Vehicle";
+        }
     }
 
     /**
@@ -646,39 +446,12 @@ struct VehicleInner final : public VehicleInnerBase {
      */
     Perturbation get_control_authority(const State& state) const final
     {
-        return get_control_authority_impl(_value, state);
-    }
-
-    /**
-     * @brief Gets the default thrust of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the control authority from.
-     * @param state The state of the vehicle for which to get the control authority.
-     * @return Perturbation The control authority of the vehicle.
-     */
-    template <typename U>
-        requires(!HasGetControlAuthority<U>)
-    Perturbation get_control_authority_impl(const U&, const State&) const
-    {
-        using mp_units::si::unit_symbols::m;
-        using mp_units::si::unit_symbols::N;
-        return { .force = { 0.0 * N, 0.0 * N, 0.0 * N }, .torque = { 0.0 * N * m, 0.0 * N * m, 0.0 * N * m } };
-    }
-
-    /**
-     * @brief Gets the thrust and torque of the vehicle.
-     *
-     * @tparam U The type of the vehicle implementation.
-     * @param value The vehicle instance to get the thrust from.
-     * @param state The state of the vehicle for which to get the thrust.
-     * @return Perturbation The thrust and torque of the vehicle.
-     */
-    template <typename U>
-        requires(HasGetControlAuthority<U>)
-    Perturbation get_control_authority_impl(const U& value, const State& state) const
-    {
-        return value.get_control_authority(state);
+        if constexpr (HasGetControlAuthority<T>) { return _value.get_control_authority(state); }
+        else {
+            using mp_units::si::unit_symbols::m;
+            using mp_units::si::unit_symbols::N;
+            return { .force = { 0.0 * N, 0.0 * N, 0.0 * N }, .torque = { 0.0 * N * m, 0.0 * N * m, 0.0 * N * m } };
+        }
     }
 
     /**

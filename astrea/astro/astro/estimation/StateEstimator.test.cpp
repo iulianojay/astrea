@@ -6,9 +6,10 @@
 
 #include <gtest/gtest.h>
 
+#include <astro/estimation/StateEstimator.hpp>
+#include <astro/estimation/estimators/BatchLeastSquare.hpp>
 #include <astro/estimation/estimators/ExtendedKalmanFilter.hpp>
 #include <astro/estimation/estimators/KalmanFilter.hpp>
-#include <astro/estimation/estimators/StateEstimator.hpp>
 #include <astro/platforms/Vehicle.hpp>
 #include <astro/propagation/numerical/Integrator.hpp>
 #include <astro/state/dynamics/Covariance.hpp>
@@ -79,4 +80,13 @@ TEST_F(StateEstimatorTypeErasureTest, CopyRetainsWrappedType)
 
     EXPECT_NE(copied.extract<ExtendedKalmanFilter>(), nullptr);
     EXPECT_EQ(copied.extract<KalmanFilter>(), nullptr);
+}
+
+TEST_F(StateEstimatorTypeErasureTest, ExtractsBatchLeastSquare)
+{
+    StateEstimator estimator(BatchLeastSquare{});
+
+    EXPECT_NE(estimator.extract<BatchLeastSquare>(), nullptr);
+    EXPECT_EQ(estimator.extract<KalmanFilter>(), nullptr);
+    EXPECT_EQ(estimator.extract<ExtendedKalmanFilter>(), nullptr);
 }
