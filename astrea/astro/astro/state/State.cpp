@@ -174,30 +174,35 @@ State StatePartial::operator*(const Time& time) const
 State State::interpolate(const Time& thisTime, const Time& otherTime, const State& other, const Time& targetTime) const
 {
     const OrbitalElements interpolatedElements = _elements.interpolate(thisTime, otherTime, other._elements, targetTime);
+    const Unitless alpha = (targetTime - thisTime) / (otherTime - thisTime);
+
     std::optional<Attitude> interpolatedAttitude = std::nullopt;
     if (_attitude.has_value() && other._attitude.has_value()) {
         interpolatedAttitude =
             std::optional<Attitude>(_attitude.value().interpolate(thisTime, otherTime, other._attitude.value(), targetTime));
     }
+
     std::optional<UserDefinedState> interpolatedUserDefinedState = std::nullopt;
-    // TODO: Add interpolation for these
-    // if (_userDefinedState.has_value() && other._userDefinedState.has_value()) {
-    //     interpolatedUserDefinedState = std::optional<UserDefinedState>(
-    //         _userDefinedState.value().interpolate(thisTime, otherTime, other._userDefinedState.value(), targetTime)
-    //     );
-    // }
-    // std::optional<Covariance> interpolatedCovariance = std::nullopt;
-    // if (_covariance.has_value() && other._covariance.has_value()) {
-    //     interpolatedCovariance =
-    //         std::optional<Covariance>(_covariance.value().interpolate(thisTime, otherTime, other._covariance.value(), targetTime));
-    // }
-    // std::optional<StateTransitionMatrix> interpolatedSTM = std::nullopt;
-    // if (_stm.has_value() && other._stm.has_value()) {
-    //     interpolatedSTM =
-    //         std::optional<StateTransitionMatrix>(_stm.value().interpolate(thisTime, otherTime, other._stm.value(), targetTime));
-    // }
+    if (_userDefinedState.has_value() && other._userDefinedState.has_value()) {
+        interpolatedUserDefinedState = std::optional<UserDefinedState>(
+            _userDefinedState.value() + (other._userDefinedState.value() - _userDefinedState.value()) * alpha
+        );
+    }
+
+    std::optional<Covariance> interpolatedCovariance = std::nullopt;
+    if (_covariance.has_value() && other._covariance.has_value()) {
+        interpolatedCovariance =
+            std::optional<Covariance>(_covariance.value() + (other._covariance.value() - _covariance.value()) * alpha);
+    }
+
+    std::optional<StateTransitionMatrix> interpolatedSTM = std::nullopt;
+    if (_stm.has_value() && other._stm.has_value()) {
+        interpolatedSTM = std::optional<StateTransitionMatrix>(_stm.value() + (other._stm.value() - _stm.value()) * alpha);
+    }
+
     const Date interpolatedEpoch = _epoch + (targetTime - thisTime);
-    return { interpolatedElements, interpolatedEpoch, interpolatedAttitude, interpolatedUserDefinedState };
+    return { interpolatedElements,         interpolatedEpoch,      interpolatedAttitude,
+             interpolatedUserDefinedState, interpolatedCovariance, interpolatedSTM };
 }
 
 } // namespace astro

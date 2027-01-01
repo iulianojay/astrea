@@ -98,7 +98,8 @@ class State {
         _epoch(epoch),
         _attitude(attitude),
         _userDefinedState(userDefinedState),
-        _covariance(covariance)
+        _covariance(covariance),
+        _stm(stm)
     {
     }
 
@@ -221,7 +222,7 @@ class State {
     template <IsOrbitalElements T>
     State convert_to_set() const
     {
-        return { in_element_set<T>(), _epoch };
+        return { in_element_set<T>(), _epoch, _attitude, _userDefinedState, _covariance, _stm };
     }
 
     /**

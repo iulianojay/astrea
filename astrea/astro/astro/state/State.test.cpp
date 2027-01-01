@@ -89,10 +89,69 @@ TEST_F(StateTest, ConvertInPlace)
 
 TEST_F(StateTest, Convert)
 {
+    state.set_attitude(Attitude());
+    state.set_user_defined_state(UserDefinedState());
+    state.set_covariance(
+        CartesianCovariance<frames::primary>::from_diagonal(
+            1.0 * pow<2>(m), 1.0 * pow<2>(m), 1.0 * pow<2>(m), 1.0 * pow<2>(m / s), 1.0 * pow<2>(m / s), 1.0 * pow<2>(m / s)
+        )
+    );
+    state.initialize_stm();
+
     const State constState = state;
     const State state1     = constState.convert_to_set<Keplerian<frames::earth::icrf>>();
     const State state2     = constState.convert_to_set<Equinoctial<frames::earth::icrf>>();
     const State state3     = constState.convert_to_set<Cartesian<frames::earth::icrf>>();
+
+    EXPECT_TRUE(state1.has_attitude());
+    EXPECT_TRUE(state1.has_user_defined_state());
+    EXPECT_TRUE(state1.has_covariance());
+    EXPECT_TRUE(state1.has_stm());
+
+    EXPECT_TRUE(state2.has_attitude());
+    EXPECT_TRUE(state2.has_user_defined_state());
+    EXPECT_TRUE(state2.has_covariance());
+    EXPECT_TRUE(state2.has_stm());
+
+    EXPECT_TRUE(state3.has_attitude());
+    EXPECT_TRUE(state3.has_user_defined_state());
+    EXPECT_TRUE(state3.has_covariance());
+    EXPECT_TRUE(state3.has_stm());
 }
 
 TEST_F(StateTest, Stream) { ASSERT_NO_THROW(std::cout << state); }
+
+TEST_F(StateTest, InterpolatePreservesOptionalMembers)
+{
+    const Time t0   = 0.0 * s;
+    const Time t1   = 10.0 * s;
+    const Time tm   = 5.0 * s;
+    const Date date = Date("2024-01-01 00:00:00.000");
+
+    State a(elements, date);
+    a.set_attitude(Attitude());
+    a.set_user_defined_state(UserDefinedState());
+    a.set_covariance(
+        CartesianCovariance<frames::primary>::from_diagonal(
+            1.0 * pow<2>(m), 1.0 * pow<2>(m), 1.0 * pow<2>(m), 1.0 * pow<2>(m / s), 1.0 * pow<2>(m / s), 1.0 * pow<2>(m / s)
+        )
+    );
+    a.initialize_stm();
+
+    State b(elements, date + t1);
+    b.set_attitude(Attitude());
+    b.set_user_defined_state(UserDefinedState());
+    b.set_covariance(
+        CartesianCovariance<frames::primary>::from_diagonal(
+            2.0 * pow<2>(m), 2.0 * pow<2>(m), 2.0 * pow<2>(m), 2.0 * pow<2>(m / s), 2.0 * pow<2>(m / s), 2.0 * pow<2>(m / s)
+        )
+    );
+    b.initialize_stm();
+
+    const State interpolated = a.interpolate(t0, t1, b, tm);
+
+    EXPECT_TRUE(interpolated.has_attitude());
+    EXPECT_TRUE(interpolated.has_user_defined_state());
+    EXPECT_TRUE(interpolated.has_covariance());
+    EXPECT_TRUE(interpolated.has_stm());
+}

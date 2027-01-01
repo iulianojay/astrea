@@ -34,48 +34,34 @@ namespace astro {
 
 namespace {
 
-template <typename PartialType, typename StateTuple, typename Seq>
+template <typename DependentTuple, typename IndependentTuple, std::size_t col, typename Seq>
+struct JacobianPartialColumnTuple;
+
+template <typename DependentTuple, typename IndependentTuple, std::size_t col, std::size_t... row>
+struct JacobianPartialColumnTuple<DependentTuple, IndependentTuple, col, std::index_sequence<row...>> {
+    using IndependentT = std::tuple_element_t<col, IndependentTuple>;
+    using type = std::tuple<remove_cv_ref<decltype(std::tuple_element_t<row, DependentTuple>{} / IndependentT{})>...>;
+};
+
+template <typename DependentTuple, typename IndependentTuple, typename Seq>
 struct JacobianColMajorTuplePack;
 
-template <typename PartialType, typename StateTuple, std::size_t... I>
-struct JacobianColMajorTuplePack<PartialType, StateTuple, std::index_sequence<I...>> {
-    using type = tuple_cat_type_t<typename PartialType::template partial_in_tuple<std::tuple_element_t<I, StateTuple>>...>;
+template <typename DependentTuple, typename IndependentTuple, std::size_t... col>
+struct JacobianColMajorTuplePack<DependentTuple, IndependentTuple, std::index_sequence<col...>> {
+    using type =
+        tuple_cat_type_t<typename JacobianPartialColumnTuple<DependentTuple, IndependentTuple, col, std::make_index_sequence<std::tuple_size_v<DependentTuple>>>::type...>;
 };
 
 } // namespace
 
-template <typename StateArrayType>
+template <typename DependentArrayType, typename IndependentArrayType>
 inline consteval auto get_jacobian_partial_matrix()
 {
-    /**
-     * f(s) = [f0(s), f1(s), ..., fn(s)] where fi is the ith component of the equations of motion (i.e. the partial of some state representation)
-     *
-     * df/ds = |df0/ds0, df0/ds1, ..., df0/dsn| where dfi/ds is the partial derivative of the ith component with respect to the state vector
-     *         |df1/ds0, df1/ds1, ..., df1/dsn| so each column follows the pattern (dsi/dt)/dsj
-     *         | ...                          |
-     *         |dfn/ds0, dfn/ds1, ..., dfn/dsn|
-     */
-    using StateTuple = typename StateArrayType::TupleType;
+    using DependentTuple   = typename DependentArrayType::TupleType;
+    using IndependentTuple = typename IndependentArrayType::TupleType;
 
-    // The partial of the state partial array with respect to each element of the state array, which is an ElementMatrix
-    //
-    // ElementMatrix<n, 1, ds0/dt, ds1/dt, ..., dsn/dt> = ElementMatrix<n, 1, f0, f1, ..., fn>
-    //
-    // where fi is the partial of the state array with respect to the ith element of the state array
-    using StateArrayPartialType = typename StateArrayType::template partial_in<Time>; // Partial in time is assumed
-
-    // Get the partials of the state array with respect to each element of the state array as a tuple, then concatenate
-    // all the tuples
-    //
-    // std::tuple<
-    //   std::tuple<df0/ds0, df1/ds0, ..., dfn/ds0>
-    //   std::tuple<df0/ds1, df1/ds1, ..., dfn/ds1>
-    //   std::tuple<df0/ds2, df1/ds2, ..., dfn/ds2>
-    //   ...
-    // > -> std::tuple<df0/ds0, df1/ds0, ..., dfn/ds0, df0/ds1, df1/ds1, ..., dfn/ds1, ...>
-    //
     using ColMajorTupleType =
-        typename JacobianColMajorTuplePack<StateArrayPartialType, StateTuple, std::make_index_sequence<std::tuple_size_v<StateTuple>>>::type;
+        typename JacobianColMajorTuplePack<DependentTuple, IndependentTuple, std::make_index_sequence<std::tuple_size_v<IndependentTuple>>>::type;
 
     // Take the flat tuple and convert it into an ElementMatrix of the correct size
     //
@@ -83,7 +69,7 @@ inline consteval auto get_jacobian_partial_matrix()
     // ElementMatrix<size, size, df0/ds0, df1/ds0, ..., dfn/ds0, df0/ds1, df1/ds1, ..., dfn/ds1, ...>
     //
     const auto colMajorElementMatrix = [&]<std::size_t... idx>(std::index_sequence<idx...>) {
-        return math::ElementMatrix<StateArrayType::size, StateArrayType::size, remove_cv_ref<std::tuple_element_t<idx, ColMajorTupleType>>...>{
+        return math::ElementMatrix<DependentArrayType::size, IndependentArrayType::size, remove_cv_ref<std::tuple_element_t<idx, ColMajorTupleType>>...>{
             std::get<idx>(ColMajorTupleType{})...
         };
     }(std::make_index_sequence<std::tuple_size_v<ColMajorTupleType>>{});
@@ -107,11 +93,13 @@ concept IsCompatibleJacobian = IsJacobianImpl<Derived_U> && IsJacobianImpl<Deriv
 template <typename Derived_T, typename Array_T>
 struct JacobianBaseImpl;
 
-template <typename Derived_T, std::size_t _size_, typename... Elements_T>
-struct JacobianBaseImpl<Derived_T, math::ElementMatrix<_size_, _size_, Elements_T...>> {
+template <typename Derived_T, std::size_t _n_row_, std::size_t _n_col_, typename... Elements_T>
+struct JacobianBaseImpl<Derived_T, math::ElementMatrix<_n_row_, _n_col_, Elements_T...>> {
 
-    static constexpr std::size_t size = _size_;                            //!< The width of the matrix
-    using MatrixType = math::ElementMatrix<_size_, _size_, Elements_T...>; //!< The underlying array type representing the JACOBIAN.
+    static constexpr std::size_t n_row = _n_row_; //!< Number of rows.
+    static constexpr std::size_t n_col = _n_col_; //!< Number of columns.
+    static constexpr std::size_t size  = _n_row_; //!< Backward-compatible row size for existing square Jacobians.
+    using MatrixType = math::ElementMatrix<_n_row_, _n_col_, Elements_T...>; //!< The underlying array type representing the JACOBIAN.
 
     /**
      * @brief Default constructor for JacobianBaseImpl.
@@ -144,7 +132,7 @@ struct JacobianBaseImpl<Derived_T, math::ElementMatrix<_size_, _size_, Elements_
     }
 
     template <typename... DiagonalArgs>
-        requires(sizeof...(DiagonalArgs) == _size_)
+        requires(_n_row_ == _n_col_ && sizeof...(DiagonalArgs) == _n_row_)
     static constexpr Derived_T from_diagonal(const DiagonalArgs&... diagElements)
     {
         Derived_T retval{};
@@ -156,7 +144,11 @@ struct JacobianBaseImpl<Derived_T, math::ElementMatrix<_size_, _size_, Elements_
         return retval;
     }
 
-    static inline constexpr Derived_T identity() { return Derived_T(MatrixType::identity()); }
+    static inline constexpr Derived_T identity()
+        requires(_n_row_ == _n_col_)
+    {
+        return Derived_T(MatrixType::identity());
+    }
 
     /**
      * @brief Inequality comparison between equivalent Derived_Ts.
@@ -467,29 +459,37 @@ struct JacobianBaseImpl<Derived_T, math::ElementMatrix<_size_, _size_, Elements_
     inline constexpr auto force_to_double_vector() const { return _elements.force_to_double_vector(); }
 
   protected:
-    math::ElementMatrix<_size_, _size_, Elements_T...> _elements; //!< The underlying Derived_T representing the jacobian.
+    math::ElementMatrix<_n_row_, _n_col_, Elements_T...> _elements; //!< The underlying Derived_T representing the jacobian.
 };
 
-template <typename State_T>
+template <typename IndependentState_T, typename DependentArray_T>
 class JacobianBase
-    : public JacobianBaseImpl<JacobianBase<State_T>, decltype(get_jacobian_partial_matrix<typename State_T::ArrayType>())> {
+    : public JacobianBaseImpl<
+          JacobianBase<IndependentState_T, DependentArray_T>,
+          decltype(get_jacobian_partial_matrix<
+                   std::conditional_t<std::is_void_v<DependentArray_T>, typename IndependentState_T::ArrayType::template partial_in<Time>, DependentArray_T>,
+                   typename IndependentState_T::ArrayType>())> {
 
   public:
-    static constexpr auto frame = State_T::frame; //!< The frame in which the jacobian is defined
-    using JacobianTag           = void;           //!< Tag type used by IsJacobianImpl concept detection.
-    using StateType             = State_T;        //!< The underlying state type for which the Jacobian is defined.
-    using StateArrayType        = typename State_T::ArrayType; //!< The underlying array type representing the state.
-    using MatrixType = decltype(get_jacobian_partial_matrix<StateArrayType>()); //!< The underlying array type representing the jacobian.
+    static constexpr auto frame = IndependentState_T::frame; //!< The frame in which the jacobian is defined
+    using JacobianTag           = void;                      //!< Tag type used by IsJacobianImpl concept detection.
+    using StateType             = IndependentState_T; //!< The independent state type for which the Jacobian is defined.
+    using IndependentArrayType  = typename IndependentState_T::ArrayType;
+    using DependentArrayType =
+        std::conditional_t<std::is_void_v<DependentArray_T>, typename IndependentArrayType::template partial_in<Time>, DependentArray_T>;
+    using StateArrayType = IndependentArrayType; //!< Backward-compatible alias used by existing code.
+    using MatrixType     = decltype(get_jacobian_partial_matrix<DependentArrayType, IndependentArrayType>());
 
-    using Base = JacobianBaseImpl<JacobianBase<State_T>, MatrixType>;
+    using Base = JacobianBaseImpl<JacobianBase<IndependentState_T, DependentArray_T>, MatrixType>;
     using Base::Base;
     using Base::operator=;
 
-    static_assert(StateArrayType::n_row > 0 && StateArrayType::n_col == 1, "State_T::ArrayType must be a column vector with at least one row");
+    static_assert(IndependentArrayType::n_row > 0 && IndependentArrayType::n_col == 1, "Independent array must be a non-empty column vector");
+    static_assert(DependentArrayType::n_row > 0 && DependentArrayType::n_col == 1, "Dependent array must be a non-empty column vector");
 };
 
-template <typename State_T>
-inline std::ostream& operator<<(std::ostream& os, const JacobianBase<State_T>& jacobian)
+template <typename IndependentState_T, typename DependentArray_T>
+inline std::ostream& operator<<(std::ostream& os, const JacobianBase<IndependentState_T, DependentArray_T>& jacobian)
 {
     os << jacobian.force_to_element_matrix();
     return os;
