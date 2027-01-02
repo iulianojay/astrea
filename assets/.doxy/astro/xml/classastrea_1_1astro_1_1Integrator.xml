@@ -2,372 +2,28 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classastrea_1_1astro_1_1Integrator" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Integrator</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" prot="public" virt="non-virtual">astrea::astro::RungeKuttaIntegrator&lt; Integrator, State, StatePartial &gt;</basecompoundref>
     <includes refid="Integrator_8hpp" local="no">Integrator.hpp</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1Integrator_1ad2f55be171a7b106317a6ac8d3d05f01" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class RungeKuttaIntegrator&lt; Integrator, State, StatePartial &gt;</definition>
+        <argsstring></argsstring>
+        <name>RungeKuttaIntegrator&lt; Integrator, State, StatePartial &gt;</name>
+        <qualifiedname>astrea::astro::Integrator::RungeKuttaIntegrator&lt; Integrator, State, StatePartial &gt;</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" kindref="member">RungeKuttaIntegrator</ref>&lt; <ref refid="classastrea_1_1astro_1_1Integrator_1add8332fb96d593d770a689b856782578" kindref="member">Integrator</ref>, <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref>, <ref refid="classastrea_1_1astro_1_1StatePartial" kindref="compound">StatePartial</ref> &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="1" column="0" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a212933584fc73996ecfe2d42f757aa1f" prot="private" static="no" mutable="no">
-        <type>Unitless</type>
-        <definition>Unitless astrea::astro::Integrator::_ABS_TOL</definition>
-        <argsstring></argsstring>
-        <name>_ABS_TOL</name>
-        <qualifiedname>astrea::astro::Integrator::_ABS_TOL</qualifiedname>
-        <initializer>= 1.0e-13</initializer>
-        <briefdescription>
-<para>Absolute tolerance for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="258" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="258" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a9425438113f61ab9850c1e01fbf92b07" prot="private" static="no" mutable="no">
-        <type>Unitless</type>
-        <definition>Unitless astrea::astro::Integrator::_REL_TOL</definition>
-        <argsstring></argsstring>
-        <name>_REL_TOL</name>
-        <qualifiedname>astrea::astro::Integrator::_REL_TOL</qualifiedname>
-        <initializer>= 1.0e-13</initializer>
-        <briefdescription>
-<para>Relative tolerance for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="259" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="259" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1ad7255ba89c9a0ab84c423b4f8c7c1180" prot="private" static="no" mutable="no">
-        <type>const Unitless</type>
-        <definition>const Unitless astrea::astro::Integrator::_EPSILON</definition>
-        <argsstring></argsstring>
-        <name>_EPSILON</name>
-        <qualifiedname>astrea::astro::Integrator::_EPSILON</qualifiedname>
-        <initializer>= 0.8</initializer>
-        <briefdescription>
-<para>Relative local step error tolerance usually 0.8 or 0.9. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="262" column="20" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="262" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a28f287500e28c9bdfc454c7d176fcf01" prot="private" static="no" mutable="no">
-        <type>const Unitless</type>
-        <definition>const Unitless astrea::astro::Integrator::_MIN_ERROR_TO_CATCH</definition>
-        <argsstring></argsstring>
-        <name>_MIN_ERROR_TO_CATCH</name>
-        <qualifiedname>astrea::astro::Integrator::_MIN_ERROR_TO_CATCH</qualifiedname>
-        <initializer>= 2.0e-4</initializer>
-        <briefdescription>
-<para>If maximum error is less than this,. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="263" column="20" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="263" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a531b3f81a368ea21b734557f2d7fec2c" prot="private" static="no" mutable="no">
-        <type>const Unitless</type>
-        <definition>const Unitless astrea::astro::Integrator::_MIN_ERROR_STEP_FACTOR</definition>
-        <argsstring></argsstring>
-        <name>_MIN_ERROR_STEP_FACTOR</name>
-        <qualifiedname>astrea::astro::Integrator::_MIN_ERROR_STEP_FACTOR</qualifiedname>
-        <initializer>= 5.0</initializer>
-        <briefdescription>
-<para>Increase step by this factor. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="264" column="20" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="264" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a1a39d58c9c18a0003c38824efe7a7864" prot="private" static="no" mutable="no">
-        <type>const Unitless</type>
-        <definition>const Unitless astrea::astro::Integrator::_MIN_REL_STEP_SIZE</definition>
-        <argsstring></argsstring>
-        <name>_MIN_REL_STEP_SIZE</name>
-        <qualifiedname>astrea::astro::Integrator::_MIN_REL_STEP_SIZE</qualifiedname>
-        <initializer>= 0.2</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para>If the step size decreases by more than this factor, reduce the Relative step size to this value </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="265" column="20" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="265" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1ad75c178a49cd7841abb275382915f1a1" prot="private" static="no" mutable="no">
-        <type>unsigned long</type>
-        <definition>unsigned long astrea::astro::Integrator::_iteration</definition>
-        <argsstring></argsstring>
-        <name>_iteration</name>
-        <qualifiedname>astrea::astro::Integrator::_iteration</qualifiedname>
-        <initializer>= 0</initializer>
-        <briefdescription>
-<para>Outer loop iteration count. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="269" column="19" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="269" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1aa68f4ebb1c89a63c4698ac0f43b5b0d9" prot="private" static="no" mutable="no">
-        <type>unsigned</type>
-        <definition>unsigned astrea::astro::Integrator::_variableStepIteration</definition>
-        <argsstring></argsstring>
-        <name>_variableStepIteration</name>
-        <qualifiedname>astrea::astro::Integrator::_variableStepIteration</qualifiedname>
-        <initializer>= 0</initializer>
-        <briefdescription>
-<para>Inner loop iteration count. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="270" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="270" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a4fc5cc44ea4e30002a392eadaa7b932b" prot="private" static="no" mutable="no">
-        <type>unsigned long</type>
-        <definition>unsigned long astrea::astro::Integrator::_MAX_ITER</definition>
-        <argsstring></argsstring>
-        <name>_MAX_ITER</name>
-        <qualifiedname>astrea::astro::Integrator::_MAX_ITER</qualifiedname>
-        <initializer>= 1e8</initializer>
-        <briefdescription>
-<para>Maximum number of iterations for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="271" column="19" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="271" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1ae514b913c749e20fd553842c2ec3f267" prot="private" static="no" mutable="no">
-        <type>const unsigned</type>
-        <definition>const unsigned astrea::astro::Integrator::_MAX_VAR_STEP_ITER</definition>
-        <argsstring></argsstring>
-        <name>_MAX_VAR_STEP_ITER</name>
-        <qualifiedname>astrea::astro::Integrator::_MAX_VAR_STEP_ITER</qualifiedname>
-        <initializer>= 1e3</initializer>
-        <briefdescription>
-<para>Max iterations for step sizing loop -&gt; jj shouldn&apos;t get above ~10. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="272" column="20" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="272" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a804460a3f48442b71216e6e3ecaf7807" prot="private" static="no" mutable="no">
-        <type>int</type>
-        <definition>int astrea::astro::Integrator::_functionEvaluations</definition>
-        <argsstring></argsstring>
-        <name>_functionEvaluations</name>
-        <qualifiedname>astrea::astro::Integrator::_functionEvaluations</qualifiedname>
-        <initializer>= 0</initializer>
-        <briefdescription>
-<para>Number of function evaluations during integration. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="275" column="9" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="275" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a9bb9b87851f320bcc0f5aace235f3782" prot="private" static="no" mutable="no">
-        <type>Time</type>
-        <definition>Time astrea::astro::Integrator::_timeStepPrevious</definition>
-        <argsstring></argsstring>
-        <name>_timeStepPrevious</name>
-        <qualifiedname>astrea::astro::Integrator::_timeStepPrevious</qualifiedname>
-        <briefdescription>
-<para>Previous time step used in the integration. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="278" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="278" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1ad43a44bc3387bf4bfabd9e61f455d782" prot="private" static="no" mutable="no">
-        <type><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref></type>
-        <definition>Date astrea::astro::Integrator::_epoch0</definition>
-        <argsstring></argsstring>
-        <name>_epoch0</name>
-        <qualifiedname>astrea::astro::Integrator::_epoch0</qualifiedname>
-        <briefdescription>
-<para>Initial epoch for the propagation. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="279" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="279" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1acec010f084773118f3564bbc0d18c406" prot="private" static="no" mutable="no">
-        <type>Unitless</type>
-        <definition>Unitless astrea::astro::Integrator::_maxErrorPrevious</definition>
-        <argsstring></argsstring>
-        <name>_maxErrorPrevious</name>
-        <qualifiedname>astrea::astro::Integrator::_maxErrorPrevious</qualifiedname>
-        <briefdescription>
-<para>Maximum error from the previous step. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="282" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="282" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1ae9d820894ab9908193ce291cd23c7c94" prot="private" static="no" mutable="no">
-        <type>std::size_t</type>
-        <definition>std::size_t astrea::astro::Integrator::_nStages</definition>
-        <argsstring></argsstring>
-        <name>_nStages</name>
-        <qualifiedname>astrea::astro::Integrator::_nStages</qualifiedname>
-        <initializer>{}</initializer>
-        <briefdescription>
-<para>Number of stages in the Butcher tableau for the current step method. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="285" column="17" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="285" bodyend="285"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a7ea81bb72e984fd7c15057db3be7f17f" prot="private" static="no" mutable="no">
-        <type>std::array&lt; std::array&lt; Unitless, _MAX_STAGES &gt;, _MAX_STAGES &gt;</type>
-        <definition>std::array&lt;std::array&lt;Unitless, _MAX_STAGES&gt;, _MAX_STAGES&gt; astrea::astro::Integrator::_a</definition>
-        <argsstring></argsstring>
-        <name>_a</name>
-        <qualifiedname>astrea::astro::Integrator::_a</qualifiedname>
-        <initializer>= {}</initializer>
-        <briefdescription>
-<para>Coefficients for the Butcher tableau. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="287" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="287" bodyend="287"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a07f7a4143e74d0b1dd7d85f0672f7cea" prot="private" static="no" mutable="no">
-        <type>std::array&lt; Unitless, _MAX_STAGES &gt;</type>
-        <definition>std::array&lt;Unitless, _MAX_STAGES&gt; astrea::astro::Integrator::_b</definition>
-        <argsstring></argsstring>
-        <name>_b</name>
-        <qualifiedname>astrea::astro::Integrator::_b</qualifiedname>
-        <initializer>= {}</initializer>
-        <briefdescription>
-<para>Weights for the Butcher tableau. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="288" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="288" bodyend="288"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a1fa90ee2d5b81498ecdbbac278b8e6d6" prot="private" static="no" mutable="no">
-        <type>std::array&lt; Unitless, _MAX_STAGES &gt;</type>
-        <definition>std::array&lt;Unitless, _MAX_STAGES&gt; astrea::astro::Integrator::_bhat</definition>
-        <argsstring></argsstring>
-        <name>_bhat</name>
-        <qualifiedname>astrea::astro::Integrator::_bhat</qualifiedname>
-        <initializer>= {}</initializer>
-        <briefdescription>
-<para>Modified weights for the Butcher tableau. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="289" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="289" bodyend="289"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1af0cd05f6335a9ee3145dcc3ee5922047" prot="private" static="no" mutable="no">
-        <type>std::array&lt; Unitless, _MAX_STAGES &gt;</type>
-        <definition>std::array&lt;Unitless, _MAX_STAGES&gt; astrea::astro::Integrator::_db</definition>
-        <argsstring></argsstring>
-        <name>_db</name>
-        <qualifiedname>astrea::astro::Integrator::_db</qualifiedname>
-        <initializer>= {}</initializer>
-        <briefdescription>
-<para>Derivative of the weights for the Butcher tableau. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="290" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="290" bodyend="290"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a27e5fe9521c19597fbc631957d284394" prot="private" static="no" mutable="no">
-        <type>std::array&lt; Unitless, _MAX_STAGES &gt;</type>
-        <definition>std::array&lt;Unitless, _MAX_STAGES&gt; astrea::astro::Integrator::_c</definition>
-        <argsstring></argsstring>
-        <name>_c</name>
-        <qualifiedname>astrea::astro::Integrator::_c</qualifiedname>
-        <initializer>= {}</initializer>
-        <briefdescription>
-<para>Nodes for the Butcher tableau. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="291" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="291" bodyend="291"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a9c1264de674c55286289f36ede4c3b3e" prot="private" static="no" mutable="no">
-        <type>std::array&lt; <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref>, _MAX_STAGES &gt;</type>
-        <definition>std::array&lt;State, _MAX_STAGES&gt; astrea::astro::Integrator::_kMatrix</definition>
-        <argsstring></argsstring>
-        <name>_kMatrix</name>
-        <qualifiedname>astrea::astro::Integrator::_kMatrix</qualifiedname>
-        <initializer>= {}</initializer>
-        <briefdescription>
-<para>Matrix of intermediate steps for the Runge-Kutta method. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="294" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="294" bodyend="294"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a3f4a4659293a498426d751ecbcbb19f7" prot="private" static="no" mutable="no">
-        <type><ref refid="classastrea_1_1astro_1_1StatePartial" kindref="compound">StatePartial</ref></type>
-        <definition>StatePartial astrea::astro::Integrator::_YFinalPrevious</definition>
-        <argsstring></argsstring>
-        <name>_YFinalPrevious</name>
-        <qualifiedname>astrea::astro::Integrator::_YFinalPrevious</qualifiedname>
-        <briefdescription>
-<para>Previous final state vector for the Dormand-Prince method. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="295" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="295" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a9754ec5a0c98541813114c99323915cd" prot="private" static="no" mutable="no">
-        <type>Time</type>
-        <definition>Time astrea::astro::Integrator::_timeStepInitial</definition>
-        <argsstring></argsstring>
-        <name>_timeStepInitial</name>
-        <qualifiedname>astrea::astro::Integrator::_timeStepInitial</qualifiedname>
-        <initializer>= 60.0 * astrea::detail::time_unit</initializer>
-        <briefdescription>
-<para>Initial time step for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="298" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="298" bodyend="-1"/>
-      </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a3f20e706b10adf621782251e86f67acc" prot="private" static="no" mutable="no">
         <type>bool</type>
         <definition>bool astrea::astro::Integrator::_store</definition>
@@ -382,23 +38,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="301" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="301" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1ac90c26b3cd40a6aeb5e11a66aa5f748b" prot="private" static="no" mutable="no">
-        <type><ref refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref></type>
-        <definition>StepMethod astrea::astro::Integrator::_stepMethod</definition>
-        <argsstring></argsstring>
-        <name>_stepMethod</name>
-        <qualifiedname>astrea::astro::Integrator::_stepMethod</qualifiedname>
-        <initializer>= <ref refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a474c223bc78ad6557e236acf931e9072" kindref="member">StepMethod::DOP45</ref></initializer>
-        <briefdescription>
-<para>Step method to use for the integration (default is Dormand-Prince RK4(5)). </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="302" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="302" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="213" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="213" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1acda422ca2266a82068004061b78e9943" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion" kindref="compound">EquationsOfMotion</ref> &gt;</type>
@@ -413,39 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="303" column="21" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="303" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1aa43a98abb17b8e6d9ec4bb40bad383a8" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool astrea::astro::Integrator::_useFixedStep</definition>
-        <argsstring></argsstring>
-        <name>_useFixedStep</name>
-        <qualifiedname>astrea::astro::Integrator::_useFixedStep</qualifiedname>
-        <initializer>= false</initializer>
-        <briefdescription>
-<para>Flag to indicate if a fixed step size should be used. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="306" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="306" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a501d6072d106029e6dbe36558ccba0e2" prot="private" static="no" mutable="no">
-        <type>Time</type>
-        <definition>Time astrea::astro::Integrator::_fixedTimeStep</definition>
-        <argsstring></argsstring>
-        <name>_fixedTimeStep</name>
-        <qualifiedname>astrea::astro::Integrator::_fixedTimeStep</qualifiedname>
-        <initializer>= 1.0 * astrea::detail::time_unit</initializer>
-        <briefdescription>
-<para>Fixed time step size to use if fixed step is enabled. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="307" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="307" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="214" column="21" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="214" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a5b3a780c3db736c4ff5da76a94d2de21" prot="private" static="no" mutable="no">
         <type><ref refid="classastrea_1_1astro_1_1EventDetector" kindref="compound">EventDetector</ref></type>
@@ -454,12 +62,13 @@
         <name>_eventDetector</name>
         <qualifiedname>astrea::astro::Integrator::_eventDetector</qualifiedname>
         <briefdescription>
+<para>Detects and triggers events between steps. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="310" column="19" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="310" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="216" column="19" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="216" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1af63adef3c73c723f9ff9b81be3f9379b" prot="private" static="no" mutable="no">
         <type><ref refid="classastrea_1_1astro_1_1Schedule" kindref="compound">Schedule</ref></type>
@@ -468,12 +77,13 @@
         <name>_schedule</name>
         <qualifiedname>astrea::astro::Integrator::_schedule</qualifiedname>
         <briefdescription>
+<para>Events triggered at scheduled epochs. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="311" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="311" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="217" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="217" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a91b0b44e4bc63b0ee222dde3d47216f2" prot="private" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="structastrea_1_1astro_1_1StepWatcher" kindref="compound">StepWatcher</ref> &gt;</type>
@@ -482,12 +92,13 @@
         <name>_stepWatchers</name>
         <qualifiedname>astrea::astro::Integrator::_stepWatchers</qualifiedname>
         <briefdescription>
+<para>Callbacks run after every step. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="312" column="17" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="312" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="218" column="17" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="218" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1ad080a0c8c366630f930be4077219c68c" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -503,25 +114,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="315" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="315" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="220" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="220" bodyend="-1"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-attrib">
-      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a89ae88b3bd762740af882a33c1f1e9b5" prot="private" static="yes" mutable="no">
-        <type>const std::size_t</type>
-        <definition>const std::size_t astrea::astro::Integrator::_MAX_STAGES</definition>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1Integrator_1a286c9ef46c518ac0d02afade074e3d8b" prot="private" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1astro_1_1StateHistory" kindref="compound">StateHistory</ref></type>
+        <definition>StateHistory astrea::astro::Integrator::_history</definition>
         <argsstring></argsstring>
-        <name>_MAX_STAGES</name>
-        <qualifiedname>astrea::astro::Integrator::_MAX_STAGES</qualifiedname>
-        <initializer>= 13</initializer>
+        <name>_history</name>
+        <qualifiedname>astrea::astro::Integrator::_history</qualifiedname>
         <briefdescription>
-<para>Maximum number of stages in the Butcher tableau. </para>
+<para>The history being recorded by the current propagation. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="286" column="30" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="286" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="222" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="222" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -538,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="72" column="5"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="54" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ac1466e503ec929e06ce4b14dbb36efb5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -567,7 +175,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="79" column="5" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="79" bodyend="89"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="61" column="5" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="61" bodyend="65"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ac29227b4dff6a38e0b7a6a648a9b98ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -582,7 +190,128 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="94" column="5"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="70" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a019b5408efebeedc8bfda5adafa6c1e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::Integrator::Integrator</definition>
+        <argsstring>(const Integrator &amp;other)</argsstring>
+        <name>Integrator</name>
+        <qualifiedname>astrea::astro::Integrator::Integrator</qualifiedname>
+        <param>
+          <type>const Integrator &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy constructor; deep-copies the equations of motion via <ref refid="classastrea_1_1astro_1_1EquationsOfMotion_1ad5dc873c125475e764c2ef09c520db5b" kindref="member">EquationsOfMotion::clone()</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Copies the tolerances, step settings, Butcher tableau, run counters, events, schedule, step watchers and STM flag. An integrator without equations of motion copies to one without equations of motion.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator to copy </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="80" column="5" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="45" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a5478925a72477d289395fa4eb5765919" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::Integrator::Integrator</definition>
+        <argsstring>(Integrator &amp;&amp;other) noexcept</argsstring>
+        <name>Integrator</name>
+        <qualifiedname>astrea::astro::Integrator::Integrator</qualifiedname>
+        <param>
+          <type>Integrator &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move constructor; takes ownership of other&apos;s equations of motion and copies everything else. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator to move from; it is left without equations of motion </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="87" column="5" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="52" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ad6dcc205370d35fcf3685440cb3cbead" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Integrator_1add8332fb96d593d770a689b856782578" kindref="member">Integrator</ref> &amp;</type>
+        <definition>Integrator &amp; astrea::astro::Integrator::operator=</definition>
+        <argsstring>(const Integrator &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Integrator::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Integrator_1add8332fb96d593d770a689b856782578" kindref="member">Integrator</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy-assignment operator; deep-copies the equations of motion via <ref refid="classastrea_1_1astro_1_1EquationsOfMotion_1ad5dc873c125475e764c2ef09c520db5b" kindref="member">EquationsOfMotion::clone()</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator to copy </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Integrator" kindref="compound">Integrator</ref>&amp; A reference to this integrator </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="95" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="59" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a9a061c0ccdb700407bbcfb400c75a4d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1Integrator_1add8332fb96d593d770a689b856782578" kindref="member">Integrator</ref> &amp;</type>
+        <definition>Integrator &amp; astrea::astro::Integrator::operator=</definition>
+        <argsstring>(Integrator &amp;&amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::Integrator::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Integrator_1add8332fb96d593d770a689b856782578" kindref="member">Integrator</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move-assignment operator; takes ownership of other&apos;s equations of motion and copies everything else. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator to move from; it is left without equations of motion </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1Integrator" kindref="compound">Integrator</ref>&amp; A reference to this integrator </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="103" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="69" bodyend="77"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1afe06cf703f056ae8da23fcb29cc8a26f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StateHistory" kindref="compound">StateHistory</ref></type>
@@ -637,7 +366,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="104" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="52" bodyend="89"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="113" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="94" bodyend="131"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a99d756bf79bb9da83832e1b8e049ce7a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StateHistory" kindref="compound">StateHistory</ref></type>
@@ -692,7 +421,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="114" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="46" bodyend="50"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="123" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="88" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a1a37c334c1bc3913717ddf9670368814" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref></type>
@@ -716,6 +445,7 @@
 <para>Propagate the state of a vehicle over a specified time interval without storing the state history. </para>
         </briefdescription>
         <detaileddescription>
+<para>Storage is disabled only for this call and re-enabled afterwards. A negative propTime propagates backward in time.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>state0</parametername>
@@ -729,7 +459,7 @@
 <parametername>propTime</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The total propagation time after the initial state epoch. </para>
+<para>The total propagation time after the initial state epoch (negative to propagate backward). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -743,11 +473,20 @@
 </parameterlist>
 <simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> The final state of the vehicle at the end of the propagation interval. </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the configured stepping method is not recognized. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="124" column="11" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="91" bodyend="95"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="136" column="11" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="133" bodyend="140"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a1205acf3d70cce0310d5cdb621ecf5b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref></type>
@@ -802,7 +541,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="134" column="11" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="97" bodyend="100"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="146" column="11" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="142" bodyend="145"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a0b7bfcd93e7dcfc935c4d04de5fcd41d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -831,7 +570,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="141" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="102" bodyend="102"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="153" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="147" bodyend="147"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a9e65d5ec349706077fda499dee6ef251" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -846,7 +585,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="146" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="104" bodyend="104"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="158" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="149" bodyend="149"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1aac1056d013b633647bce1311d785538d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -875,7 +614,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="153" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="106" bodyend="106"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="165" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="151" bodyend="151"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1abdaf2f578e8fc5da3c6ed3fbb6893350" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -904,7 +643,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="160" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="108" bodyend="113"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="172" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="153" bodyend="158"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a26c79a9bd065e9087ff4c332e57576e3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -919,7 +658,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="165" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="115" bodyend="115"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="177" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="160" bodyend="160"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a1487856b2c390520b9570d7c3e383c0b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -954,7 +693,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="174" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="174" bodyend="177"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="186" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="186" bodyend="189"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a07cf13c195b542f2970380c623757787" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -985,7 +724,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="186" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="524" bodyend="524"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="198" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="262" bodyend="262"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a0b716ecfb455822affb98628c3c5f4ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1000,264 +739,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="191" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="526" bodyend="526"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a0a844a5d4c4746130280ef86e4657302" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::set_abs_tol</definition>
-        <argsstring>(const Unitless &amp;absTol)</argsstring>
-        <name>set_abs_tol</name>
-        <qualifiedname>astrea::astro::Integrator::set_abs_tol</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>absTol</declname>
-        </param>
-        <briefdescription>
-<para>Set the absolute tolerance for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>absTol</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The absolute tolerance value to set. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="198" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="528" bodyend="534"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ab54658b5eff7dfdb31fb4c2d6adaf7de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::set_rel_tol</definition>
-        <argsstring>(const Unitless &amp;relTol)</argsstring>
-        <name>set_rel_tol</name>
-        <qualifiedname>astrea::astro::Integrator::set_rel_tol</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>relTol</declname>
-        </param>
-        <briefdescription>
-<para>Set the relative tolerance for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>relTol</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The relative tolerance value to set. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="205" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="536" bodyend="542"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1aa4edd3e35bffc993b80c7132bd2b971d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::set_max_iter</definition>
-        <argsstring>(const int &amp;itMax)</argsstring>
-        <name>set_max_iter</name>
-        <qualifiedname>astrea::astro::Integrator::set_max_iter</qualifiedname>
-        <param>
-          <type>const int &amp;</type>
-          <declname>itMax</declname>
-        </param>
-        <briefdescription>
-<para>Set the maximum number of iterations for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>itMax</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The maximum number of iterations to set. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="212" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="544" bodyend="550"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ac6f7a2702bf49cdf42843e860ea9c462" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::set_step_method</definition>
-        <argsstring>(const StepMethod &amp;stepMethod)</argsstring>
-        <name>set_step_method</name>
-        <qualifiedname>astrea::astro::Integrator::set_step_method</qualifiedname>
-        <param>
-          <type>const <ref refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref> &amp;</type>
-          <declname>stepMethod</declname>
-        </param>
-        <briefdescription>
-<para>Set the step method for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>stepMethod</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The name of the step method to use (e.g., &quot;RK45&quot;, &quot;RKF45&quot;, etc.). </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="219" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="564" bodyend="564"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a24671641fc4be1075b6d7bad22320fc8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::set_initial_timestep</definition>
-        <argsstring>(const Time &amp;dt0)</argsstring>
-        <name>set_initial_timestep</name>
-        <qualifiedname>astrea::astro::Integrator::set_initial_timestep</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>dt0</declname>
-        </param>
-        <briefdescription>
-<para>Set the initial timestep for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>dt0</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The initial timestep to set. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="226" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="552" bodyend="552"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a6e3162016aaf966c1e754637644d828b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::switch_fixed_timestep</definition>
-        <argsstring>(const bool &amp;onOff)</argsstring>
-        <name>switch_fixed_timestep</name>
-        <qualifiedname>astrea::astro::Integrator::switch_fixed_timestep</qualifiedname>
-        <param>
-          <type>const bool &amp;</type>
-          <declname>onOff</declname>
-        </param>
-        <briefdescription>
-<para>Switch the fixed timestep mode on or off. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>onOff</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Boolean flag to turn fixed timestep mode on (true) or off (false). </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="233" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="554" bodyend="554"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a2f837a883837445a98fff610062f66ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::switch_fixed_timestep</definition>
-        <argsstring>(const bool &amp;onOff, const Time &amp;fixedTimeStep)</argsstring>
-        <name>switch_fixed_timestep</name>
-        <qualifiedname>astrea::astro::Integrator::switch_fixed_timestep</qualifiedname>
-        <param>
-          <type>const bool &amp;</type>
-          <declname>onOff</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>fixedTimeStep</declname>
-        </param>
-        <briefdescription>
-<para>Set the fixed timestep for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>fixedTimeStep</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The fixed timestep to set. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="240" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="556" bodyend="560"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a729bf451aaaebc63e73ce686b7c4cc63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::set_timestep</definition>
-        <argsstring>(const Time &amp;fixedTimeStep)</argsstring>
-        <name>set_timestep</name>
-        <qualifiedname>astrea::astro::Integrator::set_timestep</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>fixedTimeStep</declname>
-        </param>
-        <briefdescription>
-<para>Set the fixed timestep for the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>fixedTimeStep</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The fixed timestep to set. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="247" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="562" bodyend="562"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a61fb12be8c2b79f3e163642ca8cc8a08" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>int</type>
-        <definition>int astrea::astro::Integrator::n_func_evals</definition>
-        <argsstring>()</argsstring>
-        <name>n_func_evals</name>
-        <qualifiedname>astrea::astro::Integrator::n_func_evals</qualifiedname>
-        <briefdescription>
-<para>Get the current timestep used by the integrator. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>Time The current timestep. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="254" column="9" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="254" bodyend="254"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="203" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="264" bodyend="264"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1abe46edd58c1d5fd4f4908dd5e81fdd90" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Integrator::copy_settings_from</definition>
+        <argsstring>(const Integrator &amp;other)</argsstring>
+        <name>copy_settings_from</name>
+        <qualifiedname>astrea::astro::Integrator::copy_settings_from</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Integrator_1add8332fb96d593d770a689b856782578" kindref="member">Integrator</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy the integrator-specific settings and run variables, except the equations of motion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator to copy from </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="211" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="79" bodyend="86"/>
+      </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a57d599a10dbe44ae2aabb6c6a3088143" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StateHistory" kindref="compound">StateHistory</ref></type>
         <definition>StateHistory astrea::astro::Integrator::propagate_impl</definition>
@@ -1277,9 +791,10 @@
           <declname>vehicle</declname>
         </param>
         <briefdescription>
-<para>Propagate the state of a vehicle from its current epoch to a specified end epoch using the given equations of motion. </para>
+<para>Propagate the state of a vehicle over a time interval, without handling scheduled events. </para>
         </briefdescription>
         <detaileddescription>
+<para>Supports forward (positive propTime) and backward (negative propTime) propagation; the returned history is always ordered by increasing epoch. The final state is always stored, even if the iteration limit is reached.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>state0</parametername>
@@ -1293,7 +808,7 @@
 <parametername>propTime</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The propagation time interval. </para>
+<para>The propagation time interval (negative to propagate backward). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1305,20 +820,76 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StateHistory" kindref="compound">StateHistory</ref> The history of the vehicle&apos;s state over the propagated interval. </para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StateHistory" kindref="compound">StateHistory</ref> The history of the vehicle&apos;s state over the propagated interval (only the final state if storage is disabled). </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="325" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="117" bodyend="222"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="236" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="162" bodyend="181"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ac76e8ab1c9880ff5d400f54396f22bf2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a77e09a2e10aa79267b9657effbd18243" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Integrator::setup</definition>
+        <argsstring>()</argsstring>
+        <name>setup</name>
+        <qualifiedname>astrea::astro::Integrator::setup</qualifiedname>
+        <briefdescription>
+<para>Set up the main integration loop: default equations of motion, counters and Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="241" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="183" bodyend="187"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ab6ef0eaa4c62493d5321d74c11507800" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::Integrator::record</definition>
+        <argsstring>(const State &amp;state, bool isForward)</argsstring>
+        <name>record</name>
+        <qualifiedname>astrea::astro::Integrator::record</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isForward</declname>
+        </param>
+        <briefdescription>
+<para>Add a state to the history being recorded, in epoch order. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The state to record </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isForward</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether propagation runs forward in time (append) or backward (prepend) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="249" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="189" bodyend="195"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a6531b6ddae42f8f4131dc5ff0c01fbec" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1StatePartial" kindref="compound">StatePartial</ref></type>
-        <definition>StatePartial astrea::astro::Integrator::find_state_derivative</definition>
+        <definition>StatePartial astrea::astro::Integrator::evaluate_rate</definition>
         <argsstring>(const Time &amp;time, const State &amp;state, Vehicle &amp;vehicle)</argsstring>
-        <name>find_state_derivative</name>
-        <qualifiedname>astrea::astro::Integrator::find_state_derivative</qualifiedname>
+        <name>evaluate_rate</name>
+        <qualifiedname>astrea::astro::Integrator::evaluate_rate</qualifiedname>
         <param>
           <type>const Time &amp;</type>
           <declname>time</declname>
@@ -1332,7 +903,7 @@
           <declname>vehicle</declname>
         </param>
         <briefdescription>
-<para>Find the state derivative at a given time using the equations of motion. </para>
+<para>Find the state derivative at a given time using the equations of motion (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1340,7 +911,7 @@
 <parametername>time</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The time at which to evaluate the state derivative. </para>
+<para>The time since the start of the propagation. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1348,7 +919,7 @@
 <parametername>state</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The current state of the vehicle represented as orbital elements. </para>
+<para>The current state of the vehicle. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1360,117 +931,20 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StatePartial" kindref="compound">StatePartial</ref> The derivatives of the orbital elements with respect to time. </para>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1StatePartial" kindref="compound">StatePartial</ref> The derivative of the state with respect to time. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="335" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="320" bodyend="331"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="259" column="18" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="197" bodyend="206"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a77e09a2e10aa79267b9657effbd18243" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::setup</definition>
-        <argsstring>()</argsstring>
-        <name>setup</name>
-        <qualifiedname>astrea::astro::Integrator::setup</qualifiedname>
-        <briefdescription>
-<para>Set up the main integration loop. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="340" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="224" bodyend="234"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a5daa347d432c5d70826d9427cdf09a47" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::setup_butcher_tableau</definition>
-        <argsstring>()</argsstring>
-        <name>setup_butcher_tableau</name>
-        <qualifiedname>astrea::astro::Integrator::setup_butcher_tableau</qualifiedname>
-        <briefdescription>
-<para>Set up the stepper method based on the selected step method. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="345" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="237" bodyend="318"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a5b662f1ee9338693f98fea16c4d91105" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Integrator::try_step</definition>
-        <argsstring>(Time &amp;time, Time &amp;timeStep, State &amp;state, Vehicle &amp;vehicle)</argsstring>
-        <name>try_step</name>
-        <qualifiedname>astrea::astro::Integrator::try_step</qualifiedname>
-        <param>
-          <type>Time &amp;</type>
-          <declname>time</declname>
-        </param>
-        <param>
-          <type>Time &amp;</type>
-          <declname>timeStep</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
-          <declname>state</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
-          <declname>vehicle</declname>
-        </param>
-        <briefdescription>
-<para>Perform a single step of the integration using the selected Runge-Kutta method. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>time</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time in the integration. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>timeStep</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time step to use for the integration. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>state</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current state of the vehicle represented as orbital elements. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>vehicle</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The vehicle whose state is being integrated. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>bool True if the step was successful, false otherwise. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="356" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="407" bodyend="417"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a249198973e4bd500c47160bbd313025c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a6cd83a108acb7cb8c0af8455a6abaf47" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Unitless</type>
-        <definition>Unitless astrea::astro::Integrator::find_max_error</definition>
+        <definition>Unitless astrea::astro::Integrator::compute_max_error</definition>
         <argsstring>(const State &amp;stateNew, const State &amp;stateError) const</argsstring>
-        <name>find_max_error</name>
-        <qualifiedname>astrea::astro::Integrator::find_max_error</qualifiedname>
+        <name>compute_max_error</name>
+        <qualifiedname>astrea::astro::Integrator::compute_max_error</qualifiedname>
         <param>
           <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
           <declname>stateNew</declname>
@@ -1480,7 +954,7 @@
           <declname>stateError</declname>
         </param>
         <briefdescription>
-<para>Find the maximum error between the new and error states. </para>
+<para>Find the largest tolerance-scaled error of a step (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1496,362 +970,24 @@
 <parametername>stateError</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The error in the state after the step. </para>
+<para>The embedded error estimate of the step. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Unitless The maximum error found. </para>
+<simplesect kind="return"><para>Unitless The maximum scaled error (2 when any component is not finite or is unreasonably large). </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="365" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="378" bodyend="404"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="268" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="208" bodyend="232"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a896462fa9d277884aa3f9c4f337169f3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::take_fixed_step</definition>
-        <argsstring>(Time &amp;time, Time &amp;timeStep, State &amp;state, Vehicle &amp;vehicle)</argsstring>
-        <name>take_fixed_step</name>
-        <qualifiedname>astrea::astro::Integrator::take_fixed_step</qualifiedname>
-        <param>
-          <type>Time &amp;</type>
-          <declname>time</declname>
-        </param>
-        <param>
-          <type>Time &amp;</type>
-          <declname>timeStep</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
-          <declname>state</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
-          <declname>vehicle</declname>
-        </param>
-        <briefdescription>
-<para>Take a fixed step in the integration. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>time</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time in the integration. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>timeStep</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time step to use for the integration. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>state</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current state of the vehicle represented as orbital elements. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>vehicle</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The vehicle whose state is being integrated. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="375" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="420" bodyend="431"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a534b51e4caff3ea64f402427668671c9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::pair&lt; <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref>, <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &gt;</type>
-        <definition>std::pair&lt; State, State &gt; astrea::astro::Integrator::take_step</definition>
-        <argsstring>(const Time &amp;time, const Time &amp;timeStep, const State &amp;state, Vehicle &amp;vehicle)</argsstring>
-        <name>take_step</name>
-        <qualifiedname>astrea::astro::Integrator::take_step</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>time</declname>
-        </param>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>timeStep</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
-          <declname>state</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
-          <declname>vehicle</declname>
-        </param>
-        <briefdescription>
-<para>Take a step in the integration. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>time</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time in the integration. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>timeStep</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time step to use for the integration. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>state</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current state of the vehicle represented as orbital elements. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>vehicle</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The vehicle whose state is being integrated. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>std::pair&lt;State, State&gt; The new state and the error state after the step. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="386" column="15" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="334" bodyend="376"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a1e1d4597ea5af7017ef7cb98feb4a8a3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a788f472632d3f4c784cbb9a624af7c35" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
-        <definition>bool astrea::astro::Integrator::check_error</definition>
-        <argsstring>(const Unitless &amp;maxError, const State &amp;stateNew, const State &amp;stateError, Time &amp;time, Time &amp;timeStep, State &amp;state)</argsstring>
-        <name>check_error</name>
-        <qualifiedname>astrea::astro::Integrator::check_error</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>maxError</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
-          <declname>stateNew</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
-          <declname>stateError</declname>
-        </param>
-        <param>
-          <type>Time &amp;</type>
-          <declname>time</declname>
-        </param>
-        <param>
-          <type>Time &amp;</type>
-          <declname>timeStep</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
-          <declname>state</declname>
-        </param>
-        <briefdescription>
-<para>Check the error of the current step and adjust the time step accordingly. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>maxError</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The maximum allowable error for the step. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>stateNew</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The new state after the step. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>stateError</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The error in the state after the step. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>time</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time in the integration. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>timeStep</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time step to use for the integration. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>state</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current state of the vehicle represented as orbital elements. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>bool True if the step was accepted, false if it needs to be retried with a smaller step size. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="399" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="466" bodyend="499"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1a1454ad18c2d389d0b4a1633d1e9cc2b9" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>Unitless</type>
-        <definition>Unitless astrea::astro::Integrator::get_relative_step_size</definition>
-        <argsstring>(const Unitless &amp;maxError) const</argsstring>
-        <name>get_relative_step_size</name>
-        <qualifiedname>astrea::astro::Integrator::get_relative_step_size</qualifiedname>
-        <param>
-          <type>const Unitless &amp;</type>
-          <declname>maxError</declname>
-        </param>
-        <briefdescription>
-<para>Get the relative step size based on the maximum error. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>maxError</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The maximum error from the current step. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Unitless The relative step size to adjust the time step. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="407" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="441" bodyend="464"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1aa0ebbe8a6c676b1c9225eaeb20953465" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void astrea::astro::Integrator::store_final_func_eval</definition>
-        <argsstring>(const Time &amp;timeStep)</argsstring>
-        <name>store_final_func_eval</name>
-        <qualifiedname>astrea::astro::Integrator::store_final_func_eval</qualifiedname>
-        <param>
-          <type>const Time &amp;</type>
-          <declname>timeStep</declname>
-        </param>
-        <briefdescription>
-<para>Store the most recent function evaluation results for Dormand-Prince methods. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>timeStep</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time step used for the integration. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="414" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="433" bodyend="439"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ad94d65dc0192f4cbe604283f1819be84" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structastrea_1_1astro_1_1EventDetectionResult" kindref="compound">EventDetectionResult</ref></type>
-        <definition>EventDetectionResult astrea::astro::Integrator::check_event</definition>
-        <argsstring>(Time &amp;time, State &amp;state, Vehicle &amp;vehicle)</argsstring>
-        <name>check_event</name>
-        <qualifiedname>astrea::astro::Integrator::check_event</qualifiedname>
-        <param>
-          <type>Time &amp;</type>
-          <declname>time</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
-          <declname>state</declname>
-        </param>
-        <param>
-          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
-          <declname>vehicle</declname>
-        </param>
-        <briefdescription>
-<para>Check for events during the integration, such as collisions or specific conditions. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>time</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current time in the integration. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>state</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current state of the vehicle represented as orbital elements. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>vehicle</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The vehicle whose state is being integrated. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1EventDetectionResult" kindref="compound">EventDetectionResult</ref> The result of the event detection, indicating if a terminal event occurred or if an event was triggered. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="424" column="26" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="501" bodyend="504"/>
-      </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1acd23167ef39a89c9f9e58966be86ac12" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool astrea::astro::Integrator::validate_state_and_time</definition>
+        <definition>bool astrea::astro::Integrator::is_valid</definition>
         <argsstring>(const Time &amp;time, const State &amp;state) const</argsstring>
-        <name>validate_state_and_time</name>
-        <qualifiedname>astrea::astro::Integrator::validate_state_and_time</qualifiedname>
+        <name>is_valid</name>
+        <qualifiedname>astrea::astro::Integrator::is_valid</qualifiedname>
         <param>
           <type>const Time &amp;</type>
           <declname>time</declname>
@@ -1861,7 +997,7 @@
           <declname>state</declname>
         </param>
         <briefdescription>
-<para>Validate the current state and time to ensure they are not NaN or infinite. </para>
+<para>Validate the current state and time to ensure they are not NaN or infinite (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1877,26 +1013,79 @@
 <parametername>state</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The current state of the vehicle represented as orbital elements. </para>
+<para>The current state of the vehicle. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>true If the state and time are valid. </para>
 </simplesect>
-<simplesect kind="return"><para>false If the state or time are invalid (NaN or infinite). </para>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="277" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="245" bodyend="252"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1aa1dc7c6bbf29e3006f28055609c36706" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1StepEventOutcome" kindref="compound">StepEventOutcome</ref></type>
+        <definition>StepEventOutcome astrea::astro::Integrator::check_events</definition>
+        <argsstring>(Time &amp;time, State &amp;state, Vehicle &amp;vehicle)</argsstring>
+        <name>check_events</name>
+        <qualifiedname>astrea::astro::Integrator::check_events</qualifiedname>
+        <param>
+          <type>Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Detect and trigger events before a step, replacing the recorded state if an event changed it (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current time in the integration. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current state of the vehicle. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle whose state is being integrated. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1StepEventOutcome" kindref="compound">StepEventOutcome</ref> Whether a terminal event occurred or an event was triggered. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="434" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="506" bodyend="513"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="288" column="22" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="234" bodyend="243"/>
       </memberdef>
-      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ad5ba6ad3aeab979fc913d3fadb9793b7" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1Integrator_1ab9a70f768a937b1c8e10511ca6d89e74" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void astrea::astro::Integrator::watch_step</definition>
-        <argsstring>(const Time &amp;time, const State &amp;state, const Vehicle &amp;vehicle) const</argsstring>
-        <name>watch_step</name>
-        <qualifiedname>astrea::astro::Integrator::watch_step</qualifiedname>
+        <definition>void astrea::astro::Integrator::on_step</definition>
+        <argsstring>(const Time &amp;time, const State &amp;state, const Vehicle &amp;vehicle, bool isForward)</argsstring>
+        <name>on_step</name>
+        <qualifiedname>astrea::astro::Integrator::on_step</qualifiedname>
         <param>
           <type>const Time &amp;</type>
           <declname>time</declname>
@@ -1909,8 +1098,12 @@
           <type>const <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
           <declname>vehicle</declname>
         </param>
+        <param>
+          <type>bool</type>
+          <declname>isForward</declname>
+        </param>
         <briefdescription>
-<para>Watch the state of the integrator at each step, calling any registered step watcher functions. </para>
+<para>Run the step watchers and record an accepted step (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1926,7 +1119,7 @@
 <parametername>state</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The current state of the vehicle represented as orbital elements. </para>
+<para>The state after the step. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1937,92 +1130,142 @@
 <para>The vehicle whose state is being integrated. </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isForward</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether propagation runs forward in time. </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="443" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="515" bodyend="520"/>
+        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="298" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.cpp" bodystart="254" bodyend="260"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para><ref refid="classastrea_1_1astro_1_1Integrator" kindref="compound">Integrator</ref> class for numerical propagation of orbital mechanics problems. </para>
     </briefdescription>
     <detaileddescription>
-<para>This class implements various Runge-Kutta methods for integrating the equations of motion of a vehicle in space. It allows for variable step sizes, error control, and event handling. </para>
+<para>Integrates a <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> with the Runge-Kutta stepping of <ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref>, adding the equations of motion, vehicle, event detection, scheduled events, step watchers and state transition matrix propagation. </para>
     </detaileddescription>
-    <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="66" column="1" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="66" bodyend="444"/>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::Integrator</label>
+        <link refid="classastrea_1_1astro_1_1Integrator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::RungeKuttaIntegrator&lt; Integrator, State, StatePartial &gt;</label>
+        <link refid="classastrea_1_1astro_1_1RungeKuttaIntegrator"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>astrea::astro::Date</label>
+        <link refid="classastrea_1_1astro_1_1Date"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::Integrator</label>
+        <link refid="classastrea_1_1astro_1_1Integrator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::RungeKuttaIntegrator&lt; Integrator, State, StatePartial &gt;</label>
+        <link refid="classastrea_1_1astro_1_1RungeKuttaIntegrator"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_epoch0</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_YFinalPrevious</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>astrea::astro::StatePartial</label>
+        <link refid="classastrea_1_1astro_1_1StatePartial"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="46" column="1" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="46" bodyend="299"/>
     <listofallmembers>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a7ea81bb72e984fd7c15057db3be7f17f" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_a</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a212933584fc73996ecfe2d42f757aa1f" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_ABS_TOL</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a07f7a4143e74d0b1dd7d85f0672f7cea" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_b</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a1fa90ee2d5b81498ecdbbac278b8e6d6" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_bhat</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a27e5fe9521c19597fbc631957d284394" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_c</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1af0cd05f6335a9ee3145dcc3ee5922047" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_db</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ab232721cc1dc9aeda91ebb757cfb5cf3" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_a</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a28f9197b61eb7e170de1862ece5b17ab" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_ABS_TOL</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_b</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a995b40a55e6b23525c402b170c594e5e" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_bhat</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae2388519c650272727feb1357392214d" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_c</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_db</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1acda422ca2266a82068004061b78e9943" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_eom</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ad43a44bc3387bf4bfabd9e61f455d782" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_epoch0</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ad7255ba89c9a0ab84c423b4f8c7c1180" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_EPSILON</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_epoch0</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a61ff419c1598d28f4646e2b8b905b8ec" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_EPSILON</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a5b3a780c3db736c4ff5da76a94d2de21" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_eventDetector</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a501d6072d106029e6dbe36558ccba0e2" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_fixedTimeStep</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a804460a3f48442b71216e6e3ecaf7807" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_functionEvaluations</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ad75c178a49cd7841abb275382915f1a1" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_iteration</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a9c1264de674c55286289f36ede4c3b3e" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_kMatrix</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a4fc5cc44ea4e30002a392eadaa7b932b" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MAX_ITER</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a89ae88b3bd762740af882a33c1f1e9b5" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MAX_STAGES</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ae514b913c749e20fd553842c2ec3f267" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MAX_VAR_STEP_ITER</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1acec010f084773118f3564bbc0d18c406" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_maxErrorPrevious</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a531b3f81a368ea21b734557f2d7fec2c" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MIN_ERROR_STEP_FACTOR</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a28f287500e28c9bdfc454c7d176fcf01" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MIN_ERROR_TO_CATCH</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a1a39d58c9c18a0003c38824efe7a7864" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MIN_REL_STEP_SIZE</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ae9d820894ab9908193ce291cd23c7c94" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_nStages</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_fixedTimeStep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_functionEvaluations</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1a286c9ef46c518ac0d02afade074e3d8b" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_history</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_iteration</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_kMatrix</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MAX_ITER</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MAX_STAGES</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7ccea6e0a6efec85b221bb623b19ee72" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MAX_VAR_STEP_ITER</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_maxErrorPrevious</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a628c064d2b1242525061239f639545af" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MIN_ERROR_STEP_FACTOR</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a9ef117d9d3b725f704f8759ae054cb" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MIN_ERROR_TO_CATCH</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a08825eb3b1a16ca8c768bc900a350fdf" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_MIN_REL_STEP_SIZE</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_nStages</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1ad080a0c8c366630f930be4077219c68c" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_propagateStm</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a9425438113f61ab9850c1e01fbf92b07" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_REL_TOL</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a68fa93ed16c260a4ffe8abb7a633628f" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_REL_TOL</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1af63adef3c73c723f9ff9b81be3f9379b" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_schedule</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ac90c26b3cd40a6aeb5e11a66aa5f748b" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_stepMethod</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_stepMethod</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a91b0b44e4bc63b0ee222dde3d47216f2" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_stepWatchers</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a3f20e706b10adf621782251e86f67acc" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_store</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a9754ec5a0c98541813114c99323915cd" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_timeStepInitial</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a9bb9b87851f320bcc0f5aace235f3782" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_timeStepPrevious</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1aa43a98abb17b8e6d9ec4bb40bad383a8" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_useFixedStep</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1aa68f4ebb1c89a63c4698ac0f43b5b0d9" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_variableStepIteration</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a3f4a4659293a498426d751ecbcbb19f7" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_YFinalPrevious</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_timeStepInitial</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7d828105d6924a0454b83d53af465ec3" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_timeStepPrevious</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_useFixedStep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_variableStepIteration</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0133394eb4589404378aeb0b55aaebf0" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>_YFinalPrevious</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1aac1056d013b633647bce1311d785538d" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>add_event</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1abdaf2f578e8fc5da3c6ed3fbb6893350" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>add_events</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a07cf13c195b542f2970380c623757787" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>add_step_watcher</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a1e1d4597ea5af7017ef7cb98feb4a8a3" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>check_error</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ad94d65dc0192f4cbe604283f1819be84" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>check_event</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1aa1dc7c6bbf29e3006f28055609c36706" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>check_events</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a9e65d5ec349706077fda499dee6ef251" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>clear</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a26c79a9bd065e9087ff4c332e57576e3" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>clear_events</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a0b716ecfb455822affb98628c3c5f4ae" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>clear_watchers</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a249198973e4bd500c47160bbd313025c" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>find_max_error</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ac76e8ab1c9880ff5d400f54396f22bf2" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>find_state_derivative</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a1454ad18c2d389d0b4a1633d1e9cc2b9" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>get_relative_step_size</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1a6cd83a108acb7cb8c0af8455a6abaf47" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>compute_max_error</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1abe46edd58c1d5fd4f4908dd5e81fdd90" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>copy_settings_from</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2be5cfc2d8b022f828745c8d3caffda8" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>count_evaluation</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1a6531b6ddae42f8f4131dc5ff0c01fbec" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>evaluate_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a404131a044b5251e9d06fb8e7dd8a90b" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>integrate</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1add8332fb96d593d770a689b856782578" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>Integrator</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1ac1466e503ec929e06ce4b14dbb36efb5" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>Integrator</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a61fb12be8c2b79f3e163642ca8cc8a08" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>n_func_evals</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1a019b5408efebeedc8bfda5adafa6c1e6" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>Integrator</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1a5478925a72477d289395fa4eb5765919" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>Integrator</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1a788f472632d3f4c784cbb9a624af7c35" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>is_valid</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1abda3517ea35d40cf5a2fb8e7be15e4d7" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>n_func_evals</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1ab9a70f768a937b1c8e10511ca6d89e74" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>on_step</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1ad6dcc205370d35fcf3685440cb3cbead" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1a9a061c0ccdb700407bbcfb400c75a4d8" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>operator=</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1afe06cf703f056ae8da23fcb29cc8a26f" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>propagate</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a99d756bf79bb9da83832e1b8e049ce7a" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>propagate</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a57d599a10dbe44ae2aabb6c6a3088143" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>propagate_impl</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a1a37c334c1bc3913717ddf9670368814" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>propagate_no_storage</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a1205acf3d70cce0310d5cdb621ecf5b0" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>propagate_no_storage</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a0a844a5d4c4746130280ef86e4657302" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_abs_tol</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1ab6ef0eaa4c62493d5321d74c11507800" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>record</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0a839f8f520563f58ebf7d050a0f9486" prot="protected" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>reset_stepper</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>RungeKuttaIntegrator</name></member>
+      <member refid="classastrea_1_1astro_1_1Integrator_1ad2f55be171a7b106317a6ac8d3d05f01" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>RungeKuttaIntegrator&lt; Integrator, State, StatePartial &gt;</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae64ac5a08f3c17fbb1dcef107c6f730e" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_abs_tol</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a1487856b2c390520b9570d7c3e383c0b" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_equations_of_motion</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a24671641fc4be1075b6d7bad22320fc8" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_initial_timestep</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1aa4edd3e35bffc993b80c7132bd2b971d" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_max_iter</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ab54658b5eff7dfdb31fb4c2d6adaf7de" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_rel_tol</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4e1f92738ad7810181d8c671aaadc2b1" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_initial_timestep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a917f5494b5d631620e86fcc62ce1fa56" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_max_iter</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a3dbc1ffd52a6452177b32c108e4f9280" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_rel_tol</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a0b7bfcd93e7dcfc935c4d04de5fcd41d" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_schedule</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ac6f7a2702bf49cdf42843e860ea9c462" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_step_method</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a729bf451aaaebc63e73ce686b7c4cc63" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_timestep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8180cf5ba142e6d4295e24d92b9bcd10" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_step_method</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a296b26fcca969d1104d5515953eee66c" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>set_timestep</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1a77e09a2e10aa79267b9657effbd18243" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>setup</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a5daa347d432c5d70826d9427cdf09a47" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>setup_butcher_tableau</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1aa0ebbe8a6c676b1c9225eaeb20953465" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>store_final_func_eval</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a6e3162016aaf966c1e754637644d828b" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>switch_fixed_timestep</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a2f837a883837445a98fff610062f66ab" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>switch_fixed_timestep</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a896462fa9d277884aa3f9c4f337169f3" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>take_fixed_step</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a534b51e4caff3ea64f402427668671c9" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>take_step</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1a5b662f1ee9338693f98fea16c4d91105" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>try_step</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1acd23167ef39a89c9f9e58966be86ac12" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>validate_state_and_time</name></member>
-      <member refid="classastrea_1_1astro_1_1Integrator_1ad5ba6ad3aeab979fc913d3fadb9793b7" prot="private" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>watch_step</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae60e0e7a3459ca56bd9ee88fdb845d20" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>switch_fixed_timestep</name></member>
       <member refid="classastrea_1_1astro_1_1Integrator_1ac29227b4dff6a38e0b7a6a648a9b98ef" prot="public" virt="non-virtual"><scope>astrea::astro::Integrator</scope><name>~Integrator</name></member>
     </listofallmembers>
   </compounddef>

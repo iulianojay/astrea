@@ -6651,10 +6651,16 @@ You're not viewing the latest version.
 </ul>
 </li>
 <li><strong>dir</strong> <a href="../dir_6209fec1d31cfd277683fcd634983a45/"><strong>vehicles</strong></a>     <ul>
+<li><strong>file</strong> <a href="../ArcThrustVehicle_8cpp/"><strong>ArcThrustVehicle.cpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../ArcThrustVehicle_8hpp/"><strong>ArcThrustVehicle.hpp</strong></a> <em>A spacecraft that thrusts in arcs fixed to positions on its orbit (nodes, antinodes, apses).</em>     </li>
 <li><strong>file</strong> <a href="../NullVehicle_8cpp/"><strong>NullVehicle.cpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../NullVehicle_8hpp/"><strong>NullVehicle.hpp</strong></a> <em>A class representing a null vehicle in the astrea astro platform.</em>     </li>
+<li><strong>file</strong> <a href="../ProfiledThrustVehicle_8cpp/"><strong>ProfiledThrustVehicle.cpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../ProfiledThrustVehicle_8hpp/"><strong>ProfiledThrustVehicle.hpp</strong></a> <em>A spacecraft that flies a piecewise-constant thrust profile.</em>     </li>
 <li><strong>file</strong> <a href="../Spacecraft_8cpp/"><strong>Spacecraft.cpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../Spacecraft_8hpp/"><strong>Spacecraft.hpp</strong></a> <em>A class representing a spacecraft in the astrea astro platform.</em>     </li>
+<li><strong>file</strong> <a href="../ThrustProfile_8cpp/"><strong>ThrustProfile.cpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../ThrustProfile_8hpp/"><strong>ThrustProfile.hpp</strong></a> <em>A piecewise-constant thrust-acceleration profile expressed in the local orbital (RIC) frame.</em>     </li>
 </ul>
 </li>
 </ul>
@@ -6666,6 +6672,7 @@ You're not viewing the latest version.
 </ul>
 </li>
 <li><strong>dir</strong> <a href="../dir_0a1395a4617b025941a2198784f446c5/"><strong>equations_of_motion</strong></a>     <ul>
+<li><strong>file</strong> <a href="../AveragedEquationsOfMotion_8hpp/"><strong>AveragedEquationsOfMotion.hpp</strong></a> <em>Orbit-averaged (secular and long-period) equations of motion for mean elements.</em>     </li>
 <li><strong>file</strong> <a href="../CircularRestrictedThreeBodyProblem_8cpp/"><strong>CircularRestrictedThreeBodyProblem.cpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../CircularRestrictedThreeBodyProblem_8hpp/"><strong>CircularRestrictedThreeBodyProblem.hpp</strong></a> <em>Header file for the Circular Restricted Three-Body Problem equations of motion class.</em>     </li>
 <li><strong>file</strong> <a href="../CowellsMethod_8cpp/"><strong>CowellsMethod.cpp</strong></a>     </li>
@@ -6678,6 +6685,8 @@ You're not viewing the latest version.
 <li><strong>file</strong> <a href="../J2MeanVop_8hpp/"><strong>J2MeanVop.hpp</strong></a> <em>Header file for the J2 Mean VOP equations of motion class.</em>     </li>
 <li><strong>file</strong> <a href="../KeplerianVop_8cpp/"><strong>KeplerianVop.cpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../KeplerianVop_8hpp/"><strong>KeplerianVop.hpp</strong></a> <em>Header file for the Keplerian VOP equations of motion class.</em>     </li>
+<li><strong>file</strong> <a href="../NumericallyAveragedEquationsOfMotion_8cpp/"><strong>NumericallyAveragedEquationsOfMotion.cpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../NumericallyAveragedEquationsOfMotion_8hpp/"><strong>NumericallyAveragedEquationsOfMotion.hpp</strong></a> <em>First-order averaged equations of motion of any force model, by quadrature over the mean longitude.</em>     </li>
 <li><strong>file</strong> <a href="../TwoBody_8cpp/"><strong>TwoBody.cpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../TwoBody_8hpp/"><strong>TwoBody.hpp</strong></a> <em>Header file for the Two Body equations of motion class.</em>     </li>
 </ul>
@@ -6745,6 +6754,9 @@ You're not viewing the latest version.
 <li><strong>dir</strong> <a href="../dir_89452d20321c19f5539a283cd906a79c/"><strong>numerical</strong></a>     <ul>
 <li><strong>file</strong> <a href="../Integrator_8cpp/"><strong>Integrator.cpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../Integrator_8hpp/"><strong>Integrator.hpp</strong></a> <em>Numerical integrator for orbital mechanics propagation.</em>     </li>
+<li><strong>file</strong> <a href="../MeanElementIntegrator_8cpp/"><strong>MeanElementIntegrator.cpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../MeanElementIntegrator_8hpp/"><strong>MeanElementIntegrator.hpp</strong></a> <em>Integrator for mean (orbit-averaged) element sets.</em>     </li>
+<li><strong>file</strong> <a href="../RungeKuttaIntegrator_8hpp/"><strong>RungeKuttaIntegrator.hpp</strong></a> <em>Adaptive Runge-Kutta stepping shared by every astro integrator.</em>     </li>
 <li><strong>file</strong> <a href="../StepWatcher_8hpp/"><strong>StepWatcher.hpp</strong></a> <em>Step watcher for numerical integrator in orbital mechanics propagation.</em>     </li>
 <li><strong>file</strong> <a href="../butcher__tableau_8hpp/"><strong>butcher_tableau.hpp</strong></a> <em>Constants for Runge-Kutta methods used in numerical integration.</em>     </li>
 </ul>
@@ -6752,6 +6764,10 @@ You're not viewing the latest version.
 </ul>
 </li>
 <li><strong>dir</strong> <a href="../dir_cf1a4d8122645f8636e977da512a043c/"><strong>state</strong></a>     <ul>
+<li><strong>file</strong> <a href="../MeanElementHistory_8cpp/"><strong>MeanElementHistory.cpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../MeanElementHistory_8hpp/"><strong>MeanElementHistory.hpp</strong></a> <em>A time-ordered history of mean element sets.</em>     </li>
+<li><strong>file</strong> <a href="../MeanElementSet_8cpp/"><strong>MeanElementSet.cpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../MeanElementSet_8hpp/"><strong>MeanElementSet.hpp</strong></a> <em>Mean (orbit-averaged) elements at an epoch, the value integrated by MeanElementIntegrator.</em>     </li>
 <li><strong>file</strong> <a href="../State_8cpp/"><strong>State.cpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../State_8hpp/"><strong>State.hpp</strong></a> <em>Class representing the state of an astronomical object.</em>     </li>
 <li><strong>file</strong> <a href="../StateHistory_8cpp/"><strong>StateHistory.cpp</strong></a>     </li>
@@ -6815,6 +6831,8 @@ You're not viewing the latest version.
 <li><strong>file</strong> <a href="../MeanNonsingular_8ipp/"><strong>MeanNonsingular.ipp</strong></a>     </li>
 <li><strong>file</strong> <a href="../MeanPoincare_8hpp/"><strong>MeanPoincare.hpp</strong></a> <em>This file defines the MeanPoincare class and its associated methods.</em>     </li>
 <li><strong>file</strong> <a href="../MeanPoincare_8ipp/"><strong>MeanPoincare.ipp</strong></a>     </li>
+<li><strong>file</strong> <a href="../mean__element__averaging_8cpp/"><strong>mean_element_averaging.cpp</strong></a>     </li>
+<li><strong>file</strong> <a href="../mean__element__averaging_8hpp/"><strong>mean_element_averaging.hpp</strong></a> <em>Mean elements of a state, by averaging its trajectory under the caller's own dynamics.</em>     </li>
 <li><strong>file</strong> <a href="../mean__element__conversions_8hpp/"><strong>mean_element_conversions.hpp</strong></a> <em>Conversions between osculating and mean Keplerian elements.</em>     </li>
 <li><strong>file</strong> <a href="../mean__element__utilities_8hpp/"><strong>mean_element_utilities.hpp</strong></a> <em>Utilities for working with mean element theories.</em>     </li>
 </ul>
@@ -6835,6 +6853,8 @@ You're not viewing the latest version.
 <li><strong>file</strong> <a href="../Keplerian_8ipp/"><strong>Keplerian.ipp</strong></a>     </li>
 <li><strong>file</strong> <a href="../OrbitalElements_8cpp/"><strong>OrbitalElements.cpp</strong></a>     </li>
 <li><strong>file</strong> <a href="../OrbitalElements_8hpp/"><strong>OrbitalElements.hpp</strong></a> <em>This file defines the OrbitalElements class and its associated methods.</em>     </li>
+<li><strong>file</strong> <a href="../OsculatingDsstCoordinates_8hpp/"><strong>OsculatingDsstCoordinates.hpp</strong></a> <em>An osculating state written in the nonsingular DSST equinoctial coordinates (a, h, k, p, q, lambda).</em>     </li>
+<li><strong>file</strong> <a href="../OsculatingDsstCoordinates_8ipp/"><strong>OsculatingDsstCoordinates.ipp</strong></a>     </li>
 <li><strong>dir</strong> <a href="../dir_6f6b40a278ff4f9abf28192f767d3b6f/"><strong>partials</strong></a>     <ul>
 <li><strong>file</strong> <a href="../CartesianPartial_8hpp/"><strong>CartesianPartial.hpp</strong></a> <em>This file defines the CartesianPartial class and its associated methods.</em>     </li>
 <li><strong>file</strong> <a href="../EquinoctialPartial_8hpp/"><strong>EquinoctialPartial.hpp</strong></a> <em>This file defines the EquinoctialPartial class and its associated methods.</em>     </li>

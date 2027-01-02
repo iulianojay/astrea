@@ -1,0 +1,691 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="RungeKuttaIntegrator_8hpp" kind="file" language="C++">
+    <compoundname>RungeKuttaIntegrator.hpp</compoundname>
+    <includes local="no">array</includes>
+    <includes local="no">cstddef</includes>
+    <includes local="no">iostream</includes>
+    <includes local="no">stdexcept</includes>
+    <includes local="no">utility</includes>
+    <includes local="no">mp-units/math.h</includes>
+    <includes local="no">mp-units/systems/si.h</includes>
+    <includes local="no">units/units.hpp</includes>
+    <includes refid="astro_8fwd_8hpp" local="no">astro/astro.fwd.hpp</includes>
+    <includes refid="butcher__tableau_8hpp" local="no">astro/propagation/numerical/butcher_tableau.hpp</includes>
+    <includes refid="Date_8hpp" local="no">astro/time/Date.hpp</includes>
+    <includes refid="typedefs_8hpp" local="no">astro/types/typedefs.hpp</includes>
+    <includedby refid="propagation_8hpp" local="no">astrea/astro/astro/propagation.hpp</includedby>
+    <includedby refid="Integrator_8hpp" local="no">astrea/astro/astro/propagation/numerical/Integrator.hpp</includedby>
+    <includedby refid="MeanElementIntegrator_8hpp" local="no">astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp</includedby>
+    <incdepgraph>
+      <node id="10">
+        <label>astro/astro.fwd.hpp</label>
+        <link refid="astro_8fwd_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>astro/frames/framework/frame_concepts.hpp</label>
+        <link refid="frame__concepts_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp</label>
+        <link refid="RungeKuttaIntegrator_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>astro/propagation/numerical/butcher_tableau.hpp</label>
+        <link refid="butcher__tableau_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>astro/systems/system_concepts.hpp</label>
+        <link refid="system__concepts_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>astro/time/Date.hpp</label>
+        <link refid="Date_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>astro/time/clocks.hpp</label>
+        <link refid="clocks_8hpp"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>astro/time/clocks/BarycentricCoordinateTimeClock.hpp</label>
+        <link refid="BarycentricCoordinateTimeClock_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>astro/time/clocks/BarycentricDynamicalTimeClock.hpp</label>
+        <link refid="BarycentricDynamicalTimeClock_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>astro/time/clocks/GeocentricCoordinateTimeClock.hpp</label>
+        <link refid="GeocentricCoordinateTimeClock_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>astro/time/clocks/JulianDateClock.hpp</label>
+        <link refid="JulianDateClock_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>astro/time/clocks/TerrestrialTimeClock.hpp</label>
+        <link refid="TerrestrialTimeClock_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>astro/time/clocks/UT1Clock.hpp</label>
+        <link refid="UT1Clock_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>astro/types/enums.hpp</label>
+        <link refid="enums_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>astro/types/typedefs.hpp</label>
+        <link refid="typedefs_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>array</label>
+      </node>
+      <node id="18">
+        <label>chrono</label>
+      </node>
+      <node id="27">
+        <label>cmath</label>
+      </node>
+      <node id="11">
+        <label>concepts</label>
+      </node>
+      <node id="3">
+        <label>cstddef</label>
+      </node>
+      <node id="19">
+        <label>cstdint</label>
+      </node>
+      <node id="20">
+        <label>iosfwd</label>
+      </node>
+      <node id="4">
+        <label>iostream</label>
+      </node>
+      <node id="7">
+        <label>mp-units/math.h</label>
+      </node>
+      <node id="8">
+        <label>mp-units/systems/si.h</label>
+      </node>
+      <node id="22">
+        <label>mp-units/systems/si/chrono.h</label>
+      </node>
+      <node id="28">
+        <label>numbers</label>
+      </node>
+      <node id="25">
+        <label>ratio</label>
+      </node>
+      <node id="5">
+        <label>stdexcept</label>
+      </node>
+      <node id="15">
+        <label>stdint.h</label>
+      </node>
+      <node id="21">
+        <label>string</label>
+      </node>
+      <node id="9">
+        <label>units/units.hpp</label>
+      </node>
+      <node id="6">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>astrea/astro/astro/astro.hpp</label>
+        <link refid="astro_8hpp"/>
+      </node>
+      <node id="6">
+        <label>astrea/astro/astro/platforms.hpp</label>
+        <link refid="platforms_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>astrea/astro/astro/platforms/space/Constellation.hpp</label>
+        <link refid="Constellation_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>astrea/astro/astro/platforms/space/Plane.hpp</label>
+        <link refid="Plane_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>astrea/astro/astro/platforms/space/Shell.hpp</label>
+        <link refid="Shell_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea/astro/astro/propagation.hpp</label>
+        <link refid="propagation_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>astrea/astro/astro/propagation/numerical/Integrator.hpp</label>
+        <link refid="Integrator_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp</label>
+        <link refid="MeanElementIntegrator_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp</label>
+        <link refid="RungeKuttaIntegrator_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structastrea_1_1astro_1_1IntegratorSettings" prot="public">astrea::astro::IntegratorSettings</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1StepEventOutcome" prot="public">astrea::astro::StepEventOutcome</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" prot="public">astrea::astro::RungeKuttaIntegrator</innerclass>
+    <innernamespace refid="namespaceastrea">astrea</innernamespace>
+    <innernamespace refid="namespaceastrea_1_1astro">astrea::astro</innernamespace>
+    <briefdescription>
+<para>Adaptive Runge-Kutta stepping shared by every astro integrator. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="author"><para>Jay Iuliano (<ulink url="mailto:iuliano.jay@gmail.com">iuliano.jay@gmail.com</ulink>) </para>
+</simplesect>
+<simplesect kind="date"><para>2026-12-30</para>
+</simplesect>
+<simplesect kind="copyright"><para>Copyright (c) 2025-2026 Jay Iuliano</para>
+</simplesect>
+The GNU Lesser General Public License (LGPL)</para>
+<para>This file is part of Astrea. Astrea is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. Astrea is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. You should have received a copy of the GNU General Public License along with Astrea. If not, see <ulink url="https://www.gnu.org/licenses/">https://www.gnu.org/licenses/</ulink>. </para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;array&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;iostream&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdexcept&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;utility&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;mp-units/math.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;mp-units/systems/si.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;units/units.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="astro_8fwd_8hpp" kindref="compound">astro/astro.fwd.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="butcher__tableau_8hpp" kindref="compound">astro/propagation/numerical/butcher_tableau.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="Date_8hpp" kindref="compound">astro/time/Date.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="typedefs_8hpp" kindref="compound">astro/types/typedefs.hpp</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astrea<sp/>{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">astro<sp/>{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref><sp/>:<sp/><ref refid="enums_8hpp_1a0ab134ca491089870ca7e29c7952e0f2" kindref="member">EnumType</ref><sp/>{</highlight></codeline>
+<codeline lineno="44" refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a0e973aab8dc2d2139fcbf6544574bac8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>RK45,<sp/><sp/></highlight></codeline>
+<codeline lineno="45" refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a651742901a96ccc36ad193073cb71b4a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>RKF45,<sp/></highlight></codeline>
+<codeline lineno="46" refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a7c0af314c670b147d2883e31aae0a8e3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>RKF78,<sp/></highlight></codeline>
+<codeline lineno="47" refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a474c223bc78ad6557e236acf931e9072" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>DOP45,<sp/></highlight></codeline>
+<codeline lineno="48" refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a1da1e5698782ef4965d280fa2291a73e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>DOP78,<sp/></highlight></codeline>
+<codeline lineno="49"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54" refid="structastrea_1_1astro_1_1IntegratorSettings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1astro_1_1IntegratorSettings" kindref="compound">IntegratorSettings</ref><sp/>{</highlight></codeline>
+<codeline lineno="55" refid="structastrea_1_1astro_1_1IntegratorSettings_1ac02b0c02be043e623d377d1557e68619" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless<sp/><ref refid="structastrea_1_1astro_1_1IntegratorSettings_1ac02b0c02be043e623d377d1557e68619" kindref="member">absTol</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>1.0e-13;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="56" refid="structastrea_1_1astro_1_1IntegratorSettings_1aea6aad66db642340ad08ea16d3517612" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless<sp/><ref refid="structastrea_1_1astro_1_1IntegratorSettings_1aea6aad66db642340ad08ea16d3517612" kindref="member">relTol</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>1.0e-13;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="57" refid="structastrea_1_1astro_1_1IntegratorSettings_1abb88c247d40d6f4d5925b4b30ec4cf7c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1IntegratorSettings_1abb88c247d40d6f4d5925b4b30ec4cf7c" kindref="member">itMax</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>10000;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="58" refid="structastrea_1_1astro_1_1IntegratorSettings_1afd98ce9f4592de116b2a546df214d165" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref><sp/><ref refid="structastrea_1_1astro_1_1IntegratorSettings_1afd98ce9f4592de116b2a546df214d165" kindref="member">stepMethod</ref><sp/>=<sp/><ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a7c0af314c670b147d2883e31aae0a8e3" kindref="member">StepMethod::RKF78</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="59" refid="structastrea_1_1astro_1_1IntegratorSettings_1a7eb6862ecd10744226b670bde028049b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="structastrea_1_1astro_1_1IntegratorSettings_1a7eb6862ecd10744226b670bde028049b" kindref="member">initialTimeStep</ref><sp/><sp/>=<sp/>1.0<sp/>*<sp/>mp_units::si::unit_symbols::s;<sp/><sp/></highlight></codeline>
+<codeline lineno="60" refid="structastrea_1_1astro_1_1IntegratorSettings_1a46b2b297cfa41da339ea5de23541ebd5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1IntegratorSettings_1a46b2b297cfa41da339ea5de23541ebd5" kindref="member">useFixedStep</ref><sp/><sp/><sp/><sp/><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="61" refid="structastrea_1_1astro_1_1IntegratorSettings_1abc0bffb36815f76e4d015f1029a39064" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="structastrea_1_1astro_1_1IntegratorSettings_1abc0bffb36815f76e4d015f1029a39064" kindref="member">fixedTimeStep</ref><sp/><sp/><sp/><sp/>=<sp/>30.0<sp/>*<sp/>mp_units::si::unit_symbols::s;<sp/></highlight></codeline>
+<codeline lineno="62" refid="structastrea_1_1astro_1_1IntegratorSettings_1ac8d108b361f3fbad5496ac43ed69b549" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1IntegratorSettings_1ac8d108b361f3fbad5496ac43ed69b549" kindref="member">propagateStm</ref><sp/><sp/><sp/><sp/><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/></highlight></codeline>
+<codeline lineno="63"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68" refid="structastrea_1_1astro_1_1StepEventOutcome" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structastrea_1_1astro_1_1StepEventOutcome" kindref="compound">StepEventOutcome</ref><sp/>{</highlight></codeline>
+<codeline lineno="69" refid="structastrea_1_1astro_1_1StepEventOutcome_1ae8223a0b83961a5e45fd857a43f51b84" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1StepEventOutcome_1ae8223a0b83961a5e45fd857a43f51b84" kindref="member">isTerminal</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="70" refid="structastrea_1_1astro_1_1StepEventOutcome_1a3f0858def14bbaf410c01d3f8a99b9e1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1StepEventOutcome_1a3f0858def14bbaf410c01d3f8a99b9e1" kindref="member">eventTriggered</ref>;<sp/></highlight></codeline>
+<codeline lineno="71"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>Derived,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>Value,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>Rate&gt;</highlight></codeline>
+<codeline lineno="95" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" kindref="member">RungeKuttaIntegrator</ref><sp/>{</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="100" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" kindref="member">RungeKuttaIntegrator</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="107" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa6b7e62317fb0d78ff25f8050da158fb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa6b7e62317fb0d78ff25f8050da158fb" kindref="member">RungeKuttaIntegrator</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1IntegratorSettings" kindref="compound">IntegratorSettings</ref>&amp;<sp/>settings)<sp/>:</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a28f9197b61eb7e170de1862ece5b17ab" kindref="member">_ABS_TOL</ref>(settings.absTol),</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a68fa93ed16c260a4ffe8abb7a633628f" kindref="member">_REL_TOL</ref>(settings.relTol),</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" kindref="member">_MAX_ITER</ref>(static_cast&lt;unsigned<sp/>long&gt;(settings.itMax)),</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" kindref="member">_timeStepInitial</ref>(settings.initialTimeStep),</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kindref="member">_stepMethod</ref>(settings.stepMethod),</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" kindref="member">_useFixedStep</ref>(settings.useFixedStep),</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" kindref="member">_fixedTimeStep</ref>(settings.fixedTimeStep)</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="124" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae64ac5a08f3c17fbb1dcef107c6f730e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae64ac5a08f3c17fbb1dcef107c6f730e" kindref="member">set_abs_tol</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/>absTol)</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(absTol<sp/>&lt;=<sp/>0.0)<sp/>{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::invalid_argument(</highlight><highlight class="stringliteral">&quot;Integration<sp/>Error:<sp/>Absolute<sp/>tolerance<sp/>must<sp/>be<sp/>positive<sp/>and<sp/>non-zero.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a28f9197b61eb7e170de1862ece5b17ab" kindref="member">_ABS_TOL</ref><sp/>=<sp/>absTol;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a3dbc1ffd52a6452177b32c108e4f9280" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a3dbc1ffd52a6452177b32c108e4f9280" kindref="member">set_rel_tol</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/>relTol)</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(relTol<sp/>&lt;=<sp/>0.0)<sp/>{</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::invalid_argument(</highlight><highlight class="stringliteral">&quot;Integration<sp/>Error:<sp/>Relative<sp/>tolerance<sp/>must<sp/>be<sp/>positive<sp/>and<sp/>non-zero.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a68fa93ed16c260a4ffe8abb7a633628f" kindref="member">_REL_TOL</ref><sp/>=<sp/>relTol;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a917f5494b5d631620e86fcc62ce1fa56" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a917f5494b5d631620e86fcc62ce1fa56" kindref="member">set_max_iter</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&amp;<sp/>itMax)</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(itMax<sp/>&lt;=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::invalid_argument(</highlight><highlight class="stringliteral">&quot;Integration<sp/>Error:<sp/>Maximum<sp/>iterations<sp/>must<sp/>be<sp/>positive<sp/>and<sp/>non-zero.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" kindref="member">_MAX_ITER</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(itMax);</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8180cf5ba142e6d4295e24d92b9bcd10" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8180cf5ba142e6d4295e24d92b9bcd10" kindref="member">set_step_method</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref>&amp;<sp/>stepMethod)<sp/>{<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kindref="member">_stepMethod</ref><sp/>=<sp/>stepMethod;<sp/>}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight></codeline>
+<codeline lineno="172" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4e1f92738ad7810181d8c671aaadc2b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4e1f92738ad7810181d8c671aaadc2b1" kindref="member">set_initial_timestep</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>dt0)<sp/>{<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" kindref="member">_timeStepInitial</ref><sp/>=<sp/>dt0;<sp/>}</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae60e0e7a3459ca56bd9ee88fdb845d20" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae60e0e7a3459ca56bd9ee88fdb845d20" kindref="member">switch_fixed_timestep</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">&amp;<sp/>onOff)<sp/>{<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" kindref="member">_useFixedStep</ref><sp/>=<sp/>onOff;<sp/>}</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a02f9cbcfb292167b6361bb650ae1b714" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a02f9cbcfb292167b6361bb650ae1b714" kindref="member">switch_fixed_timestep</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">&amp;<sp/>onOff,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>fixedTimeStep)</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" kindref="member">_useFixedStep</ref><sp/><sp/>=<sp/>onOff;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" kindref="member">_fixedTimeStep</ref><sp/>=<sp/>fixedTimeStep;</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="198" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a296b26fcca969d1104d5515953eee66c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a296b26fcca969d1104d5515953eee66c" kindref="member">set_timestep</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>fixedTimeStep)<sp/>{<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" kindref="member">_fixedTimeStep</ref><sp/>=<sp/>fixedTimeStep;<sp/>}</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1abda3517ea35d40cf5a2fb8e7be15e4d7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1abda3517ea35d40cf5a2fb8e7be15e4d7" kindref="member">n_func_evals</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" kindref="member">_functionEvaluations</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="213" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0a839f8f520563f58ebf7d050a0f9486" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0a839f8f520563f58ebf7d050a0f9486" kindref="member">reset_stepper</ref>()</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" kindref="member">_functionEvaluations</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" kindref="member">_iteration</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>setup_butcher_tableau();</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight></codeline>
+<codeline lineno="223" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2be5cfc2d8b022f828745c8d3caffda8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2be5cfc2d8b022f828745c8d3caffda8" kindref="member">count_evaluation</ref>()<sp/>{<sp/>++<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" kindref="member">_functionEvaluations</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a404131a044b5251e9d06fb8e7dd8a90b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a404131a044b5251e9d06fb8e7dd8a90b" kindref="member">integrate</ref>(Value&amp;<sp/>value,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>propTime,<sp/><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref>&amp;<sp/>vehicle)</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::si::unit_symbols::s;</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"></highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Time<sp/>time<sp/><sp/><sp/><sp/><sp/>=<sp/>0.0<sp/>*<sp/>s;</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Time<sp/>timeStep<sp/>=<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" kindref="member">_useFixedStep</ref><sp/>?<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" kindref="member">_fixedTimeStep</ref><sp/>:<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" kindref="member">_timeStepInitial</ref>;</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Clamp<sp/>the<sp/>step<sp/>magnitude<sp/>to<sp/>the<sp/>span;<sp/>the<sp/>sign<sp/>is<sp/>applied<sp/>below<sp/>for<sp/>backward<sp/>propagation</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(timeStep<sp/>&gt;<sp/>mp_units::abs(propTime))<sp/>{<sp/>timeStep<sp/>=<sp/>mp_units::abs(propTime);<sp/>}</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"></highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>forwardTime<sp/>=<sp/>(propTime<sp/>&gt;<sp/>0.0<sp/>*<sp/>s);</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!forwardTime)<sp/>{<sp/>timeStep<sp/>=<sp/>-timeStep;<sp/>}</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"></highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" kindref="member">_epoch0</ref><sp/>=<sp/>value.get_epoch();</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"></highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" kindref="member">_iteration</ref><sp/>&lt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" kindref="member">_MAX_ITER</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structastrea_1_1astro_1_1StepEventOutcome" kindref="compound">StepEventOutcome</ref><sp/>eventOutcome<sp/>=<sp/>derived().check_events(time,<sp/>value,<sp/>vehicle);</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(eventOutcome.<ref refid="structastrea_1_1astro_1_1StepEventOutcome_1ae8223a0b83961a5e45fd857a43f51b84" kindref="member">isTerminal</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cerr<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Warning:<sp/>Terminal<sp/>conditions<sp/>detected.&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!derived().is_valid(time,<sp/>value))<sp/>{</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cerr<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Integration<sp/>Error:<sp/>Invalid<sp/>state<sp/>or<sp/>time<sp/>(NaN<sp/>or<sp/>Inf).<sp/>\n\n&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>interiorStepFailure<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" kindref="member">_useFixedStep</ref>)<sp/>{<sp/>take_fixed_step(time,<sp/>timeStep,<sp/>value,<sp/>vehicle);<sp/>}</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Loop<sp/>to<sp/>find<sp/>a<sp/>step<sp/>size<sp/>that<sp/>meets<sp/>tolerance</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" kindref="member">_variableStepIteration</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" kindref="member">_variableStepIteration</ref><sp/>&lt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7ccea6e0a6efec85b221bb623b19ee72" kindref="member">_MAX_VAR_STEP_ITER</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>stepSuccess<sp/>=<sp/>try_step(time,<sp/>timeStep,<sp/>value,<sp/>vehicle);</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"></highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(time<sp/>+<sp/>timeStep<sp/>==<sp/>time)<sp/>{</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cerr<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Integration<sp/>Error:<sp/>Stepsize<sp/>underflow.<sp/>\n\n&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>interiorStepFailure<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(stepSuccess)<sp/>{<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" kindref="member">_variableStepIteration</ref>;</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"></highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" kindref="member">_variableStepIteration</ref><sp/>&gt;=<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7ccea6e0a6efec85b221bb623b19ee72" kindref="member">_MAX_VAR_STEP_ITER</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cerr</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Integration<sp/>Error:<sp/>Max<sp/>iterations<sp/>exceeded.<sp/>Unable<sp/>to<sp/>find<sp/>stepsize<sp/>within<sp/>tolerance.<sp/>\n\n&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>interiorStepFailure<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(interiorStepFailure)<sp/>{<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"></highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>derived().on_step(time,<sp/>value,<sp/>vehicle,<sp/>forwardTime);</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"></highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Ensure<sp/>the<sp/>last<sp/>step<sp/>lands<sp/>exactly<sp/>on<sp/>the<sp/>final<sp/>time</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((forwardTime<sp/>&amp;&amp;<sp/>time<sp/>+<sp/>timeStep<sp/>&gt;<sp/>propTime<sp/>&amp;&amp;<sp/>time<sp/>&lt;<sp/>propTime)<sp/>||</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(!forwardTime<sp/>&amp;&amp;<sp/>time<sp/>+<sp/>timeStep<sp/>&lt;<sp/>propTime<sp/>&amp;&amp;<sp/>time<sp/>&gt;<sp/>propTime))<sp/>{</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>timeStep<sp/>=<sp/>propTime<sp/>-<sp/>time;</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(time<sp/>==<sp/>propTime)<sp/>{</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"></highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" kindref="member">_iteration</ref>;</highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"></highlight></codeline>
+<codeline lineno="302" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a28f9197b61eb7e170de1862ece5b17ab" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a28f9197b61eb7e170de1862ece5b17ab" kindref="member">_ABS_TOL</ref><sp/>=<sp/>1.0e-13;<sp/></highlight></codeline>
+<codeline lineno="303" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a68fa93ed16c260a4ffe8abb7a633628f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a68fa93ed16c260a4ffe8abb7a633628f" kindref="member">_REL_TOL</ref><sp/>=<sp/>1.0e-13;<sp/></highlight></codeline>
+<codeline lineno="304"><highlight class="normal"></highlight></codeline>
+<codeline lineno="305" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a61ff419c1598d28f4646e2b8b905b8ec" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Unitless<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a61ff419c1598d28f4646e2b8b905b8ec" kindref="member">_EPSILON</ref>{<sp/>0.8<sp/>*<sp/>mp_units::one<sp/>};<sp/></highlight></codeline>
+<codeline lineno="306" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a9ef117d9d3b725f704f8759ae054cb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Unitless<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a9ef117d9d3b725f704f8759ae054cb" kindref="member">_MIN_ERROR_TO_CATCH</ref>{<sp/>2.0e-4<sp/>*<sp/>mp_units::one<sp/>};<sp/></highlight></codeline>
+<codeline lineno="307" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a628c064d2b1242525061239f639545af" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Unitless<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a628c064d2b1242525061239f639545af" kindref="member">_MIN_ERROR_STEP_FACTOR</ref>{<sp/>5.0<sp/>*<sp/>mp_units::one<sp/>};<sp/></highlight></codeline>
+<codeline lineno="308" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a08825eb3b1a16ca8c768bc900a350fdf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>Unitless<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a08825eb3b1a16ca8c768bc900a350fdf" kindref="member">_MIN_REL_STEP_SIZE</ref>{<sp/>0.2<sp/>*<sp/>mp_units::one<sp/>};<sp/></highlight></codeline>
+<codeline lineno="310" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7ccea6e0a6efec85b221bb623b19ee72" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7ccea6e0a6efec85b221bb623b19ee72" kindref="member">_MAX_VAR_STEP_ITER</ref><sp/>=<sp/>1000;<sp/></highlight></codeline>
+<codeline lineno="311"><highlight class="normal"></highlight></codeline>
+<codeline lineno="312" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" kindref="member">_iteration</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="313" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" kindref="member">_variableStepIteration</ref><sp/>=<sp/>0;<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="314" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" kindref="member">_MAX_ITER</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>1e8;<sp/></highlight></codeline>
+<codeline lineno="315"><highlight class="normal"></highlight></codeline>
+<codeline lineno="316" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" kindref="member">_functionEvaluations</ref><sp/>=<sp/>0;<sp/></highlight></codeline>
+<codeline lineno="317"><highlight class="normal"></highlight></codeline>
+<codeline lineno="318" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7d828105d6924a0454b83d53af465ec3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7d828105d6924a0454b83d53af465ec3" kindref="member">_timeStepPrevious</ref>;<sp/></highlight></codeline>
+<codeline lineno="319" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" kindref="member">_epoch0</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="320"><highlight class="normal"></highlight></codeline>
+<codeline lineno="321" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" kindref="member">_maxErrorPrevious</ref>;<sp/></highlight></codeline>
+<codeline lineno="322"><highlight class="normal"></highlight></codeline>
+<codeline lineno="323" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" kindref="member">_nStages</ref>{};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="324" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::size_t<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kindref="member">_MAX_STAGES</ref><sp/>=<sp/>13;<sp/></highlight></codeline>
+<codeline lineno="325" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ab232721cc1dc9aeda91ebb757cfb5cf3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::array&lt;std::array&lt;Unitless,<sp/>_MAX_STAGES&gt;,<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kindref="member">_MAX_STAGES</ref>&gt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ab232721cc1dc9aeda91ebb757cfb5cf3" kindref="member">_a</ref><sp/>=<sp/>{};<sp/></highlight></codeline>
+<codeline lineno="326" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::array&lt;Unitless,<sp/>_MAX_STAGES&gt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" kindref="member">_b</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>{};<sp/></highlight></codeline>
+<codeline lineno="327" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a995b40a55e6b23525c402b170c594e5e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::array&lt;Unitless,<sp/>_MAX_STAGES&gt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a995b40a55e6b23525c402b170c594e5e" kindref="member">_bhat</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>{};<sp/></highlight></codeline>
+<codeline lineno="328" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::array&lt;Unitless,<sp/>_MAX_STAGES&gt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" kindref="member">_db</ref><sp/>=<sp/>{};<sp/></highlight></codeline>
+<codeline lineno="329" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae2388519c650272727feb1357392214d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::array&lt;Unitless,<sp/>_MAX_STAGES&gt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae2388519c650272727feb1357392214d" kindref="member">_c</ref><sp/><sp/>=<sp/>{};<sp/></highlight></codeline>
+<codeline lineno="330"><highlight class="normal"></highlight></codeline>
+<codeline lineno="331" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::array&lt;Value,<sp/>_MAX_STAGES&gt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" kindref="member">_kMatrix</ref><sp/>=<sp/>{};<sp/></highlight></codeline>
+<codeline lineno="332" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0133394eb4589404378aeb0b55aaebf0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Rate<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0133394eb4589404378aeb0b55aaebf0" kindref="member">_YFinalPrevious</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="333"><highlight class="normal"></highlight></codeline>
+<codeline lineno="334" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" kindref="member">_timeStepInitial</ref><sp/>=<sp/>60.0<sp/>*<sp/>astrea::detail::time_unit;<sp/></highlight></codeline>
+<codeline lineno="335"><highlight class="normal"></highlight></codeline>
+<codeline lineno="336" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kindref="member">_stepMethod</ref><sp/>=<sp/><ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a474c223bc78ad6557e236acf931e9072" kindref="member">StepMethod::DOP45</ref>;<sp/></highlight></codeline>
+<codeline lineno="337"><highlight class="normal"></highlight></codeline>
+<codeline lineno="338" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" kindref="member">_useFixedStep</ref><sp/><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="339" refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Time<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" kindref="member">_fixedTimeStep</ref><sp/>=<sp/>1.0<sp/>*<sp/>astrea::detail::time_unit;<sp/></highlight></codeline>
+<codeline lineno="340"><highlight class="normal"></highlight></codeline>
+<codeline lineno="341"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/>Derived&amp;<sp/>derived()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">Derived&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(*this);<sp/>}</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"></highlight></codeline>
+<codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>load_tableau(std::size_t<sp/>nStages,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/>a,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/>b,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/>bhat,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/>c)</highlight></codeline>
+<codeline lineno="359"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" kindref="member">_nStages</ref><sp/>=<sp/>nStages;</highlight></codeline>
+<codeline lineno="361"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(std::size_t<sp/>ii<sp/>=<sp/>0;<sp/>ii<sp/>&lt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" kindref="member">_nStages</ref>;<sp/>++ii)<sp/>{</highlight></codeline>
+<codeline lineno="362"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(std::size_t<sp/>jj<sp/>=<sp/>0;<sp/>jj<sp/>&lt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" kindref="member">_nStages</ref>;<sp/>++jj)<sp/>{</highlight></codeline>
+<codeline lineno="363"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ab232721cc1dc9aeda91ebb757cfb5cf3" kindref="member">_a</ref>[ii][jj]<sp/>=<sp/>a[ii<sp/>*<sp/>nStages<sp/>+<sp/>jj];</highlight></codeline>
+<codeline lineno="364"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" kindref="member">_b</ref>[ii]<sp/><sp/><sp/><sp/>=<sp/>b[ii];</highlight></codeline>
+<codeline lineno="366"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a995b40a55e6b23525c402b170c594e5e" kindref="member">_bhat</ref>[ii]<sp/>=<sp/>bhat[ii];</highlight></codeline>
+<codeline lineno="367"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" kindref="member">_db</ref>[ii]<sp/><sp/><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" kindref="member">_b</ref>[ii]<sp/>-<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a995b40a55e6b23525c402b170c594e5e" kindref="member">_bhat</ref>[ii];</highlight></codeline>
+<codeline lineno="368"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae2388519c650272727feb1357392214d" kindref="member">_c</ref>[ii]<sp/><sp/><sp/><sp/>=<sp/>c[ii];</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"></highlight></codeline>
+<codeline lineno="377"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setup_butcher_tableau()</highlight></codeline>
+<codeline lineno="378"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="379"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kindref="member">_stepMethod</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="380"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>(StepMethod::RK45):<sp/>load_tableau(RK45::nStages,<sp/>&amp;RK45::a[0][0],<sp/>RK45::b,<sp/>RK45::bhat,<sp/>RK45::c);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>(StepMethod::RKF45):</highlight></codeline>
+<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>load_tableau(RKF45::nStages,<sp/>&amp;RKF45::a[0][0],<sp/>RKF45::b,<sp/>RKF45::bhat,<sp/>RKF45::c);</highlight></codeline>
+<codeline lineno="383"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="384"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>(StepMethod::RKF78):</highlight></codeline>
+<codeline lineno="385"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>load_tableau(RKF78::nStages,<sp/>&amp;RKF78::a[0][0],<sp/>RKF78::b,<sp/>RKF78::bhat,<sp/>RKF78::c);</highlight></codeline>
+<codeline lineno="386"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="387"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>(StepMethod::DOP45):</highlight></codeline>
+<codeline lineno="388"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>load_tableau(DOP45::nStages,<sp/>&amp;DOP45::a[0][0],<sp/>DOP45::b,<sp/>DOP45::bhat,<sp/>DOP45::c);</highlight></codeline>
+<codeline lineno="389"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="390"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>(StepMethod::DOP78):</highlight></codeline>
+<codeline lineno="391"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>load_tableau(DOP78::nStages,<sp/>&amp;DOP78::a[0][0],<sp/>DOP78::b,<sp/>DOP78::bhat,<sp/>DOP78::c);</highlight></codeline>
+<codeline lineno="392"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="393"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="394"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::invalid_argument(</highlight></codeline>
+<codeline lineno="395"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;Integration<sp/>Error:<sp/>Stepping<sp/>method<sp/>not<sp/>found.<sp/>Options<sp/>are<sp/>{RK45,<sp/>RKF45,<sp/>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="396"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;RKF78,<sp/>DOP45,<sp/>DOP78}.&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="397"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="398"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="399"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="400"><highlight class="normal"></highlight></codeline>
+<codeline lineno="406"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>is_first_same_as_last()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kindref="member">_stepMethod</ref><sp/>==<sp/>StepMethod::DOP45<sp/>||<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kindref="member">_stepMethod</ref><sp/>==<sp/>StepMethod::DOP78;<sp/>}</highlight></codeline>
+<codeline lineno="407"><highlight class="normal"></highlight></codeline>
+<codeline lineno="417"><highlight class="normal"><sp/><sp/><sp/><sp/>std::pair&lt;Value,<sp/>Value&gt;<sp/>take_step(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>time,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>timeStep,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Value&amp;<sp/>value,<sp/>Vehicle&amp;<sp/>vehicle)</highlight></codeline>
+<codeline lineno="418"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="419"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ki<sp/>=<sp/>timeStep<sp/>*<sp/>f(time<sp/>+<sp/>c[i]<sp/>*<sp/>timeStep,<sp/>value<sp/>+<sp/>sum_(j<sp/>&lt;<sp/>i)<sp/>a[i][j]<sp/>kj)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="420"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(std::size_t<sp/>iStage<sp/>=<sp/>0;<sp/>iStage<sp/>&lt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" kindref="member">_nStages</ref>;<sp/>++iStage)<sp/>{</highlight></codeline>
+<codeline lineno="421"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Value<sp/>valuePlusKi<sp/>=<sp/>value;</highlight></codeline>
+<codeline lineno="422"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(std::size_t<sp/>jStage<sp/>=<sp/>0;<sp/>jStage<sp/>&lt;<sp/>iStage;<sp/>++jStage)<sp/>{</highlight></codeline>
+<codeline lineno="423"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>valuePlusKi<sp/>+=<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" kindref="member">_kMatrix</ref>[jStage]<sp/>*<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ab232721cc1dc9aeda91ebb757cfb5cf3" kindref="member">_a</ref>[iStage][jStage];</highlight></codeline>
+<codeline lineno="424"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="425"><highlight class="normal"></highlight></codeline>
+<codeline lineno="426"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Rate<sp/>rate;</highlight></codeline>
+<codeline lineno="427"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(iStage<sp/>==<sp/>0<sp/>&amp;&amp;<sp/>is_first_same_as_last()<sp/>&amp;&amp;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" kindref="member">_iteration</ref><sp/>!=<sp/>0)<sp/>{<sp/>rate<sp/>=<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0133394eb4589404378aeb0b55aaebf0" kindref="member">_YFinalPrevious</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="428"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="429"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rate<sp/>=<sp/>derived().evaluate_rate(time<sp/>+<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae2388519c650272727feb1357392214d" kindref="member">_c</ref>[iStage]<sp/>*<sp/>timeStep,<sp/>valuePlusKi,<sp/>vehicle);</highlight></codeline>
+<codeline lineno="430"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="431"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" kindref="member">_kMatrix</ref>[iStage]<sp/>=<sp/>rate<sp/>*<sp/>timeStep;</highlight></codeline>
+<codeline lineno="432"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="433"><highlight class="normal"></highlight></codeline>
+<codeline lineno="434"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Value<sp/>valueNew<sp/><sp/><sp/>=<sp/>value<sp/>+<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" kindref="member">_kMatrix</ref>[0]<sp/>*<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" kindref="member">_b</ref>[0];</highlight></codeline>
+<codeline lineno="435"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Value<sp/>valueError<sp/>=<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" kindref="member">_kMatrix</ref>[0]<sp/>*<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" kindref="member">_db</ref>[0];</highlight></codeline>
+<codeline lineno="436"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(std::size_t<sp/>iStage<sp/>=<sp/>1;<sp/>iStage<sp/>&lt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" kindref="member">_nStages</ref>;<sp/>++iStage)<sp/>{</highlight></codeline>
+<codeline lineno="437"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>valueNew<sp/>+=<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" kindref="member">_kMatrix</ref>[iStage]<sp/>*<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" kindref="member">_b</ref>[iStage];</highlight></codeline>
+<codeline lineno="438"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>valueError<sp/>+=<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" kindref="member">_kMatrix</ref>[iStage]<sp/>*<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" kindref="member">_db</ref>[iStage];</highlight></codeline>
+<codeline lineno="439"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="440"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<sp/>valueNew,<sp/>valueError<sp/>};</highlight></codeline>
+<codeline lineno="441"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="442"><highlight class="normal"></highlight></codeline>
+<codeline lineno="452"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>try_step(Time&amp;<sp/>time,<sp/>Time&amp;<sp/>timeStep,<sp/>Value&amp;<sp/>value,<sp/>Vehicle&amp;<sp/>vehicle)</highlight></codeline>
+<codeline lineno="453"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="454"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>[valueNew,<sp/>valueError]<sp/>=<sp/>take_step(time,<sp/>timeStep,<sp/>value,<sp/>vehicle);</highlight></codeline>
+<codeline lineno="455"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless<sp/>maxError<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>derived().compute_max_error(valueNew,<sp/>valueError);</highlight></codeline>
+<codeline lineno="456"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>check_error(maxError,<sp/>valueNew,<sp/>time,<sp/>timeStep,<sp/>value);</highlight></codeline>
+<codeline lineno="457"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="458"><highlight class="normal"></highlight></codeline>
+<codeline lineno="467"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>take_fixed_step(Time&amp;<sp/>time,<sp/>Time&amp;<sp/>timeStep,<sp/>Value&amp;<sp/>value,<sp/>Vehicle&amp;<sp/>vehicle)</highlight></codeline>
+<codeline lineno="468"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="469"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>[valueNew,<sp/>valueError]<sp/>=<sp/>take_step(time,<sp/>timeStep,<sp/>value,<sp/>vehicle);</highlight></codeline>
+<codeline lineno="470"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>time<sp/>+=<sp/>timeStep;</highlight></codeline>
+<codeline lineno="471"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>value<sp/>=<sp/>valueNew;</highlight></codeline>
+<codeline lineno="472"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>value.set_epoch(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" kindref="member">_epoch0</ref><sp/>+<sp/>time);</highlight></codeline>
+<codeline lineno="473"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>store_final_func_eval(timeStep);</highlight></codeline>
+<codeline lineno="474"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="475"><highlight class="normal"></highlight></codeline>
+<codeline lineno="481"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>store_final_func_eval(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Time&amp;<sp/>timeStep)</highlight></codeline>
+<codeline lineno="482"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="483"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(is_first_same_as_last())<sp/>{<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0133394eb4589404378aeb0b55aaebf0" kindref="member">_YFinalPrevious</ref><sp/>=<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" kindref="member">_kMatrix</ref>[<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" kindref="member">_nStages</ref><sp/>-<sp/>1]<sp/>/<sp/>timeStep;<sp/>}</highlight></codeline>
+<codeline lineno="484"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="485"><highlight class="normal"></highlight></codeline>
+<codeline lineno="492"><highlight class="normal"><sp/><sp/><sp/><sp/>Unitless<sp/>get_relative_step_size(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/>maxError)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="493"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="494"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mp_units::pow;</highlight></codeline>
+<codeline lineno="495"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(maxError<sp/>==<sp/>0.0<sp/>||<sp/>(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" kindref="member">_iteration</ref><sp/>&gt;<sp/>0<sp/>&amp;&amp;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" kindref="member">_maxErrorPrevious</ref><sp/>==<sp/>0.0))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>1.0<sp/>*<sp/>astrea::detail::unitless;<sp/>}</highlight></codeline>
+<codeline lineno="496"><highlight class="normal"></highlight></codeline>
+<codeline lineno="497"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Ignore<sp/>the<sp/>PI<sp/>controller<sp/>on<sp/>the<sp/>first<sp/>iteration<sp/>or<sp/>if<sp/>the<sp/>error<sp/>is<sp/>large</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="498"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>ignorePiController<sp/>=<sp/>(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" kindref="member">_iteration</ref><sp/>==<sp/>0<sp/>||<sp/>maxError<sp/>&gt;<sp/>1.0<sp/>*<sp/>astrea::detail::unitless);</highlight></codeline>
+<codeline lineno="499"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isFourthOrderMethod<sp/>=</highlight></codeline>
+<codeline lineno="500"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kindref="member">_stepMethod</ref><sp/>==<sp/>StepMethod::DOP45<sp/>||<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kindref="member">_stepMethod</ref><sp/>==<sp/>StepMethod::RKF45<sp/>||<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kindref="member">_stepMethod</ref><sp/>==<sp/>StepMethod::RK45);</highlight></codeline>
+<codeline lineno="501"><highlight class="normal"></highlight></codeline>
+<codeline lineno="502"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Unitless<sp/>relativeTimeStep{};</highlight></codeline>
+<codeline lineno="503"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(isFourthOrderMethod)<sp/>{</highlight></codeline>
+<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>relativeTimeStep<sp/>=<sp/>pow&lt;1,<sp/>5&gt;(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a61ff419c1598d28f4646e2b8b905b8ec" kindref="member">_EPSILON</ref><sp/>/<sp/>maxError);</highlight></codeline>
+<codeline lineno="505"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ignorePiController)<sp/>{<sp/>relativeTimeStep<sp/>*=<sp/>pow&lt;7,<sp/>50&gt;(maxError<sp/>/<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" kindref="member">_maxErrorPrevious</ref>);<sp/>}</highlight></codeline>
+<codeline lineno="506"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="507"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="508"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>relativeTimeStep<sp/>=<sp/>pow&lt;1,<sp/>8&gt;(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a61ff419c1598d28f4646e2b8b905b8ec" kindref="member">_EPSILON</ref><sp/>/<sp/>maxError);</highlight></codeline>
+<codeline lineno="509"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ignorePiController)<sp/>{<sp/>relativeTimeStep<sp/>*=<sp/>pow&lt;7,<sp/>80&gt;(maxError<sp/>/<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" kindref="member">_maxErrorPrevious</ref>);<sp/>}</highlight></codeline>
+<codeline lineno="510"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="511"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>relativeTimeStep;</highlight></codeline>
+<codeline lineno="512"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="513"><highlight class="normal"></highlight></codeline>
+<codeline lineno="524"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>check_error(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless&amp;<sp/>maxError,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Value&amp;<sp/>valueNew,<sp/>Time&amp;<sp/>time,<sp/>Time&amp;<sp/>timeStep,<sp/>Value&amp;<sp/>value)</highlight></codeline>
+<codeline lineno="525"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="526"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Unitless<sp/>relativeStepSize<sp/>=<sp/>get_relative_step_size(maxError);</highlight></codeline>
+<codeline lineno="527"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(maxError<sp/>&lt;=<sp/>1.0)<sp/>{</highlight></codeline>
+<codeline lineno="528"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>time<sp/>+=<sp/>timeStep;</highlight></codeline>
+<codeline lineno="529"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>value<sp/>=<sp/>valueNew;</highlight></codeline>
+<codeline lineno="530"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>value.set_epoch(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" kindref="member">_epoch0</ref><sp/>+<sp/>time);</highlight></codeline>
+<codeline lineno="531"><highlight class="normal"></highlight></codeline>
+<codeline lineno="532"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>store_final_func_eval(timeStep);</highlight></codeline>
+<codeline lineno="533"><highlight class="normal"></highlight></codeline>
+<codeline lineno="534"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7d828105d6924a0454b83d53af465ec3" kindref="member">_timeStepPrevious</ref><sp/>=<sp/>timeStep;</highlight></codeline>
+<codeline lineno="535"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" kindref="member">_maxErrorPrevious</ref><sp/>=<sp/>maxError;</highlight></codeline>
+<codeline lineno="536"><highlight class="normal"></highlight></codeline>
+<codeline lineno="537"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" kindref="member">_iteration</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="538"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>timeStep<sp/>*=<sp/>(maxError<sp/>&lt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a9ef117d9d3b725f704f8759ae054cb" kindref="member">_MIN_ERROR_TO_CATCH</ref>)<sp/>?<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a628c064d2b1242525061239f639545af" kindref="member">_MIN_ERROR_STEP_FACTOR</ref><sp/>:<sp/>relativeStepSize;</highlight></codeline>
+<codeline lineno="539"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="540"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="541"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>timeStep<sp/>*=<sp/>relativeStepSize;</highlight></codeline>
+<codeline lineno="542"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="543"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="544"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="545"><highlight class="normal"></highlight></codeline>
+<codeline lineno="546"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Error<sp/>is<sp/>too<sp/>large:<sp/>shrink<sp/>the<sp/>step,<sp/>but<sp/>not<sp/>too<sp/>fast</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="547"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>timeStep<sp/>*=<sp/>(relativeStepSize<sp/>&lt;<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a08825eb3b1a16ca8c768bc900a350fdf" kindref="member">_MIN_REL_STEP_SIZE</ref>)<sp/>?<sp/><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a08825eb3b1a16ca8c768bc900a350fdf" kindref="member">_MIN_REL_STEP_SIZE</ref><sp/>:<sp/>relativeStepSize;</highlight></codeline>
+<codeline lineno="548"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="549"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="550"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="551"><highlight class="normal"></highlight></codeline>
+<codeline lineno="552"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="553"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp"/>
+  </compounddef>
+</doxygen>

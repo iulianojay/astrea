@@ -28,6 +28,11 @@ _Class representing a date in the astrea astro library._ [More...](#detailed-des
 
 
 
+## Public Types
+
+| Type | Name |
+| ---: | :--- |
+| typedef std::chrono::duration&lt; std::int64\_t, std::nano &gt; | [**DurationSinceJ2000**](#typedef-durationsincej2000)  <br>_The exact storage of a date: integer nanoseconds since J2000._  |
 
 
 
@@ -117,10 +122,29 @@ _Class representing a date in the astrea astro library._ [More...](#detailed-des
 ## Detailed Description
 
 
-This class provides functionality for handling dates, including conversions to and from Julian dates, sidereal time calculations, and various clock conversions. 
+This class provides functionality for handling dates, including conversions to and from Julian dates, sidereal time calculations, and various clock conversions.
+
+
+The date is stored as an integer count of nanoseconds since J2000 (on the Julian date scale), so adding, subtracting and comparing dates is exact to the nanosecond. A double Julian date only resolves about 40 microseconds near J2000, which accumulates into metres of drift for solvers that step dates hundreds of times. The integer count covers J2000 +/- 292 years. 
 
 
     
+## Public Types Documentation
+
+
+
+
+### typedef DurationSinceJ2000 
+
+_The exact storage of a date: integer nanoseconds since J2000._ 
+```C++
+using astrea::astro::Date::DurationSinceJ2000 =  std::chrono::duration<std::int64_t, std::nano>;
+```
+
+
+
+
+<hr>
 ## Public Functions Documentation
 
 

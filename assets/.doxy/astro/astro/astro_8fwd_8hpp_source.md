@@ -33,6 +33,8 @@ template <IsFrame auto _frame_>
 class Keplerian;
 template <IsFrame auto _frame_>
 class Equinoctial;
+template <IsFrame auto _frame_>
+class OsculatingDsstCoordinates;
 template <IsFrame auto _frame_, MeanElementTheory _theory_>
 class MeanKeplerian;
 template <IsFrame auto _frame_, MeanElementTheory _theory_>

@@ -13,6 +13,7 @@
 ## b
 
 * **brouwer\_map** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
+* **build\_equinoctial\_plane** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
 
 
 ## c
@@ -25,6 +26,7 @@
 * **calculate\_geocentric\_radius** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **check\_all\_bodies\_share\_a\_parent** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **compose\_name** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **compute\_mean\_element\_set** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_eccentric\_anomaly\_to\_mean\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_mean\_anomaly\_to\_eccentric\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_mean\_anomaly\_to\_true\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))

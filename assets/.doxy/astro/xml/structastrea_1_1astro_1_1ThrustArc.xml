@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1ThrustArc" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::ThrustArc</compoundname>
+    <includes refid="ArcThrustVehicle_8hpp" local="no">ArcThrustVehicle.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ThrustArc_1a0bf4be0da323348d94190fd403eb0389" prot="public" static="no" mutable="no">
+        <type><ref refid="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9" kindref="member">ArcCentre</ref></type>
+        <definition>ArcCentre astrea::astro::ThrustArc::centre</definition>
+        <argsstring></argsstring>
+        <name>centre</name>
+        <qualifiedname>astrea::astro::ThrustArc::centre</qualifiedname>
+        <briefdescription>
+<para>Where the arc is centred. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" line="52" column="15" bodyfile="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ThrustArc_1a7a0e581c4b1297a5bd0a16e0283866a1" prot="public" static="no" mutable="no">
+        <type>Angle</type>
+        <definition>Angle astrea::astro::ThrustArc::halfWidth</definition>
+        <argsstring></argsstring>
+        <name>halfWidth</name>
+        <qualifiedname>astrea::astro::ThrustArc::halfWidth</qualifiedname>
+        <briefdescription>
+<para>Half the arc&apos;s angular extent. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" line="53" column="11" bodyfile="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ThrustArc_1a11e81ecc75cc87ed04245e08c1e67b40" prot="public" static="no" mutable="no">
+        <type>Acceleration</type>
+        <definition>Acceleration astrea::astro::ThrustArc::acceleration</definition>
+        <argsstring></argsstring>
+        <name>acceleration</name>
+        <qualifiedname>astrea::astro::ThrustArc::acceleration</qualifiedname>
+        <briefdescription>
+<para>Thrust acceleration magnitude (thrust divided by mass). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" line="54" column="18" bodyfile="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ThrustArc_1ac2c7b7721d5550b30c9fc66d9d5c79da" prot="public" static="no" mutable="no">
+        <type><ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+        <definition>Direction&lt;frames::dynamic::ric&gt; astrea::astro::ThrustArc::direction</definition>
+        <argsstring></argsstring>
+        <name>direction</name>
+        <qualifiedname>astrea::astro::ThrustArc::direction</qualifiedname>
+        <briefdescription>
+<para>Unit thrust direction in the local RIC frame. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" line="55" column="15" bodyfile="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A constant-acceleration thrust arc centred on a point of the orbit. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The arc is on while the orbit position (argument of latitude for nodes and antinodes, true anomaly for apses) is within the half-width of its centre. A half-width of 180 deg or more thrusts over the whole orbit. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::CartesianVector&lt; Unitless, frame &gt;&lt; frames::dynamic::ric &gt;</label>
+        <link refid="structastrea_1_1astro_1_1CartesianVector"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::ThrustArc</label>
+        <link refid="structastrea_1_1astro_1_1ThrustArc"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>direction</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" line="51" column="1" bodyfile="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" bodystart="51" bodyend="56"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1ThrustArc_1a11e81ecc75cc87ed04245e08c1e67b40" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustArc</scope><name>acceleration</name></member>
+      <member refid="structastrea_1_1astro_1_1ThrustArc_1a0bf4be0da323348d94190fd403eb0389" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustArc</scope><name>centre</name></member>
+      <member refid="structastrea_1_1astro_1_1ThrustArc_1ac2c7b7721d5550b30c9fc66d9d5c79da" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustArc</scope><name>direction</name></member>
+      <member refid="structastrea_1_1astro_1_1ThrustArc_1a7a0e581c4b1297a5bd0a16e0283866a1" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustArc</scope><name>halfWidth</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

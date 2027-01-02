@@ -1,0 +1,1467 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1RungeKuttaIntegrator" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::RungeKuttaIntegrator</compoundname>
+    <includes refid="RungeKuttaIntegrator_8hpp" local="no">RungeKuttaIntegrator.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>class Derived</type>
+      </param>
+      <param>
+        <type>class Value</type>
+      </param>
+      <param>
+        <type>class Rate</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a28f9197b61eb7e170de1862ece5b17ab" prot="protected" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_ABS_TOL</definition>
+        <argsstring></argsstring>
+        <name>_ABS_TOL</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_ABS_TOL</qualifiedname>
+        <initializer>= 1.0e-13</initializer>
+        <briefdescription>
+<para>Absolute tolerance for the integrator. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="302" column="14" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="302" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a68fa93ed16c260a4ffe8abb7a633628f" prot="protected" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_REL_TOL</definition>
+        <argsstring></argsstring>
+        <name>_REL_TOL</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_REL_TOL</qualifiedname>
+        <initializer>= 1.0e-13</initializer>
+        <briefdescription>
+<para>Relative tolerance for the integrator. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="303" column="14" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="303" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" prot="protected" static="no" mutable="no">
+        <type>unsigned long</type>
+        <definition>unsigned long astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_iteration</definition>
+        <argsstring></argsstring>
+        <name>_iteration</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_iteration</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Outer loop iteration count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="312" column="19" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="312" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" prot="protected" static="no" mutable="no">
+        <type>unsigned</type>
+        <definition>unsigned astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_variableStepIteration</definition>
+        <argsstring></argsstring>
+        <name>_variableStepIteration</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_variableStepIteration</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Inner loop iteration count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="313" column="14" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="313" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" prot="protected" static="no" mutable="no">
+        <type>unsigned long</type>
+        <definition>unsigned long astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_MAX_ITER</definition>
+        <argsstring></argsstring>
+        <name>_MAX_ITER</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_MAX_ITER</qualifiedname>
+        <initializer>= 1e8</initializer>
+        <briefdescription>
+<para>Maximum number of iterations for the integrator. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="314" column="19" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="314" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" prot="protected" static="no" mutable="no">
+        <type>int</type>
+        <definition>int astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_functionEvaluations</definition>
+        <argsstring></argsstring>
+        <name>_functionEvaluations</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_functionEvaluations</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Number of function evaluations during integration. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="316" column="9" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="316" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7d828105d6924a0454b83d53af465ec3" prot="protected" static="no" mutable="no">
+        <type>Time</type>
+        <definition>Time astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_timeStepPrevious</definition>
+        <argsstring></argsstring>
+        <name>_timeStepPrevious</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_timeStepPrevious</qualifiedname>
+        <briefdescription>
+<para>Previous time step used in the integration. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="318" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="318" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" prot="protected" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref></type>
+        <definition>Date astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_epoch0</definition>
+        <argsstring></argsstring>
+        <name>_epoch0</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_epoch0</qualifiedname>
+        <briefdescription>
+<para>Initial epoch for the propagation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="319" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="319" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" prot="protected" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_maxErrorPrevious</definition>
+        <argsstring></argsstring>
+        <name>_maxErrorPrevious</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_maxErrorPrevious</qualifiedname>
+        <briefdescription>
+<para>Maximum error from the previous step. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="321" column="14" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="321" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" prot="protected" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_nStages</definition>
+        <argsstring></argsstring>
+        <name>_nStages</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_nStages</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>Number of stages in the Butcher tableau for the current step method. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="323" column="17" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="323" bodyend="323"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ab232721cc1dc9aeda91ebb757cfb5cf3" prot="protected" static="no" mutable="no">
+        <type>std::array&lt; std::array&lt; Unitless, <ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kindref="member">_MAX_STAGES</ref> &gt;, <ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kindref="member">_MAX_STAGES</ref> &gt;</type>
+        <definition>std::array&lt;std::array&lt;Unitless, _MAX_STAGES&gt;, _MAX_STAGES&gt; astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_a</definition>
+        <argsstring></argsstring>
+        <name>_a</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_a</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+<para>Coefficients for the Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="325" column="16" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="325" bodyend="325"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" prot="protected" static="no" mutable="no">
+        <type>std::array&lt; Unitless, <ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kindref="member">_MAX_STAGES</ref> &gt;</type>
+        <definition>std::array&lt;Unitless, _MAX_STAGES&gt; astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_b</definition>
+        <argsstring></argsstring>
+        <name>_b</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_b</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+<para>Weights for the Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="326" column="16" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="326" bodyend="326"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a995b40a55e6b23525c402b170c594e5e" prot="protected" static="no" mutable="no">
+        <type>std::array&lt; Unitless, <ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kindref="member">_MAX_STAGES</ref> &gt;</type>
+        <definition>std::array&lt;Unitless, _MAX_STAGES&gt; astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_bhat</definition>
+        <argsstring></argsstring>
+        <name>_bhat</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_bhat</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+<para>Modified weights for the Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="327" column="16" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="327" bodyend="327"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" prot="protected" static="no" mutable="no">
+        <type>std::array&lt; Unitless, <ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kindref="member">_MAX_STAGES</ref> &gt;</type>
+        <definition>std::array&lt;Unitless, _MAX_STAGES&gt; astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_db</definition>
+        <argsstring></argsstring>
+        <name>_db</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_db</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+<para>Derivative of the weights for the Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="328" column="16" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="328" bodyend="328"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae2388519c650272727feb1357392214d" prot="protected" static="no" mutable="no">
+        <type>std::array&lt; Unitless, <ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kindref="member">_MAX_STAGES</ref> &gt;</type>
+        <definition>std::array&lt;Unitless, _MAX_STAGES&gt; astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_c</definition>
+        <argsstring></argsstring>
+        <name>_c</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_c</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+<para>Nodes for the Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="329" column="16" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="329" bodyend="329"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" prot="protected" static="no" mutable="no">
+        <type>std::array&lt; Value, <ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kindref="member">_MAX_STAGES</ref> &gt;</type>
+        <definition>std::array&lt;Value, _MAX_STAGES&gt; astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_kMatrix</definition>
+        <argsstring></argsstring>
+        <name>_kMatrix</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_kMatrix</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+<para>Matrix of intermediate steps for the Runge-Kutta method. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="331" column="16" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="331" bodyend="331"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0133394eb4589404378aeb0b55aaebf0" prot="protected" static="no" mutable="no">
+        <type>Rate</type>
+        <definition>Rate astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_YFinalPrevious</definition>
+        <argsstring></argsstring>
+        <name>_YFinalPrevious</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_YFinalPrevious</qualifiedname>
+        <briefdescription>
+<para>Previous final derivative for the Dormand-Prince method. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="332" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="332" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" prot="protected" static="no" mutable="no">
+        <type>Time</type>
+        <definition>Time astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_timeStepInitial</definition>
+        <argsstring></argsstring>
+        <name>_timeStepInitial</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_timeStepInitial</qualifiedname>
+        <initializer>= 60.0 * astrea::detail::time_unit</initializer>
+        <briefdescription>
+<para>Initial time step for the integrator. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="334" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="334" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" prot="protected" static="no" mutable="no">
+        <type><ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref></type>
+        <definition>StepMethod astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_stepMethod</definition>
+        <argsstring></argsstring>
+        <name>_stepMethod</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_stepMethod</qualifiedname>
+        <initializer>= <ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a474c223bc78ad6557e236acf931e9072" kindref="member">StepMethod::DOP45</ref></initializer>
+        <briefdescription>
+<para>Step method to use for the integration (default is Dormand-Prince RK4(5)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="336" column="16" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="336" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" prot="protected" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_useFixedStep</definition>
+        <argsstring></argsstring>
+        <name>_useFixedStep</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_useFixedStep</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>Flag to indicate if a fixed step size should be used. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="338" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="338" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" prot="protected" static="no" mutable="no">
+        <type>Time</type>
+        <definition>Time astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_fixedTimeStep</definition>
+        <argsstring></argsstring>
+        <name>_fixedTimeStep</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_fixedTimeStep</qualifiedname>
+        <initializer>= 1.0 * astrea::detail::time_unit</initializer>
+        <briefdescription>
+<para>Fixed time step size to use if fixed step is enabled. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="339" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="339" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-static-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a61ff419c1598d28f4646e2b8b905b8ec" prot="protected" static="yes" constexpr="yes" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_EPSILON</definition>
+        <argsstring></argsstring>
+        <name>_EPSILON</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_EPSILON</qualifiedname>
+        <initializer>{ 0.8 * mp_units::one }</initializer>
+        <briefdescription>
+<para>Relative local step error tolerance usually 0.8 or 0.9. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="305" column="31" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="305" bodyend="305"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a9ef117d9d3b725f704f8759ae054cb" prot="protected" static="yes" constexpr="yes" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_MIN_ERROR_TO_CATCH</definition>
+        <argsstring></argsstring>
+        <name>_MIN_ERROR_TO_CATCH</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_MIN_ERROR_TO_CATCH</qualifiedname>
+        <initializer>{ 2.0e-4 * mp_units::one }</initializer>
+        <briefdescription>
+<para>If maximum error is less than this,. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="306" column="31" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="306" bodyend="306"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a628c064d2b1242525061239f639545af" prot="protected" static="yes" constexpr="yes" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_MIN_ERROR_STEP_FACTOR</definition>
+        <argsstring></argsstring>
+        <name>_MIN_ERROR_STEP_FACTOR</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_MIN_ERROR_STEP_FACTOR</qualifiedname>
+        <initializer>{ 5.0 * mp_units::one }</initializer>
+        <briefdescription>
+<para>Increase step by this factor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="307" column="31" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="307" bodyend="307"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a08825eb3b1a16ca8c768bc900a350fdf" prot="protected" static="yes" constexpr="yes" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_MIN_REL_STEP_SIZE</definition>
+        <argsstring></argsstring>
+        <name>_MIN_REL_STEP_SIZE</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_MIN_REL_STEP_SIZE</qualifiedname>
+        <initializer>{ 0.2 * mp_units::one }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>If the step size decreases by more than this factor, reduce the relative step size to this value </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="308" column="31" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="308" bodyend="308"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7ccea6e0a6efec85b221bb623b19ee72" prot="protected" static="yes" constexpr="yes" mutable="no">
+        <type>unsigned</type>
+        <definition>unsigned astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_MAX_VAR_STEP_ITER</definition>
+        <argsstring></argsstring>
+        <name>_MAX_VAR_STEP_ITER</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_MAX_VAR_STEP_ITER</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+<para>Max iterations for step sizing loop -&gt; jj shouldn&apos;t get above ~10. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="310" column="31" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="310" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" prot="protected" static="yes" mutable="no">
+        <type>const std::size_t</type>
+        <definition>const std::size_t astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::_MAX_STAGES</definition>
+        <argsstring></argsstring>
+        <name>_MAX_STAGES</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::_MAX_STAGES</qualifiedname>
+        <initializer>= 13</initializer>
+        <briefdescription>
+<para>Maximum number of stages in the Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="324" column="30" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="324" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::RungeKuttaIntegrator</definition>
+        <argsstring>()=default</argsstring>
+        <name>RungeKuttaIntegrator</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::RungeKuttaIntegrator</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="100" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa6b7e62317fb0d78ff25f8050da158fb" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::RungeKuttaIntegrator</definition>
+        <argsstring>(const IntegratorSettings &amp;settings)</argsstring>
+        <name>RungeKuttaIntegrator</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::RungeKuttaIntegrator</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1IntegratorSettings" kindref="compound">IntegratorSettings</ref> &amp;</type>
+          <declname>settings</declname>
+        </param>
+        <briefdescription>
+<para>Construct from settings. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>settings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The tolerances, iteration limit, step method and step sizes </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="107" column="14" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="107" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae64ac5a08f3c17fbb1dcef107c6f730e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::set_abs_tol</definition>
+        <argsstring>(const Unitless &amp;absTol)</argsstring>
+        <name>set_abs_tol</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::set_abs_tol</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>absTol</declname>
+        </param>
+        <briefdescription>
+<para>Set the absolute tolerance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>absTol</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The absolute tolerance </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If it is not positive </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="124" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="124" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a3dbc1ffd52a6452177b32c108e4f9280" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::set_rel_tol</definition>
+        <argsstring>(const Unitless &amp;relTol)</argsstring>
+        <name>set_rel_tol</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::set_rel_tol</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>relTol</declname>
+        </param>
+        <briefdescription>
+<para>Set the relative tolerance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>relTol</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The relative tolerance </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If it is not positive </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="138" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="138" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a917f5494b5d631620e86fcc62ce1fa56" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::set_max_iter</definition>
+        <argsstring>(const int &amp;itMax)</argsstring>
+        <name>set_max_iter</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::set_max_iter</qualifiedname>
+        <param>
+          <type>const int &amp;</type>
+          <declname>itMax</declname>
+        </param>
+        <briefdescription>
+<para>Set the maximum number of steps. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>itMax</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The maximum number of steps </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If it is not positive </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="152" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="152" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8180cf5ba142e6d4295e24d92b9bcd10" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::set_step_method</definition>
+        <argsstring>(const StepMethod &amp;stepMethod)</argsstring>
+        <name>set_step_method</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::set_step_method</qualifiedname>
+        <param>
+          <type>const <ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref> &amp;</type>
+          <declname>stepMethod</declname>
+        </param>
+        <briefdescription>
+<para>Set the step method. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stepMethod</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Runge-Kutta method </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="165" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="165" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4e1f92738ad7810181d8c671aaadc2b1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::set_initial_timestep</definition>
+        <argsstring>(const Time &amp;dt0)</argsstring>
+        <name>set_initial_timestep</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::set_initial_timestep</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>dt0</declname>
+        </param>
+        <briefdescription>
+<para>Set the initial step of variable-step integration. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dt0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The initial step </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="172" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="172" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae60e0e7a3459ca56bd9ee88fdb845d20" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::switch_fixed_timestep</definition>
+        <argsstring>(const bool &amp;onOff)</argsstring>
+        <name>switch_fixed_timestep</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::switch_fixed_timestep</qualifiedname>
+        <param>
+          <type>const bool &amp;</type>
+          <declname>onOff</declname>
+        </param>
+        <briefdescription>
+<para>Switch fixed-step integration on or off. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>onOff</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether to use a fixed step </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="179" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="179" bodyend="179"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a02f9cbcfb292167b6361bb650ae1b714" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::switch_fixed_timestep</definition>
+        <argsstring>(const bool &amp;onOff, const Time &amp;fixedTimeStep)</argsstring>
+        <name>switch_fixed_timestep</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::switch_fixed_timestep</qualifiedname>
+        <param>
+          <type>const bool &amp;</type>
+          <declname>onOff</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>fixedTimeStep</declname>
+        </param>
+        <briefdescription>
+<para>Switch fixed-step integration on or off and set the fixed step. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>onOff</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether to use a fixed step </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fixedTimeStep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The fixed step </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="187" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="187" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a296b26fcca969d1104d5515953eee66c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::set_timestep</definition>
+        <argsstring>(const Time &amp;fixedTimeStep)</argsstring>
+        <name>set_timestep</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::set_timestep</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>fixedTimeStep</declname>
+        </param>
+        <briefdescription>
+<para>Set the fixed step. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fixedTimeStep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The fixed step </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="198" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="198" bodyend="198"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1abda3517ea35d40cf5a2fb8e7be15e4d7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::n_func_evals</definition>
+        <argsstring>()</argsstring>
+        <name>n_func_evals</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::n_func_evals</qualifiedname>
+        <briefdescription>
+<para>Get the number of derivative evaluations in the last integration. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>int The number of evaluations </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="205" column="9" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="205" bodyend="205"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0a839f8f520563f58ebf7d050a0f9486" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::reset_stepper</definition>
+        <argsstring>()</argsstring>
+        <name>reset_stepper</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::reset_stepper</qualifiedname>
+        <briefdescription>
+<para>Restart the counters and load the step method&apos;s Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the step method is unknown </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="213" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="213" bodyend="218"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2be5cfc2d8b022f828745c8d3caffda8" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::count_evaluation</definition>
+        <argsstring>()</argsstring>
+        <name>count_evaluation</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::count_evaluation</qualifiedname>
+        <briefdescription>
+<para>Count one derivative evaluation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="223" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="223" bodyend="223"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a404131a044b5251e9d06fb8e7dd8a90b" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::integrate</definition>
+        <argsstring>(Value &amp;value, const Time &amp;propTime, Vehicle &amp;vehicle)</argsstring>
+        <name>integrate</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::integrate</qualifiedname>
+        <param>
+          <type>Value &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>propTime</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Integrate a value over a span, calling the derived hooks. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The value is updated in place to the last valid value reached (the final time unless integration failed or a terminal event stopped it).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to integrate, at the start epoch on entry </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>propTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The span to integrate over (negative to integrate backward) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle passed to the derivative and event hooks </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="235" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="235" bodyend="300"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4b215b3c1cd1d37af64526477c160e3a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Derived &amp;</type>
+        <definition>Derived &amp; astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::derived</definition>
+        <argsstring>()</argsstring>
+        <name>derived</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::derived</qualifiedname>
+        <briefdescription>
+<para>Get the derived integrator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Derived&amp; The derived integrator </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="347" column="13" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="347" bodyend="347"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa1614c74d954a395fdc33c712d3e5da7" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::load_tableau</definition>
+        <argsstring>(std::size_t nStages, const double *a, const double *b, const double *bhat, const double *c)</argsstring>
+        <name>load_tableau</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::load_tableau</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>nStages</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>bhat</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+<para>Load a method&apos;s Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>nStages</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of stages </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>a</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The stage coefficients, row-major nStages x nStages </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>b</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The solution weights </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bhat</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The embedded solution weights </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>c</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The stage nodes </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="358" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="358" bodyend="370"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac7db1f663dfcb6a822e5cf3df93317a4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::setup_butcher_tableau</definition>
+        <argsstring>()</argsstring>
+        <name>setup_butcher_tableau</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::setup_butcher_tableau</qualifiedname>
+        <briefdescription>
+<para>Load the step method&apos;s Butcher tableau. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the step method is unknown </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="377" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="377" bodyend="399"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a427cdb9d7254f733d13077985f81a612" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::is_first_same_as_last</definition>
+        <argsstring>() const</argsstring>
+        <name>is_first_same_as_last</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::is_first_same_as_last</qualifiedname>
+        <briefdescription>
+<para>Check whether the step method reuses its last stage as the next step&apos;s first (Dormand-Prince). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true For Dormand-Prince methods </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="406" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="406" bodyend="406"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a47a3ea563edb9c9a1ed230f63d21d5a3" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; Value, Value &gt;</type>
+        <definition>std::pair&lt; Value, Value &gt; astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::take_step</definition>
+        <argsstring>(const Time &amp;time, const Time &amp;timeStep, const Value &amp;value, Vehicle &amp;vehicle)</argsstring>
+        <name>take_step</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::take_step</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>timeStep</declname>
+        </param>
+        <param>
+          <type>const Value &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Take one Runge-Kutta step (any RK, RKF or DOP tableau). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time since the start </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeStep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The step </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value at the start of the step </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle passed to the derivative hook </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::pair&lt;Value, Value&gt; The value at the end of the step and the embedded error estimate </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="417" column="15" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="417" bodyend="441"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a9fdea47bed01ef0af86e8fa2dda907bd" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::try_step</definition>
+        <argsstring>(Time &amp;time, Time &amp;timeStep, Value &amp;value, Vehicle &amp;vehicle)</argsstring>
+        <name>try_step</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::try_step</qualifiedname>
+        <param>
+          <type>Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type>Time &amp;</type>
+          <declname>timeStep</declname>
+        </param>
+        <param>
+          <type>Value &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Try a variable step, accepting it if the error is within tolerance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time since the start (advanced on success) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeStep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The step (resized for the next attempt or step) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value (advanced on success) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle passed to the derivative hook </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true If the step was accepted </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="452" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="452" bodyend="457"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae39dd5b5c2deeabb190a0fb39bcae529" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::take_fixed_step</definition>
+        <argsstring>(Time &amp;time, Time &amp;timeStep, Value &amp;value, Vehicle &amp;vehicle)</argsstring>
+        <name>take_fixed_step</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::take_fixed_step</qualifiedname>
+        <param>
+          <type>Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type>Time &amp;</type>
+          <declname>timeStep</declname>
+        </param>
+        <param>
+          <type>Value &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Take a fixed step without error control. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time since the start (advanced) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeStep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The step </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value (advanced) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle passed to the derivative hook </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="467" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="467" bodyend="474"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8e2016195a79398123e503bceff92fb0" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::store_final_func_eval</definition>
+        <argsstring>(const Time &amp;timeStep)</argsstring>
+        <name>store_final_func_eval</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::store_final_func_eval</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>timeStep</declname>
+        </param>
+        <briefdescription>
+<para>Keep the last stage&apos;s derivative for Dormand-Prince methods. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeStep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The step just taken </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="481" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="481" bodyend="484"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5ac1c727d3402e2ff271679b37e2e90" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::get_relative_step_size</definition>
+        <argsstring>(const Unitless &amp;maxError) const</argsstring>
+        <name>get_relative_step_size</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::get_relative_step_size</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>maxError</declname>
+        </param>
+        <briefdescription>
+<para>Compute the PI-controlled step scale factor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>maxError</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scaled error of the step </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Unitless The factor to scale the step by </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="492" column="14" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="492" bodyend="512"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a5d3de08abdf6a290655334980ad9bcf5" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;::check_error</definition>
+        <argsstring>(const Unitless &amp;maxError, const Value &amp;valueNew, Time &amp;time, Time &amp;timeStep, Value &amp;value)</argsstring>
+        <name>check_error</name>
+        <qualifiedname>astrea::astro::RungeKuttaIntegrator::check_error</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>maxError</declname>
+        </param>
+        <param>
+          <type>const Value &amp;</type>
+          <declname>valueNew</declname>
+        </param>
+        <param>
+          <type>Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type>Time &amp;</type>
+          <declname>timeStep</declname>
+        </param>
+        <param>
+          <type>Value &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Accept or reject a step and resize the step. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>maxError</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scaled error of the step </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>valueNew</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value at the end of the step </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time since the start (advanced on success) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeStep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The step (resized) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value (advanced on success) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true If the step was accepted </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="524" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="524" bodyend="549"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Adaptive (or fixed-step) explicit Runge-Kutta integration of a strongly-typed value. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Holds the Butcher tableaus, the stage evaluations (reusing the last stage of Dormand-Prince methods), the embedded error estimate, the PI step-size controller and the integration loop. What is integrated, and how its derivative and error are measured, comes from the derived integrator through these hooks (CRTP, so every call is static):</para>
+<para><itemizedlist>
+<listitem><para>Rate evaluate_rate(const Time&amp; time, const Value&amp; value, Vehicle&amp; vehicle)</para>
+</listitem><listitem><para>Unitless compute_max_error(const Value&amp; newValue, const Value&amp; error) const (scaled so that 1 is the tolerance; return more than 1 to force a step failure)</para>
+</listitem><listitem><para>bool is_valid(const Time&amp; time, const Value&amp; value) const</para>
+</listitem><listitem><para><ref refid="structastrea_1_1astro_1_1StepEventOutcome" kindref="compound">StepEventOutcome</ref> check_events(Time&amp; time, Value&amp; value, Vehicle&amp; vehicle)</para>
+</listitem><listitem><para>void on_step(const Time&amp; time, const Value&amp; value, const Vehicle&amp; vehicle, bool isForward)</para>
+</listitem></itemizedlist>
+</para>
+<para>Value must carry its epoch (get_epoch/set_epoch), be default constructible, support value + value, value * Unitless, and Rate * Time -&gt; Value and Value / Time -&gt; Rate.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Derived</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The derived integrator </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrated value </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Rate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time derivative of the value </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::Date</label>
+        <link refid="classastrea_1_1astro_1_1Date"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::RungeKuttaIntegrator&lt; Derived, Value, Rate &gt;</label>
+        <link refid="classastrea_1_1astro_1_1RungeKuttaIntegrator"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>_epoch0</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="95" column="1" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="95" bodyend="550"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ab232721cc1dc9aeda91ebb757cfb5cf3" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_a</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a28f9197b61eb7e170de1862ece5b17ab" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_ABS_TOL</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_b</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a995b40a55e6b23525c402b170c594e5e" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_bhat</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae2388519c650272727feb1357392214d" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_c</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_db</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_epoch0</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a61ff419c1598d28f4646e2b8b905b8ec" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_EPSILON</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_fixedTimeStep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_functionEvaluations</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_iteration</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_kMatrix</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_MAX_ITER</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_MAX_STAGES</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7ccea6e0a6efec85b221bb623b19ee72" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_MAX_VAR_STEP_ITER</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_maxErrorPrevious</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a628c064d2b1242525061239f639545af" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_MIN_ERROR_STEP_FACTOR</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a9ef117d9d3b725f704f8759ae054cb" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_MIN_ERROR_TO_CATCH</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a08825eb3b1a16ca8c768bc900a350fdf" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_MIN_REL_STEP_SIZE</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_nStages</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a68fa93ed16c260a4ffe8abb7a633628f" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_REL_TOL</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_stepMethod</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_timeStepInitial</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7d828105d6924a0454b83d53af465ec3" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_timeStepPrevious</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_useFixedStep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_variableStepIteration</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0133394eb4589404378aeb0b55aaebf0" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>_YFinalPrevious</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a5d3de08abdf6a290655334980ad9bcf5" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>check_error</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2be5cfc2d8b022f828745c8d3caffda8" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>count_evaluation</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4b215b3c1cd1d37af64526477c160e3a" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>derived</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5ac1c727d3402e2ff271679b37e2e90" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>get_relative_step_size</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a404131a044b5251e9d06fb8e7dd8a90b" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>integrate</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a427cdb9d7254f733d13077985f81a612" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>is_first_same_as_last</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa1614c74d954a395fdc33c712d3e5da7" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>load_tableau</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1abda3517ea35d40cf5a2fb8e7be15e4d7" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>n_func_evals</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0a839f8f520563f58ebf7d050a0f9486" prot="protected" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>reset_stepper</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>RungeKuttaIntegrator</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa6b7e62317fb0d78ff25f8050da158fb" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>RungeKuttaIntegrator</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae64ac5a08f3c17fbb1dcef107c6f730e" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>set_abs_tol</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4e1f92738ad7810181d8c671aaadc2b1" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>set_initial_timestep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a917f5494b5d631620e86fcc62ce1fa56" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>set_max_iter</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a3dbc1ffd52a6452177b32c108e4f9280" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>set_rel_tol</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8180cf5ba142e6d4295e24d92b9bcd10" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>set_step_method</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a296b26fcca969d1104d5515953eee66c" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>set_timestep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac7db1f663dfcb6a822e5cf3df93317a4" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>setup_butcher_tableau</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8e2016195a79398123e503bceff92fb0" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>store_final_func_eval</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae60e0e7a3459ca56bd9ee88fdb845d20" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>switch_fixed_timestep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a02f9cbcfb292167b6361bb650ae1b714" prot="public" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>switch_fixed_timestep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae39dd5b5c2deeabb190a0fb39bcae529" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>take_fixed_step</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a47a3ea563edb9c9a1ed230f63d21d5a3" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>take_step</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a9fdea47bed01ef0af86e8fa2dda907bd" prot="private" virt="non-virtual"><scope>astrea::astro::RungeKuttaIntegrator</scope><name>try_step</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

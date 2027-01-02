@@ -1,0 +1,214 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1ThrustProfile" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::ThrustProfile</compoundname>
+    <includes refid="ThrustProfile_8hpp" local="no">ThrustProfile.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1ThrustProfile_1abf206da231c3dd8d4933586c7bb6727c" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="structastrea_1_1astro_1_1ThrustInterval" kindref="compound">ThrustInterval</ref> &gt;</type>
+        <definition>std::vector&lt;ThrustInterval&gt; astrea::astro::ThrustProfile::_intervals</definition>
+        <argsstring></argsstring>
+        <name>_intervals</name>
+        <qualifiedname>astrea::astro::ThrustProfile::_intervals</qualifiedname>
+        <briefdescription>
+<para>The intervals, sorted by start epoch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="111" column="17" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" bodystart="111" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ThrustProfile_1a76415bb56e9b3e5bf61c9a34d31b1134" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::ThrustProfile::ThrustProfile</definition>
+        <argsstring>()=default</argsstring>
+        <name>ThrustProfile</name>
+        <qualifiedname>astrea::astro::ThrustProfile::ThrustProfile</qualifiedname>
+        <briefdescription>
+<para>Construct an empty profile that never thrusts. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="54" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ThrustProfile_1a2af4bdfd3acb92222752232e9f2b8947" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::ThrustProfile::ThrustProfile</definition>
+        <argsstring>(std::vector&lt; ThrustInterval &gt; intervals)</argsstring>
+        <name>ThrustProfile</name>
+        <qualifiedname>astrea::astro::ThrustProfile::ThrustProfile</qualifiedname>
+        <param>
+          <type>std::vector&lt; <ref refid="structastrea_1_1astro_1_1ThrustInterval" kindref="compound">ThrustInterval</ref> &gt;</type>
+          <declname>intervals</declname>
+        </param>
+        <briefdescription>
+<para>Construct a profile from its intervals. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Intervals are sorted by start epoch before validation. Intervals may touch (one ending exactly when the next starts) but not overlap.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>intervals</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The thrust intervals, in any order </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If an interval ends before it starts, has a negative acceleration, or has a direction whose norm differs from one by more than 1e-9, or if any two intervals overlap </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="66" column="14" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.cpp" bodystart="37" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ThrustProfile_1a7ad1da7d4768f6b9b21b027b95a9ce6a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::vector&lt; <ref refid="structastrea_1_1astro_1_1ThrustInterval" kindref="compound">ThrustInterval</ref> &gt; &amp;</type>
+        <definition>const std::vector&lt; ThrustInterval &gt; &amp; astrea::astro::ThrustProfile::get_intervals</definition>
+        <argsstring>() const</argsstring>
+        <name>get_intervals</name>
+        <qualifiedname>astrea::astro::ThrustProfile::get_intervals</qualifiedname>
+        <briefdescription>
+<para>Get the intervals, sorted by start epoch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const std::vector&lt;ThrustInterval&gt;&amp; The intervals, sorted by start epoch </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="73" column="23" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" bodystart="73" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ThrustProfile_1acedd781f26c41f046bf8ad808711c672" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::ThrustProfile::is_empty</definition>
+        <argsstring>() const</argsstring>
+        <name>is_empty</name>
+        <qualifiedname>astrea::astro::ThrustProfile::is_empty</qualifiedname>
+        <briefdescription>
+<para>Check whether the profile has no intervals. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>bool True if the profile has no intervals (never thrusts) </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="80" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" bodystart="80" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ThrustProfile_1ac9722d7c1df159b32140f3d73698d683" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="structastrea_1_1astro_1_1ThrustInterval" kindref="compound">ThrustInterval</ref> &gt;</type>
+        <definition>std::optional&lt; ThrustInterval &gt; astrea::astro::ThrustProfile::find_interval_at_epoch</definition>
+        <argsstring>(const Date &amp;epoch) const</argsstring>
+        <name>find_interval_at_epoch</name>
+        <qualifiedname>astrea::astro::ThrustProfile::find_interval_at_epoch</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
+        </param>
+        <briefdescription>
+<para>Find the interval containing an epoch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Start and end epochs are inclusive; when two intervals share an edge, the earlier interval is returned.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch to look up </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::optional&lt;ThrustInterval&gt; The interval containing the epoch, or std::nullopt if there is none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="90" column="19" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.cpp" bodystart="63" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ThrustProfile_1a3a90c398537f8f71fd1ae55537e1bf02" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="typedefs_8hpp_1ad23593491257b5542446e9e44c10af44" kindref="member">AccelerationVector</ref>&lt; frames::dynamic::ric &gt;</type>
+        <definition>AccelerationVector&lt; frames::dynamic::ric &gt; astrea::astro::ThrustProfile::get_acceleration_at_epoch</definition>
+        <argsstring>(const Date &amp;epoch) const</argsstring>
+        <name>get_acceleration_at_epoch</name>
+        <qualifiedname>astrea::astro::ThrustProfile::get_acceleration_at_epoch</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
+        </param>
+        <briefdescription>
+<para>Get the thrust acceleration in the local RIC frame at an epoch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch at which to evaluate the profile </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="typedefs_8hpp_1ad23593491257b5542446e9e44c10af44" kindref="member">AccelerationVector&lt;frames::dynamic::ric&gt;</ref> The thrust acceleration in the local RIC frame, or a zero vector if the epoch is outside every interval </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="99" column="24" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.cpp" bodystart="72" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ThrustProfile_1af77e18bc8fdb59f0f1825a492d567134" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Velocity</type>
+        <definition>Velocity astrea::astro::ThrustProfile::get_total_delta_v</definition>
+        <argsstring>() const</argsstring>
+        <name>get_total_delta_v</name>
+        <qualifiedname>astrea::astro::ThrustProfile::get_total_delta_v</qualifiedname>
+        <briefdescription>
+<para>Get the delta-v delivered by the whole profile. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Computed as the sum of acceleration magnitude times duration over all intervals; mass depletion is ignored.</para>
+<para><simplesect kind="return"><para>Velocity The total delta-v of the profile </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="108" column="14" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.cpp" bodystart="79" bodyend="86"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A time-ordered set of non-overlapping constant-thrust intervals; no thrust outside them. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="49" column="1" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" bodystart="49" bodyend="112"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1ThrustProfile_1abf206da231c3dd8d4933586c7bb6727c" prot="private" virt="non-virtual"><scope>astrea::astro::ThrustProfile</scope><name>_intervals</name></member>
+      <member refid="classastrea_1_1astro_1_1ThrustProfile_1ac9722d7c1df159b32140f3d73698d683" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustProfile</scope><name>find_interval_at_epoch</name></member>
+      <member refid="classastrea_1_1astro_1_1ThrustProfile_1a3a90c398537f8f71fd1ae55537e1bf02" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustProfile</scope><name>get_acceleration_at_epoch</name></member>
+      <member refid="classastrea_1_1astro_1_1ThrustProfile_1a7ad1da7d4768f6b9b21b027b95a9ce6a" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustProfile</scope><name>get_intervals</name></member>
+      <member refid="classastrea_1_1astro_1_1ThrustProfile_1af77e18bc8fdb59f0f1825a492d567134" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustProfile</scope><name>get_total_delta_v</name></member>
+      <member refid="classastrea_1_1astro_1_1ThrustProfile_1acedd781f26c41f046bf8ad808711c672" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustProfile</scope><name>is_empty</name></member>
+      <member refid="classastrea_1_1astro_1_1ThrustProfile_1a76415bb56e9b3e5bf61c9a34d31b1134" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustProfile</scope><name>ThrustProfile</name></member>
+      <member refid="classastrea_1_1astro_1_1ThrustProfile_1a2af4bdfd3acb92222752232e9f2b8947" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustProfile</scope><name>ThrustProfile</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

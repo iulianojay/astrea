@@ -1,0 +1,212 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1MeanElementHistory" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::MeanElementHistory</compoundname>
+    <includes refid="MeanElementHistory_8hpp" local="no">MeanElementHistory.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementHistory_1aded94643fe25cd8dea3c189a4d723fc2" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &gt;</type>
+        <definition>std::vector&lt;MeanElementSet&gt; astrea::astro::MeanElementHistory::_sets</definition>
+        <argsstring></argsstring>
+        <name>_sets</name>
+        <qualifiedname>astrea::astro::MeanElementHistory::_sets</qualifiedname>
+        <briefdescription>
+<para>The sets, in increasing epoch order. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementHistory.hpp" line="83" column="17" bodyfile="astrea/astro/astro/state/MeanElementHistory.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementHistory_1a7208319a52c02c2c019f9a28f195c31a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::vector&lt; <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &gt; &amp;</type>
+        <definition>const std::vector&lt; MeanElementSet &gt; &amp; astrea::astro::MeanElementHistory::get_sets</definition>
+        <argsstring>() const</argsstring>
+        <name>get_sets</name>
+        <qualifiedname>astrea::astro::MeanElementHistory::get_sets</qualifiedname>
+        <briefdescription>
+<para>Get every recorded set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const std::vector&lt;MeanElementSet&gt;&amp; The sets, in increasing epoch order </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementHistory.hpp" line="39" column="23" bodyfile="astrea/astro/astro/state/MeanElementHistory.hpp" bodystart="39" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementHistory_1aafa4c0a21ffbe5fb67dca98db9976c4c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+        <definition>const MeanElementSet &amp; astrea::astro::MeanElementHistory::get_first</definition>
+        <argsstring>() const</argsstring>
+        <name>get_first</name>
+        <qualifiedname>astrea::astro::MeanElementHistory::get_first</qualifiedname>
+        <briefdescription>
+<para>Get the first recorded set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref>&amp; The earliest set </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::out_of_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the history is empty </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementHistory.hpp" line="47" column="26" bodyfile="astrea/astro/astro/state/MeanElementHistory.cpp" bodystart="22" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementHistory_1a24838a7899df1bc418d18ce0d9ab49e6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+        <definition>const MeanElementSet &amp; astrea::astro::MeanElementHistory::get_last</definition>
+        <argsstring>() const</argsstring>
+        <name>get_last</name>
+        <qualifiedname>astrea::astro::MeanElementHistory::get_last</qualifiedname>
+        <briefdescription>
+<para>Get the last recorded set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref>&amp; The latest set </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::out_of_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the history is empty </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementHistory.hpp" line="55" column="26" bodyfile="astrea/astro/astro/state/MeanElementHistory.cpp" bodystart="28" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementHistory_1ad7b8315789771194e0a905ac1f231be4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref></type>
+        <definition>MeanElementSet astrea::astro::MeanElementHistory::get_set_at</definition>
+        <argsstring>(const Date &amp;epoch) const</argsstring>
+        <name>get_set_at</name>
+        <qualifiedname>astrea::astro::MeanElementHistory::get_set_at</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
+        </param>
+        <briefdescription>
+<para>Interpolate the mean elements at an epoch (linearly between neighbouring sets). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The mean longitude is unwrapped by integration, so linear interpolation is continuous across orbits.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> The interpolated set </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::out_of_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the epoch is outside the history </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementHistory.hpp" line="66" column="20" bodyfile="astrea/astro/astro/state/MeanElementHistory.cpp" bodystart="34" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementHistory_1af4e609119f93f0d777205a011a71939b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::MeanElementHistory::append</definition>
+        <argsstring>(const MeanElementSet &amp;set)</argsstring>
+        <name>append</name>
+        <qualifiedname>astrea::astro::MeanElementHistory::append</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set</declname>
+        </param>
+        <briefdescription>
+<para>Add a set after the last one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>set</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementHistory.hpp" line="73" column="10" bodyfile="astrea/astro/astro/state/MeanElementHistory.hpp" bodystart="73" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementHistory_1a851afef4cb30c8e23247d5bef69dc419" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::MeanElementHistory::prepend</definition>
+        <argsstring>(const MeanElementSet &amp;set)</argsstring>
+        <name>prepend</name>
+        <qualifiedname>astrea::astro::MeanElementHistory::prepend</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set</declname>
+        </param>
+        <briefdescription>
+<para>Add a set before the first one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>set</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementHistory.hpp" line="80" column="10" bodyfile="astrea/astro/astro/state/MeanElementHistory.hpp" bodystart="80" bodyend="80"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Mean element sets in increasing epoch order, from a <ref refid="classastrea_1_1astro_1_1MeanElementIntegrator" kindref="compound">MeanElementIntegrator</ref>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/MeanElementHistory.hpp" line="32" column="1" bodyfile="astrea/astro/astro/state/MeanElementHistory.hpp" bodystart="32" bodyend="84"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1MeanElementHistory_1aded94643fe25cd8dea3c189a4d723fc2" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementHistory</scope><name>_sets</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementHistory_1af4e609119f93f0d777205a011a71939b" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementHistory</scope><name>append</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementHistory_1aafa4c0a21ffbe5fb67dca98db9976c4c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementHistory</scope><name>get_first</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementHistory_1a24838a7899df1bc418d18ce0d9ab49e6" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementHistory</scope><name>get_last</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementHistory_1ad7b8315789771194e0a905ac1f231be4" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementHistory</scope><name>get_set_at</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementHistory_1a7208319a52c02c2c019f9a28f195c31a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementHistory</scope><name>get_sets</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementHistory_1a851afef4cb30c8e23247d5bef69dc419" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementHistory</scope><name>prepend</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

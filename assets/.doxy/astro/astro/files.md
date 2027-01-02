@@ -62,15 +62,22 @@ Here is a list of all files with brief descriptions:
                     * **file** [**Thruster.cpp**](Thruster_8cpp.md)     
                     * **file** [**Thruster.hpp**](Thruster_8hpp.md) _Thruster class definition for astrea access platform._     
                 * **dir** [**vehicles**](dir_6209fec1d31cfd277683fcd634983a45.md)     
+                    * **file** [**ArcThrustVehicle.cpp**](ArcThrustVehicle_8cpp.md)     
+                    * **file** [**ArcThrustVehicle.hpp**](ArcThrustVehicle_8hpp.md) _A spacecraft that thrusts in arcs fixed to positions on its orbit (nodes, antinodes, apses)._     
                     * **file** [**NullVehicle.cpp**](NullVehicle_8cpp.md)     
                     * **file** [**NullVehicle.hpp**](NullVehicle_8hpp.md) _A class representing a null vehicle in the astrea astro platform._     
+                    * **file** [**ProfiledThrustVehicle.cpp**](ProfiledThrustVehicle_8cpp.md)     
+                    * **file** [**ProfiledThrustVehicle.hpp**](ProfiledThrustVehicle_8hpp.md) _A spacecraft that flies a piecewise-constant thrust profile._     
                     * **file** [**Spacecraft.cpp**](Spacecraft_8cpp.md)     
                     * **file** [**Spacecraft.hpp**](Spacecraft_8hpp.md) _A class representing a spacecraft in the astrea astro platform._     
+                    * **file** [**ThrustProfile.cpp**](ThrustProfile_8cpp.md)     
+                    * **file** [**ThrustProfile.hpp**](ThrustProfile_8hpp.md) _A piecewise-constant thrust-acceleration profile expressed in the local orbital (RIC) frame._     
             * **dir** [**propagation**](dir_55ae0edd352c6621ebfa1115f28a0fff.md)     
                 * **dir** [**analytic**](dir_0032edd3690e3836975e7dd677ed5fa8.md)     
                     * **file** [**LambertSolver.cpp**](LambertSolver_8cpp.md)     
                     * **file** [**LambertSolver.hpp**](LambertSolver_8hpp.md) _This file defines the LambertSolver class, which provides methods for solving Lambert's problem._     
                 * **dir** [**equations\_of\_motion**](dir_0a1395a4617b025941a2198784f446c5.md)     
+                    * **file** [**AveragedEquationsOfMotion.hpp**](AveragedEquationsOfMotion_8hpp.md) _Orbit-averaged (secular and long-period) equations of motion for mean elements._     
                     * **file** [**CircularRestrictedThreeBodyProblem.cpp**](CircularRestrictedThreeBodyProblem_8cpp.md)     
                     * **file** [**CircularRestrictedThreeBodyProblem.hpp**](CircularRestrictedThreeBodyProblem_8hpp.md) _Header file for the Circular Restricted Three-Body Problem equations of motion class._     
                     * **file** [**CowellsMethod.cpp**](CowellsMethod_8cpp.md)     
@@ -83,6 +90,8 @@ Here is a list of all files with brief descriptions:
                     * **file** [**J2MeanVop.hpp**](J2MeanVop_8hpp.md) _Header file for the J2 Mean VOP equations of motion class._     
                     * **file** [**KeplerianVop.cpp**](KeplerianVop_8cpp.md)     
                     * **file** [**KeplerianVop.hpp**](KeplerianVop_8hpp.md) _Header file for the Keplerian VOP equations of motion class._     
+                    * **file** [**NumericallyAveragedEquationsOfMotion.cpp**](NumericallyAveragedEquationsOfMotion_8cpp.md)     
+                    * **file** [**NumericallyAveragedEquationsOfMotion.hpp**](NumericallyAveragedEquationsOfMotion_8hpp.md) _First-order averaged equations of motion of any force model, by quadrature over the mean longitude._     
                     * **file** [**TwoBody.cpp**](TwoBody_8cpp.md)     
                     * **file** [**TwoBody.hpp**](TwoBody_8hpp.md) _Header file for the Two Body equations of motion class._     
                 * **dir** [**event\_detection**](dir_283e5a6c8e70b5075f630fb83b6454d7.md)     
@@ -136,9 +145,16 @@ Here is a list of all files with brief descriptions:
                 * **dir** [**numerical**](dir_89452d20321c19f5539a283cd906a79c.md)     
                     * **file** [**Integrator.cpp**](Integrator_8cpp.md)     
                     * **file** [**Integrator.hpp**](Integrator_8hpp.md) _Numerical integrator for orbital mechanics propagation._     
+                    * **file** [**MeanElementIntegrator.cpp**](MeanElementIntegrator_8cpp.md)     
+                    * **file** [**MeanElementIntegrator.hpp**](MeanElementIntegrator_8hpp.md) _Integrator for mean (orbit-averaged) element sets._     
+                    * **file** [**RungeKuttaIntegrator.hpp**](RungeKuttaIntegrator_8hpp.md) _Adaptive Runge-Kutta stepping shared by every astro integrator._     
                     * **file** [**StepWatcher.hpp**](StepWatcher_8hpp.md) _Step watcher for numerical integrator in orbital mechanics propagation._     
                     * **file** [**butcher\_tableau.hpp**](butcher__tableau_8hpp.md) _Constants for Runge-Kutta methods used in numerical integration._     
             * **dir** [**state**](dir_cf1a4d8122645f8636e977da512a043c.md)     
+                * **file** [**MeanElementHistory.cpp**](MeanElementHistory_8cpp.md)     
+                * **file** [**MeanElementHistory.hpp**](MeanElementHistory_8hpp.md) _A time-ordered history of mean element sets._     
+                * **file** [**MeanElementSet.cpp**](MeanElementSet_8cpp.md)     
+                * **file** [**MeanElementSet.hpp**](MeanElementSet_8hpp.md) _Mean (orbit-averaged) elements at an epoch, the value integrated by MeanElementIntegrator._     
                 * **file** [**State.cpp**](State_8cpp.md)     
                 * **file** [**State.hpp**](State_8hpp.md) _Class representing the state of an astronomical object._     
                 * **file** [**StateHistory.cpp**](StateHistory_8cpp.md)     
@@ -194,6 +210,8 @@ Here is a list of all files with brief descriptions:
                     * **file** [**MeanNonsingular.ipp**](MeanNonsingular_8ipp.md)     
                     * **file** [**MeanPoincare.hpp**](MeanPoincare_8hpp.md) _This file defines the MeanPoincare class and its associated methods._     
                     * **file** [**MeanPoincare.ipp**](MeanPoincare_8ipp.md)     
+                    * **file** [**mean\_element\_averaging.cpp**](mean__element__averaging_8cpp.md)     
+                    * **file** [**mean\_element\_averaging.hpp**](mean__element__averaging_8hpp.md) _Mean elements of a state, by averaging its trajectory under the caller's own dynamics._     
                     * **file** [**mean\_element\_conversions.hpp**](mean__element__conversions_8hpp.md) _Conversions between osculating and mean Keplerian elements._     
                     * **file** [**mean\_element\_utilities.hpp**](mean__element__utilities_8hpp.md) _Utilities for working with mean element theories._     
                 * **dir** [**orbital\_data\_formats**](dir_dce17fbadb9e43f0864b0608daddb5e0.md)     
@@ -210,6 +228,8 @@ Here is a list of all files with brief descriptions:
                     * **file** [**Keplerian.ipp**](Keplerian_8ipp.md)     
                     * **file** [**OrbitalElements.cpp**](OrbitalElements_8cpp.md)     
                     * **file** [**OrbitalElements.hpp**](OrbitalElements_8hpp.md) _This file defines the OrbitalElements class and its associated methods._     
+                    * **file** [**OsculatingDsstCoordinates.hpp**](OsculatingDsstCoordinates_8hpp.md) _An osculating state written in the nonsingular DSST equinoctial coordinates (a, h, k, p, q, lambda)._     
+                    * **file** [**OsculatingDsstCoordinates.ipp**](OsculatingDsstCoordinates_8ipp.md)     
                     * **dir** [**partials**](dir_6f6b40a278ff4f9abf28192f767d3b6f.md)     
                         * **file** [**CartesianPartial.hpp**](CartesianPartial_8hpp.md) _This file defines the CartesianPartial class and its associated methods._     
                         * **file** [**EquinoctialPartial.hpp**](EquinoctialPartial_8hpp.md) _This file defines the EquinoctialPartial class and its associated methods._     

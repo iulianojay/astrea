@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1StepEventOutcome" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::StepEventOutcome</compoundname>
+    <includes refid="RungeKuttaIntegrator_8hpp" local="no">RungeKuttaIntegrator.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1StepEventOutcome_1ae8223a0b83961a5e45fd857a43f51b84" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::StepEventOutcome::isTerminal</definition>
+        <argsstring></argsstring>
+        <name>isTerminal</name>
+        <qualifiedname>astrea::astro::StepEventOutcome::isTerminal</qualifiedname>
+        <briefdescription>
+<para>Stop integrating. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="69" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1StepEventOutcome_1a3f0858def14bbaf410c01d3f8a99b9e1" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::StepEventOutcome::eventTriggered</definition>
+        <argsstring></argsstring>
+        <name>eventTriggered</name>
+        <qualifiedname>astrea::astro::StepEventOutcome::eventTriggered</qualifiedname>
+        <briefdescription>
+<para>An event changed the integrated value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="70" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>What an integrator&apos;s event hook reports before each step. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="68" column="1" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="68" bodyend="71"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1StepEventOutcome_1a3f0858def14bbaf410c01d3f8a99b9e1" prot="public" virt="non-virtual"><scope>astrea::astro::StepEventOutcome</scope><name>eventTriggered</name></member>
+      <member refid="structastrea_1_1astro_1_1StepEventOutcome_1ae8223a0b83961a5e45fd857a43f51b84" prot="public" virt="non-virtual"><scope>astrea::astro::StepEventOutcome</scope><name>isTerminal</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -14,6 +14,7 @@ _Utility header to include all orbital element headers._ [More...](#detailed-des
 * `#include <astro/state/orbital_elements/Equinoctial.hpp>`
 * `#include <astro/state/orbital_elements/Keplerian.hpp>`
 * `#include <astro/state/orbital_elements/OrbitalElements.hpp>`
+* `#include <astro/state/orbital_elements/OsculatingDsstCoordinates.hpp>`
 
 
 

@@ -3,6 +3,8 @@
   <compounddef id="classastrea_1_1astro_1_1Spacecraft" kind="class" language="C++" prot="public">
     <compoundname>astrea::astro::Spacecraft</compoundname>
     <basecompoundref refid="classastrea_1_1astro_1_1PayloadPlatform" prot="public" virt="non-virtual">astrea::astro::PayloadPlatform&lt; Thruster &gt;</basecompoundref>
+    <derivedcompoundref refid="classastrea_1_1astro_1_1ArcThrustVehicle" prot="public" virt="non-virtual">astrea::astro::ArcThrustVehicle</derivedcompoundref>
+    <derivedcompoundref refid="classastrea_1_1astro_1_1ProfiledThrustVehicle" prot="public" virt="non-virtual">astrea::astro::ProfiledThrustVehicle</derivedcompoundref>
     <includes refid="Spacecraft_8hpp" local="no">Spacecraft.hpp</includes>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classastrea_1_1astro_1_1Spacecraft_1a9d2c03455fc32c5fe8f9eb3ccacd7342" prot="public" static="yes" constexpr="yes" mutable="no">
@@ -1102,6 +1104,18 @@
       <node id="2">
         <label>ThrusterPlatform</label>
         <link refid="classastrea_1_1astro_1_1PayloadPlatform"/>
+      </node>
+      <node id="3">
+        <label>astrea::astro::ArcThrustVehicle</label>
+        <link refid="classastrea_1_1astro_1_1ArcThrustVehicle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>astrea::astro::ProfiledThrustVehicle</label>
+        <link refid="classastrea_1_1astro_1_1ProfiledThrustVehicle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
       </node>
       <node id="1">
         <label>astrea::astro::Spacecraft</label>

@@ -121,6 +121,13 @@
   <compound refid="structastrea_1_1astro_1_1detail_1_1apply__template_3_01T_00_01std_1_1tuple_3_01Frames_8_8_8_01_4_01_4" kind="struct"><name>astrea::astro::detail::apply_template&lt; T, std::tuple&lt; Frames... &gt; &gt;</name>
     <member refid="structastrea_1_1astro_1_1detail_1_1apply__template_3_01T_00_01std_1_1tuple_3_01Frames_8_8_8_01_4_01_4_1a9a62c77306000d10a52993879f0a8b48" kind="typedef"><name>type</name></member>
   </compound>
+  <compound refid="classastrea_1_1astro_1_1ArcThrustVehicle" kind="class"><name>astrea::astro::ArcThrustVehicle</name>
+    <member refid="classastrea_1_1astro_1_1ArcThrustVehicle_1adc089a0dd7e54ebed0a05ea0b4f18c88" kind="variable"><name>_arcs</name></member>
+    <member refid="classastrea_1_1astro_1_1ArcThrustVehicle_1a8feb47013b6f506a83960a6b91f4cace" kind="function"><name>ArcThrustVehicle</name></member>
+    <member refid="classastrea_1_1astro_1_1ArcThrustVehicle_1aa4dae32dfb58761072a3f5e9d557d766" kind="function"><name>ArcThrustVehicle</name></member>
+    <member refid="classastrea_1_1astro_1_1ArcThrustVehicle_1a83ad9c0298e6049afc4c3f943b3ce833" kind="function"><name>get_control_authority</name></member>
+    <member refid="classastrea_1_1astro_1_1ArcThrustVehicle_1a15edb356077e2fc0bbc1034aff4f09d1" kind="function"><name>get_arcs</name></member>
+  </compound>
   <compound refid="classastrea_1_1astro_1_1AtmosphericForce" kind="class"><name>astrea::astro::AtmosphericForce</name>
     <member refid="classastrea_1_1astro_1_1AtmosphericForce_1ab3bede754fa54045f537869d70542b36" kind="variable"><name>center</name></member>
     <member refid="classastrea_1_1astro_1_1AtmosphericForce_1a0cb44bfe68983492e3a9a35b9c9924b3" kind="function"><name>AtmosphericForce</name></member>
@@ -161,6 +168,11 @@
     <member refid="classastrea_1_1astro_1_1AttitudePartials_1a4d9494816e54831bce376114eaf00a50" kind="function"><name>AttitudePartials</name></member>
     <member refid="classastrea_1_1astro_1_1AttitudePartials_1a0bc26dac6d3772721ede54980c782dd2" kind="function"><name>operator*</name></member>
     <member refid="classastrea_1_1astro_1_1AttitudePartials_1a08480fe7ba207b6afb77d7bb44d9e83c" kind="function"><name>force_to_double_vector</name></member>
+  </compound>
+  <compound refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion" kind="class"><name>astrea::astro::AveragedEquationsOfMotion</name>
+    <member refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion_1a145b421653c6e51299ca6ef00bde0ca0" kind="function"><name>~AveragedEquationsOfMotion</name></member>
+    <member refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion_1aef4d763dddcc8b1513b10c77594efea3" kind="function"><name>compute_rates</name></member>
+    <member refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion_1a096d70ee026a8eef28cd0a2646d1aecc" kind="function"><name>clone</name></member>
   </compound>
   <compound refid="structastrea_1_1astro_1_1Axis" kind="struct"><name>astrea::astro::Axis</name>
   </compound>
@@ -239,6 +251,7 @@
     <member refid="classastrea_1_1astro_1_1Cartesian_1a0ab515eb03e679dd1cc0e6b736ad96d4" kind="function"><name>Cartesian</name></member>
     <member refid="classastrea_1_1astro_1_1Cartesian_1a190f34d71f3267f3ccf990ed06dcafb6" kind="function"><name>Cartesian</name></member>
     <member refid="classastrea_1_1astro_1_1Cartesian_1afe4981d90bcd21b84a6e5dfe639c5e9e" kind="function"><name>Cartesian</name></member>
+    <member refid="classastrea_1_1astro_1_1Cartesian_1accdc1407dd923da4d5867b56b35a3941" kind="function"><name>Cartesian</name></member>
     <member refid="classastrea_1_1astro_1_1Cartesian_1a99912d196b21bbca2481aa25569c9425" kind="function"><name>~Cartesian</name></member>
     <member refid="classastrea_1_1astro_1_1Cartesian_1ac5bf5bf703e5162a717e722ea7a2d484" kind="function"><name>operator+</name></member>
     <member refid="classastrea_1_1astro_1_1Cartesian_1a5bb18126cd23e4e65135b8357b995cad" kind="function"><name>operator+</name></member>
@@ -387,6 +400,7 @@
     <member refid="classastrea_1_1astro_1_1CircularRestrictedThreeBodyProblem_1aab9ae4c35ddbb00ef9c9c01ef077903c" kind="function"><name>~CircularRestrictedThreeBodyProblem</name></member>
     <member refid="classastrea_1_1astro_1_1CircularRestrictedThreeBodyProblem_1a041ee1ac9f52822003ff5a8ba09a4403" kind="function"><name>compute_dynamics</name></member>
     <member refid="classastrea_1_1astro_1_1CircularRestrictedThreeBodyProblem_1a84d2303e051a66570422c075f94bc1a1" kind="function"><name>get_expected_set_id</name></member>
+    <member refid="classastrea_1_1astro_1_1CircularRestrictedThreeBodyProblem_1aae178fa2e1a6330bf3090dbacb7b6bef" kind="function"><name>clone</name></member>
   </compound>
   <compound refid="classastrea_1_1astro_1_1Constellation" kind="class"><name>astrea::astro::Constellation</name>
     <member refid="classastrea_1_1astro_1_1Constellation_1a1a9a06dc66c5102bad51d3eced88a7e3" kind="typedef"><name>iterator</name></member>
@@ -531,6 +545,7 @@
     <member refid="classastrea_1_1astro_1_1CovarianceRateBase_1a23c287a74753d5db881068a55f48109d" kind="variable"><name>frame</name></member>
   </compound>
   <compound refid="classastrea_1_1astro_1_1CowellsMethod" kind="class"><name>astrea::astro::CowellsMethod</name>
+    <member refid="classastrea_1_1astro_1_1CowellsMethod_1aa9cabaa307f065c24387d83d34421fc4" kind="function"><name>CowellsMethod</name></member>
     <member refid="classastrea_1_1astro_1_1CowellsMethod_1a3d7c3579e9c9bf7cd9a3dc4e98055912" kind="function"><name>CowellsMethod</name></member>
     <member refid="classastrea_1_1astro_1_1CowellsMethod_1a2d3b8affc812217f7a12c27d09d57304" kind="function"><name>~CowellsMethod</name></member>
     <member refid="classastrea_1_1astro_1_1CowellsMethod_1a796dd2eb6fc6588c65c3749aa5b8d908" kind="function"><name>compute_dynamics</name></member>
@@ -560,7 +575,8 @@
     <member refid="classastrea_1_1astro_1_1Cylindrical_1a028f24443b85e582e6a7ac64b56d322c" kind="function"><name>to_body_fixed</name></member>
   </compound>
   <compound refid="classastrea_1_1astro_1_1Date" kind="class"><name>astrea::astro::Date</name>
-    <member refid="classastrea_1_1astro_1_1Date_1a71354c81079f8c9bda3cd2e07eb605b6" kind="variable"><name>_julianDate</name></member>
+    <member refid="classastrea_1_1astro_1_1Date_1af1734cd05616081fc2ffa7de33eea89f" kind="typedef"><name>DurationSinceJ2000</name></member>
+    <member refid="classastrea_1_1astro_1_1Date_1a7ed5ffeb637c150691c777629f067d45" kind="variable"><name>_sinceJ2000</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1a4c1f027bd347ffe5e447054efb1c3309" kind="friend"><name>operator&lt;&lt;</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1a7e4fade3a230c81386234f545a4ceaf8" kind="function"><name>Date</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1a73b16cef86ae412c83b7f01929b2630b" kind="function"><name>Date</name></member>
@@ -572,7 +588,7 @@
     <member refid="classastrea_1_1astro_1_1Date_1ac3f4158a8673ba911d34fd85d03bb287" kind="function"><name>operator-</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1aa2bb5cc6b42df1259916f576dad32cd4" kind="function"><name>operator&lt;=&gt;</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1aa72475e1cb6f308b11ef807fbb8d40d0" kind="function"><name>operator==</name></member>
-    <member refid="classastrea_1_1astro_1_1Date_1afe51751712057407887112432198cf83" kind="function"><name>jd</name></member>
+    <member refid="classastrea_1_1astro_1_1Date_1a4ec061d0727d9dcd895e1b68ad6fb84b" kind="function"><name>jd</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1a659ccad2be4223ab4f0a377b6de1802a" kind="function"><name>jdn</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1ae8aa1f8a7833ed51c68d0826c7bfbefe" kind="function"><name>seconds_in_local_day</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1a730e88bef182417b50a7b57702f3dde5" kind="function"><name>year_month_day</name></member>
@@ -592,6 +608,8 @@
     <member refid="classastrea_1_1astro_1_1Date_1ac452455e9e5913ee9448fd7458161fd8" kind="function"><name>gmst</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1a3371711618a49be5c247b198fb17d26d" kind="function"><name>body_sidereal_time</name></member>
     <member refid="classastrea_1_1astro_1_1Date_1a765df1b0db6751bd51efb2f00d0feced" kind="function"><name>now</name></member>
+    <member refid="classastrea_1_1astro_1_1Date_1a9c21f9e517bdfb9c108a0356d161c711" kind="function"><name>get_system_time</name></member>
+    <member refid="classastrea_1_1astro_1_1Date_1a30b98e1c443ff2f002c5b5889be1c29c" kind="function"><name>parse_epoch_since_j2000</name></member>
   </compound>
   <compound refid="structastrea_1_1astro_1_1DcmInterface" kind="struct"><name>astrea::astro::DcmInterface</name>
     <member refid="structastrea_1_1astro_1_1DcmInterface_1ac709f8b30d93af6cc4dd125d438bd509" kind="friend"><name>DcmInterface</name></member>
@@ -871,8 +889,13 @@
     <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1aea36da74255af4b27fb2a2d76a070183" kind="friend"><name>operator&lt;&lt;</name></member>
     <member refid="classastrea_1_1astro_1_1EquinoctialPartial_1a27a81a3975bcdb2e9a7a1c08831f1c80" kind="function"><name>EquinoctialPartial</name></member>
   </compound>
+  <compound refid="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane" kind="struct"><name>astrea::astro::detail::EquinoctialPlane</name>
+    <member refid="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane_1a8bdece07c56b5f06a929cd5a345086d5" kind="variable"><name>f</name></member>
+    <member refid="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane_1afb560d2a34579cb91c343ee07aadf2f0" kind="variable"><name>g</name></member>
+  </compound>
   <compound refid="classastrea_1_1astro_1_1EquinoctialVop" kind="class"><name>astrea::astro::EquinoctialVop</name>
     <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a3d592a71a7e6407e9e058984543dc64c" kind="variable"><name>checkTol</name></member>
+    <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a2fff23147a5c03c3c42a03278da9f6cf" kind="function"><name>EquinoctialVop</name></member>
     <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a84a7175e292f8590c9b462b2258d4703" kind="function"><name>EquinoctialVop</name></member>
     <member refid="classastrea_1_1astro_1_1EquinoctialVop_1aa94667f60c270e8a1a5a43ef63dbeea5" kind="function"><name>~EquinoctialVop</name></member>
     <member refid="classastrea_1_1astro_1_1EquinoctialVop_1a0461ca48063861fe8af119b969551b8a" kind="function"><name>compute_dynamics</name></member>
@@ -1319,42 +1342,21 @@
     <member refid="classastrea_1_1astro_1_1InertiaTensor_1a631f2f277e9dc2e21ca37696b3e39ffe" kind="function"><name>inverse_multiply</name></member>
   </compound>
   <compound refid="classastrea_1_1astro_1_1Integrator" kind="class"><name>astrea::astro::Integrator</name>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a212933584fc73996ecfe2d42f757aa1f" kind="variable"><name>_ABS_TOL</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a9425438113f61ab9850c1e01fbf92b07" kind="variable"><name>_REL_TOL</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ad7255ba89c9a0ab84c423b4f8c7c1180" kind="variable"><name>_EPSILON</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a28f287500e28c9bdfc454c7d176fcf01" kind="variable"><name>_MIN_ERROR_TO_CATCH</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a531b3f81a368ea21b734557f2d7fec2c" kind="variable"><name>_MIN_ERROR_STEP_FACTOR</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a1a39d58c9c18a0003c38824efe7a7864" kind="variable"><name>_MIN_REL_STEP_SIZE</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ad75c178a49cd7841abb275382915f1a1" kind="variable"><name>_iteration</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1aa68f4ebb1c89a63c4698ac0f43b5b0d9" kind="variable"><name>_variableStepIteration</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a4fc5cc44ea4e30002a392eadaa7b932b" kind="variable"><name>_MAX_ITER</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ae514b913c749e20fd553842c2ec3f267" kind="variable"><name>_MAX_VAR_STEP_ITER</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a804460a3f48442b71216e6e3ecaf7807" kind="variable"><name>_functionEvaluations</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a9bb9b87851f320bcc0f5aace235f3782" kind="variable"><name>_timeStepPrevious</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ad43a44bc3387bf4bfabd9e61f455d782" kind="variable"><name>_epoch0</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1acec010f084773118f3564bbc0d18c406" kind="variable"><name>_maxErrorPrevious</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ae9d820894ab9908193ce291cd23c7c94" kind="variable"><name>_nStages</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a7ea81bb72e984fd7c15057db3be7f17f" kind="variable"><name>_a</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a07f7a4143e74d0b1dd7d85f0672f7cea" kind="variable"><name>_b</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a1fa90ee2d5b81498ecdbbac278b8e6d6" kind="variable"><name>_bhat</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1af0cd05f6335a9ee3145dcc3ee5922047" kind="variable"><name>_db</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a27e5fe9521c19597fbc631957d284394" kind="variable"><name>_c</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a9c1264de674c55286289f36ede4c3b3e" kind="variable"><name>_kMatrix</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a3f4a4659293a498426d751ecbcbb19f7" kind="variable"><name>_YFinalPrevious</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a9754ec5a0c98541813114c99323915cd" kind="variable"><name>_timeStepInitial</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1ad2f55be171a7b106317a6ac8d3d05f01" kind="friend"><name>RungeKuttaIntegrator&lt; Integrator, State, StatePartial &gt;</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1a3f20e706b10adf621782251e86f67acc" kind="variable"><name>_store</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ac90c26b3cd40a6aeb5e11a66aa5f748b" kind="variable"><name>_stepMethod</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1acda422ca2266a82068004061b78e9943" kind="variable"><name>_eom</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1aa43a98abb17b8e6d9ec4bb40bad383a8" kind="variable"><name>_useFixedStep</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a501d6072d106029e6dbe36558ccba0e2" kind="variable"><name>_fixedTimeStep</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1a5b3a780c3db736c4ff5da76a94d2de21" kind="variable"><name>_eventDetector</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1af63adef3c73c723f9ff9b81be3f9379b" kind="variable"><name>_schedule</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1a91b0b44e4bc63b0ee222dde3d47216f2" kind="variable"><name>_stepWatchers</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1ad080a0c8c366630f930be4077219c68c" kind="variable"><name>_propagateStm</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a89ae88b3bd762740af882a33c1f1e9b5" kind="variable"><name>_MAX_STAGES</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1a286c9ef46c518ac0d02afade074e3d8b" kind="variable"><name>_history</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1add8332fb96d593d770a689b856782578" kind="function"><name>Integrator</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1ac1466e503ec929e06ce4b14dbb36efb5" kind="function"><name>Integrator</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1ac29227b4dff6a38e0b7a6a648a9b98ef" kind="function"><name>~Integrator</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1a019b5408efebeedc8bfda5adafa6c1e6" kind="function"><name>Integrator</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1a5478925a72477d289395fa4eb5765919" kind="function"><name>Integrator</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1ad6dcc205370d35fcf3685440cb3cbead" kind="function"><name>operator=</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1a9a061c0ccdb700407bbcfb400c75a4d8" kind="function"><name>operator=</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1afe06cf703f056ae8da23fcb29cc8a26f" kind="function"><name>propagate</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1a99d756bf79bb9da83832e1b8e049ce7a" kind="function"><name>propagate</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1a1a37c334c1bc3913717ddf9670368814" kind="function"><name>propagate_no_storage</name></member>
@@ -1367,29 +1369,15 @@
     <member refid="classastrea_1_1astro_1_1Integrator_1a1487856b2c390520b9570d7c3e383c0b" kind="function"><name>set_equations_of_motion</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1a07cf13c195b542f2970380c623757787" kind="function"><name>add_step_watcher</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1a0b716ecfb455822affb98628c3c5f4ae" kind="function"><name>clear_watchers</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a0a844a5d4c4746130280ef86e4657302" kind="function"><name>set_abs_tol</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ab54658b5eff7dfdb31fb4c2d6adaf7de" kind="function"><name>set_rel_tol</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1aa4edd3e35bffc993b80c7132bd2b971d" kind="function"><name>set_max_iter</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ac6f7a2702bf49cdf42843e860ea9c462" kind="function"><name>set_step_method</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a24671641fc4be1075b6d7bad22320fc8" kind="function"><name>set_initial_timestep</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a6e3162016aaf966c1e754637644d828b" kind="function"><name>switch_fixed_timestep</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a2f837a883837445a98fff610062f66ab" kind="function"><name>switch_fixed_timestep</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a729bf451aaaebc63e73ce686b7c4cc63" kind="function"><name>set_timestep</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a61fb12be8c2b79f3e163642ca8cc8a08" kind="function"><name>n_func_evals</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1abe46edd58c1d5fd4f4908dd5e81fdd90" kind="function"><name>copy_settings_from</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1a57d599a10dbe44ae2aabb6c6a3088143" kind="function"><name>propagate_impl</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ac76e8ab1c9880ff5d400f54396f22bf2" kind="function"><name>find_state_derivative</name></member>
     <member refid="classastrea_1_1astro_1_1Integrator_1a77e09a2e10aa79267b9657effbd18243" kind="function"><name>setup</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a5daa347d432c5d70826d9427cdf09a47" kind="function"><name>setup_butcher_tableau</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a5b662f1ee9338693f98fea16c4d91105" kind="function"><name>try_step</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a249198973e4bd500c47160bbd313025c" kind="function"><name>find_max_error</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a896462fa9d277884aa3f9c4f337169f3" kind="function"><name>take_fixed_step</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a534b51e4caff3ea64f402427668671c9" kind="function"><name>take_step</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a1e1d4597ea5af7017ef7cb98feb4a8a3" kind="function"><name>check_error</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1a1454ad18c2d389d0b4a1633d1e9cc2b9" kind="function"><name>get_relative_step_size</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1aa0ebbe8a6c676b1c9225eaeb20953465" kind="function"><name>store_final_func_eval</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ad94d65dc0192f4cbe604283f1819be84" kind="function"><name>check_event</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1acd23167ef39a89c9f9e58966be86ac12" kind="function"><name>validate_state_and_time</name></member>
-    <member refid="classastrea_1_1astro_1_1Integrator_1ad5ba6ad3aeab979fc913d3fadb9793b7" kind="function"><name>watch_step</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1ab6ef0eaa4c62493d5321d74c11507800" kind="function"><name>record</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1a6531b6ddae42f8f4131dc5ff0c01fbec" kind="function"><name>evaluate_rate</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1a6cd83a108acb7cb8c0af8455a6abaf47" kind="function"><name>compute_max_error</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1a788f472632d3f4c784cbb9a624af7c35" kind="function"><name>is_valid</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1aa1dc7c6bbf29e3006f28055609c36706" kind="function"><name>check_events</name></member>
+    <member refid="classastrea_1_1astro_1_1Integrator_1ab9a70f768a937b1c8e10511ca6d89e74" kind="function"><name>on_step</name></member>
   </compound>
   <compound refid="structastrea_1_1astro_1_1IntegratorSettings" kind="struct"><name>astrea::astro::IntegratorSettings</name>
     <member refid="structastrea_1_1astro_1_1IntegratorSettings_1ac02b0c02be043e623d377d1557e68619" kind="variable"><name>absTol</name></member>
@@ -1647,6 +1635,7 @@
   <compound refid="classastrea_1_1astro_1_1KeplerianVop" kind="class"><name>astrea::astro::KeplerianVop</name>
     <member refid="classastrea_1_1astro_1_1KeplerianVop_1a247118b792b293482d3b1950fd357353" kind="variable"><name>checkTol</name></member>
     <member refid="classastrea_1_1astro_1_1KeplerianVop_1af88bb2697097f99d2f4bd1502a361bc5" kind="variable"><name>doWarn</name></member>
+    <member refid="classastrea_1_1astro_1_1KeplerianVop_1a917abea171097c8bb70d8584dcfd2b1a" kind="function"><name>KeplerianVop</name></member>
     <member refid="classastrea_1_1astro_1_1KeplerianVop_1a0cfd7b7924a6f08d1eda5f93b638a264" kind="function"><name>KeplerianVop</name></member>
     <member refid="classastrea_1_1astro_1_1KeplerianVop_1afbfadf10ec06652fe20b4a372052d69e" kind="function"><name>~KeplerianVop</name></member>
     <member refid="classastrea_1_1astro_1_1KeplerianVop_1a49e1955be313e89794276b528633bd34" kind="function"><name>compute_dynamics</name></member>
@@ -1739,6 +1728,76 @@
     <member refid="classastrea_1_1astro_1_1MeanDsstEquinoctial_1a88805136c192c3e75af6539baa09de21" kind="function"><name>get_p</name></member>
     <member refid="classastrea_1_1astro_1_1MeanDsstEquinoctial_1a9e279beabbffaefb92b05b462ed985d6" kind="function"><name>get_q</name></member>
     <member refid="classastrea_1_1astro_1_1MeanDsstEquinoctial_1ab797c80e1c928bc0f7f100ce97c62e90" kind="function"><name>get_mean_longitude</name></member>
+  </compound>
+  <compound refid="classastrea_1_1astro_1_1MeanElementHistory" kind="class"><name>astrea::astro::MeanElementHistory</name>
+    <member refid="classastrea_1_1astro_1_1MeanElementHistory_1aded94643fe25cd8dea3c189a4d723fc2" kind="variable"><name>_sets</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementHistory_1a7208319a52c02c2c019f9a28f195c31a" kind="function"><name>get_sets</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementHistory_1aafa4c0a21ffbe5fb67dca98db9976c4c" kind="function"><name>get_first</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementHistory_1a24838a7899df1bc418d18ce0d9ab49e6" kind="function"><name>get_last</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementHistory_1ad7b8315789771194e0a905ac1f231be4" kind="function"><name>get_set_at</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementHistory_1af4e609119f93f0d777205a011a71939b" kind="function"><name>append</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementHistory_1a851afef4cb30c8e23247d5bef69dc419" kind="function"><name>prepend</name></member>
+  </compound>
+  <compound refid="classastrea_1_1astro_1_1MeanElementIntegrator" kind="class"><name>astrea::astro::MeanElementIntegrator</name>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ab1fe4ef9ce21a3674420c822baacc20b" kind="friend"><name>RungeKuttaIntegrator&lt; MeanElementIntegrator, MeanElementSet, MeanElementSetPartial &gt;</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a3a0b79e508c73f2e075c4009159034d3" kind="variable"><name>_eom</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a17354656061709041a56729c22b0df3c" kind="variable"><name>_store</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a0e444133095ca2909be104668b0aa9e7" kind="variable"><name>_history</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aa5ba701ee997ad10cce4957d2fcac746" kind="function"><name>MeanElementIntegrator</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a0a76d52a1298d7c3491f8d73ae3ce27a" kind="function"><name>MeanElementIntegrator</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aaf7fd1ec0454c94e62e93fd594f55d23" kind="function"><name>MeanElementIntegrator</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ab2d01cc1769595ee72f6a8b82b820858" kind="function"><name>MeanElementIntegrator</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a324db9334d81494cfe4c7e49efe3800e" kind="function"><name>operator=</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aeedeb705e07588a2099c2f52489f2c06" kind="function"><name>operator=</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ace8a887f14a72c20e0b5526ac7b09e3f" kind="function"><name>~MeanElementIntegrator</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a80c127c47676744ab192cfd6955b0673" kind="function"><name>set_equations_of_motion</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a4b2ce12f5acfaebabb4829d95a558cae" kind="function"><name>propagate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ada49176a56c73d70d123a73edaf598f9" kind="function"><name>propagate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ad723d28fde2997ef3c6139d36078fb74" kind="function"><name>propagate_no_storage</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a1a8742f6ef281c080842f5e8bc8c014b" kind="function"><name>propagate_impl</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a8f494cd91419f5de502ec17de1f1c285" kind="function"><name>evaluate_rate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a10c3f36556352929e8997761f011e4ca" kind="function"><name>compute_max_error</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a992623e5874b42c51d016d4f47359da0" kind="function"><name>is_valid</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a4073b71b3820b9b395bb66ebd1b28e77" kind="function"><name>check_events</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ad82be371df550d619912bfb08b39aef9" kind="function"><name>on_step</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a9b34ac18b0fce0f051997c58e3305b48" kind="function"><name>record</name></member>
+  </compound>
+  <compound refid="classastrea_1_1astro_1_1MeanElementSet" kind="class"><name>astrea::astro::MeanElementSet</name>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1a03427bf87bc040e776e19de19474bffc" kind="friend"><name>MeanElementSetPartial</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1a8f9d5b99f9c457bfa04c66aaa12fd082" kind="friend"><name>RungeKuttaIntegrator</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1a2ca453f7eb5e9ae6a64533fe251fb539" kind="friend"><name>operator&lt;&lt;</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1a34b8a6ff0660f9e50d7e38a2127b2318" kind="variable"><name>_elements</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1a811c2aa21b7503034e95a3b1b7f99b54" kind="variable"><name>_epoch</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1ad63384365c9553c49e5397f47bb0e93e" kind="function"><name>MeanElementSet</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1a94b1b5f0aead7a62a117020afd138d0a" kind="function"><name>MeanElementSet</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1af511c515fb6244dda1b44a44989f1138" kind="function"><name>get_elements</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1ad5e589e68ca37406e7bf441bc3690e5c" kind="function"><name>get_epoch</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1a3663ab24f5235e3751c11478bb706037" kind="function"><name>set_epoch</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1acc7859ba30a88147f06e0962ed4614b6" kind="function"><name>operator+</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1ae261618ed76f2d61b4a728f734f57d2b" kind="function"><name>operator+=</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1abf43f399aaa167528bcb30b7424b7870" kind="function"><name>operator*</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSet_1a3e6ae775a452ce4e650d044de0dd35e3" kind="function"><name>operator/</name></member>
+  </compound>
+  <compound refid="classastrea_1_1astro_1_1MeanElementSetPartial" kind="class"><name>astrea::astro::MeanElementSetPartial</name>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a7e4f6699190c91277aae02a7d94d4af2" kind="friend"><name>MeanElementSet</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a8f9d5b99f9c457bfa04c66aaa12fd082" kind="friend"><name>RungeKuttaIntegrator</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a1777c0371c85ead277cb7a7445692914" kind="variable"><name>_semimajorRate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a4453f48e85251c5bf0fb85704b0f1d77" kind="variable"><name>_hRate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1aa035d8d804774c851d3de9e10fb57aa8" kind="variable"><name>_kRate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a6a26cf82db33780e241a9968785826c7" kind="variable"><name>_pRate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1afbf013cac0101a10b16c40b7f0574b8d" kind="variable"><name>_qRate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a33fa9b71da4785092d3b0f413b192800" kind="variable"><name>_meanLongitudeRate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a8b7546f1ff9c40b2c9506a335cb7a162" kind="function"><name>MeanElementSetPartial</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a4618c647866ad7064c5fee2a730dd8bb" kind="function"><name>MeanElementSetPartial</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a8c5445eaf635deed2fce2a91497b1484" kind="function"><name>get_semimajor_rate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1ad4e63f9700abcc85592f203199c01294" kind="function"><name>get_h_rate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a1c1339f89382dbd938c947207a263de5" kind="function"><name>get_k_rate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1aacc62977ec74878af52d1b5ceee9501e" kind="function"><name>get_p_rate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a39fa1802024f72924ddd995d4933d82f" kind="function"><name>get_q_rate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a3b16d406974b442a0a3c801b5a8100ed" kind="function"><name>get_mean_longitude_rate</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1ab4fc0ada2200c3558aa1334565d52e99" kind="function"><name>operator+</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a68c112fa8a019883fa52b4030cbfd47a" kind="function"><name>operator*</name></member>
+    <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a2eea4ae15fb7f2a056585d3efab117ca" kind="function"><name>operator*</name></member>
   </compound>
   <compound refid="classastrea_1_1astro_1_1MeanElementsInterface" kind="class"><name>astrea::astro::MeanElementsInterface</name>
     <member refid="classastrea_1_1astro_1_1MeanElementsInterface_1a3b07146a91c0bd419fd5a62f35075388" kind="typedef"><name>MeanElementsTag</name></member>
@@ -1990,6 +2049,16 @@
     <member refid="classastrea_1_1astro_1_1NullVehicle_1a06ac304a66da79a8538dbf147e302df9" kind="function"><name>get_mass</name></member>
     <member refid="classastrea_1_1astro_1_1NullVehicle_1a8fe0d55d17a12c1b352256e54763eab0" kind="function"><name>get_name</name></member>
   </compound>
+  <compound refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion" kind="class"><name>astrea::astro::NumericallyAveragedEquationsOfMotion</name>
+    <member refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1abfa7692a869a76108f002d29a71f7039" kind="variable"><name>_forces</name></member>
+    <member refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1af1714f932d56942b9ad851146ab5c51e" kind="variable"><name>_quadraturePoints</name></member>
+    <member refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1ac710a2eb2442ef72f3312ebec816c49b" kind="variable"><name>_mu</name></member>
+    <member refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1ada7a3fa7e61a5024ff4b850b001ad106" kind="function"><name>NumericallyAveragedEquationsOfMotion</name></member>
+    <member refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1a4c0c6f22a72454262acd9b23669cb32d" kind="function"><name>compute_rates</name></member>
+    <member refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1a0e55b02d56eb7ce3fcd8e6a45f4a4e60" kind="function"><name>clone</name></member>
+    <member refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1a1f0031eb09907856e37cf42fadc7ffdd" kind="function"><name>average_forces</name></member>
+    <member refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1a94497f589275ce8cde8267c2cb5fe07c" kind="function"><name>average_thrust</name></member>
+  </compound>
   <compound refid="structastrea_1_1astro_1_1moons_1_1Oberon" kind="class"><name>astrea::astro::moons::Oberon</name>
   </compound>
   <compound refid="structastrea_1_1astro_1_1frames_1_1oberon_1_1oberon__fixed" kind="struct"><name>astrea::astro::frames::oberon::oberon_fixed</name>
@@ -2101,6 +2170,23 @@
   <compound refid="structastrea_1_1astro_1_1detail_1_1OriginBase" kind="struct"><name>astrea::astro::detail::OriginBase</name>
     <member refid="structastrea_1_1astro_1_1detail_1_1OriginBase_1a23e813faee2357ee58bcaad4329c2d02" kind="friend"><name>operator==</name></member>
     <member refid="structastrea_1_1astro_1_1detail_1_1OriginBase_1a949d75519b10b76966f014b4c1082c31" kind="friend"><name>equivalent</name></member>
+  </compound>
+  <compound refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates" kind="class"><name>astrea::astro::OsculatingDsstCoordinates</name>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a24543502d3204bf43bf8b46cc7808b10" kind="variable"><name>frame</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a24b2d0b74b9097c5275d6babd72e4686" kind="variable"><name>_semimajor</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1acd425314982724e66442afdd36b5e653" kind="variable"><name>_h</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a4cc307c36254d95fac9c3f70cfd70c31" kind="variable"><name>_k</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a96d2010b6f9b0665718a5d6a64c7d4b0" kind="variable"><name>_p</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ada522889e8cb2846246755333fc25d38" kind="variable"><name>_q</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a489a571b4f7cd36d501256801722a9c1" kind="variable"><name>_meanLongitude</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ad97b0ed178b14582495b4e01864879fd" kind="function"><name>OsculatingDsstCoordinates</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a0ffc65a499b73a5b7387ee84924d7116" kind="function"><name>OsculatingDsstCoordinates</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ad841ed38286294aa2b28865010d7bc50" kind="function"><name>get_semimajor</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1af41ccc9fdb222458ea91b57599366534" kind="function"><name>get_h</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1aaae41176264584050c5d55279ee78a57" kind="function"><name>get_k</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ae2f294e117c35a0068d8857eda0d60f3" kind="function"><name>get_p</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1afdcdcd9531e46f2e0b09f5f57b6fc82a" kind="function"><name>get_q</name></member>
+    <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a73eeea609f2e36708f9a7a750efeb8d0" kind="function"><name>get_mean_longitude</name></member>
   </compound>
   <compound refid="classastrea_1_1astro_1_1planets_1_1Output" kind="class"><name>astrea::astro::planets::Output</name>
     <member refid="classastrea_1_1astro_1_1planets_1_1Output_1a7da4d30cea00558f0d5a08ef18bb5d5e" kind="variable"><name>doy</name></member>
@@ -2257,6 +2343,13 @@
     <member refid="structastrea_1_1astro_1_1PrimaryFrameSelection_1ac150d870b255ab39d175825a7cb772e5" kind="variable"><name>body</name></member>
     <member refid="structastrea_1_1astro_1_1PrimaryFrameSelection_1a5e979708ab5111f5733b31edc8ad3891" kind="variable"><name>axis</name></member>
   </compound>
+  <compound refid="classastrea_1_1astro_1_1ProfiledThrustVehicle" kind="class"><name>astrea::astro::ProfiledThrustVehicle</name>
+    <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a3a9513156591cfd4408e3eb6f67a3f03" kind="variable"><name>_thrustProfile</name></member>
+    <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a77f2977ddb83591f96fb85fbc9bf2b12" kind="function"><name>ProfiledThrustVehicle</name></member>
+    <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a026a33789e453c3f2323c0c19c670cf1" kind="function"><name>ProfiledThrustVehicle</name></member>
+    <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a6e1512788d0e1b95a1261afd37599f5a" kind="function"><name>get_control_authority</name></member>
+    <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1ad95fd17186cd122e3d247ae926b5406e" kind="function"><name>get_thrust_profile</name></member>
+  </compound>
   <compound refid="structmp__units_1_1quantity__point__like__traits_3_01astrea_1_1astro_1_1Date_01_4" kind="struct"><name>mp_units::quantity_point_like_traits&lt; astrea::astro::Date &gt;</name>
     <member refid="structmp__units_1_1quantity__point__like__traits_3_01astrea_1_1astro_1_1Date_01_4_1a37460f6e699a2ebf960e5e4defec8b21" kind="typedef"><name>rep</name></member>
     <member refid="structmp__units_1_1quantity__point__like__traits_3_01astrea_1_1astro_1_1Date_01_4_1a7a725b8168c2eb0a1a34f087af28b594" kind="variable"><name>reference</name></member>
@@ -2342,6 +2435,59 @@
   </compound>
   <compound refid="structastrea_1_1astro_1_1frames_1_1RicTag" kind="struct"><name>astrea::astro::frames::RicTag</name>
     <member refid="structastrea_1_1astro_1_1frames_1_1RicTag_1a41570d7695c02f63568ed2dfe4649741" kind="function"><name>instantaneous</name></member>
+  </compound>
+  <compound refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kind="class"><name>astrea::astro::RungeKuttaIntegrator</name>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a28f9197b61eb7e170de1862ece5b17ab" kind="variable"><name>_ABS_TOL</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a68fa93ed16c260a4ffe8abb7a633628f" kind="variable"><name>_REL_TOL</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" kind="variable"><name>_iteration</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" kind="variable"><name>_variableStepIteration</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" kind="variable"><name>_MAX_ITER</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" kind="variable"><name>_functionEvaluations</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7d828105d6924a0454b83d53af465ec3" kind="variable"><name>_timeStepPrevious</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" kind="variable"><name>_epoch0</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" kind="variable"><name>_maxErrorPrevious</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" kind="variable"><name>_nStages</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ab232721cc1dc9aeda91ebb757cfb5cf3" kind="variable"><name>_a</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" kind="variable"><name>_b</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a995b40a55e6b23525c402b170c594e5e" kind="variable"><name>_bhat</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" kind="variable"><name>_db</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae2388519c650272727feb1357392214d" kind="variable"><name>_c</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" kind="variable"><name>_kMatrix</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0133394eb4589404378aeb0b55aaebf0" kind="variable"><name>_YFinalPrevious</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" kind="variable"><name>_timeStepInitial</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" kind="variable"><name>_stepMethod</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" kind="variable"><name>_useFixedStep</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" kind="variable"><name>_fixedTimeStep</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a61ff419c1598d28f4646e2b8b905b8ec" kind="variable"><name>_EPSILON</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a9ef117d9d3b725f704f8759ae054cb" kind="variable"><name>_MIN_ERROR_TO_CATCH</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a628c064d2b1242525061239f639545af" kind="variable"><name>_MIN_ERROR_STEP_FACTOR</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a08825eb3b1a16ca8c768bc900a350fdf" kind="variable"><name>_MIN_REL_STEP_SIZE</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7ccea6e0a6efec85b221bb623b19ee72" kind="variable"><name>_MAX_VAR_STEP_ITER</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" kind="variable"><name>_MAX_STAGES</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" kind="function"><name>RungeKuttaIntegrator</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa6b7e62317fb0d78ff25f8050da158fb" kind="function"><name>RungeKuttaIntegrator</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae64ac5a08f3c17fbb1dcef107c6f730e" kind="function"><name>set_abs_tol</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a3dbc1ffd52a6452177b32c108e4f9280" kind="function"><name>set_rel_tol</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a917f5494b5d631620e86fcc62ce1fa56" kind="function"><name>set_max_iter</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8180cf5ba142e6d4295e24d92b9bcd10" kind="function"><name>set_step_method</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4e1f92738ad7810181d8c671aaadc2b1" kind="function"><name>set_initial_timestep</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae60e0e7a3459ca56bd9ee88fdb845d20" kind="function"><name>switch_fixed_timestep</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a02f9cbcfb292167b6361bb650ae1b714" kind="function"><name>switch_fixed_timestep</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a296b26fcca969d1104d5515953eee66c" kind="function"><name>set_timestep</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1abda3517ea35d40cf5a2fb8e7be15e4d7" kind="function"><name>n_func_evals</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0a839f8f520563f58ebf7d050a0f9486" kind="function"><name>reset_stepper</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2be5cfc2d8b022f828745c8d3caffda8" kind="function"><name>count_evaluation</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a404131a044b5251e9d06fb8e7dd8a90b" kind="function"><name>integrate</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4b215b3c1cd1d37af64526477c160e3a" kind="function"><name>derived</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa1614c74d954a395fdc33c712d3e5da7" kind="function"><name>load_tableau</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac7db1f663dfcb6a822e5cf3df93317a4" kind="function"><name>setup_butcher_tableau</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a427cdb9d7254f733d13077985f81a612" kind="function"><name>is_first_same_as_last</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a47a3ea563edb9c9a1ed230f63d21d5a3" kind="function"><name>take_step</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a9fdea47bed01ef0af86e8fa2dda907bd" kind="function"><name>try_step</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae39dd5b5c2deeabb190a0fb39bcae529" kind="function"><name>take_fixed_step</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8e2016195a79398123e503bceff92fb0" kind="function"><name>store_final_func_eval</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5ac1c727d3402e2ff271679b37e2e90" kind="function"><name>get_relative_step_size</name></member>
+    <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a5d3de08abdf6a290655334980ad9bcf5" kind="function"><name>check_error</name></member>
   </compound>
   <compound refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator" kind="class"><name>astrea::astro::Constellation::sat_iterator</name>
     <member refid="classastrea_1_1astro_1_1Constellation_1_1sat__iterator_1a3130ec98588a2526635a818d5fe24636" kind="typedef"><name>difference_type</name></member>
@@ -2525,8 +2671,9 @@
     <member refid="classastrea_1_1astro_1_1SpaceWeatherData_1a4d1489fc97a1beb1664e96e601345869" kind="function"><name>at</name></member>
     <member refid="classastrea_1_1astro_1_1SpaceWeatherData_1af9e4cec7bac09ce72951c0cf01756957" kind="function"><name>at</name></member>
     <member refid="classastrea_1_1astro_1_1SpaceWeatherData_1a28f4d191dbabbb36ce1590974cfda687" kind="function"><name>at</name></member>
-    <member refid="classastrea_1_1astro_1_1SpaceWeatherData_1a4aa41ef9ef3f300495559405b6112e95" kind="function"><name>startDate</name></member>
-    <member refid="classastrea_1_1astro_1_1SpaceWeatherData_1af99b2da5d54d4f380d80682c50548fca" kind="function"><name>endDate</name></member>
+    <member refid="classastrea_1_1astro_1_1SpaceWeatherData_1a4443e3fe199714f024aa3d1a53916793" kind="function"><name>start_date</name></member>
+    <member refid="classastrea_1_1astro_1_1SpaceWeatherData_1ae01cf7d1e5a75173ea6d1b923ce382a4" kind="function"><name>end_date</name></member>
+    <member refid="classastrea_1_1astro_1_1SpaceWeatherData_1abb6ae6fe2251f51f797abb41732bceb8" kind="function"><name>find_index_of_day</name></member>
   </compound>
   <compound refid="structastrea_1_1astro_1_1SpaceWeatherParameters" kind="struct"><name>astrea::astro::SpaceWeatherParameters</name>
     <member refid="structastrea_1_1astro_1_1SpaceWeatherParameters_1a76032f7c15f72d316b1b2f024ce36341" kind="variable"><name>measurement</name></member>
@@ -2590,6 +2737,7 @@
   </compound>
   <compound refid="classastrea_1_1astro_1_1State" kind="class"><name>astrea::astro::State</name>
     <member refid="classastrea_1_1astro_1_1State_1ace5bb0fe4232b9b0ced67ff743994e71" kind="friend"><name>Integrator</name></member>
+    <member refid="classastrea_1_1astro_1_1State_1a8f9d5b99f9c457bfa04c66aaa12fd082" kind="friend"><name>RungeKuttaIntegrator</name></member>
     <member refid="classastrea_1_1astro_1_1State_1acb390a49b18fb67071d138253f801962" kind="friend"><name>StateTransitionMatrix</name></member>
     <member refid="classastrea_1_1astro_1_1State_1a6c293f08ac54988431d4f11454aa7bbd" kind="friend"><name>operator&lt;&lt;</name></member>
     <member refid="classastrea_1_1astro_1_1State_1a6235376e0002ab35cd2804f405699d71" kind="variable"><name>_elements</name></member>
@@ -2762,6 +2910,10 @@
     <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a465f2c5ada071bca6d0c9bd03f4edc42" kind="function"><name>extract</name></member>
     <member refid="classastrea_1_1astro_1_1StateTransitionMatrixRate_1a77a0a66a90fbee3f5479a09a4df495b3" kind="function"><name>index</name></member>
   </compound>
+  <compound refid="structastrea_1_1astro_1_1StepEventOutcome" kind="struct"><name>astrea::astro::StepEventOutcome</name>
+    <member refid="structastrea_1_1astro_1_1StepEventOutcome_1ae8223a0b83961a5e45fd857a43f51b84" kind="variable"><name>isTerminal</name></member>
+    <member refid="structastrea_1_1astro_1_1StepEventOutcome_1a3f0858def14bbaf410c01d3f8a99b9e1" kind="variable"><name>eventTriggered</name></member>
+  </compound>
   <compound refid="structastrea_1_1astro_1_1StepWatcher" kind="struct"><name>astrea::astro::StepWatcher</name>
     <member refid="structastrea_1_1astro_1_1StepWatcher_1a951bce8ff73a4937e8f3aed244b0163c" kind="variable"><name>_func</name></member>
     <member refid="structastrea_1_1astro_1_1StepWatcher_1ab484696b2aac8131a8ccdb10b23cec6f" kind="function"><name>StepWatcher</name></member>
@@ -2853,6 +3005,12 @@
     <member refid="structastrea_1_1astro_1_1TerrestrialTimeClock_1a5d6cbad712768e14d595e718efef61ad" kind="function"><name>to_sys</name></member>
     <member refid="structastrea_1_1astro_1_1TerrestrialTimeClock_1ad4b6403f1512c14e21935fd73780566e" kind="function"><name>now</name></member>
   </compound>
+  <compound refid="structastrea_1_1astro_1_1ThrustArc" kind="struct"><name>astrea::astro::ThrustArc</name>
+    <member refid="structastrea_1_1astro_1_1ThrustArc_1a0bf4be0da323348d94190fd403eb0389" kind="variable"><name>centre</name></member>
+    <member refid="structastrea_1_1astro_1_1ThrustArc_1a7a0e581c4b1297a5bd0a16e0283866a1" kind="variable"><name>halfWidth</name></member>
+    <member refid="structastrea_1_1astro_1_1ThrustArc_1a11e81ecc75cc87ed04245e08c1e67b40" kind="variable"><name>acceleration</name></member>
+    <member refid="structastrea_1_1astro_1_1ThrustArc_1ac2c7b7721d5550b30c9fc66d9d5c79da" kind="variable"><name>direction</name></member>
+  </compound>
   <compound refid="classastrea_1_1astro_1_1Thruster" kind="class"><name>astrea::astro::Thruster</name>
     <member refid="classastrea_1_1astro_1_1Thruster_1afb2ace5dc9d3039075142d2b070e81d9" kind="variable"><name>Payload&lt; Thruster, ThrusterParameters &gt;</name></member>
     <member refid="classastrea_1_1astro_1_1Thruster_1a0ffc292989b70ba84226a434b5c03a86" kind="function"><name>Thruster</name></member>
@@ -2873,6 +3031,22 @@
     <member refid="classastrea_1_1astro_1_1ThrusterParameters_1a3a7daa392e69d7e86930f9c8832be2bd" kind="function"><name>is_on</name></member>
     <member refid="classastrea_1_1astro_1_1ThrusterParameters_1ace7d8bf1633505f9615479a613bb48b2" kind="function"><name>switch_on</name></member>
     <member refid="classastrea_1_1astro_1_1ThrusterParameters_1abf2f0f642363e5ae704511e654664713" kind="function"><name>switch_off</name></member>
+  </compound>
+  <compound refid="structastrea_1_1astro_1_1ThrustInterval" kind="struct"><name>astrea::astro::ThrustInterval</name>
+    <member refid="structastrea_1_1astro_1_1ThrustInterval_1a588d6e14161fc50d63686714587236b1" kind="variable"><name>start</name></member>
+    <member refid="structastrea_1_1astro_1_1ThrustInterval_1a849d62ae50705465b7ccba2d1e8efec7" kind="variable"><name>end</name></member>
+    <member refid="structastrea_1_1astro_1_1ThrustInterval_1a7402ed6039b0e55ec4212e26c55b7b3d" kind="variable"><name>acceleration</name></member>
+    <member refid="structastrea_1_1astro_1_1ThrustInterval_1a446eb0fe3ef556a57462ab2f5f2eda29" kind="variable"><name>direction</name></member>
+  </compound>
+  <compound refid="classastrea_1_1astro_1_1ThrustProfile" kind="class"><name>astrea::astro::ThrustProfile</name>
+    <member refid="classastrea_1_1astro_1_1ThrustProfile_1abf206da231c3dd8d4933586c7bb6727c" kind="variable"><name>_intervals</name></member>
+    <member refid="classastrea_1_1astro_1_1ThrustProfile_1a76415bb56e9b3e5bf61c9a34d31b1134" kind="function"><name>ThrustProfile</name></member>
+    <member refid="classastrea_1_1astro_1_1ThrustProfile_1a2af4bdfd3acb92222752232e9f2b8947" kind="function"><name>ThrustProfile</name></member>
+    <member refid="classastrea_1_1astro_1_1ThrustProfile_1a7ad1da7d4768f6b9b21b027b95a9ce6a" kind="function"><name>get_intervals</name></member>
+    <member refid="classastrea_1_1astro_1_1ThrustProfile_1acedd781f26c41f046bf8ad808711c672" kind="function"><name>is_empty</name></member>
+    <member refid="classastrea_1_1astro_1_1ThrustProfile_1ac9722d7c1df159b32140f3d73698d683" kind="function"><name>find_interval_at_epoch</name></member>
+    <member refid="classastrea_1_1astro_1_1ThrustProfile_1a3a90c398537f8f71fd1ae55537e1bf02" kind="function"><name>get_acceleration_at_epoch</name></member>
+    <member refid="classastrea_1_1astro_1_1ThrustProfile_1af77e18bc8fdb59f0f1825a492d567134" kind="function"><name>get_total_delta_v</name></member>
   </compound>
   <compound refid="structastrea_1_1astro_1_1moons_1_1Titan" kind="class"><name>astrea::astro::moons::Titan</name>
   </compound>
@@ -3487,6 +3661,13 @@
     <member refid="Axis_8hpp_1a51fe70d33aac3b911c87eefc88ff3916a02129bb861061d1a052c592e2dc6b383" kind="enumvalue"><name>X</name></member>
     <member refid="Axis_8hpp_1a51fe70d33aac3b911c87eefc88ff3916a57cec4137b614c87cb4e24a3d003a3e0" kind="enumvalue"><name>Y</name></member>
     <member refid="Axis_8hpp_1a51fe70d33aac3b911c87eefc88ff3916a21c2e59531c8710156d34a3c30ac81d5" kind="enumvalue"><name>Z</name></member>
+    <member refid="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9" kind="enum"><name>ArcCentre</name></member>
+    <member refid="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a17b8c86f4f04d57b7dee387804fb447b" kind="enumvalue"><name>ASCENDING_NODE</name></member>
+    <member refid="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a91bc235146d0eea9e009950fcab15e0a" kind="enumvalue"><name>NORTH_ANTINODE</name></member>
+    <member refid="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a4d99cd10256f5e9252c961e31062d3e2" kind="enumvalue"><name>DESCENDING_NODE</name></member>
+    <member refid="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a6b96ed2f58cd569e5845edf5a4f43312" kind="enumvalue"><name>SOUTH_ANTINODE</name></member>
+    <member refid="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a43356bceaac803d89814c636fb4b8a27" kind="enumvalue"><name>PERIGEE</name></member>
+    <member refid="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a9b7c8313005f6388c9f9903ee53949e0" kind="enumvalue"><name>APOGEE</name></member>
     <member refid="Event_8hpp_1aa663d0c31f664d7998b65511196df6e7" kind="enum"><name>EventDirection</name></member>
     <member refid="Event_8hpp_1aa663d0c31f664d7998b65511196df6e7ab3762d500f2ada6030da058853c195d6" kind="enumvalue"><name>RISING</name></member>
     <member refid="Event_8hpp_1aa663d0c31f664d7998b65511196df6e7a4f9d4539ac1e11a251e2afe022eba4e6" kind="enumvalue"><name>FALLING</name></member>
@@ -3500,12 +3681,12 @@
     <member refid="SpaceWeatherData_8hpp_1a889e166de4bd3a52f1e65cd97244bc29abc1ea39d1fdef53a3b732896f1018453" kind="enumvalue"><name>DAILY_PREDICTED</name></member>
     <member refid="SpaceWeatherData_8hpp_1a889e166de4bd3a52f1e65cd97244bc29a3bf6d7b58000611d9f599e97ba879198" kind="enumvalue"><name>MONTHLY_PREDICTED</name></member>
     <member refid="SpaceWeatherData_8hpp_1a889e166de4bd3a52f1e65cd97244bc29a392fcaafe59e4ff903a9db62c82da3a9" kind="enumvalue"><name>MONTHLY_FIT</name></member>
-    <member refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kind="enum"><name>StepMethod</name></member>
-    <member refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a0e973aab8dc2d2139fcbf6544574bac8" kind="enumvalue"><name>RK45</name></member>
-    <member refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a651742901a96ccc36ad193073cb71b4a" kind="enumvalue"><name>RKF45</name></member>
-    <member refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a7c0af314c670b147d2883e31aae0a8e3" kind="enumvalue"><name>RKF78</name></member>
-    <member refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a474c223bc78ad6557e236acf931e9072" kind="enumvalue"><name>DOP45</name></member>
-    <member refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a1da1e5698782ef4965d280fa2291a73e" kind="enumvalue"><name>DOP78</name></member>
+    <member refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kind="enum"><name>StepMethod</name></member>
+    <member refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a0e973aab8dc2d2139fcbf6544574bac8" kind="enumvalue"><name>RK45</name></member>
+    <member refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a651742901a96ccc36ad193073cb71b4a" kind="enumvalue"><name>RKF45</name></member>
+    <member refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a7c0af314c670b147d2883e31aae0a8e3" kind="enumvalue"><name>RKF78</name></member>
+    <member refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a474c223bc78ad6557e236acf931e9072" kind="enumvalue"><name>DOP45</name></member>
+    <member refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a1da1e5698782ef4965d280fa2291a73e" kind="enumvalue"><name>DOP78</name></member>
     <member refid="enums_8hpp_1aa3ba1b26155401c3153326d100e84790" kind="enum"><name>CelestialBodyType</name></member>
     <member refid="enums_8hpp_1aa3ba1b26155401c3153326d100e84790a666a87025ab0d8965e221050c8948001" kind="enumvalue"><name>UNSET</name></member>
     <member refid="enums_8hpp_1aa3ba1b26155401c3153326d100e84790a8ab2630ada18b94a005a0c5399d9d483" kind="enumvalue"><name>STAR</name></member>
@@ -3579,6 +3760,7 @@
     <member refid="ElementMatrix_8hpp_1a2394e8d795928d7d5c8fd338fe09f113" kind="typedef"><name>ElementArray</name></member>
     <member refid="ElementMatrix_8hpp_1adf17d6c7da9e5a1c6c6959014149533b" kind="typedef"><name>UniformElementArray</name></member>
     <member refid="MeanPoincare_8hpp_1a289fd3d6d5317baa40eff7ce7456ed07" kind="typedef"><name>PoincareMomentum</name></member>
+    <member refid="MeanElementSet_8hpp_1affcb9d9aa58a0037bf7e8ed8a5701e01" kind="typedef"><name>AveragedElements</name></member>
     <member refid="OrbitalElements_8hpp_1aaef64c7aa2c38a30e2a21c320539099a" kind="typedef"><name>OrbitalElementVariant</name></member>
     <member refid="OrbitalElements_8hpp_1a181e815172b8d2527c6f0a6cb2ca9187" kind="typedef"><name>OrbitalElementPartialVariant</name></member>
     <member refid="celestial__body__utilities_8hpp_1abc1664906ef8fe988225e94bdadc4e0a" kind="typedef"><name>CoefficientPack</name></member>
@@ -3717,6 +3899,7 @@
     <member refid="StmBase_8hpp_1a5fe878de540c453c22c36142baf994ab" kind="function"><name>get_stm_rate_element_matrix</name></member>
     <member refid="StmBase_8hpp_1ad5a459b36d8517177715af185eb8245d" kind="function"><name>operator&lt;&lt;</name></member>
     <member refid="StmBase_8hpp_1ab5270a981b79f3448e1e568e090f0e94" kind="function"><name>operator&lt;&lt;</name></member>
+    <member refid="mean__element__averaging_8cpp_1afb899eca2a9c81b41b3df7393b303589" kind="function"><name>compute_mean_element_set</name></member>
     <member refid="mean__element__utilities_8hpp_1a6eaee836493883ea58bbb1368f3c52a3" kind="function"><name>has_osculating_conversion</name></member>
     <member refid="mean__element__utilities_8hpp_1ac655caa7b0a294476335347b51010e4f" kind="function"><name>has_mean_motion_convention</name></member>
     <member refid="mean__element__utilities_8hpp_1add98572ce24fb7b313d24fdc44d6ceaf" kind="function"><name>has_secular_rates</name></member>
@@ -3728,6 +3911,7 @@
     <member refid="MeanMotionKeplerian_8ipp_1aa4b34bec5605f904d4c03fb58dcb65d6" kind="function"><name>operator&lt;&lt;</name></member>
     <member refid="MeanNonsingular_8ipp_1a1d3d30ce4826ef750dec1422a2542b70" kind="function"><name>operator&lt;&lt;</name></member>
     <member refid="MeanPoincare_8ipp_1a5eaad4aacebc14b6124ac0abf8537a95" kind="function"><name>operator&lt;&lt;</name></member>
+    <member refid="MeanElementSet_8cpp_1ad81094fcecf3eb2d737851eed2004f9d" kind="function"><name>operator&lt;&lt;</name></member>
     <member refid="GeneralPerturbations_8cpp_1a34eb7ef792918b19b041d937a97cc359" kind="function"><name>operator&lt;&lt;</name></member>
     <member refid="GeneralPerturbations_8cpp_1afea1a131a15e5b8e16df34cfc801ac3a" kind="function"><name>operator&lt;&lt;</name></member>
     <member refid="TwoLineElements_8cpp_1a6ba6e133babad2f6070720bce372b3dc" kind="function"><name>operator&lt;&lt;</name></member>
@@ -3832,9 +4016,13 @@
     <member refid="conversions_8hpp_1ae614bf0e7bfd109229c120382ec7cd80" kind="function"><name>wrap_angle_to_pi</name></member>
     <member refid="conversions_8hpp_1aee176107dd833029b7badac036068987" kind="function"><name>wrap_to_pm_pi</name></member>
   </compound>
+  <compound refid="namespaceastrea_1_1astro_1_1_0d040016116055054206252176057310117264017306330340" kind="namespace"><name>astrea::astro::@040016116055054206252176057310117264017306330340</name>
+  </compound>
   <compound refid="namespaceastrea_1_1astro_1_1_0d047343301364030045025070063173323237036151104241" kind="namespace"><name>astrea::astro::@047343301364030045025070063173323237036151104241</name>
   </compound>
   <compound refid="namespaceastrea_1_1astro_1_1_0d116147274336110325030022144226355067272273354017" kind="namespace"><name>astrea::astro::@116147274336110325030022144226355067272273354017</name>
+  </compound>
+  <compound refid="namespaceastrea_1_1astro_1_1_0d130354207052247225274265036070266350326374237025" kind="namespace"><name>astrea::astro::@130354207052247225274265036070266350326374237025</name>
   </compound>
   <compound refid="namespaceastrea_1_1astro_1_1_0d134125171056151241175377316256332246067316261147" kind="namespace"><name>astrea::astro::@134125171056151241175377316256332246067316261147</name>
   </compound>
@@ -3848,6 +4036,12 @@
   <compound refid="namespaceastrea_1_1astro_1_1_0d265053262150310355217254241320122317276142354360" kind="namespace"><name>astrea::astro::@265053262150310355217254241320122317276142354360</name>
   </compound>
   <compound refid="namespaceastrea_1_1astro_1_1_0d273125312322063044053201356200102357352261274265" kind="namespace"><name>astrea::astro::@273125312322063044053201356200102357352261274265</name>
+  </compound>
+  <compound refid="namespaceastrea_1_1astro_1_1_0d314016007064331100275174056173244000135233150037" kind="namespace"><name>astrea::astro::@314016007064331100275174056173244000135233150037</name>
+  </compound>
+  <compound refid="namespaceastrea_1_1astro_1_1_0d344203364240075225311135166074240152156116222310" kind="namespace"><name>astrea::astro::@344203364240075225311135166074240152156116222310</name>
+  </compound>
+  <compound refid="namespaceastrea_1_1astro_1_1_0d354173207160057235063035374317046217131114356310" kind="namespace"><name>astrea::astro::@354173207160057235063035374317046217131114356310</name>
   </compound>
   <compound refid="namespaceastrea_1_1astro_1_1axes" kind="namespace"><name>astrea::astro::axes</name>
     <member refid="axes_8hpp_1aca8b01926b1a2c88cce9c066eb344ec3" kind="variable"><name>icrf</name></member>
@@ -3881,6 +4075,7 @@
     <member refid="mean__element__conversions_8hpp_1a0066bbf179344451dcb0661fad1f7f5e" kind="function"><name>brouwer_map</name></member>
     <member refid="mean__element__conversions_8hpp_1ad8fbf9efba4b2d49d7881e1f53fb5ceb" kind="function"><name>mean_motion_from_semimajor</name></member>
     <member refid="mean__element__conversions_8hpp_1aabccd1cceecf217d37a2a457cec6f2ec" kind="function"><name>semimajor_from_mean_motion</name></member>
+    <member refid="OsculatingDsstCoordinates_8ipp_1afb184c14de7cc534d2a82a1133b2801c" kind="function"><name>build_equinoctial_plane</name></member>
   </compound>
   <compound refid="namespaceastrea_1_1astro_1_1DOP45" kind="namespace"><name>astrea::astro::DOP45</name>
     <member refid="butcher__tableau_8hpp_1a336570a3efbc9d29038c7aaf52020b4e" kind="variable"><name>nStages</name></member>
@@ -4292,10 +4487,6 @@
   </compound>
   <compound refid="transformations_8hpp" kind="file"><name>transformations.hpp</name>
   </compound>
-  <compound refid="frames_2framework_8hpp" kind="file"><name>framework.hpp</name>
-  </compound>
-  <compound refid="state_2framework_8hpp" kind="file"><name>framework.hpp</name>
-  </compound>
   <compound refid="Axis_8hpp" kind="file"><name>Axis.hpp</name>
   </compound>
   <compound refid="BodyFixedFrame_8hpp" kind="file"><name>BodyFixedFrame.hpp</name>
@@ -4354,19 +4545,33 @@
   </compound>
   <compound refid="Vehicle_8hpp" kind="file"><name>Vehicle.hpp</name>
   </compound>
+  <compound refid="ArcThrustVehicle_8cpp" kind="file"><name>ArcThrustVehicle.cpp</name>
+  </compound>
+  <compound refid="ArcThrustVehicle_8hpp" kind="file"><name>ArcThrustVehicle.hpp</name>
+  </compound>
   <compound refid="NullVehicle_8cpp" kind="file"><name>NullVehicle.cpp</name>
   </compound>
   <compound refid="NullVehicle_8hpp" kind="file"><name>NullVehicle.hpp</name>
   </compound>
+  <compound refid="ProfiledThrustVehicle_8cpp" kind="file"><name>ProfiledThrustVehicle.cpp</name>
+  </compound>
+  <compound refid="ProfiledThrustVehicle_8hpp" kind="file"><name>ProfiledThrustVehicle.hpp</name>
+  </compound>
   <compound refid="Spacecraft_8cpp" kind="file"><name>Spacecraft.cpp</name>
   </compound>
   <compound refid="Spacecraft_8hpp" kind="file"><name>Spacecraft.hpp</name>
+  </compound>
+  <compound refid="ThrustProfile_8cpp" kind="file"><name>ThrustProfile.cpp</name>
+  </compound>
+  <compound refid="ThrustProfile_8hpp" kind="file"><name>ThrustProfile.hpp</name>
   </compound>
   <compound refid="propagation_8hpp" kind="file"><name>propagation.hpp</name>
   </compound>
   <compound refid="LambertSolver_8cpp" kind="file"><name>LambertSolver.cpp</name>
   </compound>
   <compound refid="LambertSolver_8hpp" kind="file"><name>LambertSolver.hpp</name>
+  </compound>
+  <compound refid="AveragedEquationsOfMotion_8hpp" kind="file"><name>AveragedEquationsOfMotion.hpp</name>
   </compound>
   <compound refid="CircularRestrictedThreeBodyProblem_8cpp" kind="file"><name>CircularRestrictedThreeBodyProblem.cpp</name>
   </compound>
@@ -4391,6 +4596,10 @@
   <compound refid="KeplerianVop_8cpp" kind="file"><name>KeplerianVop.cpp</name>
   </compound>
   <compound refid="KeplerianVop_8hpp" kind="file"><name>KeplerianVop.hpp</name>
+  </compound>
+  <compound refid="NumericallyAveragedEquationsOfMotion_8cpp" kind="file"><name>NumericallyAveragedEquationsOfMotion.cpp</name>
+  </compound>
+  <compound refid="NumericallyAveragedEquationsOfMotion_8hpp" kind="file"><name>NumericallyAveragedEquationsOfMotion.hpp</name>
   </compound>
   <compound refid="TwoBody_8cpp" kind="file"><name>TwoBody.cpp</name>
   </compound>
@@ -4488,6 +4697,12 @@
   </compound>
   <compound refid="Integrator_8hpp" kind="file"><name>Integrator.hpp</name>
   </compound>
+  <compound refid="MeanElementIntegrator_8cpp" kind="file"><name>MeanElementIntegrator.cpp</name>
+  </compound>
+  <compound refid="MeanElementIntegrator_8hpp" kind="file"><name>MeanElementIntegrator.hpp</name>
+  </compound>
+  <compound refid="RungeKuttaIntegrator_8hpp" kind="file"><name>RungeKuttaIntegrator.hpp</name>
+  </compound>
   <compound refid="StepWatcher_8hpp" kind="file"><name>StepWatcher.hpp</name>
   </compound>
   <compound refid="state_8hpp" kind="file"><name>state.hpp</name>
@@ -4538,6 +4753,10 @@
   </compound>
   <compound refid="StateTransitionMatrixRate_8hpp" kind="file"><name>StateTransitionMatrixRate.hpp</name>
   </compound>
+  <compound refid="frames_2framework_8hpp" kind="file"><name>framework.hpp</name>
+  </compound>
+  <compound refid="state_2framework_8hpp" kind="file"><name>framework.hpp</name>
+  </compound>
   <compound refid="AngularElementsInterface_8hpp" kind="file"><name>AngularElementsInterface.hpp</name>
   </compound>
   <compound refid="CovarianceBase_8hpp" kind="file"><name>CovarianceBase.hpp</name>
@@ -4557,6 +4776,10 @@
   <compound refid="StmBase_8hpp" kind="file"><name>StmBase.hpp</name>
   </compound>
   <compound refid="mean__elements_8hpp" kind="file"><name>mean_elements.hpp</name>
+  </compound>
+  <compound refid="mean__element__averaging_8cpp" kind="file"><name>mean_element_averaging.cpp</name>
+  </compound>
+  <compound refid="mean__element__averaging_8hpp" kind="file"><name>mean_element_averaging.hpp</name>
   </compound>
   <compound refid="mean__element__conversions_8hpp" kind="file"><name>mean_element_conversions.hpp</name>
   </compound>
@@ -4590,6 +4813,14 @@
   </compound>
   <compound refid="MeanPoincare_8ipp" kind="file"><name>MeanPoincare.ipp</name>
   </compound>
+  <compound refid="MeanElementHistory_8cpp" kind="file"><name>MeanElementHistory.cpp</name>
+  </compound>
+  <compound refid="MeanElementHistory_8hpp" kind="file"><name>MeanElementHistory.hpp</name>
+  </compound>
+  <compound refid="MeanElementSet_8cpp" kind="file"><name>MeanElementSet.cpp</name>
+  </compound>
+  <compound refid="MeanElementSet_8hpp" kind="file"><name>MeanElementSet.hpp</name>
+  </compound>
   <compound refid="orbital__data__formats_8hpp" kind="file"><name>orbital_data_formats.hpp</name>
   </compound>
   <compound refid="GeneralPerturbations_8cpp" kind="file"><name>GeneralPerturbations.cpp</name>
@@ -4617,6 +4848,10 @@
   <compound refid="OrbitalElements_8cpp" kind="file"><name>OrbitalElements.cpp</name>
   </compound>
   <compound refid="OrbitalElements_8hpp" kind="file"><name>OrbitalElements.hpp</name>
+  </compound>
+  <compound refid="OsculatingDsstCoordinates_8hpp" kind="file"><name>OsculatingDsstCoordinates.hpp</name>
+  </compound>
+  <compound refid="OsculatingDsstCoordinates_8ipp" kind="file"><name>OsculatingDsstCoordinates.ipp</name>
   </compound>
   <compound refid="partials_8hpp" kind="file"><name>partials.hpp</name>
   </compound>

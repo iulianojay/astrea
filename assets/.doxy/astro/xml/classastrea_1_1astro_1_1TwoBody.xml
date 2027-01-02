@@ -174,10 +174,10 @@
         <qualifiedname>astrea::astro::TwoBody::clone</qualifiedname>
         <reimplements refid="classastrea_1_1astro_1_1EquationsOfMotion_1ad5dc873c125475e764c2ef09c520db5b">clone</reimplements>
         <briefdescription>
-<para>Creates a clone of the current Two Body object. </para>
+<para>Creates a deep copy of this <ref refid="classastrea_1_1astro_1_1TwoBody" kindref="compound">TwoBody</ref> object. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>std::unique_ptr&lt;EquationsOfMotion&gt; A unique pointer to the cloned Two Body object. </para>
+<para><simplesect kind="return"><para>std::unique_ptr&lt;EquationsOfMotion&gt; A unique pointer to the cloned <ref refid="classastrea_1_1astro_1_1TwoBody" kindref="compound">TwoBody</ref> object. </para>
 </simplesect>
 </para>
         </detaileddescription>

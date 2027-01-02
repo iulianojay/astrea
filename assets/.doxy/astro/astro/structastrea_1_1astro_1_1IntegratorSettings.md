@@ -8,8 +8,9 @@
 
 
 
+_Settings shared by every integrator._ 
 
-
+* `#include <RungeKuttaIntegrator.hpp>`
 
 
 
@@ -203,5 +204,5 @@ bool astrea::astro::IntegratorSettings::useFixedStep;
 <hr>
 
 ------------------------------
-The documentation for this class was generated from the following file `astrea/astro/astro/propagation/numerical/Integrator.hpp`
+The documentation for this class was generated from the following file `astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp`
 

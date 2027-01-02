@@ -24,6 +24,8 @@ namespace astro {
 class EquinoctialVop : public EquationsOfMotion {
 
   public:
+    EquinoctialVop() = default;
+
     EquinoctialVop(const ForceModel& forces);
 
     ~EquinoctialVop() = default;

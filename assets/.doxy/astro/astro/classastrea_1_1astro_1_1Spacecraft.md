@@ -17,6 +17,7 @@ _A class representing a spacecraft in the astrea astro platform. This class enca
 Inherits the following classes: [astrea::astro::PayloadPlatform](classastrea_1_1astro_1_1PayloadPlatform.md)
 
 
+Inherited by the following classes: [astrea::astro::ArcThrustVehicle](classastrea_1_1astro_1_1ArcThrustVehicle.md),  [astrea::astro::ProfiledThrustVehicle](classastrea_1_1astro_1_1ProfiledThrustVehicle.md)
 
 
 

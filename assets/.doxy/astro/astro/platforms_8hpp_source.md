@@ -19,6 +19,8 @@
 
 #include <astro/platforms/thrusters/Thruster.hpp>
 #include <astro/platforms/vehicles/NullVehicle.hpp>
+#include <astro/platforms/vehicles/ArcThrustVehicle.hpp>
+#include <astro/platforms/vehicles/ProfiledThrustVehicle.hpp>
 #include <astro/platforms/vehicles/Spacecraft.hpp>
 ```
 

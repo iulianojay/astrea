@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1ThrustInterval" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::ThrustInterval</compoundname>
+    <includes refid="ThrustProfile_8hpp" local="no">ThrustProfile.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ThrustInterval_1a588d6e14161fc50d63686714587236b1" prot="public" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref></type>
+        <definition>Date astrea::astro::ThrustInterval::start</definition>
+        <argsstring></argsstring>
+        <name>start</name>
+        <qualifiedname>astrea::astro::ThrustInterval::start</qualifiedname>
+        <briefdescription>
+<para>When thrusting starts. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="40" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ThrustInterval_1a849d62ae50705465b7ccba2d1e8efec7" prot="public" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref></type>
+        <definition>Date astrea::astro::ThrustInterval::end</definition>
+        <argsstring></argsstring>
+        <name>end</name>
+        <qualifiedname>astrea::astro::ThrustInterval::end</qualifiedname>
+        <briefdescription>
+<para>When thrusting stops. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="41" column="10" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ThrustInterval_1a7402ed6039b0e55ec4212e26c55b7b3d" prot="public" static="no" mutable="no">
+        <type>Acceleration</type>
+        <definition>Acceleration astrea::astro::ThrustInterval::acceleration</definition>
+        <argsstring></argsstring>
+        <name>acceleration</name>
+        <qualifiedname>astrea::astro::ThrustInterval::acceleration</qualifiedname>
+        <briefdescription>
+<para>Thrust acceleration magnitude (thrust divided by mass). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="42" column="18" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1ThrustInterval_1a446eb0fe3ef556a57462ab2f5f2eda29" prot="public" static="no" mutable="no">
+        <type><ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="member">Direction</ref>&lt; frames::dynamic::ric &gt;</type>
+        <definition>Direction&lt;frames::dynamic::ric&gt; astrea::astro::ThrustInterval::direction</definition>
+        <argsstring></argsstring>
+        <name>direction</name>
+        <qualifiedname>astrea::astro::ThrustInterval::direction</qualifiedname>
+        <briefdescription>
+<para>Unit thrust direction in the local RIC frame. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="43" column="15" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A window of constant thrust acceleration with a constant direction in the local orbital frame. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The direction is fixed in the radial/in-track/cross-track frame of the instantaneous state, so it turns with the orbit. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>astrea::astro::CartesianVector&lt; Unitless, frame &gt;&lt; frames::dynamic::ric &gt;</label>
+        <link refid="structastrea_1_1astro_1_1CartesianVector"/>
+      </node>
+      <node id="2">
+        <label>astrea::astro::Date</label>
+        <link refid="classastrea_1_1astro_1_1Date"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::ThrustInterval</label>
+        <link refid="structastrea_1_1astro_1_1ThrustInterval"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>end</edgelabel>
+          <edgelabel>start</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>direction</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" line="39" column="1" bodyfile="astrea/astro/astro/platforms/vehicles/ThrustProfile.hpp" bodystart="39" bodyend="44"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1ThrustInterval_1a7402ed6039b0e55ec4212e26c55b7b3d" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustInterval</scope><name>acceleration</name></member>
+      <member refid="structastrea_1_1astro_1_1ThrustInterval_1a446eb0fe3ef556a57462ab2f5f2eda29" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustInterval</scope><name>direction</name></member>
+      <member refid="structastrea_1_1astro_1_1ThrustInterval_1a849d62ae50705465b7ccba2d1e8efec7" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustInterval</scope><name>end</name></member>
+      <member refid="structastrea_1_1astro_1_1ThrustInterval_1a588d6e14161fc50d63686714587236b1" prot="public" virt="non-virtual"><scope>astrea::astro::ThrustInterval</scope><name>start</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

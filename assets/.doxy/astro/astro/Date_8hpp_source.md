@@ -12,6 +12,7 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
 #include <iosfwd>
 #include <string>
 
@@ -35,13 +36,15 @@ class Date {
     friend std::ostream& operator<<(std::ostream& os, const Date& obj);
 
   public:
+    using DurationSinceJ2000 = std::chrono::duration<std::int64_t, std::nano>;
+
     constexpr Date(const JulianDate& jdate = J2000) :
-        _julianDate(jdate)
+        _sinceJ2000(std::chrono::round<DurationSinceJ2000>(jdate - J2000))
     {
     }
 
     Date(const std::string& epoch, const std::string& format = "%Y-%m-%d %H:%M:%S") :
-        _julianDate(epoch_to_julian_date(epoch, format))
+        _sinceJ2000(parse_epoch_since_j2000(epoch, format))
     {
     }
 
@@ -59,15 +62,25 @@ class Date {
 
     Time operator-(const Date& other) const;
 
-    auto operator<=>(const Date& other) const { return _julianDate <=> other._julianDate; }
+    auto operator<=>(const Date& other) const { return _sinceJ2000 <=> other._sinceJ2000; }
 
-    bool operator==(const Date& other) const { return _julianDate == other._julianDate; }
+    bool operator==(const Date& other) const { return _sinceJ2000 == other._sinceJ2000; }
 
-    JulianDate jd() const { return _julianDate; }
+    constexpr JulianDate jd() const
+    {
+        return J2000 + std::chrono::duration_cast<JulianDateClock::duration>(_sinceJ2000);
+    }
 
-    double jdn() const { return std::chrono::floor<std::chrono::days>(_julianDate).time_since_epoch().count(); }
+    double jdn() const
+    {
+        return J2000.time_since_epoch().count() + std::chrono::floor<std::chrono::days>(_sinceJ2000).count();
+    }
 
-    Time seconds_in_local_day() const { return { _julianDate - std::chrono::floor<std::chrono::days>(_julianDate) }; }
+    Time seconds_in_local_day() const
+    {
+        // J2000 falls on a Julian day boundary (noon), so the time since the last boundary comes straight from the count
+        return std::chrono::duration<double>(_sinceJ2000 - std::chrono::floor<std::chrono::days>(_sinceJ2000));
+    }
 
     std::chrono::year_month_day year_month_day() const
     {
@@ -82,7 +95,10 @@ class Date {
         return doy.count() + 1; // +1 because day of year starts at 1
     };
 
-    std::chrono::duration<double, std::chrono::days::period> mjd() const { return _julianDate - MJD0; }
+    std::chrono::duration<double, std::chrono::days::period> mjd() const
+    {
+        return (J2000 - MJD0) + std::chrono::duration_cast<std::chrono::duration<double, std::chrono::days::period>>(_sinceJ2000);
+    }
 
     std::chrono::time_point<std::chrono::utc_clock> utc() const { return in_clock<std::chrono::utc_clock>(); }
 
@@ -109,8 +125,10 @@ class Date {
     {
         using namespace std::chrono;
         using Duration       = typename Clock_T::duration;
-        const auto timePoint = clock_cast<Clock_T>(_julianDate);
-        if constexpr (treat_as_floating_point_v<typename Duration::rep>) { return time_point_cast<Duration>(timePoint); }
+        const auto timePoint = clock_cast<Clock_T>(get_system_time());
+        if constexpr (treat_as_floating_point_v<typename Duration::rep>) {
+            return time_point_cast<Duration>(timePoint);
+        }
         else {
             return round<Duration>(timePoint);
         }
@@ -121,11 +139,15 @@ class Date {
     template <IsCelestialBody auto _body_>
     Angle body_sidereal_time() const
     {
-        return julian_date_to_body_sidereal_time<_body_>(_julianDate);
+        return julian_date_to_body_sidereal_time<_body_>(jd());
     }
 
   private:
-    JulianDate _julianDate; 
+    DurationSinceJ2000 _sinceJ2000; 
+
+    std::chrono::sys_time<std::chrono::duration<double>> get_system_time() const;
+
+    static DurationSinceJ2000 parse_epoch_since_j2000(const std::string& epoch, const std::string& format);
 };
 
 } // namespace astro

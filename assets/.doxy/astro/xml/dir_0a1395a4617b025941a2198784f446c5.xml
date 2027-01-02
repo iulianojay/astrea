@@ -2,6 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_0a1395a4617b025941a2198784f446c5" kind="dir">
     <compoundname>astrea/astro/astro/propagation/equations_of_motion</compoundname>
+    <innerfile refid="AveragedEquationsOfMotion_8hpp">AveragedEquationsOfMotion.hpp</innerfile>
     <innerfile refid="CircularRestrictedThreeBodyProblem_8cpp">CircularRestrictedThreeBodyProblem.cpp</innerfile>
     <innerfile refid="CircularRestrictedThreeBodyProblem_8hpp">CircularRestrictedThreeBodyProblem.hpp</innerfile>
     <innerfile refid="CowellsMethod_8cpp">CowellsMethod.cpp</innerfile>
@@ -14,6 +15,8 @@
     <innerfile refid="J2MeanVop_8hpp">J2MeanVop.hpp</innerfile>
     <innerfile refid="KeplerianVop_8cpp">KeplerianVop.cpp</innerfile>
     <innerfile refid="KeplerianVop_8hpp">KeplerianVop.hpp</innerfile>
+    <innerfile refid="NumericallyAveragedEquationsOfMotion_8cpp">NumericallyAveragedEquationsOfMotion.cpp</innerfile>
+    <innerfile refid="NumericallyAveragedEquationsOfMotion_8hpp">NumericallyAveragedEquationsOfMotion.hpp</innerfile>
     <innerfile refid="TwoBody_8cpp">TwoBody.cpp</innerfile>
     <innerfile refid="TwoBody_8hpp">TwoBody.hpp</innerfile>
     <briefdescription>

@@ -33,6 +33,8 @@ class State {
 
     friend std::ostream& operator<<(std::ostream& os, const State& state);
     friend class Integrator;
+    template <class Derived, class Value, class Rate>
+    friend class RungeKuttaIntegrator;
     friend class StateTransitionMatrix;
 
   public:

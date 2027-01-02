@@ -24,6 +24,8 @@ namespace astro {
 class CowellsMethod : public EquationsOfMotion {
 
   public:
+    CowellsMethod() = default;
+
     CowellsMethod(const ForceModel& forces);
 
     ~CowellsMethod() = default;

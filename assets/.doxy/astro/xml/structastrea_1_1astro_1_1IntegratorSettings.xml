@@ -2,6 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structastrea_1_1astro_1_1IntegratorSettings" kind="struct" language="C++" prot="public">
     <compoundname>astrea::astro::IntegratorSettings</compoundname>
+    <includes refid="RungeKuttaIntegrator_8hpp" local="no">RungeKuttaIntegrator.hpp</includes>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="structastrea_1_1astro_1_1IntegratorSettings_1ac02b0c02be043e623d377d1557e68619" prot="public" static="no" mutable="no">
         <type>Unitless</type>
@@ -17,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="50" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="50" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="55" column="14" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="55" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1IntegratorSettings_1aea6aad66db642340ad08ea16d3517612" prot="public" static="no" mutable="no">
         <type>Unitless</type>
@@ -33,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="51" column="14" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="51" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="56" column="14" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="56" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1IntegratorSettings_1abb88c247d40d6f4d5925b4b30ec4cf7c" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -49,15 +50,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="52" column="9" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="52" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="57" column="9" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="57" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1IntegratorSettings_1afd98ce9f4592de116b2a546df214d165" prot="public" static="no" mutable="no">
-        <type><ref refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref></type>
+        <type><ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" kindref="member">StepMethod</ref></type>
         <definition>StepMethod astrea::astro::IntegratorSettings::stepMethod</definition>
         <argsstring></argsstring>
         <name>stepMethod</name>
         <qualifiedname>astrea::astro::IntegratorSettings::stepMethod</qualifiedname>
-        <initializer>= <ref refid="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a7c0af314c670b147d2883e31aae0a8e3" kindref="member">StepMethod::RKF78</ref></initializer>
+        <initializer>= <ref refid="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a7c0af314c670b147d2883e31aae0a8e3" kindref="member">StepMethod::RKF78</ref></initializer>
         <briefdescription>
 <para>Step method for the integrator. </para>
         </briefdescription>
@@ -65,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="53" column="16" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="53" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="58" column="16" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="58" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1IntegratorSettings_1a7eb6862ecd10744226b670bde028049b" prot="public" static="no" mutable="no">
         <type>Time</type>
@@ -81,7 +82,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="54" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="54" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="59" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="59" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1IntegratorSettings_1a46b2b297cfa41da339ea5de23541ebd5" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -97,7 +98,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="55" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="55" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="60" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="60" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1IntegratorSettings_1abc0bffb36815f76e4d015f1029a39064" prot="public" static="no" mutable="no">
         <type>Time</type>
@@ -113,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="56" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="56" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="61" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="61" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structastrea_1_1astro_1_1IntegratorSettings_1ac8d108b361f3fbad5496ac43ed69b549" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -129,14 +130,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="57" column="10" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="57" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="62" column="10" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="62" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>Settings shared by every integrator. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="49" column="1" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="49" bodyend="58"/>
+    <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="54" column="1" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="54" bodyend="63"/>
     <listofallmembers>
       <member refid="structastrea_1_1astro_1_1IntegratorSettings_1ac02b0c02be043e623d377d1557e68619" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>absTol</name></member>
       <member refid="structastrea_1_1astro_1_1IntegratorSettings_1abc0bffb36815f76e4d015f1029a39064" prot="public" virt="non-virtual"><scope>astrea::astro::IntegratorSettings</scope><name>fixedTimeStep</name></member>

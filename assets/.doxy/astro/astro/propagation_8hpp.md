@@ -19,16 +19,20 @@ _Header file for the propagation module._ [More...](#detailed-description)
 * `#include <astro/propagation/force_models/PerturbingForce.hpp>`
 * `#include <astro/propagation/force_models/SolarRadiationPressure.hpp>`
 * `#include <astro/propagation/force_models/space_weather.hpp>`
+* `#include <astro/propagation/equations_of_motion/AveragedEquationsOfMotion.hpp>`
 * `#include <astro/propagation/equations_of_motion/CowellsMethod.hpp>`
 * `#include <astro/propagation/equations_of_motion/EquationsOfMotion.hpp>`
 * `#include <astro/propagation/equations_of_motion/EquinoctialVop.hpp>`
 * `#include <astro/propagation/equations_of_motion/J2MeanVop.hpp>`
 * `#include <astro/propagation/equations_of_motion/KeplerianVop.hpp>`
+* `#include <astro/propagation/equations_of_motion/NumericallyAveragedEquationsOfMotion.hpp>`
 * `#include <astro/propagation/equations_of_motion/TwoBody.hpp>`
 * `#include <astro/propagation/event_detection/Event.hpp>`
 * `#include <astro/propagation/event_detection/EventDetector.hpp>`
 * `#include <astro/propagation/event_detection/events/ImpulsiveBurn.hpp>`
 * `#include <astro/propagation/numerical/Integrator.hpp>`
+* `#include <astro/propagation/numerical/MeanElementIntegrator.hpp>`
+* `#include <astro/propagation/numerical/RungeKuttaIntegrator.hpp>`
 * `#include <astro/propagation/numerical/StepWatcher.hpp>`
 * `#include <astro/propagation/numerical/butcher_tableau.hpp>`
 

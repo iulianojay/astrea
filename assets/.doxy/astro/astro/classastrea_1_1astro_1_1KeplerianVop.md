@@ -73,8 +73,9 @@ Inherits the following classes: [astrea::astro::EquationsOfMotion](classastrea_1
 
 | Type | Name |
 | ---: | :--- |
-|   | [**KeplerianVop**](#function-keplerianvop) (const [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) & forces, const bool doWarn=true) <br>_Constructor for the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _VOP class._ |
-| virtual std::unique\_ptr&lt; [**EquationsOfMotion**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-equationsofmotion-12) &gt; | [**clone**](#function-clone) () override const<br>_Creates a clone of the current_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _VOP object._ |
+|   | [**KeplerianVop**](#function-keplerianvop-12) () = default<br>_Default constructor for the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _VOP class._ |
+|   | [**KeplerianVop**](#function-keplerianvop-22) (const [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) & forces, const bool doWarn=true) <br>_Constructor for the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _VOP class._ |
+| virtual std::unique\_ptr&lt; [**EquationsOfMotion**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-equationsofmotion-12) &gt; | [**clone**](#function-clone) () override const<br>_Creates a deep copy of this_ [_**KeplerianVop**_](classastrea_1_1astro_1_1KeplerianVop.md) _object._ |
 | virtual [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) | [**compute\_dynamics**](#function-compute_dynamics) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle, const [**ForceVector**](namespaceastrea_1_1astro.md#typedef-forcevector)&lt; frames::primary &gt; & perts, const [**ForceVector**](namespaceastrea_1_1astro.md#typedef-forcevector)&lt; frames::primary &gt; & control) override const<br>_Computes the partial derivatives of the orbital elements using the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _VOP method._ |
 | virtual std::size\_t | [**get\_expected\_set\_id**](#function-get_expected_set_id) () override const<br>_Returns the expected set of orbital elements for this equations of motion class._  |
 |   | [**~KeplerianVop**](#function-keplerianvop) () = default<br>_Destructor for the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _VOP class._ |
@@ -88,7 +89,7 @@ See [astrea::astro::EquationsOfMotion](classastrea_1_1astro_1_1EquationsOfMotion
 | ---: | :--- |
 |   | [**EquationsOfMotion**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-equationsofmotion-12) () = default<br>_Default constructor for the Equations of Motion class._  |
 |   | [**EquationsOfMotion**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-equationsofmotion-22) (const [**ForceModel**](classastrea_1_1astro_1_1ForceModel.md) & forces) <br>_Constructor for the Equations of Motion class that takes a_ [_**ForceModel**_](classastrea_1_1astro_1_1ForceModel.md) _._ |
-| virtual std::unique\_ptr&lt; [**EquationsOfMotion**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-equationsofmotion-12) &gt; | [**clone**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-clone) () const = 0<br>_Creates a clone of the current_ [_**EquationsOfMotion**_](classastrea_1_1astro_1_1EquationsOfMotion.md) _object._ |
+| virtual std::unique\_ptr&lt; [**EquationsOfMotion**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-equationsofmotion-12) &gt; | [**clone**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-clone) () const = 0<br>_Creates a deep copy of this_ [_**EquationsOfMotion**_](classastrea_1_1astro_1_1EquationsOfMotion.md) _object._ |
 |  [**CovarianceRate**](classastrea_1_1astro_1_1CovarianceRate.md) | [**compute\_covariance\_rate**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-compute_covariance_rate) (const [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) & jacobian, const [**Covariance**](classastrea_1_1astro_1_1Covariance.md) & covariance) const<br>_Computes the covariance rate given a_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _and a covariance matrix._ |
 | virtual [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) | [**compute\_dynamics**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-compute_dynamics) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle, const [**ForceVector**](namespaceastrea_1_1astro.md#typedef-forcevector)&lt; frames::primary &gt; & perts, const [**ForceVector**](namespaceastrea_1_1astro.md#typedef-forcevector)&lt; frames::primary &gt; & control) const = 0<br>_Computes the partial derivatives of the orbital elements._  |
 | virtual [**Jacobian**](classastrea_1_1astro_1_1Jacobian.md) | [**compute\_jacobian**](classastrea_1_1astro_1_1EquationsOfMotion.md#function-compute_jacobian) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Computes the continuous-time_ [_**Jacobian**_](classastrea_1_1astro_1_1Jacobian.md) _of the state dynamics._ |
@@ -166,7 +167,21 @@ See [astrea::astro::EquationsOfMotion](classastrea_1_1astro_1_1EquationsOfMotion
 
 
 
-### function KeplerianVop 
+### function KeplerianVop [1/2]
+
+_Default constructor for the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _VOP class._
+```C++
+astrea::astro::KeplerianVop::KeplerianVop () = default
+```
+
+
+
+
+<hr>
+
+
+
+### function KeplerianVop [2/2]
 
 _Constructor for the_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _VOP class._
 ```C++
@@ -197,7 +212,7 @@ astrea::astro::KeplerianVop::KeplerianVop (
 
 ### function clone 
 
-_Creates a clone of the current_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _VOP object._
+_Creates a deep copy of this_ [_**KeplerianVop**_](classastrea_1_1astro_1_1KeplerianVop.md) _object._
 ```C++
 inline virtual std::unique_ptr< EquationsOfMotion > astrea::astro::KeplerianVop::clone () override const
 ```
@@ -208,7 +223,7 @@ inline virtual std::unique_ptr< EquationsOfMotion > astrea::astro::KeplerianVop:
 
 **Returns:**
 
-std::unique\_ptr&lt;EquationsOfMotion&gt; A unique pointer to the cloned [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md) VOP object. 
+std::unique\_ptr&lt;EquationsOfMotion&gt; A unique pointer to the cloned [**KeplerianVop**](classastrea_1_1astro_1_1KeplerianVop.md) object. 
 
 
 

@@ -23,6 +23,7 @@
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1VehicleInner" prot="public">astrea::astro::detail::VehicleInner</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1EventInnerBase" prot="public">astrea::astro::detail::EventInnerBase</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1EventInner" prot="public">astrea::astro::detail::EventInner</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane" prot="public">astrea::astro::detail::EquinoctialPlane</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInnerBase" prot="public">astrea::astro::detail::UserDefinedStateInnerBase</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1UserDefinedStateInner" prot="public">astrea::astro::detail::UserDefinedStateInner</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1detail_1_1NullUserDefinedState" prot="public">astrea::astro::detail::NullUserDefinedState</innerclass>
@@ -561,6 +562,65 @@
         <inbodydescription>
         </inbodydescription>
         <location file="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" line="261" column="10" bodyfile="astrea/astro/astro/state/mean_elements/mean_element_conversions.hpp" bodystart="261" bodyend="285"/>
+      </memberdef>
+      <memberdef kind="function" id="OsculatingDsstCoordinates_8ipp_1afb184c14de7cc534d2a82a1133b2801c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>IsFrame auto</type>
+            <declname>frame</declname>
+            <defname>frame</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane" kindref="compound">EquinoctialPlane</ref>&lt; frame &gt;</type>
+        <definition>EquinoctialPlane&lt; frame &gt; astrea::astro::detail::build_equinoctial_plane</definition>
+        <argsstring>(const Unitless &amp;p, const Unitless &amp;q)</argsstring>
+        <name>build_equinoctial_plane</name>
+        <qualifiedname>astrea::astro::detail::build_equinoctial_plane</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>q</declname>
+        </param>
+        <briefdescription>
+<para>Build the direct equinoctial frame from p = tan(i/2) sin(Omega) and q = tan(i/2) cos(Omega). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The reference frame </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The p coordinate </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>q</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The q coordinate </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane" kindref="compound">EquinoctialPlane&lt;frame&gt;</ref> The in-plane unit vectors </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.ipp" line="46" column="18" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.ipp" bodystart="46" bodyend="52"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

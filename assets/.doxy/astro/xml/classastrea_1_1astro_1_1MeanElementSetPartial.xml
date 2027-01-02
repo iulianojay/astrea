@@ -1,0 +1,488 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1MeanElementSetPartial" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::MeanElementSetPartial</compoundname>
+    <includes refid="MeanElementSet_8hpp" local="no">MeanElementSet.hpp</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a7e4f6699190c91277aae02a7d94d4af2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class MeanElementSet</definition>
+        <argsstring></argsstring>
+        <name>MeanElementSet</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::MeanElementSet</qualifiedname>
+        <param>
+          <type>MeanElementSet</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="136" column="18" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a8f9d5b99f9c457bfa04c66aaa12fd082" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Derived</type>
+          </param>
+          <param>
+            <type>class Value</type>
+          </param>
+          <param>
+            <type>class Rate</type>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class RungeKuttaIntegrator</definition>
+        <argsstring></argsstring>
+        <name>RungeKuttaIntegrator</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::RungeKuttaIntegrator</qualifiedname>
+        <param>
+          <type>RungeKuttaIntegrator</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="138" column="18" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="138" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a1777c0371c85ead277cb7a7445692914" prot="private" static="no" mutable="no">
+        <type>Velocity</type>
+        <definition>Velocity astrea::astro::MeanElementSetPartial::_semimajorRate</definition>
+        <argsstring></argsstring>
+        <name>_semimajorRate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::_semimajorRate</qualifiedname>
+        <initializer>= Velocity::zero()</initializer>
+        <briefdescription>
+<para>da/dt </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="224" column="14" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="224" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a4453f48e85251c5bf0fb85704b0f1d77" prot="private" static="no" mutable="no">
+        <type>UnitlessPerTime</type>
+        <definition>UnitlessPerTime astrea::astro::MeanElementSetPartial::_hRate</definition>
+        <argsstring></argsstring>
+        <name>_hRate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::_hRate</qualifiedname>
+        <initializer>= UnitlessPerTime::zero()</initializer>
+        <briefdescription>
+<para>dh/dt </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="225" column="21" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="225" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementSetPartial_1aa035d8d804774c851d3de9e10fb57aa8" prot="private" static="no" mutable="no">
+        <type>UnitlessPerTime</type>
+        <definition>UnitlessPerTime astrea::astro::MeanElementSetPartial::_kRate</definition>
+        <argsstring></argsstring>
+        <name>_kRate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::_kRate</qualifiedname>
+        <initializer>= UnitlessPerTime::zero()</initializer>
+        <briefdescription>
+<para>dk/dt </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="226" column="21" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="226" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a6a26cf82db33780e241a9968785826c7" prot="private" static="no" mutable="no">
+        <type>UnitlessPerTime</type>
+        <definition>UnitlessPerTime astrea::astro::MeanElementSetPartial::_pRate</definition>
+        <argsstring></argsstring>
+        <name>_pRate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::_pRate</qualifiedname>
+        <initializer>= UnitlessPerTime::zero()</initializer>
+        <briefdescription>
+<para>dp/dt </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="227" column="21" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="227" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementSetPartial_1afbf013cac0101a10b16c40b7f0574b8d" prot="private" static="no" mutable="no">
+        <type>UnitlessPerTime</type>
+        <definition>UnitlessPerTime astrea::astro::MeanElementSetPartial::_qRate</definition>
+        <argsstring></argsstring>
+        <name>_qRate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::_qRate</qualifiedname>
+        <initializer>= UnitlessPerTime::zero()</initializer>
+        <briefdescription>
+<para>dq/dt </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="228" column="21" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="228" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a33fa9b71da4785092d3b0f413b192800" prot="private" static="no" mutable="no">
+        <type>AngularVelocity</type>
+        <definition>AngularVelocity astrea::astro::MeanElementSetPartial::_meanLongitudeRate</definition>
+        <argsstring></argsstring>
+        <name>_meanLongitudeRate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::_meanLongitudeRate</qualifiedname>
+        <initializer>= AngularVelocity::zero()</initializer>
+        <briefdescription>
+<para>d(lambda)/dt </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="229" column="21" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="229" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a8b7546f1ff9c40b2c9506a335cb7a162" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanElementSetPartial::MeanElementSetPartial</definition>
+        <argsstring>()=default</argsstring>
+        <name>MeanElementSetPartial</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::MeanElementSetPartial</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="144" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a4618c647866ad7064c5fee2a730dd8bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanElementSetPartial::MeanElementSetPartial</definition>
+        <argsstring>(const Velocity &amp;semimajorRate, const UnitlessPerTime &amp;hRate, const UnitlessPerTime &amp;kRate, const UnitlessPerTime &amp;pRate, const UnitlessPerTime &amp;qRate, const AngularVelocity &amp;meanLongitudeRate)</argsstring>
+        <name>MeanElementSetPartial</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::MeanElementSetPartial</qualifiedname>
+        <param>
+          <type>const Velocity &amp;</type>
+          <declname>semimajorRate</declname>
+        </param>
+        <param>
+          <type>const UnitlessPerTime &amp;</type>
+          <declname>hRate</declname>
+        </param>
+        <param>
+          <type>const UnitlessPerTime &amp;</type>
+          <declname>kRate</declname>
+        </param>
+        <param>
+          <type>const UnitlessPerTime &amp;</type>
+          <declname>pRate</declname>
+        </param>
+        <param>
+          <type>const UnitlessPerTime &amp;</type>
+          <declname>qRate</declname>
+        </param>
+        <param>
+          <type>const AngularVelocity &amp;</type>
+          <declname>meanLongitudeRate</declname>
+        </param>
+        <briefdescription>
+<para>Construct the rates of each element. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>semimajorRate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The semimajor axis rate </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hRate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rate of h = e sin(omega + Omega) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kRate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rate of k = e cos(omega + Omega) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pRate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rate of p = tan(i / 2) sin(Omega) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>qRate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rate of q = tan(i / 2) cos(Omega) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>meanLongitudeRate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean longitude rate </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="156" column="5" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="55" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a8c5445eaf635deed2fce2a91497b1484" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Velocity &amp;</type>
+        <definition>const Velocity &amp; astrea::astro::MeanElementSetPartial::get_semimajor_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_semimajor_rate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::get_semimajor_rate</qualifiedname>
+        <briefdescription>
+<para>Get the semimajor axis rate. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Velocity&amp; da/dt </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="170" column="20" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="170" bodyend="170"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1ad4e63f9700abcc85592f203199c01294" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const UnitlessPerTime &amp;</type>
+        <definition>const UnitlessPerTime &amp; astrea::astro::MeanElementSetPartial::get_h_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_h_rate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::get_h_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of h = e sin(omega + Omega). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const UnitlessPerTime&amp; dh/dt </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="177" column="27" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="177" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a1c1339f89382dbd938c947207a263de5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const UnitlessPerTime &amp;</type>
+        <definition>const UnitlessPerTime &amp; astrea::astro::MeanElementSetPartial::get_k_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_k_rate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::get_k_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of k = e cos(omega + Omega). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const UnitlessPerTime&amp; dk/dt </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="184" column="27" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="184" bodyend="184"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1aacc62977ec74878af52d1b5ceee9501e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const UnitlessPerTime &amp;</type>
+        <definition>const UnitlessPerTime &amp; astrea::astro::MeanElementSetPartial::get_p_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_p_rate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::get_p_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of p = tan(i / 2) sin(Omega). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const UnitlessPerTime&amp; dp/dt </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="191" column="27" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="191" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a39fa1802024f72924ddd995d4933d82f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const UnitlessPerTime &amp;</type>
+        <definition>const UnitlessPerTime &amp; astrea::astro::MeanElementSetPartial::get_q_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_q_rate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::get_q_rate</qualifiedname>
+        <briefdescription>
+<para>Get the rate of q = tan(i / 2) cos(Omega). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const UnitlessPerTime&amp; dq/dt </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="198" column="27" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="198" bodyend="198"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a3b16d406974b442a0a3c801b5a8100ed" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const AngularVelocity &amp;</type>
+        <definition>const AngularVelocity &amp; astrea::astro::MeanElementSetPartial::get_mean_longitude_rate</definition>
+        <argsstring>() const</argsstring>
+        <name>get_mean_longitude_rate</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::get_mean_longitude_rate</qualifiedname>
+        <briefdescription>
+<para>Get the mean longitude rate. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const AngularVelocity&amp; d(lambda)/dt </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="205" column="27" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="205" bodyend="205"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1ab4fc0ada2200c3558aa1334565d52e99" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a8b7546f1ff9c40b2c9506a335cb7a162" kindref="member">MeanElementSetPartial</ref></type>
+        <definition>MeanElementSetPartial astrea::astro::MeanElementSetPartial::operator+</definition>
+        <argsstring>(const MeanElementSetPartial &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::operator+</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a8b7546f1ff9c40b2c9506a335cb7a162" kindref="member">MeanElementSetPartial</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Add another set of rates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rates to add </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSetPartial" kindref="compound">MeanElementSetPartial</ref> The sum </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="213" column="27" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="72" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a68c112fa8a019883fa52b4030cbfd47a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a8b7546f1ff9c40b2c9506a335cb7a162" kindref="member">MeanElementSetPartial</ref></type>
+        <definition>MeanElementSetPartial astrea::astro::MeanElementSetPartial::operator*</definition>
+        <argsstring>(const Unitless &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::operator*</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Scale the rates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scale factor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSetPartial" kindref="compound">MeanElementSetPartial</ref> The scaled rates </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="221" column="27" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="84" bodyend="87"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSetPartial_1a2eea4ae15fb7f2a056585d3efab117ca" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MeanElementSet</type>
+        <definition>MeanElementSet astrea::astro::MeanElementSetPartial::operator*</definition>
+        <argsstring>(const Time &amp;time) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::MeanElementSetPartial::operator*</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <briefdescription>
+<para>Integrate the rates over a duration, giving the element change (with a default epoch). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The duration </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> The element change </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="237" column="20" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="89" bodyend="95"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The time derivative of a mean element set. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="134" column="1" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="134" bodyend="238"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a4453f48e85251c5bf0fb85704b0f1d77" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>_hRate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1aa035d8d804774c851d3de9e10fb57aa8" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>_kRate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a33fa9b71da4785092d3b0f413b192800" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>_meanLongitudeRate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a6a26cf82db33780e241a9968785826c7" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>_pRate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1afbf013cac0101a10b16c40b7f0574b8d" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>_qRate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a1777c0371c85ead277cb7a7445692914" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>_semimajorRate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1ad4e63f9700abcc85592f203199c01294" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>get_h_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a1c1339f89382dbd938c947207a263de5" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>get_k_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a3b16d406974b442a0a3c801b5a8100ed" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>get_mean_longitude_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1aacc62977ec74878af52d1b5ceee9501e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>get_p_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a39fa1802024f72924ddd995d4933d82f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>get_q_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a8c5445eaf635deed2fce2a91497b1484" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>get_semimajor_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a7e4f6699190c91277aae02a7d94d4af2" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>MeanElementSet</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a8b7546f1ff9c40b2c9506a335cb7a162" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>MeanElementSetPartial</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a4618c647866ad7064c5fee2a730dd8bb" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>MeanElementSetPartial</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a68c112fa8a019883fa52b4030cbfd47a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a2eea4ae15fb7f2a056585d3efab117ca" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1ab4fc0ada2200c3558aa1334565d52e99" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSetPartial_1a8f9d5b99f9c457bfa04c66aaa12fd082" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSetPartial</scope><name>RungeKuttaIntegrator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

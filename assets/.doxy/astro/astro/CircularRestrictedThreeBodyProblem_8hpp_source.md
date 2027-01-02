@@ -39,6 +39,11 @@ class CircularRestrictedThreeBodyProblem : public EquationsOfMotion {
     {
         return OrbitalElements::get_set_id<Cartesian<frames::primary>>();
     };
+
+    std::unique_ptr<EquationsOfMotion> clone() const override
+    {
+        return std::make_unique<CircularRestrictedThreeBodyProblem>(*this);
+    }
 };
 
 using CR3BP = CircularRestrictedThreeBodyProblem;

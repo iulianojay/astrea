@@ -5,6 +5,9 @@
     <innerfile refid="butcher__tableau_8hpp">butcher_tableau.hpp</innerfile>
     <innerfile refid="Integrator_8cpp">Integrator.cpp</innerfile>
     <innerfile refid="Integrator_8hpp">Integrator.hpp</innerfile>
+    <innerfile refid="MeanElementIntegrator_8cpp">MeanElementIntegrator.cpp</innerfile>
+    <innerfile refid="MeanElementIntegrator_8hpp">MeanElementIntegrator.hpp</innerfile>
+    <innerfile refid="RungeKuttaIntegrator_8hpp">RungeKuttaIntegrator.hpp</innerfile>
     <innerfile refid="StepWatcher_8hpp">StepWatcher.hpp</innerfile>
     <briefdescription>
     </briefdescription>

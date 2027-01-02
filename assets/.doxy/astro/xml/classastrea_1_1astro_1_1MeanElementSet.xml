@@ -1,0 +1,401 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1MeanElementSet" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::MeanElementSet</compoundname>
+    <includes refid="MeanElementSet_8hpp" local="no">MeanElementSet.hpp</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanElementSet_1a03427bf87bc040e776e19de19474bffc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class MeanElementSetPartial</definition>
+        <argsstring></argsstring>
+        <name>MeanElementSetPartial</name>
+        <qualifiedname>astrea::astro::MeanElementSet::MeanElementSetPartial</qualifiedname>
+        <param>
+          <type>MeanElementSetPartial</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="54" column="18" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanElementSet_1a8f9d5b99f9c457bfa04c66aaa12fd082" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Derived</type>
+          </param>
+          <param>
+            <type>class Value</type>
+          </param>
+          <param>
+            <type>class Rate</type>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class RungeKuttaIntegrator</definition>
+        <argsstring></argsstring>
+        <name>RungeKuttaIntegrator</name>
+        <qualifiedname>astrea::astro::MeanElementSet::RungeKuttaIntegrator</qualifiedname>
+        <param>
+          <type>RungeKuttaIntegrator</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="56" column="18" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanElementSet_1a2ca453f7eb5e9ae6a64533fe251fb539" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const MeanElementSet &amp;set)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::MeanElementSet::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet_1ad63384365c9553c49e5397f47bb0e93e" kindref="member">MeanElementSet</ref> &amp;</type>
+          <declname>set</declname>
+        </param>
+        <briefdescription>
+<para>Print a mean element set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>os</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The stream </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>set</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean element set </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::ostream&amp; The stream </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="57" column="12" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="97" bodyend="101"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementSet_1a34b8a6ff0660f9e50d7e38a2127b2318" prot="private" static="no" mutable="no">
+        <type><ref refid="MeanElementSet_8hpp_1affcb9d9aa58a0037bf7e8ed8a5701e01" kindref="member">AveragedElements</ref></type>
+        <definition>AveragedElements astrea::astro::MeanElementSet::_elements</definition>
+        <argsstring></argsstring>
+        <name>_elements</name>
+        <qualifiedname>astrea::astro::MeanElementSet::_elements</qualifiedname>
+        <briefdescription>
+<para>The mean elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="95" column="22" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementSet_1a811c2aa21b7503034e95a3b1b7f99b54" prot="private" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref></type>
+        <definition>Date astrea::astro::MeanElementSet::_epoch</definition>
+        <argsstring></argsstring>
+        <name>_epoch</name>
+        <qualifiedname>astrea::astro::MeanElementSet::_epoch</qualifiedname>
+        <briefdescription>
+<para>The epoch the elements describe. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="96" column="10" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="96" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSet_1ad63384365c9553c49e5397f47bb0e93e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanElementSet::MeanElementSet</definition>
+        <argsstring>()=default</argsstring>
+        <name>MeanElementSet</name>
+        <qualifiedname>astrea::astro::MeanElementSet::MeanElementSet</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="63" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSet_1a94b1b5f0aead7a62a117020afd138d0a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanElementSet::MeanElementSet</definition>
+        <argsstring>(const AveragedElements &amp;elements, const Date &amp;epoch)</argsstring>
+        <name>MeanElementSet</name>
+        <qualifiedname>astrea::astro::MeanElementSet::MeanElementSet</qualifiedname>
+        <param>
+          <type>const <ref refid="MeanElementSet_8hpp_1affcb9d9aa58a0037bf7e8ed8a5701e01" kindref="member">AveragedElements</ref> &amp;</type>
+          <declname>elements</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
+        </param>
+        <briefdescription>
+<para>Construct a mean element set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch the elements describe </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="71" column="5" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="21" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSet_1af511c515fb6244dda1b44a44989f1138" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="MeanElementSet_8hpp_1affcb9d9aa58a0037bf7e8ed8a5701e01" kindref="member">AveragedElements</ref> &amp;</type>
+        <definition>const AveragedElements &amp; astrea::astro::MeanElementSet::get_elements</definition>
+        <argsstring>() const</argsstring>
+        <name>get_elements</name>
+        <qualifiedname>astrea::astro::MeanElementSet::get_elements</qualifiedname>
+        <briefdescription>
+<para>Get the mean elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const <ref refid="MeanElementSet_8hpp_1affcb9d9aa58a0037bf7e8ed8a5701e01" kindref="member">AveragedElements</ref>&amp; The mean elements </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="78" column="28" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSet_1ad5e589e68ca37406e7bf441bc3690e5c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+        <definition>const Date &amp; astrea::astro::MeanElementSet::get_epoch</definition>
+        <argsstring>() const</argsstring>
+        <name>get_epoch</name>
+        <qualifiedname>astrea::astro::MeanElementSet::get_epoch</qualifiedname>
+        <briefdescription>
+<para>Get the epoch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp; The epoch the elements describe </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="85" column="16" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="85" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSet_1a3663ab24f5235e3751c11478bb706037" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::MeanElementSet::set_epoch</definition>
+        <argsstring>(const Date &amp;epoch)</argsstring>
+        <name>set_epoch</name>
+        <qualifiedname>astrea::astro::MeanElementSet::set_epoch</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>epoch</declname>
+        </param>
+        <briefdescription>
+<para>Set the epoch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>epoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The epoch the elements describe </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="92" column="10" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="92" bodyend="92"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSet_1acc7859ba30a88147f06e0962ed4614b6" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSet_1ad63384365c9553c49e5397f47bb0e93e" kindref="member">MeanElementSet</ref></type>
+        <definition>MeanElementSet astrea::astro::MeanElementSet::operator+</definition>
+        <argsstring>(const MeanElementSet &amp;other) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>astrea::astro::MeanElementSet::operator+</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet_1ad63384365c9553c49e5397f47bb0e93e" kindref="member">MeanElementSet</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Add another set&apos;s elements (the epoch is kept). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set to add </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> The sum </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="104" column="20" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="27" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSet_1ae261618ed76f2d61b4a728f734f57d2b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSet_1ad63384365c9553c49e5397f47bb0e93e" kindref="member">MeanElementSet</ref> &amp;</type>
+        <definition>MeanElementSet &amp; astrea::astro::MeanElementSet::operator+=</definition>
+        <argsstring>(const MeanElementSet &amp;other)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>astrea::astro::MeanElementSet::operator+=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet_1ad63384365c9553c49e5397f47bb0e93e" kindref="member">MeanElementSet</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Add another set&apos;s elements in place (the epoch is kept). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set to add </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref>&amp; This set </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="112" column="20" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="32" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSet_1abf43f399aaa167528bcb30b7424b7870" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSet_1ad63384365c9553c49e5397f47bb0e93e" kindref="member">MeanElementSet</ref></type>
+        <definition>MeanElementSet astrea::astro::MeanElementSet::operator*</definition>
+        <argsstring>(const Unitless &amp;scalar) const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>astrea::astro::MeanElementSet::operator*</qualifiedname>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>scalar</declname>
+        </param>
+        <briefdescription>
+<para>Scale the elements (the epoch is kept). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scale factor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> The scaled set </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="120" column="20" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="38" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementSet_1a3e6ae775a452ce4e650d044de0dd35e3" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MeanElementSetPartial</type>
+        <definition>MeanElementSetPartial astrea::astro::MeanElementSet::operator/</definition>
+        <argsstring>(const Time &amp;time) const</argsstring>
+        <name>operator/</name>
+        <qualifiedname>astrea::astro::MeanElementSet::operator/</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <briefdescription>
+<para>Divide the elements by a duration, giving their average rate. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The duration </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSetPartial" kindref="compound">MeanElementSetPartial</ref> The rates </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="128" column="27" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="43" bodyend="53"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Mean (orbit-averaged) elements at an epoch. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Unlike a <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref>, a mean element set is not a position and velocity: it is the outcome of averaging the motion over an orbit, and only maps to an osculating state through a short-periodic model. It carries its epoch so it can be integrated in time by <ref refid="classastrea_1_1astro_1_1MeanElementIntegrator" kindref="compound">MeanElementIntegrator</ref>, which (like <ref refid="classastrea_1_1astro_1_1Integrator" kindref="compound">Integrator</ref> for <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref>) is the only user of its arithmetic. </para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="52" column="1" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="52" bodyend="129"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1a34b8a6ff0660f9e50d7e38a2127b2318" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1a811c2aa21b7503034e95a3b1b7f99b54" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>_epoch</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1af511c515fb6244dda1b44a44989f1138" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>get_elements</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1ad5e589e68ca37406e7bf441bc3690e5c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>get_epoch</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1ad63384365c9553c49e5397f47bb0e93e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>MeanElementSet</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1a94b1b5f0aead7a62a117020afd138d0a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>MeanElementSet</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1a03427bf87bc040e776e19de19474bffc" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>MeanElementSetPartial</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1abf43f399aaa167528bcb30b7424b7870" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>operator*</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1acc7859ba30a88147f06e0962ed4614b6" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>operator+</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1ae261618ed76f2d61b4a728f734f57d2b" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>operator+=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1a3e6ae775a452ce4e650d044de0dd35e3" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>operator/</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1a2ca453f7eb5e9ae6a64533fe251fb539" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1a8f9d5b99f9c457bfa04c66aaa12fd082" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>RungeKuttaIntegrator</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementSet_1a3663ab24f5235e3751c11478bb706037" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementSet</scope><name>set_epoch</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -5,6 +5,7 @@
     <innerclass refid="classastrea_1_1astro_1_1Cartesian" prot="public">astrea::astro::Cartesian</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Keplerian" prot="public">astrea::astro::Keplerian</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Equinoctial" prot="public">astrea::astro::Equinoctial</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates" prot="public">astrea::astro::OsculatingDsstCoordinates</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1MeanKeplerian" prot="public">astrea::astro::MeanKeplerian</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1MeanEquinoctial" prot="public">astrea::astro::MeanEquinoctial</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1MeanMotionKeplerian" prot="public">astrea::astro::MeanMotionKeplerian</innerclass>
@@ -72,15 +73,22 @@
     <innerclass refid="classastrea_1_1astro_1_1ThrusterParameters" prot="public">astrea::astro::ThrusterParameters</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Thruster" prot="public">astrea::astro::Thruster</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Vehicle" prot="public">astrea::astro::Vehicle</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1ThrustArc" prot="public">astrea::astro::ThrustArc</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1ArcThrustVehicle" prot="public">astrea::astro::ArcThrustVehicle</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1NullVehicle" prot="public">astrea::astro::NullVehicle</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1ProfiledThrustVehicle" prot="public">astrea::astro::ProfiledThrustVehicle</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Spacecraft" prot="public">astrea::astro::Spacecraft</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1ThrustInterval" prot="public">astrea::astro::ThrustInterval</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1ThrustProfile" prot="public">astrea::astro::ThrustProfile</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1LambertSolver" prot="public">astrea::astro::LambertSolver</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion" prot="public">astrea::astro::AveragedEquationsOfMotion</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1CircularRestrictedThreeBodyProblem" prot="public">astrea::astro::CircularRestrictedThreeBodyProblem</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1CowellsMethod" prot="public">astrea::astro::CowellsMethod</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1EquationsOfMotion" prot="public">astrea::astro::EquationsOfMotion</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1EquinoctialVop" prot="public">astrea::astro::EquinoctialVop</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1J2MeanVop" prot="public">astrea::astro::J2MeanVop</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1KeplerianVop" prot="public">astrea::astro::KeplerianVop</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion" prot="public">astrea::astro::NumericallyAveragedEquationsOfMotion</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1TwoBody" prot="public">astrea::astro::TwoBody</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Event" prot="public">astrea::astro::Event</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1EventDetectionResult" prot="public">astrea::astro::EventDetectionResult</innerclass>
@@ -106,8 +114,11 @@
     <innerclass refid="structastrea_1_1astro_1_1SpaceWeatherParameters" prot="public">astrea::astro::SpaceWeatherParameters</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1SpaceWeatherData" prot="public">astrea::astro::SpaceWeatherData</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1SpaceWeatherProvider" prot="public">astrea::astro::SpaceWeatherProvider</innerclass>
-    <innerclass refid="structastrea_1_1astro_1_1IntegratorSettings" prot="public">astrea::astro::IntegratorSettings</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Integrator" prot="public">astrea::astro::Integrator</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1MeanElementIntegrator" prot="public">astrea::astro::MeanElementIntegrator</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1IntegratorSettings" prot="public">astrea::astro::IntegratorSettings</innerclass>
+    <innerclass refid="structastrea_1_1astro_1_1StepEventOutcome" prot="public">astrea::astro::StepEventOutcome</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" prot="public">astrea::astro::RungeKuttaIntegrator</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1StepWatcher" prot="public">astrea::astro::StepWatcher</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Cylindrical" prot="public">astrea::astro::Cylindrical</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1Geocentric" prot="public">astrea::astro::Geocentric</innerclass>
@@ -138,6 +149,9 @@
     <innerclass refid="structastrea_1_1astro_1_1StateSpec" prot="public">astrea::astro::StateSpec</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1StmBaseImpl" prot="public">astrea::astro::StmBaseImpl</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1StmBaseImpl_3_01Derived__T_00_01ElementMatrix_3_01__size___00_01__size_4928c85075a9dc6657ee58df6adfd334" prot="public">astrea::astro::StmBaseImpl&lt; Derived_T, ElementMatrix&lt; _size_, _size_, Elements_T... &gt; &gt;</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1MeanElementHistory" prot="public">astrea::astro::MeanElementHistory</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1MeanElementSet" prot="public">astrea::astro::MeanElementSet</innerclass>
+    <innerclass refid="classastrea_1_1astro_1_1MeanElementSetPartial" prot="public">astrea::astro::MeanElementSetPartial</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1GeneralPerturbations" prot="public">astrea::astro::GeneralPerturbations</innerclass>
     <innerclass refid="classastrea_1_1astro_1_1TwoLineElements" prot="public">astrea::astro::TwoLineElements</innerclass>
     <innerclass refid="structastrea_1_1astro_1_1BadConversionRequest" prot="public">astrea::astro::BadConversionRequest</innerclass>
@@ -307,6 +321,67 @@
         </inbodydescription>
         <location file="astrea/astro/astro/frames/framework/Axis.hpp" line="49" column="1" bodyfile="astrea/astro/astro/frames/framework/Axis.hpp" bodystart="49" bodyend="49"/>
       </memberdef>
+      <memberdef kind="enum" id="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9" prot="public" static="no" strong="yes">
+        <type><ref refid="enums_8hpp_1a0ab134ca491089870ca7e29c7952e0f2" kindref="member">EnumType</ref></type>
+        <name>ArcCentre</name>
+        <qualifiedname>astrea::astro::ArcCentre</qualifiedname>
+        <enumvalue id="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a17b8c86f4f04d57b7dee387804fb447b" prot="public">
+          <name>ASCENDING_NODE</name>
+          <briefdescription>
+<para>Argument of latitude 0. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a91bc235146d0eea9e009950fcab15e0a" prot="public">
+          <name>NORTH_ANTINODE</name>
+          <briefdescription>
+<para>Argument of latitude 90 deg (the northernmost point). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a4d99cd10256f5e9252c961e31062d3e2" prot="public">
+          <name>DESCENDING_NODE</name>
+          <briefdescription>
+<para>Argument of latitude 180 deg. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a6b96ed2f58cd569e5845edf5a4f43312" prot="public">
+          <name>SOUTH_ANTINODE</name>
+          <briefdescription>
+<para>Argument of latitude 270 deg (the southernmost point). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a43356bceaac803d89814c636fb4b8a27" prot="public">
+          <name>PERIGEE</name>
+          <briefdescription>
+<para>True anomaly 0. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ArcThrustVehicle_8hpp_1a0bc3c28adca55785f57cea3549d9fba9a9b7c8313005f6388c9f9903ee53949e0" prot="public">
+          <name>APOGEE</name>
+          <briefdescription>
+<para>True anomaly 180 deg. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Where on the orbit a thrust arc is centred. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" line="36" column="1" bodyfile="astrea/astro/astro/platforms/vehicles/ArcThrustVehicle.hpp" bodystart="36" bodyend="43"/>
+      </memberdef>
       <memberdef kind="enum" id="Event_8hpp_1aa663d0c31f664d7998b65511196df6e7" prot="public" static="no" strong="yes">
         <type></type>
         <name>EventDirection</name>
@@ -422,11 +497,11 @@
         </inbodydescription>
         <location file="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherData.hpp" line="36" column="1" bodyfile="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherData.hpp" bodystart="36" bodyend="41"/>
       </memberdef>
-      <memberdef kind="enum" id="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" prot="public" static="no" strong="yes">
+      <memberdef kind="enum" id="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8" prot="public" static="no" strong="yes">
         <type><ref refid="enums_8hpp_1a0ab134ca491089870ca7e29c7952e0f2" kindref="member">EnumType</ref></type>
         <name>StepMethod</name>
         <qualifiedname>astrea::astro::StepMethod</qualifiedname>
-        <enumvalue id="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a0e973aab8dc2d2139fcbf6544574bac8" prot="public">
+        <enumvalue id="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a0e973aab8dc2d2139fcbf6544574bac8" prot="public">
           <name>RK45</name>
           <briefdescription>
 <para>Traditional Runge-Kutta 4(5)th order 6 stage method. </para>
@@ -434,7 +509,7 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a651742901a96ccc36ad193073cb71b4a" prot="public">
+        <enumvalue id="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a651742901a96ccc36ad193073cb71b4a" prot="public">
           <name>RKF45</name>
           <briefdescription>
 <para>Runge-Kutta-Fehlberg 4(5)th order 6 stage method. </para>
@@ -442,7 +517,7 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a7c0af314c670b147d2883e31aae0a8e3" prot="public">
+        <enumvalue id="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a7c0af314c670b147d2883e31aae0a8e3" prot="public">
           <name>RKF78</name>
           <briefdescription>
 <para>Runge-Kutta-Fehlberg 7(8)th order 13 stage method. </para>
@@ -450,7 +525,7 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a474c223bc78ad6557e236acf931e9072" prot="public">
+        <enumvalue id="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a474c223bc78ad6557e236acf931e9072" prot="public">
           <name>DOP45</name>
           <briefdescription>
 <para>Dormand-Prince Runge-Kutta 4(5)th 7-6 stage method. This is the method Matlab&apos;s ode45 uses. </para>
@@ -458,7 +533,7 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="Integrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a1da1e5698782ef4965d280fa2291a73e" prot="public">
+        <enumvalue id="RungeKuttaIntegrator_8hpp_1a8230ed42481c868b37ce7009af0322a8a1da1e5698782ef4965d280fa2291a73e" prot="public">
           <name>DOP78</name>
           <briefdescription>
 <para>Dormand-Prince Runge-Kutta 7(8)th 13-12 stage method. </para>
@@ -473,7 +548,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/numerical/Integrator.hpp" line="41" column="1" bodyfile="astrea/astro/astro/propagation/numerical/Integrator.hpp" bodystart="41" bodyend="47"/>
+        <location file="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" line="43" column="1" bodyfile="astrea/astro/astro/propagation/numerical/RungeKuttaIntegrator.hpp" bodystart="43" bodyend="49"/>
       </memberdef>
       <memberdef kind="enum" id="enums_8hpp_1aa3ba1b26155401c3153326d100e84790" prot="public" static="no" strong="yes">
         <type><ref refid="enums_8hpp_1a0ab134ca491089870ca7e29c7952e0f2" kindref="member">EnumType</ref></type>
@@ -821,7 +896,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="99" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="99" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="101" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="101" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1adb25fc2773c6710702e666423503b8b2" prot="public" static="no">
         <templateparamlist>
@@ -853,7 +928,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="101" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="101" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="103" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="103" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1ae11a0ef5f9a8511ee005a126ff9b8500" prot="public" static="no">
         <templateparamlist>
@@ -885,7 +960,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="103" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="103" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="105" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="105" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1a873be0ddb8d2095ff1cf809f6a858835" prot="public" static="no">
         <templateparamlist>
@@ -917,7 +992,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="109" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="109" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="111" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="111" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1ab219bce29898ba8e2bdcc992dc280868" prot="public" static="no">
         <templateparamlist>
@@ -949,7 +1024,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="111" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="111" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="113" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="113" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1af190db0f7ea27589fd7fee3253bce0cb" prot="public" static="no">
         <templateparamlist>
@@ -981,7 +1056,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="113" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="113" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="115" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="115" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1a6d07cb9b269a5fd1a5211f139b45f2b6" prot="public" static="no">
         <templateparamlist>
@@ -1013,7 +1088,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="119" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="119" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="121" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="121" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1a064f2a902e1dd57ea8551bc47b35c779" prot="public" static="no">
         <templateparamlist>
@@ -1045,7 +1120,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="121" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="121" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="123" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="123" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1a36eee9a9599d77412439953bf0752825" prot="public" static="no">
         <templateparamlist>
@@ -1077,7 +1152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="123" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="123" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="125" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="125" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1a3c71aba689ef1af91ce8f12420560b08" prot="public" static="no">
         <templateparamlist>
@@ -1109,7 +1184,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="129" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="129" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="131" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="131" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1a248892aacb29d699315e823047483e7b" prot="public" static="no">
         <templateparamlist>
@@ -1141,7 +1216,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="131" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="131" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="133" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="133" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1a968ba96050b1aa392701d37f1895bb89" prot="public" static="no">
         <templateparamlist>
@@ -1173,7 +1248,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="133" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="133" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="135" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="135" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1ad5be68f19c02483cc8efbe7a77c355a4" prot="public" static="no">
         <templateparamlist>
@@ -1205,7 +1280,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="139" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="139" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="141" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="141" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1a294f6d6b0854ffaf3765cf38f1363772" prot="public" static="no">
         <templateparamlist>
@@ -1237,7 +1312,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="141" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="141" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="143" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="143" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="astro_8fwd_8hpp_1afaebedc3c98bf202a2f4bbe075cccf20" prot="public" static="no">
         <templateparamlist>
@@ -1269,7 +1344,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/astro.fwd.hpp" line="143" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="143" bodyend="-1"/>
+        <location file="astrea/astro/astro/astro.fwd.hpp" line="145" column="1" bodyfile="astrea/astro/astro/astro.fwd.hpp" bodystart="145" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="frame__registry_8hpp_1a17c09ea90fd8528efdaa442534402ba4" prot="public" static="no">
         <type>std::tuple&lt; std::decay_t&lt; decltype(frames::primary)&gt; &gt;</type>
@@ -1442,7 +1517,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/CircularRestrictedThreeBodyProblem.hpp" line="74" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CircularRestrictedThreeBodyProblem.hpp" bodystart="74" bodyend="-1"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/CircularRestrictedThreeBodyProblem.hpp" line="84" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CircularRestrictedThreeBodyProblem.hpp" bodystart="84" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="Attitude_8hpp_1a8921f3ab85c2b472f05968c2958f48c4" prot="public" static="no">
         <type><ref refid="classastrea_1_1astro_1_1Quaternion" kindref="compound">Quaternion</ref>&lt; <ref refid="structastrea_1_1astro_1_1frames_1_1dynamic_1_1body" kindref="compound">frames::dynamic::body</ref>, <ref refid="structastrea_1_1astro_1_1frames_1_1earth_1_1icrf" kindref="compound">frames::earth::icrf</ref> &gt;</type>
@@ -1748,6 +1823,22 @@
         </inbodydescription>
         <location file="astrea/astro/astro/state/mean_elements/MeanPoincare.hpp" line="39" column="1" bodyfile="astrea/astro/astro/state/mean_elements/MeanPoincare.hpp" bodystart="39" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="typedef" id="MeanElementSet_8hpp_1affcb9d9aa58a0037bf7e8ed8a5701e01" prot="public" static="no">
+        <type><ref refid="classastrea_1_1astro_1_1MeanDsstEquinoctial" kindref="compound">MeanDsstEquinoctial</ref>&lt; frames::primary, <ref refid="enums_8hpp_1a2b4651bf40461ae84e0af59e05eb3b61afe11c58366eb9d60aaf9ee1d8060930e" kindref="member">MeanElementTheory::DSST</ref> &gt;</type>
+        <definition>using astrea::astro::AveragedElements =  MeanDsstEquinoctial&lt;frames::primary, MeanElementTheory::DSST&gt;</definition>
+        <argsstring></argsstring>
+        <name>AveragedElements</name>
+        <qualifiedname>astrea::astro::AveragedElements</qualifiedname>
+        <briefdescription>
+<para>The mean element set integrated by averaged propagation: DSST mean equinoctial elements in the primary frame. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The mean longitude is kept unwrapped so it can be integrated and interpolated continuously. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.hpp" line="43" column="1" bodyfile="astrea/astro/astro/state/MeanElementSet.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="typedef" id="OrbitalElements_8hpp_1aaef64c7aa2c38a30e2a21c320539099a" prot="public" static="no">
         <templateparamlist>
           <param>
@@ -1798,7 +1889,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="385" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="385" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" line="386" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" bodystart="386" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="celestial__body__utilities_8hpp_1abc1664906ef8fe988225e94bdadc4e0a" prot="public" static="no">
         <type>std::tuple&lt; mp_units::quantity&lt; mp_units::si::unit_symbols::rad/(astrea::units::unit_symbols::jc *astrea::units::unit_symbols::jc)&gt;, mp_units::quantity&lt; mp_units::si::unit_symbols::rad &gt;, mp_units::quantity&lt; mp_units::si::unit_symbols::rad &gt;, mp_units::quantity&lt; mp_units::si::unit_symbols::rad/astrea::units::unit_symbols::jc &gt; &gt;</type>
@@ -5674,7 +5765,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherData.cpp" line="20" column="23" bodyfile="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherData.cpp" bodystart="20" bodyend="23" declfile="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherData.hpp" declline="82" declcolumn="24"/>
+        <location file="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherData.cpp" line="25" column="23" bodyfile="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherData.cpp" bodystart="25" bodyend="28" declfile="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherData.hpp" declline="82" declcolumn="24"/>
       </memberdef>
       <memberdef kind="function" id="Geocentric_8hpp_1ab0b0eff61bb4fd3b133aa88b6baeec27" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -7222,6 +7313,110 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </inbodydescription>
         <location file="astrea/astro/astro/state/framework/StmBase.hpp" line="506" column="8" bodyfile="astrea/astro/astro/state/framework/StmBase.hpp" bodystart="506" bodyend="510"/>
       </memberdef>
+      <memberdef kind="function" id="mean__element__averaging_8cpp_1afb899eca2a9c81b41b3df7393b303589" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref></type>
+        <definition>MeanElementSet astrea::astro::compute_mean_element_set</definition>
+        <argsstring>(const State &amp;state, Integrator &amp;integrator, const Vehicle &amp;vehicle, std::size_t revolutions=1, std::size_t samplesPerRevolution=64, const GravParam &amp;mu=get_mu&lt; frames::primary.origin &gt;())</argsstring>
+        <name>compute_mean_element_set</name>
+        <qualifiedname>astrea::astro::compute_mean_element_set</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Integrator" kindref="compound">Integrator</ref> &amp;</type>
+          <declname>integrator</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>revolutions</declname>
+          <defval>1</defval>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>samplesPerRevolution</declname>
+          <defval>64</defval>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+          <defval><ref refid="celestial__body__utilities_8hpp_1a066d95ca4fc105bebc7c71334971db5f" kindref="member">get_mu</ref>&lt; frames::primary.origin &gt;()</defval>
+        </param>
+        <briefdescription>
+<para>Compute the mean elements of a state by averaging its trajectory over whole revolutions. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Flies the state with the given integrator (its equations of motion and force model) over a window of whole revolutions centred on the state&apos;s epoch, samples it at equal time steps, and averages the osculating DSST equinoctial coordinates: a, h, k, p and q by their mean, and the mean longitude by the intercept of a straight-line fit at the epoch. A first pass sizes the window from the osculating period and a second from the fitted mean motion. The result is consistent with the dynamics actually flown, needing no short-periodic theory.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The state, at the epoch the mean elements describe </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>integrator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator (and equations of motion) to fly the state with </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle to fly </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>revolutions</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of revolutions to average over (at least one) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>samplesPerRevolution</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The samples per revolution (at least eight) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> The mean elements at the state&apos;s epoch, in the primary frame </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If fewer than one revolution or eight samples per revolution are requested </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/mean_elements/mean_element_averaging.cpp" line="119" column="5" bodyfile="astrea/astro/astro/state/mean_elements/mean_element_averaging.cpp" bodystart="119" bodyend="137" declfile="astrea/astro/astro/state/mean_elements/mean_element_averaging.hpp" declline="48" declcolumn="16"/>
+      </memberdef>
       <memberdef kind="function" id="mean__element__utilities_8hpp_1a6eaee836493883ea58bbb1368f3c52a3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool astrea::astro::has_osculating_conversion</definition>
@@ -7585,6 +7780,49 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </inbodydescription>
         <location file="astrea/astro/astro/state/mean_elements/MeanPoincare.ipp" line="81" column="1" bodyfile="astrea/astro/astro/state/mean_elements/MeanPoincare.ipp" bodystart="81" bodyend="92"/>
       </memberdef>
+      <memberdef kind="function" id="MeanElementSet_8cpp_1ad81094fcecf3eb2d737851eed2004f9d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; astrea::astro::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const MeanElementSet &amp;set)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>astrea::astro::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set</declname>
+        </param>
+        <briefdescription>
+<para>Print a mean element set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>os</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The stream </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>set</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean element set </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>std::ostream&amp; The stream </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/MeanElementSet.cpp" line="97" column="1" bodyfile="astrea/astro/astro/state/MeanElementSet.cpp" bodystart="97" bodyend="101" declfile="astrea/astro/astro/state/MeanElementSet.hpp" declline="247" declcolumn="1"/>
+      </memberdef>
       <memberdef kind="function" id="GeneralPerturbations_8cpp_1a34eb7ef792918b19b041d937a97cc359" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
@@ -7854,7 +8092,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" line="221" column="6" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="221" bodyend="227" declfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" declline="505" declcolumn="6"/>
+        <location file="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" line="221" column="6" bodyfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.cpp" bodystart="221" bodyend="227" declfile="astrea/astro/astro/state/orbital_elements/OrbitalElements.hpp" declline="506" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="State_8cpp_1a6264365e7fca8e49a15cc62e3ae378e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::ostream &amp;</type>
@@ -10187,7 +10425,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.cpp" line="34" column="1" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="34" bodyend="38"/>
+        <location file="astrea/astro/astro/time/Date.cpp" line="53" column="1" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="53" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="Date_8cpp_1a5244bfb04dac3f4898fed19b9b15ef41" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="JulianDateClock_8hpp_1ae9cede6575cba60e35a0e4917a5c9f00" kindref="member">JulianDate</ref></type>
@@ -10240,7 +10478,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.cpp" line="88" column="12" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="88" bodyend="103" declfile="astrea/astro/astro/time/Date.hpp" declline="45" declcolumn="12"/>
+        <location file="astrea/astro/astro/time/Date.cpp" line="131" column="12" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="131" bodyend="131" declfile="astrea/astro/astro/time/Date.hpp" declline="46" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="Date_8cpp_1a340203ee85c903564b934f035fd71104" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Angle</type>
@@ -10281,7 +10519,7 @@ Get the <ref refid="typedefs_8hpp_1a709a6ccfc6e1aa4b3399c1345d0ac37d" kindref="m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/time/Date.cpp" line="109" column="7" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="109" bodyend="136" declfile="astrea/astro/astro/time/Date.hpp" declline="56" declcolumn="7"/>
+        <location file="astrea/astro/astro/time/Date.cpp" line="137" column="7" bodyfile="astrea/astro/astro/time/Date.cpp" bodystart="137" bodyend="164" declfile="astrea/astro/astro/time/Date.hpp" declline="57" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="variant__util_8hpp_1aa38abfa35ca406c322cd7faa9df214bf" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>

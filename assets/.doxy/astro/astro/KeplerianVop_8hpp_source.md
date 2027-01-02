@@ -24,6 +24,8 @@ namespace astro {
 class KeplerianVop : public EquationsOfMotion {
 
   public:
+    KeplerianVop() = default;
+
     KeplerianVop(const ForceModel& forces, const bool doWarn = true);
 
     ~KeplerianVop() = default;

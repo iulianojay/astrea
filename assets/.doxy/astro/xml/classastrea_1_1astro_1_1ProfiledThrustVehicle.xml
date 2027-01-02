@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1ProfiledThrustVehicle" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::ProfiledThrustVehicle</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1Spacecraft" prot="public" virt="non-virtual">astrea::astro::Spacecraft</basecompoundref>
+    <includes refid="ProfiledThrustVehicle_8hpp" local="no">ProfiledThrustVehicle.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a3a9513156591cfd4408e3eb6f67a3f03" prot="private" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1astro_1_1ThrustProfile" kindref="compound">ThrustProfile</ref></type>
+        <definition>ThrustProfile astrea::astro::ProfiledThrustVehicle::_thrustProfile</definition>
+        <argsstring></argsstring>
+        <name>_thrustProfile</name>
+        <qualifiedname>astrea::astro::ProfiledThrustVehicle::_thrustProfile</qualifiedname>
+        <briefdescription>
+<para>The thrust to fly. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.hpp" line="73" column="19" bodyfile="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.hpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a77f2977ddb83591f96fb85fbc9bf2b12" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::ProfiledThrustVehicle::ProfiledThrustVehicle</definition>
+        <argsstring>()=default</argsstring>
+        <name>ProfiledThrustVehicle</name>
+        <qualifiedname>astrea::astro::ProfiledThrustVehicle::ProfiledThrustVehicle</qualifiedname>
+        <briefdescription>
+<para>Construct a default spacecraft with an empty (never thrusting) profile. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.hpp" line="44" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a026a33789e453c3f2323c0c19c670cf1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::ProfiledThrustVehicle::ProfiledThrustVehicle</definition>
+        <argsstring>(const Spacecraft &amp;spacecraft, const ThrustProfile &amp;thrustProfile)</argsstring>
+        <name>ProfiledThrustVehicle</name>
+        <qualifiedname>astrea::astro::ProfiledThrustVehicle::ProfiledThrustVehicle</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Spacecraft_1ae4f335c482b285d374c9efb569b572f7" kindref="member">Spacecraft</ref> &amp;</type>
+          <declname>spacecraft</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1ThrustProfile" kindref="compound">ThrustProfile</ref> &amp;</type>
+          <declname>thrustProfile</declname>
+        </param>
+        <briefdescription>
+<para>Construct a new <ref refid="classastrea_1_1astro_1_1ProfiledThrustVehicle" kindref="compound">ProfiledThrustVehicle</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>spacecraft</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The spacecraft providing every physical property (copied) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>thrustProfile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The thrust profile to fly (copied) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.hpp" line="52" column="5" bodyfile="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.cpp" bodystart="24" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a6e1512788d0e1b95a1261afd37599f5a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1Perturbation" kindref="compound">Perturbation</ref></type>
+        <definition>Perturbation astrea::astro::ProfiledThrustVehicle::get_control_authority</definition>
+        <argsstring>(const State &amp;state) const</argsstring>
+        <name>get_control_authority</name>
+        <qualifiedname>astrea::astro::ProfiledThrustVehicle::get_control_authority</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+<para>Get the spacecraft&apos;s control authority plus the profile&apos;s thrust at the state&apos;s epoch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The profile&apos;s RIC thrust acceleration is scaled by the spacecraft mass and rotated into the primary frame using the RIC frame built from the state&apos;s position and velocity.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current state of the vehicle; its epoch selects the active thrust interval </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1Perturbation" kindref="compound">Perturbation</ref> The spacecraft&apos;s own control authority with the profile thrust force (primary frame) added </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.hpp" line="63" column="18" bodyfile="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.cpp" bodystart="30" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1ProfiledThrustVehicle_1ad95fd17186cd122e3d247ae926b5406e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classastrea_1_1astro_1_1ThrustProfile" kindref="compound">ThrustProfile</ref> &amp;</type>
+        <definition>const ThrustProfile &amp; astrea::astro::ProfiledThrustVehicle::get_thrust_profile</definition>
+        <argsstring>() const</argsstring>
+        <name>get_thrust_profile</name>
+        <qualifiedname>astrea::astro::ProfiledThrustVehicle::get_thrust_profile</qualifiedname>
+        <briefdescription>
+<para>Get the thrust profile this vehicle flies. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const <ref refid="classastrea_1_1astro_1_1ThrustProfile" kindref="compound">ThrustProfile</ref>&amp; The thrust profile </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.hpp" line="70" column="25" bodyfile="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.hpp" bodystart="70" bodyend="70"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A spacecraft that also flies a piecewise-constant thrust profile. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Every physical property comes from the spacecraft. The profile&apos;s thrust acceleration is converted to a force with the spacecraft&apos;s mass, rotated from the local RIC frame of the current state into the primary frame, and added to the spacecraft&apos;s own control authority. Mass is not depleted. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>ThrusterPlatform</label>
+        <link refid="classastrea_1_1astro_1_1PayloadPlatform"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::ProfiledThrustVehicle</label>
+        <link refid="classastrea_1_1astro_1_1ProfiledThrustVehicle"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::Spacecraft</label>
+        <link refid="classastrea_1_1astro_1_1Spacecraft"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>ThrusterPlatform</label>
+        <link refid="classastrea_1_1astro_1_1PayloadPlatform"/>
+      </node>
+      <node id="4">
+        <label>astrea::astro::InertiaTensor&lt; astrea::astro::frames::dynamic::body &gt;</label>
+        <link refid="classastrea_1_1astro_1_1InertiaTensor"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::ProfiledThrustVehicle</label>
+        <link refid="classastrea_1_1astro_1_1ProfiledThrustVehicle"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::Spacecraft</label>
+        <link refid="classastrea_1_1astro_1_1Spacecraft"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>DEFAULT_INERTIA_TENSOR</edgelabel>
+          <edgelabel>_inertiaTensor</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>_stateHistory</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>astrea::astro::StateHistory</label>
+        <link refid="classastrea_1_1astro_1_1StateHistory"/>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.hpp" line="39" column="1" bodyfile="astrea/astro/astro/platforms/vehicles/ProfiledThrustVehicle.hpp" bodystart="39" bodyend="74"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ace00b8a8f262dc70d8fb102b924876a8" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_coefficientOfDrag</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a4c36172de3d3d79f1cf1cc663b56aeab" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_coefficientOfLift</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a2de66ef9d7ae37c04c33b80f0cc79041" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_coefficientOfReflectivity</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a01962796216476b263a16f7c5a45d3c4" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_id</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a220231a75549dad632c03b6c89491ee0" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_inertiaTensor</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a667cd0a5dd7f15e5be4b6b7467bb906c" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_liftArea</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a343770f34098a9ddb6142f903a830ccf" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_mass</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a50485446e272eb18bc78adcd524b052d" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_name</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a5d24f40144d6bbee40f2a360da82162b" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_payloads</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a24d595e073126aeca70daf34472352c9" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_ramArea</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ada7bb4f6adc112234bb42aea6bdd83b7" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_stateHistory</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a300b4323bd2ab7b221346bc517b63063" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_sunArea</name></member>
+      <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a3a9513156591cfd4408e3eb6f67a3f03" prot="private" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>_thrustProfile</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a3fd1ddd8c83de855378361500772110d" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>attach_payload</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a543013093f0f72b8d8992d49a1d5e666" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>attach_payloads</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a9a3409cd6b7caa46bd8f17243c659f8b" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>DEFAULT_COEFFICIENT_OF_DRAG</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a1ea7a37bd316fdbe1130f92c1d7d1f4d" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>DEFAULT_COEFFICIENT_OF_LIFT</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1afb6f4e1cfc8c0a3a3287f63928cec0cd" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>DEFAULT_COEFFICIENT_OF_REFLECTIVITY</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ab857f0f68d8c763f7fa20568021adf0f" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>DEFAULT_INERTIA_TENSOR</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a19cde436c8e0a0a91499b0fae4c9358d" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>DEFAULT_LIFT_AREA</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a9d2c03455fc32c5fe8f9eb3ccacd7342" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>DEFAULT_MASS</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ab2c7e15a71892f9805b4c7f1cefd637e" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>DEFAULT_RAM_AREA</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a3e58fcbc1d2dceca25f5fab0aaa23dc4" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>DEFAULT_SOLAR_AREA</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a4e8d5280cfeb27e0593985f82251696c" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_coefficient_of_drag</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a6c746f21a905958077a3d5a5e2c33225" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_coefficient_of_lift</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a936baa24b2d3e517b8a43e308b322a89" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_coefficient_of_reflectivity</name></member>
+      <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a6e1512788d0e1b95a1261afd37599f5a" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_control_authority</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a1ab5db6ae57e1c85e3d9547a5cb10a43" prot="public" virt="virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_id</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a7e4600aa3687fb7714acc647a8402693" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_inertia_tensor</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a8c34057c783bf6af8a0d1035acd32bab" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_initial_state</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ae7e5d81c9636703192735725a352cc7e" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_initial_state</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a7f1ed74883b7eccefa4c1633f6612884" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_lift_area</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a8a9a388f8f125a180163d7a36af813ab" prot="public" virt="virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_mass</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a17f41e05718130f305954359ea42b196" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_name</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a54d9bf8b1049816166b25c0d4e24d045" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_payloads</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a4f32c230e8835289ef1c9aaa129c8da1" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_payloads</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ae764827234638c212e6bf47511649ecb" prot="public" virt="virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_position</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a0fc571dc715734c4f7166f59acf8260e" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_ram_area</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a9ae4d34a146b45077b6fa51d703f3442" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_solar_area</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a9ef9ea61d51187344edcf62143c74624" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_state_history</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a6bface99bb92bc236fa516ff0af42a17" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_state_history</name></member>
+      <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1ad95fd17186cd122e3d247ae926b5406e" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_thrust_profile</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a12c657d0224e616f7628960ee66f0259" prot="public" virt="virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>get_velocity</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a5b86342be601a015b7350e019f751991" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a9fd042c81cc39bab05b7168c6270c6c5" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ad3ed7ffc1372f467751a13a1823bd8fc" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>operator==</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a2e49768644debc910afe81927cbd6ea7" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>PayloadPlatform</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1a75b47d34dfa8b14241224689531711fc" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>PayloadPlatform</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1ac605a5b5aa3d6076a938c7f12566bbfa" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>PayloadPlatform</name></member>
+      <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a77f2977ddb83591f96fb85fbc9bf2b12" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>ProfiledThrustVehicle</name></member>
+      <member refid="classastrea_1_1astro_1_1ProfiledThrustVehicle_1a026a33789e453c3f2323c0c19c670cf1" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>ProfiledThrustVehicle</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1ad0189d4ba5ad26fc7c12ab9d590caa40" prot="protected" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>reset_payload_parentage</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ac9a03a464dbae9e5e387a4cf1eb9c7cf" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_coefficient_of_drag</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a654615ddab6ad93a259e7c4aa4dedf11" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_coefficient_of_lift</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a8126839a1ac0ec6fdcee5c62b788e560" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_coefficient_of_reflectivity</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1af227c359440463fd19419a207199bae3" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_inertia_tensor</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a77c0c157636b94f82d679e29e51140da" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_lift_area</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a84671031b71e7953755de585cdaaccfd" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_mass</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a18de684d17e7edf2d0c3bb7f713d1260" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_name</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1aa0fb43dbf65f2fe9a3ef242c43d9bacd" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_ram_area</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a38b45d7af5d617429c9648748fa0e727" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_solar_area</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a046703dab7464bcc88c3fbb1a7c52e58" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>set_state_history</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1ae4f335c482b285d374c9efb569b572f7" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>Spacecraft</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a32ca71cd5c4b229262bbbb2ef8b0895a" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>Spacecraft</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a2a8cf0eb98d9c8d02491af0c988fd471" prot="public" virt="non-virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>store_state</name></member>
+      <member refid="classastrea_1_1astro_1_1PayloadPlatform_1ab65c6cfe2d13db85ba002c7098ea63d4" prot="protected" virt="virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>~PayloadPlatform</name></member>
+      <member refid="classastrea_1_1astro_1_1Spacecraft_1a0fba6753ca17b0faf12d34c3613e0a2e" prot="public" virt="virtual"><scope>astrea::astro::ProfiledThrustVehicle</scope><name>~Spacecraft</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

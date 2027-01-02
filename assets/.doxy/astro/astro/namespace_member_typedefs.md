@@ -7,6 +7,7 @@
 
 * **AccelerationVector** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **AutomaticallyRegisteredFrames** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **AveragedElements** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **AllRegisteredFrames** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
 
 

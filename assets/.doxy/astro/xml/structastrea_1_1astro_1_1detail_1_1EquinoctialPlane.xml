@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane" kind="struct" language="C++" prot="public">
+    <compoundname>astrea::astro::detail::EquinoctialPlane</compoundname>
+    <templateparamlist>
+      <param>
+        <type>IsFrame auto</type>
+        <declname>frame</declname>
+        <defname>frame</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane_1a8bdece07c56b5f06a929cd5a345086d5" prot="public" static="no" mutable="no">
+        <type><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; Unitless, frame &gt;</type>
+        <definition>CartesianVector&lt;Unitless, frame&gt; astrea::astro::detail::EquinoctialPlane&lt; frame &gt;::f</definition>
+        <argsstring></argsstring>
+        <name>f</name>
+        <qualifiedname>astrea::astro::detail::EquinoctialPlane::f</qualifiedname>
+        <briefdescription>
+<para>The in-plane reference direction. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.ipp" line="33" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.ipp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane_1afb560d2a34579cb91c343ee07aadf2f0" prot="public" static="no" mutable="no">
+        <type><ref refid="structastrea_1_1astro_1_1CartesianVector" kindref="compound">CartesianVector</ref>&lt; Unitless, frame &gt;</type>
+        <definition>CartesianVector&lt;Unitless, frame&gt; astrea::astro::detail::EquinoctialPlane&lt; frame &gt;::g</definition>
+        <argsstring></argsstring>
+        <name>g</name>
+        <qualifiedname>astrea::astro::detail::EquinoctialPlane::g</qualifiedname>
+        <briefdescription>
+<para>In the orbit plane, 90 degrees ahead of f. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.ipp" line="34" column="21" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.ipp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The unit vectors f and g of the direct equinoctial frame, spanning the orbit plane. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The reference frame </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>astrea::astro::CartesianVector&lt; Unitless, frame &gt;</label>
+        <link refid="structastrea_1_1astro_1_1CartesianVector"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::detail::EquinoctialPlane&lt; frame &gt;</label>
+        <link refid="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>f</edgelabel>
+          <edgelabel>g</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.ipp" line="32" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.ipp" bodystart="32" bodyend="35"/>
+    <listofallmembers>
+      <member refid="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane_1a8bdece07c56b5f06a929cd5a345086d5" prot="public" virt="non-virtual"><scope>astrea::astro::detail::EquinoctialPlane</scope><name>f</name></member>
+      <member refid="structastrea_1_1astro_1_1detail_1_1EquinoctialPlane_1afb560d2a34579cb91c343ee07aadf2f0" prot="public" virt="non-virtual"><scope>astrea::astro::detail::EquinoctialPlane</scope><name>g</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

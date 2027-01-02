@@ -1,0 +1,408 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1OsculatingDsstCoordinates" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::OsculatingDsstCoordinates</compoundname>
+    <includes refid="OsculatingDsstCoordinates_8hpp" local="no">OsculatingDsstCoordinates.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>IsFrame auto</type>
+        <declname>_frame_</declname>
+        <defname>_frame_</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a24543502d3204bf43bf8b46cc7808b10" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::frame</definition>
+        <argsstring></argsstring>
+        <name>frame</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::frame</qualifiedname>
+        <initializer>= _frame_</initializer>
+        <briefdescription>
+<para>The reference frame of the coordinates. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="44" column="27" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a24b2d0b74b9097c5275d6babd72e4686" prot="private" static="no" mutable="no">
+        <type>Distance</type>
+        <definition>Distance astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::_semimajor</definition>
+        <argsstring></argsstring>
+        <name>_semimajor</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::_semimajor</qualifiedname>
+        <briefdescription>
+<para>The semimajor axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="120" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1acd425314982724e66442afdd36b5e653" prot="private" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::_h</definition>
+        <argsstring></argsstring>
+        <name>_h</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::_h</qualifiedname>
+        <briefdescription>
+<para>e sin(omega + Omega) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="121" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a4cc307c36254d95fac9c3f70cfd70c31" prot="private" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::_k</definition>
+        <argsstring></argsstring>
+        <name>_k</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::_k</qualifiedname>
+        <briefdescription>
+<para>e cos(omega + Omega) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="122" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a96d2010b6f9b0665718a5d6a64c7d4b0" prot="private" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::_p</definition>
+        <argsstring></argsstring>
+        <name>_p</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::_p</qualifiedname>
+        <briefdescription>
+<para>tan(i/2) sin(Omega) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="123" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ada522889e8cb2846246755333fc25d38" prot="private" static="no" mutable="no">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::_q</definition>
+        <argsstring></argsstring>
+        <name>_q</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::_q</qualifiedname>
+        <briefdescription>
+<para>tan(i/2) cos(Omega) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="124" column="14" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a489a571b4f7cd36d501256801722a9c1" prot="private" static="no" mutable="no">
+        <type>Angle</type>
+        <definition>Angle astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::_meanLongitude</definition>
+        <argsstring></argsstring>
+        <name>_meanLongitude</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::_meanLongitude</qualifiedname>
+        <briefdescription>
+<para>Omega + omega + M. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="125" column="11" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="125" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ad97b0ed178b14582495b4e01864879fd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::OsculatingDsstCoordinates</definition>
+        <argsstring>(const Distance &amp;semimajor, const Unitless &amp;h, const Unitless &amp;k, const Unitless &amp;p, const Unitless &amp;q, const Angle &amp;meanLongitude)</argsstring>
+        <name>OsculatingDsstCoordinates</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::OsculatingDsstCoordinates</qualifiedname>
+        <param>
+          <type>const Distance &amp;</type>
+          <declname>semimajor</declname>
+        </param>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>h</declname>
+        </param>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>k</declname>
+        </param>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>const Unitless &amp;</type>
+          <declname>q</declname>
+        </param>
+        <param>
+          <type>const Angle &amp;</type>
+          <declname>meanLongitude</declname>
+        </param>
+        <briefdescription>
+<para>Construct the coordinates from their values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>semimajor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The semimajor axis </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>h</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>e sin(omega + Omega) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>k</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>e cos(omega + Omega) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>tan(i/2) sin(Omega) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>q</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>tan(i/2) cos(Omega) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>meanLongitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Omega + omega + M </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="56" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="56" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a0ffc65a499b73a5b7387ee84924d7116" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::OsculatingDsstCoordinates</definition>
+        <argsstring>(const Cartesian&lt; _frame_ &gt; &amp;cartesian, const GravParam &amp;mu)</argsstring>
+        <name>OsculatingDsstCoordinates</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::OsculatingDsstCoordinates</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref>&lt; _frame_ &gt; &amp;</type>
+          <declname>cartesian</declname>
+        </param>
+        <param>
+          <type>const GravParam &amp;</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para>Write a <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state in DSST equinoctial coordinates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The mean longitude is wrapped to [0, 2 pi).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cartesian</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gravitational parameter of the central body </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>For retrograde equatorial orbits, where the direct coordinates are singular </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="75" column="5" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.ipp" bodystart="57" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ad841ed38286294aa2b28865010d7bc50" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Distance &amp;</type>
+        <definition>const Distance &amp; astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::get_semimajor</definition>
+        <argsstring>() const</argsstring>
+        <name>get_semimajor</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::get_semimajor</qualifiedname>
+        <briefdescription>
+<para>Get the semimajor axis. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Distance&amp; The semimajor axis </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="82" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="82" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1af41ccc9fdb222458ea91b57599366534" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::get_h</definition>
+        <argsstring>() const</argsstring>
+        <name>get_h</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::get_h</qualifiedname>
+        <briefdescription>
+<para>Get h = e sin(omega + Omega). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; h </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="89" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="89" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1aaae41176264584050c5d55279ee78a57" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::get_k</definition>
+        <argsstring>() const</argsstring>
+        <name>get_k</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::get_k</qualifiedname>
+        <briefdescription>
+<para>Get k = e cos(omega + Omega). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; k </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="96" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="96" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ae2f294e117c35a0068d8857eda0d60f3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::get_p</definition>
+        <argsstring>() const</argsstring>
+        <name>get_p</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::get_p</qualifiedname>
+        <briefdescription>
+<para>Get p = tan(i/2) sin(Omega). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; p </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="103" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="103" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1afdcdcd9531e46f2e0b09f5f57b6fc82a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Unitless &amp;</type>
+        <definition>const Unitless &amp; astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::get_q</definition>
+        <argsstring>() const</argsstring>
+        <name>get_q</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::get_q</qualifiedname>
+        <briefdescription>
+<para>Get q = tan(i/2) cos(Omega). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Unitless&amp; q </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="110" column="20" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a73eeea609f2e36708f9a7a750efeb8d0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Angle &amp;</type>
+        <definition>const Angle &amp; astrea::astro::OsculatingDsstCoordinates&lt; _frame_ &gt;::get_mean_longitude</definition>
+        <argsstring>() const</argsstring>
+        <name>get_mean_longitude</name>
+        <qualifiedname>astrea::astro::OsculatingDsstCoordinates::get_mean_longitude</qualifiedname>
+        <briefdescription>
+<para>Get the mean longitude lambda = Omega + omega + M. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>const Angle&amp; The mean longitude </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="117" column="17" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="117" bodyend="117"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>An osculating state in the direct DSST equinoctial coordinates, in a given frame. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>These are coordinates of an instantaneous position and velocity, not mean elements: converting them to and from a <ref refid="classastrea_1_1astro_1_1Cartesian" kindref="compound">Cartesian</ref> state is exact. h = e sin(omega + Omega), k = e cos(omega + Omega), p = tan(i/2) sin(Omega), q = tan(i/2) cos(Omega) and lambda = Omega + omega + M, so they are nonsingular for circular and equatorial (prograde) orbits. Averaging works in these coordinates: first-order averaged dynamics evaluate the forces on the osculating state whose coordinates equal the mean elements. Convert back with Cartesian&lt;frame&gt;(coordinates, mu).</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>_frame_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The reference frame of the coordinates </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" line="42" column="1" bodyfile="astrea/astro/astro/state/orbital_elements/OsculatingDsstCoordinates.hpp" bodystart="42" bodyend="126"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1acd425314982724e66442afdd36b5e653" prot="private" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>_h</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a4cc307c36254d95fac9c3f70cfd70c31" prot="private" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>_k</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a489a571b4f7cd36d501256801722a9c1" prot="private" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>_meanLongitude</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a96d2010b6f9b0665718a5d6a64c7d4b0" prot="private" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>_p</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ada522889e8cb2846246755333fc25d38" prot="private" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>_q</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a24b2d0b74b9097c5275d6babd72e4686" prot="private" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>_semimajor</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a24543502d3204bf43bf8b46cc7808b10" prot="public" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>frame</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1af41ccc9fdb222458ea91b57599366534" prot="public" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>get_h</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1aaae41176264584050c5d55279ee78a57" prot="public" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>get_k</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a73eeea609f2e36708f9a7a750efeb8d0" prot="public" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>get_mean_longitude</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ae2f294e117c35a0068d8857eda0d60f3" prot="public" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>get_p</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1afdcdcd9531e46f2e0b09f5f57b6fc82a" prot="public" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>get_q</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ad841ed38286294aa2b28865010d7bc50" prot="public" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>get_semimajor</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1ad97b0ed178b14582495b4e01864879fd" prot="public" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>OsculatingDsstCoordinates</name></member>
+      <member refid="classastrea_1_1astro_1_1OsculatingDsstCoordinates_1a0ffc65a499b73a5b7387ee84924d7116" prot="public" virt="non-virtual"><scope>astrea::astro::OsculatingDsstCoordinates</scope><name>OsculatingDsstCoordinates</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

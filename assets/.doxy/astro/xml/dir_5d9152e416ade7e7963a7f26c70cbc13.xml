@@ -2,6 +2,8 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_5d9152e416ade7e7963a7f26c70cbc13" kind="dir">
     <compoundname>astrea/astro/astro/state/mean_elements</compoundname>
+    <innerfile refid="mean__element__averaging_8cpp">mean_element_averaging.cpp</innerfile>
+    <innerfile refid="mean__element__averaging_8hpp">mean_element_averaging.hpp</innerfile>
     <innerfile refid="mean__element__conversions_8hpp">mean_element_conversions.hpp</innerfile>
     <innerfile refid="mean__element__utilities_8hpp">mean_element_utilities.hpp</innerfile>
     <innerfile refid="MeanDelaunay_8hpp">MeanDelaunay.hpp</innerfile>

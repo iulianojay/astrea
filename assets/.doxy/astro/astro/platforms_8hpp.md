@@ -16,6 +16,8 @@ _Header file for the platforms module._ [More...](#detailed-description)
 * `#include <astro/platforms/space/Shell.hpp>`
 * `#include <astro/platforms/thrusters/Thruster.hpp>`
 * `#include <astro/platforms/vehicles/NullVehicle.hpp>`
+* `#include <astro/platforms/vehicles/ArcThrustVehicle.hpp>`
+* `#include <astro/platforms/vehicles/ProfiledThrustVehicle.hpp>`
 * `#include <astro/platforms/vehicles/Spacecraft.hpp>`
 
 

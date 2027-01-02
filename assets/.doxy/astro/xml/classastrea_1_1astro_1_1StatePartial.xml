@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="602" column="10" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="602" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="604" column="10" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="604" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1StatePartial_1a5b4b9f73b7252974c97f296f5e70c6e8" prot="private" static="no" mutable="no">
         <type><ref refid="classastrea_1_1astro_1_1OrbitalElementPartials" kindref="compound">OrbitalElementPartials</ref></type>
@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="603" column="28" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="603" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="605" column="28" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="605" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1StatePartial_1a75bd6dd29c757f6211e44cb602587020" prot="private" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="classastrea_1_1astro_1_1AttitudePartials" kindref="compound">AttitudePartials</ref> &gt;</type>
@@ -46,7 +46,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="604" column="19" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="604" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="606" column="19" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="606" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1StatePartial_1a1a26a89bc08e02dd2eb6463e48f3df3d" prot="private" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> &gt;</type>
@@ -61,7 +61,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="605" column="19" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="605" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="607" column="19" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="607" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1StatePartial_1a5febc1a55eedeb5fbf79dc14f5c1c590" prot="private" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="classastrea_1_1astro_1_1StateTransitionMatrixRate" kindref="compound">StateTransitionMatrixRate</ref> &gt;</type>
@@ -76,7 +76,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="606" column="19" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="606" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="608" column="19" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="608" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classastrea_1_1astro_1_1StatePartial_1ac3bced649b58aeb96bc3df2c15decc7b" prot="private" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> &gt;</type>
@@ -91,7 +91,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="607" column="19" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="607" bodyend="-1"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="609" column="19" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="609" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -108,7 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="493" column="5"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="495" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StatePartial_1a8a0a3542aceb1de0cdc188948a4ce34d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -193,7 +193,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="504" column="5" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="504" bodyend="519"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="506" column="5" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="506" bodyend="521"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StatePartial_1a19594cd5e6164bd589443765bd6ad9db" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classastrea_1_1astro_1_1State" kindref="compound">State</ref></type>
@@ -224,7 +224,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="527" column="11" bodyfile="astrea/astro/astro/state/State.cpp" bodystart="135" bodyend="142"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="529" column="11" bodyfile="astrea/astro/astro/state/State.cpp" bodystart="135" bodyend="142"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StatePartial_1a53b6c6e7f49320b8d89ed7ec96631569" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
@@ -242,7 +242,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="534" column="16" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="534" bodyend="534"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="536" column="16" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="536" bodyend="536"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StatePartial_1adb700691d6a597f0b483f0e19bf87f54" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classastrea_1_1astro_1_1OrbitalElementPartials" kindref="compound">OrbitalElementPartials</ref> &amp;</type>
@@ -260,7 +260,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="541" column="34" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="541" bodyend="541"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="543" column="34" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="543" bodyend="543"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StatePartial_1a8e622a2c15de9157d5dda086a36e8eda" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const std::optional&lt; <ref refid="classastrea_1_1astro_1_1AttitudePartials" kindref="compound">AttitudePartials</ref> &gt; &amp;</type>
@@ -278,7 +278,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="548" column="25" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="548" bodyend="548"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="550" column="25" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="550" bodyend="550"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StatePartial_1a5d578725733d2fa8a34a662eddbc4e58" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const std::optional&lt; <ref refid="classastrea_1_1astro_1_1UserDefinedStatePartial" kindref="compound">UserDefinedStatePartial</ref> &gt; &amp;</type>
@@ -296,7 +296,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="555" column="25" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="555" bodyend="558"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="557" column="25" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="557" bodyend="560"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StatePartial_1af6006a5dad21ae3825d03a982af2410e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const std::optional&lt; <ref refid="classastrea_1_1astro_1_1StateTransitionMatrixRate" kindref="compound">StateTransitionMatrixRate</ref> &gt; &amp;</type>
@@ -314,7 +314,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="565" column="25" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="565" bodyend="565"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="567" column="25" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="567" bodyend="567"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StatePartial_1a52ce1d5809bdc271c044a0191633e0db" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const std::optional&lt; <ref refid="classastrea_1_1astro_1_1CovarianceRate" kindref="compound">CovarianceRate</ref> &gt; &amp;</type>
@@ -332,7 +332,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="572" column="25" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="572" bodyend="572"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="574" column="25" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="574" bodyend="574"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1StatePartial_1a6bc5774b70a76637b3d7c8656149877d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -350,14 +350,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/state/State.hpp" line="579" column="17" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="579" bodyend="599"/>
+        <location file="astrea/astro/astro/state/State.hpp" line="581" column="17" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="581" bodyend="601"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="astrea/astro/astro/state/State.hpp" line="487" column="1" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="487" bodyend="608"/>
+    <location file="astrea/astro/astro/state/State.hpp" line="489" column="1" bodyfile="astrea/astro/astro/state/State.hpp" bodystart="489" bodyend="610"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1StatePartial_1a75bd6dd29c757f6211e44cb602587020" prot="private" virt="non-virtual"><scope>astrea::astro::StatePartial</scope><name>_attitudePartial</name></member>
       <member refid="classastrea_1_1astro_1_1StatePartial_1ac3bced649b58aeb96bc3df2c15decc7b" prot="private" virt="non-virtual"><scope>astrea::astro::StatePartial</scope><name>_covarianceRate</name></member>

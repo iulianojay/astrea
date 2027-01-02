@@ -41,6 +41,8 @@
         <link refid="Date_8hpp"/>
         <childnode refid="8" relation="include">
         </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
         <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
@@ -255,13 +257,19 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
+      <node id="19">
+        <label>astrea/astro/astro/propagation/equations_of_motion/NumericallyAveragedEquationsOfMotion.hpp</label>
+        <link refid="NumericallyAveragedEquationsOfMotion_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
       <node id="13">
         <label>astrea/astro/astro/propagation/equations_of_motion/TwoBody.hpp</label>
         <link refid="TwoBody_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="20">
+      <node id="21">
         <label>astrea/astro/astro/propagation/force_models/AtmosphericForce.hpp</label>
         <link refid="AtmosphericForce_8hpp"/>
         <childnode refid="3" relation="include">
@@ -284,38 +292,40 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
         <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="22">
         <label>astrea/astro/astro/propagation/force_models/NBodyForce.hpp</label>
         <link refid="NBodyForce_8hpp_source"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="22">
+      <node id="23">
         <label>astrea/astro/astro/propagation/force_models/OblatenessForce.hpp</label>
         <link refid="OblatenessForce_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="20">
         <label>astrea/astro/astro/propagation/force_models/PerturbingForce.hpp</label>
         <link refid="PerturbingForce_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
       </node>
-      <node id="23">
+      <node id="24">
         <label>astrea/astro/astro/propagation/force_models/SolarRadiationPressure.hpp</label>
         <link refid="SolarRadiationPressure_8hpp_source"/>
         <childnode refid="3" relation="include">
@@ -334,9 +344,9 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
         <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
         </childnode>
       </node>
       <node id="5">
@@ -344,18 +354,18 @@
         <link refid="SpaceWeatherProvider_8hpp"/>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="24">
+      <node id="25">
         <label>astrea/astro/astro/propagation/force_models/space_weather/atmosphere.hpp</label>
         <link refid="atmosphere_8hpp_source"/>
-        <childnode refid="20" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
       </node>
-      <node id="25">
+      <node id="26">
         <label>astrea/astro/astro/propagation/force_models/space_weather/file_reader.hpp</label>
         <link refid="file__reader_8hpp"/>
         <childnode refid="2" relation="include">
@@ -443,7 +453,7 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="90"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="94" refid="classastrea_1_1astro_1_1SpaceWeatherData_1a94f8a9d76e7a5e397fc533ed8342e3ce" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1a94f8a9d76e7a5e397fc533ed8342e3ce" kindref="member">SpaceWeatherData</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="95"><highlight class="normal"></highlight></codeline>
-<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1a94f8a9d76e7a5e397fc533ed8342e3ce" kindref="member">SpaceWeatherData</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::filesystem::path&amp;<sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1a4038494c2aa43d8076adb6203d67ff87" kindref="member">infile</ref>,<sp/>std::optional&lt;Date&gt;<sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1a4aa41ef9ef3f300495559405b6112e95" kindref="member">startDate</ref><sp/>=<sp/>std::nullopt,<sp/>std::optional&lt;Date&gt;<sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1af99b2da5d54d4f380d80682c50548fca" kindref="member">endDate</ref><sp/>=<sp/>std::nullopt);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1a94f8a9d76e7a5e397fc533ed8342e3ce" kindref="member">SpaceWeatherData</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::filesystem::path&amp;<sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1a4038494c2aa43d8076adb6203d67ff87" kindref="member">infile</ref>,<sp/>std::optional&lt;Date&gt;<sp/>startDate<sp/>=<sp/>std::nullopt,<sp/>std::optional&lt;Date&gt;<sp/>endDate<sp/>=<sp/>std::nullopt);</highlight></codeline>
 <codeline lineno="104"><highlight class="normal"></highlight></codeline>
 <codeline lineno="108" refid="classastrea_1_1astro_1_1SpaceWeatherData_1a144228819889ae64db4fc37c7dbed65b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1a144228819889ae64db4fc37c7dbed65b" kindref="member">~SpaceWeatherData</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="109"><highlight class="normal"></highlight></codeline>
@@ -467,19 +477,21 @@ The GNU Lesser General Public License (LGPL)</para>
 <codeline lineno="181"><highlight class="normal"></highlight></codeline>
 <codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/><ref refid="structastrea_1_1astro_1_1SpaceWeatherParameters" kindref="compound">SpaceWeatherParameters</ref>&amp;<sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1ae5068c7e37d1c474e8ed244639472486" kindref="member">at</ref>(const<sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp;<sp/>date);</highlight></codeline>
 <codeline lineno="190"><highlight class="normal"></highlight></codeline>
-<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>const<sp/>std::optional&lt;<ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&gt;&amp;<sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1a4aa41ef9ef3f300495559405b6112e95" kindref="member">startDate</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>const<sp/>std::optional&lt;<ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&gt;&amp;<sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1a4443e3fe199714f024aa3d1a53916793" kindref="member">start_date</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
 <codeline lineno="197"><highlight class="normal"></highlight></codeline>
-<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>const<sp/>std::optional&lt;<ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&gt;&amp;<sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1af99b2da5d54d4f380d80682c50548fca" kindref="member">endDate</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>const<sp/>std::optional&lt;<ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&gt;&amp;<sp/><ref refid="classastrea_1_1astro_1_1SpaceWeatherData_1ae01cf7d1e5a75173ea6d1b923ce382a4" kindref="member">end_date</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
 <codeline lineno="204"><highlight class="normal"></highlight></codeline>
 <codeline lineno="205"><highlight class="normal"><sp/><sp/>private:</highlight></codeline>
-<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/>std::filesystem::path<sp/>_infile;</highlight></codeline>
-<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;<ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&gt;<sp/>_startDate;</highlight></codeline>
-<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;<ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&gt;<sp/>_endDate;</highlight></codeline>
-<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;<ref refid="structastrea_1_1astro_1_1SpaceWeatherParameters" kindref="compound">SpaceWeatherParameters</ref>&gt;<sp/>_data;</highlight></codeline>
-<codeline lineno="210"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="211"><highlight class="normal"></highlight></codeline>
-<codeline lineno="212"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="213"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>std::</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>find_index_of_day(const<sp/><ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&amp;<sp/>date)<sp/>const;</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"></highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/>std::filesystem::path<sp/>_infile;</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;<ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&gt;<sp/>_startDate;</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;<ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref>&gt;<sp/>_endDate;</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;<ref refid="structastrea_1_1astro_1_1SpaceWeatherParameters" kindref="compound">SpaceWeatherParameters</ref>&gt;<sp/>_data;</highlight></codeline>
+<codeline lineno="222"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"></highlight></codeline>
+<codeline lineno="224"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astro</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="225"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>astrea</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="astrea/astro/astro/propagation/force_models/space_weather/SpaceWeatherData.hpp"/>
   </compounddef>

@@ -11,6 +11,7 @@
 _Date class for handling time in the astrea astro library._ [More...](#detailed-description)
 
 * `#include <chrono>`
+* `#include <cstdint>`
 * `#include <iosfwd>`
 * `#include <string>`
 * `#include <mp-units/systems/si/chrono.h>`

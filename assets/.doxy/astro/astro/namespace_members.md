@@ -6,7 +6,9 @@
 ## a
 
 * **AccelerationVector** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **ArcCentre** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **AutomaticallyRegisteredFrames** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **AveragedElements** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **all\_have\_valid\_transformation** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **all\_have\_valid\_transformation\_impl** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **always\_false** ([**astrea::astro**](namespaceastrea_1_1astro.md))
@@ -31,6 +33,7 @@
 * **b** ([**astrea::astro::DOP45**](namespaceastrea_1_1astro_1_1DOP45.md), [**astrea::astro::DOP78**](namespaceastrea_1_1astro_1_1DOP78.md), [**astrea::astro::RK45**](namespaceastrea_1_1astro_1_1RK45.md), [**astrea::astro::RKF45**](namespaceastrea_1_1astro_1_1RKF45.md), [**astrea::astro::RKF78**](namespaceastrea_1_1astro_1_1RKF78.md))
 * **bhat** ([**astrea::astro::DOP45**](namespaceastrea_1_1astro_1_1DOP45.md), [**astrea::astro::DOP78**](namespaceastrea_1_1astro_1_1DOP78.md), [**astrea::astro::RK45**](namespaceastrea_1_1astro_1_1RK45.md), [**astrea::astro::RKF45**](namespaceastrea_1_1astro_1_1RKF45.md), [**astrea::astro::RKF78**](namespaceastrea_1_1astro_1_1RKF78.md))
 * **brouwer\_map** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
+* **build\_equinoctial\_plane** ([**astrea::astro::detail**](namespaceastrea_1_1astro_1_1detail.md))
 * **body** ([**astrea::astro::frames::dynamic**](namespaceastrea_1_1astro_1_1frames_1_1dynamic.md))
 
 
@@ -61,6 +64,7 @@
 * **calculate\_geocentric\_radius** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **check\_all\_bodies\_share\_a\_parent** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **compose\_name** ([**astrea::astro**](namespaceastrea_1_1astro.md))
+* **compute\_mean\_element\_set** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_eccentric\_anomaly\_to\_mean\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_mean\_anomaly\_to\_eccentric\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))
 * **convert\_mean\_anomaly\_to\_true\_anomaly** ([**astrea::astro**](namespaceastrea_1_1astro.md))

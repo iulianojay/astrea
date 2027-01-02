@@ -1,0 +1,932 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1MeanElementIntegrator" kind="class" language="C++" prot="public">
+    <compoundname>astrea::astro::MeanElementIntegrator</compoundname>
+    <basecompoundref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" prot="public" virt="non-virtual">astrea::astro::RungeKuttaIntegrator&lt; MeanElementIntegrator, MeanElementSet, MeanElementSetPartial &gt;</basecompoundref>
+    <includes refid="MeanElementIntegrator_8hpp" local="no">MeanElementIntegrator.hpp</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classastrea_1_1astro_1_1MeanElementIntegrator_1ab1fe4ef9ce21a3674420c822baacc20b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class RungeKuttaIntegrator&lt; MeanElementIntegrator, MeanElementSet, MeanElementSetPartial &gt;</definition>
+        <argsstring></argsstring>
+        <name>RungeKuttaIntegrator&lt; MeanElementIntegrator, MeanElementSet, MeanElementSetPartial &gt;</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::RungeKuttaIntegrator&lt; MeanElementIntegrator, MeanElementSet, MeanElementSetPartial &gt;</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" kindref="member">RungeKuttaIntegrator</ref>&lt; <ref refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aa5ba701ee997ad10cce4957d2fcac746" kindref="member">MeanElementIntegrator</ref>, <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref>, <ref refid="classastrea_1_1astro_1_1MeanElementSetPartial" kindref="compound">MeanElementSetPartial</ref> &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="1" column="0" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a3a0b79e508c73f2e075c4009159034d3" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion" kindref="compound">AveragedEquationsOfMotion</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;AveragedEquationsOfMotion&gt; astrea::astro::MeanElementIntegrator::_eom</definition>
+        <argsstring></argsstring>
+        <name>_eom</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::_eom</qualifiedname>
+        <briefdescription>
+<para>The averaged equations of motion. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="144" column="21" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a17354656061709041a56729c22b0df3c" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool astrea::astro::MeanElementIntegrator::_store</definition>
+        <argsstring></argsstring>
+        <name>_store</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::_store</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+<para>Whether to record every accepted step. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="145" column="10" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a0e444133095ca2909be104668b0aa9e7" prot="private" static="no" mutable="no">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementHistory" kindref="compound">MeanElementHistory</ref></type>
+        <definition>MeanElementHistory astrea::astro::MeanElementIntegrator::_history</definition>
+        <argsstring></argsstring>
+        <name>_history</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::_history</qualifiedname>
+        <briefdescription>
+<para>The history being recorded by the current integration. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="146" column="24" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" bodystart="146" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1aa5ba701ee997ad10cce4957d2fcac746" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanElementIntegrator::MeanElementIntegrator</definition>
+        <argsstring>()</argsstring>
+        <name>MeanElementIntegrator</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::MeanElementIntegrator</qualifiedname>
+        <briefdescription>
+<para>Construct a new <ref refid="classastrea_1_1astro_1_1MeanElementIntegrator" kindref="compound">MeanElementIntegrator</ref> with tolerances and steps suited to averaged dynamics. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Defaults to DOP45, absolute and relative tolerances of 1e-10 and an initial step of one hour. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="53" column="5" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="31" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a0a76d52a1298d7c3491f8d73ae3ce27a" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanElementIntegrator::MeanElementIntegrator</definition>
+        <argsstring>(const IntegratorSettings &amp;settings)</argsstring>
+        <name>MeanElementIntegrator</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::MeanElementIntegrator</qualifiedname>
+        <param>
+          <type>const <ref refid="structastrea_1_1astro_1_1IntegratorSettings" kindref="compound">IntegratorSettings</ref> &amp;</type>
+          <declname>settings</declname>
+        </param>
+        <briefdescription>
+<para>Construct a new <ref refid="classastrea_1_1astro_1_1MeanElementIntegrator" kindref="compound">MeanElementIntegrator</ref> from settings (propagateStm is ignored). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>settings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The tolerances, iteration limit, step method and step sizes </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="60" column="14" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="39" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1aaf7fd1ec0454c94e62e93fd594f55d23" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanElementIntegrator::MeanElementIntegrator</definition>
+        <argsstring>(const MeanElementIntegrator &amp;other)</argsstring>
+        <name>MeanElementIntegrator</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::MeanElementIntegrator</qualifiedname>
+        <param>
+          <type>const MeanElementIntegrator &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy constructor; deep-copies the equations of motion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator to copy </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="67" column="5" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="44" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1ab2d01cc1769595ee72f6a8b82b820858" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanElementIntegrator::MeanElementIntegrator</definition>
+        <argsstring>(MeanElementIntegrator &amp;&amp;other) noexcept=default</argsstring>
+        <name>MeanElementIntegrator</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::MeanElementIntegrator</qualifiedname>
+        <param>
+          <type>MeanElementIntegrator &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator to move from </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="74" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a324db9334d81494cfe4c7e49efe3800e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aa5ba701ee997ad10cce4957d2fcac746" kindref="member">MeanElementIntegrator</ref> &amp;</type>
+        <definition>MeanElementIntegrator &amp; astrea::astro::MeanElementIntegrator::operator=</definition>
+        <argsstring>(const MeanElementIntegrator &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aa5ba701ee997ad10cce4957d2fcac746" kindref="member">MeanElementIntegrator</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Copy-assignment operator; deep-copies the equations of motion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator to copy </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementIntegrator" kindref="compound">MeanElementIntegrator</ref>&amp; This integrator </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="82" column="27" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="51" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1aeedeb705e07588a2099c2f52489f2c06" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aa5ba701ee997ad10cce4957d2fcac746" kindref="member">MeanElementIntegrator</ref> &amp;</type>
+        <definition>MeanElementIntegrator &amp; astrea::astro::MeanElementIntegrator::operator=</definition>
+        <argsstring>(MeanElementIntegrator &amp;&amp;other) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aa5ba701ee997ad10cce4957d2fcac746" kindref="member">MeanElementIntegrator</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move-assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The integrator to move from </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementIntegrator" kindref="compound">MeanElementIntegrator</ref>&amp; This integrator </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="90" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1ace8a887f14a72c20e0b5526ac7b09e3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::MeanElementIntegrator::~MeanElementIntegrator</definition>
+        <argsstring>()=default</argsstring>
+        <name>~MeanElementIntegrator</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::~MeanElementIntegrator</qualifiedname>
+        <briefdescription>
+<para>Destroy the <ref refid="classastrea_1_1astro_1_1MeanElementIntegrator" kindref="compound">MeanElementIntegrator</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="95" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a80c127c47676744ab192cfd6955b0673" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void astrea::astro::MeanElementIntegrator::set_equations_of_motion</definition>
+        <argsstring>(const T &amp;eom)</argsstring>
+        <name>set_equations_of_motion</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::set_equations_of_motion</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>eom</declname>
+        </param>
+    <requiresclause>(std::derived_from&lt;T, <ref refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion" kindref="compound">AveragedEquationsOfMotion</ref>&gt;)    </requiresclause>
+        <briefdescription>
+<para>Set the averaged equations of motion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The averaged equations of motion type </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>eom</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The averaged equations of motion </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="105" column="10" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" bodystart="105" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a4b2ce12f5acfaebabb4829d95a558cae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementHistory" kindref="compound">MeanElementHistory</ref></type>
+        <definition>MeanElementHistory astrea::astro::MeanElementIntegrator::propagate</definition>
+        <argsstring>(const MeanElementSet &amp;set0, const Time &amp;propTime, Vehicle vehicle)</argsstring>
+        <name>propagate</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::propagate</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set0</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>propTime</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref></type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Integrate a mean element set over a span. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>set0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The initial set </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>propTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The span (negative to integrate backward) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle passed to the averaged equations of motion </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementHistory" kindref="compound">MeanElementHistory</ref> Every accepted step, in increasing epoch order </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If no equations of motion are set </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="119" column="24" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="61" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1ada49176a56c73d70d123a73edaf598f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementHistory" kindref="compound">MeanElementHistory</ref></type>
+        <definition>MeanElementHistory astrea::astro::MeanElementIntegrator::propagate</definition>
+        <argsstring>(const MeanElementSet &amp;set0, const Date &amp;endEpoch, Vehicle vehicle)</argsstring>
+        <name>propagate</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::propagate</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set0</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Date" kindref="compound">Date</ref> &amp;</type>
+          <declname>endEpoch</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref></type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Integrate a mean element set to an epoch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>set0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The initial set </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>endEpoch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The final epoch </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle passed to the averaged equations of motion </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementHistory" kindref="compound">MeanElementHistory</ref> Every accepted step, in increasing epoch order </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If no equations of motion are set </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="130" column="24" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="67" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1ad723d28fde2997ef3c6139d36078fb74" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref></type>
+        <definition>MeanElementSet astrea::astro::MeanElementIntegrator::propagate_no_storage</definition>
+        <argsstring>(const MeanElementSet &amp;set0, const Time &amp;propTime, Vehicle vehicle)</argsstring>
+        <name>propagate_no_storage</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::propagate_no_storage</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set0</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>propTime</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref></type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Integrate a mean element set over a span, keeping only the final set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>set0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The initial set </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>propTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The span (negative to integrate backward) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle passed to the averaged equations of motion </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> The final set </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If no equations of motion are set </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="141" column="20" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="72" bodyend="78"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a1a8742f6ef281c080842f5e8bc8c014b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementHistory" kindref="compound">MeanElementHistory</ref></type>
+        <definition>MeanElementHistory astrea::astro::MeanElementIntegrator::propagate_impl</definition>
+        <argsstring>(const MeanElementSet &amp;set0, const Time &amp;propTime, Vehicle &amp;vehicle)</argsstring>
+        <name>propagate_impl</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::propagate_impl</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set0</declname>
+        </param>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>propTime</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Integrate, recording steps if storage is on. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>set0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The initial set </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>propTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The span </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementHistory" kindref="compound">MeanElementHistory</ref> The recorded history (at least the final set) </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="156" column="24" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="80" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a8f494cd91419f5de502ec17de1f1c285" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSetPartial" kindref="compound">MeanElementSetPartial</ref></type>
+        <definition>MeanElementSetPartial astrea::astro::MeanElementIntegrator::evaluate_rate</definition>
+        <argsstring>(const Time &amp;time, const MeanElementSet &amp;set, Vehicle &amp;vehicle)</argsstring>
+        <name>evaluate_rate</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::evaluate_rate</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set</declname>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Evaluate the averaged rates (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time since the start </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>set</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSetPartial" kindref="compound">MeanElementSetPartial</ref> The averaged rates </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="166" column="27" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="100" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a10c3f36556352929e8997761f011e4ca" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Unitless</type>
+        <definition>Unitless astrea::astro::MeanElementIntegrator::compute_max_error</definition>
+        <argsstring>(const MeanElementSet &amp;setNew, const MeanElementSet &amp;setError) const</argsstring>
+        <name>compute_max_error</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::compute_max_error</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>setNew</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>setError</declname>
+        </param>
+        <briefdescription>
+<para>Compute the largest tolerance-scaled error of a step (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>setNew</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set after the step </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>setError</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The embedded error estimate </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Unitless The largest scaled error (2 if any error is not finite) </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="175" column="14" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="108" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a992623e5874b42c51d016d4f47359da0" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool astrea::astro::MeanElementIntegrator::is_valid</definition>
+        <argsstring>(const Time &amp;time, const MeanElementSet &amp;set) const</argsstring>
+        <name>is_valid</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::is_valid</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set</declname>
+        </param>
+        <briefdescription>
+<para>Check that the time and elements are finite (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time since the start </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>set</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true If everything is finite </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="184" column="10" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="130" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a4073b71b3820b9b395bb66ebd1b28e77" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structastrea_1_1astro_1_1StepEventOutcome" kindref="compound">StepEventOutcome</ref></type>
+        <definition>StepEventOutcome astrea::astro::MeanElementIntegrator::check_events</definition>
+        <argsstring>(Time &amp;, MeanElementSet &amp;, Vehicle &amp;)</argsstring>
+        <name>check_events</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::check_events</qualifiedname>
+        <param>
+          <type>Time &amp;</type>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+        </param>
+        <param>
+          <type><ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>No events are detected for mean elements yet (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="structastrea_1_1astro_1_1StepEventOutcome" kindref="compound">StepEventOutcome</ref> Never terminal, never triggered </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="191" column="22" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" bodystart="191" bodyend="194"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1ad82be371df550d619912bfb08b39aef9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::MeanElementIntegrator::on_step</definition>
+        <argsstring>(const Time &amp;time, const MeanElementSet &amp;set, const Vehicle &amp;vehicle, bool isForward)</argsstring>
+        <name>on_step</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::on_step</qualifiedname>
+        <param>
+          <type>const Time &amp;</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isForward</declname>
+        </param>
+        <briefdescription>
+<para>Record an accepted step (<ref refid="classastrea_1_1astro_1_1RungeKuttaIntegrator" kindref="compound">RungeKuttaIntegrator</ref> hook). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time since the start </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>set</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set after the step </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isForward</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether integration runs forward in time </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="204" column="10" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="138" bodyend="141"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1MeanElementIntegrator_1a9b34ac18b0fce0f051997c58e3305b48" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void astrea::astro::MeanElementIntegrator::record</definition>
+        <argsstring>(const MeanElementSet &amp;set, bool isForward)</argsstring>
+        <name>record</name>
+        <qualifiedname>astrea::astro::MeanElementIntegrator::record</qualifiedname>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isForward</declname>
+        </param>
+        <briefdescription>
+<para>Record a set in epoch order. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>set</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isForward</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether integration runs forward in time (append) or backward (prepend) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="212" column="10" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.cpp" bodystart="143" bodyend="149"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Integrates mean (orbit-averaged) element sets with averaged equations of motion. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The mean-element counterpart of <ref refid="classastrea_1_1astro_1_1Integrator" kindref="compound">Integrator</ref>: the same Runge-Kutta methods, step control and settings, applied to a <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> whose rates come from <ref refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion" kindref="compound">AveragedEquationsOfMotion</ref>. Averaged rates vary slowly, so steps of hours to days are typical. The step error is scaled per element: the semimajor axis relative to itself, h, k, p and q against one, and the (unwrapped, ever-growing) mean longitude against a full turn. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::MeanElementIntegrator</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementIntegrator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>astrea::astro::RungeKuttaIntegrator&lt; MeanElementIntegrator, MeanElementSet, MeanElementSetPartial &gt;</label>
+        <link refid="classastrea_1_1astro_1_1RungeKuttaIntegrator"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>astrea::astro::Date</label>
+        <link refid="classastrea_1_1astro_1_1Date"/>
+      </node>
+      <node id="1">
+        <label>astrea::astro::MeanElementIntegrator</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementIntegrator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>astrea::astro::MeanElementSetPartial</label>
+        <link refid="classastrea_1_1astro_1_1MeanElementSetPartial"/>
+      </node>
+      <node id="2">
+        <label>astrea::astro::RungeKuttaIntegrator&lt; MeanElementIntegrator, MeanElementSet, MeanElementSetPartial &gt;</label>
+        <link refid="classastrea_1_1astro_1_1RungeKuttaIntegrator"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_epoch0</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_YFinalPrevious</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" line="43" column="1" bodyfile="astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp" bodystart="43" bodyend="213"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ab232721cc1dc9aeda91ebb757cfb5cf3" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_a</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a28f9197b61eb7e170de1862ece5b17ab" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_ABS_TOL</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae1a41e35ce432901a96df6ace9855b50" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_b</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a995b40a55e6b23525c402b170c594e5e" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_bhat</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae2388519c650272727feb1357392214d" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_c</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1aa5764bd9e043b4157cb916a9eb2759ad" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_db</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a3a0b79e508c73f2e075c4009159034d3" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_eom</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a87d3cbbf599dedcbb9132bb1957f3af6" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_epoch0</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a61ff419c1598d28f4646e2b8b905b8ec" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_EPSILON</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8f44ade1db24ea6cdf9fe65939fc684a" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_fixedTimeStep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af4c6a3ba6770936bfa45f884dbbbd1fb" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_functionEvaluations</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a0e444133095ca2909be104668b0aa9e7" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_history</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a8d2a8d5d9d57bc8c604f62f2fe0961" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_iteration</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a1df2bffe37ce7989e0e517ad37334391" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_kMatrix</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0700237b1d2aaba201a652f682d58f0b" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_MAX_ITER</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a56d7f77ee9ece97b2a1aa74c00fdeccb" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_MAX_STAGES</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7ccea6e0a6efec85b221bb623b19ee72" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_MAX_VAR_STEP_ITER</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a85c4f3944d8d49850db481a9b9f3c862" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_maxErrorPrevious</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a628c064d2b1242525061239f639545af" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_MIN_ERROR_STEP_FACTOR</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2a9ef117d9d3b725f704f8759ae054cb" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_MIN_ERROR_TO_CATCH</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a08825eb3b1a16ca8c768bc900a350fdf" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_MIN_REL_STEP_SIZE</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1affacd7503b20286d5dbb04ebf4e817c3" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_nStages</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a68fa93ed16c260a4ffe8abb7a633628f" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_REL_TOL</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1af5813b2bbbe7d9b9f3f3a26439238f8b" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_stepMethod</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a17354656061709041a56729c22b0df3c" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_store</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ac759239d2467f527fddef0bdf08f8451" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_timeStepInitial</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a7d828105d6924a0454b83d53af465ec3" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_timeStepPrevious</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1afe8c3a477397191db88f8f4fce71b1b9" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_useFixedStep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1acc8a4eae1df9ed7e86b082dbe21ad790" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_variableStepIteration</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0133394eb4589404378aeb0b55aaebf0" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>_YFinalPrevious</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a4073b71b3820b9b395bb66ebd1b28e77" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>check_events</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a10c3f36556352929e8997761f011e4ca" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>compute_max_error</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a2be5cfc2d8b022f828745c8d3caffda8" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>count_evaluation</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a8f494cd91419f5de502ec17de1f1c285" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>evaluate_rate</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a404131a044b5251e9d06fb8e7dd8a90b" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>integrate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a992623e5874b42c51d016d4f47359da0" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>is_valid</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aa5ba701ee997ad10cce4957d2fcac746" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>MeanElementIntegrator</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a0a76d52a1298d7c3491f8d73ae3ce27a" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>MeanElementIntegrator</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aaf7fd1ec0454c94e62e93fd594f55d23" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>MeanElementIntegrator</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ab2d01cc1769595ee72f6a8b82b820858" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>MeanElementIntegrator</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1abda3517ea35d40cf5a2fb8e7be15e4d7" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>n_func_evals</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ad82be371df550d619912bfb08b39aef9" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>on_step</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a324db9334d81494cfe4c7e49efe3800e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1aeedeb705e07588a2099c2f52489f2c06" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>operator=</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a4b2ce12f5acfaebabb4829d95a558cae" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>propagate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ada49176a56c73d70d123a73edaf598f9" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>propagate</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a1a8742f6ef281c080842f5e8bc8c014b" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>propagate_impl</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ad723d28fde2997ef3c6139d36078fb74" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>propagate_no_storage</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a9b34ac18b0fce0f051997c58e3305b48" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>record</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a0a839f8f520563f58ebf7d050a0f9486" prot="protected" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>reset_stepper</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4016461a61701db0f9433c9ec3dfe58e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>RungeKuttaIntegrator</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ab1fe4ef9ce21a3674420c822baacc20b" prot="private" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>RungeKuttaIntegrator&lt; MeanElementIntegrator, MeanElementSet, MeanElementSetPartial &gt;</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae64ac5a08f3c17fbb1dcef107c6f730e" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>set_abs_tol</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1a80c127c47676744ab192cfd6955b0673" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>set_equations_of_motion</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a4e1f92738ad7810181d8c671aaadc2b1" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>set_initial_timestep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a917f5494b5d631620e86fcc62ce1fa56" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>set_max_iter</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a3dbc1ffd52a6452177b32c108e4f9280" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>set_rel_tol</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a8180cf5ba142e6d4295e24d92b9bcd10" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>set_step_method</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1a296b26fcca969d1104d5515953eee66c" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>set_timestep</name></member>
+      <member refid="classastrea_1_1astro_1_1RungeKuttaIntegrator_1ae60e0e7a3459ca56bd9ee88fdb845d20" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>switch_fixed_timestep</name></member>
+      <member refid="classastrea_1_1astro_1_1MeanElementIntegrator_1ace8a887f14a72c20e0b5526ac7b09e3f" prot="public" virt="non-virtual"><scope>astrea::astro::MeanElementIntegrator</scope><name>~MeanElementIntegrator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -27,6 +27,7 @@
 
 * **duration** ([**astrea::astro::BarycentricCoordinateTimeClock**](structastrea_1_1astro_1_1BarycentricCoordinateTimeClock.md), [**astrea::astro::BarycentricDynamicalTimeClock**](structastrea_1_1astro_1_1BarycentricDynamicalTimeClock.md), [**astrea::astro::GeocentricCoordinateTimeClock**](structastrea_1_1astro_1_1GeocentricCoordinateTimeClock.md), [**astrea::astro::JulianDateClock**](structastrea_1_1astro_1_1JulianDateClock.md), [**astrea::astro::TerrestrialTimeClock**](structastrea_1_1astro_1_1TerrestrialTimeClock.md), [**astrea::astro::UT1Clock**](structastrea_1_1astro_1_1UT1Clock.md))
 * **difference\_type** ([**astrea::astro::Constellation::sat\_iterator**](classastrea_1_1astro_1_1Constellation_1_1sat__iterator.md), [**astrea::astro::Shell::sat\_iterator**](classastrea_1_1astro_1_1Shell_1_1sat__iterator.md))
+* **DurationSinceJ2000** ([**astrea::astro::Date**](classastrea_1_1astro_1_1Date.md))
 * **DataPtr** ([**astrea::astro::SpaceWeatherProvider**](classastrea_1_1astro_1_1SpaceWeatherProvider.md))
 
 

@@ -11,6 +11,8 @@
 
 #pragma once
 
+#include <astro/state/MeanElementHistory.hpp>
+#include <astro/state/MeanElementSet.hpp>
 #include <astro/state/State.hpp>
 #include <astro/state/StateHistory.hpp>
 #include <astro/state/UserDefinedState.hpp>

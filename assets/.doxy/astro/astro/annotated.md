@@ -9,9 +9,11 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**AngularAccelerations**](classastrea_1_1astro_1_1AngularAccelerations.md) _Class representing the angular sequence acceleration, which is the time derivative of the angular sequence velocity._     
         * **class** [**AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md)     
         * **class** [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) _Class representing a sequence of angular velocities (either Euler or Tait-Bryan) for attitude transformations between frames._     
+        * **class** [**ArcThrustVehicle**](classastrea_1_1astro_1_1ArcThrustVehicle.md) _A spacecraft that thrusts in arcs fixed to positions on its orbit._     
         * **class** [**AtmosphericForce**](classastrea_1_1astro_1_1AtmosphericForce.md) _Class to compute the atmospheric force on a vehicle._     
         * **class** [**Attitude**](classastrea_1_1astro_1_1Attitude.md) _Class representing a set of orientation._     
         * **class** [**AttitudePartials**](classastrea_1_1astro_1_1AttitudePartials.md) _Class representing partial derivatives of orientation._     
+        * **class** [**AveragedEquationsOfMotion**](classastrea_1_1astro_1_1AveragedEquationsOfMotion.md) _The rates of a mean element set: the motion averaged over one orbit._     
         * **struct** [**Axis**](structastrea_1_1astro_1_1Axis.md) 
         * **struct** [**Axis&lt; \_name\_ &gt;**](structastrea_1_1astro_1_1Axis_3_01__name___01_4.md)     
         * **struct** [**Axis&lt; \_name\_, \_parent\_ &gt;**](structastrea_1_1astro_1_1Axis_3_01__name___00_01__parent___01_4.md)     
@@ -86,7 +88,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**ImpulsiveBurn**](classastrea_1_1astro_1_1ImpulsiveBurn.md) _A class representing an impulsive burn_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _. It triggers when the true anomaly wraps around (i.e. at perigee), and applies the total impulsive delta-v from all thrusters to the vehicle in the velocity direction._    
         * **class** [**InertiaTensor**](classastrea_1_1astro_1_1InertiaTensor.md) _A class representing an inertia matrix in the astrea astro platform._     
         * **class** [**Integrator**](classastrea_1_1astro_1_1Integrator.md) [_**Integrator**_](classastrea_1_1astro_1_1Integrator.md) _class for numerical propagation of orbital mechanics problems._    
-        * **struct** [**IntegratorSettings**](structastrea_1_1astro_1_1IntegratorSettings.md)     
+        * **struct** [**IntegratorSettings**](structastrea_1_1astro_1_1IntegratorSettings.md) _Settings shared by every integrator._     
         * **class** [**Interval**](classastrea_1_1astro_1_1Interval.md) _Represents a time interval with a start and end time._     
         * **struct** [**IsCompatibleElementMatrixImpl**](structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl.md) _Helper struct to determine if two ElementMatrices are compatible for operations._ 
         * **struct** [**IsCompatibleElementMatrixImpl&lt; ElementMatrix&lt; n\_row, n\_col, elements... &gt;, ElementMatrix&lt; n\_row\_u, n\_col\_u, elements\_u... &gt; &gt;**](structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl_3_01ElementMatrix_3_01n__row_00_01n__col_48e062debeff01117e89cd31bdb30c6b.md) _Specialization of_ [_**IsCompatibleElementMatrixImpl**_](structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl.md) _for two_[_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _types._
@@ -108,6 +110,10 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**LegendreCache**](classastrea_1_1astro_1_1LegendreCache.md) _Class to cache Legendre polynomial coefficients for a given celestial_ _body_ _, degree, and order._    
         * **class** [**MeanDelaunay**](classastrea_1_1astro_1_1MeanDelaunay.md) _The_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _class represents mean Delaunay canonical elements._    
         * **class** [**MeanDsstEquinoctial**](classastrea_1_1astro_1_1MeanDsstEquinoctial.md) _The_ [_**MeanDsstEquinoctial**_](classastrea_1_1astro_1_1MeanDsstEquinoctial.md) _class represents mean equinoctial elements in the convention of the Draper Semianalytical Satellite Theory (Broucke and Cefola)._    
+        * **class** [**MeanElementHistory**](classastrea_1_1astro_1_1MeanElementHistory.md) _Mean element sets in increasing epoch order, from a_ [_**MeanElementIntegrator**_](classastrea_1_1astro_1_1MeanElementIntegrator.md) _._    
+        * **class** [**MeanElementIntegrator**](classastrea_1_1astro_1_1MeanElementIntegrator.md) _Integrates mean (orbit-averaged) element sets with averaged equations of motion._     
+        * **class** [**MeanElementSet**](classastrea_1_1astro_1_1MeanElementSet.md) _Mean (orbit-averaged) elements at an epoch._     
+        * **class** [**MeanElementSetPartial**](classastrea_1_1astro_1_1MeanElementSetPartial.md) _The time derivative of a mean element set._     
         * **class** [**MeanElementsInterface**](classastrea_1_1astro_1_1MeanElementsInterface.md) _Base class for mean orbital element sets._     
         * **class** [**MeanEquinoctial**](classastrea_1_1astro_1_1MeanEquinoctial.md) _The_ [_**MeanEquinoctial**_](classastrea_1_1astro_1_1MeanEquinoctial.md) _class represents mean equinoctial orbital elements._    
         * **class** [**MeanEquinoctialPartial**](classastrea_1_1astro_1_1MeanEquinoctialPartial.md) _Class representing the rates of a_ [_**MeanEquinoctial**_](classastrea_1_1astro_1_1MeanEquinoctial.md) _element set._    
@@ -120,6 +126,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**Nrlmsise00Atmosphere**](classastrea_1_1astro_1_1Nrlmsise00Atmosphere.md)     
         * **class** [**NullEvent**](classastrea_1_1astro_1_1NullEvent.md) _A class representing a null_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _in the astrea astro platform. This class is used as a placeholder for Events that do not have a defined state or mass._    
         * **class** [**NullVehicle**](classastrea_1_1astro_1_1NullVehicle.md) _A class representing a null vehicle in the astrea astro platform. This class is used as a placeholder for vehicles that do not have a defined state or mass._     
+        * **class** [**NumericallyAveragedEquationsOfMotion**](classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion.md) _Averages the Gauss variational equations of any force model (and the vehicle's thrust) over one orbit._     
         * **class** [**OblatenessForce**](classastrea_1_1astro_1_1OblatenessForce.md) _Class to compute the gravitational force due to the oblateness of a celestial_ _body_ _._    
         * **class** [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) _Class representing partial derivatives of orbital elements._     
         * **class** [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) _Class representing a set of orbital elements._     
@@ -127,6 +134,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**Origin**](structastrea_1_1astro_1_1Origin.md) 
         * **struct** [**Origin&lt; \_name\_ &gt;**](structastrea_1_1astro_1_1Origin_3_01__name___01_4.md)     
         * **struct** [**Origin&lt; \_name\_, \_parent\_ &gt;**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md)     
+        * **class** [**OsculatingDsstCoordinates**](classastrea_1_1astro_1_1OsculatingDsstCoordinates.md) _An osculating state in the direct DSST equinoctial coordinates, in a given frame._     
         * **class** [**Payload**](classastrea_1_1astro_1_1Payload.md) [_**Payload**_](classastrea_1_1astro_1_1Payload.md) _class representing a payload on a platform._    
         * **class** [**PayloadParameters**](classastrea_1_1astro_1_1PayloadParameters.md) _Class for storing and managing payload parameters._     
         * **class** [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) _The_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _class represents a platform that can have payloads attached to it. It provides methods to attach payloads and retrieve the list of attached payloads._    
@@ -134,12 +142,14 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md) _Abstract base class for force models in astrodynamics._     
         * **class** [**Plane**](classastrea_1_1astro_1_1Plane.md) _A_ [_**Plane**_](classastrea_1_1astro_1_1Plane.md) _is a collection of_[_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _that share the same orbital elements._    
         * **struct** [**PrimaryFrameSelection**](structastrea_1_1astro_1_1PrimaryFrameSelection.md) _Compile-time selection of astrea's primary inertial frame._     
+        * **class** [**ProfiledThrustVehicle**](classastrea_1_1astro_1_1ProfiledThrustVehicle.md) _A spacecraft that also flies a piecewise-constant thrust profile._     
         * **class** [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md) _Class representing a quaternion for attitude rotations between frames._     
         * **class** [**QuaternionPartial**](classastrea_1_1astro_1_1QuaternionPartial.md) _Class representing the partial derivative of a quaternion with respect to time, used for integration._     
         * **namespace** [**RK45**](namespaceastrea_1_1astro_1_1RK45.md)     
         * **namespace** [**RKF45**](namespaceastrea_1_1astro_1_1RKF45.md)     
         * **namespace** [**RKF78**](namespaceastrea_1_1astro_1_1RKF78.md)     
         * **struct** [**ReferenceAxes**](structastrea_1_1astro_1_1ReferenceAxes.md) 
+        * **class** [**RungeKuttaIntegrator**](classastrea_1_1astro_1_1RungeKuttaIntegrator.md) _Adaptive (or fixed-step) explicit Runge-Kutta integration of a strongly-typed value._     
         * **class** [**Schedule**](classastrea_1_1astro_1_1Schedule.md) _A class representing a_ [_**Schedule**_](classastrea_1_1astro_1_1Schedule.md) _in the astrea astro library. The_[_**Schedule**_](classastrea_1_1astro_1_1Schedule.md) _is responsible for scheduling and managing Events that are set to trigger at specific Dates during propagation._    
         * **class** [**Shell**](classastrea_1_1astro_1_1Shell.md) _A_ [_**Shell**_](classastrea_1_1astro_1_1Shell.md) _is a collection of planes, each containing a set of_[_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _. It is used to represent sub-constellations of satellites in orbit._    
             * **class** [**sat\_iterator**](classastrea_1_1astro_1_1Shell_1_1sat__iterator.md) _Iterator for iterating over all_ [_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _in the_[_**Shell**_](classastrea_1_1astro_1_1Shell.md) _._    
@@ -156,6 +166,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**StateSpec**](structastrea_1_1astro_1_1StateSpec.md)     
         * **class** [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) _Wrapper class representing a state transition matrix (STM)._     
         * **class** [**StateTransitionMatrixRate**](classastrea_1_1astro_1_1StateTransitionMatrixRate.md)     
+        * **struct** [**StepEventOutcome**](structastrea_1_1astro_1_1StepEventOutcome.md) _What an integrator's event hook reports before each step._     
         * **struct** [**StepWatcher**](structastrea_1_1astro_1_1StepWatcher.md) _Function wrapper class for watching the state of the integrator at each step. This can be used for plotting or logging the state during propagation._     
         * **class** [**StmBase**](classastrea_1_1astro_1_1StmBase.md)     
         * **struct** [**StmBaseImpl**](structastrea_1_1astro_1_1StmBaseImpl.md) 
@@ -164,6 +175,9 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**SynodicAxis**](structastrea_1_1astro_1_1SynodicAxis.md) [_**Axis**_](structastrea_1_1astro_1_1Axis.md) _defined by the line connecting two celestial bodies and the plane of motion of the secondary around the primary._    
         * **struct** [**SynodicFrame**](structastrea_1_1astro_1_1SynodicFrame.md) _Synodic frame defined by the line connecting two celestial bodies and the plane of motion of the secondary around the primary._ 
         * **struct** [**TerrestrialTimeClock**](structastrea_1_1astro_1_1TerrestrialTimeClock.md) _A clock implementation for Terrestrial Time (TT)._     
+        * **struct** [**ThrustArc**](structastrea_1_1astro_1_1ThrustArc.md) _A constant-acceleration thrust arc centred on a point of the orbit._     
+        * **struct** [**ThrustInterval**](structastrea_1_1astro_1_1ThrustInterval.md) _A window of constant thrust acceleration with a constant direction in the local orbital frame._     
+        * **class** [**ThrustProfile**](classastrea_1_1astro_1_1ThrustProfile.md) _A time-ordered set of non-overlapping constant-thrust intervals; no thrust outside them._     
         * **class** [**Thruster**](classastrea_1_1astro_1_1Thruster.md) [_**Thruster**_](classastrea_1_1astro_1_1Thruster.md) _class representing a thruster on a platform._    
         * **class** [**ThrusterParameters**](classastrea_1_1astro_1_1ThrusterParameters.md) _Class for storing and managing thruster parameters._     
         * **struct** [**TopocentricFrame**](structastrea_1_1astro_1_1TopocentricFrame.md) _A frame that is topocentric to a given body, defined relative to some body-fixed frame by a specific latitude, longitude, and altitude._     
@@ -196,6 +210,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
             * **struct** [**BarycenterBase**](structastrea_1_1astro_1_1detail_1_1BarycenterBase.md) 
             * **struct** [**BodyFixedFrameBase**](structastrea_1_1astro_1_1detail_1_1BodyFixedFrameBase.md) 
             * **struct** [**CelestialBodyBase**](structastrea_1_1astro_1_1detail_1_1CelestialBodyBase.md) 
+            * **struct** [**EquinoctialPlane**](structastrea_1_1astro_1_1detail_1_1EquinoctialPlane.md) _The unit vectors f and g of the direct equinoctial frame, spanning the orbit plane._     
             * **struct** [**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md) _A template class for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _inner implementations._    
             * **struct** [**EventInnerBase**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md) _Pure virtual base class for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _inner implementations._    
             * **struct** [**FrameBase**](structastrea_1_1astro_1_1detail_1_1FrameBase.md) _Empty base class for all frames in astrea. This allows us to use std::derived\_from to check if a type is a frame._     
@@ -407,13 +422,18 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
             * **class** [**Sun**](structastrea_1_1astro_1_1star_1_1Sun.md) _Represents the_ [_**Sun**_](structastrea_1_1astro_1_1star_1_1Sun.md) _celestial body._
         * **struct** [**uniform\_element\_array\_impl**](structastrea_1_1astro_1_1uniform__element__array__impl.md) 
         * **struct** [**uniform\_element\_array\_impl&lt; size, Element\_T, std::index\_sequence&lt; I... &gt; &gt;**](structastrea_1_1astro_1_1uniform__element__array__impl_3_01size_00_01Element__T_00_01std_1_1inde505323003a2db73f98650448953019ea.md)     
+* **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d040016116055054206252176057310117264017306330340.md) 
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d047343301364030045025070063173323237036151104241.md) 
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d116147274336110325030022144226355067272273354017.md) 
+* **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d130354207052247225274265036070266350326374237025.md) 
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d134125171056151241175377316256332246067316261147.md) 
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d154042270235375240064334147011165106351126136315.md)     
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d232272367257201275234175356230343245027156045217.md) 
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d265053262150310355217254241320122317276142354360.md) 
 * **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d273125312322063044053201356200102357352261274265.md) 
+* **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d314016007064331100275174056173244000135233150037.md) 
+* **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d344203364240075225311135166074240152156116222310.md) 
+* **namespace** [**astro**](namespaceastrea_1_1astro_1_1_0d354173207160057235063035374317046217131114356310.md) 
 * **struct** [**EventTracker**](structastrea_1_1astro_1_1EventDetector_1_1EventTracker.md) _A struct for tracking events._     
 * **namespace** [**frames**](namespaceastrea_1_1astro_1_1frames_1_1_0d165141356215255227164010220306044244164211024047.md) 
 * **namespace** [**plotting**](namespaceastrea_1_1astro_1_1plotting_1_1_0d117027363376045012176105265077315364326126041143.md) 

@@ -11,6 +11,10 @@
 
 
 * `#include <astro/propagation/force_models/space_weather/SpaceWeatherData.hpp>`
+* `#include <algorithm>`
+* `#include <chrono>`
+* `#include <iterator>`
+* `#include <stdexcept>`
 * `#include <astro/propagation/force_models/space_weather/file_reader.hpp>`
 
 

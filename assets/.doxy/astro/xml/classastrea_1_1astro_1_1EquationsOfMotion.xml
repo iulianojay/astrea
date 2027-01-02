@@ -566,13 +566,14 @@
         <argsstring>() const =0</argsstring>
         <name>clone</name>
         <qualifiedname>astrea::astro::EquationsOfMotion::clone</qualifiedname>
+        <reimplementedby refid="classastrea_1_1astro_1_1CircularRestrictedThreeBodyProblem_1aae178fa2e1a6330bf3090dbacb7b6bef">clone</reimplementedby>
         <reimplementedby refid="classastrea_1_1astro_1_1CowellsMethod_1aa63597804b57bb809ae011d5d34f77c3">clone</reimplementedby>
         <reimplementedby refid="classastrea_1_1astro_1_1EquinoctialVop_1a7b16e6f04768e49135ef2713dcffb181">clone</reimplementedby>
         <reimplementedby refid="classastrea_1_1astro_1_1J2MeanVop_1aba9933bbfc53dc726f84812502c38b8d">clone</reimplementedby>
         <reimplementedby refid="classastrea_1_1astro_1_1KeplerianVop_1a5fa51d501f27a4b9831182d7cc7186fa">clone</reimplementedby>
         <reimplementedby refid="classastrea_1_1astro_1_1TwoBody_1af8959a83f340cb65d9597632af7c2c76">clone</reimplementedby>
         <briefdescription>
-<para>Creates a clone of the current <ref refid="classastrea_1_1astro_1_1EquationsOfMotion" kindref="compound">EquationsOfMotion</ref> object. </para>
+<para>Creates a deep copy of this <ref refid="classastrea_1_1astro_1_1EquationsOfMotion" kindref="compound">EquationsOfMotion</ref> object. </para>
         </briefdescription>
         <detaileddescription>
 <para><simplesect kind="return"><para>std::unique_ptr&lt;EquationsOfMotion&gt; A unique pointer to the cloned <ref refid="classastrea_1_1astro_1_1EquationsOfMotion" kindref="compound">EquationsOfMotion</ref> object. </para>

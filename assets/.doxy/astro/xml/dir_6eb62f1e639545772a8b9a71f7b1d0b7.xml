@@ -11,6 +11,8 @@
     <innerfile refid="Keplerian_8ipp">Keplerian.ipp</innerfile>
     <innerfile refid="OrbitalElements_8cpp">OrbitalElements.cpp</innerfile>
     <innerfile refid="OrbitalElements_8hpp">OrbitalElements.hpp</innerfile>
+    <innerfile refid="OsculatingDsstCoordinates_8hpp">OsculatingDsstCoordinates.hpp</innerfile>
+    <innerfile refid="OsculatingDsstCoordinates_8ipp">OsculatingDsstCoordinates.ipp</innerfile>
     <innerfile refid="partials_8hpp">partials.hpp</innerfile>
     <briefdescription>
     </briefdescription>

@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classastrea_1_1astro_1_1AveragedEquationsOfMotion" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>astrea::astro::AveragedEquationsOfMotion</compoundname>
+    <derivedcompoundref refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion" prot="public" virt="non-virtual">astrea::astro::NumericallyAveragedEquationsOfMotion</derivedcompoundref>
+    <includes refid="AveragedEquationsOfMotion_8hpp" local="no">AveragedEquationsOfMotion.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AveragedEquationsOfMotion_1a145b421653c6e51299ca6ef00bde0ca0" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual astrea::astro::AveragedEquationsOfMotion::~AveragedEquationsOfMotion</definition>
+        <argsstring>()=default</argsstring>
+        <name>~AveragedEquationsOfMotion</name>
+        <qualifiedname>astrea::astro::AveragedEquationsOfMotion::~AveragedEquationsOfMotion</qualifiedname>
+        <briefdescription>
+<para>Destroy the <ref refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion" kindref="compound">AveragedEquationsOfMotion</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/AveragedEquationsOfMotion.hpp" line="40" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AveragedEquationsOfMotion_1aef4d763dddcc8b1513b10c77594efea3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classastrea_1_1astro_1_1MeanElementSetPartial" kindref="compound">MeanElementSetPartial</ref></type>
+        <definition>virtual MeanElementSetPartial astrea::astro::AveragedEquationsOfMotion::compute_rates</definition>
+        <argsstring>(const MeanElementSet &amp;set, const Vehicle &amp;vehicle) const =0</argsstring>
+        <name>compute_rates</name>
+        <qualifiedname>astrea::astro::AveragedEquationsOfMotion::compute_rates</qualifiedname>
+        <reimplementedby refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1a4c0c6f22a72454262acd9b23669cb32d">compute_rates</reimplementedby>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1MeanElementSet" kindref="compound">MeanElementSet</ref> &amp;</type>
+          <declname>set</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classastrea_1_1astro_1_1Vehicle" kindref="compound">Vehicle</ref> &amp;</type>
+          <declname>vehicle</declname>
+        </param>
+        <briefdescription>
+<para>Compute the averaged rates of a mean element set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>set</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mean elements and their epoch </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vehicle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vehicle (its mass, drag and radiation properties, and any thrust it commands) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classastrea_1_1astro_1_1MeanElementSetPartial" kindref="compound">MeanElementSetPartial</ref> The averaged rates </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/AveragedEquationsOfMotion.hpp" line="49" column="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classastrea_1_1astro_1_1AveragedEquationsOfMotion_1a096d70ee026a8eef28cd0a2646d1aecc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion" kindref="compound">AveragedEquationsOfMotion</ref> &gt;</type>
+        <definition>virtual std::unique_ptr&lt; AveragedEquationsOfMotion &gt; astrea::astro::AveragedEquationsOfMotion::clone</definition>
+        <argsstring>() const =0</argsstring>
+        <name>clone</name>
+        <qualifiedname>astrea::astro::AveragedEquationsOfMotion::clone</qualifiedname>
+        <reimplementedby refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion_1a0e55b02d56eb7ce3fcd8e6a45f4a4e60">clone</reimplementedby>
+        <briefdescription>
+<para>Create a deep copy. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>std::unique_ptr&lt;AveragedEquationsOfMotion&gt; The copy </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/AveragedEquationsOfMotion.hpp" line="56" column="29"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The rates of a mean element set: the motion averaged over one orbit. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Short-periodic motion within an orbit is averaged out, so the rates vary slowly and the elements can be integrated with steps of hours to days (<ref refid="classastrea_1_1astro_1_1MeanElementIntegrator" kindref="compound">MeanElementIntegrator</ref>). </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>astrea::astro::AveragedEquationsOfMotion</label>
+        <link refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion"/>
+      </node>
+      <node id="2">
+        <label>astrea::astro::NumericallyAveragedEquationsOfMotion</label>
+        <link refid="classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="astrea/astro/astro/propagation/equations_of_motion/AveragedEquationsOfMotion.hpp" line="35" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/AveragedEquationsOfMotion.hpp" bodystart="35" bodyend="57"/>
+    <listofallmembers>
+      <member refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion_1a096d70ee026a8eef28cd0a2646d1aecc" prot="public" virt="pure-virtual"><scope>astrea::astro::AveragedEquationsOfMotion</scope><name>clone</name></member>
+      <member refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion_1aef4d763dddcc8b1513b10c77594efea3" prot="public" virt="pure-virtual"><scope>astrea::astro::AveragedEquationsOfMotion</scope><name>compute_rates</name></member>
+      <member refid="classastrea_1_1astro_1_1AveragedEquationsOfMotion_1a145b421653c6e51299ca6ef00bde0ca0" prot="public" virt="virtual"><scope>astrea::astro::AveragedEquationsOfMotion</scope><name>~AveragedEquationsOfMotion</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

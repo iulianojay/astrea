@@ -33,6 +33,7 @@
 | struct | [**BarycenterBase**](structastrea_1_1astro_1_1detail_1_1BarycenterBase.md) <br> |
 | struct | [**BodyFixedFrameBase**](structastrea_1_1astro_1_1detail_1_1BodyFixedFrameBase.md) <br> |
 | struct | [**CelestialBodyBase**](structastrea_1_1astro_1_1detail_1_1CelestialBodyBase.md) <br> |
+| struct | [**EquinoctialPlane**](structastrea_1_1astro_1_1detail_1_1EquinoctialPlane.md) &lt;frame&gt;<br>_The unit vectors f and g of the direct equinoctial frame, spanning the orbit plane._  |
 | struct | [**EventInner**](structastrea_1_1astro_1_1detail_1_1EventInner.md) &lt;typename T&gt;<br>_A template class for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _inner implementations._ |
 | struct | [**EventInnerBase**](structastrea_1_1astro_1_1detail_1_1EventInnerBase.md) <br>_Pure virtual base class for_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _inner implementations._ |
 | struct | [**FrameBase**](structastrea_1_1astro_1_1detail_1_1FrameBase.md) <br>_Empty base class for all frames in astrea. This allows us to use std::derived\_from to check if a type is a frame._  |
@@ -97,6 +98,7 @@
 | ---: | :--- |
 |  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; frame &gt; | [**brouwer\_map**](#function-brouwer_map) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; frame &gt; & in, const [**MeanOsculatingDirection**](namespaceastrea_1_1astro_1_1detail.md#enum-meanosculatingdirection) direction, const Unitless & j2, const Distance & radius) <br>_First-order J2 short-period map of Brouwer's theory between mean and osculating_ [_**Keplerian**_](classastrea_1_1astro_1_1Keplerian.md) _elements._ |
 |  [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; frame &gt; | [**brouwer\_map**](#function-brouwer_map) (const [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; frame &gt; & in, const [**MeanOsculatingDirection**](namespaceastrea_1_1astro_1_1detail.md#enum-meanosculatingdirection) direction) <br>_Brouwer's first-order J2 map, taking J2 and the equatorial radius from the origin of the frame._  |
+|  [**EquinoctialPlane**](structastrea_1_1astro_1_1detail_1_1EquinoctialPlane.md)&lt; frame &gt; | [**build\_equinoctial\_plane**](#function-build_equinoctial_plane) (const Unitless & p, const Unitless & q) <br>_Build the direct equinoctial frame from p = tan(i/2) sin(Omega) and q = tan(i/2) cos(Omega)._  |
 |  [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; [**frames::earth::cep**](structastrea_1_1astro_1_1frames_1_1earth_1_1cep.md), frames::earth::itrf &gt; | [**cep\_to\_itrf**](#function-cep_to_itrf) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date, const auto & nutation) <br> |
 |  [**DirectionCosineMatrix**](structastrea_1_1astro_1_1DirectionCosineMatrix.md)&lt; in\_frame, out\_frame &gt; | [**icrf\_to\_cep**](#function-icrf_to_cep) (const Unitless & T, const auto & nutation) <br> |
 |  AngularVelocity | [**mean\_motion\_from\_semimajor**](#function-mean_motion_from_semimajor) (const Distance & a, const Unitless & ecc, const Angle & inc, const GravParam & mu) <br>_Mean motion, i.e. the secular rate of the mean anomaly, for a given mean semimajor axis._  |
@@ -276,6 +278,50 @@ Keplerian < frame > astrea::astro::detail::brouwer_map (
 **Returns:**
 
 The mapped elements. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function build\_equinoctial\_plane 
+
+_Build the direct equinoctial frame from p = tan(i/2) sin(Omega) and q = tan(i/2) cos(Omega)._ 
+```C++
+template<IsFrame auto frame>
+EquinoctialPlane < frame > astrea::astro::detail::build_equinoctial_plane (
+    const Unitless & p,
+    const Unitless & q
+) 
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `frame` The reference frame 
+
+
+
+**Parameters:**
+
+
+* `p` The p coordinate 
+* `q` The q coordinate 
+
+
+
+**Returns:**
+
+[**EquinoctialPlane&lt;frame&gt;**](structastrea_1_1astro_1_1detail_1_1EquinoctialPlane.md) The in-plane unit vectors 
 
 
 

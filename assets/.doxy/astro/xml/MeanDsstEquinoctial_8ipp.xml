@@ -100,20 +100,70 @@
       </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="5">
+      <node id="6">
         <label>astrea/astro/astro/astro.hpp</label>
         <link refid="astro_8hpp"/>
       </node>
+      <node id="5">
+        <label>astrea/astro/astro/propagation.hpp</label>
+        <link refid="propagation_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
       <node id="4">
-        <label>astrea/astro/astro/state.hpp</label>
-        <link refid="state_8hpp"/>
+        <label>astrea/astro/astro/propagation/equations_of_motion/AveragedEquationsOfMotion.hpp</label>
+        <link refid="AveragedEquationsOfMotion_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>astrea/astro/astro/propagation/equations_of_motion/NumericallyAveragedEquationsOfMotion.hpp</label>
+        <link refid="NumericallyAveragedEquationsOfMotion_8hpp"/>
         <childnode refid="5" relation="include">
         </childnode>
       </node>
+      <node id="8">
+        <label>astrea/astro/astro/propagation/numerical/MeanElementIntegrator.hpp</label>
+        <link refid="MeanElementIntegrator_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>astrea/astro/astro/state.hpp</label>
+        <link refid="state_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>astrea/astro/astro/state/MeanElementHistory.hpp</label>
+        <link refid="MeanElementHistory_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
       <node id="3">
+        <label>astrea/astro/astro/state/MeanElementSet.hpp</label>
+        <link refid="MeanElementSet_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
         <label>astrea/astro/astro/state/mean_elements.hpp</label>
         <link refid="mean__elements_8hpp"/>
-        <childnode refid="4" relation="include">
+        <childnode refid="9" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -121,11 +171,19 @@
         <link refid="MeanDsstEquinoctial_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>astrea/astro/astro/state/mean_elements/MeanDsstEquinoctial.ipp</label>
         <link refid="MeanDsstEquinoctial_8ipp"/>
         <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>astrea/astro/astro/state/mean_elements/mean_element_averaging.hpp</label>
+        <link refid="mean__element__averaging_8hpp"/>
+        <childnode refid="12" relation="include">
         </childnode>
       </node>
     </invincdepgraph>

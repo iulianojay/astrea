@@ -14,6 +14,10 @@
     <innerfile refid="dynamics_8hpp">dynamics.hpp</innerfile>
     <innerfile refid="state_2framework_8hpp">framework.hpp</innerfile>
     <innerfile refid="mean__elements_8hpp">mean_elements.hpp</innerfile>
+    <innerfile refid="MeanElementHistory_8cpp">MeanElementHistory.cpp</innerfile>
+    <innerfile refid="MeanElementHistory_8hpp">MeanElementHistory.hpp</innerfile>
+    <innerfile refid="MeanElementSet_8cpp">MeanElementSet.cpp</innerfile>
+    <innerfile refid="MeanElementSet_8hpp">MeanElementSet.hpp</innerfile>
     <innerfile refid="orbital__data__formats_8hpp">orbital_data_formats.hpp</innerfile>
     <innerfile refid="orbital__elements_8hpp">orbital_elements.hpp</innerfile>
     <innerfile refid="State_8cpp">State.cpp</innerfile>

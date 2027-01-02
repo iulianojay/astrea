@@ -6559,6 +6559,7 @@ You're not viewing the latest version.
 <ul>
 <li><code>#include &lt;Integrator.hpp&gt;</code></li>
 </ul>
+<p>Inherits the following classes: <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/">astrea::astro::RungeKuttaIntegrator</a></p>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -6570,11 +6571,19 @@ You're not viewing the latest version.
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-integrator-12"><strong>Integrator</strong></a> () = default<br><em>Default constructor for the</em> <a href="./"><em><strong>Integrator</strong></em></a> <em>class.</em></td>
+<td style="text-align: left;"><a href="#function-integrator-14"><strong>Integrator</strong></a> () = default<br><em>Default constructor for the</em> <a href="./"><em><strong>Integrator</strong></em></a> <em>class.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-integrator-22"><strong>Integrator</strong></a> (const <a href="../structastrea_1_1astro_1_1IntegratorSettings/"><strong>IntegratorSettings</strong></a> &amp; settings) <br><em>Constructor for the</em> <a href="./"><em><strong>Integrator</strong></em></a> <em>class that takes an</em><a href="../structastrea_1_1astro_1_1IntegratorSettings/"><em><strong>IntegratorSettings</strong></em></a> <em>struct.</em></td>
+<td style="text-align: left;"><a href="#function-integrator-24"><strong>Integrator</strong></a> (const <a href="../structastrea_1_1astro_1_1IntegratorSettings/"><strong>IntegratorSettings</strong></a> &amp; settings) <br><em>Constructor for the</em> <a href="./"><em><strong>Integrator</strong></em></a> <em>class that takes an</em><a href="../structastrea_1_1astro_1_1IntegratorSettings/"><em><strong>IntegratorSettings</strong></em></a> <em>struct.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-integrator-34"><strong>Integrator</strong></a> (const Integrator &amp; other) <br><em>Copy constructor; deep-copies the equations of motion via</em> <a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-clone"><em><strong>EquationsOfMotion::clone()</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-integrator-44"><strong>Integrator</strong></a> (Integrator &amp;&amp; other) noexcept<br><em>Move constructor; takes ownership of other's equations of motion and copies everything else.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -6601,8 +6610,12 @@ You're not viewing the latest version.
 <td style="text-align: left;"><a href="#function-clear_watchers"><strong>clear_watchers</strong></a> () <br><em>Clear all step watchers from the integrator.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">int</td>
-<td style="text-align: left;"><a href="#function-n_func_evals"><strong>n_func_evals</strong></a> () <br><em>Get the current timestep used by the integrator.</em></td>
+<td style="text-align: right;"><a href="./#function-integrator-14"><strong>Integrator</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator"><strong>operator=</strong></a> (const <a href="./#function-integrator-14"><strong>Integrator</strong></a> &amp; other) <br><em>Copy-assignment operator; deep-copies the equations of motion via</em> <a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-clone"><em><strong>EquationsOfMotion::clone()</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#function-integrator-14"><strong>Integrator</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator=</strong></a> (<a href="./#function-integrator-14"><strong>Integrator</strong></a> &amp;&amp; other) <br><em>Move-assignment operator; takes ownership of other's equations of motion and copies everything else.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classastrea_1_1astro_1_1StateHistory/"><strong>StateHistory</strong></a></td>
@@ -6622,43 +6635,11 @@ You're not viewing the latest version.
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-set_abs_tol"><strong>set_abs_tol</strong></a> (const Unitless &amp; absTol) <br><em>Set the absolute tolerance for the integrator.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-set_equations_of_motion"><strong>set_equations_of_motion</strong></a> (const T &amp; eom) <br><em>Set the equations of motion to be used for propagation.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-set_initial_timestep"><strong>set_initial_timestep</strong></a> (const Time &amp; dt0) <br><em>Set the initial timestep for the integrator.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-set_max_iter"><strong>set_max_iter</strong></a> (const int &amp; itMax) <br><em>Set the maximum number of iterations for the integrator.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-set_rel_tol"><strong>set_rel_tol</strong></a> (const Unitless &amp; relTol) <br><em>Set the relative tolerance for the integrator.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-set_schedule"><strong>set_schedule</strong></a> (const <a href="../classastrea_1_1astro_1_1Schedule/"><strong>Schedule</strong></a> &amp; schedule) <br><em>Set the schedule of events to be tracked during propagation.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-set_step_method"><strong>set_step_method</strong></a> (const <a href="../namespaceastrea_1_1astro/#enum-stepmethod"><strong>StepMethod</strong></a> &amp; stepMethod) <br><em>Set the step method for the integrator.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-set_timestep"><strong>set_timestep</strong></a> (const Time &amp; fixedTimeStep) <br><em>Set the fixed timestep for the integrator.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-switch_fixed_timestep-12"><strong>switch_fixed_timestep</strong></a> (const bool &amp; onOff) <br><em>Switch the fixed timestep mode on or off.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-switch_fixed_timestep-22"><strong>switch_fixed_timestep</strong></a> (const bool &amp; onOff, const Time &amp; fixedTimeStep) <br><em>Set the fixed timestep for the integrator.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -6666,16 +6647,228 @@ You're not viewing the latest version.
 </tr>
 </tbody>
 </table>
+<h2 id="public-functions-inherited-from-astreaastrorungekuttaintegrator">Public Functions inherited from astrea::astro::RungeKuttaIntegrator<a class="headerlink" href="#public-functions-inherited-from-astreaastrorungekuttaintegrator" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/">astrea::astro::RungeKuttaIntegrator</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-rungekuttaintegrator-12"><strong>RungeKuttaIntegrator</strong></a> () = default<br><em>Default constructor.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-rungekuttaintegrator-22"><strong>RungeKuttaIntegrator</strong></a> (const <a href="../structastrea_1_1astro_1_1IntegratorSettings/"><strong>IntegratorSettings</strong></a> &amp; settings) <br><em>Construct from settings.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">int</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-n_func_evals"><strong>n_func_evals</strong></a> () <br><em>Get the number of derivative evaluations in the last integration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-set_abs_tol"><strong>set_abs_tol</strong></a> (const Unitless &amp; absTol) <br><em>Set the absolute tolerance.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-set_initial_timestep"><strong>set_initial_timestep</strong></a> (const Time &amp; dt0) <br><em>Set the initial step of variable-step integration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-set_max_iter"><strong>set_max_iter</strong></a> (const int &amp; itMax) <br><em>Set the maximum number of steps.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-set_rel_tol"><strong>set_rel_tol</strong></a> (const Unitless &amp; relTol) <br><em>Set the relative tolerance.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-set_step_method"><strong>set_step_method</strong></a> (const <a href="../namespaceastrea_1_1astro/#enum-stepmethod"><strong>StepMethod</strong></a> &amp; stepMethod) <br><em>Set the step method.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-set_timestep"><strong>set_timestep</strong></a> (const Time &amp; fixedTimeStep) <br><em>Set the fixed step.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-switch_fixed_timestep-12"><strong>switch_fixed_timestep</strong></a> (const bool &amp; onOff) <br><em>Switch fixed-step integration on or off.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-switch_fixed_timestep-22"><strong>switch_fixed_timestep</strong></a> (const bool &amp; onOff, const Time &amp; fixedTimeStep) <br><em>Switch fixed-step integration on or off and set the fixed step.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="protected-attributes-inherited-from-astreaastrorungekuttaintegrator">Protected Attributes inherited from astrea::astro::RungeKuttaIntegrator<a class="headerlink" href="#protected-attributes-inherited-from-astreaastrorungekuttaintegrator" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/">astrea::astro::RungeKuttaIntegrator</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Unitless</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_abs_tol"><strong>_ABS_TOL</strong></a>   = <code>1.0e-13</code><br><em>Absolute tolerance for the integrator.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">unsigned long</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_iter"><strong>_MAX_ITER</strong></a>   = <code>1e8</code><br><em>Maximum number of iterations for the integrator.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Unitless</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_rel_tol"><strong>_REL_TOL</strong></a>   = <code>1.0e-13</code><br><em>Relative tolerance for the integrator.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Rate</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_yfinalprevious"><strong>_YFinalPrevious</strong></a>  <br><em>Previous final derivative for the Dormand-Prince method.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::array&lt; std::array&lt; Unitless, <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_stages"><strong>_MAX_STAGES</strong></a> &gt;, <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_stages"><strong>_MAX_STAGES</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_a"><strong>_a</strong></a>   = <code>{}</code><br><em>Coefficients for the Butcher tableau.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::array&lt; Unitless, <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_stages"><strong>_MAX_STAGES</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_b"><strong>_b</strong></a>   = <code>{}</code><br><em>Weights for the Butcher tableau.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::array&lt; Unitless, <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_stages"><strong>_MAX_STAGES</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_bhat"><strong>_bhat</strong></a>   = <code>{}</code><br><em>Modified weights for the Butcher tableau.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::array&lt; Unitless, <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_stages"><strong>_MAX_STAGES</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_c"><strong>_c</strong></a>   = <code>{}</code><br><em>Nodes for the Butcher tableau.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::array&lt; Unitless, <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_stages"><strong>_MAX_STAGES</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_db"><strong>_db</strong></a>   = <code>{}</code><br><em>Derivative of the weights for the Butcher tableau.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classastrea_1_1astro_1_1Date/"><strong>Date</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_epoch0"><strong>_epoch0</strong></a>  <br><em>Initial epoch for the propagation.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Time</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_fixedtimestep"><strong>_fixedTimeStep</strong></a>   = <code>1.0 \* astrea::detail::time\_unit</code><br><em>Fixed time step size to use if fixed step is enabled.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">int</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_functionevaluations"><strong>_functionEvaluations</strong></a>   = <code>0</code><br><em>Number of function evaluations during integration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">unsigned long</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_iteration"><strong>_iteration</strong></a>   = <code>0</code><br><em>Outer loop iteration count.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::array&lt; Value, <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_stages"><strong>_MAX_STAGES</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_kmatrix"><strong>_kMatrix</strong></a>   = <code>{}</code><br><em>Matrix of intermediate steps for the Runge-Kutta method.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Unitless</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_maxerrorprevious"><strong>_maxErrorPrevious</strong></a>  <br><em>Maximum error from the previous step.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::size_t</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_nstages"><strong>_nStages</strong></a>   = <code>{}</code><br><em>Number of stages in the Butcher tableau for the current step method.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceastrea_1_1astro/#enum-stepmethod"><strong>StepMethod</strong></a></td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_stepmethod"><strong>_stepMethod</strong></a>   = <code>StepMethod::DOP45</code><br><em>Step method to use for the integration (default is Dormand-Prince RK4(5)).</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Time</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_timestepinitial"><strong>_timeStepInitial</strong></a>   = <code>60.0 \* astrea::detail::time\_unit</code><br><em>Initial time step for the integrator.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Time</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_timestepprevious"><strong>_timeStepPrevious</strong></a>  <br><em>Previous time step used in the integration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_usefixedstep"><strong>_useFixedStep</strong></a>   = <code>false</code><br><em>Flag to indicate if a fixed step size should be used.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">unsigned</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_variablestepiteration"><strong>_variableStepIteration</strong></a>   = <code>0</code><br><em>Inner loop iteration count.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="protected-static-attributes-inherited-from-astreaastrorungekuttaintegrator">Protected Static Attributes inherited from astrea::astro::RungeKuttaIntegrator<a class="headerlink" href="#protected-static-attributes-inherited-from-astreaastrorungekuttaintegrator" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/">astrea::astro::RungeKuttaIntegrator</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Unitless</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_epsilon"><strong>_EPSILON</strong></a>   = <code>{ 0.8 \* mp\_units::one }</code><br><em>Relative local step error tolerance usually 0.8 or 0.9.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const std::size_t</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_stages"><strong>_MAX_STAGES</strong></a>   = <code>13</code><br><em>Maximum number of stages in the Butcher tableau.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">unsigned</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_max_var_step_iter"><strong>_MAX_VAR_STEP_ITER</strong></a>   = <code>1000</code><br><em>Max iterations for step sizing loop -&gt; jj shouldn't get above ~10.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Unitless</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_min_error_step_factor"><strong>_MIN_ERROR_STEP_FACTOR</strong></a>   = <code>{ 5.0 \* mp\_units::one }</code><br><em>Increase step by this factor.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Unitless</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_min_error_to_catch"><strong>_MIN_ERROR_TO_CATCH</strong></a>   = <code>{ 2.0e-4 \* mp\_units::one }</code><br><em>If maximum error is less than this,.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">Unitless</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#variable-_min_rel_step_size"><strong>_MIN_REL_STEP_SIZE</strong></a>   = <code>{ 0.2 \* mp\_units::one }</code><br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="protected-functions-inherited-from-astreaastrorungekuttaintegrator">Protected Functions inherited from astrea::astro::RungeKuttaIntegrator<a class="headerlink" href="#protected-functions-inherited-from-astreaastrorungekuttaintegrator" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/">astrea::astro::RungeKuttaIntegrator</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-count_evaluation"><strong>count_evaluation</strong></a> () <br><em>Count one derivative evaluation.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-integrate"><strong>integrate</strong></a> (Value &amp; value, const Time &amp; propTime, <a href="../classastrea_1_1astro_1_1Vehicle/"><strong>Vehicle</strong></a> &amp; vehicle) <br><em>Integrate a value over a span, calling the derived hooks.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/#function-reset_stepper"><strong>reset_stepper</strong></a> () <br><em>Restart the counters and load the step method's Butcher tableau.</em></td>
+</tr>
+</tbody>
+</table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>This class implements various Runge-Kutta methods for integrating the equations of motion of a vehicle in space. It allows for variable step sizes, error control, and event handling. </p>
+<p>Integrates a <a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> with the Runge-Kutta stepping of <a href="../classastrea_1_1astro_1_1RungeKuttaIntegrator/"><strong>RungeKuttaIntegrator</strong></a>, adding the equations of motion, vehicle, event detection, scheduled events, step watchers and state transition matrix propagation. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-integrator-12">function Integrator [1/2]<a class="headerlink" href="#function-integrator-12" title="Permanent link">&para;</a></h3>
+<h3 id="function-integrator-14">function Integrator [1/4]<a class="headerlink" href="#function-integrator-14" title="Permanent link">&para;</a></h3>
 <p><em>Default constructor for the</em> <a href="./"><em><strong>Integrator</strong></em></a> <em>class.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">Integrator</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 
-<h3 id="function-integrator-22">function Integrator [2/2]<a class="headerlink" href="#function-integrator-22" title="Permanent link">&para;</a></h3>
+<h3 id="function-integrator-24">function Integrator [2/4]<a class="headerlink" href="#function-integrator-24" title="Permanent link">&para;</a></h3>
 <p><em>Constructor for the</em> <a href="./"><em><strong>Integrator</strong></em></a> <em>class that takes an</em><a href="../structastrea_1_1astro_1_1IntegratorSettings/"><em><strong>IntegratorSettings</strong></em></a> <em>struct.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">Integrator</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">IntegratorSettings</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">settings</span>
@@ -6687,11 +6880,36 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
+<h3 id="function-integrator-34">function Integrator [3/4]<a class="headerlink" href="#function-integrator-34" title="Permanent link">&para;</a></h3>
+<p><em>Copy constructor; deep-copies the equations of motion via</em> <a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-clone"><em><strong>EquationsOfMotion::clone()</strong></em></a> <em>.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">Integrator</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Integrator</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Copies the tolerances, step settings, Butcher tableau, run counters, events, schedule, step watchers and STM flag. An integrator without equations of motion copies to one without equations of motion.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> The integrator to copy </li>
+</ul>
+<hr>
+
+<h3 id="function-integrator-44">function Integrator [4/4]<a class="headerlink" href="#function-integrator-44" title="Permanent link">&para;</a></h3>
+<p><em>Move constructor; takes ownership of other's equations of motion and copies everything else.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">Integrator</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">Integrator</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> The integrator to move from; it is left without equations of motion </li>
+</ul>
+<hr>
+
 <h3 id="function-add_event">function add_event<a class="headerlink" href="#function-add_event" title="Permanent link">&para;</a></h3>
 <p><em>Add an event to the integrator's event detector.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">add_event</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Event</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">event</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">add_event</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Event</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">event</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6701,9 +6919,9 @@ You're not viewing the latest version.
 
 <h3 id="function-add_events">function add_events<a class="headerlink" href="#function-add_events" title="Permanent link">&para;</a></h3>
 <p><em>Add multiple events to the integrator's event detector.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">add_events</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Event</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">events</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">add_events</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Event</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">events</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6713,9 +6931,9 @@ You're not viewing the latest version.
 
 <h3 id="function-add_step_watcher">function add_step_watcher<a class="headerlink" href="#function-add_step_watcher" title="Permanent link">&para;</a></h3>
 <p><em>Add a step watcher function to be called at each step of the integration.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">add_step_watcher</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">StepWatcher</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">watcher</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">add_step_watcher</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">StepWatcher</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">watcher</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6731,37 +6949,57 @@ You're not viewing the latest version.
 
 <h3 id="function-clear">function clear<a class="headerlink" href="#function-clear" title="Permanent link">&para;</a></h3>
 <p><em>Clear the schedule of events, removing all scheduled events from the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">clear</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">clear</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="function-clear_events">function clear_events<a class="headerlink" href="#function-clear_events" title="Permanent link">&para;</a></h3>
 <p><em>Clear all events from the integrator's event detector.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">clear_events</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">clear_events</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <hr>
 
 <h3 id="function-clear_watchers">function clear_watchers<a class="headerlink" href="#function-clear_watchers" title="Permanent link">&para;</a></h3>
 <p><em>Clear all step watchers from the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">clear_watchers</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">clear_watchers</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div></p>
 <hr>
 
-<h3 id="function-n_func_evals">function n_func_evals<a class="headerlink" href="#function-n_func_evals" title="Permanent link">&para;</a></h3>
-<p><em>Get the current timestep used by the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">n_func_evals</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<h3 id="function-operator">function operator=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
+<p><em>Copy-assignment operator; deep-copies the equations of motion via</em> <a href="../classastrea_1_1astro_1_1EquationsOfMotion/#function-clone"><em><strong>EquationsOfMotion::clone()</strong></em></a> <em>.</em>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">Integrator</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Integrator</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> The integrator to copy </li>
+</ul>
 <p><strong>Returns:</strong></p>
-<p>Time The current timestep. </p>
+<p><a href="./"><strong>Integrator</strong></a>&amp; A reference to this integrator </p>
+<hr>
+
+<h3 id="function-operator_1">function operator=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
+<p><em>Move-assignment operator; takes ownership of other's equations of motion and copies everything else.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">Integrator</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">Integrator</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>other</code> The integrator to move from; it is left without equations of motion </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p><a href="./"><strong>Integrator</strong></a>&amp; A reference to this integrator </p>
 <hr>
 
 <h3 id="function-propagate-12">function propagate [1/2]<a class="headerlink" href="#function-propagate-12" title="Permanent link">&para;</a></h3>
 <p><em>Propagate the state of a vehicle over a specified time interval using the given equations of motion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">StateHistory</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">propagate</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state0</span><span class="p">,</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">propTime</span><span class="p">,</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="n">Vehicle</span><span class="w"> </span><span class="n">vehicle</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">StateHistory</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">propagate</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state0</span><span class="p">,</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">propTime</span><span class="p">,</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n">Vehicle</span><span class="w"> </span><span class="n">vehicle</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6775,11 +7013,11 @@ You're not viewing the latest version.
 
 <h3 id="function-propagate-22">function propagate [2/2]<a class="headerlink" href="#function-propagate-22" title="Permanent link">&para;</a></h3>
 <p><em>Propagate the state of a vehicle from its current epoch to a specified end epoch using the given equations of motion.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">StateHistory</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">propagate</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state0</span><span class="p">,</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endEpoch</span><span class="p">,</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">Vehicle</span><span class="w"> </span><span class="n">vehicle</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">StateHistory</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">propagate</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state0</span><span class="p">,</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endEpoch</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="n">Vehicle</span><span class="w"> </span><span class="n">vehicle</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6793,29 +7031,34 @@ You're not viewing the latest version.
 
 <h3 id="function-propagate_no_storage-12">function propagate_no_storage [1/2]<a class="headerlink" href="#function-propagate_no_storage-12" title="Permanent link">&para;</a></h3>
 <p><em>Propagate the state of a vehicle over a specified time interval without storing the state history.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">State</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">propagate_no_storage</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state0</span><span class="p">,</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">propTime</span><span class="p">,</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="n">Vehicle</span><span class="w"> </span><span class="n">vehicle</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">State</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">propagate_no_storage</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state0</span><span class="p">,</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">propTime</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="n">Vehicle</span><span class="w"> </span><span class="n">vehicle</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
+<p>Storage is disabled only for this call and re-enabled afterwards. A negative propTime propagates backward in time.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>state0</code> The initial state from which to start propagation. </li>
-<li><code>propTime</code> The total propagation time after the initial state epoch. </li>
+<li><code>propTime</code> The total propagation time after the initial state epoch (negative to propagate backward). </li>
 <li><code>vehicle</code> The vehicle whose state is to be propagated. </li>
 </ul>
 <p><strong>Returns:</strong></p>
 <p><a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> The final state of the vehicle at the end of the propagation interval. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::invalid_argument</code> If the configured stepping method is not recognized. </li>
+</ul>
 <hr>
 
 <h3 id="function-propagate_no_storage-22">function propagate_no_storage [2/2]<a class="headerlink" href="#function-propagate_no_storage-22" title="Permanent link">&para;</a></h3>
 <p><em>Propagate the state of a vehicle from its current epoch to a specified end epoch without storing the state history.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">State</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">propagate_no_storage</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state0</span><span class="p">,</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endEpoch</span><span class="p">,</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n">Vehicle</span><span class="w"> </span><span class="n">vehicle</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">State</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">propagate_no_storage</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state0</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endEpoch</span><span class="p">,</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="n">Vehicle</span><span class="w"> </span><span class="n">vehicle</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6827,24 +7070,12 @@ You're not viewing the latest version.
 <p><a href="../classastrea_1_1astro_1_1State/"><strong>State</strong></a> The final state of the vehicle at the end of the propagation interval. </p>
 <hr>
 
-<h3 id="function-set_abs_tol">function set_abs_tol<a class="headerlink" href="#function-set_abs_tol" title="Permanent link">&para;</a></h3>
-<p><em>Set the absolute tolerance for the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_abs_tol</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">absTol</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>absTol</code> The absolute tolerance value to set. </li>
-</ul>
-<hr>
-
 <h3 id="function-set_equations_of_motion">function set_equations_of_motion<a class="headerlink" href="#function-set_equations_of_motion" title="Permanent link">&para;</a></h3>
 <p><em>Set the equations of motion to be used for propagation.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_equations_of_motion</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">eom</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_equations_of_motion</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">eom</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6852,47 +7083,11 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
-<h3 id="function-set_initial_timestep">function set_initial_timestep<a class="headerlink" href="#function-set_initial_timestep" title="Permanent link">&para;</a></h3>
-<p><em>Set the initial timestep for the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_initial_timestep</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dt0</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>dt0</code> The initial timestep to set. </li>
-</ul>
-<hr>
-
-<h3 id="function-set_max_iter">function set_max_iter<a class="headerlink" href="#function-set_max_iter" title="Permanent link">&para;</a></h3>
-<p><em>Set the maximum number of iterations for the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_max_iter</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">itMax</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>itMax</code> The maximum number of iterations to set. </li>
-</ul>
-<hr>
-
-<h3 id="function-set_rel_tol">function set_rel_tol<a class="headerlink" href="#function-set_rel_tol" title="Permanent link">&para;</a></h3>
-<p><em>Set the relative tolerance for the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_rel_tol</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Unitless</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">relTol</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>relTol</code> The relative tolerance value to set. </li>
-</ul>
-<hr>
-
 <h3 id="function-set_schedule">function set_schedule<a class="headerlink" href="#function-set_schedule" title="Permanent link">&para;</a></h3>
 <p><em>Set the schedule of events to be tracked during propagation.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_schedule</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Schedule</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">schedule</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_schedule</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Schedule</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">schedule</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -6900,58 +7095,9 @@ You're not viewing the latest version.
 </ul>
 <hr>
 
-<h3 id="function-set_step_method">function set_step_method<a class="headerlink" href="#function-set_step_method" title="Permanent link">&para;</a></h3>
-<p><em>Set the step method for the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_step_method</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">StepMethod</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">stepMethod</span>
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>stepMethod</code> The name of the step method to use (e.g., "RK45", "RKF45", etc.). </li>
-</ul>
-<hr>
-
-<h3 id="function-set_timestep">function set_timestep<a class="headerlink" href="#function-set_timestep" title="Permanent link">&para;</a></h3>
-<p><em>Set the fixed timestep for the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">set_timestep</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fixedTimeStep</span>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>fixedTimeStep</code> The fixed timestep to set. </li>
-</ul>
-<hr>
-
-<h3 id="function-switch_fixed_timestep-12">function switch_fixed_timestep [1/2]<a class="headerlink" href="#function-switch_fixed_timestep-12" title="Permanent link">&para;</a></h3>
-<p><em>Switch the fixed timestep mode on or off.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">switch_fixed_timestep</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">onOff</span>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>onOff</code> Boolean flag to turn fixed timestep mode on (true) or off (false). </li>
-</ul>
-<hr>
-
-<h3 id="function-switch_fixed_timestep-22">function switch_fixed_timestep [2/2]<a class="headerlink" href="#function-switch_fixed_timestep-22" title="Permanent link">&para;</a></h3>
-<p><em>Set the fixed timestep for the integrator.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::</span><span class="n">switch_fixed_timestep</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">onOff</span><span class="p">,</span>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fixedTimeStep</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>fixedTimeStep</code> The fixed timestep to set. </li>
-</ul>
-<hr>
-
 <h3 id="function-integrator">function ~Integrator<a class="headerlink" href="#function-integrator" title="Permanent link">&para;</a></h3>
 <p><em>Default destructor for the</em> <a href="./"><em><strong>Integrator</strong></em></a> <em>class.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::~</span><span class="n">Integrator</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">astrea</span><span class="o">::</span><span class="n">astro</span><span class="o">::</span><span class="n">Integrator</span><span class="o">::~</span><span class="n">Integrator</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div></p>
 <hr>
 

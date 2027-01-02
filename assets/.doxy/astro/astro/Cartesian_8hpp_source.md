@@ -64,6 +64,8 @@ class Cartesian
 
     Cartesian(const Equinoctial<_frame_>& elements, const GravParam& mu);
 
+    Cartesian(const OsculatingDsstCoordinates<_frame_>& coordinates, const GravParam& mu);
+
     ~Cartesian() = default;
 
     Cartesian operator+(const RadiusVector<_frame_>& r) const;

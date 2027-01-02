@@ -22,6 +22,11 @@
  */
 #include <astro/propagation/force_models/space_weather/SpaceWeatherData.hpp>
 
+#include <algorithm>
+#include <chrono>
+#include <iterator>
+#include <stdexcept>
+
 #include <astro/propagation/force_models/space_weather/file_reader.hpp>
 
 namespace astrea {
@@ -61,28 +66,38 @@ SpaceWeatherData::SpaceWeatherData(const std::filesystem::path& infile, std::opt
 
 [[nodiscard]] const SpaceWeatherParameters& SpaceWeatherData::at(const Date& date) const
 {
-    // TODO: You should be able to find the index in O(1) by diffing the date from the start date and using that as an index.
-    const auto ymd = date.year_month_day();
-    for (const auto& params : _data) {
-        const auto rowYmd = params.date.year_month_day();
-        if (rowYmd == ymd) { return params; }
-    }
-    throw std::out_of_range("No space weather data for the specified date.");
+    return _data[find_index_of_day(date)];
 }
 
-[[nodiscard]] SpaceWeatherParameters& SpaceWeatherData::at(const Date& date)
+[[nodiscard]] SpaceWeatherParameters& SpaceWeatherData::at(const Date& date) { return _data[find_index_of_day(date)]; }
+
+std::size_t SpaceWeatherData::find_index_of_day(const Date& date) const
 {
-    const auto ymd = date.year_month_day();
-    for (auto& params : _data) {
-        const auto rowYmd = params.date.year_month_day();
-        if (rowYmd == ymd) { return params; }
+    if (_data.empty()) { throw std::out_of_range("No space weather data for the specified date."); }
+    const auto get_day = [](const Date& rowDate) { return std::chrono::sys_days(rowDate.year_month_day()); };
+    const std::chrono::sys_days day = get_day(date);
+
+    // Rows are daily, so the day offset from the first row is normally the row index
+    const auto offset = (day - get_day(_data.front().date)).count();
+    if (offset >= 0 && static_cast<std::size_t>(offset) < _data.size() &&
+        get_day(_data[static_cast<std::size_t>(offset)].date) == day) {
+        return static_cast<std::size_t>(offset);
     }
-    throw std::out_of_range("No space weather data for the specified date.");
+
+    // Otherwise (missing days), binary search the date-ordered rows
+    const auto row =
+        std::lower_bound(_data.begin(), _data.end(), day, [&](const SpaceWeatherParameters& params, const std::chrono::sys_days& target) {
+            return get_day(params.date) < target;
+        });
+    if (row == _data.end() || get_day(row->date) != day) {
+        throw std::out_of_range("No space weather data for the specified date.");
+    }
+    return static_cast<std::size_t>(std::distance(_data.begin(), row));
 }
 
-[[nodiscard]] const std::optional<Date>& SpaceWeatherData::startDate() const noexcept { return _startDate; }
+[[nodiscard]] const std::optional<Date>& SpaceWeatherData::start_date() const noexcept { return _startDate; }
 
-[[nodiscard]] const std::optional<Date>& SpaceWeatherData::endDate() const noexcept { return _endDate; }
+[[nodiscard]] const std::optional<Date>& SpaceWeatherData::end_date() const noexcept { return _endDate; }
 
 } // namespace astro
 } // namespace astrea

@@ -60,12 +60,12 @@ _Class to hold space weather data read from a file._ [More...](#detailed-descrip
 |  [**SpaceWeatherParameters**](structastrea_1_1astro_1_1SpaceWeatherParameters.md) & | [**at**](#function-at-44) (const [**Date**](classastrea_1_1astro_1_1Date.md) & date) <br>_Access the space weather parameters for the specified date._  |
 |  const std::vector&lt; [**SpaceWeatherParameters**](structastrea_1_1astro_1_1SpaceWeatherParameters.md) &gt; & | [**data**](#function-data) () const<br>_Returns a const reference to the vector of space weather parameters._  |
 |  bool | [**empty**](#function-empty) () noexcept const<br>_Checks if the space weather data is empty._  |
-|  const std::optional&lt; [**Date**](classastrea_1_1astro_1_1Date.md) &gt; & | [**endDate**](#function-enddate) () noexcept const<br>_Access the optional end date for filtering the data._  |
+|  const std::optional&lt; [**Date**](classastrea_1_1astro_1_1Date.md) &gt; & | [**end\_date**](#function-end_date) () noexcept const<br>_Access the optional end date for filtering the data._  |
 |  const std::filesystem::path & | [**infile**](#function-infile) () noexcept const<br>_Returns the path to the space weather data file._  |
 |  const [**SpaceWeatherParameters**](structastrea_1_1astro_1_1SpaceWeatherParameters.md) & | [**operator[]**](#function-operator) (std::size\_t index) const<br>_Access the space weather parameters at the specified index._  |
 |  [**SpaceWeatherParameters**](structastrea_1_1astro_1_1SpaceWeatherParameters.md) & | [**operator[]**](#function-operator_1) (std::size\_t index) <br>_Access the space weather parameters at the specified index._  |
 |  std::size\_t | [**size**](#function-size) () const<br>_Returns the number of space weather data entries._  |
-|  const std::optional&lt; [**Date**](classastrea_1_1astro_1_1Date.md) &gt; & | [**startDate**](#function-startdate) () noexcept const<br>_Access the optional start date for filtering the data._  |
+|  const std::optional&lt; [**Date**](classastrea_1_1astro_1_1Date.md) &gt; & | [**start\_date**](#function-start_date) () noexcept const<br>_Access the optional start date for filtering the data._  |
 |   | [**~SpaceWeatherData**](#function-spaceweatherdata) () = default<br>_Default destructor for_ [_**SpaceWeatherData**_](classastrea_1_1astro_1_1SpaceWeatherData.md) _._ |
 
 
@@ -373,11 +373,11 @@ false If there are space weather data entries.
 
 
 
-### function endDate 
+### function end\_date 
 
 _Access the optional end date for filtering the data._ 
 ```C++
-const std::optional< Date > & astrea::astro::SpaceWeatherData::endDate () noexcept const
+const std::optional< Date > & astrea::astro::SpaceWeatherData::end_date () noexcept const
 ```
 
 
@@ -516,11 +516,11 @@ std::size\_t The number of entries in the space weather data.
 
 
 
-### function startDate 
+### function start\_date 
 
 _Access the optional start date for filtering the data._ 
 ```C++
-const std::optional< Date > & astrea::astro::SpaceWeatherData::startDate () noexcept const
+const std::optional< Date > & astrea::astro::SpaceWeatherData::start_date () noexcept const
 ```
 
 

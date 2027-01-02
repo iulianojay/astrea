@@ -2,10 +2,16 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_6209fec1d31cfd277683fcd634983a45" kind="dir">
     <compoundname>astrea/astro/astro/platforms/vehicles</compoundname>
+    <innerfile refid="ArcThrustVehicle_8cpp">ArcThrustVehicle.cpp</innerfile>
+    <innerfile refid="ArcThrustVehicle_8hpp">ArcThrustVehicle.hpp</innerfile>
     <innerfile refid="NullVehicle_8cpp">NullVehicle.cpp</innerfile>
     <innerfile refid="NullVehicle_8hpp">NullVehicle.hpp</innerfile>
+    <innerfile refid="ProfiledThrustVehicle_8cpp">ProfiledThrustVehicle.cpp</innerfile>
+    <innerfile refid="ProfiledThrustVehicle_8hpp">ProfiledThrustVehicle.hpp</innerfile>
     <innerfile refid="Spacecraft_8cpp">Spacecraft.cpp</innerfile>
     <innerfile refid="Spacecraft_8hpp">Spacecraft.hpp</innerfile>
+    <innerfile refid="ThrustProfile_8cpp">ThrustProfile.cpp</innerfile>
+    <innerfile refid="ThrustProfile_8hpp">ThrustProfile.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

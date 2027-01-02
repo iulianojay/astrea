@@ -82,11 +82,13 @@ class SpaceWeatherData {
 
     [[nodiscard]] SpaceWeatherParameters& at(const Date& date);
 
-    [[nodiscard]] const std::optional<Date>& startDate() const noexcept;
+    [[nodiscard]] const std::optional<Date>& start_date() const noexcept;
 
-    [[nodiscard]] const std::optional<Date>& endDate() const noexcept;
+    [[nodiscard]] const std::optional<Date>& end_date() const noexcept;
 
   private:
+    [[nodiscard]] std::size_t find_index_of_day(const Date& date) const;
+
     std::filesystem::path _infile;
     std::optional<Date> _startDate;
     std::optional<Date> _endDate;

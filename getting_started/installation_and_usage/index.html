@@ -6770,8 +6770,19 @@ relative to the repository root; the Makefile configures CMake in that same dire
 <td><code>OFF</code></td>
 <td>Build 6DOF checkcase tests</td>
 </tr>
+<tr>
+<td><code>ASTREA_USE_CCACHE</code></td>
+<td><code>ON</code></td>
+<td>Compile through ccache when it is installed</td>
+</tr>
+<tr>
+<td><code>ASTREA_TEST_PCH</code></td>
+<td><code>ON</code></td>
+<td>Precompile gtest and the units headers once for each library's tests</td>
+</tr>
 </tbody>
 </table>
+<p>Through Make, pass <code>test_pch=OFF</code> or <code>use_ccache=OFF</code>, e.g. <code>make test_pch=OFF debug tests build</code>.</p>
 <p>Example with custom options:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span><span class="se">\</span>

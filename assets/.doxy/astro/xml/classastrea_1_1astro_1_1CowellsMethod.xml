@@ -5,6 +5,21 @@
     <basecompoundref refid="classastrea_1_1astro_1_1EquationsOfMotion" prot="public" virt="non-virtual">astrea::astro::EquationsOfMotion</basecompoundref>
     <includes refid="CowellsMethod_8hpp" local="no">CowellsMethod.hpp</includes>
     <sectiondef kind="public-func">
+      <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1aa9cabaa307f065c24387d83d34421fc4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>astrea::astro::CowellsMethod::CowellsMethod</definition>
+        <argsstring>()=default</argsstring>
+        <name>CowellsMethod</name>
+        <qualifiedname>astrea::astro::CowellsMethod::CowellsMethod</qualifiedname>
+        <briefdescription>
+<para>Default constructor for Cowell&apos;s Method. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="40" column="5"/>
+      </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1a3d7c3579e9c9bf7cd9a3dc4e98055912" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>astrea::astro::CowellsMethod::CowellsMethod</definition>
@@ -32,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="42" column="5" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.cpp" bodystart="37" bodyend="40"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="47" column="5" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.cpp" bodystart="37" bodyend="40"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1a2d3b8affc812217f7a12c27d09d57304" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -47,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="47" column="5"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="52" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1a796dd2eb6fc6588c65c3749aa5b8d908" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classastrea_1_1astro_1_1OrbitalElementPartials" kindref="compound">OrbitalElementPartials</ref></type>
@@ -99,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="56" column="28" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.cpp" bodystart="42" bodyend="61"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="61" column="28" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.cpp" bodystart="42" bodyend="61"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1a6ec470aed5581d07a760c628af6bc1e5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classastrea_1_1astro_1_1Jacobian" kindref="compound">Jacobian</ref></type>
@@ -143,7 +158,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="70" column="14" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.cpp" bodystart="64" bodyend="72"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="75" column="14" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.cpp" bodystart="64" bodyend="72"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1a26fa70c22aac99bc9227c715a71676aa" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>std::size_t</type>
@@ -162,7 +177,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="77" column="27" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" bodystart="77" bodyend="80"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="82" column="27" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" bodystart="82" bodyend="85"/>
       </memberdef>
       <memberdef kind="function" id="classastrea_1_1astro_1_1CowellsMethod_1aa63597804b57bb809ae011d5d34f77c3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>std::unique_ptr&lt; <ref refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" kindref="member">EquationsOfMotion</ref> &gt;</type>
@@ -172,16 +187,16 @@
         <qualifiedname>astrea::astro::CowellsMethod::clone</qualifiedname>
         <reimplements refid="classastrea_1_1astro_1_1EquationsOfMotion_1ad5dc873c125475e764c2ef09c520db5b">clone</reimplements>
         <briefdescription>
-<para>Creates a clone of the current Cowell&apos;s Method object. </para>
+<para>Creates a deep copy of this <ref refid="classastrea_1_1astro_1_1CowellsMethod" kindref="compound">CowellsMethod</ref> object. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>std::unique_ptr&lt;EquationsOfMotion&gt; A unique pointer to the cloned Cowell&apos;s Method object. </para>
+<para><simplesect kind="return"><para>std::unique_ptr&lt;EquationsOfMotion&gt; A unique pointer to the cloned <ref refid="classastrea_1_1astro_1_1CowellsMethod" kindref="compound">CowellsMethod</ref> object. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="87" column="21" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" bodystart="87" bodyend="87"/>
+        <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="92" column="21" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" bodystart="92" bodyend="92"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -220,7 +235,7 @@
         <link refid="classastrea_1_1astro_1_1ForceModel"/>
       </node>
     </collaborationgraph>
-    <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="34" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" bodystart="34" bodyend="88"/>
+    <location file="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" line="34" column="1" bodyfile="astrea/astro/astro/propagation/equations_of_motion/CowellsMethod.hpp" bodystart="34" bodyend="93"/>
     <listofallmembers>
       <member refid="classastrea_1_1astro_1_1CowellsMethod_1aa63597804b57bb809ae011d5d34f77c3" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>clone</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a80c0970d93c2e7bbfb246acce2c4b60e" prot="public" virt="non-virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_covariance_rate</name></member>
@@ -229,6 +244,7 @@
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1afe9c17968d211df71622538a6773198b" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_kinematics</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a06faacc3f825b470a47d06c0f392b148" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_process_noise</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a50a598f7967666aed3026f74e236346d" prot="public" virt="virtual"><scope>astrea::astro::CowellsMethod</scope><name>compute_user_defined_state_partials</name></member>
+      <member refid="classastrea_1_1astro_1_1CowellsMethod_1aa9cabaa307f065c24387d83d34421fc4" prot="public" virt="non-virtual"><scope>astrea::astro::CowellsMethod</scope><name>CowellsMethod</name></member>
       <member refid="classastrea_1_1astro_1_1CowellsMethod_1a3d7c3579e9c9bf7cd9a3dc4e98055912" prot="public" virt="non-virtual"><scope>astrea::astro::CowellsMethod</scope><name>CowellsMethod</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a9314c62e49ba5c7e0cf8a632afca3fd4" prot="public" virt="non-virtual"><scope>astrea::astro::CowellsMethod</scope><name>EquationsOfMotion</name></member>
       <member refid="classastrea_1_1astro_1_1EquationsOfMotion_1a4eec33fb06db4d14c79cdfb0926cf3f4" prot="public" virt="non-virtual"><scope>astrea::astro::CowellsMethod</scope><name>EquationsOfMotion</name></member>

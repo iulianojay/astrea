@@ -608,7 +608,7 @@
         <childnode refid="14" relation="include">
         </childnode>
       </node>
-      <node id="160">
+      <node id="162">
         <label>astro/platforms/InertiaTensor.hpp</label>
         <link refid="InertiaTensor_8hpp"/>
         <childnode refid="54" relation="include">
@@ -699,13 +699,13 @@
         </childnode>
         <childnode refid="131" relation="include">
         </childnode>
-        <childnode refid="154" relation="include">
+        <childnode refid="157" relation="include">
         </childnode>
-        <childnode refid="158" relation="include">
-        </childnode>
-        <childnode refid="162" relation="include">
+        <childnode refid="160" relation="include">
         </childnode>
         <childnode refid="164" relation="include">
+        </childnode>
+        <childnode refid="166" relation="include">
         </childnode>
         <childnode refid="148" relation="include">
         </childnode>
@@ -718,10 +718,10 @@
         <childnode refid="66" relation="include">
         </childnode>
       </node>
-      <node id="154">
+      <node id="157">
         <label>astro/state/UserDefinedState.hpp</label>
         <link refid="UserDefinedState_8hpp"/>
-        <childnode refid="155" relation="include">
+        <childnode refid="158" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -729,7 +729,7 @@
         </childnode>
         <childnode refid="103" relation="include">
         </childnode>
-        <childnode refid="156" relation="include">
+        <childnode refid="155" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
@@ -745,13 +745,13 @@
         </childnode>
         <childnode refid="120" relation="include">
         </childnode>
-        <childnode refid="157" relation="include">
+        <childnode refid="159" relation="include">
         </childnode>
       </node>
-      <node id="157">
+      <node id="159">
         <label>astro/state/UserDefinedStatePartial.hpp</label>
         <link refid="UserDefinedStatePartial_8hpp"/>
-        <childnode refid="155" relation="include">
+        <childnode refid="158" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -759,7 +759,7 @@
         </childnode>
         <childnode refid="103" relation="include">
         </childnode>
-        <childnode refid="156" relation="include">
+        <childnode refid="155" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
@@ -771,7 +771,7 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="154" relation="include">
+        <childnode refid="157" relation="include">
         </childnode>
         <childnode refid="121" relation="include">
         </childnode>
@@ -806,7 +806,7 @@
         <childnode refid="66" relation="include">
         </childnode>
       </node>
-      <node id="159">
+      <node id="161">
         <label>astro/state/attitude/AngularVelocities.hpp</label>
         <link refid="AngularVelocities_8hpp"/>
         <childnode refid="3" relation="include">
@@ -821,9 +821,9 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="160" relation="include">
+        <childnode refid="162" relation="include">
         </childnode>
-        <childnode refid="161" relation="include">
+        <childnode refid="163" relation="include">
         </childnode>
         <childnode refid="115" relation="include">
         </childnode>
@@ -832,7 +832,7 @@
         <childnode refid="57" relation="include">
         </childnode>
       </node>
-      <node id="158">
+      <node id="160">
         <label>astro/state/attitude/Attitude.hpp</label>
         <link refid="Attitude_8hpp"/>
         <childnode refid="11" relation="include">
@@ -847,11 +847,11 @@
         </childnode>
         <childnode refid="131" relation="include">
         </childnode>
-        <childnode refid="159" relation="include">
-        </childnode>
         <childnode refid="161" relation="include">
         </childnode>
-        <childnode refid="162" relation="include">
+        <childnode refid="163" relation="include">
+        </childnode>
+        <childnode refid="164" relation="include">
         </childnode>
         <childnode refid="120" relation="include">
         </childnode>
@@ -860,7 +860,7 @@
         <childnode refid="130" relation="include">
         </childnode>
       </node>
-      <node id="161">
+      <node id="163">
         <label>astro/state/attitude/EulerAngles.hpp</label>
         <link refid="EulerAngles_8hpp"/>
         <childnode refid="111" relation="include">
@@ -882,16 +882,16 @@
         <childnode refid="57" relation="include">
         </childnode>
       </node>
-      <node id="163">
+      <node id="165">
         <label>astro/state/attitude/EulerAngles.ipp</label>
         <link refid="EulerAngles_8ipp"/>
-        <childnode refid="162" relation="include">
+        <childnode refid="164" relation="include">
         </childnode>
       </node>
-      <node id="162">
+      <node id="164">
         <label>astro/state/attitude/Quaternion.hpp</label>
         <link refid="Quaternion_8hpp"/>
-        <childnode refid="156" relation="include">
+        <childnode refid="155" relation="include">
         </childnode>
         <childnode refid="101" relation="include">
         </childnode>
@@ -909,33 +909,33 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="161" relation="include">
+        <childnode refid="163" relation="include">
         </childnode>
         <childnode refid="115" relation="include">
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="163" relation="include">
-        </childnode>
-      </node>
-      <node id="164">
-        <label>astro/state/dynamics.hpp</label>
-        <link refid="dynamics_8hpp"/>
         <childnode refid="165" relation="include">
         </childnode>
-        <childnode refid="169" relation="include">
+      </node>
+      <node id="166">
+        <label>astro/state/dynamics.hpp</label>
+        <link refid="dynamics_8hpp"/>
+        <childnode refid="167" relation="include">
         </childnode>
-        <childnode refid="166" relation="include">
+        <childnode refid="171" relation="include">
+        </childnode>
+        <childnode refid="168" relation="include">
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
-        <childnode refid="170" relation="include">
+        <childnode refid="172" relation="include">
         </childnode>
       </node>
-      <node id="165">
+      <node id="167">
         <label>astro/state/dynamics/Covariance.hpp</label>
         <link refid="Covariance_8hpp"/>
-        <childnode refid="166" relation="include">
+        <childnode refid="168" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
@@ -949,7 +949,7 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="168" relation="include">
+        <childnode refid="170" relation="include">
         </childnode>
         <childnode refid="109" relation="include">
         </childnode>
@@ -964,7 +964,7 @@
         <childnode refid="130" relation="include">
         </childnode>
       </node>
-      <node id="169">
+      <node id="171">
         <label>astro/state/dynamics/CovarianceRate.hpp</label>
         <link refid="CovarianceRate_8hpp"/>
         <childnode refid="11" relation="include">
@@ -979,7 +979,7 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="168" relation="include">
+        <childnode refid="170" relation="include">
         </childnode>
         <childnode refid="109" relation="include">
         </childnode>
@@ -994,7 +994,7 @@
         <childnode refid="130" relation="include">
         </childnode>
       </node>
-      <node id="166">
+      <node id="168">
         <label>Jacobian.hpp</label>
         <link refid="Jacobian_8hpp"/>
         <childnode refid="11" relation="include">
@@ -1009,7 +1009,7 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="167" relation="include">
+        <childnode refid="169" relation="include">
         </childnode>
         <childnode refid="109" relation="include">
         </childnode>
@@ -1054,7 +1054,7 @@
         <childnode refid="130" relation="include">
         </childnode>
       </node>
-      <node id="170">
+      <node id="172">
         <label>astro/state/dynamics/StateTransitionMatrixRate.hpp</label>
         <link refid="StateTransitionMatrixRate_8hpp"/>
         <childnode refid="11" relation="include">
@@ -1089,12 +1089,12 @@
         </childnode>
         <childnode refid="147" relation="include">
         </childnode>
-        <childnode refid="153" relation="include">
+        <childnode refid="156" relation="include">
         </childnode>
         <childnode refid="121" relation="include">
         </childnode>
       </node>
-      <node id="168">
+      <node id="170">
         <label>astro/state/framework/CovarianceBase.hpp</label>
         <link refid="CovarianceBase_8hpp"/>
         <childnode refid="38" relation="include">
@@ -1136,7 +1136,7 @@
         <childnode refid="120" relation="include">
         </childnode>
       </node>
-      <node id="167">
+      <node id="169">
         <label>astro/state/framework/JacobianBase.hpp</label>
         <link refid="JacobianBase_8hpp"/>
         <childnode refid="11" relation="include">
@@ -1214,6 +1214,8 @@
         <childnode refid="126" relation="include">
         </childnode>
         <childnode refid="148" relation="include">
+        </childnode>
+        <childnode refid="153" relation="include">
         </childnode>
       </node>
       <node id="109">
@@ -1378,6 +1380,32 @@
         <childnode refid="130" relation="include">
         </childnode>
       </node>
+      <node id="153">
+        <label>astro/state/orbital_elements/OsculatingDsstCoordinates.hpp</label>
+        <link refid="OsculatingDsstCoordinates_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="109" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="154" relation="include">
+        </childnode>
+      </node>
+      <node id="154">
+        <label>astro/state/orbital_elements/OsculatingDsstCoordinates.ipp</label>
+        <link refid="OsculatingDsstCoordinates_8ipp_source"/>
+        <childnode refid="155" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="95" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+      </node>
       <node id="149">
         <label>astro/state/orbital_elements/partials.hpp</label>
         <link refid="partials_8hpp"/>
@@ -1432,7 +1460,7 @@
         <childnode refid="66" relation="include">
         </childnode>
       </node>
-      <node id="153">
+      <node id="156">
         <label>astro/systems.hpp</label>
         <link refid="systems_8hpp"/>
         <childnode refid="60" relation="include">
@@ -1951,6 +1979,8 @@
         <link refid="Date_8hpp"/>
         <childnode refid="10" relation="include">
         </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
@@ -2096,7 +2126,7 @@
       <node id="139">
         <label>astro/eop/EarthOrientationParameters.hpp</label>
       </node>
-      <node id="155">
+      <node id="158">
         <label>cassert</label>
       </node>
       <node id="10">
@@ -2192,7 +2222,7 @@
       <node id="18">
         <label>ratio</label>
       </node>
-      <node id="156">
+      <node id="155">
         <label>stdexcept</label>
       </node>
       <node id="30">

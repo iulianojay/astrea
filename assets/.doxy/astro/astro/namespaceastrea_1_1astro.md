@@ -51,9 +51,11 @@
 | class | [**AngularAccelerations**](classastrea_1_1astro_1_1AngularAccelerations.md) &lt;\_in\_frame\_, \_ref\_frame\_&gt;<br>_Class representing the angular sequence acceleration, which is the time derivative of the angular sequence velocity._  |
 | class | [**AngularElementsInterface**](classastrea_1_1astro_1_1AngularElementsInterface.md) &lt;typename Derived\_T, \_body\_, Elements\_T&gt;<br> |
 | class | [**AngularVelocities**](classastrea_1_1astro_1_1AngularVelocities.md) &lt;\_in\_frame\_, \_ref\_frame\_&gt;<br>_Class representing a sequence of angular velocities (either Euler or Tait-Bryan) for attitude transformations between frames._  |
+| class | [**ArcThrustVehicle**](classastrea_1_1astro_1_1ArcThrustVehicle.md) <br>_A spacecraft that thrusts in arcs fixed to positions on its orbit._  |
 | class | [**AtmosphericForce**](classastrea_1_1astro_1_1AtmosphericForce.md) &lt;\_body\_, \_model\_&gt;<br>_Class to compute the atmospheric force on a vehicle._  |
 | class | [**Attitude**](classastrea_1_1astro_1_1Attitude.md) <br>_Class representing a set of orientation._  |
 | class | [**AttitudePartials**](classastrea_1_1astro_1_1AttitudePartials.md) <br>_Class representing partial derivatives of orientation._  |
+| class | [**AveragedEquationsOfMotion**](classastrea_1_1astro_1_1AveragedEquationsOfMotion.md) <br>_The rates of a mean element set: the motion averaged over one orbit._  |
 | struct | [**Axis**](structastrea_1_1astro_1_1Axis.md) &lt;mp\_units::symbol\_text, auto...&gt;<br> |
 | struct | [**Axis&lt; \_name\_ &gt;**](structastrea_1_1astro_1_1Axis_3_01__name___01_4.md) &lt;\_name\_&gt;<br> |
 | struct | [**Axis&lt; \_name\_, \_parent\_ &gt;**](structastrea_1_1astro_1_1Axis_3_01__name___00_01__parent___01_4.md) &lt;\_name\_, \_parent\_&gt;<br> |
@@ -123,7 +125,7 @@
 | class | [**ImpulsiveBurn**](classastrea_1_1astro_1_1ImpulsiveBurn.md) <br>_A class representing an impulsive burn_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _. It triggers when the true anomaly wraps around (i.e. at perigee), and applies the total impulsive delta-v from all thrusters to the vehicle in the velocity direction._ |
 | class | [**InertiaTensor**](classastrea_1_1astro_1_1InertiaTensor.md) &lt;\_frame\_&gt;<br>_A class representing an inertia matrix in the astrea astro platform._  |
 | class | [**Integrator**](classastrea_1_1astro_1_1Integrator.md) <br>[_**Integrator**_](classastrea_1_1astro_1_1Integrator.md) _class for numerical propagation of orbital mechanics problems._ |
-| struct | [**IntegratorSettings**](structastrea_1_1astro_1_1IntegratorSettings.md) <br> |
+| struct | [**IntegratorSettings**](structastrea_1_1astro_1_1IntegratorSettings.md) <br>_Settings shared by every integrator._  |
 | class | [**Interval**](classastrea_1_1astro_1_1Interval.md) <br>_Represents a time interval with a start and end time._  |
 | struct | [**IsCompatibleElementMatrixImpl**](structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl.md) &lt;typename T1, typename T2&gt;<br>_Helper struct to determine if two ElementMatrices are compatible for operations._  |
 | struct | [**IsCompatibleElementMatrixImpl&lt; ElementMatrix&lt; n\_row, n\_col, elements... &gt;, ElementMatrix&lt; n\_row\_u, n\_col\_u, elements\_u... &gt; &gt;**](structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl_3_01ElementMatrix_3_01n__row_00_01n__col_48e062debeff01117e89cd31bdb30c6b.md) &lt;n\_row, n\_col, n\_row\_u, n\_col\_u, elements, elements\_u&gt;<br>_Specialization of_ [_**IsCompatibleElementMatrixImpl**_](structastrea_1_1astro_1_1IsCompatibleElementMatrixImpl.md) _for two_[_**ElementMatrix**_](structastrea_1_1astro_1_1ElementMatrix.md) _types._ |
@@ -144,6 +146,10 @@
 | class | [**LegendreCache**](classastrea_1_1astro_1_1LegendreCache.md) &lt;\_body\_, \_degree\_, \_order\_&gt;<br>_Class to cache Legendre polynomial coefficients for a given celestial_ _body_ _, degree, and order._ |
 | class | [**MeanDelaunay**](classastrea_1_1astro_1_1MeanDelaunay.md) &lt;\_frame\_, \_theory\_&gt;<br>_The_ [_**MeanDelaunay**_](classastrea_1_1astro_1_1MeanDelaunay.md) _class represents mean Delaunay canonical elements._ |
 | class | [**MeanDsstEquinoctial**](classastrea_1_1astro_1_1MeanDsstEquinoctial.md) &lt;\_frame\_, \_theory\_&gt;<br>_The_ [_**MeanDsstEquinoctial**_](classastrea_1_1astro_1_1MeanDsstEquinoctial.md) _class represents mean equinoctial elements in the convention of the Draper Semianalytical Satellite Theory (Broucke and Cefola)._ |
+| class | [**MeanElementHistory**](classastrea_1_1astro_1_1MeanElementHistory.md) <br>_Mean element sets in increasing epoch order, from a_ [_**MeanElementIntegrator**_](classastrea_1_1astro_1_1MeanElementIntegrator.md) _._ |
+| class | [**MeanElementIntegrator**](classastrea_1_1astro_1_1MeanElementIntegrator.md) <br>_Integrates mean (orbit-averaged) element sets with averaged equations of motion._  |
+| class | [**MeanElementSet**](classastrea_1_1astro_1_1MeanElementSet.md) <br>_Mean (orbit-averaged) elements at an epoch._  |
+| class | [**MeanElementSetPartial**](classastrea_1_1astro_1_1MeanElementSetPartial.md) <br>_The time derivative of a mean element set._  |
 | class | [**MeanElementsInterface**](classastrea_1_1astro_1_1MeanElementsInterface.md) &lt;typename Derived\_T, \_frame\_, \_theory\_, Elements\_T&gt;<br>_Base class for mean orbital element sets._  |
 | class | [**MeanEquinoctial**](classastrea_1_1astro_1_1MeanEquinoctial.md) &lt;\_frame\_, \_theory\_&gt;<br>_The_ [_**MeanEquinoctial**_](classastrea_1_1astro_1_1MeanEquinoctial.md) _class represents mean equinoctial orbital elements._ |
 | class | [**MeanEquinoctialPartial**](classastrea_1_1astro_1_1MeanEquinoctialPartial.md) &lt;\_frame\_, \_theory\_&gt;<br>_Class representing the rates of a_ [_**MeanEquinoctial**_](classastrea_1_1astro_1_1MeanEquinoctial.md) _element set._ |
@@ -156,6 +162,7 @@
 | class | [**Nrlmsise00Atmosphere**](classastrea_1_1astro_1_1Nrlmsise00Atmosphere.md) <br> |
 | class | [**NullEvent**](classastrea_1_1astro_1_1NullEvent.md) <br>_A class representing a null_ [_**Event**_](classastrea_1_1astro_1_1Event.md) _in the astrea astro platform. This class is used as a placeholder for Events that do not have a defined state or mass._ |
 | class | [**NullVehicle**](classastrea_1_1astro_1_1NullVehicle.md) <br>_A class representing a null vehicle in the astrea astro platform. This class is used as a placeholder for vehicles that do not have a defined state or mass._  |
+| class | [**NumericallyAveragedEquationsOfMotion**](classastrea_1_1astro_1_1NumericallyAveragedEquationsOfMotion.md) <br>_Averages the Gauss variational equations of any force model (and the vehicle's thrust) over one orbit._  |
 | class | [**OblatenessForce**](classastrea_1_1astro_1_1OblatenessForce.md) &lt;\_body\_, \_degree\_, \_order\_&gt;<br>_Class to compute the gravitational force due to the oblateness of a celestial_ _body_ _._ |
 | class | [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) <br>_Class representing partial derivatives of orbital elements._  |
 | class | [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) <br>_Class representing a set of orbital elements._  |
@@ -163,6 +170,7 @@
 | struct | [**Origin**](structastrea_1_1astro_1_1Origin.md) &lt;mp\_units::symbol\_text, auto...&gt;<br> |
 | struct | [**Origin&lt; \_name\_ &gt;**](structastrea_1_1astro_1_1Origin_3_01__name___01_4.md) &lt;\_name\_&gt;<br> |
 | struct | [**Origin&lt; \_name\_, \_parent\_ &gt;**](structastrea_1_1astro_1_1Origin_3_01__name___00_01__parent___01_4.md) &lt;\_name\_, \_parent\_&gt;<br> |
+| class | [**OsculatingDsstCoordinates**](classastrea_1_1astro_1_1OsculatingDsstCoordinates.md) &lt;\_frame\_&gt;<br>_An osculating state in the direct DSST equinoctial coordinates, in a given frame._  |
 | class | [**Payload**](classastrea_1_1astro_1_1Payload.md) &lt;class Payload\_T, class PayloadParameters\_T&gt;<br>[_**Payload**_](classastrea_1_1astro_1_1Payload.md) _class representing a payload on a platform._ |
 | class | [**PayloadParameters**](classastrea_1_1astro_1_1PayloadParameters.md) <br>_Class for storing and managing payload parameters._  |
 | class | [**PayloadPlatform**](classastrea_1_1astro_1_1PayloadPlatform.md) &lt;class Payload\_T&gt;<br>_The_ [_**PayloadPlatform**_](classastrea_1_1astro_1_1PayloadPlatform.md) _class represents a platform that can have payloads attached to it. It provides methods to attach payloads and retrieve the list of attached payloads._ |
@@ -170,9 +178,11 @@
 | class | [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md) <br>_Abstract base class for force models in astrodynamics._  |
 | class | [**Plane**](classastrea_1_1astro_1_1Plane.md) &lt;class Spacecraft\_T&gt;<br>_A_ [_**Plane**_](classastrea_1_1astro_1_1Plane.md) _is a collection of_[_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _that share the same orbital elements._ |
 | struct | [**PrimaryFrameSelection**](structastrea_1_1astro_1_1PrimaryFrameSelection.md) &lt;typename&gt;<br>_Compile-time selection of astrea's primary inertial frame._  |
+| class | [**ProfiledThrustVehicle**](classastrea_1_1astro_1_1ProfiledThrustVehicle.md) <br>_A spacecraft that also flies a piecewise-constant thrust profile._  |
 | class | [**Quaternion**](classastrea_1_1astro_1_1Quaternion.md) &lt;\_in\_frame\_, \_out\_frame\_&gt;<br>_Class representing a quaternion for attitude rotations between frames._  |
 | class | [**QuaternionPartial**](classastrea_1_1astro_1_1QuaternionPartial.md) &lt;\_in\_frame\_, \_out\_frame\_&gt;<br>_Class representing the partial derivative of a quaternion with respect to time, used for integration._  |
 | struct | [**ReferenceAxes**](structastrea_1_1astro_1_1ReferenceAxes.md) &lt;\_name\_&gt;<br> |
+| class | [**RungeKuttaIntegrator**](classastrea_1_1astro_1_1RungeKuttaIntegrator.md) &lt;class Derived, class Value, class Rate&gt;<br>_Adaptive (or fixed-step) explicit Runge-Kutta integration of a strongly-typed value._  |
 | class | [**Schedule**](classastrea_1_1astro_1_1Schedule.md) <br>_A class representing a_ [_**Schedule**_](classastrea_1_1astro_1_1Schedule.md) _in the astrea astro library. The_[_**Schedule**_](classastrea_1_1astro_1_1Schedule.md) _is responsible for scheduling and managing Events that are set to trigger at specific Dates during propagation._ |
 | class | [**Shell**](classastrea_1_1astro_1_1Shell.md) &lt;class Spacecraft\_T&gt;<br>_A_ [_**Shell**_](classastrea_1_1astro_1_1Shell.md) _is a collection of planes, each containing a set of_[_**Spacecraft**_](classastrea_1_1astro_1_1Spacecraft.md) _. It is used to represent sub-constellations of satellites in orbit._ |
 | struct | [**SolarFluxData**](structastrea_1_1astro_1_1SolarFluxData.md) <br>_Struct to hold solar flux data._  |
@@ -188,6 +198,7 @@
 | struct | [**StateSpec**](structastrea_1_1astro_1_1StateSpec.md) &lt;typename OrbitalElements\_T, typename Attitude\_T, typename UserDefinedElements\_T&gt;<br> |
 | class | [**StateTransitionMatrix**](classastrea_1_1astro_1_1StateTransitionMatrix.md) <br>_Wrapper class representing a state transition matrix (STM)._  |
 | class | [**StateTransitionMatrixRate**](classastrea_1_1astro_1_1StateTransitionMatrixRate.md) <br> |
+| struct | [**StepEventOutcome**](structastrea_1_1astro_1_1StepEventOutcome.md) <br>_What an integrator's event hook reports before each step._  |
 | struct | [**StepWatcher**](structastrea_1_1astro_1_1StepWatcher.md) <br>_Function wrapper class for watching the state of the integrator at each step. This can be used for plotting or logging the state during propagation._  |
 | class | [**StmBase**](classastrea_1_1astro_1_1StmBase.md) &lt;typename State\_T&gt;<br> |
 | struct | [**StmBaseImpl**](structastrea_1_1astro_1_1StmBaseImpl.md) &lt;typename Derived\_T, typename Array\_T&gt;<br> |
@@ -196,6 +207,9 @@
 | struct | [**SynodicAxis**](structastrea_1_1astro_1_1SynodicAxis.md) &lt;\_primary\_, \_secondary\_&gt;<br>[_**Axis**_](structastrea_1_1astro_1_1Axis.md) _defined by the line connecting two celestial bodies and the plane of motion of the secondary around the primary._ |
 | struct | [**SynodicFrame**](structastrea_1_1astro_1_1SynodicFrame.md) &lt;\_name\_, \_origin\_, \_primary\_, \_secondary\_&gt;<br>_Synodic frame defined by the line connecting two celestial bodies and the plane of motion of the secondary around the primary._  |
 | struct | [**TerrestrialTimeClock**](structastrea_1_1astro_1_1TerrestrialTimeClock.md) <br>_A clock implementation for Terrestrial Time (TT)._  |
+| struct | [**ThrustArc**](structastrea_1_1astro_1_1ThrustArc.md) <br>_A constant-acceleration thrust arc centred on a point of the orbit._  |
+| struct | [**ThrustInterval**](structastrea_1_1astro_1_1ThrustInterval.md) <br>_A window of constant thrust acceleration with a constant direction in the local orbital frame._  |
+| class | [**ThrustProfile**](classastrea_1_1astro_1_1ThrustProfile.md) <br>_A time-ordered set of non-overlapping constant-thrust intervals; no thrust outside them._  |
 | class | [**Thruster**](classastrea_1_1astro_1_1Thruster.md) <br>[_**Thruster**_](classastrea_1_1astro_1_1Thruster.md) _class representing a thruster on a platform._ |
 | class | [**ThrusterParameters**](classastrea_1_1astro_1_1ThrusterParameters.md) <br>_Class for storing and managing thruster parameters._  |
 | struct | [**TopocentricFrame**](structastrea_1_1astro_1_1TopocentricFrame.md) &lt;\_name\_, \_parent\_, \_lat\_, \_lon\_, \_alt\_&gt;<br>_A frame that is topocentric to a given body, defined relative to some body-fixed frame by a specific latitude, longitude, and altitude._  |
@@ -219,7 +233,9 @@
 | Type | Name |
 | ---: | :--- |
 | typedef [**CartesianVector**](structastrea_1_1astro_1_1CartesianVector.md)&lt; Acceleration, frame &gt; | [**AccelerationVector**](#typedef-accelerationvector)  <br>_Type alias for a vector representing acceleration in 3D space._  |
+| enum [**EnumType**](namespaceastrea_1_1astro.md#typedef-enumtype) | [**ArcCentre**](#enum-arccentre)  <br>_Where on the orbit a thrust arc is centred._  |
 | typedef std::tuple&lt; std::decay\_t&lt; decltype(frames::primary)&gt; &gt; | [**AutomaticallyRegisteredFrames**](#typedef-automaticallyregisteredframes)  <br>_The built-in set of_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _frames known to astrea._ |
+| typedef [**MeanDsstEquinoctial**](classastrea_1_1astro_1_1MeanDsstEquinoctial.md)&lt; frames::primary, MeanElementTheory::DSST &gt; | [**AveragedElements**](#typedef-averagedelements)  <br>_The mean element set integrated by averaged propagation: DSST mean equinoctial elements in the primary frame._  |
 | typedef [**BarycentricCoordinateTimeClock::time\_point**](structastrea_1_1astro_1_1BarycentricCoordinateTimeClock.md#typedef-time_point) | [**BarycentricCoordinateTime**](#typedef-barycentriccoordinatetime)  <br>_A type alias for Barycentric Coordinate Time time points._  |
 | typedef std::chrono::time\_point&lt; [**BarycentricCoordinateTimeClock**](structastrea_1_1astro_1_1BarycentricCoordinateTimeClock.md), Duration &gt; | [**BarycentricCoordinateTimePoint**](#typedef-barycentriccoordinatetimepoint)  <br>_A time point type for Barycentric Coordinate Time, using the_ [_**BarycentricCoordinateTimeClock**_](structastrea_1_1astro_1_1BarycentricCoordinateTimeClock.md) _._ |
 | typedef [**BarycentricDynamicalTimeClock::time\_point**](structastrea_1_1astro_1_1BarycentricDynamicalTimeClock.md#typedef-time_point) | [**BarycentricDynamicalTime**](#typedef-barycentricdynamicaltime)  <br>_A type alias for Barycentric Dynamical Time time points._  |
@@ -344,6 +360,7 @@
 |  auto | [**compose\_name**](#function-compose_name) () <br>_Helper function to compose the name of a_ [_**FixedOffsetFrame**_](structastrea_1_1astro_1_1FixedOffsetFrame.md) _based on its parent frame's name and its offset values. This generates a descriptive name that includes the parent frame and the specific offsets applied._ |
 |  auto | [**compose\_name**](#function-compose_name) () <br>_Helper function to compose the name of a_ [_**FixedOffsetFrame**_](structastrea_1_1astro_1_1FixedOffsetFrame.md) _with ONLY angular offsets based on its parent frame's name and its offset values. This generates a descriptive name that includes the parent frame and the specific angular offsets applied._ |
 |  auto | [**compose\_name**](#function-compose_name) () <br>_Helper function to compose the name of a_ [_**FixedOffsetFrame**_](structastrea_1_1astro_1_1FixedOffsetFrame.md) _with both spatial and angular offsets based on its parent frame's name and its offset values. This generates a descriptive name that includes the parent frame and the specific spatial and angular offsets applied._ |
+|  [**MeanElementSet**](classastrea_1_1astro_1_1MeanElementSet.md) | [**compute\_mean\_element\_set**](#function-compute_mean_element_set) (const [**State**](classastrea_1_1astro_1_1State.md) & state, [**Integrator**](classastrea_1_1astro_1_1Integrator.md) & integrator, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle, std::size\_t revolutions=1, std::size\_t samplesPerRevolution=64, const GravParam & mu=[**get\_mu**](namespaceastrea_1_1astro.md#function-get_mu)&lt; frames::primary.origin &gt;()) <br>_Compute the mean elements of a state by averaging its trajectory over whole revolutions._  |
 |  Angle | [**convert\_eccentric\_anomaly\_to\_mean\_anomaly**](#function-convert_eccentric_anomaly_to_mean_anomaly) (const Angle & ea, const Unitless ecc) <br>_Convert the eccentric anomaly to the mean anomaly._  |
 |  Angle | [**convert\_mean\_anomaly\_to\_eccentric\_anomaly**](#function-convert_mean_anomaly_to_eccentric_anomaly) (const Angle & ma, const Unitless ecc) <br>_Convert the mean anomaly to the eccentric anomaly by solving Kepler's equation with Halley's method._  |
 |  Angle | [**convert\_mean\_anomaly\_to\_true\_anomaly**](#function-convert_mean_anomaly_to_true_anomaly) (const Angle & ma, const Unitless ecc) <br>_Convert the mean anomaly to the true anomaly._  |
@@ -526,16 +543,17 @@
 |  std::ostream & | [**operator&lt;&lt;**](#function-operator_32) (std::ostream & os, [**MeanMotionKeplerian**](classastrea_1_1astro_1_1MeanMotionKeplerian.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
 |  std::ostream & | [**operator&lt;&lt;**](#function-operator_33) (std::ostream & os, [**MeanNonsingular**](classastrea_1_1astro_1_1MeanNonsingular.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
 |  std::ostream & | [**operator&lt;&lt;**](#function-operator_34) (std::ostream & os, [**MeanPoincare**](classastrea_1_1astro_1_1MeanPoincare.md)&lt; \_frame\_, \_theory\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_35) (std::ostream & os, const std::optional&lt; T &gt; & opt) <br>_Overloaded output stream operator for an optional type._  |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_36) (std::ostream & os, const [**GeneralPerturbations**](structastrea_1_1astro_1_1GeneralPerturbations.md) & gp) <br>_Overloaded output stream operator for_ [_**GeneralPerturbations**_](structastrea_1_1astro_1_1GeneralPerturbations.md) _._ |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_37) (std::ostream & os, [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_38) (std::ostream & os, [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_39) (std::ostream & os, [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_40) (std::ostream & os, [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; const & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_41) (std::ostream & os, const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_42) (std::ostream & os, const [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) & elements) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_43) (std::ostream & os, const [**State**](classastrea_1_1astro_1_1State.md) & state) <br> |
-|  std::ostream & | [**operator&lt;&lt;**](#function-operator_44) (std::ostream & os, const [**Date**](classastrea_1_1astro_1_1Date.md) & obj) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_35) (std::ostream & os, const [**MeanElementSet**](classastrea_1_1astro_1_1MeanElementSet.md) & set) <br>_Print a mean element set._  |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_36) (std::ostream & os, const std::optional&lt; T &gt; & opt) <br>_Overloaded output stream operator for an optional type._  |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_37) (std::ostream & os, const [**GeneralPerturbations**](structastrea_1_1astro_1_1GeneralPerturbations.md) & gp) <br>_Overloaded output stream operator for_ [_**GeneralPerturbations**_](structastrea_1_1astro_1_1GeneralPerturbations.md) _._ |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_38) (std::ostream & os, [**TwoLineElements**](classastrea_1_1astro_1_1TwoLineElements.md) const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_39) (std::ostream & os, [**Cartesian**](classastrea_1_1astro_1_1Cartesian.md)&lt; \_frame\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_40) (std::ostream & os, [**Equinoctial**](classastrea_1_1astro_1_1Equinoctial.md)&lt; \_frame\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_41) (std::ostream & os, [**Keplerian**](classastrea_1_1astro_1_1Keplerian.md)&lt; \_frame\_ &gt; const & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_42) (std::ostream & os, const [**OrbitalElements**](classastrea_1_1astro_1_1OrbitalElements.md) & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_43) (std::ostream & os, const [**OrbitalElementPartials**](classastrea_1_1astro_1_1OrbitalElementPartials.md) & elements) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_44) (std::ostream & os, const [**State**](classastrea_1_1astro_1_1State.md) & state) <br> |
+|  std::ostream & | [**operator&lt;&lt;**](#function-operator_45) (std::ostream & os, const [**Date**](classastrea_1_1astro_1_1Date.md) & obj) <br> |
 |  bool | [**planes\_are\_nearly\_equal**](#function-planes_are_nearly_equal) (const [**State**](classastrea_1_1astro_1_1State.md) & elem1, const [**State**](classastrea_1_1astro_1_1State.md) & elem2, const Unitless & relTol) <br> |
 |  auto | [**quantity\_list\_to\_fixed\_string**](#function-quantity_list_to_fixed_string) () <br>_Helper function to convert a list of quantities to a comma-separated fixed string at compile time. This is used for generating frame names that include multiple offset values._  |
 |  auto | [**quantity\_to\_fixed\_string**](#function-quantity_to_fixed_string) () <br>_Helper function to convert a quantity to a fixed string at compile time, including its numerical value and unit symbol. This is used for generating frame names that include the offset values._  |
@@ -599,6 +617,27 @@ using astrea::astro::AccelerationVector =  CartesianVector<Acceleration, frame>;
 
 
 
+### enum ArcCentre 
+
+_Where on the orbit a thrust arc is centred._ 
+```C++
+enum astrea::astro::ArcCentre {
+    ASCENDING_NODE,
+    NORTH_ANTINODE,
+    DESCENDING_NODE,
+    SOUTH_ANTINODE,
+    PERIGEE,
+    APOGEE
+};
+```
+
+
+
+
+<hr>
+
+
+
 ### typedef AutomaticallyRegisteredFrames 
 
 _The built-in set of_ [_**Cartesian**_](classastrea_1_1astro_1_1Cartesian.md) _frames known to astrea._
@@ -609,6 +648,24 @@ using astrea::astro::AutomaticallyRegisteredFrames =  std::tuple<std::decay_t<de
 
 
 Add new built-in frames here as additional tuple elements. 
+
+
+        
+
+<hr>
+
+
+
+### typedef AveragedElements 
+
+_The mean element set integrated by averaged propagation: DSST mean equinoctial elements in the primary frame._ 
+```C++
+using astrea::astro::AveragedElements =  MeanDsstEquinoctial<frames::primary, MeanElementTheory::DSST>;
+```
+
+
+
+The mean longitude is kept unwrapped so it can be integrated and interpolated continuously. 
 
 
         
@@ -2495,6 +2552,60 @@ inline auto astrea::astro::compose_name ()
 
 A basic\_fixed\_string representing the composed name of the [**FixedOffsetFrame**](structastrea_1_1astro_1_1FixedOffsetFrame.md), including the parent frame's name and the spatial and angular offset values. 
 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function compute\_mean\_element\_set 
+
+_Compute the mean elements of a state by averaging its trajectory over whole revolutions._ 
+```C++
+MeanElementSet astrea::astro::compute_mean_element_set (
+    const State & state,
+    Integrator & integrator,
+    const Vehicle & vehicle,
+    std::size_t revolutions=1,
+    std::size_t samplesPerRevolution=64,
+    const GravParam & mu=get_mu < frames::primary.origin >()
+) 
+```
+
+
+
+Flies the state with the given integrator (its equations of motion and force model) over a window of whole revolutions centred on the state's epoch, samples it at equal time steps, and averages the osculating DSST equinoctial coordinates: a, h, k, p and q by their mean, and the mean longitude by the intercept of a straight-line fit at the epoch. A first pass sizes the window from the osculating period and a second from the fitted mean motion. The result is consistent with the dynamics actually flown, needing no short-periodic theory.
+
+
+
+
+**Parameters:**
+
+
+* `state` The state, at the epoch the mean elements describe 
+* `integrator` The integrator (and equations of motion) to fly the state with 
+* `vehicle` The vehicle to fly 
+* `revolutions` The number of revolutions to average over (at least one) 
+* `samplesPerRevolution` The samples per revolution (at least eight) 
+* `mu` The gravitational parameter of the central body 
+
+
+
+**Returns:**
+
+[**MeanElementSet**](classastrea_1_1astro_1_1MeanElementSet.md) The mean elements at the state's epoch, in the primary frame 
+
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` If fewer than one revolution or eight samples per revolution are requested 
 
 
 
@@ -7713,6 +7824,42 @@ std::ostream & astrea::astro::operator<< (
 
 
 
+
+<hr>
+
+
+
+### function operator&lt;&lt; 
+
+_Print a mean element set._ 
+```C++
+std::ostream & astrea::astro::operator<< (
+    std::ostream & os,
+    const MeanElementSet & set
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `os` The stream 
+* `set` The mean element set 
+
+
+
+**Returns:**
+
+std::ostream& The stream 
+
+
+
+
+
+        
 
 <hr>
 

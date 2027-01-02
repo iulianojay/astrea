@@ -76,7 +76,7 @@ Inherits the following classes: [astrea::astro::PerturbingForce](classastrea_1_1
 | Type | Name |
 | ---: | :--- |
 |   | [**OblatenessForce**](#function-oblatenessforce) () = default<br>_Constructor for_ [_**OblatenessForce**_](classastrea_1_1astro_1_1OblatenessForce.md) _._ |
-| virtual std::unique\_ptr&lt; [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md#function-perturbingforce) &gt; | [**clone**](#function-clone) () override const<br>_Creates a clone of the current_ [_**OblatenessForce**_](classastrea_1_1astro_1_1OblatenessForce.md) _object._ |
+| virtual std::unique\_ptr&lt; [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md#function-perturbingforce) &gt; | [**clone**](#function-clone) () override const<br>_Creates a deep copy of this_ [_**OblatenessForce**_](classastrea_1_1astro_1_1OblatenessForce.md) _object._ |
 | virtual [**Perturbation**](structastrea_1_1astro_1_1Perturbation.md) | [**compute\_perturbation**](#function-compute_perturbation) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const<br>_Computes the gravitational force using Montenbruck & Gill (2000) V and W recurrence relations._  |
 |   | [**~OblatenessForce**](#function-oblatenessforce) () = default<br>_Default destructor for_ [_**OblatenessForce**_](classastrea_1_1astro_1_1OblatenessForce.md) _._ |
 
@@ -89,7 +89,7 @@ See [astrea::astro::PerturbingForce](classastrea_1_1astro_1_1PerturbingForce.md)
 | ---: | :--- |
 |   | [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md#function-perturbingforce) () = default<br>_Default constructor for_ [_**PerturbingForce**_](classastrea_1_1astro_1_1PerturbingForce.md) _._ |
 |  void | [**bind\_space\_weather\_provider**](classastrea_1_1astro_1_1PerturbingForce.md#function-bind_space_weather_provider) (std::shared\_ptr&lt; const [**SpaceWeatherProvider**](classastrea_1_1astro_1_1SpaceWeatherProvider.md) &gt; provider) <br>_Binds shared immutable space weather data to this force._  |
-| virtual std::unique\_ptr&lt; [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md#function-perturbingforce) &gt; | [**clone**](classastrea_1_1astro_1_1PerturbingForce.md#function-clone) () const = 0<br>_Creates a clone of the current_ [_**PerturbingForce**_](classastrea_1_1astro_1_1PerturbingForce.md) _object._ |
+| virtual std::unique\_ptr&lt; [**PerturbingForce**](classastrea_1_1astro_1_1PerturbingForce.md#function-perturbingforce) &gt; | [**clone**](classastrea_1_1astro_1_1PerturbingForce.md#function-clone) () const = 0<br>_Creates a deep copy of this_ [_**PerturbingForce**_](classastrea_1_1astro_1_1PerturbingForce.md) _object._ |
 | virtual [**Perturbation**](structastrea_1_1astro_1_1Perturbation.md) | [**compute\_perturbation**](classastrea_1_1astro_1_1PerturbingForce.md#function-compute_perturbation) (const [**State**](classastrea_1_1astro_1_1State.md) & state, const [**Vehicle**](classastrea_1_1astro_1_1Vehicle.md) & vehicle) const = 0<br>_Computes the force acting on a vehicle at a given date and state._  |
 |  std::shared\_ptr&lt; const [**SpaceWeatherData**](classastrea_1_1astro_1_1SpaceWeatherData.md) &gt; | [**get\_space\_weather\_data**](classastrea_1_1astro_1_1PerturbingForce.md#function-get_space_weather_data) () noexcept const<br> |
 |  const std::shared\_ptr&lt; const [**SpaceWeatherProvider**](classastrea_1_1astro_1_1SpaceWeatherProvider.md) &gt; & | [**get\_space\_weather\_provider**](classastrea_1_1astro_1_1PerturbingForce.md#function-get_space_weather_provider) () noexcept const<br> |
@@ -169,7 +169,7 @@ astrea::astro::OblatenessForce::OblatenessForce () = default
 
 ### function clone 
 
-_Creates a clone of the current_ [_**OblatenessForce**_](classastrea_1_1astro_1_1OblatenessForce.md) _object._
+_Creates a deep copy of this_ [_**OblatenessForce**_](classastrea_1_1astro_1_1OblatenessForce.md) _object._
 ```C++
 inline virtual std::unique_ptr< PerturbingForce > astrea::astro::OblatenessForce::clone () override const
 ```

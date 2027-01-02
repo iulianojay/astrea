@@ -10,6 +10,8 @@
 
 _Header file for the state module._ [More...](#detailed-description)
 
+* `#include <astro/state/MeanElementHistory.hpp>`
+* `#include <astro/state/MeanElementSet.hpp>`
 * `#include <astro/state/State.hpp>`
 * `#include <astro/state/StateHistory.hpp>`
 * `#include <astro/state/UserDefinedState.hpp>`
