@@ -29,7 +29,6 @@
 #include <astro/propagation/equations_of_motion/TwoBody.hpp>
 #include <astro/propagation/event_detection/Event.hpp>
 #include <astro/propagation/event_detection/EventDetector.hpp>
-#include <astro/propagation/numerical/butcher_tableau.hpp>
 #include <astro/state/StateHistory.hpp>
 #include <astro/state/orbital_elements.hpp>
 #include <astro/state/orbital_elements/OrbitalElements.hpp>
@@ -42,6 +41,49 @@ using mp_units::si::unit_symbols::s;
 
 namespace astrea {
 namespace astro {
+
+Integrator::Integrator(const Integrator& other) :
+    RungeKuttaIntegrator(other)
+{
+    copy_settings_from(other);
+    _eom = other._eom ? other._eom->clone() : nullptr;
+}
+
+Integrator::Integrator(Integrator&& other) noexcept :
+    RungeKuttaIntegrator(other)
+{
+    copy_settings_from(other);
+    _eom = std::move(other._eom);
+}
+
+Integrator& Integrator::operator=(const Integrator& other)
+{
+    if (this != &other) {
+        RungeKuttaIntegrator::operator=(other);
+        copy_settings_from(other);
+        _eom = other._eom ? other._eom->clone() : nullptr;
+    }
+    return *this;
+}
+
+Integrator& Integrator::operator=(Integrator&& other)
+{
+    if (this != &other) {
+        RungeKuttaIntegrator::operator=(other);
+        copy_settings_from(other);
+        _eom = std::move(other._eom);
+    }
+    return *this;
+}
+
+void Integrator::copy_settings_from(const Integrator& other)
+{
+    _store         = other._store;
+    _eventDetector = other._eventDetector;
+    _schedule      = other._schedule;
+    _stepWatchers  = other._stepWatchers;
+    _propagateStm  = other._propagateStm;
+}
 
 StateHistory Integrator::propagate(const State& state0, const Date& endEpoch, Vehicle vehicle)
 {
@@ -90,8 +132,11 @@ StateHistory Integrator::propagate(const State& state0, const Time& propTime, Ve
 
 State Integrator::propagate_no_storage(const State& state0, const Time& propTime, Vehicle vehicle)
 {
-    _store = false;
-    return propagate(state0, propTime, vehicle).last();
+    // Restore storage afterwards so later propagate() calls on this integrator still record the history
+    _store             = false;
+    const State result = propagate(state0, propTime, vehicle).last();
+    _store             = true;
+    return result;
 }
 
 State Integrator::propagate_no_storage(const State& state0, const Date& endEpoch, Vehicle vehicle)
@@ -116,213 +161,43 @@ void Integrator::clear_events() { _eventDetector.clear_events(); }
 
 StateHistory Integrator::propagate_impl(const State& state0, const Time& propTime, Vehicle vehicle)
 {
-    // Time
-    Time time     = 0.0 * s;
-    Time timeStep = (_useFixedStep) ? _fixedTimeStep : _timeStepInitial;
-    if (timeStep > propTime) { timeStep = propTime; }
-
     const bool forwardTime = (propTime > 0.0 * s);
-    if (!forwardTime) { timeStep = -timeStep; }
 
-    // State
-    _epoch0     = state0.get_epoch();
     State state = state0.convert_to_set(_eom->get_expected_set_id());
-
-    // STM
     if (_propagateStm) { state.initialize_stm(); }
 
-    // Fruit Loop
-    StateHistory stateHistory;
-    if (_store) { stateHistory.insert(state); }
-    while (_iteration < _MAX_ITER) {
+    // Backward propagation visits epochs in decreasing order, so prepend to keep the history sorted by epoch
+    _history = StateHistory();
+    if (_store) { record(state, forwardTime); }
 
-        // Check for event
-        const EventDetectionResult eventResult = check_event(time, state, vehicle);
-        if (eventResult.isTerminal) {
-            std::cerr << "Warning: Terminal conditions detected.";
-            break;
-        }
-        if (eventResult.eventTriggered && _store) {
-            // Even triggers may modify the state so remove the last state from the history and replace it with the modified state
-            stateHistory.pop_back();
-            stateHistory.insert(state);
-        }
-
-        // Make sure state and time are valid
-        if (!validate_state_and_time(time, state)) {
-            std::cerr << "Integration Error: Invalid state or time (NaN or Inf). \n\n";
-            break;
-        }
-
-        // Step
-        bool interiorStepFailure = false;
-        if (_useFixedStep) {
-            // Step without error correction
-            // I think an interesting choice would allow the user to use the fixed timestep but the
-            // Integrator would use variable stepper to each fixed timestep. This would give the
-            // desired output with the ensured accuracy of the variable stepper
-            take_fixed_step(time, timeStep, state, vehicle);
-        }
-        else { // Variable time step
-            // Loop to find step size that meets tolerance
-            _variableStepIteration = 0;
-            while (_variableStepIteration < _MAX_VAR_STEP_ITER) {
-                // Try to step
-                const bool stepSuccess = try_step(time, timeStep, state, vehicle);
-
-                // Catch underflow
-                if (time + timeStep == time) {
-                    std::cerr << "Integration Error: Stepsize underflow. \n\n";
-                    interiorStepFailure = true;
-                    break;
-                }
-
-                // Break if step succeeded
-                if (stepSuccess) { break; }
-
-                // Inner Loop Iteration
-                ++_variableStepIteration;
-            }
-
-            // Exceeded max inner loop iterations
-            if (_variableStepIteration >= _MAX_VAR_STEP_ITER) {
-                std::cerr
-                    << "Integration Error: Max iterations exceeded. Unable to find stepsize within tolerance. \n\n";
-                interiorStepFailure = true;
-                break;
-            }
-        }
-        if (interiorStepFailure) { break; }
-
-        // Successful event
-        watch_step(time, state, vehicle);
-        if (_store) { stateHistory.insert(state); }
-
-        // Ensure last step goes to exact final time
-        if ((forwardTime && time + timeStep > propTime && time < propTime) ||
-            (!forwardTime && time + timeStep < propTime && time > propTime)) {
-            timeStep = propTime - time;
-        }
-        // Break if final time is reached
-        else if (time == propTime) {
-            break;
-        }
-
-        // Step iteration
-        ++_iteration;
-    }
+    integrate(state, propTime, vehicle);
 
     // Always store last state, even on failure to get last valid state
-    stateHistory.insert(state);
+    record(state, forwardTime);
 
-    // Store event times
-    if (!_eventDetector.get_events().empty()) { stateHistory.set_event_times(_eventDetector.get_event_times(_epoch0)); }
+    if (!_eventDetector.get_events().empty()) { _history.set_event_times(_eventDetector.get_event_times(_epoch0)); }
 
-    return stateHistory;
+    return std::move(_history);
 }
 
 void Integrator::setup()
 {
     if (!_eom) { _eom = std::make_unique<TwoBody>(); };
-
-    // Ensure counts restart
-    _functionEvaluations = 0;
-    _iteration           = 0;
-
-    // Setup stepper
-    setup_butcher_tableau();
+    reset_stepper();
 }
 
-
-void Integrator::setup_butcher_tableau()
+void Integrator::record(const State& state, bool isForward)
 {
-    // Get Butcher Tableau
-    switch (_stepMethod) {
-
-        case (StepMethod::RK45): {
-
-            _nStages = RK45::nStages;
-            for (std::size_t ii = 0; ii < _nStages; ++ii) {
-                for (std::size_t jj = 0; jj < _nStages; ++jj) {
-                    _a[ii][jj] = RK45::a[ii][jj];
-                }
-                _b[ii]    = RK45::b[ii];
-                _bhat[ii] = RK45::bhat[ii];
-                _db[ii]   = _b[ii] - _bhat[ii];
-                _c[ii]    = RK45::c[ii];
-            }
-            break;
-        }
-        case (StepMethod::RKF45): {
-
-            _nStages = RKF45::nStages;
-            for (std::size_t ii = 0; ii < _nStages; ++ii) {
-                for (std::size_t jj = 0; jj < _nStages; ++jj) {
-                    _a[ii][jj] = RKF45::a[ii][jj];
-                }
-                _b[ii]    = RKF45::b[ii];
-                _bhat[ii] = RKF45::bhat[ii];
-                _db[ii]   = _b[ii] - _bhat[ii];
-                _c[ii]    = RKF45::c[ii];
-            }
-            break;
-        }
-        case (StepMethod::RKF78): {
-
-            _nStages = RKF78::nStages;
-            for (std::size_t ii = 0; ii < _nStages; ++ii) {
-                for (std::size_t jj = 0; jj < _nStages; ++jj) {
-                    _a[ii][jj] = RKF78::a[ii][jj];
-                }
-                _b[ii]    = RKF78::b[ii];
-                _bhat[ii] = RKF78::bhat[ii];
-                _db[ii]   = _b[ii] - _bhat[ii];
-                _c[ii]    = RKF78::c[ii];
-            }
-            break;
-        }
-        case (StepMethod::DOP45): {
-
-            _nStages = DOP45::nStages;
-            for (std::size_t ii = 0; ii < _nStages; ++ii) {
-                for (std::size_t jj = 0; jj < _nStages; ++jj) {
-                    _a[ii][jj] = DOP45::a[ii][jj];
-                }
-                _b[ii]    = DOP45::b[ii];
-                _bhat[ii] = DOP45::bhat[ii];
-                _db[ii]   = _b[ii] - _bhat[ii];
-                _c[ii]    = DOP45::c[ii];
-            }
-            break;
-        }
-        case (StepMethod::DOP78): {
-
-            _nStages = DOP78::nStages;
-            for (std::size_t ii = 0; ii < _nStages; ++ii) {
-                for (std::size_t jj = 0; jj < _nStages; ++jj) {
-                    _a[ii][jj] = DOP78::a[ii][jj];
-                }
-                _b[ii]    = DOP78::b[ii];
-                _bhat[ii] = DOP78::bhat[ii];
-                _db[ii]   = _b[ii] - _bhat[ii];
-                _c[ii]    = DOP78::c[ii];
-            }
-            break;
-        }
-        default:
-            throw std::invalid_argument(
-                "Integration Error: Stepping method not found. Options are {RK45, RKF45, "
-                "RKF78, DOP45, DOP78}."
-            );
+    if (isForward) { _history.fast_append(state); }
+    else {
+        _history.fast_prepend(state);
     }
 }
 
-StatePartial Integrator::find_state_derivative(const Time& time, const State& state, Vehicle& vehicle)
+StatePartial Integrator::evaluate_rate(const Time& time, const State& state, Vehicle& vehicle)
 {
-    // Count fevals
-    ++_functionEvaluations;
+    count_evaluation();
 
-    // Ask eom object to evaluate
     // TODO: Figure out how to get rid of this copy
     State stateTemp = state;
     stateTemp.set_epoch(_epoch0 + time);
@@ -330,63 +205,16 @@ StatePartial Integrator::find_state_derivative(const Time& time, const State& st
     return _eom->operator()(stateTemp, vehicle);
 }
 
-// This is a generic form of an rk step method. Works for any rk, rkf, or dop method.
-std::pair<State, State> Integrator::take_step(const Time& time, const Time& timeStep, const State& state, Vehicle& vehicle)
-{
-    // Find k values: ki = timeStep*find_state_derivative(time + c[i]*stepSize, state + sum_(j=0)^(i-1) k_j a[i][j])
-    for (std::size_t iStage = 0; iStage < _nStages; ++iStage) {
-        // Calculate intermediate state for current stage (except stage 0)
-        State statePlusKi = state;
-        if (iStage > 0) {
-            for (std::size_t jStage = 0; jStage < iStage; ++jStage) {
-                statePlusKi += _kMatrix[jStage] * _a[iStage][jStage];
-            }
-        }
-
-        // Find derivative at the intermediate state
-        StatePartial partial;
-        if (iStage == 0) {
-            if (_stepMethod == StepMethod::RK45 || _stepMethod == StepMethod::RKF45 || _stepMethod == StepMethod::RKF78) {
-                partial = find_state_derivative(time, statePlusKi, vehicle);
-            }
-            else if (_stepMethod == StepMethod::DOP45 || _stepMethod == StepMethod::DOP78) {
-                if (_iteration == 0) { partial = find_state_derivative(time, statePlusKi, vehicle); }
-                else {
-                    partial = _YFinalPrevious;
-                }
-            }
-        }
-        else {
-            partial = find_state_derivative(time + _c[iStage] * timeStep, statePlusKi, vehicle);
-        }
-
-        // Store k value
-        _kMatrix[iStage] = partial * timeStep;
-    }
-
-    // Get new state and state error
-    State stateNew   = state + _kMatrix[0] * _b[0];
-    State stateError = _kMatrix[0] * _db[0];
-    for (std::size_t iStage = 1; iStage < _nStages; ++iStage) {
-        stateNew += _kMatrix[iStage] * _b[iStage];
-        stateError += _kMatrix[iStage] * _db[iStage];
-    }
-
-    return { stateNew, stateError };
-}
-
-Unitless Integrator::find_max_error(const State& stateNew, const State& stateError) const
+Unitless Integrator::compute_max_error(const State& stateNew, const State& stateError) const
 {
     using std::abs;
     using std::isinf;
     using std::isnan;
 
-    // Find max error from step
     Unitless maxError           = 0.0 * astrea::detail::unitless;
     const auto stateErrorScaled = stateError.force_to_double_vector();
     const auto stateNewScaled   = stateNew.force_to_double_vector();
     for (std::size_t ii = 0; ii < stateErrorScaled.size(); ++ii) {
-        // Error
         const auto err = abs(stateErrorScaled[ii]) / (_ABS_TOL + abs(stateNewScaled[ii]) * _REL_TOL);
         if (err > maxError) { maxError = err; }
 
@@ -403,107 +231,18 @@ Unitless Integrator::find_max_error(const State& stateNew, const State& stateErr
     return maxError;
 }
 
-// This is a generic form of an rk step method. Works for any rk, rkf, or dop method.
-bool Integrator::try_step(Time& time, Time& timeStep, State& state, Vehicle& vehicle)
+StepEventOutcome Integrator::check_events(Time& time, State& state, Vehicle& vehicle)
 {
-    // Take step
-    const auto [stateNew, stateError] = take_step(time, timeStep, state, vehicle);
-
-    // Find max error
-    const auto maxError = find_max_error(stateNew, stateError);
-
-    // Check error of step
-    return check_error(maxError, stateNew, stateError, time, timeStep, state);
-}
-
-
-void Integrator::take_fixed_step(Time& time, Time& timeStep, State& state, Vehicle& vehicle)
-{
-    // Take step
-    const auto [stateNew, stateError] = take_step(time, timeStep, state, vehicle);
-
-    time += timeStep;
-    state = stateNew;
-    state.set_epoch(_epoch0 + time);
-
-    // Store final function eval for Dormand-Prince methods
-    store_final_func_eval(timeStep);
-}
-
-void Integrator::store_final_func_eval(const Time& timeStep)
-{
-    // Store final function eval for Dormand-Prince methods
-    if (_stepMethod == StepMethod::DOP45 || _stepMethod == StepMethod::DOP78) {
-        _YFinalPrevious = _kMatrix[_nStages - 1] / timeStep;
+    const EventDetectionResult result = _eventDetector.detect_and_trigger_events(time, state, vehicle);
+    if (!result.isTerminal && result.eventTriggered && _store) {
+        // Events may modify the state, so replace the last recorded state with the modified one
+        _history.pop_back();
+        _history.insert(state);
     }
+    return { .isTerminal = result.isTerminal, .eventTriggered = result.eventTriggered };
 }
 
-Unitless Integrator::get_relative_step_size(const Unitless& maxError) const
-{
-    // stupid function for stupid people
-
-    // Don't scale if error is zero
-    if (maxError == 0.0 || (_iteration > 0 && _maxErrorPrevious == 0.0)) { return 1.0 * astrea::detail::unitless; }
-
-    // Ignore pi controller on first iteration or if error is large
-    const bool ignorePiController = (_iteration == 0 || maxError > 1.0 * astrea::detail::unitless);
-    const bool isFourthOrderMethod =
-        (_stepMethod == StepMethod::DOP45 || _stepMethod == StepMethod::RKF45 || _stepMethod == StepMethod::RK45);
-
-    // Get controller value
-    Unitless relativeTimeStep{};
-    if (isFourthOrderMethod) {
-        relativeTimeStep = pow<1, 5>(_EPSILON / maxError);
-        if (!ignorePiController) { relativeTimeStep *= pow<7, 50>(maxError / _maxErrorPrevious); }
-    }
-    else {
-        relativeTimeStep = pow<1, 8>(_EPSILON / maxError);
-        if (!ignorePiController) { relativeTimeStep *= pow<7, 80>(maxError / _maxErrorPrevious); }
-    }
-    return relativeTimeStep;
-}
-
-bool Integrator::check_error(const Unitless& maxError, const State& stateNew, const State& stateError, Time& time, Time& timeStep, State& state)
-{
-    const Unitless relativeStepSize = get_relative_step_size(maxError);
-    if (maxError <= 1.0) { // Step succeeded
-        // Step
-        time += timeStep;
-        state = stateNew;
-        state.set_epoch(_epoch0 + time);
-
-        store_final_func_eval(timeStep);
-
-        // Store step and error
-        _timeStepPrevious = timeStep;
-        _maxErrorPrevious = maxError;
-
-        // Get new step after stepping time
-        if (_iteration == 0) {
-            timeStep *= (maxError < _MIN_ERROR_TO_CATCH) ? _MIN_ERROR_STEP_FACTOR : relativeStepSize;
-        }
-        else {
-            // New step size
-            timeStep *= relativeStepSize;
-        }
-
-        // Go to next step
-        return true;
-    }
-
-    // Error is too large. Truncate stepsize
-    // Keep step from getting too small too fast
-    timeStep *= (relativeStepSize < _MIN_REL_STEP_SIZE) ? _MIN_REL_STEP_SIZE : relativeStepSize;
-
-    return false;
-}
-
-EventDetectionResult Integrator::check_event(Time& time, State& state, Vehicle& vehicle)
-{
-    return _eventDetector.detect_and_trigger_events(time, state, vehicle);
-}
-
-bool Integrator::validate_state_and_time(const Time& time, const State& state) const
+bool Integrator::is_valid(const Time& time, const State& state) const
 {
     if (isinf(abs(time)) || isnan(abs(time))) { return false; }
     for (const auto& x : state.force_to_double_vector()) {
@@ -512,56 +251,17 @@ bool Integrator::validate_state_and_time(const Time& time, const State& state) c
     return true;
 }
 
-void Integrator::watch_step(const Time& time, const State& state, const Vehicle& vehicle) const
+void Integrator::on_step(const Time& time, const State& state, const Vehicle& vehicle, bool isForward)
 {
     for (const auto& watcher : _stepWatchers) {
         watcher(time, state, vehicle);
     }
+    if (_store) { record(state, isForward); }
 }
 
-
-// Integrator Properties
 void Integrator::add_step_watcher(const StepWatcher& watcher) { _stepWatchers.push_back(watcher); }
 
 void Integrator::clear_watchers() { _stepWatchers.clear(); }
-
-void Integrator::set_abs_tol(const Unitless& absTol)
-{
-    if (absTol <= 0.0) {
-        throw std::invalid_argument("Integration Error: Absolute tolerance must be positive and non-zero.");
-    }
-    _ABS_TOL = absTol;
-}
-
-void Integrator::set_rel_tol(const Unitless& relTol)
-{
-    if (relTol <= 0.0) {
-        throw std::invalid_argument("Integration Error: Relative tolerance must be positive and non-zero.");
-    }
-    _REL_TOL = relTol;
-}
-
-void Integrator::set_max_iter(const int& itMax)
-{
-    if (itMax <= 0) {
-        throw std::invalid_argument("Integration Error: Maximum iterations must be positive and non-zero.");
-    }
-    _MAX_ITER = itMax;
-}
-
-void Integrator::set_initial_timestep(const Time& dt0) { _timeStepInitial = dt0; }
-
-void Integrator::switch_fixed_timestep(const bool& onOff) { _useFixedStep = onOff; }
-
-void Integrator::switch_fixed_timestep(const bool& onOff, const Time& fixedTimeStep)
-{
-    _useFixedStep  = onOff;
-    _fixedTimeStep = fixedTimeStep;
-}
-
-void Integrator::set_timestep(const Time& fixedTimeStep) { _fixedTimeStep = fixedTimeStep; }
-
-void Integrator::set_step_method(const StepMethod& stepMethod) { _stepMethod = stepMethod; }
 
 } // namespace astro
 } // namespace astrea

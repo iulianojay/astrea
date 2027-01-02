@@ -21,6 +21,7 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
 #include <iosfwd>
 #include <string>
 
@@ -60,6 +61,11 @@ Angle julian_date_to_sidereal_time(const JulianDate& date);
  *
  * This class provides functionality for handling dates, including conversions to and from Julian dates,
  * sidereal time calculations, and various clock conversions.
+ *
+ * The date is stored as an integer count of nanoseconds since J2000 (on the Julian date scale), so adding, subtracting
+ * and comparing dates is exact to the nanosecond. A double Julian date only resolves about 40 microseconds near J2000,
+ * which accumulates into metres of drift for solvers that step dates hundreds of times. The integer count covers
+ * J2000 +/- 292 years.
  */
 class Date {
 
@@ -68,12 +74,17 @@ class Date {
 
   public:
     /**
+     * @brief The exact storage of a date: integer nanoseconds since J2000
+     */
+    using DurationSinceJ2000 = std::chrono::duration<std::int64_t, std::nano>;
+
+    /**
      * @brief Construct a Date object from a JulianDate.
      *
      * @param jdate The JulianDate to initialize the Date object.
      */
     constexpr Date(const JulianDate& jdate = J2000) :
-        _julianDate(jdate)
+        _sinceJ2000(std::chrono::round<DurationSinceJ2000>(jdate - J2000))
     {
     }
 
@@ -85,7 +96,7 @@ class Date {
      * @throws std::invalid_argument If the epoch does not match the format or contains unparsed trailing characters.
      */
     Date(const std::string& epoch, const std::string& format = "%Y-%m-%d %H:%M:%S") :
-        _julianDate(epoch_to_julian_date(epoch, format))
+        _sinceJ2000(parse_epoch_since_j2000(epoch, format))
     {
     }
 
@@ -147,7 +158,7 @@ class Date {
      * @param other The Date object to compare with.
      * @return std::strong_ordering A strong ordering result indicating the comparison.
      */
-    auto operator<=>(const Date& other) const { return _julianDate <=> other._julianDate; }
+    auto operator<=>(const Date& other) const { return _sinceJ2000 <=> other._sinceJ2000; }
 
     /**
      * @brief Check if this Date object is equal to another Date object.
@@ -155,28 +166,38 @@ class Date {
      * @param other The Date object to compare with.
      * @return bool True if the two Date objects are equal, false otherwise.
      */
-    bool operator==(const Date& other) const { return _julianDate == other._julianDate; }
+    bool operator==(const Date& other) const { return _sinceJ2000 == other._sinceJ2000; }
 
     /**
      * @brief Get the Julian date representation of this Date object.
      *
      * @return JulianDate The Julian date representation of this Date object.
      */
-    JulianDate jd() const { return _julianDate; }
+    constexpr JulianDate jd() const
+    {
+        return J2000 + std::chrono::duration_cast<JulianDateClock::duration>(_sinceJ2000);
+    }
 
     /**
      * @brief Get the Julian date in days since the epoch.
      *
      * @return double The Julian date in days since the epoch.
      */
-    double jdn() const { return std::chrono::floor<std::chrono::days>(_julianDate).time_since_epoch().count(); }
+    double jdn() const
+    {
+        return J2000.time_since_epoch().count() + std::chrono::floor<std::chrono::days>(_sinceJ2000).count();
+    }
 
     /**
      * @brief Get the seconds in the local day for this Date object.
      *
      * @return Time The seconds in the local day for this Date object.
      */
-    Time seconds_in_local_day() const { return { _julianDate - std::chrono::floor<std::chrono::days>(_julianDate) }; }
+    Time seconds_in_local_day() const
+    {
+        // J2000 falls on a Julian day boundary (noon), so the time since the last boundary comes straight from the count
+        return std::chrono::duration<double>(_sinceJ2000 - std::chrono::floor<std::chrono::days>(_sinceJ2000));
+    }
 
     /**
      * @brief Get the year, month, and day representation of this Date object.
@@ -206,7 +227,10 @@ class Date {
      *
      * @return std::chrono::duration<double, std::chrono::days::period> The Modified Julian Date representation of this Date object.
      */
-    std::chrono::duration<double, std::chrono::days::period> mjd() const { return _julianDate - MJD0; }
+    std::chrono::duration<double, std::chrono::days::period> mjd() const
+    {
+        return (J2000 - MJD0) + std::chrono::duration_cast<std::chrono::duration<double, std::chrono::days::period>>(_sinceJ2000);
+    }
 
     /**
      * @brief Get the Date in UTC clock format.
@@ -292,8 +316,10 @@ class Date {
     {
         using namespace std::chrono;
         using Duration       = typename Clock_T::duration;
-        const auto timePoint = clock_cast<Clock_T>(_julianDate);
-        if constexpr (treat_as_floating_point_v<typename Duration::rep>) { return time_point_cast<Duration>(timePoint); }
+        const auto timePoint = clock_cast<Clock_T>(get_system_time());
+        if constexpr (treat_as_floating_point_v<typename Duration::rep>) {
+            return time_point_cast<Duration>(timePoint);
+        }
         else {
             return round<Duration>(timePoint);
         }
@@ -318,11 +344,31 @@ class Date {
     template <IsCelestialBody auto _body_>
     Angle body_sidereal_time() const
     {
-        return julian_date_to_body_sidereal_time<_body_>(_julianDate);
+        return julian_date_to_body_sidereal_time<_body_>(jd());
     }
 
   private:
-    JulianDate _julianDate; //!< Julian date representation of the Date object
+    DurationSinceJ2000 _sinceJ2000; //!< Integer nanoseconds since J2000, on the Julian date scale
+
+    /**
+     * @brief Get the date on the system clock, in double seconds
+     *
+     * Double seconds since 1970 resolve about 0.1 microseconds today, and unlike integer nanoseconds on the system
+     * clock they do not overflow for dates after 2262.
+     *
+     * @return std::chrono::sys_time<std::chrono::duration<double>> The date on the system clock
+     */
+    std::chrono::sys_time<std::chrono::duration<double>> get_system_time() const;
+
+    /**
+     * @brief Parse an epoch string into nanoseconds since J2000, without passing through a double Julian date
+     *
+     * @param epoch The epoch string
+     * @param format The format of the epoch string
+     * @return DurationSinceJ2000 The time since J2000 of the epoch
+     * @throws std::invalid_argument If the epoch does not match the format or contains unparsed trailing characters
+     */
+    static DurationSinceJ2000 parse_epoch_since_j2000(const std::string& epoch, const std::string& format);
 };
 
 } // namespace astro

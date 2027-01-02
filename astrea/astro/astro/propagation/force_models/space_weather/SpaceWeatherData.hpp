@@ -193,16 +193,28 @@ class SpaceWeatherData {
      *
      * @return const std::optional<Date>& Optional start date.
      */
-    [[nodiscard]] const std::optional<Date>& startDate() const noexcept;
+    [[nodiscard]] const std::optional<Date>& start_date() const noexcept;
 
     /**
      * @brief Access the optional end date for filtering the data.
      *
      * @return const std::optional<Date>& Optional end date.
      */
-    [[nodiscard]] const std::optional<Date>& endDate() const noexcept;
+    [[nodiscard]] const std::optional<Date>& end_date() const noexcept;
 
   private:
+    /**
+     * @brief Find the row of the day containing a date
+     *
+     * Rows are daily, so the day offset from the first row is tried first; a binary search over the date-ordered rows
+     * covers any missing days.
+     *
+     * @param date The date to look up
+     * @return std::size_t The index of the row for the date's day
+     * @throws std::out_of_range If no row exists for the date's day
+     */
+    [[nodiscard]] std::size_t find_index_of_day(const Date& date) const;
+
     std::filesystem::path _infile;
     std::optional<Date> _startDate;
     std::optional<Date> _endDate;

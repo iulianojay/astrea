@@ -117,6 +117,7 @@ build: conan-install
 	-DCMAKE_C_COMPILER=$(shell echo $(cxx) | sed 's/clang++/clang/;s/g++/gcc/') \
 	-DCMAKE_BUILD_TYPE=$(build_type) \
 	-DCMAKE_INSTALL_PREFIX:PATH=$(install_path) \
+	-DCPM_USE_LOCAL_PACKAGES=ON \
 	-DCPM_SOURCE_CACHE=$(config_path)/.cpm-cache \
 	-DCMAKE_CXX_COMPILER=$(cxx) \
 	-DCMAKE_C_COMPILER=$(cc) \
