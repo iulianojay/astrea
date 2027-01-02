@@ -136,6 +136,34 @@ jobs:
       run: |
         bash ./scripts/ci_bootstrap.sh
 
+    - name: Prepare build caches
+      run: |
+        command -v ccache >/dev/null || (apt-get update && apt-get install -y --no-install-recommends ccache)
+        {
+          echo "CCACHE_DIR=$HOME/.ccache"
+          echo "CCACHE_COMPRESS=true"
+          echo "CCACHE_MAXSIZE=2G"
+          echo "CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime"
+          echo "CMAKE_C_COMPILER_LAUNCHER=ccache"
+          echo "CMAKE_CXX_COMPILER_LAUNCHER=ccache"
+        } >> "$GITHUB_ENV"
+
+    - name: Restore Conan cache
+      id: conan-cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.conan2
+        key: conan-${{ matrix.name }}-release-${{ hashFiles('conanfile.py') }}
+
+    - name: Restore compiler cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.ccache
+        key: ccache-${{ matrix.name }}-release-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          ccache-${{ matrix.name }}-release-${{ github.head_ref || github.ref_name }}-
+          ccache-${{ matrix.name }}-release-
+
     - name: Detect Conan Profile For Selected Compiler
       run: |
         . .venv/bin/activate
@@ -143,7 +171,28 @@ jobs:
 
     - name: Build and Install Release
       run: |
+        ccache --zero-stats
         . .venv/bin/activate && make cc=${{ matrix.cc }} cxx=${{ matrix.cxx }} release all install
+
+    - name: Show compiler cache stats
+      if: always()
+      run: ccache --show-stats --verbose
+
+    # Manual runs can build any ref, so only pull requests and main save caches. The caches live outside the
+    # checkout so nothing from it is cached directly.
+    - name: Save compiler cache
+      uses: actions/cache/save@v6
+      if: always() && github.event_name != 'workflow_dispatch'
+      with:
+        path: ~/.ccache
+        key: ccache-${{ matrix.name }}-release-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+    - name: Save Conan cache
+      if: always() && github.event_name != 'workflow_dispatch' && steps.conan-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.conan2
+        key: conan-${{ matrix.name }}-release-${{ hashFiles('conanfile.py') }}
 
     - name: Run Tests
       run: |
@@ -304,9 +353,58 @@ jobs:
         export CI_INSTALL_GCOVR=1
         bash ./scripts/ci_bootstrap.sh
 
+    - name: Prepare build caches
+      run: |
+        command -v ccache >/dev/null || (apt-get update && apt-get install -y --no-install-recommends ccache)
+        {
+          echo "CCACHE_DIR=$HOME/.ccache"
+          echo "CCACHE_COMPRESS=true"
+          echo "CCACHE_MAXSIZE=2G"
+          echo "CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime"
+          echo "CMAKE_C_COMPILER_LAUNCHER=ccache"
+          echo "CMAKE_CXX_COMPILER_LAUNCHER=ccache"
+        } >> "$GITHUB_ENV"
+
+    - name: Restore Conan cache
+      id: conan-cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.conan2
+        key: conan-coverage-gcc-16-debug-${{ hashFiles('conanfile.py') }}
+
+    - name: Restore compiler cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.ccache
+        key: ccache-coverage-gcc-16-debug-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          ccache-coverage-gcc-16-debug-${{ github.head_ref || github.ref_name }}-
+          ccache-coverage-gcc-16-debug-
+
     - name: Build and Install Debug
       run: |
+        ccache --zero-stats
         . .venv/bin/activate && make cc=gcc-16 cxx=g++-16 debug all install
+
+    - name: Show compiler cache stats
+      if: always()
+      run: ccache --show-stats --verbose
+
+    # Manual runs can build any ref, so only pull requests and main save caches. The caches live outside the
+    # checkout so nothing from it is cached directly.
+    - name: Save compiler cache
+      uses: actions/cache/save@v6
+      if: always() && github.event_name != 'workflow_dispatch'
+      with:
+        path: ~/.ccache
+        key: ccache-coverage-gcc-16-debug-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+    - name: Save Conan cache
+      if: always() && github.event_name != 'workflow_dispatch' && steps.conan-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.conan2
+        key: conan-coverage-gcc-16-debug-${{ hashFiles('conanfile.py') }}
 
     - name: Run Coverage
       run: |

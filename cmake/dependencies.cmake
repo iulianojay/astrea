@@ -89,6 +89,27 @@ CPMFindPackage(
     SYSTEM YES
 )
 
+# Optimization. Always built from the fork, which an installed upstream pagmo cannot stand in for, so local packages
+# are not searched for it
+set(_ASTREA_USE_LOCAL_PACKAGES ${CPM_USE_LOCAL_PACKAGES})
+set(CPM_USE_LOCAL_PACKAGES OFF)
+CPMAddPackage(
+    NAME pagmo
+    GITHUB_REPOSITORY iulianojay/pagmo2
+    GIT_SHALLOW TRUE
+    GIT_TAG modernization
+    OPTIONS
+    "PAGMO_BUILD_TESTS OFF"
+    "PAGMO_BUILD_BENCHMARKS OFF"
+    "PAGMO_BUILD_TUTORIALS OFF"
+    "PAGMO_WITH_EIGEN3 OFF"
+    "PAGMO_WITH_NLOPT ON"
+    "PAGMO_WITH_IPOPT OFF"
+    "PAGMO_WITH_MPI OFF"
+    "PAGMO_BUILD_STATIC_LIBRARY OFF"
+)
+set(CPM_USE_LOCAL_PACKAGES ${_ASTREA_USE_LOCAL_PACKAGES})
+
 # CSV Parsing that sucks less
 # Doesn't follow standard versioning so use FetchContent
 FetchContent_Declare(

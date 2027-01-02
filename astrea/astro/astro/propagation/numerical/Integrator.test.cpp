@@ -182,6 +182,16 @@ TEST_F(IntegratorTest, PropagateVariableStepReturnsNonEmptyHistory)
     EXPECT_FALSE(history.empty());
 }
 
+TEST_F(IntegratorTest, PropagateBackwardReachesEarlierEpoch)
+{
+    Integrator integrator;
+    integrator.switch_fixed_timestep(true, 60.0 * s);
+    integrator.set_equations_of_motion(eom);
+
+    const State result = integrator.propagate_no_storage(state, -propTime, vehicle);
+    EXPECT_LT(mp_units::abs((result.get_epoch() - state.get_epoch()) + propTime), 1.0e-3 * s);
+}
+
 TEST_F(IntegratorTest, PropagateToDateFixed)
 {
     Integrator integrator;

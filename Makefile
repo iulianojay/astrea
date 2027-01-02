@@ -57,6 +57,8 @@ install_path := $(abspath ./install/$(compiler)/$(comp)/$(build_type))
 link_dir := $(HOME)/.local/bin
 build_tests := OFF
 build_benchmarks := OFF
+use_ccache := ON
+test_pch := ON
 build_examples := OFF
 build_profilers := OFF
 build_checkcase_db := OFF
@@ -105,7 +107,15 @@ conan-install: ensure-conan-profile
 	--build=missing \
 	-s build_type=$(build_type) \
 	$(conan_ssl_opts)
-	rm -f $(build_path)/CMakeCache.txt
+	@# Clear the CMake cache only when Conan's toolchain or package locations change, since the cache keeps finding
+	@# the old packages otherwise; an unchanged cache reconfigures incrementally
+	@fingerprint=$$(cat $(build_path)/conan_toolchain.cmake $(build_path)/*-data.cmake 2>/dev/null | cksum); \
+	stamp=$(build_path)/.conan-fingerprint; \
+	if [ "$$fingerprint" != "$$(cat $$stamp 2>/dev/null)" ]; then \
+		echo "Conan output changed; clearing the CMake cache."; \
+		rm -f $(build_path)/CMakeCache.txt; \
+		echo "$$fingerprint" > $$stamp; \
+	fi
 
 .PHONY: build
 build: conan-install
@@ -117,11 +127,14 @@ build: conan-install
 	-DCMAKE_C_COMPILER=$(shell echo $(cxx) | sed 's/clang++/clang/;s/g++/gcc/') \
 	-DCMAKE_BUILD_TYPE=$(build_type) \
 	-DCMAKE_INSTALL_PREFIX:PATH=$(install_path) \
+	-DCPM_USE_LOCAL_PACKAGES=ON \
 	-DCPM_SOURCE_CACHE=$(config_path)/.cpm-cache \
 	-DCMAKE_CXX_COMPILER=$(cxx) \
 	-DCMAKE_C_COMPILER=$(cc) \
 	-DBUILD_TESTS=$(build_tests) \
 	-DBUILD_BENCHMARKS=$(build_benchmarks) \
+	-DASTREA_USE_CCACHE=$(use_ccache) \
+	-DASTREA_TEST_PCH=$(test_pch) \
 	-DBUILD_EXAMPLES=$(build_examples) \
 	-DBUILD_STATIC=$(build_static) \
 	-DBUILD_PROFILERS=$(build_profilers) \
@@ -236,17 +249,21 @@ static:
 
 .PHONY: run_tests
 run_tests:
-	cd $(build_path)/astrea/math/tests && ctest --output-on-failure
-	cd $(build_path)/astrea/utilities/tests && ctest --output-on-failure
-	cd $(build_path)/astrea/astro/tests && ctest --output-on-failure
-	cd $(build_path)/astrea/trace/tests && ctest --output-on-failure
+	cd $(build_path)/astrea/math/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/utilities/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/astro/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/trace/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/hermes/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/helios/tests && ctest --output-on-failure -j$(jobs)
 
 .PHONY: rerun_tests
 rerun_tests:
-	cd $(build_path)/astrea/math/tests && ctest --rerun-failed --output-on-failure
-	cd $(build_path)/astrea/utilities/tests && ctest --rerun-failed --output-on-failure
-	cd $(build_path)/astrea/astro/tests && ctest --rerun-failed --output-on-failure
-	cd $(build_path)/astrea/trace/tests && ctest --rerun-failed --output-on-failure
+	cd $(build_path)/astrea/math/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/utilities/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/astro/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/trace/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/hermes/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/helios/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
 
 .PHONY: run_benchmarks
 run_benchmarks:

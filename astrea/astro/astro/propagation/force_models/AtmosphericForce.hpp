@@ -124,7 +124,7 @@ class AtmosphericForce : public PerturbingForce {
     }
 
     /**
-     * @brief Creates a clone of the current AtmosphericForce object.
+     * @brief Creates a deep copy of this AtmosphericForce object.
      *
      * @return std::unique_ptr<PerturbingForce> A unique pointer to the cloned AtmosphericForce object.
      */

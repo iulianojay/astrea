@@ -106,6 +106,17 @@ class Cartesian
     Cartesian(const Equinoctial<_frame_>& elements, const GravParam& mu);
 
     /**
+     * @brief Constructor for Cartesian from osculating DSST equinoctial coordinates.
+     *
+     * Kepler's equation is solved in the eccentric longitude. Defined with OsculatingDsstCoordinates; include
+     * OsculatingDsstCoordinates.hpp to use it.
+     *
+     * @param coordinates Osculating DSST equinoctial coordinates
+     * @param mu Gravitational parameter of the central body
+     */
+    Cartesian(const OsculatingDsstCoordinates<_frame_>& coordinates, const GravParam& mu);
+
+    /**
      * @brief Default destructor for Cartesian.
      */
     ~Cartesian() = default;

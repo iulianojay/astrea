@@ -11,24 +11,70 @@
  * have received a copy of the GNU General Public License along with Astrea. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <string>
+#include <vector>
+
 #include <gtest/gtest.h>
 
 #include <astro/astro.hpp>
 
 #include <helios/app/propagation.hpp>
-#include <helios/helpers/database_fetcher.hpp>
 #include <helios/types.hpp>
 
 using namespace astrea;
 using namespace astro;
 using namespace helios;
 
+namespace {
+
+/**
+ * @brief Build a small spread of GP records, from low and circular to high and eccentric
+ *
+ * @return std::vector<GeneralPerturbations> The GP records, all at the same epoch
+ */
+std::vector<GeneralPerturbations> build_gp_objects()
+{
+    struct ElementRow {
+        double semimajorAxis; // km
+        double eccentricity;
+        double inclination;          // deg
+        double rightAscension;       // deg
+        double argumentOfPericenter; // deg
+        double meanAnomaly;          // deg
+    };
+    const std::vector<ElementRow> rows = {
+        { 6778.0, 0.0005, 51.6, 0.0, 0.0, 0.0 },     { 7000.0, 0.001, 98.2, 45.0, 90.0, 30.0 },
+        { 7200.0, 0.01, 28.5, 120.0, 10.0, 200.0 },  { 7500.0, 0.002, 65.0, 300.0, 270.0, 90.0 },
+        { 8000.0, 0.05, 45.0, 200.0, 45.0, 135.0 },  { 12000.0, 0.2, 63.4, 60.0, 270.0, 0.0 },
+        { 26560.0, 0.01, 55.0, 150.0, 30.0, 300.0 }, { 42164.0, 0.0002, 0.05, 0.0, 0.0, 180.0 },
+        { 24500.0, 0.72, 63.4, 270.0, 270.0, 10.0 }, { 6900.0, 0.0, 90.0, 10.0, 0.0, 45.0 },
+    };
+
+    std::vector<GeneralPerturbations> objects;
+    objects.reserve(rows.size());
+    for (std::size_t index = 0; index < rows.size(); ++index) {
+        GeneralPerturbations gp{};
+        gp.NORAD_CAT_ID      = static_cast<unsigned>(index + 1);
+        gp.OBJECT_NAME       = "TEST OBJECT " + std::to_string(index + 1);
+        gp.EPOCH             = "2026-01-01T00:00:00";
+        gp.SEMIMAJOR_AXIS    = rows[index].semimajorAxis;
+        gp.ECCENTRICITY      = rows[index].eccentricity;
+        gp.INCLINATION       = rows[index].inclination;
+        gp.RA_OF_ASC_NODE    = rows[index].rightAscension;
+        gp.ARG_OF_PERICENTER = rows[index].argumentOfPericenter;
+        gp.MEAN_ANOMALY      = rows[index].meanAnomaly;
+        objects.push_back(gp);
+    }
+    return objects;
+}
+
+} // namespace
+
 class MultiObjectPropagationTest : public testing::Test {
   public:
-    MultiObjectPropagationTest()
+    MultiObjectPropagationTest() :
+        gpObjects(build_gp_objects())
     {
-        gpObjects = load_gp_from_db();
-        gpObjects.resize(100); // Limit to 100 objects for testing purposes
     }
 
     void SetUp() override {}

@@ -30,6 +30,25 @@ using namespace mp_units;
 namespace astrea {
 namespace astro {
 
+namespace {
+
+// J2000 on the system clock: the Julian date scale, like the system clock, has no leap seconds
+constexpr std::chrono::sys_time<Date::DurationSinceJ2000> J2000_SYSTEM_TIME =
+    std::chrono::sys_days{ std::chrono::January / 1 / 2000 } + std::chrono::hours{ 12 };
+
+/**
+ * @brief Round a duration to the nanoseconds a Date stores
+ *
+ * @param time The duration
+ * @return Date::DurationSinceJ2000 The duration rounded to the nearest nanosecond
+ */
+Date::DurationSinceJ2000 round_to_date_resolution(const Time& time)
+{
+    return std::chrono::round<Date::DurationSinceJ2000>(std::chrono::duration<double>(time));
+}
+
+} // namespace
+
 // Stream
 std::ostream& operator<<(std::ostream& os, const Date& obj)
 {
@@ -40,35 +59,36 @@ std::ostream& operator<<(std::ostream& os, const Date& obj)
 // Utility operators
 Date Date::operator+(const Time& time) const
 {
-    const auto newTime = _julianDate.time_since_epoch() + JulianDateClock::duration(time);
-    return Date(JulianDate(newTime));
+    Date result = *this;
+    result += time;
+    return result;
 }
 Date& Date::operator+=(const Time& time)
 {
-    const auto newTime = _julianDate.time_since_epoch() + JulianDateClock::duration(time);
-    _julianDate        = JulianDate(newTime);
+    _sinceJ2000 += round_to_date_resolution(time);
     return *this;
 }
 Date Date::operator-(const Time& time) const
 {
-    const auto newTime = _julianDate.time_since_epoch() - JulianDateClock::duration(time);
-    return Date(JulianDate(newTime));
+    Date result = *this;
+    result -= time;
+    return result;
 }
 Date& Date::operator-=(const Time& time)
 {
-    const auto newTime = _julianDate.time_since_epoch() - JulianDateClock::duration(time);
-    _julianDate        = JulianDate(newTime);
+    _sinceJ2000 -= round_to_date_resolution(time);
     return *this;
 }
 
-Time Date::operator-(const Date& other) const { return _julianDate - other._julianDate; }
+Time Date::operator-(const Date& other) const { return std::chrono::duration<double>(_sinceJ2000 - other._sinceJ2000); }
 
 // Conversions
 std::string Date::epoch() const
 {
     using namespace std::chrono;
 
-    const auto sysTime = round<std::chrono::milliseconds>(clock_cast<system_clock>(_julianDate));
+    // Integer milliseconds on the system clock cover any date a Date can hold
+    const auto sysTime = time_point_cast<std::chrono::milliseconds>(J2000_SYSTEM_TIME) + round<std::chrono::milliseconds>(_sinceJ2000);
     std::stringstream ss;
     ss << sysTime;
     return ss.str();
@@ -80,12 +100,17 @@ Angle Date::gmst() const
 
     // Sidereal time is a function of UT1. UT1Clock shares the system clock epoch, so reading the UT1 count on the
     // system clock gives the Julian date on the UT1 scale. Not rounded like in_clock, since 1 ms is ~0.5 m at the equator.
-    const auto ut1 = clock_cast<UT1Clock>(_julianDate);
+    const auto ut1 = clock_cast<UT1Clock>(get_system_time());
     return julian_date_to_sidereal_time(clock_cast<JulianDateClock>(sys_time<UT1Clock::duration>{ ut1.time_since_epoch() }));
 }
 
-// General conversions
-JulianDate epoch_to_julian_date(const std::string& epoch, const std::string format)
+std::chrono::sys_time<std::chrono::duration<double>> Date::get_system_time() const
+{
+    using namespace std::chrono;
+    return time_point_cast<duration<double>>(J2000_SYSTEM_TIME) + duration<double>(_sinceJ2000);
+}
+
+Date::DurationSinceJ2000 Date::parse_epoch_since_j2000(const std::string& epoch, const std::string& format)
 {
     using namespace std::chrono;
 
@@ -98,9 +123,12 @@ JulianDate epoch_to_julian_date(const std::string& epoch, const std::string form
         throw std::invalid_argument(std::format("Failed to parse epoch \"{}\" with format \"{}\".", epoch, format));
     }
 
-    // Convert with clock cast
-    return clock_cast<JulianDateClock>(systemTime);
+    // Both sides are integer counts, so the offset from J2000 is exact
+    return systemTime - J2000_SYSTEM_TIME;
 }
+
+// General conversions
+JulianDate epoch_to_julian_date(const std::string& epoch, const std::string format) { return Date(epoch, format).jd(); }
 
 
 const Date Date::now() noexcept { return JulianDateClock::now(); }
