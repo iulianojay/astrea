@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- [CHORE]: Bump the all-deps group across 1 directory with 6 updates ([#250](../../pull/250))
 - [CHORE]: Bump pymdown-extensions from 13.1.2 to 14.0 in the all-deps group ([#241](../../pull/241))
 - [FEATURE] Added direct cartesian to equinoctial conversion (#5) ([#243](../../pull/243))
 - [IMPROVEMENT] Move examples folders to root (#0) ([#242](../../pull/242))
