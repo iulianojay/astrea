@@ -179,15 +179,16 @@ jobs:
       if: always()
       run: ccache --show-stats --verbose
 
+    # Manual runs can build any ref, so only pull requests and main save caches
     - name: Save compiler cache
       uses: actions/cache/save@v6
-      if: always()
+      if: always() && github.event_name != 'workflow_dispatch'
       with:
         path: .ccache
         key: ccache-${{ matrix.name }}-release-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
     - name: Save Conan cache
-      if: always() && steps.conan-cache.outputs.cache-hit != 'true'
+      if: always() && github.event_name != 'workflow_dispatch' && steps.conan-cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@v6
       with:
         path: .conan2
@@ -390,15 +391,16 @@ jobs:
       if: always()
       run: ccache --show-stats --verbose
 
+    # Manual runs can build any ref, so only pull requests and main save caches
     - name: Save compiler cache
       uses: actions/cache/save@v6
-      if: always()
+      if: always() && github.event_name != 'workflow_dispatch'
       with:
         path: .ccache
         key: ccache-coverage-gcc-16-debug-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
     - name: Save Conan cache
-      if: always() && steps.conan-cache.outputs.cache-hit != 'true'
+      if: always() && github.event_name != 'workflow_dispatch' && steps.conan-cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@v6
       with:
         path: .conan2
