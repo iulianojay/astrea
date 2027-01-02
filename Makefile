@@ -249,21 +249,21 @@ static:
 
 .PHONY: run_tests
 run_tests:
-	cd $(build_path)/astrea/math/tests && ctest --output-on-failure
-	cd $(build_path)/astrea/utilities/tests && ctest --output-on-failure
-	cd $(build_path)/astrea/astro/tests && ctest --output-on-failure
-	cd $(build_path)/astrea/trace/tests && ctest --output-on-failure
-	cd $(build_path)/astrea/hermes/tests && ctest --output-on-failure
-	cd $(build_path)/astrea/helios/tests && ctest --output-on-failure
+	cd $(build_path)/astrea/math/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/utilities/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/astro/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/trace/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/hermes/tests && ctest --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/helios/tests && ctest --output-on-failure -j$(jobs)
 
 .PHONY: rerun_tests
 rerun_tests:
-	cd $(build_path)/astrea/math/tests && ctest --rerun-failed --output-on-failure
-	cd $(build_path)/astrea/utilities/tests && ctest --rerun-failed --output-on-failure
-	cd $(build_path)/astrea/astro/tests && ctest --rerun-failed --output-on-failure
-	cd $(build_path)/astrea/trace/tests && ctest --rerun-failed --output-on-failure
-	cd $(build_path)/astrea/hermes/tests && ctest --rerun-failed --output-on-failure
-	cd $(build_path)/astrea/helios/tests && ctest --rerun-failed --output-on-failure
+	cd $(build_path)/astrea/math/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/utilities/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/astro/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/trace/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/hermes/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
+	cd $(build_path)/astrea/helios/tests && ctest --rerun-failed --output-on-failure -j$(jobs)
 
 .PHONY: run_benchmarks
 run_benchmarks:
