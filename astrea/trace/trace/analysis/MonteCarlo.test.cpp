@@ -13,6 +13,7 @@
 
 #include <filesystem>
 #include <fstream>
+#include <string>
 
 #include <gtest/gtest.h>
 
@@ -256,11 +257,28 @@ TEST(MonteCarloTest, RejectsMalformedBlocks)
 
 namespace fs = std::filesystem;
 
+namespace {
+
+/**
+ * @brief Build a temporary path unique to the running test, so tests running in parallel never share files
+ *
+ * @param stem The file or directory name stem
+ * @param extension The extension, including its dot (empty for directories)
+ * @return std::filesystem::path The path in the system temporary directory
+ */
+std::filesystem::path build_test_temp_path(const std::string& stem, const std::string& extension = "")
+{
+    const testing::TestInfo* test = testing::UnitTest::GetInstance()->current_test_info();
+    return std::filesystem::temp_directory_path() / (stem + "_" + test->test_suite_name() + "_" + test->name() + extension);
+}
+
+} // namespace
+
 class ClearPreviousResultsTest : public testing::Test {
   protected:
     void SetUp() override
     {
-        root = fs::temp_directory_path() / "astrea_monte_carlo_clear_test";
+        root = build_test_temp_path("astrea_monte_carlo_clear_test");
         fs::remove_all(root);
         fs::create_directories(root);
     }

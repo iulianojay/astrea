@@ -10,6 +10,7 @@
 
 #include <cmath>
 #include <filesystem>
+#include <string>
 
 #include <astro/astro.hpp>
 #include <trace/trace.hpp>
@@ -22,6 +23,23 @@ using mp_units::si::unit_symbols::deg;
 using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::s;
 
+namespace {
+
+/**
+ * @brief Build a temporary path unique to the running test, so tests running in parallel never share files
+ *
+ * @param stem The file or directory name stem
+ * @param extension The extension, including its dot (empty for directories)
+ * @return std::filesystem::path The path in the system temporary directory
+ */
+std::filesystem::path build_test_temp_path(const std::string& stem, const std::string& extension = "")
+{
+    const testing::TestInfo* test = testing::UnitTest::GetInstance()->current_test_info();
+    return std::filesystem::temp_directory_path() / (stem + "_" + test->test_suite_name() + "_" + test->name() + extension);
+}
+
+} // namespace
+
 class OutputTest : public testing::Test {
   public:
     // Short simulation: 5 timesteps at 1-min resolution over 4 minutes.
@@ -29,7 +47,7 @@ class OutputTest : public testing::Test {
     Time resolution = 60.0 * s;
     Date endDate    = startDate + 4.0 * resolution;
 
-    const std::filesystem::path dbPath = std::filesystem::temp_directory_path() / "trace_output_test.db";
+    const std::filesystem::path dbPath = build_test_temp_path("trace_output_test", ".db");
 
     ViewerConstellation make_constellation()
     {

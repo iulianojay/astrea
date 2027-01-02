@@ -14,6 +14,8 @@
 #include <filesystem>
 #include <sqlite3.h>
 
+#include <string>
+
 #include <gtest/gtest.h>
 #include <sqlite_orm/sqlite_orm.h>
 
@@ -33,6 +35,23 @@ using mp_units::si::unit_symbols::km;
 using mp_units::si::unit_symbols::s;
 
 
+namespace {
+
+/**
+ * @brief Build a temporary path unique to the running test, so tests running in parallel never share files
+ *
+ * @param stem The file or directory name stem
+ * @param extension The extension, including its dot (empty for directories)
+ * @return std::filesystem::path The path in the system temporary directory
+ */
+std::filesystem::path build_test_temp_path(const std::string& stem, const std::string& extension = "")
+{
+    const testing::TestInfo* test = testing::UnitTest::GetInstance()->current_test_info();
+    return std::filesystem::temp_directory_path() / (stem + "_" + test->test_suite_name() + "_" + test->name() + extension);
+}
+
+} // namespace
+
 class OutputRegressionTest : public testing::Test {
   public:
     // 600 km LEO, 45° inclination — designed so the satellite passes over
@@ -43,7 +62,7 @@ class OutputRegressionTest : public testing::Test {
     const Time resolution = seconds(30.0);
     const Date epoch;
 
-    const std::filesystem::path dbPath = std::filesystem::temp_directory_path() / "output_regression_test.db";
+    const std::filesystem::path dbPath = build_test_temp_path("output_regression_test", ".db");
 
     // FOV objects must outlive any Constellation that holds a SensorParameters
     // pointing at them — they are declared here to ensure test-lifetime duration.
